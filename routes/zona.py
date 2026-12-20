@@ -75,6 +75,7 @@ def cerca_citta():
                 giocatori=ZonaService.giocatori_da_mostrare(
                     conti.get(c.id, {}).get("giocatori", 0)
                 ),
+                gare=conti.get(c.id, {}).get("gare", 0),
             )
             for c in trovate
         ]

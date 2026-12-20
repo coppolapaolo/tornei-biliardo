@@ -5438,3 +5438,246 @@ button.c7-seg__item { border: 0; background: transparent; }
 }
 .c7-giudizio-richiamo__testo { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .c7-giudizio-richiamo > i { color: var(--c7-ink-faint); }
+
+
+/* Le pastiglie dei raggi nel foglio «Dove giochi?» (ADR-088, aggiunte con la
+   home pubblica): il raggio scelto viaggia con la città. */
+.c7-dove__raggi { display: flex; flex-wrap: wrap; gap: 8px; }
+.c7-dove__raggi .c7-pill { height: var(--c7-touch); }
+.c7-dove__raggi .c7-pill.is-active { background: var(--c7-accent); }
+
+/* --------------------------------------------------------------------------
+   La home pubblica «vicino a te» (ADR-092)
+   Tavole HomeB0–B3, HomeBDesktop e Posizione1 del progetto «accoglienza».
+   Sul telefono una pila sola, con l'ordine delle sezioni che cambia col caso
+   (`c7-vicino__oN`); da lg due colonne: mappa e numeri a sinistra, il resto a
+   destra. Le colonne sotto lg sono `display: contents`, così la pila ordina
+   i loro figli come se fossero suoi.
+   -------------------------------------------------------------------------- */
+.c7-vicino { padding-bottom: 32px; }
+.c7-vicino__bar { display: flex; align-items: center; gap: 10px; padding: 20px var(--c7-gutter) 0; }
+.c7-vicino__marchio {
+  flex: 1; min-width: 0; color: var(--c7-ink); text-decoration: none;
+  font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.025em;
+}
+.c7-vicino__accedi,
+.c7-vicino__registrati {
+  min-height: 44px; padding: 0 16px; border-radius: var(--c7-r-pill);
+  display: inline-flex; align-items: center; text-decoration: none;
+  font-size: calc(13 * var(--c7-tpx)); font-weight: 700;
+  background: var(--c7-card); color: var(--c7-ink-soft);
+}
+.c7-vicino__registrati { background: var(--c7-ink); color: var(--c7-on-ink); font-weight: 800; }
+
+.c7-vicino__testa { padding: 26px var(--c7-gutter) 0; }
+.c7-vicino__titolo {
+  margin: 0; font-size: calc(30 * var(--c7-tpx-lento)); font-weight: 800;
+  letter-spacing: -.04em; line-height: 1.08;
+}
+.c7-vicino__sottotitolo { margin: 8px 0 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-vicino__zona { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.c7-vicino__form { display: contents; }
+.c7-vicino__citta,
+.c7-vicino__raggio {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--c7-r-pill);
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: inherit; font-size: calc(13 * var(--c7-tpx)); font-weight: 700;
+  background: var(--c7-card); color: var(--c7-ink-soft);
+}
+.c7-vicino__citta { padding: 0 14px 0 16px; background: var(--c7-ink); color: var(--c7-on-ink); }
+.c7-vicino__citta .fa-chevron-down { font-size: calc(10 * var(--c7-tpx)); }
+.c7-vicino__raggio.is-active { background: var(--c7-accent); color: var(--c7-accent-ink); }
+
+.c7-vicino__griglia { display: flex; flex-direction: column; gap: var(--c7-gap); padding: 16px var(--c7-gutter) 0; }
+.c7-vicino__col { display: contents; }
+.c7-vicino__o1 { order: 1; } .c7-vicino__o2 { order: 2; } .c7-vicino__o3 { order: 3; }
+.c7-vicino__o4 { order: 4; } .c7-vicino__o5 { order: 5; } .c7-vicino__o6 { order: 6; }
+/* Le sezioni con un titolo prendono più aria sopra, come nelle tavole. */
+.c7-vicino section:has(> .c7-vicino__sechead) { margin-top: 12px; }
+.c7-vicino__sechead { justify-content: space-between; margin-bottom: 12px; }
+.c7-vicino__nota-destra { padding-right: 30px; }
+
+.c7-vicino .c7-rows__sub { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; }
+.c7-vicino__riga { color: inherit; text-decoration: none; min-height: var(--c7-touch); }
+button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-align: left; font-family: inherit; }
+.c7-vicino .c7-rows > .c7-vicino__form + .c7-vicino__form .c7-rows__row { border-top: 1px solid var(--c7-line-soft); }
+.c7-vicino__conto { font-size: calc(13 * var(--c7-tpx)); font-weight: 800; }
+.c7-vicino .c7-kpi { border-radius: var(--c7-r-card); padding: 14px; }
+.c7-vicino .c7-kpi__v { font-size: calc(26 * var(--c7-tpx-lento)); }
+.c7-vicino .c7-kpi__v.is-zero { color: var(--c7-ink-muted); }
+.c7-vicino .c7-kpi__l { margin-top: 6px; }
+
+/* Il blocco scuro, uno per pagina: richiesta, prossima gara o diretta. */
+.c7-vicino__scuro { border-radius: var(--c7-r-card-lg); padding: var(--c7-pad-card-lg); }
+.c7-vicino__scuro-testa { display: flex; align-items: flex-end; gap: 12px; }
+.c7-vicino__scuro-titolo {
+  flex: 1; margin: 0; color: var(--c7-accent-ink); text-wrap: balance;
+  font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25;
+}
+.c7-vicino__soglia { display: inline-flex; align-items: baseline; gap: 4px; }
+.c7-vicino__soglia-n { font-size: calc(32 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.c7-vicino__soglia-di { font-size: calc(14 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent-dim); }
+.c7-vicino__barre { margin-top: 14px; display: flex; gap: 5px; }
+.c7-vicino__barre span { flex: 1; height: 6px; border-radius: var(--c7-r-pill); background: rgba(242, 248, 247, .22); }
+.c7-vicino__barre span.is-piena { background: var(--c7-accent-bright); }
+.c7-vicino__scuro-nota { margin: 9px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-vicino__scuro-cta { margin-top: 18px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; }
+.c7-vicino__scuro-riga { display: flex; align-items: center; gap: 8px; }
+.c7-vicino__chip {
+  min-height: 30px; padding: 4px 12px; border-radius: var(--c7-r-pill);
+  background: rgba(242, 248, 247, .14); color: var(--c7-accent-ink);
+  display: inline-flex; align-items: center;
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 700; letter-spacing: .06em;
+}
+.c7-vicino__scuro-dato { margin-left: auto; text-align: right; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-vicino__gara-titolo {
+  margin: 18px 0 0; color: var(--c7-accent-ink);
+  font-size: calc(22 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.03em; line-height: 1.15;
+}
+.c7-vicino__scuro-sotto { margin: 6px 0 0; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-vicino__live {
+  min-height: 30px; padding: 4px 12px; border-radius: var(--c7-r-pill);
+  display: inline-flex; align-items: center; gap: 7px;
+  background: color-mix(in srgb, var(--c7-err) 30%, transparent); color: var(--c7-err-bg);
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.c7-vicino__live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c7-err); box-shadow: 0 0 0 1px var(--c7-err-bg); }
+.c7-vicino__partita { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.c7-vicino__chi { width: 100px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c7-vicino__sigla {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c7-accent-ink); color: var(--c7-accent);
+  font-size: calc(14 * var(--c7-tpx)); font-weight: 800;
+}
+.c7-vicino__sigla--b { background: rgba(242, 248, 247, .18); color: var(--c7-accent-ink); }
+.c7-vicino__nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; }
+.c7-vicino__punti { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.c7-vicino__punti > span:not(.c7-vicino__trattino) { font-size: calc(52 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.c7-vicino__trattino { font-size: calc(22 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-vicino .c7-vicino__punti-b { color: var(--c7-accent-dim); }
+
+/* La riga di una gara: il giorno nel riquadro, il nome, «Iscriviti». */
+.c7-vicino__gara { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.c7-vicino__giorno {
+  width: 54px; height: 54px; flex-shrink: 0; border-radius: var(--c7-r-field);
+  background: var(--c7-bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.c7-vicino__gg { font-size: calc(18 * var(--c7-tpx)); font-weight: 800; line-height: 1; }
+.c7-vicino__mm { margin-top: 3px; font-size: calc(10 * var(--c7-tpx)); font-weight: 700; letter-spacing: .06em; color: var(--c7-ink-muted); }
+.c7-vicino__gara-testo { flex: 1; min-width: 0; }
+.c7-vicino__gara-nome { display: block; font-size: calc(15 * var(--c7-tpx)); font-weight: 700; letter-spacing: -.01em; }
+.c7-vicino__gara-sotto { display: block; margin-top: 4px; font-size: calc(12 * var(--c7-tpx)); font-weight: 500; color: var(--c7-ink-muted); }
+.c7-vicino .c7-vicino__iscriviti {
+  min-height: 44px; padding: 0 16px; border-radius: var(--c7-r-pill); flex-shrink: 0;
+  background: var(--c7-accent); color: var(--c7-accent-ink);
+  display: inline-flex; align-items: center; font-size: calc(13 * var(--c7-tpx)); font-weight: 700;
+}
+
+/* Senza zona (tavola Posizione1): il riquadro «Dove giochi?». */
+.c7-vicino__dove { border-radius: var(--c7-r-card-lg); padding: 18px; }
+.c7-vicino__dove .c7-label { padding-left: 0; margin-bottom: 14px; }
+.c7-vicino__posizione { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; }
+.c7-vicino__cerca {
+  margin-top: 10px; width: 100%; min-height: var(--c7-btn-h); padding: 0 16px;
+  border: 0; border-radius: var(--c7-r-field); background: var(--c7-bg); color: var(--c7-ink-muted);
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  font-family: inherit; font-size: calc(15 * var(--c7-tpx)); font-weight: 700;
+}
+.c7-vicino__dove-nota { margin: 12px 0 0; }
+
+/* La mappa: lo schema disegnato dal server e, sopra, quella vera. Il fondo è
+   lo stesso nei due casi, così una tessera che non arriva non lascia buchi
+   di colore diverso. */
+.c7-mappa {
+  position: relative; overflow: hidden; height: 300px;
+  border-radius: var(--c7-r-card-lg);
+  background: color-mix(in srgb, var(--c7-line) 50%, var(--c7-bg));
+  isolation: isolate;
+}
+.c7-vicino__griglia--caso-in_programma .c7-mappa,
+.c7-vicino__griglia--caso-in_corso .c7-mappa { height: 220px; }
+.c7-mappa__schema { display: block; width: 100%; height: 100%; }
+.c7-mappa.is-viva .c7-mappa__schema { display: none; }
+.c7-mappa__vera { position: absolute; inset: 0; background: transparent; font-family: var(--c7-font); }
+.c7-mappa .c7-mappa__raggio { fill: rgba(44, 74, 82, .06); stroke: var(--c7-ink-muted); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.c7-mappa__schema .c7-mappa__raggio { stroke-width: .8; stroke-dasharray: 1.6 3.2; }
+.c7-mappa .c7-mappa__centro { fill: var(--c7-ink); stroke: var(--c7-card); stroke-width: 3; fill-opacity: 1; }
+.c7-mappa__schema .c7-mappa__centro { stroke-width: 1.6; }
+.c7-mappa__s-pieno { fill: var(--c7-accent); stroke: var(--c7-card); stroke-width: 1.6; }
+.c7-mappa__s-vuoto { fill: var(--c7-card); stroke: var(--c7-ink-muted); stroke-width: 1.4; }
+.c7-mappa__s-numero { fill: var(--c7-accent-ink); font-family: var(--c7-font); font-weight: 800; font-size: calc(8 * var(--c7-tpx)); }
+.c7-mappa__s-data { fill: var(--c7-ink); stroke: var(--c7-card); stroke-width: 1.2; }
+.c7-mappa__s-data-testo { fill: var(--c7-on-ink); font-family: var(--c7-font); font-weight: 800; font-size: calc(6 * var(--c7-tpx)); letter-spacing: .3px; }
+.c7-mappa__icona { background: none; border: 0; }
+.c7-mappa__punto { position: relative; width: 100%; height: 100%; }
+.c7-mappa__pin {
+  position: absolute; inset: 0; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center;
+  font-family: var(--c7-font); font-size: calc(14 * var(--c7-tpx)); font-weight: 800;
+}
+.c7-mappa__pin--pieno { background: var(--c7-accent); color: var(--c7-accent-ink); border: 3px solid var(--c7-card); }
+.c7-mappa__pin--vuoto { background: var(--c7-card); border: 2.5px solid var(--c7-ink-muted); }
+.c7-mappa__data {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  min-height: 26px; padding: 0 12px; border-radius: var(--c7-r-pill); white-space: nowrap;
+  background: var(--c7-ink); color: var(--c7-on-ink); border: 2.5px solid var(--c7-card);
+  display: inline-flex; align-items: center;
+  font-family: var(--c7-font); font-size: calc(11 * var(--c7-tpx)); font-weight: 800; letter-spacing: .04em;
+}
+.c7-mappa__legenda { position: absolute; left: 10px; bottom: 10px; z-index: 500; display: flex; flex-wrap: wrap; gap: 6px; padding-right: 10px; }
+.c7-mappa__voce {
+  min-height: 28px; padding: 0 10px; border-radius: var(--c7-r-pill);
+  background: var(--c7-card); color: var(--c7-ink-soft);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 700;
+}
+.c7-mappa__segno { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+.c7-mappa__segno--pieno { background: var(--c7-accent); }
+.c7-mappa__segno--vuoto { border: 2px solid var(--c7-ink-muted); }
+/* Leaflet arriva dopo il tema: i selettori hanno un livello in più. */
+.c7-mappa .leaflet-container { background: transparent; font-family: var(--c7-font); }
+/* Le tessere di OpenStreetMap sono a colori pieni: in grigio, sul fondo della
+   mappa, diventano lo sfondo che le tavole disegnano e lasciano parlare i
+   segnaposto. Statico, nessuna animazione. */
+.c7-mappa .leaflet-tile-pane { filter: grayscale(1) contrast(.92); opacity: .62; }
+.c7-mappa .leaflet-control-attribution {
+  margin: 0; padding: 2px 8px; border-top-left-radius: var(--c7-r-chip);
+  background: color-mix(in srgb, var(--c7-card) 85%, transparent); color: var(--c7-ink-muted);
+  font-size: calc(10 * var(--c7-tpx)); font-weight: 600;
+}
+.c7-mappa .leaflet-control-attribution a { color: var(--c7-ink-soft); }
+.c7-mappa .leaflet-tooltip {
+  padding: 4px 10px; border: 0; border-radius: var(--c7-r-chip);
+  background: var(--c7-ink); color: var(--c7-on-ink); box-shadow: var(--c7-shadow-toast);
+  font-size: calc(12 * var(--c7-tpx)); font-weight: 700;
+}
+.c7-mappa .leaflet-tooltip-top::before { border-top-color: var(--c7-ink); }
+/* Con la legenda in basso a sinistra, la citazione resta in basso a destra:
+   sul telefono stretto la legenda va a capo invece di coprirla. */
+.c7-mappa:has(.c7-mappa__legenda) .leaflet-bottom.leaflet-right { max-width: 50%; }
+
+@media (min-width: 992px) {
+  .c7-vicino { max-width: 1280px; margin: 0 auto; padding-bottom: 40px; }
+  .c7-vicino__bar { padding: 24px 40px 0; }
+  .c7-vicino__marchio { font-size: calc(19 * var(--c7-tpx)); }
+  .c7-vicino__testa { padding: 36px 40px 0; }
+  .c7-vicino__testa--zona { display: flex; align-items: flex-end; gap: 24px; }
+  .c7-vicino__testa--zona .c7-vicino__titolo { flex: 1; }
+  .c7-vicino__titolo { font-size: calc(44 * var(--c7-tpx-lento)); letter-spacing: -.045em; line-height: 1.02; }
+  .c7-vicino__zona { margin-top: 0; flex-wrap: nowrap; }
+  .c7-vicino__griglia {
+    display: grid; grid-template-columns: minmax(0, 1fr) 426px; align-items: start;
+    gap: var(--c7-gap) 22px; padding: 24px 40px 0;
+  }
+  .c7-vicino__griglia--inizio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+  .c7-vicino__col { display: flex; flex-direction: column; gap: var(--c7-gap); min-width: 0; }
+  .c7-vicino__col > * { order: 0; }
+  .c7-vicino__col--lato > .c7-vicino__o1, .c7-vicino__col--lato > .c7-vicino__o2,
+  .c7-vicino__col--lato > .c7-vicino__o3 { order: 0; }
+  .c7-vicino__col--lato > section:first-child { margin-top: 0; }
+  .c7-vicino .c7-mappa,
+  .c7-vicino__griglia--caso-in_programma .c7-mappa,
+  .c7-vicino__griglia--caso-in_corso .c7-mappa { height: 560px; }
+  .c7-vicino__col--mappa .c7-kpis--tre { gap: 18px; }
+  .c7-vicino__col--mappa .c7-kpi { padding: 18px 22px; }
+}

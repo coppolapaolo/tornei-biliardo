@@ -7,8 +7,13 @@
  *
  * Alla scelta il foglio emette `dovegiochi:scelta` (detail = la città). Se
  * nessuno chiama `preventDefault()`, fa da sé secondo `data-modo`:
- *   - "zona": POST /zona, poi `data-next` o la pagina ricaricata;
+ *   - "zona": POST /zona, poi `data-next` o la pagina ricaricata. Se il foglio
+ *     ha le pastiglie dei raggi ([data-raggio]), manda anche il raggio scelto;
  *   - "campo": riempie il [data-campo-citta] della pagina e si chiude.
+ *
+ * Fuori dal foglio, un elemento con `data-dove-apri` lo apre: con il valore
+ * "posizione" parte subito la ricerca della posizione, con "cerca" il cursore
+ * va nel campo della città (home pubblica, tavola Posizione1).
  */
 (function () {
   'use strict';
@@ -71,6 +76,20 @@
     var timer = null;
     var ultima = 0;
     var posizioneFallita = false;
+    var raggi = Array.from(foglio.querySelectorAll('[data-raggio]'));
+
+    function raggioScelto() {
+      var attivo = raggi.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+      return attivo ? Number(attivo.dataset.raggio) : null;
+    }
+
+    function scegliRaggio(bottone) {
+      raggi.forEach(function (b) {
+        var si = b === bottone;
+        b.setAttribute('aria-pressed', si ? 'true' : 'false');
+        b.classList.toggle('is-active', si);
+      });
+    }
 
     function sotto(c, conRegione) {
       var parti = [];
@@ -78,6 +97,8 @@
       if (c.sale === 1) parti.push(testi.sala);
       else if (c.sale > 1) parti.push(testi.sale.replace('{n}', c.sale));
       if (c.giocatori) parti.push(testi.giocatori.replace('{n}', c.giocatori));
+      if (c.gare === 1 && testi.gara) parti.push(testi.gara);
+      else if (c.gare > 1 && testi.gare) parti.push(testi.gare.replace('{n}', c.gare));
       return parti.join(' · ');
     }
 
@@ -176,11 +197,14 @@
     }
 
     function salvaZona(c) {
+      var dati = { citta_id: c.id };
+      var raggio = raggioScelto();
+      if (raggio) dati.raggio = raggio;
       fetch(foglio.dataset.urlZona, {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRFToken': token() },
-        body: JSON.stringify({ citta_id: c.id })
+        body: JSON.stringify(dati)
       })
         .then(function (r) { if (!r.ok) throw new Error(r.status); })
         .then(function () {
@@ -211,6 +235,8 @@
     });
 
     foglio.addEventListener('click', function (e) {
+      var raggio = e.target.closest('[data-raggio]');
+      if (raggio && foglio.contains(raggio)) { scegliRaggio(raggio); return; }
       var scelta = e.target.closest('[data-citta]');
       if (scelta && foglio.contains(scelta)) scegli(JSON.parse(scelta.dataset.citta));
     });
@@ -248,7 +274,26 @@
       input.value = '';
       statoIniziale();
     });
+    // Aperto da un comando della pagina (`data-dove-apri`): cosa fare appena
+    // il foglio è visibile.
+    foglio.addEventListener('shown.bs.modal', function () {
+      var intento = foglio.dataset.intento;
+      delete foglio.dataset.intento;
+      if (intento === 'posizione' && !posizione.hidden) posizione.click();
+      else if (intento === 'cerca') input.focus();
+    });
     statoIniziale();
+  }
+
+  function apriDaFuori(e) {
+    var comando = e.target.closest('[data-dove-apri]');
+    if (!comando) return;
+    var foglio = document.querySelector('[data-dove-giochi]');
+    if (!foglio || foglio.contains(comando)) return;
+    e.preventDefault();
+    foglio.dataset.intento = comando.dataset.doveApri || '';
+    if (window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(foglio).show();
+    else foglio.dispatchEvent(new CustomEvent('shown.bs.modal'));
   }
 
   function togliCitta(e) {
@@ -268,6 +313,7 @@
   function avvia() {
     document.querySelectorAll('[data-dove-giochi]').forEach(inizia);
     document.addEventListener('click', togliCitta);
+    document.addEventListener('click', apriDaFuori);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia);

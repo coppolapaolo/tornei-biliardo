@@ -19,7 +19,42 @@ blocks:
 
   - type: shot
     shot: home-pubblica
-    caption: "The home page opens with «Live now» and, just below it, the competitions open for registration — even for someone without an account."
+    caption: "The home page for someone who is not signed in: pool near you, with the map of the area, the next competition and the venues."
+
+  - type: heading
+    id: vicino_a_te
+    title: "The home page: pool near you"
+
+  - type: text
+    text: >-
+      If you are not signed in, the home page asks **Where do you play?**. Tap
+      **Use my location** or type your town: your location is only used to
+      find the nearest town and is not saved. Below, you already see the towns
+      where people play and the competitions in progress right now: tap a town
+      and the page shows its area.
+
+  - type: text
+    text: >-
+      The area is your town plus a radius of **30, 50 or 100 km**, which you
+      change with the pills at the top; tapping the town name lets you pick
+      another one. The page shows the **map** with the venues in the area, how
+      many venues, players and competitions there are, and the list of venues.
+      Where at least three people play, the venue says how many; if fewer, it
+      only says that people play there.
+
+  - type: list
+    title: "What you find, depending on the area"
+    items:
+      - "**A competition in progress**: the closest match at that moment, with the score, and the **Watch the tournament** button."
+      - "**An upcoming competition**: the next one, with date, venue, spots left and the **Register** button."
+      - "**Venues but no competition**: the **needs a tournament** panel, with the **I want a tournament here** button."
+      - "**Nothing within the radius**: the **Bring a tournament** panel, ways to report a venue or organise one yourself, and under **Further away** the nearest venue and competition outside the radius."
+
+  - type: text
+    text: >-
+      If the map does not load, a diagram with the circle of the area and the
+      venues stays in its place: the information is the same. Signed-in users
+      do not see this page: they go straight to their home.
 
   - type: heading
     id: senza_account
@@ -38,7 +73,7 @@ blocks:
       - "The list of competitions and championships."
       - "A competition in detail: entrants, rounds, matches and standings."
       - "Scores updating while the matches are being played."
-      - "A championship's page: how far the season has got, the overall standings with who would make the playoffs, the competitions with who won each one and, once the championship is over, the champion. You reach it from the championship card on the home page, with the **Standings and results** button."
+      - "A championship's page: how far the season has got, the overall standings with who would make the playoffs, the competitions with who won each one and, once the championship is over, the champion. You reach it from the list of championships, or from the championship card on your home with the **Standings and results** button."
       - "The **history**: every finished competition, month by month, with who won each one."
 
   - type: shot
@@ -51,7 +86,7 @@ blocks:
 
   - type: text
     text: >-
-      On the home page, and on the home of those who are signed in, the
+      On the home of those who are signed in, the
       finished competitions are only the latest one and those of the last
       month. All the others are in the **history**: you open it from the
       **History** link next to «Finished». You can search by name or venue and

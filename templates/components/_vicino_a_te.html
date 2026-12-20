@@ -1,0 +1,199 @@
+{#- I pezzi della home pubblica «vicino a te» (ADR-092).
+
+    Tavole HomeB0–B3, HomeBDesktop e Posizione1 del progetto «accoglienza».
+    Ogni macro riceve i dati già pronti da `models/location/vicino.py`: qui
+    non si decide niente, si disegna. Un solo blocco scuro per pagina: lo
+    sceglie la pagina (diretta, prossima gara o richiesta), non le macro.
+
+    I link di chi non è entrato portano all'accesso o alla registrazione con
+    `next`, così dopo si torna dove si voleva andare. -#}
+
+{#- I segmenti di una barra: uno per posto fino a 16 posti, altrimenti dieci
+    in proporzione. -#}
+{% macro barrette(piene, totale) %}
+{%- set n = totale if totale <= 16 else 10 -%}
+{%- set accese = piene if totale <= 16 else ((piene / totale * 10)|round|int) -%}
+<div class="c7-vicino__barre" aria-hidden="true">
+  {%- for i in range(n) %}<span class="{{ 'is-piena' if i < accese }}"></span>{% endfor -%}
+</div>
+{% endmacro %}
+
+{#- La riga di una sala: nome, città · distanza · tavoli, e a destra quanti
+    ci giocano (da tre in su) o l'invito «Giochi qui?». -#}
+{% macro riga_sala(s) %}
+<a class="c7-rows__row c7-vicino__riga" href="{{ url_for('auth.login', next=url_for('admin.venue.venue_detail', venue_id=s.luogo.id)) }}">
+  <span class="c7-rows__main">
+    <span class="c7-rows__title d-block">{{ s.luogo.nome }}</span>
+    <span class="c7-rows__sub d-block">
+      {{- [s.luogo.citta, s.km, (ngettext("%(num)s tavolo", "%(num)s tavoli", s.luogo.tavoli, num=s.luogo.tavoli) if s.luogo.tavoli else "")]|select|join(" · ") -}}
+    </span>
+  </span>
+  {% if s.giocatori_mostrati %}
+  <span class="c7-vicino__conto c7-num">{{ s.giocatori_mostrati }}</span>
+  {% else %}
+  <span class="c7-state c7-state--muted">{{ _("Giochi qui?") }}</span>
+  {% endif %}
+  <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+</a>
+{% endmacro %}
+
+{#- La riga di una gara: il giorno in un riquadro, nome, sotto città o
+    distanza e i posti liberi, «Iscriviti» se le iscrizioni sono aperte. -#}
+{% macro riga_gara(g, con_distanza=False) %}
+{% set gara = g.gara %}
+{% set aperta = gara.status == GaraStatus.INSCRIPTION.value %}
+<a class="c7-card c7-vicino__gara" href="{{ url_for('main.gara_invite', token=gara.public_slug_or_token) }}">
+  <span class="c7-vicino__giorno" aria-hidden="true">
+    <span class="c7-vicino__gg">{{ g.giorno }}</span>
+    <span class="c7-vicino__mm">{{ g.mese }}</span>
+  </span>
+  <span class="c7-vicino__gara-testo">
+    <span class="c7-vicino__gara-nome">{{ gara.display_name }}</span>
+    <span class="c7-vicino__gara-sotto">
+      <span class="visually-hidden">{{ g.data_lunga }} · </span>
+      {%- set dove = g.km if con_distanza else g.luogo.citta -%}
+      {%- set liberi = ngettext("%(num)s posto libero", "%(num)s posti liberi", g.posti_liberi, num=g.posti_liberi) if g.posti_liberi else "" -%}
+      {{ [dove, liberi]|select|join(" · ") }}
+    </span>
+  </span>
+  {% if aperta %}<span class="btn btn-primary c7-vicino__iscriviti">{{ _("Iscriviti") }}</span>
+  {% else %}<i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>{% endif %}
+</a>
+{% endmacro %}
+
+{#- Il blocco scuro dei casi 1 e 2: la richiesta «Vorrei una gara qui» col
+    conto verso la soglia del segnale-domanda (ADR-036). Chi non è entrato
+    passa dalla registrazione: la richiesta è di un giocatore. -#}
+{% macro blocco_richiesta(vista, titolo) %}
+<section class="c7-card c7-card--accent c7-vicino__scuro" aria-labelledby="vicinoRichiesta">
+  <div class="c7-vicino__scuro-testa">
+    <h2 class="c7-vicino__scuro-titolo" id="vicinoRichiesta">{{ titolo }}</h2>
+    <span class="c7-vicino__soglia"><span class="c7-vicino__soglia-n">{{ vista.richieste if vista.richieste < vista.soglia_richieste else vista.soglia_richieste }}</span><span class="c7-vicino__soglia-di">/ {{ vista.soglia_richieste }}</span></span>
+  </div>
+  {{ barrette(vista.richieste, vista.soglia_richieste) }}
+  <p class="c7-vicino__scuro-nota">{{ _("A sei richieste avvisiamo i direttori di gara della zona") }}</p>
+  <a class="btn btn-primary c7-vicino__scuro-cta" href="{{ url_for('auth.register', next=url_for('main.index')) }}">{{ _("Vorrei una gara qui") }}</a>
+</section>
+{% endmacro %}
+
+{#- Il blocco scuro del caso 3: la prossima gara in programma. -#}
+{% macro blocco_gara(g) %}
+{% set gara = g.gara %}
+{% set disciplina, distanza = gara.formato_breve %}
+{% set aperta = gara.status == GaraStatus.INSCRIPTION.value %}
+<section class="c7-card c7-card--accent c7-vicino__scuro" aria-labelledby="vicinoProssima">
+  <div class="c7-vicino__scuro-riga">
+    <span class="c7-vicino__chip">{{ g.data_lunga|upper }}</span>
+    {% if g.ora %}<span class="c7-vicino__scuro-dato c7-num">{{ g.ora }}</span>{% endif %}
+  </div>
+  <h2 class="c7-vicino__gara-titolo" id="vicinoProssima">{{ gara.display_name }}</h2>
+  <p class="c7-vicino__scuro-sotto">{{ [g.luogo.nome, g.km, distanza]|select|join(" · ") }}</p>
+  {% if g.posti %}{{ barrette(g.iscritti, g.posti) }}{% endif %}
+  <p class="c7-vicino__scuro-nota">
+    {{- ngettext("%(num)s iscritto", "%(num)s iscritti", g.iscritti, num=g.iscritti) -}}
+    {%- if g.posti_liberi %} · {{ ngettext("%(num)s posto libero", "%(num)s posti liberi", g.posti_liberi, num=g.posti_liberi) }}{% endif -%}
+  </p>
+  <a class="btn btn-primary c7-vicino__scuro-cta" href="{{ url_for('main.gara_invite', token=gara.public_slug_or_token) }}">
+    {{ _("Iscriviti") if aperta else _("Vedi la gara") }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  </a>
+</section>
+{% endmacro %}
+
+{#- Il blocco scuro del caso 4: la gara in corso, con una partita in grande. -#}
+{% macro blocco_diretta(d) %}
+{% set g = d.vicina %}
+{% set gara = g.gara %}
+<section class="c7-card c7-card--accent c7-vicino__scuro" aria-labelledby="vicinoDiretta">
+  <div class="c7-vicino__scuro-riga">
+    <span class="c7-vicino__live"><span class="c7-vicino__live-dot" aria-hidden="true"></span>{{ _("In corso") }}</span>
+    <span class="c7-vicino__scuro-dato">{{ [g.luogo.nome, g.km]|join(" · ") }}</span>
+  </div>
+  <h2 class="visually-hidden" id="vicinoDiretta">{{ gara.display_name }}</h2>
+  {% if d.partita %}
+  <div class="c7-vicino__partita">
+    <div class="c7-vicino__chi">
+      <span class="c7-vicino__sigla">{{ d.partita.nome1[:2]|upper }}</span>
+      <span class="c7-vicino__nome">{{ d.partita.nome1 }}</span>
+    </div>
+    <div class="c7-vicino__punti" aria-label="{{ _('%(a)s a %(b)s', a=d.partita.punti1, b=d.partita.punti2) }}">
+      <span>{{ d.partita.punti1 }}</span><span class="c7-vicino__trattino">–</span><span class="c7-vicino__punti-b">{{ d.partita.punti2 }}</span>
+    </div>
+    <div class="c7-vicino__chi">
+      <span class="c7-vicino__sigla c7-vicino__sigla--b">{{ d.partita.nome2[:2]|upper }}</span>
+      <span class="c7-vicino__nome">{{ d.partita.nome2 }}</span>
+    </div>
+  </div>
+  {% endif %}
+  {% if d.turni %}{{ barrette(d.turno, d.turni) }}{% endif %}
+  <p class="c7-vicino__scuro-nota">
+    {{- gara.display_name }} · {% if d.turni %}{{ _("turno %(n)s di %(tot)s", n=d.turno, tot=d.turni) }}{% else %}{{ _("turno %(n)s", n=d.turno) }}{% endif -%}
+  </p>
+  <a class="btn btn-primary c7-vicino__scuro-cta" href="{{ url_for('main.gara_detail_public', gara_id=gara.id) }}">
+    {{ _("Guarda la gara") }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  </a>
+</section>
+{% endmacro %}
+
+{#- I tre numeri della zona. Sotto tre giocatori il conto non si dice. -#}
+{% macro numeri(vista) %}
+<div class="c7-kpis c7-kpis--tre c7-vicino__numeri">
+  <div class="c7-kpi"><div class="c7-kpi__v{{ ' is-zero' if not vista.sale }}">{{ vista.sale|length }}</div><div class="c7-kpi__l">{{ _("Sale") }}</div></div>
+  <div class="c7-kpi"><div class="c7-kpi__v{{ ' is-zero' if not vista.giocatori_mostrati }}">{{ vista.giocatori_mostrati if vista.giocatori_mostrati else ("0" if not vista.giocatori else "–") }}</div><div class="c7-kpi__l">{{ _("Giocatori") }}</div></div>
+  <div class="c7-kpi"><div class="c7-kpi__v{{ ' is-zero' if not vista.gare }}">{{ vista.gare }}</div><div class="c7-kpi__l">{{ _("Gare") }}</div></div>
+</div>
+{% endmacro %}
+
+{#- La mappa: uno schema SVG disegnato qui, che resta se JavaScript è spento
+    o Leaflet non arriva, e sopra la mappa vera (static/js/mappa_zona.js). -#}
+{% macro mappa(vista, punti, dati, legenda) %}
+{% set descrizione = _("Mappa di %(citta)s: %(n)s sale entro %(km)s km", citta=vista.zona.nome, n=vista.sale|length, km=vista.zona.raggio_km) %}
+<div class="c7-mappa" data-mappa-zona>
+  <svg class="c7-mappa__schema" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{ descrizione }}">
+    <circle class="c7-mappa__raggio" cx="0" cy="0" r="72"/>
+    <circle class="c7-mappa__centro" cx="0" cy="0" r="3.5"/>
+    {% for p in punti if p.nello_schema %}
+      {% if p.si_gioca and p.giocatori %}
+      <circle class="c7-mappa__s-pieno" cx="{{ p.x }}" cy="{{ p.y }}" r="10"/>
+      <text class="c7-mappa__s-numero" x="{{ p.x }}" y="{{ p.y + 3.5 }}" text-anchor="middle">{{ p.giocatori }}</text>
+      {% elif p.si_gioca %}
+      <circle class="c7-mappa__s-pieno" cx="{{ p.x }}" cy="{{ p.y }}" r="5.5"/>
+      {% else %}
+      <circle class="c7-mappa__s-vuoto" cx="{{ p.x }}" cy="{{ p.y }}" r="5.5"/>
+      {% endif %}
+      {% if p.etichetta %}
+      <rect class="c7-mappa__s-data" x="{{ p.x - 15 }}" y="{{ p.y - 26 }}" width="30" height="12" rx="6"/>
+      <text class="c7-mappa__s-data-testo" x="{{ p.x }}" y="{{ p.y - 17.5 }}" text-anchor="middle">{{ p.etichetta }}</text>
+      {% endif %}
+    {% endfor %}
+  </svg>
+  <div class="c7-mappa__vera" data-mappa-vera hidden></div>
+  <script type="application/json" data-mappa-dati>{{ dati|tojson }}</script>
+  {% if legenda %}
+  <div class="c7-mappa__legenda">
+    {% for forma, testo in legenda %}
+    <span class="c7-mappa__voce">{% if forma %}<span class="c7-mappa__segno c7-mappa__segno--{{ forma }}" aria-hidden="true"></span>{% endif %}{{ testo }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{#- Una riga che porta a una cosa da fare: titolo e sottotitolo. -#}
+{% macro riga_azione(titolo, sotto, href) %}
+<a class="c7-rows__row c7-vicino__riga" href="{{ href }}">
+  <span class="c7-rows__main">
+    <span class="c7-rows__title d-block">{{ titolo }}</span>
+    <span class="c7-rows__sub d-block">{{ sotto }}</span>
+  </span>
+  <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+</a>
+{% endmacro %}
+
+{#- Titolo di sezione, con la didascalia o il «Vedi tutte» a destra. -#}
+{% macro sezione(titolo, nota=None, piu=None, piu_href=None) %}
+<div class="c7-sechead c7-vicino__sechead">
+  <h2>{{ titolo }}</h2>
+  {% if nota %}<span class="c7-sechead__note c7-vicino__nota-destra">{{ nota }}</span>{% endif %}
+  {% if piu %}<a class="c7-sechead__more" href="{{ piu_href }}">{{ piu }}</a>{% endif %}
+</div>
+{% endmacro %}

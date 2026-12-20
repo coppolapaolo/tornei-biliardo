@@ -285,7 +285,7 @@ def test_statistiche_solo_le_citta_chieste(citta):
     db.session.commit()
 
     conti = ZonaService.statistiche_citta([citta["piccola"]])
-    assert conti == {990002: {"giocatori": 1, "sale": 1}}
+    assert conti == {990002: {"giocatori": 1, "sale": 1, "gare": 0}}
 
 
 def test_statistiche_solo_il_nome_a_mano_va_al_piu_popoloso_degli_omonimi(citta):
@@ -295,9 +295,9 @@ def test_statistiche_solo_il_nome_a_mano_va_al_piu_popoloso_degli_omonimi(citta)
 
     assert ZonaService.statistiche_citta([citta["omonima_b"]]) == {}
     assert ZonaService.statistiche_citta([citta["omonima_a"], citta["omonima_b"]]) == {
-        990004: {"giocatori": 2, "sale": 0}
+        990004: {"giocatori": 2, "sale": 0, "gare": 0}
     }
     # Stesso risultato del conto completo, ristretto a quelle città.
     tutte = ZonaService.statistiche_citta()
-    assert tutte[990004] == {"giocatori": 2, "sale": 0}
+    assert tutte[990004] == {"giocatori": 2, "sale": 0, "gare": 0}
     assert 990005 not in tutte

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 15:12+0100\n"
+"POT-Creation-Date: 2026-12-20 18:57+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -22,23 +22,23 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr "Log in to see this page."
 
-#: app.py:1075 templates/errors/403.html:3
+#: app.py:1079 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr "Access denied"
 
-#: app.py:1093
+#: app.py:1097
 msgid "Non è il tuo turno"
 msgstr "Not your turn yet"
 
-#: app.py:1094
+#: app.py:1098
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1113
+#: app.py:1117
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1127
+#: app.py:1131
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -164,6 +164,7 @@ msgstr "Winner: %(nome)s"
 #: templates/components/_round_navigation.html:26
 #: templates/components/_sfide_in_corso.html:65
 #: templates/components/_tessera_gara.html:38
+#: templates/components/_vicino_a_te.html:108
 #: templates/direttore/_card_partita.html:213
 #: templates/direttore/_menu_turno.html:24 templates/direttore/_partite.html:91
 #: templates/individual_match/dashboard.html:130
@@ -174,7 +175,7 @@ msgstr "Winner: %(nome)s"
 #: templates/istruttore/gruppi.html:54
 #: templates/player/challenge_attempt_detail.html:24
 #: templates/public/campionatos_list.html:27
-#: templates/public/schermo_sala.html:138
+#: templates/public/schermo_sala.html:138 templates/vicino_a_te.html:98
 msgid "In corso"
 msgstr "In Progress"
 
@@ -1092,7 +1093,7 @@ msgstr "Move down"
 
 #: models/classification/editor_catena.py:139
 #: templates/admin/preset_miei.html:25
-#: templates/components/_dove_giochi.html:118
+#: templates/components/_dove_giochi.html:135
 #: templates/components/_sequence_editor.html:75
 #: templates/direttore/_foglio_esercizio.html:107
 #: templates/exam/examiners.html:28 templates/istruttore/gruppo.html:145
@@ -1576,14 +1577,14 @@ msgid "Un giocatore fittizio gioca solo nella sua prova"
 msgstr "A dummy player only plays in their own trial"
 
 #: models/competition/inscription_service.py:193
-#: models/competition/showcase_view.py:458 routes/main.py:536
+#: models/competition/showcase_view.py:458 routes/main.py:577
 #: templates/components/_unified_cards.html:81
 #: templates/direttore/_fase_iscrizioni.html:27
 msgid "Iscrizioni non ancora aperte"
 msgstr "Registrations not yet open"
 
 #: models/competition/inscription_service.py:195
-#: models/competition/showcase_view.py:459 routes/main.py:547
+#: models/competition/showcase_view.py:459 routes/main.py:588
 #: templates/components/_tessera_gara.html:46
 #: templates/components/_tessera_playoff.html:55
 msgid "Iscrizioni chiuse"
@@ -1609,6 +1610,7 @@ msgid "Aggiornamento gara"
 msgstr "Competition update"
 
 #: models/competition/inscription_service.py:735 models/demand/service.py:414
+#: templates/components/_vicino_a_te.html:97
 msgid "Vedi la gara"
 msgstr "View the tournament"
 
@@ -2193,7 +2195,7 @@ msgid "%(campionato)s · gara %(n)s"
 msgstr "%(campionato)s · competition %(n)s"
 
 #: models/competition/showcase_view.py:449
-#: models/competition/showcase_view.py:650 routes/main.py:566
+#: models/competition/showcase_view.py:650 routes/main.py:607
 #: templates/direttore/_fase_conclusa.html:26
 #: templates/direttore/_fase_conclusa.html:74
 #: templates/player/giudizio_gara.html:16
@@ -4443,6 +4445,11 @@ msgstr "Activity alert"
 #: models/kpi/notifications.py:149
 msgid "Si e verificato un calo di attivita sulla piattaforma."
 msgstr "There has been a drop in activity on the platform."
+
+#: models/location/vicino.py:232
+#, python-format
+msgid "%(km)s km"
+msgstr "%(km)s km"
 
 #: models/match/break_rules.py:67
 msgid "Primo giocatore"
@@ -6739,11 +6746,9 @@ msgstr ""
 "If it was you, you already have an account: log in, or recover your "
 "password if you don't remember it."
 
-#: models/user/attivazione.py:250
-#: templates/components/_index_registration_info.html:16
-#: templates/components/_index_registration_info.html:37
-#: templates/errors/403.html:17 templates/login.html:3 templates/login.html:44
-#: templates/no_campionato.html:25 templates/register.html:42
+#: models/user/attivazione.py:250 templates/errors/403.html:17
+#: templates/login.html:3 templates/login.html:44 templates/register.html:42
+#: templates/vicino_a_te.html:36
 msgid "Accedi"
 msgstr "Login"
 
@@ -7629,39 +7634,39 @@ msgstr "Group updated."
 msgid "Corso chiuso. Resta nello storico."
 msgstr "Course closed. It stays in your past groups."
 
-#: routes/main.py:356
+#: routes/main.py:397
 msgid "Senza data"
 msgstr "No date"
 
-#: routes/main.py:488
+#: routes/main.py:529
 #, python-format
 msgid "Iscrizioni dal %(start)s al %(end)s."
 msgstr "Registration open from %(start)s to %(end)s."
 
-#: routes/main.py:494
+#: routes/main.py:535
 #, python-format
 msgid "Iscrizioni aperte fino al %(end)s."
 msgstr "Registration open until %(end)s."
 
-#: routes/main.py:499
+#: routes/main.py:540
 #, python-format
 msgid "Iscrizioni aperte dal %(start)s."
 msgstr "Registration open from %(start)s."
 
-#: routes/main.py:505
+#: routes/main.py:546
 msgid "Sei già iscritto"
 msgstr "You're already registered"
 
-#: routes/main.py:506
+#: routes/main.py:547
 #, python-format
 msgid "Risulti iscritto a %(gara)s."
 msgstr "You are registered for %(gara)s."
 
-#: routes/main.py:512
+#: routes/main.py:553
 msgid "Sei in lista d'attesa"
 msgstr "You're on the waiting list"
 
-#: routes/main.py:514
+#: routes/main.py:555
 #, python-format
 msgid ""
 "Sei in lista d'attesa per %(gara)s, in posizione %(position)s. Se si "
@@ -7670,30 +7675,30 @@ msgstr ""
 "You're on the waiting list for %(gara)s, in position %(position)s. If a "
 "place frees up, you're moved in automatically."
 
-#: routes/main.py:524
+#: routes/main.py:565
 msgid "Puoi iscriverti"
 msgstr "You can register"
 
-#: routes/main.py:526
+#: routes/main.py:567
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono aperte: premi «Iscriviti» per confermare."
 msgstr "Registration for %(gara)s is open: press “Register” to confirm."
 
-#: routes/main.py:538
+#: routes/main.py:579
 #, python-format
 msgid "Le iscrizioni a %(gara)s non sono ancora aperte."
 msgstr "Registration for %(gara)s is not open yet."
 
-#: routes/main.py:548
+#: routes/main.py:589
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono chiuse."
 msgstr "Registration for %(gara)s is closed."
 
-#: routes/main.py:555
+#: routes/main.py:596
 msgid "Gara già iniziata"
 msgstr "Competition already started"
 
-#: routes/main.py:557
+#: routes/main.py:598
 #, python-format
 msgid ""
 "%(gara)s è già iniziata: non è più possibile iscriversi, ma puoi seguire "
@@ -7702,25 +7707,25 @@ msgstr ""
 "%(gara)s has already started: you can no longer register, but you can "
 "follow the results from this page."
 
-#: routes/main.py:568
+#: routes/main.py:609
 #, python-format
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr "%(gara)s is over: here are the final standings."
 
-#: routes/main.py:576 templates/direttore/_fase_conclusa.html:23
+#: routes/main.py:617 templates/direttore/_fase_conclusa.html:23
 msgid "Gara annullata"
 msgstr "Competition cancelled"
 
-#: routes/main.py:577
+#: routes/main.py:618
 #, python-format
 msgid "%(gara)s è stata annullata."
 msgstr "%(gara)s has been cancelled."
 
-#: routes/main.py:583
+#: routes/main.py:624
 msgid "Iscrizione non riuscita"
 msgstr "Registration failed"
 
-#: routes/main.py:585
+#: routes/main.py:626
 #, python-format
 msgid ""
 "Non è stato possibile iscriverti a %(gara)s. Riprova dal pulsante "
@@ -7784,11 +7789,11 @@ msgstr "Role revoked."
 msgid "Ruolo concesso (debug)."
 msgstr "Role granted (debug)."
 
-#: routes/zona.py:119
+#: routes/zona.py:120
 msgid "Scegli prima una città."
 msgstr "Pick a town first."
 
-#: routes/zona.py:121
+#: routes/zona.py:122
 msgid "Questa città non è nell'elenco."
 msgstr "This town is not in the list."
 
@@ -9880,13 +9885,11 @@ msgstr ""
 "American pool tournaments and championships: registration, brackets, "
 "standings."
 
-#: templates/base.html:197 templates/index.html:9
-#: templates/no_campionato.html:4
+#: templates/base.html:197
 msgid "Tornei Biliardo"
 msgstr "Billiard Championships"
 
-#: templates/base.html:203 templates/index.html:10
-#: templates/no_campionato.html:5
+#: templates/base.html:203
 msgid "vista pubblica"
 msgstr "public view"
 
@@ -10011,10 +10014,8 @@ msgstr "director"
 msgid "Login"
 msgstr "Login"
 
-#: templates/base.html:352
-#: templates/components/_index_registration_info.html:38
-#: templates/login.html:48 templates/no_campionato.html:24
-#: templates/register.html:38
+#: templates/base.html:352 templates/login.html:48 templates/register.html:38
+#: templates/vicino_a_te.html:37
 msgid "Registrati"
 msgstr "Register"
 
@@ -10046,7 +10047,7 @@ msgstr "Information"
 #: templates/base.html:470 templates/base.html:784
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
-#: templates/components/_dove_giochi.html:50
+#: templates/components/_dove_giochi.html:56
 #: templates/components/_history_drills_tab.html:47
 #: templates/components/_page_modal.html:17
 #: templates/components/_player_activity_feedback.html:211
@@ -10075,6 +10076,7 @@ msgid "Città:"
 msgstr "City:"
 
 #: templates/admin/venue_manager_requests.html:14 templates/base.html:536
+#: templates/components/_vicino_a_te.html:140 templates/vicino_a_te.html:194
 msgid "Sale"
 msgstr "Venues"
 
@@ -10482,10 +10484,6 @@ msgstr ""
 "This competition keeps teammates apart in the draw. Tell us who you play "
 "for, so the bracket can do it."
 
-#: templates/index.html:3
-msgid "Home - Tornei Biliardo"
-msgstr "Home - Billiard Championships"
-
 #: templates/login.html:9
 msgid "Bentornato"
 msgstr "Welcome back"
@@ -10711,22 +10709,6 @@ msgstr "Unable to validate result"
 #: templates/direttore/_scripts.html:71 templates/match_detail.html:723
 msgid "Errore durante la validazione"
 msgstr "Error during validation"
-
-#: templates/no_campionato.html:3
-msgid "Nessun Campionato Attivo"
-msgstr "No Active Championship"
-
-#: templates/no_campionato.html:17
-msgid "Non c'è ancora niente in programma"
-msgstr "Nothing is scheduled yet"
-
-#: templates/no_campionato.html:19
-msgid ""
-"Nessun campionato è in corso in questo momento. Quando un direttore ne "
-"apre uno, lo trovi qui."
-msgstr ""
-"No championship is running right now. When a director opens one, you will"
-" find it here."
 
 #: templates/onboarding.html:4
 msgid "Benvenuto!"
@@ -11064,6 +11046,145 @@ msgstr "Optional: the tournament director needs it to reach you."
 #: templates/register.html:42
 msgid "Hai già un account?"
 msgstr "Already have an account?"
+
+#: templates/vicino_a_te.html:25 templates/vicino_a_te.html:43
+#: templates/vicino_a_te.html:111
+msgid "Il pool vicino a te"
+msgstr "Pool near you"
+
+#: templates/vicino_a_te.html:28
+msgid "Sale, giocatori e gare di pool della tua zona."
+msgstr "Pool halls, players and tournaments in your area."
+
+#: templates/vicino_a_te.html:44
+msgid "Sale, giocatori e gare della tua zona"
+msgstr "Halls, players and tournaments in your area"
+
+#: templates/components/_dove_giochi.html:59 templates/vicino_a_te.html:50
+msgid "Dove giochi?"
+msgstr "Where do you play?"
+
+#: templates/components/_dove_giochi.html:49
+#: templates/components/_dove_giochi.html:91 templates/vicino_a_te.html:52
+msgid "Usa la mia posizione"
+msgstr "Use my location"
+
+#: templates/vicino_a_te.html:55
+msgid "Oppure scrivi la città"
+msgstr "Or type your town"
+
+#: templates/vicino_a_te.html:57
+msgid "La posizione serve a trovare la città più vicina. Non viene salvata."
+msgstr "Your location is only used to find the nearest town. It is not saved."
+
+#: templates/components/_dove_giochi.html:98 templates/vicino_a_te.html:64
+msgid "Dove si gioca già"
+msgstr "Where people already play"
+
+#: templates/admin/gara_challenge_classification.html:136
+#: templates/components/_dove_giochi.html:99
+#: templates/components/_tessera_gara.html:185 templates/vicino_a_te.html:64
+#: templates/vicino_a_te.html:194
+msgid "giocatori"
+msgstr "players"
+
+#: templates/vicino_a_te.html:90
+msgid "In corso adesso"
+msgstr "Happening now"
+
+#: templates/components/_vicino_a_te.html:129 templates/vicino_a_te.html:96
+#, python-format
+msgid "turno %(n)s di %(tot)s"
+msgstr "round %(n)s of %(tot)s"
+
+#: templates/components/_gara_header.html:74
+#: templates/components/_vicino_a_te.html:129 templates/vicino_a_te.html:96
+#, python-format
+msgid "turno %(n)s"
+msgstr "round %(n)s"
+
+#: templates/vicino_a_te.html:114
+#, python-format
+msgid "Cambia città: ora %(citta)s"
+msgstr "Change town: now %(citta)s"
+
+#: templates/components/_dove_giochi.html:81 templates/vicino_a_te.html:125
+#, python-format
+msgid "%(n)s km"
+msgstr "%(n)s km"
+
+#: templates/vicino_a_te.html:148
+#, python-format
+msgid "nessuna sala entro %(km)s km"
+msgstr "no hall within %(km)s km"
+
+#: templates/vicino_a_te.html:150
+msgid "si gioca"
+msgstr "people play"
+
+#: templates/vicino_a_te.html:150
+msgid "nessuno, per ora"
+msgstr "nobody, yet"
+
+#: templates/vicino_a_te.html:165
+#, python-format
+msgid "Manca una gara a %(citta)s"
+msgstr "%(citta)s needs a tournament"
+
+#: templates/vicino_a_te.html:166
+#, python-format
+msgid "Porta una gara a %(citta)s"
+msgstr "Bring a tournament to %(citta)s"
+
+#: templates/vicino_a_te.html:171
+msgid "Conosci una sala?"
+msgstr "Know a pool hall?"
+
+#: templates/vicino_a_te.html:171
+msgid "Segnalacela e la mettiamo sulla mappa"
+msgstr "Tell us and we'll put it on the map"
+
+#: templates/vicino_a_te.html:172
+msgid "Vuoi organizzare tu?"
+msgstr "Want to organise one?"
+
+#: templates/components/_unified_cards.html:196 templates/vicino_a_te.html:172
+msgid "Crea una gara"
+msgstr "Create a tournament"
+
+#: templates/vicino_a_te.html:175
+msgid "Intanto"
+msgstr "Meanwhile"
+
+#: templates/vicino_a_te.html:177
+msgid "Segna una partita"
+msgstr "Record a match"
+
+#: templates/vicino_a_te.html:177
+msgid "Con chi vuoi, in qualsiasi sala"
+msgstr "With anyone, in any hall"
+
+#: templates/vicino_a_te.html:178
+msgid "Allenati"
+msgstr "Practise"
+
+#: templates/vicino_a_te.html:178
+msgid "Esercizi con il punteggio"
+msgstr "Scored drills"
+
+#: templates/components/_tessera_campionato.html:88
+#: templates/vicino_a_te.html:185
+msgid "Prossime gare"
+msgstr "Upcoming competitions"
+
+#: templates/components/_player_dashboard_content.html:19
+#: templates/components/_sfide_in_corso.html:23 templates/vicino_a_te.html:185
+msgid "Vedi tutte"
+msgstr "View all"
+
+#: templates/vicino_a_te.html:204
+msgid "Più lontano"
+msgstr "Further away"
 
 #: templates/admin/_elimina_utente.html:19 templates/riscatto/giocatore.html:17
 msgid "Giocatore non registrato"
@@ -11630,7 +11751,8 @@ msgstr "Terminate"
 #: templates/components/_history_gare_tab.html:14
 #: templates/components/_history_gare_tab.html:50
 #: templates/components/_player_statistics.html:57
-#: templates/components/_storico_seg.html:4 templates/player/history.html:25
+#: templates/components/_storico_seg.html:4
+#: templates/components/_vicino_a_te.html:142 templates/player/history.html:25
 #: templates/public/campionato_detail.html:51
 #: templates/public/campionatos_list.html:67
 #: templates/public/garas_list.html:52
@@ -12992,12 +13114,6 @@ msgid "%(n)s tentativo"
 msgid_plural "%(n)s tentativi"
 msgstr[0] "%(n)s attempt"
 msgstr[1] "%(n)s attempts"
-
-#: templates/admin/gara_challenge_classification.html:136
-#: templates/components/_dove_giochi.html:82
-#: templates/components/_tessera_gara.html:185
-msgid "giocatori"
-msgstr "players"
 
 #: templates/admin/gara_challenge_classification.html:140
 msgid "media"
@@ -14521,7 +14637,7 @@ msgid "Nome Sala"
 msgstr "Venue Name"
 
 #: templates/admin/venue_form.html:60 templates/admin/venues_list.html:32
-#: templates/components/_dove_giochi.html:63
+#: templates/components/_dove_giochi.html:69
 #: templates/components/_player_personal_info.html:24
 #: templates/player/profile_edit.html:63 templates/player/venue_detail.html:58
 msgid "Città"
@@ -15041,6 +15157,7 @@ msgstr "How to do it"
 #: templates/challenge/_challenge_detail.html:71
 #: templates/components/_gara_matches.html:68
 #: templates/components/_gara_matches.html:102
+#: templates/components/_vicino_a_te.html:141
 #: templates/public/campionato_detail.html:86
 #: templates/public/vetrina_campionato.html:143
 msgid "Giocatori"
@@ -18425,83 +18542,85 @@ msgstr ""
 "bracket.Each group qualifies four players: two unbeaten and two from the "
 "losers' bracket."
 
-#: templates/components/_dove_giochi.html:23
-#: templates/components/_dove_giochi.html:37
+#: templates/components/_dove_giochi.html:26
+#: templates/components/_dove_giochi.html:41
 msgid "1 sala"
 msgstr "1 venue"
 
-#: templates/components/_dove_giochi.html:23
-#: templates/components/_dove_giochi.html:38
+#: templates/components/_dove_giochi.html:26
+#: templates/components/_dove_giochi.html:42
 #, python-brace-format
 msgid "{n} sale"
 msgstr "{n} venues"
 
-#: templates/components/_dove_giochi.html:39
+#: templates/components/_dove_giochi.html:27
+#: templates/components/_dove_giochi.html:44
+msgid "1 gara in programma"
+msgstr "1 upcoming tournament"
+
+#: templates/components/_dove_giochi.html:27
+#: templates/components/_dove_giochi.html:45
+#, python-brace-format
+msgid "{n} gare in programma"
+msgstr "{n} upcoming tournaments"
+
+#: templates/components/_dove_giochi.html:43
 #, python-brace-format
 msgid "{n} giocatori"
 msgstr "{n} players"
 
-#: templates/components/_dove_giochi.html:40
-#: templates/components/_dove_giochi.html:58
+#: templates/components/_dove_giochi.html:46
+#: templates/components/_dove_giochi.html:64
 msgid "Scrivi la città: funziona allo stesso modo."
 msgstr "Type the town: it works just the same."
 
-#: templates/components/_dove_giochi.html:41
+#: templates/components/_dove_giochi.html:47
 msgid ""
 "Non troviamo una città italiana vicino a te. Scrivila: funziona allo "
 "stesso modo."
 msgstr "We can't find an Italian town near you. Type it: it works just the same."
 
-#: templates/components/_dove_giochi.html:42
+#: templates/components/_dove_giochi.html:48
 msgid "Cerco la tua posizione…"
 msgstr "Finding your location…"
 
-#: templates/components/_dove_giochi.html:43
-#: templates/components/_dove_giochi.html:74
-msgid "Usa la mia posizione"
-msgstr "Use my location"
-
-#: templates/components/_dove_giochi.html:44
+#: templates/components/_dove_giochi.html:50
 msgid "La ricerca non ha risposto. Riprova fra poco."
 msgstr "The search didn't answer. Try again shortly."
 
-#: templates/components/_dove_giochi.html:45
+#: templates/components/_dove_giochi.html:51
 msgid "Non siamo riusciti a salvare la zona. Riprova fra poco."
 msgstr "We couldn't save your area. Try again shortly."
 
-#: templates/components/_dove_giochi.html:53
-msgid "Dove giochi?"
-msgstr "Where do you play?"
-
-#: templates/components/_dove_giochi.html:57
+#: templates/components/_dove_giochi.html:63
 msgid "Posizione non disponibile"
 msgstr "Location not available"
 
-#: templates/components/_dove_giochi.html:66
+#: templates/components/_dove_giochi.html:72
 msgid "Scrivi la città"
 msgstr "Type the town"
 
-#: templates/components/_dove_giochi.html:70
+#: templates/components/_dove_giochi.html:78
+msgid "Raggio"
+msgstr "Radius"
+
+#: templates/components/_dove_giochi.html:87
 msgid "Nessuna città con questo nome. Prova con il comune più vicino."
 msgstr "No town with this name. Try the nearest municipality."
 
-#: templates/components/_dove_giochi.html:76
+#: templates/components/_dove_giochi.html:93
 msgid "La posizione serve solo a trovare la città più vicina. Non viene salvata."
 msgstr "Your location is only used to find the nearest town. It is not saved."
 
-#: templates/components/_dove_giochi.html:81
-msgid "Dove si gioca già"
-msgstr "Where people already play"
-
-#: templates/components/_dove_giochi.html:107
+#: templates/components/_dove_giochi.html:124
 msgid "La tua città"
 msgstr "Your city"
 
-#: templates/components/_dove_giochi.html:115
+#: templates/components/_dove_giochi.html:132
 msgid "Scegli la città"
 msgstr "Choose the town"
 
-#: templates/components/_dove_giochi.html:121
+#: templates/components/_dove_giochi.html:138
 msgid ""
 "Questa città l'avevi scritta a mano: sceglila dall'elenco per trovare "
 "sale e gare vicine."
@@ -18753,11 +18872,6 @@ msgstr "Back to the championship"
 #: templates/components/_tessera_playoff.html:52
 msgid "Di prova"
 msgstr "Trial"
-
-#: templates/components/_gara_header.html:74
-#, python-format
-msgid "turno %(n)s"
-msgstr "round %(n)s"
 
 #: templates/components/_gara_header.html:88
 #, python-format
@@ -19222,6 +19336,8 @@ msgstr "You can see results and standings, but you cannot take part."
 #: templates/components/_tessera_gara.html:75
 #: templates/components/_tessera_gara.html:382
 #: templates/components/_unified_cards.html:143
+#: templates/components/_vicino_a_te.html:59
+#: templates/components/_vicino_a_te.html:97
 #: templates/public/vetrina_gara.html:166
 msgid "Iscriviti"
 msgstr "Register"
@@ -19546,36 +19662,6 @@ msgstr "of"
 msgid "risultati"
 msgstr "results"
 
-#: templates/components/_index_registration_info.html:9
-msgid "Come si partecipa"
-msgstr "How to take part"
-
-#: templates/components/_index_registration_info.html:10
-msgid "Iscriviti, gioca, scala la classifica"
-msgstr "Sign up, play, climb the standings"
-
-#: templates/components/_index_registration_info.html:17
-msgid "Hai già un account? Entra. Altrimenti registrati, è gratis."
-msgstr "Already have an account? Sign in. Otherwise register, it is free."
-
-#: templates/components/_index_registration_info.html:23
-msgid "Iscriviti a una gara"
-msgstr "Sign up for a tournament"
-
-#: templates/components/_index_registration_info.html:24
-msgid "Scegli fra le gare con iscrizioni aperte."
-msgstr "Choose from the tournaments with open entries."
-
-#: templates/components/_index_registration_info.html:30
-#: templates/components/_match_card.html:239
-#: templates/components/_sfide_in_corso.html:78
-msgid "Gioca"
-msgstr "Play"
-
-#: templates/components/_index_registration_info.html:31
-msgid "Segna i triangoli dal telefono, la classifica si aggiorna da sola."
-msgstr "Score the racks from your phone, the standings update on their own."
-
 #: templates/components/_listino.html:28
 msgid "Categoria, es. Serie A"
 msgstr "Category, e.g. Serie A"
@@ -19894,6 +19980,11 @@ msgstr "Enter the result"
 #: templates/components/_match_card.html:216
 msgid "Valida"
 msgstr "Validate"
+
+#: templates/components/_match_card.html:239
+#: templates/components/_sfide_in_corso.html:78
+msgid "Gioca"
+msgstr "Play"
 
 #: templates/components/_match_challenge_input.html:42
 #: templates/direttore/_esercizi_turni.html:51
@@ -20596,11 +20687,6 @@ msgstr "Done"
 #: templates/components/_player_dashboard_content.html:17
 msgid "Proposte aperte"
 msgstr "Open proposals"
-
-#: templates/components/_player_dashboard_content.html:19
-#: templates/components/_sfide_in_corso.html:23
-msgid "Vedi tutte"
-msgstr "View all"
 
 #: templates/components/_player_dashboard_content.html:41
 msgid "Esatto numero"
@@ -22043,10 +22129,6 @@ msgstr "The final standings are not available."
 msgid "La classifica comincia con la prima gara giocata."
 msgstr "The standings begin with the first competition played."
 
-#: templates/components/_tessera_campionato.html:88
-msgid "Prossime gare"
-msgstr "Upcoming competitions"
-
 #: templates/components/_tessera_campionato.html:103
 msgid "Le iscrizioni chiudono il"
 msgstr "Registrations close on"
@@ -22487,10 +22569,6 @@ msgstr "No championships or competitions to show yet."
 msgid "Crea un campionato"
 msgstr "Create a championship"
 
-#: templates/components/_unified_cards.html:196
-msgid "Crea una gara"
-msgstr "Create a tournament"
-
 #: templates/components/_unified_dashboard_header.html:26
 msgid "Crea sfida"
 msgstr "Create Match"
@@ -22797,6 +22875,54 @@ msgstr "Outcome"
 #: templates/components/_user_recent_matches_table.html:95
 msgid "Nessuna partita giocata"
 msgstr "No matches played"
+
+#: templates/components/_vicino_a_te.html:28
+#, python-format
+msgid "%(num)s tavolo"
+msgid_plural "%(num)s tavoli"
+msgstr[0] "%(num)s table"
+msgstr[1] "%(num)s tables"
+
+#: templates/components/_vicino_a_te.html:34
+msgid "Giochi qui?"
+msgstr "Play here?"
+
+#: templates/components/_vicino_a_te.html:55
+#: templates/components/_vicino_a_te.html:94
+#, python-format
+msgid "%(num)s posto libero"
+msgid_plural "%(num)s posti liberi"
+msgstr[0] "%(num)s spot left"
+msgstr[1] "%(num)s spots left"
+
+#: templates/components/_vicino_a_te.html:74
+msgid "A sei richieste avvisiamo i direttori di gara della zona"
+msgstr "At six requests we notify the tournament directors in the area"
+
+#: templates/components/_vicino_a_te.html:75
+msgid "Vorrei una gara qui"
+msgstr "I want a tournament here"
+
+#: templates/components/_vicino_a_te.html:93
+#, python-format
+msgid "%(num)s iscritto"
+msgid_plural "%(num)s iscritti"
+msgstr[0] "%(num)s registered"
+msgstr[1] "%(num)s registered"
+
+#: templates/components/_vicino_a_te.html:118
+#, python-format
+msgid "%(a)s a %(b)s"
+msgstr "%(a)s to %(b)s"
+
+#: templates/components/_vicino_a_te.html:132
+msgid "Guarda la gara"
+msgstr "Watch the tournament"
+
+#: templates/components/_vicino_a_te.html:149
+#, python-format
+msgid "Mappa di %(citta)s: %(n)s sale entro %(km)s km"
+msgstr "Map of %(citta)s: %(n)s halls within %(km)s km"
 
 #: templates/components/_vista_certificazione.html:24
 msgid "Quali partite contano nei numeri"

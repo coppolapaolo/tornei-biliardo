@@ -2,8 +2,11 @@
 
     Tavole Posizione2 e Posizione3 del progetto «accoglienza». Due macro:
 
-    * `foglio_dove_giochi(citta_vive, modo, next)` — il foglio. Si include
-      una volta sola per pagina (ha un id). `modo`:
+    * `foglio_dove_giochi(citta_vive, modo, next, raggi, raggio)` — il
+      foglio. Si include una volta sola per pagina (ha un id). Con `raggi`
+      (i raggi fra cui scegliere, ADR-088) il foglio mostra le tre pastiglie
+      30/50/100 km e manda il raggio scelto insieme alla città; `raggio` è
+      quello già in uso. `modo`:
         - "zona": la città scelta diventa la zona di chi guarda (POST /zona),
           poi si torna a `next` o si ricarica la pagina. È il modo della home
           pubblica;
@@ -17,15 +20,16 @@
     `citta_vive` è la forma di `ZonaService.citta_dove_si_gioca()`.
     JavaScript: `static/js/dove_giochi.js`, da caricare nella pagina. -#}
 
-{#- Il sottotitolo di una città: regione (se richiesta) e sale. Niente
-    `set _` qui: fuori da un ciclo quel nome è `gettext`. -#}
-{% macro _sotto_citta(c, con_regione=True) -%}
+{#- Il sottotitolo di una città: regione (se richiesta), sale e gare in
+    programma. Niente `set _` qui: fuori da un ciclo quel nome è `gettext`. -#}
+{% macro sotto_citta(c, con_regione=True) -%}
   {%- set sale = _("1 sala") if c.sale == 1 else (_("{n} sale").replace("{n}", c.sale|string) if c.sale else "") -%}
+  {%- set gare = _("1 gara in programma") if c.gare == 1 else (_("{n} gare in programma").replace("{n}", c.gare|string) if c.gare else "") -%}
   {%- set regione = c.regione if con_regione else "" -%}
-  {{ [regione, sale]|select|join(" · ") }}
+  {{ [regione, sale, gare]|select|join(" · ") }}
 {%- endmacro %}
 
-{% macro foglio_dove_giochi(citta_vive=[], modo="zona", next=None) %}
+{% macro foglio_dove_giochi(citta_vive=[], modo="zona", next=None, raggi=None, raggio=None) %}
 <div class="modal fade c7-dove" id="doveGiochi" tabindex="-1"
      aria-labelledby="doveGiochiTitolo" aria-hidden="true"
      data-dove-giochi data-modo="{{ modo }}"
@@ -37,6 +41,8 @@
         "sala": _("1 sala"),
         "sale": _("{n} sale"),
         "giocatori": _("{n} giocatori"),
+        "gara": _("1 gara in programma"),
+        "gare": _("{n} gare in programma"),
         "avviso": _("Scrivi la città: funziona allo stesso modo."),
         "lontano": _("Non troviamo una città italiana vicino a te. Scrivila: funziona allo stesso modo."),
         "cerco": _("Cerco la tua posizione…"),
@@ -66,6 +72,17 @@
                  placeholder="{{ _('Scrivi la città') }}">
         </label>
 
+        {% if raggi %}
+        {#- Il raggio viaggia con la città scelta. Senza JavaScript il foglio
+            non si apre, e i raggi restano le pastiglie della pagina. -#}
+        <div class="c7-dove__raggi" role="group" aria-label="{{ _('Raggio') }}">
+          {% for km in raggi %}
+          <button type="button" class="c7-pill{% if km == (raggio or raggi[0]) %} is-active{% endif %}"
+                  data-raggio="{{ km }}" aria-pressed="{{ 'true' if km == (raggio or raggi[0]) else 'false' }}">{{ _("%(n)s km", n=km) }}</button>
+          {% endfor %}
+        </div>
+        {% endif %}
+
         <div class="c7-rows" data-risultati hidden></div>
         <p class="c7-dove__vuoto" data-nessuno hidden>{{ _("Nessuna città con questo nome. Prova con il comune più vicino.") }}</p>
 
@@ -86,7 +103,7 @@
             <button type="button" class="c7-rows__row c7-rows__row--btn" data-citta='{{ c|tojson }}'>
               <span class="c7-rows__main">
                 <span class="c7-rows__title d-block">{{ c.nome }}</span>
-                {% set sotto = _sotto_citta(c, con_regione=False) %}
+                {% set sotto = sotto_citta(c, con_regione=False) %}
                 {% if sotto|trim %}<span class="c7-rows__sub d-block">{{ sotto }}</span>{% endif %}
               </span>
               {% if c.giocatori %}<span class="c7-dove__conto">{{ c.giocatori }}</span>{% endif %}

@@ -282,10 +282,13 @@ class ZonaService:
     def statistiche_citta(
         solo: Optional[List[Citta]] = None,
     ) -> Dict[int, Dict[str, int]]:
-        """Per città: quanti giocatori ci dicono di giocare e quante sale ci sono.
+        """Per città: quanti giocatori ci dicono di giocare, quante sale e quante
+        gare in programma ci sono.
 
         I giocatori sono quelli con quella città nel profilo, anche scritta a
-        mano (si ritrova per nome). Le sale sono quelle attive con quella città.
+        mano (si ritrova per nome). Le sale sono quelle attive con quella città;
+        le gare in programma sono quelle la cui sala sta in quella città
+        (`models.location.vicino.gare_in_programma_per_citta`).
 
         Con ``solo`` si contano soltanto quelle città: è il caso della ricerca,
         che chiama a ogni lettera e non deve leggere tutti gli utenti. I conti
@@ -303,7 +306,7 @@ class ZonaService:
         def aggiungi(cid: Optional[int], campo: str, quanti: int) -> None:
             if cid is None or (ammessi is not None and cid not in ammessi):
                 return
-            voce = conti.setdefault(cid, {"giocatori": 0, "sale": 0})
+            voce = conti.setdefault(cid, {"giocatori": 0, "sale": 0, "gare": 0})
             voce[campo] += quanti
 
         veri = User.is_placeholder.is_(False)
@@ -327,11 +330,15 @@ class ZonaService:
             .group_by(BilliardHall.city)
             .all()
         )
+        from models.location.vicino import gare_in_programma_per_citta
+
+        gare = gare_in_programma_per_citta()
         if solo is not None:
             nomi = {c.chiave for c in solo}
         else:
             nomi = {normalizza_nome_citta(n) for n, _ in a_mano}
             nomi |= {normalizza_nome_citta(n) for n, _ in sale}
+            nomi |= set(gare)
         nomi.discard("")
         per_chiave: Dict[str, int] = {}
         if nomi:
@@ -349,6 +356,8 @@ class ZonaService:
             aggiungi(per_chiave.get(normalizza_nome_citta(nome)), "giocatori", quanti)
         for nome, quanti in sale:
             aggiungi(per_chiave.get(normalizza_nome_citta(nome)), "sale", quanti)
+        for chiave, quante in gare.items():
+            aggiungi(per_chiave.get(chiave), "gare", quante)
         return conti
 
     @staticmethod
@@ -367,7 +376,9 @@ class ZonaService:
         vive = {
             cid: c
             for cid, c in conti.items()
-            if c["sale"] > 0 or c["giocatori"] >= MINIMO_GIOCATORI_MOSTRATI
+            if c["sale"] > 0
+            or c["gare"] > 0
+            or c["giocatori"] >= MINIMO_GIOCATORI_MOSTRATI
         }
         if not vive:
             return []
@@ -376,6 +387,7 @@ class ZonaService:
             key=lambda c: (
                 -(ZonaService.giocatori_da_mostrare(vive[c.id]["giocatori"]) or 0),
                 -vive[c.id]["sale"],
+                -vive[c.id]["gare"],
                 c.nome,
             )
         )
@@ -383,6 +395,7 @@ class ZonaService:
             c.come_dict(
                 sale=vive[c.id]["sale"],
                 giocatori=ZonaService.giocatori_da_mostrare(vive[c.id]["giocatori"]),
+                gare=vive[c.id]["gare"],
             )
             for c in elenco[:limite]
         ]

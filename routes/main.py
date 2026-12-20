@@ -19,19 +19,60 @@ main_bp = Blueprint("main", __name__)
 
 @main_bp.route("/")
 def index():
-    """Homepage pubblica; se autenticato → dashboard utente"""
+    """La home pubblica «vicino a te» (ADR-092); chi è entrato va alla dashboard.
+
+    Chi è autenticato non vede mai questa pagina: il rimando avviene prima di
+    leggere qualunque dato, ed è lo stesso di sempre.
+
+    Per chi non è entrato la pagina dipende dalla zona (ADR-088): senza zona
+    chiede dove gioca; con la zona mostra sale, giocatori e gare entro il
+    raggio, nel caso che i dati decidono (`VistaZona.caso`).
+    """
     if current_user.is_authenticated:
         return redirect(url_for("dashboard.dashboard"))
 
-    from models.dashboard.dashboard_service import DashboardService
+    from models.location.vicino import VicinoATeService, punti_della_mappa
+    from models.location.zona import RAGGI_KM, ZonaService
+    from routes.zona import zona_corrente
+    from utils.mappa import URL_COPYRIGHT, URL_TESSERE, ZOOM_MASSIMO
 
-    # La home dell'ospite è la sua dashboard: stessi elenchi, stesse tessere
-    # (regola 1 del 2026-09-10), senza nessun fatto suo.
-    vm = DashboardService.for_guest()
-    if not vm.ha_qualcosa_da_mostrare:
-        return render_template("no_campionato.html")
-
-    return render_template("index.html", vm=vm)
+    zona = zona_corrente()
+    vista = VicinoATeService.vista(zona) if zona is not None else None
+    contesto = {
+        "vista": vista,
+        "raggi": RAGGI_KM,
+        "citta_vive": ZonaService.citta_dove_si_gioca(),
+    }
+    if vista is None:
+        contesto["in_corso"] = VicinoATeService.gare_in_corso()
+    else:
+        punti = punti_della_mappa(vista)
+        contesto["punti"] = punti
+        # Ciò che la mappa vera legge: niente che riguardi una persona, solo
+        # il centro della città, il raggio e le sale (`punti_della_mappa`).
+        centro = vista.zona.centro
+        contesto["dati_mappa"] = {
+            "centro": [centro[0], centro[1]] if centro else None,
+            "raggio_km": vista.zona.raggio_km,
+            "tessere": URL_TESSERE,
+            "zoom_massimo": ZOOM_MASSIMO,
+            "copyright": URL_COPYRIGHT,
+            "punti": [
+                {
+                    k: p[k]
+                    for k in (
+                        "lat",
+                        "lng",
+                        "nome",
+                        "si_gioca",
+                        "giocatori",
+                        "etichetta",
+                    )
+                }
+                for p in punti
+            ],
+        }
+    return render_template("vicino_a_te.html", **contesto)
 
 
 @main_bp.route("/privacy")
