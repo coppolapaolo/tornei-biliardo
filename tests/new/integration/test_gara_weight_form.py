@@ -306,20 +306,31 @@ class TestLEsercizioDellaXNelleSchermate:
         assert dati["success"] is True
         assert esercizio.id in [c["id"] for c in dati["challenges"]]
 
-    def test_un_giocatore_non_puo_leggere_l_elenco(self, client, db_session):
+    def test_chi_non_puo_organizzare_non_legge_l_elenco(self, client, db_session):
+        """L'elenco serve al modulo di creazione, e lo legge chi lo può aprire.
+
+        Fino al 2026-12-20 il test diceva «un giocatore non può»: dall'ADR-089
+        un giocatore con l'onboarding finito organizza la sua gara, e senza
+        l'elenco il pulsante «Ricarica» del modulo gli risponderebbe 403. Chi
+        l'onboarding non l'ha finito non organizza, e l'elenco non lo legge.
+        """
         from models.user.role_enum import UserRole
 
-        giocatore = User(
-            username=f"pl_{uuid.uuid4().hex[:8]}",
-            email=f"pl_{uuid.uuid4().hex[:8]}@test.com",
-            role=UserRole.PLAYER.value,
-            onboarding_completed=True,
-        )
-        giocatore.set_password("director123")
-        db_session.add(giocatore)
-        db_session.commit()
-        _login(client, giocatore)
+        def giocatore(onboarding: bool) -> User:
+            utente = User(
+                username=f"pl_{uuid.uuid4().hex[:8]}",
+                email=f"pl_{uuid.uuid4().hex[:8]}@test.com",
+                role=UserRole.PLAYER.value,
+                onboarding_completed=onboarding,
+            )
+            utente.set_password("director123")
+            db_session.add(utente)
+            db_session.commit()
+            return utente
 
-        risposta = client.get("/admin/gara/challenges/per-la-x")
+        nuovo = client.application.test_client()
+        _login(nuovo, giocatore(onboarding=False))
+        assert nuovo.get("/admin/gara/challenges/per-la-x").status_code != 200
 
-        assert risposta.status_code != 200
+        _login(client, giocatore(onboarding=True))
+        assert client.get("/admin/gara/challenges/per-la-x").status_code == 200

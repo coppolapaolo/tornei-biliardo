@@ -102,6 +102,7 @@ Crea un ADR quando:
 | ADR-086 | [Chi si registra riscatta il proprio giocatore non registrato](ADR-086-riscatto-dei-giocatori-non-registrati.md) | Accepted | 2026-10-17 |
 | ADR-087 | [L'immagine di un drill è un diagramma, e un diagramma non si taglia](ADR-087-drill-diagram-is-never-cropped.md) | Accepted | 2026-08-16 |
 | ADR-088 | [La zona è una città più un raggio, con l'elenco delle città offline](ADR-088-zona-citta-piu-raggio.md) | Accepted | 2026-12-20 |
+| ADR-089 | [Chiunque organizza una gara singola: il ruolo si prende da sé, la prima gara fa da freno](ADR-089-chiunque-organizza-una-gara.md) | Accepted | 2026-12-20 |
 | ADR-090 | [Il modulo della gara singola: Semplice o Completa](ADR-090-modulo-semplice-o-completo.md) | Accepted | 2026-12-20 |
 | ADR-091 | [Il giudizio dopo la gara](ADR-091-giudizio-dopo-la-gara.md) | Accepted | 2026-12-20 |
 | ADR-092 | [La home pubblica è «vicino a te», con una mappa ferma di OpenStreetMap](ADR-092-home-pubblica-vicino-a-te-con-mappa-osm.md) | Proposed | 2026-12-20 |

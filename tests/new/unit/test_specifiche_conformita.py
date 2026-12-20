@@ -5059,3 +5059,46 @@ class TestGiudizioDopoLaGara:
         inizio = datetime(2026, 12, 10, 21, 0)
         assert not gara_non_disputata(gara, inizio + timedelta(hours=24))
         assert gara_non_disputata(gara, inizio + timedelta(hours=24, minutes=1))
+
+
+class TestChiOrganizzaUnaGara:
+    """SPECIFICHE.md, «Gare» → «Chi organizza una gara» (ADR-089, 2026-12-20).
+
+    «Chi non ha ancora portato a termine una gara è alla prima gara. Finché lo
+    è: […] può avere aperta una sola gara singola alla volta […] la gara si
+    gioca solo da 3 iscritti in su.» Era 4 fino al 2026-12-20.
+    """
+
+    def test_la_prima_gara_si_gioca_da_tre_iscritti(self):
+        """«la gara si gioca solo da 3 iscritti in su»."""
+        from models.organizzatore.prima_gara import MINIMO_ISCRITTI_PRIMA_GARA
+
+        assert MINIMO_ISCRITTI_PRIMA_GARA == 3
+
+    def test_alla_prima_gara_una_gara_aperta_alla_volta(self):
+        """«può avere aperta una sola gara singola alla volta»."""
+        from models.organizzatore.prima_gara import GARE_APERTE_ALLA_PRIMA_GARA
+
+        assert GARE_APERTE_ALLA_PRIMA_GARA == 1
+
+    def test_il_non_registrato_non_fa_numero(self):
+        """«Nei 3 iscritti contano solo gli account veri» (da confermare)."""
+        from models.organizzatore.prima_gara import conta_per_la_prima_gara
+        from models.user.models import User
+
+        assert conta_per_la_prima_gara(User(username="vero", is_placeholder=False))
+        assert not conta_per_la_prima_gara(User(username="nonreg", is_placeholder=True))
+
+    def test_la_prova_non_e_mai_una_prima_gara(self, db_session):
+        """«Le gare di prova (ADR-058) non contano in nessuno di questi conti»."""
+        from models.organizzatore.prima_gara import e_prima_gara
+
+        gara = Gara(
+            number=1,
+            name=f"Prova {uuid.uuid4().hex[:6]}",
+            date=date.today(),
+            discipline=Discipline.NINE_BALL.value,
+            distance=3,
+            is_prova=True,
+        )
+        assert not e_prima_gara(gara)

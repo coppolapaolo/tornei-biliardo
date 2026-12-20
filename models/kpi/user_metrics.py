@@ -18,7 +18,6 @@ from models.base import db
 from models.match.models import Match
 from models.competition.models import Inscription, Gara
 from models.status_enum import MatchStatus
-from models.user.models import DirectorAssignment
 
 
 class UserMetricService:
@@ -146,13 +145,16 @@ class UserMetricService:
     def _get_tournaments_organized(
         user_id: int, context: Optional[Dict[str, Any]] = None
     ) -> int:
-        """Count tournaments organized or co-organized."""
-        # Check DirectorAssignment
-        assignments = DirectorAssignment.query.filter_by(
-            user_id=user_id, entity_type="gara"
-        ).count()
-        # Admin implies all? No, metric should be specific action.
-        return assignments
+        """Gare organizzate o co-organizzate: vere, non annullate né cancellate.
+
+        Una sola definizione, in `models/organizzatore/prima_gara.py` (ADR-089):
+        fino al 2026-12-20 qui si contavano solo le assegnazioni sulla gara, e
+        la gara singola creata da sé, che porta solo `director_id`, non
+        contava mai.
+        """
+        from models.organizzatore.prima_gara import gare_organizzate
+
+        return gare_organizzate(user_id)
 
     @staticmethod
     def _get_campionati_played(

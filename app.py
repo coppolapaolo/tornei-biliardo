@@ -500,8 +500,13 @@ def create_app(config_name=None, *, da_script: bool = False):
         from models.dashboard.comandi import ComandoDirezione
         from models.competition.models import WithdrawPolicy
 
+        from models.organizzatore.prima_gara import MINIMO_ISCRITTI_PRIMA_GARA
+
         return {
             "GaraStatus": GaraStatus,
+            # Da quanti iscritti si gioca la prima gara di chi organizza
+            # (ADR-089): i testi lo leggono da qui, non lo riscrivono.
+            "MINIMO_ISCRITTI_PRIMA_GARA": MINIMO_ISCRITTI_PRIMA_GARA,
             "ClaimRequestStatus": ClaimRequestStatus,
             # Il comando che una gara aspetta dal suo direttore. Non sta in
             # colonna e vive solo dentro una richiesta: e' qui per la stessa

@@ -3,25 +3,46 @@ section: account
 kind: tutorial
 audience: [giocatore]
 minutes: 3
-summary: "Come chiedere di poter organizzare gare, come chiedere di curare la scheda di una sala, e cosa cambia una volta ottenuto."
+summary: "Come si diventa direttore di gara organizzando la prima gara, come chiedere di curare la scheda di una sala, e cosa cambia una volta ottenuto."
 screens: [player.profile, player.my_venue_requests, admin.venue.venue_detail]
 related: [chi_fa_cosa, creare_una_gara]
 
 blocks:
   - type: text
     text: >-
-      Ogni account nasce **giocatore**. Ci sono due ruoli in più che si possono
-      chiedere, e si chiedono entrambi dal profilo: si aggiungono a quello che
-      già fai, non lo sostituiscono.
+      Ogni account nasce **giocatore**. Ci sono due ruoli in più: direttore di
+      gara, che si prende da soli organizzando una gara, e gestore di sala, che
+      si chiede. Si aggiungono a quello che già fai, non lo sostituiscono.
 
   - type: heading
     id: direttore
-    title: "Chiedere di diventare direttore di gara"
+    title: "Diventare direttore di gara"
 
   - type: text
     text: >-
-      Serve se vuoi **organizzare** gare e campionati: aprire le iscrizioni,
-      avviare i turni, correggere i risultati. Continui a giocare come prima.
+      Serve se vuoi **organizzare**: aprire le iscrizioni, avviare i turni,
+      correggere i risultati. Continui a giocare come prima. Per una **gara
+      singola** non devi chiedere niente a nessuno: dalla tua home tocca
+      **«Organizza una gara»**, compila il modulo e, appena la gara è creata,
+      sei il suo direttore di gara.
+
+  - type: note
+    tone: info
+    title: "La tua prima gara"
+    text: >-
+      Finché non hai portato a termine una gara sei «alla prima gara»: la tua
+      gara mostra l'etichetta **PRIMA GARA** accanto al tuo nome, ne puoi avere
+      aperta **una alla volta**, e si gioca solo con almeno **3 iscritti**
+      registrati (o col minimo della gara, se è più alto). Conclusa la prima,
+      questi limiti spariscono. Le gare di prova non contano, non hanno limiti
+      e non ti fanno direttore.
+
+  - type: text
+    text: >-
+      Il **campionato** ha regole sue: se il ruolo l'hai preso organizzando,
+      lo crei dopo **tre gare organizzate** (quelle annullate e le prove non
+      contano). Il pulsante **Nuovo Campionato** compare nella tua home
+      quando ci sei.
 
   - type: steps
     items:
@@ -104,7 +125,8 @@ blocks:
     tone: tip
     title: "Prima serata? Fai una prova"
     text: >-
-      Appena hai il ruolo, crea una **competizione di prova**: la vedi solo tu,
+      Prima della gara vera crea una **competizione di prova**: non serve il
+      ruolo, e non te lo dà — resti giocatore finché non crei una gara vera. La vedi solo tu,
       la riempi di giocatori fittizi e la conduci fino in fondo con i risultati
       simulati, con i suggerimenti accesi su ogni schermata. Quando hai finito
       la elimini. Vedi [Fare una prova](/aiuto/organizzare/fare_una_prova).

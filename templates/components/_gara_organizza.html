@@ -1,0 +1,29 @@
+{# templates/components/_gara_organizza.html — Design System 7c
+
+   «Organizza»: chi ha creato la gara singola, quante partite ha giocato e,
+   se è alla prima gara, la pastiglia «PRIMA GARA» (ADR-089, tavola
+   `accoglienza/Gara2`); il voto dei giocatori quando si vede (ADR-091), con
+   la stessa bilia del profilo. Riceve `organizza` (dict con `user`,
+   `partite`, `prima_gara`, `voto`) o None: quando compare lo decide la route. Nessun `id` né script: si include su mobile e
+   desktop. #}
+{% if organizza %}
+<section class="c7-stack" style="gap:10px" data-gara-organizza>
+  <div class="c7-label">{{ _('Organizza') }}</div>
+  <div class="c7-card c7-organizza">
+    <span class="c7-avatar c7-avatar--lg" aria-hidden="true">{{ organizza.user.username[:2]|upper }}</span>
+    <div class="c7-organizza__chi">
+      <div class="c7-organizza__nome">{{ organizza.user.username }}</div>
+      {# None quando le statistiche di chi organizza sono private per chi legge. #}
+      {% if organizza.partite is not none %}
+      <div class="c7-organizza__meta">{{ ngettext('%(num)d partita giocata', '%(num)d partite giocate', organizza.partite) }}</div>
+      {% endif %}
+      {% if organizza.voto %}
+      <div class="c7-organizza__meta" data-voto-organizzatore><span class="c7-ballmark" aria-hidden="true"></span>&nbsp;{{ ("%.1f"|format(organizza.voto.media))|replace(".", _(",")) }} · {{ ngettext("su %(num)s giudizio", "su %(num)s giudizi", organizza.voto.giudizi) }}</div>
+      {% endif %}
+    </div>
+    {% if organizza.prima_gara %}
+    <span class="c7-state c7-state--muted c7-primagara-etichetta">{{ _('Prima gara') }}</span>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

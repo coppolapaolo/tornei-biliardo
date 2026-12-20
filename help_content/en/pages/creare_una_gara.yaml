@@ -60,8 +60,15 @@ blocks:
 
   - type: steps
     items:
-      - title: "From your home, tap «New Competition»"
-        text: "The button only appears if you are a competition director."
+      - title: "From your home, tap «New Competition» or «Organize a competition»"
+        text: >-
+          If you are already a competition director the button is **«New
+          Competition»**, at the top. If you are a player your home has the
+          **«Organize a competition»** panel: there is no role to ask for, you
+          become competition director by creating the competition. On your
+          first competition you can have one open at a time, and it is played
+          with at least 3 registered players. A trial competition, instead, does
+          not make you a director.
         shot: dashboard-direttore
       - title: "Give the competition a name"
         text: >-

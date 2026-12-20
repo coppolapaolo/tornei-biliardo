@@ -67,11 +67,21 @@
   <i class="fas fa-chevron-right" aria-hidden="true"></i>
 </a>
 {% endif %}
+{# Chiunque organizza (ADR-089): la prima gara di chi organizza ha in cima il
+   blocco scuro col conto verso gli iscritti che servono, e porta il pulsante
+   d'iscrizione: il box dell'ospite allora non lo ripete. Il blocco sta dentro
+   la pila `#garaViews`, primo figlio e senza `data-c7-tab`: così prende lo
+   spazio della pila come le altre sezioni e resta visibile in ogni vista. #}
+{% set iscrizione_nel_blocco = requisito_avvio and requisito_avvio.prima_gara %}
 
 {% include "components/_gara_view_tabs.html" %}
 
 <div class="c7-stack c7-sections" id="garaViews" data-gara-id="{{ gara.id }}"
   {% if gara_views %}data-c7-view="{{ gara_view_active }}"{% endif %}>
+
+{% if iscrizione_nel_blocco %}
+{% include "components/_prima_gara_blocco.html" %}
+{% endif %}
 
 {# Scorciatoia alla propria partita: prima cosa della vista Turni. Su desktop
    la tabella delle partite e' tutta in pagina e non serve.
@@ -89,8 +99,12 @@
    (`c7-tabflat`): le sezioni diventano figlie della pila di pagina, cosi' il
    filtro delle viste non lascia colonne vuote col loro gap. #}
 <div class="c7-cols c7-tabflat">
-  {# Info gara: solo desktop, su mobile e' nella vista Iscritti #}
-  <div class="d-none d-lg-block c7-stack">
+  {# Info gara: solo desktop, su mobile e' nella vista Iscritti. Con la card
+     «Organizza» la colonna e' `d-lg-flex`: `d-lg-block`, con `!important`,
+     spegne la pila e la card restava attaccata alle informazioni. Senza card
+     resta `d-lg-block` com'era, e la pagina delle gare di oggi non cambia. #}
+  <div class="d-none {{ 'd-lg-flex' if organizza else 'd-lg-block' }} c7-stack">
+    {% include "components/_gara_organizza.html" %}
     {% include "components/_gara_info.html" %}
     {% include "components/_gara_challenges_display.html" %}
   </div>
@@ -207,6 +221,7 @@
 
 {# === MOBILE: iscritti e informazioni, nella loro linguetta === #}
 <div class="d-lg-none c7-stack" data-c7-tab="iscritti">
+  {% include "components/_gara_organizza.html" %}
   {% if gara.status != GaraStatus.SETUP.value %}
   {% include "components/_gara_inscriptions.html" %}
   {% endif %}

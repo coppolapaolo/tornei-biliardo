@@ -1,0 +1,15 @@
+{# templates/components/_prima_gara_aperta.html — Design System 7c
+
+   Il limite «una gara alla volta» di chi è alla prima gara (ADR-089), detto
+   prima di far compilare un modulo che il server rifiuterebbe. Riceve
+   `gara_aperta` (una `Gara` o None): senza, non disegna niente. #}
+{% if gara_aperta %}
+<section class="c7-card c7-card--warn c7-stack mb-4" data-prima-gara-aperta>
+  <div class="c7-kicker">{{ _('Una gara alla volta') }}</div>
+  <h3 style="margin:0">{{ _('Hai già una gara aperta: «%(nome)s»', nome=gara_aperta.display_name) }}</h3>
+  <p style="margin:0; font-size: calc(13 * var(--c7-tpx)); line-height:1.5">
+    {{ _('Finché non porti a termine la tua prima gara ne puoi organizzare una alla volta. Concludi o annulla quella, poi crea la prossima. Una gara di prova invece puoi crearla sempre.') }}
+  </p>
+  <a class="btn btn-primary" href="{{ url_for('admin.competition.gara_detail', gara_id=gara_aperta.id) }}">{{ _('Vai alla tua gara') }}</a>
+</section>
+{% endif %}

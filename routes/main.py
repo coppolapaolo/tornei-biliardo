@@ -368,10 +368,14 @@ def public_garas_list():
     active_garas = [g for g in standalone_garas if g.status != completed_status]
     completed_garas = [g for g in standalone_garas if g.status == completed_status]
 
+    # La prima gara di chi organizza porta l'etichetta anche qui (ADR-089).
+    from models.organizzatore.prima_gara import prime_gare_fra
+
     return render_template(
         "public/garas_list.html",
         active_garas=active_garas,
         completed_garas=completed_garas,
+        prime_gare=prime_gare_fra(active_garas),
     )
 
 
@@ -447,10 +451,25 @@ def _render_vetrina(gara, identificatore: str):
                 "main.campionato_invite", identificatore=indirizzo_campionato
             )
 
+    # Prima gara di chi organizza (ADR-089): la vetrina che il direttore
+    # condivide dice la stessa cosa della pagina interna — l'etichetta e il
+    # conto verso gli iscritti che servono, finché la gara può partire.
+    from models.organizzatore.prima_gara import (
+        STATI_PRIMA_DELL_AVVIO,
+        requisito_di_avvio,
+    )
+
+    requisito_avvio = None
+    if gara.status in STATI_PRIMA_DELL_AVVIO:
+        requisito = requisito_di_avvio(gara)
+        if requisito.prima_gara:
+            requisito_avvio = requisito
+
     return render_template(
         "public/vetrina_gara.html",
         vetrina=vetrina,
         gara=gara,
+        requisito_avvio=requisito_avvio,
         url_campionato=url_campionato,
         social_title=vetrina.titolo,
         social_description=descrizione_social(vetrina),

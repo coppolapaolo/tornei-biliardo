@@ -150,6 +150,19 @@
         </div>
         {% endif %}
 
+        {# Prima gara di chi organizza (ADR-089): il conto che fa partire la
+           gara, accanto ai posti. #}
+        {% if requisito_avvio %}
+        <p class="c7-vt__primagara" data-vetrina-prima-gara>
+          <span class="c7-state c7-state--muted">{{ _('Prima gara') }}</span>
+          {% if requisito_avvio.bloccato %}
+          {{ _('Con %(min)s iscritti la gara si gioca: per ora %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
+          {% else %}
+          {{ _('Ci sono i %(min)s iscritti: la gara si gioca', min=requisito_avvio.minimo) }}
+          {% endif %}
+        </p>
+        {% endif %}
+
         {# Un solo elemento, due comportamenti: galleggia in fondo allo schermo
            sul telefono, è il fondo di questo pannello dal desktop in su. #}
         {# Tre stati, tre azioni diverse — e mai un pulsante che promette

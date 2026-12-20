@@ -232,7 +232,9 @@ class PermissionChecker:
 
         Un direttore che gioca nella gara che dirige mantiene l'accesso dal ramo
         `is_director`: è il suo ruolo sulla gara a darglielo, non l'essere in
-        campo.
+        campo. L'unico non direttore che passa è il giocatore sulla **sua**
+        prova (ADR-089): nella prova i giocatori sono fittizi, e la firma
+        dell'avversario non c'è da chiedere a nessuno.
 
         Args:
             user: User instance or None
@@ -264,11 +266,40 @@ class PermissionChecker:
             if user.is_director:
                 return PermissionChecker.can_manage_competition(user, match.gara_id)
 
+            # La prova del giocatore (ADR-089, 2026-12-20): crearla non fa
+            # direttori, ma chi l'ha creata ne segna i punteggi. Solo la
+            # prova: in una gara vera chi la dirige ha sempre il ruolo.
+            gara = match.gara
+            if gara is not None and gara.is_prova and gara.director_id == user.id:
+                return True
+
         except Exception:
             # If we're outside application context or other issues, return False
             return False
 
         return False
+
+    @staticmethod
+    def can_create_standalone_gara(user) -> bool:
+        """Chi può creare una gara singola (ADR-089).
+
+        Niente approvazione: qualunque giocatore registrato che ha finito
+        l'onboarding, oltre a direttori e amministratore. Non un giocatore
+        non ancora registrato (ADR-085), che non entra nell'app. Chi è alla
+        prima gara ha in più il limite di una gara aperta alla volta, che si
+        controlla alla creazione (`models/organizzatore/service.py`).
+        """
+        if (
+            not user
+            or not hasattr(user, "is_authenticated")
+            or not user.is_authenticated
+        ):
+            return False
+        if user.is_admin or user.is_director:
+            return True
+        if getattr(user, "is_placeholder", False):
+            return False
+        return bool(user.is_player and getattr(user, "onboarding_completed", False))
 
     @staticmethod
     def can_create_campionato(user) -> bool:

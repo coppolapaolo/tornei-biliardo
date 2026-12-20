@@ -11,6 +11,8 @@ Ci sono tre tipologie di utenti:
 2. **player**: l'utente registrato che può iscriversi ai campionati e alle gare e giocare
 3. **director**: il player che ha chiesto e ottenuto di poter diventare direttore di gara. Mantiene tutte le funzionalità del player, ma assume i poteri di ``admin`` limitatamente alla gestione di campionati e di gare create da lui o in cui è nominato _co-direttore_
 
+> **Nota del 2026-12-20 (ADR-089).** Un player diventa **director** anche **da sé**, creando la sua prima gara singola: niente richiesta e niente approvazione (vedi «Chi organizza una gara»). Il campionato resta com'era.
+
 #### Giocatori non ancora registrati
 
 Un **direttore** (o l'admin) e un **istruttore** possono creare un giocatore che non ha un account, scrivendone **nome e cognome**: è chi arriva in sala per giocare senza essersi mai registrato. Lo si crea dall'iscrizione a una gara, **dalla ricerca stessa** — scritto il nome, sotto i risultati compare «Crea «Nome Cognome» come non registrato e iscrivilo», con la prima parola come nome e il resto come cognome, modificabili —, dal modulo della partita di altri due o dall'avvio rapido di una sfida.
@@ -173,6 +175,19 @@ Cinque regole, e la ragione di ciascuna:
 Una **gara** è parte di un **campionato**. È formata da uno o più **turni** e da zero o più **challenge**. Il numero di turni e di challenge di default dipende dal toreno a cui appartiene la gara. 
 Durante un **turno** i giocatori vengono abbinati e giocano un **match** sulla base del risultato del **match** si ottiene una **classifica** di **turno**. 
 La app permette anche ad ``admin`` o un utente ``director`` di organizzare **gare _standalone_**. Una **gara _standalone_** è una **gara** non collegata ad un **campionato**. Una **gara _standalone_** può avere zero o più direttori di gara. Se non ha direttori di gara allora viene gestita da ``admin``. 
+
+#### Chi organizza una gara
+
+_Regola del 2026-12-20, decisa dal committente (ADR-089, `docs/redesign-7c/accoglienza/README.md`). Sostituisce «partecipato a ≥2 gare, poi approvazione» di GAMIFICATION_V3 §8._
+
+- **Niente approvazione.** Qualunque player registrato che ha finito l'onboarding può creare una **gara singola** e ne diventa il **direttore di gara**: il ruolo di director lo prende da sé, nel momento in cui crea la gara. Il **campionato** resta senza approvazione (_confermato il 2026-12-20: da rivedere insieme alla gamification_): chi il ruolo l'ha preso da sé lo crea dopo **tre gare organizzate** — non annullate, non cancellate, non di prova —, e la regola vale sul server, non solo sul pulsante. Chi il ruolo l'ha avuto da un amministratore crea campionati come prima. Un giocatore non ancora registrato non organizza.
+- Chi non ha ancora **portato a termine** una gara — cioè diretto una gara **conclusa**, non annullata e non di prova, singola o di campionato — è **alla prima gara**. Finché lo è:
+  1. la sua gara porta l'etichetta **«PRIMA GARA»**, accanto a chi organizza, nella pagina della gara e negli elenchi;
+  2. può avere aperta **una sola gara singola alla volta** (aperta = né conclusa né annullata);
+  3. la gara **si gioca solo da 3 iscritti** in su: l'avvio resta spento, e la pagina della gara dice «Con 3 iscritti la gara si gioca» col conto. Se il minimo della gara è più alto, vale quello (l'eliminazione diretta ne chiede comunque 4). _Era 4 fino al 2026-12-20, quando il committente l'ha abbassato a 3._
+- Nei 3 iscritti contano solo gli **account veri**: un giocatore non ancora registrato è iscritto, gioca, ma non fa numero per avviare la prima gara. _Scelta presa nell'implementazione, da confermare col committente._
+- Le **gare di prova** (ADR-058) non contano in nessuno di questi conti e non sono limitate. **Creare una prova non dà il ruolo di director** (_decisione del 2026-12-20_): chi ha solo prove resta player e la sua home resta quella del giocatore, ma la prova la dirige lo stesso fino in fondo — la apre, la popola, la avvia, ne segna i punteggi, la elimina. Il ruolo lo dà la prima gara vera.
+- È **esente** chi il ruolo di director l'ha avuto da un amministratore — approvazione della richiesta o nomina diretta —, e lo è l'amministratore: quell'approvazione era la garanzia che la prima gara sostituisce. _Scelta presa nell'implementazione, da confermare._
 I **player** si iscrivono/disiscrivono alle **gare**, quando le iscrizioni sono aperte. ``admin`` o un utente ``director`` apre le iscrizioni definendo data di inizio e fine. La fine delle iscrizioni deve essere antecendente alla data e ora di inizio della gara. 
 Una **gara** si svolge in una **sala biliardi** con una data e ora di inizio. 
 La **gara** ha un numero minimo e massimo di iscritti (opzionali) e una quota di iscrizione in euro.

@@ -152,6 +152,10 @@ class UserPermissionService:
             user = db.session.get(User, director_request.user_id)
             if user:
                 user.role = UserRole.DIRECTOR.value
+                # L'approvazione vale quanto una gara portata a termine
+                # (ADR-089): chi si era preso il ruolo da sé mentre la
+                # richiesta era in attesa esce dai limiti della prima gara.
+                user.self_promoted_director_at = None
                 UserPermissionService._evaluate_demand_zone(user.id)
         else:
             director_request.status = DirectorRequestStatus.REJECTED.value
@@ -374,13 +378,20 @@ class UserPermissionService:
         if not user:
             raise ValueError("User not found")
 
-        if user.role == UserRole.DIRECTOR.value:
-            raise ValueError("User is already a director")
-
         if user.role == UserRole.ADMIN.value:
             raise ValueError("Cannot promote admin user")
 
+        if user.role == UserRole.DIRECTOR.value:
+            if user.self_promoted_director_at is None:
+                raise ValueError("User is already a director")
+            # Direttore da sé (ADR-089): la nomina dell'amministratore è
+            # l'approvazione che gli mancava, e lo toglie dai limiti della
+            # prima gara.
+            user.self_promoted_director_at = None
+            return True
+
         user.role = UserRole.DIRECTOR.value
+        user.self_promoted_director_at = None
         UserPermissionService._evaluate_demand_zone(user.id)
 
         # Direct promotion without formal request process

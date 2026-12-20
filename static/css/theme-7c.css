@@ -5290,6 +5290,48 @@ html[data-vista-attiva="tutte"] [data-vista-scelta="tutte"] { background: var(--
 .c7-nonreg-crea__apri::-webkit-details-marker { display: none; }
 .c7-nonreg-crea[open] .c7-nonreg-crea__apri { color: var(--c7-ink); }
 
+/* ── Chiunque organizza (ADR-089) ─────────────────────────────────────────
+   La gara di chi organizza per la prima volta, vista da un giocatore (tavola
+   `docs/redesign-7c/accoglienza/Gara2`): il blocco scuro col conto verso gli
+   iscritti che servono, la card «Organizza» con la pastiglia «Prima gara». */
+.c7-primagara { display: flex; flex-direction: column; gap: 14px; }
+.c7-primagara__testa { display: flex; align-items: center; gap: 8px; }
+.c7-primagara__data {
+  min-height: 30px; padding: 4px 12px; border-radius: var(--c7-r-pill);
+  background: rgba(242, 248, 247, .14); display: inline-flex; align-items: center;
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.c7-primagara__ora { margin-left: auto; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-primagara__conto { display: flex; align-items: baseline; gap: 6px; }
+.c7-primagara__numero {
+  font-size: calc(52 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.05em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.c7-primagara__unita { font-size: calc(16 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent-dim); }
+.c7-primagara__barra { display: flex; gap: 5px; }
+.c7-primagara__pezzo { flex: 1; height: 6px; border-radius: var(--c7-r-pill); background: rgba(242, 248, 247, .22); }
+.c7-primagara__pezzo.is-pieno { background: var(--c7-accent-bright); }
+.c7-primagara__nota { margin: -5px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-primagara__azione {
+  min-height: 54px; border-radius: var(--c7-r-field); border: 0;
+  background: var(--c7-accent-bright); color: var(--c7-accent);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: calc(15 * var(--c7-tpx)); font-weight: 800;
+}
+.c7-primagara__azione:hover, .c7-primagara__azione:focus-visible { background: var(--c7-accent-bright); color: var(--c7-accent); }
+/* Sul fondo scuro l'anello di `.btn:focus-visible` ha il colore del fondo e
+   non si vede: chi naviga con Tab ha un contorno chiaro, come sul tabellone. */
+.c7-primagara__azione:focus-visible { outline: 3px solid var(--c7-card); outline-offset: 3px; box-shadow: none; }
+
+.c7-organizza { display: flex; align-items: center; gap: 14px; }
+.c7-organizza__chi { flex: 1; min-width: 0; }
+.c7-organizza__nome { font-size: calc(14 * var(--c7-tpx)); font-weight: 800; overflow-wrap: anywhere; }
+.c7-organizza__meta { margin-top: 2px; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-primagara-etichetta { white-space: nowrap; }
+
+/* La prima gara nella vetrina pubblica (ADR-089): pastiglia e conto sotto i posti. */
+.c7-vt__primagara { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; font-size: calc(13 * var(--c7-tpx)); color: var(--c7-ink-muted); }
+
 /* --------------------------------------------------------------------------
    Il foglio «Dove giochi?» e il campo città (ADR-088)
    Tavole Posizione2 (ricerca mentre si scrive) e Posizione3 (posizione non

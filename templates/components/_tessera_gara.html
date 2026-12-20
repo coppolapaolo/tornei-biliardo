@@ -94,7 +94,7 @@
         <div class="c7-tessera__title">{{ card.name }}</div>
         <div class="c7-tessera__meta">
           {% if card.campionato_name %}{{ card.campionato_name }}
-          {% elif gara.is_standalone %}{{ _('Gara singola') }}{% endif %}
+          {% elif gara.is_standalone %}{{ _('Gara singola') }}{% if card.prima_gara and gara.director %} · {{ _('organizza %(nome)s', nome=gara.director.username) }}{% endif %}{% endif %}
           {% set _disciplina, _distanza = gara.formato_breve %}
           {% if _disciplina %}
             <span class="c7-sep">·</span> {{ _disciplina }}
@@ -131,6 +131,11 @@
            che i giocatori sono fittizi e i risultati non contano. #}
         {% if gara.is_prova %}
           <span class="c7-state c7-state--warn"><i class="fas fa-flask me-1"></i>{{ _('Di prova') }}</span>
+        {% endif %}
+        {# La prima gara di chi organizza (ADR-089): chi si iscrive lo sa
+           prima di entrare, come nella pagina della gara. #}
+        {% if card.prima_gara %}
+          <span class="c7-state c7-state--muted c7-primagara-etichetta">{{ _('Prima gara') }}</span>
         {% endif %}
         {{ pastiglia_stato(card) }}
       </div>

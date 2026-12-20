@@ -58,8 +58,14 @@ blocks:
 
   - type: steps
     items:
-      - title: "Dalla tua home, tocca «Nuova Gara»"
-        text: "Il pulsante compare solo se sei un direttore di gara."
+      - title: "Dalla tua home, tocca «Nuova Gara» o «Organizza una gara»"
+        text: >-
+          Se sei già direttore di gara il pulsante è **«Nuova Gara»**, in alto.
+          Se sei un giocatore trovi nella home il riquadro **«Organizza una
+          gara»**: non serve chiedere il ruolo, diventi direttore di gara
+          creando la gara. Alla prima gara ne puoi avere aperta una alla volta,
+          e si gioca da 3 iscritti registrati in su. Una competizione di prova
+          invece non ti fa direttore.
         shot: dashboard-direttore
       - title: "Dai un nome alla gara"
         text: >-

@@ -142,8 +142,31 @@ def _calcola_ambito() -> Tuple[Ambito, bool]:
     if utente.is_admin:
         return TUTTE, True
     if not utente.is_director:
-        return NESSUNA, True
+        return ambito_del_giocatore(utente.id), True
     return ambito_del_direttore(utente.id), True
+
+
+def ambito_del_giocatore(user_id: int) -> Ambito:
+    """Le prove che un giocatore ha creato: una query, sul solo `director_id`.
+
+    Dal 2026-12-20 una prova non fa direttori (ADR-089): chi la crea resta
+    giocatore e la dirige lo stesso. Un co-direttore ha sempre il ruolo
+    (`GaraService.add_director`), quindi per un giocatore le assegnazioni non
+    contano e i campionati di prova nemmeno: crearli resta del direttore.
+    """
+    from models.base import db
+    from models.competition.models import Gara
+
+    gare = frozenset(
+        db.session.execute(
+            select(Gara.id)
+            .where(Gara.is_prova.is_(True), Gara.director_id == user_id)
+            .execution_options(include_prova=True)
+        ).scalars()
+    )
+    if not gare:
+        return NESSUNA
+    return Ambito(gare=gare, campionati=frozenset())
 
 
 def ambito_del_direttore(user_id: int) -> Ambito:

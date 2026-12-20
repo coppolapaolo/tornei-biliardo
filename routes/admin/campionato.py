@@ -72,6 +72,28 @@ CAMPIONATO_TYPE_VALUES = {value for value, _label in CAMPIONATO_TYPES}
 # =============================================================================
 
 
+def _campionato_negato():
+    """La risposta a chi non può ancora creare un campionato, o None.
+
+    La regola sta in `models.organizzatore.prima_gara.puo_creare_un_campionato`
+    (ADR-089): l'amministratore e i direttori nominati da un amministratore
+    passano come prima, chi il ruolo l'ha preso da sé dopo tre gare
+    organizzate.
+    """
+    from models.organizzatore.prima_gara import puo_creare_un_campionato
+
+    if puo_creare_un_campionato(current_user):
+        return None
+    flash(
+        _(
+            "Per creare un campionato servono tre gare organizzate: "
+            "intanto puoi organizzare gare singole."
+        ),
+        "info",
+    )
+    return redirect(url_for("dashboard.dashboard"))
+
+
 @campionato_bp.route("/wizard", methods=["GET"])
 @login_required
 @director_or_admin_required
@@ -88,6 +110,10 @@ def wizard_start():
     - playoff_academy_enabled: Abilita playoff Academy
     - playoff_academy_participants: Numero partecipanti Academy (default: 6)
     """
+    negato = _campionato_negato()
+    if negato is not None:
+        return negato
+
     # Clear any previous wizard data
     session.pop(WIZARD_SESSION_KEY, None)
 
@@ -114,6 +140,10 @@ def wizard_step2():
     - default_odd_policy: Politica numero dispari (bye/trio)
     - default_anti_rematch: Abilita anti-rematch (default: True)
     """
+    negato = _campionato_negato()
+    if negato is not None:
+        return negato
+
     # Validate Step 1 data
     name = request.form.get("name", "").strip()
     if not name:
@@ -262,6 +292,10 @@ def wizard_create():
 
     Combina i dati di Step 1 (dalla sessione) con Step 2 (dal form).
     """
+    negato = _campionato_negato()
+    if negato is not None:
+        return negato
+
     # Retrieve Step 1 data from session
     wizard_data = session.get(WIZARD_SESSION_KEY)
     if not wizard_data:
@@ -427,6 +461,9 @@ def create_campionato():
     if not (current_user.is_admin or current_user.is_director):
         flash(_("Non hai i permessi per creare un campionato."), "error")
         return redirect(url_for("dashboard.dashboard"))
+    negato = _campionato_negato()
+    if negato is not None:
+        return negato
 
     name = request.form.get("name", "").strip()
     if not name:

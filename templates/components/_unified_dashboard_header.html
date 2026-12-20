@@ -8,7 +8,9 @@
    Incluso da `dashboard/base.html`: vale per admin, direttore e giocatore.
    Le capability (`vm.caps`) e gli endpoint sono gli stessi di prima. #}
 
-{% if vm.caps and vm.caps.can_create_standalone %}
+{# Il giocatore ha la sua card «Organizza una gara» nel contenuto (ADR-089):
+   qui il pulsante resta per chi dirige e per l'amministratore. #}
+{% if vm.caps and vm.caps.can_create_standalone and not current_user.is_player %}
 <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.competition.create_gara_standalone') }}">
   <i class="fas fa-plus"></i>{{ _('Nuova Gara') }}
 </a>

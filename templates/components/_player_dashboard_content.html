@@ -9,6 +9,9 @@
 
 {% include "components/_nearby_gare.html" %}
 
+{# Chiunque organizza (ADR-089): la porta per creare la propria gara. #}
+{% include "components/_organizza_una_gara.html" %}
+
 {% if vm.match_opportunities and vm.match_opportunities|length %}
 <section class="c7-stack" style="margin-top: 22px;">
   <div class="d-flex align-items-center justify-content-between" style="gap: 12px;">

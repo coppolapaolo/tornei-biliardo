@@ -28,6 +28,7 @@ from .gara_cards import (
     build_gara_cards,
     enrich_with_comandi,
     enrich_with_piazzamento,
+    enrich_with_prima_gara,
     enrich_with_progress,
 )
 from .view_models import (
@@ -273,6 +274,7 @@ class DashboardService:
         # di dominio (chi vede cosa) e sta in `gara_cards`, non in Jinja.
         # Tutti e tre gli argomenti sono gia' in memoria: nessuna query nuova.
         gare = build_gara_cards(unified_items, all_my_inscriptions, all_current_matches)
+        enrich_with_prima_gara(gare)
         # «Come sta andando»: posizione provvisoria e partite del turno, sulle
         # mie e su quelle in diretta (dove le partite sono tutte «degli
         # altri»). Sta in chiamate a parte perche' sono le uniche che toccano
@@ -442,6 +444,7 @@ class DashboardService:
         # di dominio (chi vede cosa) e sta in `gara_cards`, non in Jinja.
         # Tutti e tre gli argomenti sono gia' in memoria: nessuna query nuova.
         gare = build_gara_cards(unified_items, all_my_inscriptions, all_current_matches)
+        enrich_with_prima_gara(gare)
         # «Come sta andando»: posizione provvisoria e partite del turno, sulle
         # mie e su quelle in diretta (dove le partite sono tutte «degli
         # altri»). Sta in chiamate a parte perche' sono le uniche che toccano
@@ -538,6 +541,7 @@ class DashboardService:
         # gli stessi elenchi e le stesse tessere di chi è entrato, senza
         # nessun fatto suo — quindi in diretta, aperte, in arrivo, concluse.
         gare = build_gara_cards(unified_items, None, None)
+        enrich_with_prima_gara(gare)
         enrich_with_progress(gare.in_diretta, None)
         campionati_tessere = build_campionato_cards(unified_items, None)
         enrich_with_classifica(

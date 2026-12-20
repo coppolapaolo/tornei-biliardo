@@ -10,6 +10,7 @@ from flask import (
     url_for,
     flash,
     jsonify,
+    abort,
 )
 from flask_babel import gettext as _
 from flask_login import login_required, current_user
@@ -21,7 +22,6 @@ from models import (
 )
 from models.status_enum import GaraStatus
 from utils import gara_manager_required, admin_required
-from utils.permissions import director_or_admin_required
 from utils.route_helpers import get_or_ajax_404, safe_json_error
 from utils.image_paths import challenge_image_url
 
@@ -428,7 +428,6 @@ def get_gara_challenge_classification(gara_id):
 
 @competition_bp.route("/challenges/per-la-x", methods=["GET"])
 @login_required
-@director_or_admin_required
 def x_challenges_json():
     """Gli esercizi offribili per la X, in JSON.
 
@@ -442,6 +441,15 @@ def x_challenges_json():
     sarebbe il modo classico di farle divergere.
     """
     from models.challenge.services import ChallengeService
+    from models.user.permissions import PermissionChecker
+
+    # Chi apre il modulo di creazione: dal 2026-12 anche un giocatore, che
+    # organizza la sua gara senza essere ancora direttore (ADR-089).
+    if not (
+        current_user.is_director
+        or PermissionChecker.can_create_standalone_gara(current_user)
+    ):
+        abort(403)
 
     return jsonify(
         {

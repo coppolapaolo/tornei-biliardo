@@ -200,6 +200,12 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     )
     claimed_at = db.Column(db.DateTime, nullable=True)
 
+    # Quando un giocatore ha preso da sé il ruolo di direttore creando la sua
+    # prima gara singola (ADR-089). Vuoto per chi il ruolo l'ha avuto da un
+    # amministratore: è così che la prima gara (`models/organizzatore/
+    # prima_gara.py`) distingue chi deve ancora portarne a termine una.
+    self_promoted_director_at = db.Column(db.DateTime, nullable=True)
+
     created_by = db.relationship(
         "User", remote_side=[id], foreign_keys=[created_by_id], lazy="select"
     )
@@ -789,7 +795,9 @@ class DirectorRequest(BaseModel):
         session = db.session
         user = session.get(User, self.user_id)
         if user:
-            user.role = "director"
+            user.role = UserRole.DIRECTOR.value
+            # L'approvazione vale quanto una gara portata a termine (ADR-089).
+            user.self_promoted_director_at = None
 
     def reject(self, admin: "User", notes: str | None = None) -> None:
         from ..status_enum import DirectorRequestStatus

@@ -1,7 +1,7 @@
 title: "Running a trial before the real evening"
 section: organizzare
 kind: tutorial
-audience: [direttore]
+audience: [giocatore, direttore]
 minutes: 6
 summary: "A competition or a championship only you can see, with fictitious players and simulated results: to learn the director's screens without touching anything real."
 screens: [admin.competition.create_gara_standalone, admin.competition.gara_detail, admin.campionato.wizard_start, admin.campionato.campionato_detail]
@@ -10,8 +10,8 @@ related: [creare_una_gara, creare_un_campionato, condurre_la_gara, playoff]
 blocks:
   - type: text
     text: >-
-      You have just become a competition director and the first evening is a
-      week away. You have only seen the management screens in the guide, and
+      You are about to organise your first competition, or you have just
+      become a competition director, and the first evening is a week away. You have only seen the management screens in the guide, and
       trying them on a real competition means registrations that really
       open and results that end up in someone's statistics. The **trial
       competition** is for this: it is a competition — or a whole
@@ -28,6 +28,7 @@ blocks:
       - "Is seen only by those who direct it: you, the co-directors you add, and the platform administrators. It appears in no list, has no public link and no showcase."
       - "Is filled only with **fictitious players**, created by the app with generic names. No real player can register, not even you."
       - "Moves nothing: neither the players' rating, nor your experience points, nor the count of competitions you have organised."
+      - "Does not make you a director: a player creates a trial competition from the «Organize a competition» panel, runs it to the end and stays a player. The role comes with the first real competition. Trial championships remain for directors."
       - "You can have **three at a time**. It disappears by itself after **14 days**, with a notice three days before; or you delete it when you are done."
 
   - type: note

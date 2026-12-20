@@ -49,6 +49,9 @@ blocks:
       Il direttore di gara è chi organizza. Oltre a tutto ciò che fa un
       giocatore, può creare gare e campionati, aprire e chiudere le iscrizioni,
       avviare i turni, assegnare i tavoli e correggere i risultati sbagliati.
+      Ogni giocatore lo diventa da sé, creando la sua prima gara singola con
+      «Organizza una gara». Il campionato ha regole sue: il pulsante «Nuovo
+      Campionato» compare quando le soddisfi.
 
   - type: shot
     shot: dashboard-direttore

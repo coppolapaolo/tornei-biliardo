@@ -322,38 +322,32 @@ def test_una_richiesta_ripetuta_non_fa_salire_il_conto_verso_la_soglia(app, citt
 
 
 @pytest.mark.integration
-def test_vuoi_organizzare_tu_non_compare_finche_un_giocatore_non_puo_creare_gare(
-    app, citta
-):
+def test_vuoi_organizzare_tu_compare_da_solo_con_chiunque_organizza(app, citta):
+    """Con la #791 la creazione della gara singola è aperta ai giocatori, nella
+    matrice e nella vista: la riga compare senza che la home sappia niente."""
     client = app.test_client()
     client.set_cookie(NOME_COOKIE, f"{CITTA_ID}:30")
     html = client.get("/").get_data(as_text=True)
     assert "Conosci una sala?" in html
-    assert "Vuoi organizzare tu?" not in html
+    assert "Vuoi organizzare tu?" in html
 
 
 @pytest.mark.integration
-def test_vuoi_organizzare_tu_compare_quando_la_creazione_si_apre_ai_giocatori(
+def test_vuoi_organizzare_tu_non_compare_se_la_creazione_si_richiude(
     app, citta, monkeypatch
 ):
-    """Quando la creazione di una gara si apre ai giocatori (matrice e
-    decoratore insieme, come fa la #791) il collegamento compare da solo."""
+    """Se la creazione tornasse ai soli direttori, la promessa sparirebbe."""
     import utils.feature_flags as ff
 
     endpoint = "admin.competition.create_gara_standalone"
     ruoli = dict(ff.ENDPOINT_ROLES)
-    ruoli[endpoint] = {"player", "director"}
+    ruoli[endpoint] = {"director"}
     monkeypatch.setattr(ff, "ENDPOINT_ROLES", ruoli)
-
-    def aperta(*a, **k):  # la vista senza il decoratore del direttore
-        return "ok"
-
-    monkeypatch.setitem(app.view_functions, endpoint, aperta)
 
     client = app.test_client()
     client.set_cookie(NOME_COOKIE, f"{CITTA_ID}:30")
     html = client.get("/").get_data(as_text=True)
-    assert "Vuoi organizzare tu?" in html
+    assert "Vuoi organizzare tu?" not in html
 
 
 @pytest.mark.integration
@@ -363,9 +357,12 @@ def test_la_matrice_aperta_non_basta_se_la_vista_vuole_ancora_il_direttore(
     import utils.feature_flags as ff
 
     endpoint = "admin.competition.create_gara_standalone"
-    ruoli = dict(ff.ENDPOINT_ROLES)
-    ruoli[endpoint] = {"player", "director"}
-    monkeypatch.setattr(ff, "ENDPOINT_ROLES", ruoli)
+
+    def chiusa(*a, **k):
+        return "ok"
+
+    chiusa._richiede_direttore = True  # type: ignore[attr-defined]
+    monkeypatch.setitem(app.view_functions, endpoint, chiusa)
     with app.test_request_context():
         assert ff.aperto_ai_giocatori(endpoint) is False
 
@@ -378,7 +375,8 @@ def test_aperto_ai_giocatori_non_dipende_dall_ambiente(app):
 
     with app.test_request_context():
         assert aperto_ai_giocatori("main.index") is True
-        assert aperto_ai_giocatori("admin.competition.create_gara_standalone") is False
+        assert aperto_ai_giocatori("admin.competition.create_gara_standalone") is True
+        assert aperto_ai_giocatori("admin.competition.start_first_round") is False
 
 
 @pytest.mark.integration
