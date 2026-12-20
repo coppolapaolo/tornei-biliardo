@@ -27,7 +27,6 @@ from models.competition.models import WithdrawPolicy
 from utils import (
     gara_manager_required,
     admin_required,
-    director_or_admin_required,
 )
 from utils.analytics import AnalyticsEvent, track_event
 from models.competition.services import GaraService
@@ -71,9 +70,32 @@ def _handle_venue_creation(
 
 @competition_bp.route("/create_standalone", methods=["GET", "POST"])
 @login_required
-@director_or_admin_required
 def create_gara_standalone():
-    """Crea gara standalone (admin o director)"""
+    """Crea una gara singola: chiunque organizza (ADR-089).
+
+    Prima era riservata a direttori e amministratore. Ora basta un account con
+    l'onboarding finito: chi crea la gara ne diventa il direttore, e chi è
+    alla prima gara ne può avere aperta una sola alla volta.
+    """
+    from models.organizzatore import prima_gara
+    from models.organizzatore.service import (
+        GiaUnaGaraAperta,
+        crea_gara_singola,
+        verifica_puo_creare,
+    )
+    from models.user.permissions import PermissionChecker
+
+    if not PermissionChecker.can_create_standalone_gara(current_user):
+        if current_user.is_player and not current_user.onboarding_completed:
+            flash(_("Prima di organizzare una gara completa il tuo profilo."), "info")
+            return redirect(url_for("onboarding.onboarding"))
+        flash(_("Non puoi organizzare una gara."), "error")
+        return redirect(url_for("dashboard.dashboard"))
+
+    # Una gara alla volta, finché non se ne porta a termine una: lo si dice
+    # subito, prima di far compilare un modulo che non si potrebbe inviare.
+    gara_aperta = prima_gara.gara_che_blocca(current_user)
+
     if request.method == "POST":
         try:
             from .form_parser import GaraFormParser
@@ -98,13 +120,6 @@ def create_gara_standalone():
             # lasciare dietro di sé una gara mezza fatta (ADR-079).
             voci_listino = leggi_dal_modulo(request.form)
 
-            # Venue handling
-            location_input = request.form.get("location", "").strip()
-            tables_input = request.form.get("available_tables", "").strip()
-            location, billiard_hall_id = _handle_venue_creation(
-                location_input, tables_input
-            )
-
             # Validate strategy configuration
             errors = GaraFormParser.validate_strategy(data)
             if errors:
@@ -126,13 +141,24 @@ def create_gara_standalone():
                 ProvaService.verifica_limite(current_user.id)
                 data.update(ProvaService.campi_di_creazione())
 
-            gara = GaraService.create_gara(
-                campionato_id=None,
-                number=1,
+            # I limiti della prima gara si controllano prima di toccare
+            # qualunque cosa: la sala nuova si salva in una transazione sua, e
+            # un rifiuto dopo lascerebbe una sala creata per niente.
+            verifica_puo_creare(current_user, e_prova, data.get("max_participants"))
+
+            # Venue handling
+            location_input = request.form.get("location", "").strip()
+            tables_input = request.form.get("available_tables", "").strip()
+            location, billiard_hall_id = _handle_venue_creation(
+                location_input, tables_input
+            )
+
+            gara = crea_gara_singola(
+                current_user.id,
+                e_prova=e_prova,
                 name=name,
                 billiard_hall_id=billiard_hall_id,
                 location=location,
-                director_id=current_user.id,
                 **data,
             )
             if voci_listino:
@@ -159,6 +185,9 @@ def create_gara_standalone():
                 )
             return redirect(url_for("admin.competition.gara_detail", gara_id=gara.id))
 
+        except GiaUnaGaraAperta as e:
+            flash(str(e), "warning")
+            return redirect(url_for("admin.competition.gara_detail", gara_id=e.gara.id))
         except ValueError as e:
             flash(_("Errore nella creazione: %(errore)s", errore=str(e)), "error")
             return redirect(url_for("admin.competition.create_gara_standalone"))
@@ -192,18 +221,25 @@ def create_gara_standalone():
         formati_semplici=FORMATI_SEMPLICI,
         discipline_semplici=DISCIPLINE_SEMPLICI,
         distanza_semplice=DISTANZA_SEMPLICE,
+        gara_aperta=gara_aperta,
     )
 
 
 @competition_bp.route("/modulo", methods=["POST"])
 @login_required
-@director_or_admin_required
 def ricorda_modulo_gara():
     """Ricorda il modulo della gara singola scelto: Semplice o Completa.
 
     Lo chiama il selettore in cima al modulo, a ogni cambio: «la prossima
     volta si apre come l'hai lasciata», anche se la gara non la crei (ADR-090).
+    Vale per chi può aprire quel modulo, quindi anche per il giocatore che
+    organizza la sua prima gara (ADR-089): la stessa domanda della route che
+    lo mostra.
     """
+    from models.user.permissions import PermissionChecker
+
+    if not PermissionChecker.can_create_standalone_gara(current_user):
+        return ajax_error(_("Non puoi organizzare una gara."), 403)
     payload = request.get_json(silent=True) or {}
     try:
         modulo = ricorda_modulo(current_user, payload.get("modulo"))
@@ -529,6 +565,14 @@ def edit_gara(gara_id):
                     "error",
                 )
                 return redirect(url_for("admin.competition.edit_gara", gara_id=gara_id))
+
+            # Prima gara (ADR-089): i posti non scendono sotto gli iscritti
+            # che servono per giocarla.
+            from models.organizzatore.prima_gara import e_prima_gara
+            from models.organizzatore.service import verifica_capienza
+
+            if e_prima_gara(gara):
+                verifica_capienza(data.get("max_participants"))
 
             data["name"] = request.form.get("name", gara.name)
             data["location"] = location  # String for backward compat/display cache

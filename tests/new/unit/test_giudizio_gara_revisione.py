@@ -128,11 +128,12 @@ def test_chi_puo_giudicare_carica_i_giocatori_una_volta(
     assert chiamate == [gara.id]
 
 
-# ── 4. L'avviso di contesa, una volta sola ───────────────────────────────────
+# ── 4. La contesa, scritta una volta sola ────────────────────────────────────
 
 
-def test_la_contesa_ripassata_dalla_soglia_non_riavvisa(db_session):
-    """La riassegnazione cancella un giudizio: il conto scende e risale."""
+def test_la_contesa_ripassata_dalla_soglia_resta_una(db_session):
+    """La riassegnazione cancella un giudizio: il conto scende e risale. La
+    contesa resta una riga, e dal 2026-12-20 non avvisa nessuno (ADR-093)."""
     admin = _utente(db_session, UserRole.ADMIN)
     org = _utente(db_session, UserRole.DIRECTOR)
     a, b, c, d = (_utente(db_session) for _ in range(4))
@@ -150,7 +151,7 @@ def test_la_contesa_ripassata_dalla_soglia_non_riavvisa(db_session):
     avvisi = Notification.query.filter_by(
         notification_type=NotificationType.GARA_CONTESTATA, user_id=admin.id
     ).all()
-    assert len(avvisi) == 1
+    assert avvisi == []
     assert GaraContesa.query.filter_by(gara_id=gara.id).count() == 1
 
 

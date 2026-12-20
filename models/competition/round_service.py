@@ -91,6 +91,11 @@ class RoundService:
                     num=gara.min_participants,
                 )
             )
+        # La prima gara di chi organizza (ADR-089), prima del sorteggio. Lo
+        # ricontrolla `StateService.start_playing`, che è il cancello di tutti.
+        from models.competition.state_service import StateService
+
+        StateService.verifica_requisito_di_avvio(gara)
 
         # Seme del sorteggio: generato una volta sola e persistito, così il
         # tabellone e' riproducibile e contestabile a posteriori.

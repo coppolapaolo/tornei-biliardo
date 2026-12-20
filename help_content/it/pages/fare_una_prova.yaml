@@ -1,7 +1,7 @@
 title: "Fare una prova prima della serata vera"
 section: organizzare
 kind: tutorial
-audience: [direttore]
+audience: [giocatore, direttore]
 minutes: 6
 summary: "Una gara o un campionato che vedi solo tu, con giocatori fittizi e risultati simulati: per imparare le schermate del direttore senza toccare niente di vero."
 screens: [admin.competition.create_gara_standalone, admin.competition.gara_detail, admin.campionato.wizard_start, admin.campionato.campionato_detail]
@@ -10,8 +10,8 @@ related: [creare_una_gara, creare_un_campionato, condurre_la_gara, playoff]
 blocks:
   - type: text
     text: >-
-      Sei appena diventato direttore di gara e la prima serata è fra una
-      settimana. Le schermate di gestione le hai viste solo nella guida, e
+      Stai per organizzare la tua prima gara, o sei appena diventato direttore
+      di gara, e la prima serata è fra una settimana. Le schermate di gestione le hai viste solo nella guida, e
       provarle su una gara vera vuol dire iscrizioni che partono davvero e
       risultati che finiscono nelle statistiche di qualcuno. La
       **competizione di prova** serve a questo: è una gara — o un campionato
@@ -28,6 +28,7 @@ blocks:
       - "La vede solo chi la dirige: tu, i co-direttori che aggiungi, e chi amministra la piattaforma. Non compare in nessun elenco, non ha link pubblico né vetrina."
       - "Si popola solo di **giocatori fittizi**, creati dall'app con nomi generici. Nessun giocatore vero può iscriversi, nemmeno tu."
       - "Non muove niente: né il rating dei giocatori, né i tuoi punti esperienza, né il contatore delle gare che hai organizzato."
+      - "Non ti fa direttore: un giocatore crea una gara di prova dal riquadro «Organizza una gara», la dirige fino in fondo e resta giocatore. Il ruolo arriva con la prima gara vera. Il campionato di prova resta dei direttori."
       - "Ne puoi avere **tre alla volta**. Sparisce da sola dopo **14 giorni**, con un avviso tre giorni prima; oppure la elimini tu quando hai finito."
 
   - type: note

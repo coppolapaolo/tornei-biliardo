@@ -500,8 +500,13 @@ def create_app(config_name=None, *, da_script: bool = False):
         from models.dashboard.comandi import ComandoDirezione
         from models.competition.models import WithdrawPolicy
 
+        from models.organizzatore.prima_gara import MINIMO_ISCRITTI_PRIMA_GARA
+
         return {
             "GaraStatus": GaraStatus,
+            # Da quanti iscritti si gioca la prima gara di chi organizza
+            # (ADR-089): i testi lo leggono da qui, non lo riscrivono.
+            "MINIMO_ISCRITTI_PRIMA_GARA": MINIMO_ISCRITTI_PRIMA_GARA,
             "ClaimRequestStatus": ClaimRequestStatus,
             # Il comando che una gara aspetta dal suo direttore. Non sta in
             # colonna e vive solo dentro una richiesta: e' qui per la stessa
@@ -609,6 +614,20 @@ def create_app(config_name=None, *, da_script: bool = False):
         if app.config.get("TESTING", False):
             return None
         ricorda_lingua_dedotta(current_user)
+        return None
+
+    # La gara di chi non è ancora garante diventa definitiva da sola, passati
+    # i giorni di attesa (ADR-093): niente scheduled task, la prima richiesta
+    # dopo la scadenza applica l'ELO. Il controllo è una lettura con indice;
+    # scrive solo quando c'è una gara da prendere, e i tre processi web se la
+    # contendono con un UPDATE condizionato. Gli statici non lo pagano.
+    from models.organizzatore.garanzia import rendi_definitive_se_serve
+
+    @app.before_request
+    def rendi_definitive_le_gare_in_attesa():
+        if request.endpoint == "static":
+            return None
+        rendi_definitive_se_serve()
         return None
 
     @app.context_processor

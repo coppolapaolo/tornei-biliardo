@@ -1,0 +1,14 @@
+{# templates/components/_garanzia_pastiglia.html — Design System 7c
+
+   La pastiglia di una riga di partita di gara che attende la garanzia
+   (ADR-093): «In attesa fino al …» finché l'ELO aspetta, «Gara contestata»
+   se due iscritti l'hanno contestata. Riceve `voce` (`MatchEntry`, campi
+   `garanzia` e `garanzia_fino_al`). Stessa forma delle pastiglie «In
+   attesa» delle sfide firmate da uno solo, accanto alle quali sta. #}
+{%- if voce.garanzia == 'contestata' -%}
+<span class="c7-state c7-state--err" data-garanzia="contestata">{{ _("Gara contestata") }}</span>{{ ' ' }}
+{%- elif voce.garanzia == 'attesa' -%}
+<span class="c7-state c7-state--warn" data-garanzia="attesa">
+  {%- if voce.garanzia_fino_al %}{{ _("In attesa fino al %(data)s", data=voce.garanzia_fino_al|date_local) }}{% else %}{{ _("In attesa di garanzia") }}{% endif -%}
+</span>{{ ' ' }}
+{%- endif -%}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 19:05+0100\n"
+"POT-Creation-Date: 2026-12-20 21:35+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -22,23 +22,23 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr "Log in to see this page."
 
-#: app.py:1079 templates/errors/403.html:3
+#: app.py:1098 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr "Access denied"
 
-#: app.py:1097
+#: app.py:1116
 msgid "Non è il tuo turno"
 msgstr "Not your turn yet"
 
-#: app.py:1098
+#: app.py:1117
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1117
+#: app.py:1136
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1131
+#: app.py:1150
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -180,7 +180,7 @@ msgid "In corso"
 msgstr "In Progress"
 
 #: models/campionato/showcase_view.py:133
-#: templates/components/_player_dashboard_content.html:30
+#: templates/components/_player_dashboard_content.html:33
 #: templates/individual_match/proposal_detail.html:42
 msgid "Aperta"
 msgstr "Open"
@@ -275,7 +275,7 @@ msgstr "Registration open · competition %(n)s"
 #: templates/components/_separated_dashboard_content.html:90
 #: templates/components/_tessera_gara.html:48
 #: templates/components/_unified_cards.html:73
-#: templates/direttore/_fase_iscrizioni.html:44
+#: templates/direttore/_fase_iscrizioni.html:53
 msgid "Iscrizioni aperte"
 msgstr "Open registrations"
 
@@ -629,8 +629,9 @@ msgstr "attempt %(n)s"
 
 #: models/challenge/execution_view.py:85 models/training_sheet/measure.py:281
 #: templates/challenge/_exercise_bits.html:34
+#: templates/components/_gara_organizza.html:21
 #: templates/components/_player_organizzatore.html:28
-#: templates/player/giudizio_gara.html:77
+#: templates/player/giudizio_gara.html:79
 msgid ","
 msgstr "."
 
@@ -761,7 +762,7 @@ msgstr ""
 "it, not remove it"
 
 #: models/challenge/rating_service.py:65 models/challenge/rating_service.py:67
-#: models/giudizio/service.py:379 models/giudizio/service.py:381
+#: models/giudizio/service.py:380 models/giudizio/service.py:382
 msgid "Il voto è un numero da 1 a 5"
 msgstr "The rating is a number from 1 to 5"
 
@@ -1577,14 +1578,14 @@ msgid "Un giocatore fittizio gioca solo nella sua prova"
 msgstr "A dummy player only plays in their own trial"
 
 #: models/competition/inscription_service.py:193
-#: models/competition/showcase_view.py:458 routes/main.py:586
+#: models/competition/showcase_view.py:458 routes/main.py:605
 #: templates/components/_unified_cards.html:81
-#: templates/direttore/_fase_iscrizioni.html:27
+#: templates/direttore/_fase_iscrizioni.html:36
 msgid "Iscrizioni non ancora aperte"
 msgstr "Registrations not yet open"
 
 #: models/competition/inscription_service.py:195
-#: models/competition/showcase_view.py:459 routes/main.py:597
+#: models/competition/showcase_view.py:459 routes/main.py:616
 #: templates/components/_tessera_gara.html:46
 #: templates/components/_tessera_playoff.html:55
 msgid "Iscrizioni chiuse"
@@ -1609,7 +1610,7 @@ msgstr "You've been moved up from the waiting list for '%(gara)s'"
 msgid "Aggiornamento gara"
 msgstr "Competition update"
 
-#: models/competition/inscription_service.py:735 models/demand/service.py:482
+#: models/competition/inscription_service.py:735 models/demand/service.py:511
 #: templates/components/_vicino_a_te.html:107
 msgid "Vedi la gara"
 msgstr "View the tournament"
@@ -1673,16 +1674,16 @@ msgstr "Dates cannot be changed: the first round has already started!"
 msgid "Le iscrizioni non possono terminare dopo la data della gara!"
 msgstr "Registration cannot close after the competition date!"
 
-#: models/competition/models.py:781
+#: models/competition/models.py:791
 #: templates/admin/amalfi_classification.html:23
 #: templates/components/_new_gara_modal.html:120
 #, python-format
 msgid "Gara %(number)s"
 msgstr "Competition %(number)s"
 
-#: models/competition/models.py:901 models/competition/services.py:1078
+#: models/competition/models.py:911 models/competition/services.py:1078
 #: models/competition/services.py:1157
-#: templates/admin/gara_create_standalone.html:321
+#: templates/admin/gara_create_standalone.html:325
 msgid ""
 "Sul tabellone il numero massimo di iscritti è obbligatorio: dichiara "
 "quanti posti ha il tabellone."
@@ -1836,9 +1837,9 @@ msgid "Turno %(turno)s non valido"
 msgstr "Round %(turno)s is not valid"
 
 #: models/competition/round_creation.py:512
-#: models/competition/round_service.py:146
-#: models/competition/round_service.py:155
-#: models/competition/round_service.py:220
+#: models/competition/round_service.py:151
+#: models/competition/round_service.py:160
+#: models/competition/round_service.py:225
 #, python-format
 msgid "Strategia di abbinamento «%(nome)s» non trovata"
 msgstr "Pairing strategy “%(nome)s” not found"
@@ -1879,7 +1880,8 @@ msgstr "Match not found"
 #: models/competition/spareggio_service.py:760
 #: models/competition/spareggio_service.py:964
 #: models/competition/withdraw_policy_service.py:95
-#: models/giudizio/service.py:350 models/prova/simulation_service.py:374
+#: models/giudizio/service.py:351 models/giudizio/service.py:421
+#: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr "Competition not found"
 
@@ -2004,8 +2006,8 @@ msgstr "A competition must belong to a championship or have a director."
 msgid "Data della gara non può essere nel passato"
 msgstr "The competition date cannot be in the past"
 
-#: models/competition/services.py:231 routes/admin/competition/crud.py:113
-#: routes/admin/competition/crud.py:526
+#: models/competition/services.py:231 routes/admin/competition/crud.py:128
+#: routes/admin/competition/crud.py:562
 #, python-format
 msgid "Configurazione non valida: %(errori)s"
 msgstr "Invalid configuration: %(errori)s"
@@ -2195,7 +2197,7 @@ msgid "%(campionato)s · gara %(n)s"
 msgstr "%(campionato)s · competition %(n)s"
 
 #: models/competition/showcase_view.py:449
-#: models/competition/showcase_view.py:650 routes/main.py:616
+#: models/competition/showcase_view.py:650 routes/main.py:635
 #: templates/direttore/_fase_conclusa.html:26
 #: templates/direttore/_fase_conclusa.html:74
 #: templates/player/giudizio_gara.html:16
@@ -2226,16 +2228,16 @@ msgstr "Format"
 
 #: models/competition/showcase_view.py:559
 #: templates/components/_campionato_details_info.html:105
-#: templates/components/_tessera_gara.html:282
+#: templates/components/_tessera_gara.html:287
 msgid "Quote"
 msgstr "Fees"
 
 #: models/competition/showcase_view.py:570
-#: templates/admin/gara_create_standalone.html:516
+#: templates/admin/gara_create_standalone.html:520
 #: templates/components/_campionato_details_info.html:110
 #: templates/components/_gara_info.html:55
-#: templates/components/_player_dashboard_content.html:43
-#: templates/components/_tessera_gara.html:284
+#: templates/components/_player_dashboard_content.html:46
+#: templates/components/_tessera_gara.html:289
 #: templates/components/_tessera_playoff.html:73
 msgid "Quota"
 msgstr "Fee"
@@ -2245,7 +2247,7 @@ msgid "Gratuito"
 msgstr "Free"
 
 #: models/competition/showcase_view.py:585
-#: templates/direttore/_fase_iscrizioni.html:136
+#: templates/direttore/_fase_iscrizioni.html:153
 msgid "Chiusura iscrizioni"
 msgstr "Registration closes"
 
@@ -2317,24 +2319,42 @@ msgstr "SSR scores for position %(posizione)s saved"
 msgid "Classifica finale aggiornata"
 msgstr "Final standings updated"
 
-#: models/competition/state_service.py:40
+#: models/competition/state_service.py:50
+#, python-format
+msgid ""
+"È la prima gara di chi la organizza: si gioca con almeno %(minimo)s "
+"iscritti, e per ora sono %(iscritti)s."
+msgstr ""
+"This is the organizer's first competition: it needs at least %(minimo)s "
+"players, and so far there are %(iscritti)s."
+
+#: models/competition/state_service.py:58
+#, python-format
+msgid ""
+"Servono almeno %(minimo)s iscritti per avviare la gara, e per ora sono "
+"%(iscritti)s."
+msgstr ""
+"At least %(minimo)s players are needed to start the competition, and so "
+"far there are %(iscritti)s."
+
+#: models/competition/state_service.py:72
 #, python-format
 msgid "Transizione non ammessa: la gara è «%(attuale)s», serve «%(richiesto)s»."
 msgstr ""
 "Transition not allowed: the competition is “%(attuale)s”, it must be "
 "“%(richiesto)s”."
 
-#: models/competition/state_service.py:63
+#: models/competition/state_service.py:95
 msgid "Al playoff si entra accettando l'invito: non ci sono iscrizioni da aprire."
 msgstr ""
 "Players join a playoff by accepting the invitation: there are no "
 "registrations to open."
 
-#: models/competition/state_service.py:70
+#: models/competition/state_service.py:102
 msgid "Date di iscrizione non impostate"
 msgstr "Registration dates not set"
 
-#: models/competition/state_service.py:109
+#: models/competition/state_service.py:141
 #, python-format
 msgid ""
 "Giocatori insufficienti per iniziare la gara (minimo: %(minimo)s, "
@@ -2343,12 +2363,12 @@ msgstr ""
 "Not enough players to start the competition (minimum: %(minimo)s, "
 "registered: %(iscritti)s)"
 
-#: models/competition/state_service.py:151
-#: models/competition/state_service.py:225
+#: models/competition/state_service.py:194
+#: models/competition/state_service.py:268
 msgid "Partite ancora in corso"
 msgstr "Matches still in progress"
 
-#: models/competition/state_service.py:195
+#: models/competition/state_service.py:238
 #, python-format
 msgid ""
 "Transizione non ammessa: la gara è «%(attuale)s», serve uno fra "
@@ -2971,23 +2991,23 @@ msgid_plural "%(num)s da riempire"
 msgstr[0] "%(num)s to fill"
 msgstr[1] "%(num)s to fill"
 
-#: models/dashboard/dashboard_service.py:123
+#: models/dashboard/dashboard_service.py:124
 msgid "Dashboard Amministratore"
 msgstr "Admin Dashboard"
 
-#: models/dashboard/dashboard_service.py:303
+#: models/dashboard/dashboard_service.py:305
 msgid "Dashboard Direttore"
 msgstr "Director Dashboard"
 
-#: models/dashboard/dashboard_service.py:471
+#: models/dashboard/dashboard_service.py:474
 msgid "Dashboard Giocatore"
 msgstr "Player Dashboard"
 
-#: models/dashboard/dashboard_service.py:555
+#: models/dashboard/dashboard_service.py:559
 msgid "Vista Pubblica"
 msgstr "Public View"
 
-#: models/demand/service.py:317
+#: models/demand/service.py:346
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara a %(city)s, una zona senza un "
@@ -2996,7 +3016,7 @@ msgstr ""
 "%(count)s players would like a tournament in %(city)s, an area without a "
 "director. Consider recruiting or promoting one."
 
-#: models/demand/service.py:324
+#: models/demand/service.py:353
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara in una zona senza un direttore di"
@@ -3005,15 +3025,15 @@ msgstr ""
 "%(count)s players would like a tournament in an area without a director. "
 "Consider recruiting or promoting one."
 
-#: models/demand/service.py:332
+#: models/demand/service.py:361
 msgid "Domanda in una zona senza direttore di gara"
 msgstr "Demand in an area without a director"
 
-#: models/demand/service.py:413
+#: models/demand/service.py:442
 msgid "C'è domanda nella tua zona!"
 msgstr "There's demand in your area!"
 
-#: models/demand/service.py:415
+#: models/demand/service.py:444
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara vicino a te. Potrebbe essere il "
@@ -3022,11 +3042,11 @@ msgstr ""
 "%(count)s players would like a tournament near you. It might be a good "
 "time to organize one."
 
-#: models/demand/service.py:474
+#: models/demand/service.py:503
 msgid "Una gara è stata aperta vicino a te!"
 msgstr "A tournament has opened near you!"
 
-#: models/demand/service.py:476
+#: models/demand/service.py:505
 msgid ""
 "La gara che aspettavi nella tua zona è stata pubblicata: dai un'occhiata "
 "e iscriviti."
@@ -3034,11 +3054,11 @@ msgstr ""
 "The tournament you were waiting for in your area has been published: take"
 " a look and sign up."
 
-#: models/demand/service.py:513
+#: models/demand/service.py:542
 msgid "La tua richiesta sta per scadere"
 msgstr "Your request is about to expire"
 
-#: models/demand/service.py:515
+#: models/demand/service.py:544
 msgid ""
 "La tua richiesta di una gara nella tua zona sta per scadere. Confermala "
 "se ti interessa ancora."
@@ -3550,6 +3570,7 @@ msgid "Fai sapere quando sei libero così altri possono proporti partite."
 msgstr "Let others know when you're free so they can propose matches."
 
 #: models/gamification/frontend_bridge.py:497
+#: templates/components/_organizza_una_gara.html:15
 msgid "Organizza una gara"
 msgstr "Organize a competition"
 
@@ -3670,12 +3691,12 @@ msgstr "Tables in order"
 msgid "Bel clima"
 msgstr "Good atmosphere"
 
-#: models/giudizio/service.py:337
+#: models/giudizio/service.py:338
 #, python-format
 msgid "Etichetta sconosciuta: %(v)s"
 msgstr "Unknown label: %(v)s"
 
-#: models/giudizio/service.py:355
+#: models/giudizio/service.py:356
 msgid ""
 "Giudica una gara solo chi l'ha giocata, a gara conclusa, e non chi la "
 "organizza o la dirige."
@@ -3683,40 +3704,30 @@ msgstr ""
 "Only players who played a finished competition can review it, not those "
 "who organise or direct it."
 
-#: models/giudizio/service.py:360
+#: models/giudizio/service.py:361 models/giudizio/service.py:431
 msgid "Hai già dato il tuo giudizio su questa gara."
 msgstr "You have already reviewed this competition."
 
-#: models/giudizio/service.py:457
-#, python-format
-msgid "Gara contesa: %(gara)s"
-msgstr "Disputed competition: %(gara)s"
-
-#: models/giudizio/service.py:459
-#, python-format
+#: models/giudizio/service.py:426
 msgid ""
-"%(quanti)s giocatori dicono che «%(gara)s» non si è giocata. Classifiche "
-"ed ELO non sono cambiati: decidi tu."
+"Lo può dire solo chi era iscritto alla gara, a gara conclusa, e non chi "
+"la organizza o la dirige."
 msgstr ""
-"%(quanti)s players say «%(gara)s» was not played. Standings and Elo have "
-"not changed: it is your call."
+"Only entrants can say so, once the competition is finished, and not those"
+" who organise or direct it."
 
-#: models/giudizio/service.py:467
-msgid "Apri la gara"
-msgstr "Open the competition"
-
-#: models/giudizio/service.py:497
+#: models/giudizio/service.py:498
 #, python-format
 msgid "Com'è andata «%(gara)s»?"
 msgstr "How did «%(gara)s» go?"
 
-#: models/giudizio/service.py:499
+#: models/giudizio/service.py:500
 msgid ""
 "La gara è conclusa: dai un voto a come è stata organizzata. Basta un "
 "tocco."
 msgstr "The competition is finished: rate how it was organised. It takes one tap."
 
-#: models/giudizio/service.py:505
+#: models/giudizio/service.py:506
 msgid "Dai il tuo giudizio"
 msgstr "Give your review"
 
@@ -3819,8 +3830,8 @@ msgstr ""
 #: models/individual_match/pending_confirmation.py:192
 #: models/individual_match/pending_confirmation.py:425
 #: models/individual_match/revisione.py:210
-#: templates/components/_history_matches_tab.html:103
-#: templates/components/_player_recent_matches.html:77
+#: templates/components/_history_matches_tab.html:104
+#: templates/components/_player_recent_matches.html:78
 #: templates/components/_sfide_in_corso.html:78
 #: templates/individual_match/dashboard.html:247
 msgid "Apri la sfida"
@@ -3852,9 +3863,9 @@ msgstr ""
 #: models/individual_match/pending_confirmation.py:287
 #: models/individual_match/pending_confirmation.py:400
 #: models/individual_match/scored_match_service.py:265
-#: templates/components/_history_matches_tab.html:108
+#: templates/components/_history_matches_tab.html:109
 #: templates/components/_match_result_row.html:184
-#: templates/components/_player_recent_matches.html:82
+#: templates/components/_player_recent_matches.html:83
 #: templates/individual_match/dashboard.html:205
 #: templates/individual_match/matches.html:209
 #: templates/individual_match/pending_confirmations.html:80
@@ -4493,7 +4504,7 @@ msgstr "The winner of the previous rack breaks."
 
 #: models/match/break_rules.py:126
 #: templates/admin/campionato_wizard_step2.html:192
-#: templates/admin/gara_create_standalone.html:483
+#: templates/admin/gara_create_standalone.html:487
 #: templates/components/_campionato_edit_form.html:292
 msgid "Tiri di apertura alternati, la regola standard FIBiS."
 msgstr "Alternating break shots, the standard FIBiS rule."
@@ -4867,7 +4878,7 @@ msgstr "Amalfi"
 
 #: models/matchmaking/configuration.py:47 models/storia/etichette.py:169
 #: models/storia/etichette.py:181
-#: templates/admin/gara_create_standalone.html:371
+#: templates/admin/gara_create_standalone.html:375
 #: templates/components/_campo_primo_abbinamento_proposto.html:7
 #: templates/components/_gara_edit_form.html:226
 #: templates/components/_new_gara_modal.html:317
@@ -5148,6 +5159,31 @@ msgstr "How many times a week? Between %(min)s and %(max)s."
 #, python-format
 msgid "Per quante settimane? Fra %(min)s e %(max)s."
 msgstr "For how many weeks? Between %(min)s and %(max)s."
+
+#: models/organizzatore/service.py:38
+#, python-format
+msgid ""
+"Hai già una gara aperta, «%(nome)s». Finché non ne porti a termine una "
+"puoi organizzarne una alla volta: concludi o annulla quella, poi crea la "
+"prossima."
+msgstr ""
+"You already have an open competition, «%(nome)s». Until you complete one "
+"you can organize one at a time: finish or cancel that one, then create "
+"the next."
+
+#: models/organizzatore/service.py:56
+#, python-format
+msgid ""
+"È la tua prima gara: si gioca con almeno %(min)s iscritti, quindi servono"
+" almeno %(min)s posti."
+msgstr ""
+"This is your first competition: it needs at least %(min)s players, so it "
+"needs at least %(min)s places."
+
+#: models/organizzatore/service.py:68 models/organizzatore/service.py:106
+#: routes/admin/competition/crud.py:92 routes/admin/competition/crud.py:242
+msgid "Non puoi organizzare una gara."
+msgstr "You cannot organize a competition."
 
 #: models/playoff/riallineamento.py:260
 #, python-format
@@ -5553,19 +5589,19 @@ msgstr "Name"
 #: templates/components/_history_filters.html:41
 #: templates/components/_match_info.html:31
 #: templates/components/_nearby_gare.html:125
-#: templates/components/_player_dashboard_content.html:36
+#: templates/components/_player_dashboard_content.html:39
 #: templates/components/_playoff_invitations.html:36
 #: templates/direttore/_fase_preparazione.html:188
 #: templates/exam/request_detail.html:96 templates/exam/request_form.html:63
 #: templates/individual_match/match_detail.html:283
 #: templates/individual_match/quick_match.html:98
 #: templates/player/my_venue_requests.html:21
-#: templates/public/garas_list.html:12 templates/public/garas_list.html:33
+#: templates/public/garas_list.html:12 templates/public/garas_list.html:40
 msgid "Sala"
 msgstr "Venue"
 
 #: models/storia/etichette.py:23
-#: templates/admin/gara_create_standalone.html:197
+#: templates/admin/gara_create_standalone.html:201
 #: templates/admin/gara_edit_avviata.html:62
 #: templates/components/_gara_edit_form.html:40
 #: templates/components/_gara_info.html:17
@@ -5575,7 +5611,7 @@ msgstr "Venue"
 #: templates/components/_new_gara_modal.html:137
 #: templates/gamification/admin/xp_management.html:89
 #: templates/individual_match/discover_players.html:38
-#: templates/public/garas_list.html:11 templates/public/garas_list.html:32
+#: templates/public/garas_list.html:11 templates/public/garas_list.html:39
 msgid "Data"
 msgstr "Date"
 
@@ -5594,7 +5630,7 @@ msgstr "Time"
 #: templates/components/_new_gara_modal.html:175
 #: templates/direttore/_fase_gioco.html:161
 #: templates/direttore/_fase_gioco.html:250
-#: templates/direttore/_fase_iscrizioni.html:122
+#: templates/direttore/_fase_iscrizioni.html:139
 #: templates/direttore/_fase_preparazione.html:158
 #: templates/player/venues.html:29 templates/public/schermo_sala.html:125
 msgid "Tavoli"
@@ -5638,7 +5674,7 @@ msgid "Listino quote"
 msgstr "Fee list"
 
 #: models/storia/etichette.py:32 templates/admin/_gara_modulo_semplice.html:36
-#: templates/admin/gara_create_standalone.html:185
+#: templates/admin/gara_create_standalone.html:189
 #: templates/admin/gara_edit_avviata.html:128
 #: templates/components/_gara_edit_form.html:417
 #: templates/components/_history_filters.html:27
@@ -5654,14 +5690,14 @@ msgstr "Fee list"
 #: templates/individual_match/quick_match.html:88
 #: templates/individual_match/quick_match.html:114
 #: templates/individual_match/scored_match.html:87
-#: templates/public/garas_list.html:10 templates/public/garas_list.html:27
+#: templates/public/garas_list.html:10 templates/public/garas_list.html:34
 msgid "Disciplina"
 msgstr "Discipline"
 
 #: models/storia/etichette.py:33 templates/admin/_gara_modulo_semplice.html:71
 #: templates/admin/gara_edit_avviata.html:116
 #: templates/components/_distance_configurator.html:15
-#: templates/components/_player_dashboard_content.html:40
+#: templates/components/_player_dashboard_content.html:43
 #: templates/components/_playoff_config_form.html:33
 #: templates/direttore/preparazione/_turni.html:172
 #: templates/individual_match/create_proposal.html:127
@@ -5709,7 +5745,7 @@ msgstr "Who opens"
 
 #: models/storia/etichette.py:42
 #: templates/admin/campionato_wizard_step2.html:186
-#: templates/admin/gara_create_standalone.html:477
+#: templates/admin/gara_create_standalone.html:481
 #: templates/admin/gara_edit_avviata.html:151
 #: templates/components/_gara_edit_form.html:389
 #: templates/direttore/_dal_campionato.html:38
@@ -5880,7 +5916,7 @@ msgid "Esercizio al posto della X"
 msgstr "Drill in place of the X"
 
 #: models/storia/etichette.py:84
-#: templates/admin/gara_create_standalone.html:432
+#: templates/admin/gara_create_standalone.html:436
 #: templates/admin/gara_edit_avviata.html:223
 #: templates/components/_gara_edit_form.html:448
 #: templates/components/_new_gara_modal.html:504
@@ -7634,39 +7670,39 @@ msgstr "Group updated."
 msgid "Corso chiuso. Resta nello storico."
 msgstr "Course closed. It stays in your past groups."
 
-#: routes/main.py:406
+#: routes/main.py:410
 msgid "Senza data"
 msgstr "No date"
 
-#: routes/main.py:538
+#: routes/main.py:557
 #, python-format
 msgid "Iscrizioni dal %(start)s al %(end)s."
 msgstr "Registration open from %(start)s to %(end)s."
 
-#: routes/main.py:544
+#: routes/main.py:563
 #, python-format
 msgid "Iscrizioni aperte fino al %(end)s."
 msgstr "Registration open until %(end)s."
 
-#: routes/main.py:549
+#: routes/main.py:568
 #, python-format
 msgid "Iscrizioni aperte dal %(start)s."
 msgstr "Registration open from %(start)s."
 
-#: routes/main.py:555
+#: routes/main.py:574
 msgid "Sei già iscritto"
 msgstr "You're already registered"
 
-#: routes/main.py:556
+#: routes/main.py:575
 #, python-format
 msgid "Risulti iscritto a %(gara)s."
 msgstr "You are registered for %(gara)s."
 
-#: routes/main.py:562
+#: routes/main.py:581
 msgid "Sei in lista d'attesa"
 msgstr "You're on the waiting list"
 
-#: routes/main.py:564
+#: routes/main.py:583
 #, python-format
 msgid ""
 "Sei in lista d'attesa per %(gara)s, in posizione %(position)s. Se si "
@@ -7675,30 +7711,30 @@ msgstr ""
 "You're on the waiting list for %(gara)s, in position %(position)s. If a "
 "place frees up, you're moved in automatically."
 
-#: routes/main.py:574
+#: routes/main.py:593
 msgid "Puoi iscriverti"
 msgstr "You can register"
 
-#: routes/main.py:576
+#: routes/main.py:595
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono aperte: premi «Iscriviti» per confermare."
 msgstr "Registration for %(gara)s is open: press “Register” to confirm."
 
-#: routes/main.py:588
+#: routes/main.py:607
 #, python-format
 msgid "Le iscrizioni a %(gara)s non sono ancora aperte."
 msgstr "Registration for %(gara)s is not open yet."
 
-#: routes/main.py:598
+#: routes/main.py:617
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono chiuse."
 msgstr "Registration for %(gara)s is closed."
 
-#: routes/main.py:605
+#: routes/main.py:624
 msgid "Gara già iniziata"
 msgstr "Competition already started"
 
-#: routes/main.py:607
+#: routes/main.py:626
 #, python-format
 msgid ""
 "%(gara)s è già iniziata: non è più possibile iscriversi, ma puoi seguire "
@@ -7707,25 +7743,25 @@ msgstr ""
 "%(gara)s has already started: you can no longer register, but you can "
 "follow the results from this page."
 
-#: routes/main.py:618
+#: routes/main.py:637
 #, python-format
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr "%(gara)s is over: here are the final standings."
 
-#: routes/main.py:626 templates/direttore/_fase_conclusa.html:23
+#: routes/main.py:645 templates/direttore/_fase_conclusa.html:23
 msgid "Gara annullata"
 msgstr "Competition cancelled"
 
-#: routes/main.py:627
+#: routes/main.py:646
 #, python-format
 msgid "%(gara)s è stata annullata."
 msgstr "%(gara)s has been cancelled."
 
-#: routes/main.py:633
+#: routes/main.py:652
 msgid "Iscrizione non riuscita"
 msgstr "Registration failed"
 
-#: routes/main.py:635
+#: routes/main.py:654
 #, python-format
 msgid ""
 "Non è stato possibile iscriverti a %(gara)s. Riprova dal pulsante "
@@ -7809,175 +7845,183 @@ msgstr ""
 msgid "La tua richiesta per questa città c'è già."
 msgstr "You have already asked for this town."
 
-#: routes/admin/campionato.py:120 routes/admin/campionato.py:433
+#: routes/admin/campionato.py:89
+msgid ""
+"Per creare un campionato servono tre gare organizzate: intanto puoi "
+"organizzare gare singole."
+msgstr ""
+"To create a championship you need three competitions organised: meanwhile"
+" you can organise single competitions."
+
+#: routes/admin/campionato.py:150 routes/admin/campionato.py:470
 msgid "Il nome del campionato è obbligatorio"
 msgstr "Championship name is required"
 
-#: routes/admin/campionato.py:129
+#: routes/admin/campionato.py:159
 msgid "Il numero di gare deve essere un numero positivo"
 msgstr "Number of competitions must be a positive number"
 
-#: routes/admin/campionato.py:268
+#: routes/admin/campionato.py:302
 msgid "Sessione wizard scaduta. Ricomincia la creazione."
 msgstr "Wizard session expired. Please start again."
 
-#: routes/admin/campionato.py:349 routes/admin/competition/crud.py:148
+#: routes/admin/campionato.py:383 routes/admin/competition/crud.py:174
 #, python-format
 msgid "Prova «%(name)s» creata: solo tu la vedi."
 msgstr "Trial \"%(name)s\" created: only you can see it."
 
-#: routes/admin/campionato.py:357 routes/admin/campionato.py:461
+#: routes/admin/campionato.py:391 routes/admin/campionato.py:498
 #, python-format
 msgid "Campionato \"%(name)s\" creato con successo!"
 msgstr "Championship \"%(name)s\" created successfully!"
 
-#: routes/admin/campionato.py:367
+#: routes/admin/campionato.py:401
 #, python-format
 msgid "Errore durante la creazione: %(error)s"
 msgstr "Error during creation: %(error)s"
 
-#: routes/admin/campionato.py:410
+#: routes/admin/campionato.py:444
 msgid "Creazione campionato annullata"
 msgstr "Championship creation cancelled"
 
-#: routes/admin/campionato.py:428
+#: routes/admin/campionato.py:462
 msgid "Non hai i permessi per creare un campionato."
 msgstr "You do not have permission to create a championship."
 
-#: routes/admin/campionato.py:665
+#: routes/admin/campionato.py:702
 msgid "Campionato aggiornato: la modifica resta nella sua storia."
 msgstr "Championship updated: the change stays in its history."
 
-#: routes/admin/campionato.py:802
+#: routes/admin/campionato.py:839
 #, python-format
 msgid "Valori applicati a %(num)d gara."
 msgid_plural "Valori applicati a %(num)d gare."
 msgstr[0] "Values applied to %(num)d competition."
 msgstr[1] "Values applied to %(num)d competitions."
 
-#: routes/admin/campionato.py:808
+#: routes/admin/campionato.py:845
 msgid "Nessuna gara cambiata: restano con i loro valori."
 msgstr "No competition changed: they keep their values."
 
-#: routes/admin/campionato.py:902
+#: routes/admin/campionato.py:939
 #, python-format
 msgid "Campionato \"%(name)s\" terminato con successo."
 msgstr "Championship \"%(name)s\" terminated successfully."
 
-#: routes/admin/campionato.py:908
+#: routes/admin/campionato.py:945
 msgid "Il campionato è già stato terminato."
 msgstr "The championship has already been terminated."
 
-#: routes/admin/campionato.py:926
+#: routes/admin/campionato.py:963
 msgid "Parametri non validi."
 msgstr "Invalid parameters."
 
-#: routes/admin/campionato.py:939
+#: routes/admin/campionato.py:976
 msgid "Requisito minimo gare aggiornato."
 msgstr "Minimum competition requirement updated."
 
-#: routes/admin/campionato.py:984
+#: routes/admin/campionato.py:1021
 #, python-format
 msgid "Playoff avviati: %(count)s giocatori qualificati."
 msgstr "Playoffs started: %(count)s players qualified."
 
-#: routes/admin/campionato.py:1011 routes/admin/campionato.py:1061
-#: routes/admin/campionato.py:1094 routes/admin/campionato.py:1403
+#: routes/admin/campionato.py:1048 routes/admin/campionato.py:1098
+#: routes/admin/campionato.py:1131 routes/admin/campionato.py:1440
 msgid "Configurazione playoff non trovata."
 msgstr "Playoff configuration not found."
 
-#: routes/admin/campionato.py:1022 routes/admin/campionato.py:1381
+#: routes/admin/campionato.py:1059 routes/admin/campionato.py:1418
 msgid "Invito non trovato."
 msgstr "Invitation not found."
 
-#: routes/admin/campionato.py:1073
+#: routes/admin/campionato.py:1110
 msgid "Data e scadenza del playoff aggiornate."
 msgstr "Playoff date and deadline updated."
 
-#: routes/admin/campionato.py:1108
+#: routes/admin/campionato.py:1145
 #, python-format
 msgid "Gara playoff \"%(name)s\" creata con successo."
 msgstr "Playoff gara \"%(name)s\" created successfully."
 
-#: routes/admin/campionato.py:1133
+#: routes/admin/campionato.py:1170
 msgid "Seleziona un giocatore."
 msgstr "Select a player."
 
-#: routes/admin/campionato.py:1146
+#: routes/admin/campionato.py:1183
 msgid "Giocatore aggiunto ai playoff."
 msgstr "Player added to playoffs."
 
-#: routes/admin/campionato.py:1169
+#: routes/admin/campionato.py:1206
 msgid "Qualificazione non specificata."
 msgstr "Qualification not specified."
 
-#: routes/admin/campionato.py:1184
+#: routes/admin/campionato.py:1221
 msgid "Giocatore rimosso dai playoff."
 msgstr "Player removed from playoffs."
 
-#: routes/admin/campionato.py:1209
+#: routes/admin/campionato.py:1246
 msgid "Risposta non valida."
 msgstr "Invalid answer."
 
-#: routes/admin/campionato.py:1231
+#: routes/admin/campionato.py:1268
 msgid "Partecipazione confermata per conto del giocatore."
 msgstr "Participation confirmed on the player’s behalf."
 
-#: routes/admin/campionato.py:1235 routes/admin/campionato.py:1740
+#: routes/admin/campionato.py:1272 routes/admin/campionato.py:1777
 #, python-format
 msgid "Rifiuto registrato: l'invito passa a %(name)s."
 msgstr "Refusal recorded: the invitation passes to %(name)s."
 
-#: routes/admin/campionato.py:1242 routes/admin/campionato.py:1747
+#: routes/admin/campionato.py:1279 routes/admin/campionato.py:1784
 msgid "Rifiuto registrato. Nessun altro giocatore idoneo da invitare."
 msgstr "Refusal recorded. No other eligible player left to invite."
 
-#: routes/admin/campionato.py:1271
+#: routes/admin/campionato.py:1308
 msgid "Regole della classifica finale aggiornate."
 msgstr "Final standings rules updated."
 
-#: routes/admin/campionato.py:1337
+#: routes/admin/campionato.py:1374
 msgid "Configurazione playoff aggiornata."
 msgstr "Playoff configuration updated."
 
-#: routes/admin/campionato.py:1385
+#: routes/admin/campionato.py:1422
 msgid "Partecipazione riconfermata: resta scritto che l'hai fatto tu."
 msgstr "Participation reconfirmed: it stays on record that you did it."
 
-#: routes/admin/campionato.py:1414
+#: routes/admin/campionato.py:1451
 #, python-format
 msgid "Inviti aggiornati: %(ritirati)d ritirati, %(nuovi)d nuovi."
 msgstr "Invitations updated: %(ritirati)d withdrawn, %(nuovi)d new."
 
-#: routes/admin/campionato.py:1422
+#: routes/admin/campionato.py:1459
 msgid "Gli inviti restano come sono."
 msgstr "The invitations stay as they are."
 
-#: routes/admin/campionato.py:1424
+#: routes/admin/campionato.py:1461
 msgid "Scelta non valida."
 msgstr "Invalid choice."
 
-#: routes/admin/campionato.py:1460
+#: routes/admin/campionato.py:1497
 msgid "Finale aggiornata."
 msgstr "Final updated."
 
-#: routes/admin/campionato.py:1462
+#: routes/admin/campionato.py:1499
 msgid "La finale resta com'era."
 msgstr "The final stays as it was."
 
-#: routes/admin/campionato.py:1490
+#: routes/admin/campionato.py:1527
 msgid "Tutti i campi obbligatori devono essere compilati."
 msgstr "All required fields must be filled."
 
-#: routes/admin/campionato.py:1509
+#: routes/admin/campionato.py:1546
 msgid "Configurazione playoff aggiunta."
 msgstr "Playoff configuration added."
 
-#: routes/admin/campionato.py:1532
+#: routes/admin/campionato.py:1569
 msgid "Configurazione playoff disattivata."
 msgstr "Playoff configuration deactivated."
 
-#: routes/admin/campionato.py:1630
+#: routes/admin/campionato.py:1667
 msgid ""
 "Una competizione di prova non ha vetrina né link pubblico: in un "
 "campionato vero qui trovi il link da condividere."
@@ -7985,46 +8029,46 @@ msgstr ""
 "A trial competition has no showcase or public link: in a real "
 "championship this is where you find the link to share."
 
-#: routes/admin/campionato.py:1695 routes/admin/competition/prova.py:134
+#: routes/admin/campionato.py:1732 routes/admin/competition/prova.py:134
 #, python-format
 msgid "Prova «%(nome)s» eliminata."
 msgstr "Trial \"%(nome)s\" deleted."
 
-#: routes/admin/campionato.py:1736
+#: routes/admin/campionato.py:1773
 msgid "Invito accettato."
 msgstr "Invitation accepted."
 
-#: routes/admin/campionato.py:1772
+#: routes/admin/campionato.py:1809
 msgid "Nessun invito in attesa."
 msgstr "No pending invitation."
 
-#: routes/admin/campionato.py:1774
+#: routes/admin/campionato.py:1811
 #, python-format
 msgid "%(quanti)s inviti accettati."
 msgstr "%(quanti)s invitations accepted."
 
-#: routes/admin/campionato.py:1795
+#: routes/admin/campionato.py:1832
 msgid "Vetrina del campionato aggiornata."
 msgstr "Championship showcase updated."
 
-#: routes/admin/campionato.py:1824 routes/admin/competition/vetrina.py:151
+#: routes/admin/campionato.py:1861 routes/admin/competition/vetrina.py:151
 msgid "Nessuna immagine selezionata."
 msgstr "No image selected."
 
-#: routes/admin/campionato.py:1827 routes/admin/competition/vetrina.py:155
+#: routes/admin/campionato.py:1864 routes/admin/competition/vetrina.py:155
 msgid "Formato non supportato. Usa JPG, PNG o GIF."
 msgstr "Unsupported format. Use JPG, PNG or GIF."
 
-#: routes/admin/campionato.py:1840
+#: routes/admin/campionato.py:1877
 msgid "Locandina caricata: la useranno tutte le gare senza una propria."
 msgstr "Poster uploaded: every competition without one of its own will use it."
 
-#: routes/admin/campionato.py:1845 routes/admin/competition/vetrina.py:173
+#: routes/admin/campionato.py:1882 routes/admin/competition/vetrina.py:173
 #, python-format
 msgid "Non è stato possibile caricare l'immagine: %(errore)s"
 msgstr "The image could not be uploaded: %(errore)s"
 
-#: routes/admin/campionato.py:1859
+#: routes/admin/campionato.py:1896
 msgid "Locandina rimossa."
 msgstr "Poster removed."
 
@@ -8261,135 +8305,139 @@ msgstr "Drill created"
 msgid "Nessun esercizio attivo in questa gara"
 msgstr "No active drills in this competition"
 
-#: routes/admin/competition/crud.py:87
+#: routes/admin/competition/crud.py:90
+msgid "Prima di organizzare una gara completa il tuo profilo."
+msgstr "Complete your profile before organizing a competition."
+
+#: routes/admin/competition/crud.py:109
 msgid "Il nome della competizione è obbligatorio!"
 msgstr "Competition name is required!"
 
-#: routes/admin/competition/crud.py:157
+#: routes/admin/competition/crud.py:183
 #, python-format
 msgid "Gara singola '%(name)s' creata con successo!"
 msgstr "Standalone competition '%(name)s' created successfully!"
 
-#: routes/admin/competition/crud.py:163
+#: routes/admin/competition/crud.py:192
 #, python-format
 msgid "Errore nella creazione: %(errore)s"
 msgstr "Error during creation: %(errore)s"
 
-#: routes/admin/competition/crud.py:166
+#: routes/admin/competition/crud.py:195
 #, python-format
 msgid "Errore imprevisto: %(errore)s"
 msgstr "Unexpected error: %(errore)s"
 
-#: routes/admin/competition/crud.py:243
+#: routes/admin/competition/crud.py:279
 #, python-format
 msgid "Strategia '%(strategia)s' non valida"
 msgstr "Invalid strategy '%(strategia)s'"
 
-#: routes/admin/competition/crud.py:266
+#: routes/admin/competition/crud.py:302
 msgid "Campionato non indicato."
 msgstr "Championship not specified."
 
-#: routes/admin/competition/crud.py:273
+#: routes/admin/competition/crud.py:309
 msgid "Non è possibile creare gare in un campionato terminato."
 msgstr "Cannot create competitions in a terminated championship."
 
-#: routes/admin/competition/crud.py:295
+#: routes/admin/competition/crud.py:331
 msgid "Non puoi creare gare in questo campionato."
 msgstr "You can't create competitions in this championship."
 
-#: routes/admin/competition/crud.py:303
+#: routes/admin/competition/crud.py:339
 #, python-format
 msgid "La gara %(numero)s esiste già!"
 msgstr "Competition %(numero)s already exists!"
 
-#: routes/admin/competition/crud.py:337
+#: routes/admin/competition/crud.py:373
 #, python-format
 msgid "Gara %(number)d creata con successo!"
 msgstr "Competition %(number)d created successfully!"
 
-#: routes/admin/competition/crud.py:347
+#: routes/admin/competition/crud.py:383
 msgid "Nessuna gara precedente da cui copiare gli iscritti."
 msgstr "No previous competition to copy players from."
 
-#: routes/admin/competition/crud.py:357
+#: routes/admin/competition/crud.py:393
 #, python-format
 msgid "%(num)d iscritto copiato dalla gara precedente."
 msgid_plural "%(num)d iscritti copiati dalla gara precedente."
 msgstr[0] "%(num)d player copied from the previous competition."
 msgstr[1] "%(num)d players copied from the previous competition."
 
-#: routes/admin/competition/crud.py:365
+#: routes/admin/competition/crud.py:401
 msgid "Nessun iscritto da copiare dalla gara precedente."
 msgstr "No players to copy from the previous competition."
 
-#: routes/admin/competition/crud.py:396
+#: routes/admin/competition/crud.py:432
 #, python-format
 msgid "La nuova data supera %(gara)s, che è già avviata: non si può spostare."
 msgstr ""
 "The new date goes past %(gara)s, which has already started: it cannot be "
 "moved."
 
-#: routes/admin/competition/crud.py:406
+#: routes/admin/competition/crud.py:442
 #, python-format
 msgid "Spostata insieme a %(gara)s"
 msgstr "Moved together with %(gara)s"
 
-#: routes/admin/competition/crud.py:441
+#: routes/admin/competition/crud.py:477
 #, python-format
 msgid "Iscrizione di %(nome)s riconfermata: resta scritto che l'hai fatto tu."
 msgstr "%(nome)s's entry reconfirmed: it stays on record that you did it."
 
-#: routes/admin/competition/crud.py:463
+#: routes/admin/competition/crud.py:499
 #, python-format
 msgid "Notifica mandata a %(num)d giocatore."
 msgid_plural "Notifica mandata a %(num)d giocatori."
 msgstr[0] "Notification sent to %(num)d player."
 msgstr[1] "Notification sent to %(num)d players."
 
-#: routes/admin/competition/crud.py:485
+#: routes/admin/competition/crud.py:521
 msgid "La gara è chiusa: non si modifica più."
 msgstr "The competition is closed: it can no longer be edited."
 
-#: routes/admin/competition/crud.py:544 routes/admin/competition/crud.py:555
-#: routes/admin/competition/crud.py:690 routes/admin/competition/crud.py:701
+#: routes/admin/competition/crud.py:588 routes/admin/competition/crud.py:599
+#: routes/admin/competition/crud.py:734 routes/admin/competition/crud.py:745
 msgid "Gara aggiornata: la modifica resta nella sua storia."
 msgstr "Competition updated: the change stays in its history."
 
-#: routes/admin/competition/crud.py:546 routes/admin/competition/crud.py:692
+#: routes/admin/competition/crud.py:590 routes/admin/competition/crud.py:736
 msgid "Nessuna modifica da salvare."
 msgstr "No changes to save."
 
-#: routes/admin/competition/crud.py:679
+#: routes/admin/competition/crud.py:723
 #, python-format
 msgid "Configurazione non valida: %(e)s"
 msgstr "Invalid configuration: %(e)s"
 
-#: routes/admin/competition/crud.py:755
+#: routes/admin/competition/crud.py:799
 msgid "Tavoli salvati."
 msgstr "Tables saved."
 
-#: routes/admin/competition/crud.py:780
+#: routes/admin/competition/crud.py:824
 #, python-format
 msgid "Gara «%(nome)s» eliminata."
 msgstr "Competition «%(nome)s» deleted."
 
-#: routes/admin/competition/crud.py:825
+#: routes/admin/competition/crud.py:869
 #, python-format
 msgid ""
 "%(gara)s eliminata. Le partite sono state mantenute come partite "
 "individuali."
 msgstr "%(gara)s deleted. Its matches were kept as individual matches."
 
-#: routes/admin/competition/crud.py:832
+#: routes/admin/competition/crud.py:876
 #, python-format
 msgid "%(gara)s eliminata con successo!"
 msgstr "%(gara)s deleted successfully!"
 
-#: routes/admin/competition/crud.py:880
+#: routes/admin/competition/crud.py:924
 msgid "La gara non è stata annullata per un errore imprevisto."
 msgstr "The competition was not cancelled because of an unexpected error."
 
-#: routes/admin/competition/crud.py:887
+#: routes/admin/competition/crud.py:931
 #, python-format
 msgid "«%(nome)s» annullata: gli iscritti ricevono la notifica."
 msgstr "«%(nome)s» cancelled: registered players will be notified."
@@ -8529,8 +8577,8 @@ msgstr "The match is closed: to change it, reset it from the scoreboard."
 
 #: routes/admin/competition/preparazione.py:29
 #: templates/admin/campionato_wizard_step2.html:95
-#: templates/admin/gara_create_standalone.html:513
-#: templates/admin/gara_create_standalone.html:584
+#: templates/admin/gara_create_standalone.html:517
+#: templates/admin/gara_create_standalone.html:588
 #: templates/components/_campionato_details_info.html:116
 #: templates/components/_gara_edit_form.html:438
 #: templates/components/_gara_info.html:27
@@ -9720,17 +9768,21 @@ msgstr "The export file does not exist or has expired."
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr "The export file has expired. Request a new export."
 
-#: routes/player/giudizio.py:110
+#: routes/player/giudizio.py:123
 msgid "Grazie: il tuo giudizio è registrato."
 msgstr "Thanks: your review has been recorded."
 
-#: routes/player/giudizio.py:127
+#: routes/player/giudizio.py:143
 msgid ""
-"Segnalazione registrata. Se anche altri giocatori la confermano, "
-"l'amministratore controlla la gara."
+"Registrato: le tue partite di questa gara non contano più né per l'ELO né"
+" nel tuo profilo."
 msgstr ""
-"Report recorded. If other players confirm it, the administrator will "
-"check the competition."
+"Recorded: your matches in this competition no longer count for the Elo or"
+" in your profile."
+
+#: routes/player/giudizio.py:149
+msgid "Segnalazione registrata."
+msgstr "Report recorded."
 
 #: routes/player/matches.py:131
 msgid "Puoi ritirare solo te stesso da questo trio"
@@ -9945,7 +9997,7 @@ msgid "Esami"
 msgstr "Exams"
 
 #: templates/base.html:245 templates/components/_history_filters.html:70
-#: templates/components/_player_dashboard_content.html:16
+#: templates/components/_player_dashboard_content.html:19
 #: templates/individual_match/admin_overview.html:4
 #: templates/individual_match/admin_overview.html:10
 #: templates/individual_match/dashboard.html:3
@@ -10064,7 +10116,7 @@ msgstr "Information"
 #: templates/components/_page_modal.html:17
 #: templates/components/_player_activity_feedback.html:211
 #: templates/components/_soft_delete_modal.html:7
-#: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:264
+#: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:283
 #: templates/individual_match/create_proposal.html:17
 #: templates/individual_match/edit_match.html:12
 #: templates/individual_match/quick_match.html:17
@@ -10309,7 +10361,7 @@ msgid "Leggi nella guida"
 msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:785
+#: templates/admin/gara_create_standalone.html:555 templates/base.html:785
 #: templates/components/_new_gara_modal.html:528
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
@@ -10367,10 +10419,10 @@ msgstr "Save"
 #: templates/components/_campo_gironi.html:110
 #: templates/direttore/_fase_conclusa.html:101
 #: templates/direttore/_fase_gioco.html:217
-#: templates/direttore/_fase_iscrizioni.html:133
+#: templates/direttore/_fase_iscrizioni.html:150
 #: templates/direttore/_fase_preparazione.html:182
 #: templates/direttore/_tabellino.html:46 templates/gara_bracket.html:4
-#: templates/gara_bracket.html:12 templates/gara_detail.html:155
+#: templates/gara_bracket.html:12 templates/gara_detail.html:173
 #: templates/public/schermo_sala.html:174
 msgid "Tabellone"
 msgstr "Bracket"
@@ -10390,7 +10442,7 @@ msgstr "Back to the tournament"
 #: templates/components/_history_matches_tab.html:19
 #: templates/components/_history_matches_tab.html:57
 #: templates/components/_match_cards_mobile.html:13
-#: templates/components/_tessera_gara.html:177
+#: templates/components/_tessera_gara.html:182
 #: templates/direttore/_fase_conclusa.html:108 templates/gara_bracket.html:21
 #: templates/individual_match/admin_overview.html:20
 #: templates/player/history.html:22
@@ -10421,8 +10473,8 @@ msgstr "Group %(nome)s"
 #: templates/components/_history_campionati_tab.html:104
 #: templates/components/_history_gare_tab.html:116
 #: templates/components/_playoff_invitations.html:58
-#: templates/components/_tessera_gara.html:387
 #: templates/components/_tessera_gara.html:392
+#: templates/components/_tessera_gara.html:397
 #: templates/components/_tessera_playoff.html:117
 #: templates/components/_tessera_playoff.html:119
 #: templates/components/_unified_cards.html:110
@@ -10445,7 +10497,7 @@ msgstr "Public Details"
 #: templates/admin/campionato_detail.html:98
 #: templates/admin/campionato_wizard_step2.html:28
 #: templates/admin/gara_challenge_classification.html:21
-#: templates/admin/gara_create_standalone.html:373
+#: templates/admin/gara_create_standalone.html:377
 #: templates/components/_classification_mobile.html:21
 #: templates/components/_classification_mobile.html:47
 #: templates/components/_tessera_campionato.html:127
@@ -10464,7 +10516,7 @@ msgstr "Standings"
 msgid "Iscritti"
 msgstr "Registered"
 
-#: templates/gara_detail.html:64 templates/player/giudizio_gara.html:47
+#: templates/gara_detail.html:64 templates/player/giudizio_gara.html:48
 msgid "Com'è andata la gara?"
 msgstr "How did the competition go?"
 
@@ -10474,21 +10526,21 @@ msgstr "Review whoever organised it: it takes one tap."
 
 #: templates/direttore/_fase_conclusa.html:101
 #: templates/direttore/_fase_gioco.html:217
-#: templates/direttore/_tabellino.html:74 templates/gara_detail.html:156
+#: templates/direttore/_tabellino.html:74 templates/gara_detail.html:174
 msgid "Il percorso della gara, turno per turno"
 msgstr "The competition path, round by round"
 
 #: templates/components/_gara_info.html:13
 #: templates/direttore/_fase_preparazione.html:173
-#: templates/gara_detail.html:218
+#: templates/gara_detail.html:237
 msgid "Informazioni gara"
 msgstr "Tournament information"
 
-#: templates/gara_detail.html:263
+#: templates/gara_detail.html:282
 msgid "Con che squadra giochi?"
 msgstr "Which team are you playing for?"
 
-#: templates/gara_detail.html:268
+#: templates/gara_detail.html:287
 msgid ""
 "Questa gara tiene lontani i compagni di squadra nel sorteggio. Dicci con "
 "chi giochi, così il tabellone può farlo."
@@ -11000,13 +11052,13 @@ msgid "Ultimo aggiornamento: agosto 2026."
 msgstr "Last updated: August 2026."
 
 #: templates/admin/preset_miei.html:86
-#: templates/direttore/_fase_iscrizioni.html:107
+#: templates/direttore/_fase_iscrizioni.html:124
 #: templates/direttore/_fase_preparazione.html:199
 #: templates/direttore/_fase_preparazione.html:204
 #: templates/public/vetrina_campionato.html:79
 #: templates/public/vetrina_campionato.html:226
-#: templates/public/vetrina_gara.html:47 templates/public/vetrina_gara.html:169
-#: templates/public/vetrina_gara.html:182 templates/public_base.html:47
+#: templates/public/vetrina_gara.html:47 templates/public/vetrina_gara.html:182
+#: templates/public/vetrina_gara.html:195 templates/public_base.html:47
 msgid "Condividi"
 msgstr "Share"
 
@@ -11095,7 +11147,7 @@ msgstr "Where people already play"
 
 #: templates/admin/gara_challenge_classification.html:136
 #: templates/components/_dove_giochi.html:99
-#: templates/components/_tessera_gara.html:185 templates/vicino_a_te.html:64
+#: templates/components/_tessera_gara.html:190 templates/vicino_a_te.html:64
 #: templates/vicino_a_te.html:198
 msgid "giocatori"
 msgstr "players"
@@ -11189,7 +11241,7 @@ msgstr "Scored drills"
 msgid "Prossime gare"
 msgstr "Upcoming competitions"
 
-#: templates/components/_player_dashboard_content.html:19
+#: templates/components/_player_dashboard_content.html:22
 #: templates/components/_sfide_in_corso.html:23 templates/vicino_a_te.html:189
 msgid "Vedi tutte"
 msgstr "View all"
@@ -11296,7 +11348,7 @@ msgid "si giocano {n} triangoli"
 msgstr "{n} racks played"
 
 #: templates/admin/_gara_modulo_semplice.html:18
-#: templates/components/_player_dashboard_content.html:38
+#: templates/components/_player_dashboard_content.html:41
 #: templates/components/_playoff_invitations.html:32
 #: templates/direttore/_fase_preparazione.html:187
 #: templates/feedback/tutte.html:13
@@ -11340,7 +11392,7 @@ msgstr "Try it first"
 
 #: templates/admin/_gara_modulo_semplice.html:93
 #: templates/admin/campionato_wizard_step1.html:153
-#: templates/admin/gara_create_standalone.html:179
+#: templates/admin/gara_create_standalone.html:183
 #, python-format
 msgid "Hai già %(n)s prove aperte: eliminane una per crearne un'altra."
 msgstr "You already have %(n)s open trials: delete one to create another."
@@ -11767,7 +11819,7 @@ msgstr "Terminate"
 #: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
 #: templates/public/campionato_detail.html:51
 #: templates/public/campionatos_list.html:67
-#: templates/public/garas_list.html:52
+#: templates/public/garas_list.html:59
 msgid "Gare"
 msgstr "Competitions"
 
@@ -11780,7 +11832,7 @@ msgstr "Competitions"
 #: templates/components/_tessera_playoff.html:28
 #: templates/components/_unified_cards.html:50
 #: templates/direttore/_fase_preparazione.html:43
-#: templates/direttore/gara.html:51
+#: templates/direttore/gara.html:55
 #: templates/public/regolamento_campionato.html:54
 msgid "Playoff"
 msgstr "Playoffs"
@@ -12520,7 +12572,7 @@ msgstr ""
 #: templates/admin/campionato_wizard_step1.html:3
 #: templates/admin/campionato_wizard_step1.html:4
 #: templates/admin/campionato_wizard_step2.html:3
-#: templates/components/_unified_dashboard_header.html:19
+#: templates/components/_unified_dashboard_header.html:21
 msgid "Nuovo Campionato"
 msgstr "New Championship"
 
@@ -12661,7 +12713,7 @@ msgstr "Individual skill drills in the championship's competitions"
 
 #: templates/admin/campionato_wizard_step1.html:150
 #: templates/admin/campionato_wizard_step2.html:48
-#: templates/admin/gara_create_standalone.html:171
+#: templates/admin/gara_create_standalone.html:175
 #: templates/components/_prova_banner.html:27
 msgid "Competizione di prova"
 msgstr "Trial competition"
@@ -12767,7 +12819,7 @@ msgid "Vuoto se gratuita"
 msgstr "Leave empty if free"
 
 #: templates/admin/campionato_wizard_step2.html:88
-#: templates/admin/gara_create_standalone.html:245
+#: templates/admin/gara_create_standalone.html:249
 #: templates/admin/gara_edit_avviata.html:93
 #: templates/components/_campionato_edit_form.html:194
 #: templates/components/_gara_edit_form.html:312
@@ -12849,7 +12901,7 @@ msgstr ""
 "competition, on the players present: at least 3 players per group."
 
 #: templates/admin/campionato_wizard_step2.html:177
-#: templates/admin/gara_create_standalone.html:468
+#: templates/admin/gara_create_standalone.html:472
 #: templates/admin/gara_edit_avviata.html:138
 #: templates/components/_gara_edit_form.html:368
 #: templates/individual_match/create_proposal.html:168
@@ -12860,7 +12912,7 @@ msgid "Regola di inizio"
 msgstr "Start rule"
 
 #: templates/admin/campionato_wizard_step2.html:183
-#: templates/admin/gara_create_standalone.html:474
+#: templates/admin/gara_create_standalone.html:478
 #: templates/components/_gara_edit_form.html:380
 msgid ""
 "Con l'acchito il segnapunti chiede chi ha vinto e chi apre: chi vince può"
@@ -12880,7 +12932,7 @@ msgid "Evita di riabbinare gli stessi giocatori nella stessa gara"
 msgstr "Avoids pairing the same players twice in one tournament"
 
 #: templates/admin/campionato_wizard_step2.html:210
-#: templates/admin/gara_create_standalone.html:360
+#: templates/admin/gara_create_standalone.html:364
 #: templates/admin/gara_edit_avviata.html:165
 #: templates/components/_campionato_edit_form.html:301
 #: templates/components/_gara_edit_form.html:198
@@ -12919,7 +12971,7 @@ msgstr ""
 "tie criteria decide."
 
 #: templates/admin/campionato_wizard_step2.html:241
-#: templates/admin/gara_create_standalone.html:428
+#: templates/admin/gara_create_standalone.html:432
 #: templates/components/_campionato_edit_form.html:116
 #: templates/components/_gara_info.html:113
 #: templates/components/_new_gara_modal.html:485
@@ -12976,7 +13028,7 @@ msgstr ""
 "invitations start from it."
 
 #: templates/admin/campionato_wizard_step2.html:272
-#: templates/admin/gara_create_standalone.html:547
+#: templates/admin/gara_create_standalone.html:551
 #: templates/admin/venue_form.html:12 templates/admin/venue_form.html:23
 #: templates/challenge/statistics.html:11
 #: templates/components/_new_gara_modal.html:523 templates/exam/session.html:27
@@ -13163,25 +13215,25 @@ msgstr "Simple"
 msgid "Completa"
 msgstr "Full"
 
-#: templates/admin/gara_create_standalone.html:150
+#: templates/admin/gara_create_standalone.html:154
 msgid "Informazioni Pubbliche"
 msgstr "Public Information"
 
-#: templates/admin/gara_create_standalone.html:151
+#: templates/admin/gara_create_standalone.html:155
 msgid ""
 "Questi dati saranno visibili ai giocatori e servono a identificare la "
 "gara."
 msgstr "These details are visible to players and identify the competition."
 
-#: templates/admin/gara_create_standalone.html:154
+#: templates/admin/gara_create_standalone.html:158
 msgid "Nome Competizione"
 msgstr "Competition Name"
 
-#: templates/admin/gara_create_standalone.html:157
+#: templates/admin/gara_create_standalone.html:161
 msgid "es. Memorial Rossi 2025"
 msgstr "e.g. Memorial Rossi 2025"
 
-#: templates/admin/gara_create_standalone.html:175
+#: templates/admin/gara_create_standalone.html:179
 msgid ""
 "Solo tu la vedi: la popoli di giocatori fittizi, la conduci come una gara"
 " vera e la elimini quando hai finito. Non tocca ELO, XP né statistiche, e"
@@ -13191,24 +13243,24 @@ msgstr ""
 " and delete it when you are done. It does not touch ELO, XP or "
 "statistics, and it disappears on its own after 14 days."
 
-#: templates/admin/gara_create_standalone.html:188
+#: templates/admin/gara_create_standalone.html:192
 msgid "Seleziona disciplina..."
 msgstr "Select a discipline..."
 
-#: templates/admin/gara_create_standalone.html:201
+#: templates/admin/gara_create_standalone.html:205
 msgid "Ora Inizio"
 msgstr "Start Time"
 
-#: templates/admin/gara_create_standalone.html:207
+#: templates/admin/gara_create_standalone.html:211
 #: templates/components/_new_gara_modal.html:155
 msgid "Luogo"
 msgstr "Venue"
 
-#: templates/admin/gara_create_standalone.html:211
+#: templates/admin/gara_create_standalone.html:215
 msgid "es. Circolo Biliardo Milano"
 msgstr "e.g. Milan Billiards Club"
 
-#: templates/admin/gara_create_standalone.html:218
+#: templates/admin/gara_create_standalone.html:222
 #: templates/admin/gara_edit_avviata.html:78
 #: templates/components/_gara_edit_form.html:286
 #: templates/individual_match/create_proposal.html:94
@@ -13217,77 +13269,77 @@ msgstr "e.g. Milan Billiards Club"
 msgid "Città non specificata"
 msgstr "City not specified"
 
-#: templates/admin/gara_create_standalone.html:223
+#: templates/admin/gara_create_standalone.html:227
 msgid "Seleziona una sala esistente o scrivine una nuova."
 msgstr "Pick an existing venue or type a new one."
 
-#: templates/admin/gara_create_standalone.html:227
+#: templates/admin/gara_create_standalone.html:231
 msgid "Tavoli Disponibili"
 msgstr "Available Tables"
 
-#: templates/admin/gara_create_standalone.html:229
+#: templates/admin/gara_create_standalone.html:233
 msgid "es: 3 oppure 2,3,5"
 msgstr "e.g. 3 or 2,3,5"
 
-#: templates/admin/gara_create_standalone.html:230
+#: templates/admin/gara_create_standalone.html:234
 msgid "Numero di tavoli oppure elenco specifico separato da virgole"
 msgstr "Number of tables, or a comma-separated list"
 
-#: templates/admin/gara_create_standalone.html:234
+#: templates/admin/gara_create_standalone.html:238
 msgid "Quota Iscrizione (€)"
 msgstr "Entry Fee (€)"
 
-#: templates/admin/gara_create_standalone.html:250
+#: templates/admin/gara_create_standalone.html:254
 msgid "Note / Descrizione"
 msgstr "Notes / Description"
 
-#: templates/admin/gara_create_standalone.html:252
+#: templates/admin/gara_create_standalone.html:256
 msgid "Altre info utili..."
 msgstr "Other useful details..."
 
-#: templates/admin/gara_create_standalone.html:262
+#: templates/admin/gara_create_standalone.html:266
 msgid "Struttura del Torneo"
 msgstr "Tournament Structure"
 
-#: templates/admin/gara_create_standalone.html:263
+#: templates/admin/gara_create_standalone.html:267
 msgid "Configura la logica di abbinamento e il numero di turni."
 msgstr "Set the pairing logic and the number of rounds."
 
-#: templates/admin/gara_create_standalone.html:266
+#: templates/admin/gara_create_standalone.html:270
 msgid "Algoritmo di Abbinamento"
 msgstr "Pairing Algorithm"
 
-#: templates/admin/gara_create_standalone.html:287
+#: templates/admin/gara_create_standalone.html:291
 msgid "Numero di Turni"
 msgstr "Number of Rounds"
 
-#: templates/admin/gara_create_standalone.html:293
+#: templates/admin/gara_create_standalone.html:297
 #: templates/components/_new_gara_modal.html:290
 msgid "Gestione Forfait"
 msgstr "Withdrawal Policy"
 
-#: templates/admin/gara_create_standalone.html:310
+#: templates/admin/gara_create_standalone.html:314
 msgid "Min Partecipanti"
 msgstr "Min Participants"
 
-#: templates/admin/gara_create_standalone.html:318
+#: templates/admin/gara_create_standalone.html:322
 msgid "Max Partecipanti"
 msgstr "Max Participants"
 
-#: templates/admin/gara_create_standalone.html:320
+#: templates/admin/gara_create_standalone.html:324
 #: templates/components/_campo_limite_tempo.html:22
 msgid "Nessun limite"
 msgstr "No limit"
 
-#: templates/admin/gara_create_standalone.html:327
+#: templates/admin/gara_create_standalone.html:331
 msgid "Configurazioni Avanzate"
 msgstr "Advanced Settings"
 
-#: templates/admin/gara_create_standalone.html:335
+#: templates/admin/gara_create_standalone.html:339
 msgid "Evita reincontri tra gli stessi giocatori"
 msgstr "Avoid rematches between the same players"
 
-#: templates/admin/gara_create_standalone.html:363
+#: templates/admin/gara_create_standalone.html:367
 #: templates/components/_gara_edit_form.html:215
 #: templates/components/_new_gara_modal.html:451
 msgid ""
@@ -13297,46 +13349,46 @@ msgstr ""
 "Handicap matches do not update the Elo rating when the players are in "
 "different categories."
 
-#: templates/admin/gara_create_standalone.html:368
+#: templates/admin/gara_create_standalone.html:372
 msgid "Primo Turno"
 msgstr "First Round"
 
-#: templates/admin/gara_create_standalone.html:372
+#: templates/admin/gara_create_standalone.html:376
 #: templates/components/_player_ratings.html:21
 msgid "Rating"
 msgstr "Rating"
 
-#: templates/admin/gara_create_standalone.html:377
+#: templates/admin/gara_create_standalone.html:381
 msgid "Se Giocatori Dispari"
 msgstr "If Odd Number of Players"
 
-#: templates/admin/gara_create_standalone.html:385
+#: templates/admin/gara_create_standalone.html:389
 #: templates/components/_gara_edit_form.html:240
 #: templates/components/_new_gara_modal.html:341
 msgid "La partita a tre vale solo per distanze da 2 a 7"
 msgstr "The three-player match only applies to distances from 2 to 7"
 
-#: templates/admin/gara_create_standalone.html:393
+#: templates/admin/gara_create_standalone.html:397
 #: templates/components/_campionato_edit_form.html:68
 msgid "Sistema di Classifica"
 msgstr "Ranking System"
 
-#: templates/admin/gara_create_standalone.html:398
+#: templates/admin/gara_create_standalone.html:402
 #: templates/components/_campionato_edit_form.html:71
 msgid "Vittorie (partite vinte → diff triangoli)"
 msgstr "Wins (matches won → rack diff)"
 
-#: templates/admin/gara_create_standalone.html:401
+#: templates/admin/gara_create_standalone.html:405
 #: templates/components/_campionato_edit_form.html:74
 msgid "Triangoli Totali (triangoli accumulati)"
 msgstr "Total Racks (accumulated racks)"
 
-#: templates/admin/gara_create_standalone.html:404
+#: templates/admin/gara_create_standalone.html:408
 #: templates/components/_campionato_edit_form.html:77
 msgid "Punti (vittoria, pareggio, sconfitta)"
 msgstr "Points (win, draw, loss)"
 
-#: templates/admin/gara_create_standalone.html:433
+#: templates/admin/gara_create_standalone.html:437
 #: templates/components/_gara_edit_form.html:449
 #: templates/components/_new_gara_modal.html:505
 msgid ""
@@ -13346,14 +13398,14 @@ msgstr ""
 "It orders the players after each round, and pairings come from it: the "
 "order is always complete, settled by the draw."
 
-#: templates/admin/gara_create_standalone.html:436
+#: templates/admin/gara_create_standalone.html:440
 #: templates/admin/gara_edit_avviata.html:267
 #: templates/components/_gara_edit_form.html:452
 #: templates/components/_new_gara_modal.html:508
 msgid "Pari merito nella classifica finale"
 msgstr "Ties in the final standings"
 
-#: templates/admin/gara_create_standalone.html:437
+#: templates/admin/gara_create_standalone.html:441
 #: templates/components/_gara_edit_form.html:453
 #: templates/components/_new_gara_modal.html:509
 msgid ""
@@ -13363,27 +13415,27 @@ msgstr ""
 "Players still tied after these criteria share the place. The SSR "
 "tiebreaker is played after the event, up to the place you choose."
 
-#: templates/admin/gara_create_standalone.html:450
+#: templates/admin/gara_create_standalone.html:454
 msgid "Formato della partita"
 msgstr "Match Format"
 
-#: templates/admin/gara_create_standalone.html:451
+#: templates/admin/gara_create_standalone.html:455
 msgid "Definisci il target di punteggio per ogni singola partita."
 msgstr "Set the score target for each single match."
 
-#: templates/admin/gara_create_standalone.html:499
+#: templates/admin/gara_create_standalone.html:503
 msgid "Riepilogo e Conferma"
 msgstr "Summary and Confirmation"
 
-#: templates/admin/gara_create_standalone.html:504
+#: templates/admin/gara_create_standalone.html:508
 msgid "Competizione"
 msgstr "Competition"
 
-#: templates/admin/gara_create_standalone.html:511
+#: templates/admin/gara_create_standalone.html:515
 msgid "Struttura"
 msgstr "Structure"
 
-#: templates/admin/gara_create_standalone.html:514
+#: templates/admin/gara_create_standalone.html:518
 #: templates/components/_gara_info.html:50
 #: templates/components/_new_gara_modal.html:54
 #: templates/direttore/_fase_preparazione.html:189
@@ -13391,7 +13443,7 @@ msgstr "Structure"
 msgid "Partecipanti"
 msgstr "Participants"
 
-#: templates/admin/gara_create_standalone.html:515
+#: templates/admin/gara_create_standalone.html:519
 #: templates/components/_gara_inscriptions.html:197
 #: templates/components/_match_result_row.html:24
 #: templates/components/_match_result_row.html:28
@@ -13401,94 +13453,94 @@ msgstr "Participants"
 msgid "Forfait"
 msgstr "Forfeit"
 
-#: templates/admin/gara_create_standalone.html:519
+#: templates/admin/gara_create_standalone.html:523
 msgid "Politiche Abbinamento"
 msgstr "Pairing Policies"
 
-#: templates/admin/gara_create_standalone.html:522
+#: templates/admin/gara_create_standalone.html:526
 msgid "Seeding"
 msgstr "Seeding"
 
-#: templates/admin/gara_create_standalone.html:523
+#: templates/admin/gara_create_standalone.html:527
 #: templates/components/_playoff_config_form.html:59
 #: templates/direttore/preparazione/_turni.html:182
 msgid "Dispari"
 msgstr "Odd Players"
 
-#: templates/admin/gara_create_standalone.html:529
+#: templates/admin/gara_create_standalone.html:533
 msgid "Formato Partite"
 msgstr "Match Format"
 
-#: templates/admin/gara_create_standalone.html:537
+#: templates/admin/gara_create_standalone.html:541
 msgid ""
 "Puoi ancora tornare indietro per correggere eventuali errori prima di "
 "salvare definitivamente."
 msgstr "You can still go back and fix any mistakes before saving permanently."
 
-#: templates/admin/gara_create_standalone.html:555
+#: templates/admin/gara_create_standalone.html:559
 #: templates/components/_new_gara_modal.html:531
 msgid "Crea Gara"
 msgstr "Create Competition"
 
-#: templates/admin/gara_create_standalone.html:581
+#: templates/admin/gara_create_standalone.html:585
 msgid "Nessun nome"
 msgstr "No name"
 
-#: templates/admin/gara_create_standalone.html:582
+#: templates/admin/gara_create_standalone.html:586
 msgid "Luogo non specificato"
 msgstr "Venue not specified"
 
-#: templates/admin/gara_create_standalone.html:583
+#: templates/admin/gara_create_standalone.html:587
 msgid "ore"
 msgstr "hrs"
 
-#: templates/admin/gara_create_standalone.html:585
+#: templates/admin/gara_create_standalone.html:589
 msgid "Illimitati"
 msgstr "Unlimited"
 
-#: templates/admin/gara_create_standalone.html:586
+#: templates/admin/gara_create_standalone.html:590
 #, python-brace-format
 msgid "Min: {min}, Max: {max}"
 msgstr "Min: {min}, Max: {max}"
 
-#: templates/admin/gara_create_standalone.html:587
+#: templates/admin/gara_create_standalone.html:591
 #, python-brace-format
 msgid "Forfait: {value}"
 msgstr "Withdrawal: {value}"
 
-#: templates/admin/gara_create_standalone.html:588
+#: templates/admin/gara_create_standalone.html:592
 #, python-brace-format
 msgid "Quota: {value} €"
 msgstr "Fee: €{value}"
 
-#: templates/admin/gara_create_standalone.html:589
+#: templates/admin/gara_create_standalone.html:593
 msgid "Anti-rematch ON"
 msgstr "Anti-rematch ON"
 
-#: templates/admin/gara_create_standalone.html:590
+#: templates/admin/gara_create_standalone.html:594
 msgid "Anti-rematch OFF"
 msgstr "Anti-rematch OFF"
 
-#: templates/admin/gara_create_standalone.html:591
+#: templates/admin/gara_create_standalone.html:595
 #, python-brace-format
 msgid "Seeding: {value}"
 msgstr "Seeding: {value}"
 
-#: templates/admin/gara_create_standalone.html:592
+#: templates/admin/gara_create_standalone.html:596
 #, python-brace-format
 msgid "Dispari: {value}"
 msgstr "Odd players: {value}"
 
-#: templates/admin/gara_create_standalone.html:593
+#: templates/admin/gara_create_standalone.html:597
 #, python-brace-format
 msgid "Classifica: {value}"
 msgstr "Standings: {value}"
 
-#: templates/admin/gara_create_standalone.html:594
+#: templates/admin/gara_create_standalone.html:598
 msgid "Calcolato automaticamente"
 msgstr "Calculated automatically"
 
-#: templates/admin/gara_create_standalone.html:595
+#: templates/admin/gara_create_standalone.html:599
 #, python-brace-format
 msgid ""
 "Con anti-rematch attivo e {max} partecipanti massimi, puoi avere al "
@@ -14747,7 +14799,7 @@ msgstr ""
 #: templates/components/_campionato_details_info.html:32
 #: templates/components/_gara_matches.html:70
 #: templates/components/_gara_matches.html:104
-#: templates/components/_guest_info.html:17
+#: templates/components/_guest_info.html:31
 #: templates/components/_history_filters.html:107
 #: templates/components/_history_filters.html:122
 #: templates/components/_multi_set_score_display.html:64
@@ -14756,7 +14808,7 @@ msgstr ""
 #: templates/gamification/admin/quests.html:24
 #: templates/player/my_venue_requests.html:23
 #: templates/public/campionatos_list.html:24
-#: templates/public/garas_list.html:13 templates/public/garas_list.html:34
+#: templates/public/garas_list.html:13 templates/public/garas_list.html:41
 msgid "Stato"
 msgstr "Status"
 
@@ -14931,7 +14983,7 @@ msgid "Dati incompleti"
 msgstr "Incomplete details"
 
 #: templates/admin/venues_list.html:111
-#: templates/components/_tessera_gara.html:360
+#: templates/components/_tessera_gara.html:365
 #: templates/player/venue_detail.html:17 templates/player/venues.html:42
 msgid "Gestisci"
 msgstr "Manage"
@@ -15944,7 +15996,7 @@ msgstr "Remove the stretch"
 #: templates/components/_match_header.html:80
 #: templates/components/_match_result_row.html:135
 #: templates/components/_match_result_row.html:160
-#: templates/components/_tessera_gara.html:199
+#: templates/components/_tessera_gara.html:204
 #: templates/direttore/_card_partita.html:207
 #: templates/direttore/_card_partita.html:235
 #: templates/direttore/_card_partita.html:242
@@ -17294,17 +17346,17 @@ msgid "Hai un esercizio da giocare"
 msgstr "You have a drill to play"
 
 #: templates/components/_bye_challenges.html:25
-#: templates/components/_guest_info.html:15
+#: templates/components/_guest_info.html:29
 #: templates/components/_match_header.html:71
 #: templates/components/_match_info.html:19
 #: templates/components/_match_info.html:41
 #: templates/components/_match_scoreboard.html:243
 #: templates/components/_round_navigation.html:22
 #: templates/components/_round_navigation.html:34
-#: templates/components/_tessera_gara.html:181
-#: templates/components/_tessera_gara.html:197
+#: templates/components/_tessera_gara.html:186
+#: templates/components/_tessera_gara.html:202
 #: templates/components/_user_recent_matches_table.html:15
-#: templates/public/garas_list.html:14 templates/public/garas_list.html:38
+#: templates/public/garas_list.html:14 templates/public/garas_list.html:45
 #: templates/public/schermo_sala.html:49
 msgid "Turno"
 msgstr "Round"
@@ -17722,7 +17774,7 @@ msgstr "won by %(nome)s"
 
 #: templates/components/_campionato_gare.html:59
 #: templates/direttore/_avvia_gara.html:53
-#: templates/direttore/_fase_iscrizioni.html:46
+#: templates/direttore/_fase_iscrizioni.html:55
 #, python-format
 msgid "%(n)d iscritto"
 msgid_plural "%(n)d iscritti"
@@ -18361,7 +18413,7 @@ msgstr "View All"
 #: templates/components/_director_dashboard_content.html:27
 #: templates/components/_multi_set_score_display.html:25
 #: templates/components/_multi_set_score_display.html:117
-#: templates/components/_player_dashboard_content.html:41
+#: templates/components/_player_dashboard_content.html:44
 #: templates/individual_match/match_detail.html:275
 #: templates/individual_match/match_detail.html:278
 #: templates/individual_match/matches.html:201
@@ -18393,7 +18445,7 @@ msgid "Partecipa"
 msgstr "Take part"
 
 #: templates/components/_director_dashboard_content.html:51
-#: templates/components/_player_dashboard_content.html:57
+#: templates/components/_player_dashboard_content.html:60
 #: templates/individual_match/statistics.html:137
 msgid "Proponi una sfida"
 msgstr "Propose a match"
@@ -18874,6 +18926,54 @@ msgstr ""
 "have at most {maxRounds} rounds (each player can face at most {maxRounds}"
 " unique opponents)"
 
+#: templates/components/_gara_garanzia.html:18
+#: templates/components/_garanzia_pastiglia.html:9
+msgid "Gara contestata"
+msgstr "Disputed competition"
+
+#: templates/components/_gara_garanzia.html:19
+msgid ""
+"Due iscritti dicono di non averla giocata: le sue partite non contano per"
+" l'ELO di nessuno. La classifica resta com'è."
+msgstr ""
+"Two entrants say they did not play it: its matches count for nobody's "
+"Elo. The standings stay as they are."
+
+#: templates/components/_gara_garanzia.html:27
+#: templates/components/_garanzia_pastiglia.html:12
+#, python-format
+msgid "In attesa fino al %(data)s"
+msgstr "Pending until %(data)s"
+
+#: templates/components/_gara_garanzia.html:28
+#, python-format
+msgid ""
+"Chi organizza non ha ancora %(giudizi)s giudizi: le partite entrano "
+"nell'ELO a quella data, se la gara non viene contestata."
+msgstr ""
+"The organiser does not have %(giudizi)s reviews yet: the matches count "
+"for the Elo on that date, unless the competition is disputed."
+
+#: templates/components/_gara_garanzia.html:30
+#: templates/components/_garanzia_pastiglia.html:12
+msgid "In attesa di garanzia"
+msgstr "Pending"
+
+#: templates/components/_gara_garanzia.html:31
+#, python-format
+msgid ""
+"Chi organizza non ha ancora %(giudizi)s giudizi: le partite entrano "
+"nell'ELO %(giorni)s giorni dopo la fine della gara, se non viene "
+"contestata."
+msgstr ""
+"The organiser does not have %(giudizi)s reviews yet: the matches count "
+"for the Elo %(giorni)s days after the competition ends, unless it is "
+"disputed."
+
+#: templates/components/_gara_garanzia.html:34
+msgid "Non hai giocato? Dillo"
+msgstr "Didn't play? Say so"
+
 #: templates/components/_gara_header.html:42
 msgid "Torna al campionato"
 msgstr "Back to the championship"
@@ -18901,7 +19001,7 @@ msgid "Accoppiamento"
 msgstr "Pairing"
 
 #: templates/components/_gara_info.html:46
-#: templates/components/_tessera_gara.html:292
+#: templates/components/_tessera_gara.html:297
 msgid "in lista"
 msgstr "on the list"
 
@@ -18914,7 +19014,7 @@ msgid "fino a"
 msgstr "up to"
 
 #: templates/components/_gara_info.html:61
-#: templates/components/_tessera_gara.html:286
+#: templates/components/_tessera_gara.html:291
 #: templates/components/_tessera_playoff.html:75
 #: templates/components/_unified_cards.html:59
 msgid "Gratuita"
@@ -18963,7 +19063,7 @@ msgstr "After each round"
 #: templates/public/regolamento_campionato.html:44
 #: templates/public/regolamento_gara.html:8
 #: templates/public/regolamento_gara.html:9
-#: templates/public/vetrina_gara.html:193
+#: templates/public/vetrina_gara.html:206
 msgid "Regolamento di gara"
 msgstr "Competition rules"
 
@@ -19219,7 +19319,7 @@ msgid "Concluso"
 msgstr "Completed"
 
 #: templates/components/_gara_my_match.html:13
-#: templates/components/_tessera_gara.html:194
+#: templates/components/_tessera_gara.html:199
 #: templates/direttore/_card_partita.html:211
 msgid "La tua partita"
 msgstr "Your match"
@@ -19228,9 +19328,36 @@ msgstr "Your match"
 #: templates/components/_match_card.html:221 templates/exam/catalog.html:62
 #: templates/player/notifications.html:96
 #: templates/public/campionatos_list.html:71
-#: templates/public/garas_list.html:40 templates/sheet/readers.html:96
+#: templates/public/garas_list.html:47 templates/sheet/readers.html:96
 msgid "Apri"
 msgstr "Open"
+
+#: templates/components/_gara_organizza.html:11
+#: templates/components/_organizza_una_gara.html:9
+#: templates/public/vetrina_campionato.html:256
+#: templates/public/vetrina_gara.html:221
+msgid "Organizza"
+msgstr "Organised by"
+
+#: templates/components/_gara_organizza.html:18
+#, python-format
+msgid "%(num)d partita giocata"
+msgid_plural "%(num)d partite giocate"
+msgstr[0] "%(num)d match played"
+msgstr[1] "%(num)d matches played"
+
+#: templates/components/_gara_organizza.html:21
+#, python-format
+msgid "su %(num)s giudizio"
+msgid_plural "su %(num)s giudizi"
+msgstr[0] "from %(num)s review"
+msgstr[1] "from %(num)s reviews"
+
+#: templates/components/_gara_organizza.html:25
+#: templates/components/_tessera_gara.html:138
+#: templates/public/garas_list.html:27 templates/public/vetrina_gara.html:157
+msgid "Prima gara"
+msgstr "First competition"
 
 #: templates/components/_gara_public_link.html:26
 #: templates/components/_gara_public_link.html:37
@@ -19335,26 +19462,41 @@ msgstr ""
 msgid "Viste della gara"
 msgstr "Tournament views"
 
-#: templates/components/_guest_info.html:5
+#: templates/components/_guest_info.html:8
+msgid "Non sei ancora iscritto"
+msgstr "You have not registered yet"
+
+#: templates/components/_guest_info.html:10
+msgid "Le iscrizioni sono aperte: iscriviti per giocare questa gara."
+msgstr "Registration is open: register to play this competition."
+
+#: templates/components/_guest_info.html:13
+#: templates/components/_guest_info.html:18
 msgid "Stai guardando come ospite"
 msgstr "You are viewing as a guest"
 
-#: templates/components/_guest_info.html:7
+#: templates/components/_guest_info.html:15
+msgid "Le iscrizioni sono aperte: accedi per iscriverti e giocare questa gara."
+msgstr "Registration is open: log in to register and play this competition."
+
+#: templates/components/_guest_info.html:20
 msgid "Vedi risultati e classifica, ma non puoi partecipare."
 msgstr "You can see results and standings, but you cannot take part."
 
-#: templates/components/_guest_info.html:29
+#: templates/components/_guest_info.html:45
 #: templates/components/_nearby_gare.html:43
+#: templates/components/_prima_gara_blocco.html:46
 #: templates/components/_tessera_gara.html:75
-#: templates/components/_tessera_gara.html:382
+#: templates/components/_tessera_gara.html:387
 #: templates/components/_unified_cards.html:143
 #: templates/components/_vicino_a_te.html:59
 #: templates/components/_vicino_a_te.html:107
-#: templates/public/vetrina_gara.html:166
+#: templates/public/vetrina_gara.html:179
 msgid "Iscriviti"
 msgstr "Register"
 
-#: templates/components/_guest_info.html:32
+#: templates/components/_guest_info.html:48
+#: templates/components/_prima_gara_blocco.html:51
 msgid "Accedi per iscriverti"
 msgstr "Log in to register"
 
@@ -19640,17 +19782,17 @@ msgstr "Individual"
 msgid "Avversario non registrato"
 msgstr "Opponent not recorded"
 
-#: templates/components/_history_matches_tab.html:97
-#: templates/components/_player_recent_matches.html:71
+#: templates/components/_history_matches_tab.html:98
+#: templates/components/_player_recent_matches.html:72
 msgid "partita a tre"
 msgstr "three-player match"
 
-#: templates/components/_history_matches_tab.html:121
-#: templates/components/_player_recent_matches.html:99
+#: templates/components/_history_matches_tab.html:122
+#: templates/components/_player_recent_matches.html:100
 msgid "Nessuna partita"
 msgstr "No matches"
 
-#: templates/components/_history_matches_tab.html:122
+#: templates/components/_history_matches_tab.html:123
 msgid "Nessuna partita corrisponde ai filtri scelti."
 msgstr "No match fits the chosen filters."
 
@@ -20349,8 +20491,8 @@ msgstr ""
 "remove it."
 
 #: templates/components/_modify_dates_modal.html:13
-#: templates/components/_tessera_gara.html:365
-#: templates/direttore/_fase_iscrizioni.html:72
+#: templates/components/_tessera_gara.html:370
+#: templates/direttore/_fase_iscrizioni.html:89
 msgid "Estendi le iscrizioni"
 msgstr "Extend registrations"
 
@@ -20444,7 +20586,7 @@ msgid "iscritti"
 msgstr "registered"
 
 #: templates/components/_new_gara_modal.html:30
-#: templates/components/_unified_dashboard_header.html:13
+#: templates/components/_unified_dashboard_header.html:15
 msgid "Nuova Gara"
 msgstr "New Competition"
 
@@ -20634,7 +20776,7 @@ msgstr "Is this you? Claim"
 
 #: templates/components/_open_inscriptions_modal.html:15
 #: templates/components/_open_inscriptions_modal.html:41
-#: templates/components/_tessera_gara.html:363
+#: templates/components/_tessera_gara.html:368
 #: templates/direttore/_fase_preparazione.html:67
 msgid "Apri le iscrizioni"
 msgstr "Open registrations"
@@ -20650,6 +20792,21 @@ msgid ""
 msgstr ""
 "From here the competition is public: it appears in the list and players "
 "nearby are notified."
+
+#: templates/components/_organizza_una_gara.html:10
+msgid "Non c’è la gara che cerchi? Organizzala tu"
+msgstr "Can't find the competition you want? Organize it yourself"
+
+#: templates/components/_organizza_una_gara.html:12
+#, python-format
+msgid ""
+"Crea una gara singola e ne diventi il direttore di gara. La prima si "
+"gioca da %(min)s iscritti, e finché non l’hai portata a termine ne puoi "
+"avere aperta una alla volta."
+msgstr ""
+"Create a single competition and you become its competition director. Your"
+" first one is played with at least %(min)s players, and until you "
+"complete it you can have one open at a time."
 
 #: templates/components/_player_campionato_classifications.html:6
 msgid "Le mie Classifiche"
@@ -20696,15 +20853,15 @@ msgstr "your best"
 msgid "Fatta"
 msgstr "Done"
 
-#: templates/components/_player_dashboard_content.html:17
+#: templates/components/_player_dashboard_content.html:20
 msgid "Proposte aperte"
 msgstr "Open proposals"
 
-#: templates/components/_player_dashboard_content.html:41
+#: templates/components/_player_dashboard_content.html:44
 msgid "Esatto numero"
 msgstr "Exact number"
 
-#: templates/components/_player_dashboard_content.html:50
+#: templates/components/_player_dashboard_content.html:53
 #: templates/individual_match/proposals.html:219
 msgid "Accetta la sfida"
 msgstr "Accept the challenge"
@@ -20919,15 +21076,15 @@ msgstr "History"
 msgid "Registrata da uno"
 msgstr "Recorded by one"
 
-#: templates/components/_player_recent_matches.html:90
+#: templates/components/_player_recent_matches.html:91
 msgid "Nessuna partita di torneo."
 msgstr "No competition matches."
 
-#: templates/components/_player_recent_matches.html:92
+#: templates/components/_player_recent_matches.html:93
 msgid "Nessuna partita confermata: le sfide in attesa sono nella vista Tutte."
 msgstr "No confirmed matches: pending individual matches are in the All view."
 
-#: templates/components/_player_recent_matches.html:102
+#: templates/components/_player_recent_matches.html:103
 msgid ""
 "Non hai ancora giocato partite. Iscriviti a una gara, o apri una sfida "
 "con un altro giocatore."
@@ -20935,7 +21092,7 @@ msgstr ""
 "You have not played any matches yet. Register for a competition, or start"
 " a match with another player."
 
-#: templates/components/_player_recent_matches.html:104
+#: templates/components/_player_recent_matches.html:105
 msgid "Questo giocatore non ha ancora partite da mostrare."
 msgstr "This player has no matches to show yet."
 
@@ -21263,6 +21420,52 @@ msgstr ""
 "ready for the next one: you'll find them under “Start from a preset” when"
 " you create a championship."
 
+#: templates/components/_prima_gara_aperta.html:8
+msgid "Una gara alla volta"
+msgstr "One competition at a time"
+
+#: templates/components/_prima_gara_aperta.html:9
+#, python-format
+msgid "Hai già una gara aperta: «%(nome)s»"
+msgstr "You already have an open competition: «%(nome)s»"
+
+#: templates/components/_prima_gara_aperta.html:11
+msgid ""
+"Finché non porti a termine la tua prima gara ne puoi organizzare una alla"
+" volta. Concludi o annulla quella, poi crea la prossima. Una gara di "
+"prova invece puoi crearla sempre."
+msgstr ""
+"Until you complete your first competition you can organize one at a time."
+" Finish or cancel that one, then create the next. A trial competition, "
+"instead, you can always create."
+
+#: templates/components/_prima_gara_aperta.html:13
+msgid "Vai alla tua gara"
+msgstr "Go to your competition"
+
+#: templates/components/_prima_gara_blocco.html:18
+msgid "iscritto"
+msgid_plural "iscritti"
+msgstr[0] "registered player"
+msgstr[1] "registered players"
+
+#: templates/components/_prima_gara_blocco.html:25
+#: templates/components/_prima_gara_blocco.html:32
+#, python-format
+msgid "%(n)s iscritti su %(min)s"
+msgstr "%(n)s registered out of %(min)s"
+
+#: templates/components/_prima_gara_blocco.html:36
+#, python-format
+msgid "Con %(min)s iscritti la gara si gioca"
+msgstr "With %(min)s players the competition is on"
+
+#: templates/components/_prima_gara_blocco.html:38
+#: templates/public/vetrina_gara.html:161
+#, python-format
+msgid "Ci sono i %(min)s iscritti: la gara si gioca"
+msgstr "The %(min)s players are in: the competition is on"
+
 #: templates/components/_proposal_labels.html:19
 #: templates/individual_match/proposals.html:169
 msgid "Accettata"
@@ -21391,7 +21594,7 @@ msgid "In arrivo"
 msgstr "Upcoming"
 
 #: templates/components/_separated_dashboard_content.html:114
-#: templates/public/garas_list.html:65
+#: templates/public/garas_list.html:72
 msgid "Nessuna gara in programma"
 msgstr "No tournament planned"
 
@@ -21487,7 +21690,7 @@ msgid "Sfida a due"
 msgstr "Head-to-head match"
 
 #: templates/components/_sfide_in_corso.html:46
-#: templates/components/_tessera_gara.html:213
+#: templates/components/_tessera_gara.html:218
 #: templates/individual_match/dashboard.html:117
 msgid "vs"
 msgstr "vs"
@@ -21834,7 +22037,7 @@ msgstr "Losers round %(num)s ready"
 
 #: templates/components/_tabellone_macros.html:82
 #: templates/components/_tabellone_macros.html:91
-#: templates/components/_tessera_gara.html:366
+#: templates/components/_tessera_gara.html:371
 #: templates/direttore/_fase_gioco.html:144
 #, python-format
 msgid "Avvia il turno %(n)s"
@@ -22146,7 +22349,7 @@ msgid "Le iscrizioni chiudono il"
 msgstr "Registrations close on"
 
 #: templates/components/_tessera_campionato.html:107
-#: templates/components/_tessera_gara.html:305
+#: templates/components/_tessera_gara.html:310
 msgid "Le iscrizioni aprono il"
 msgstr "Registrations open on"
 
@@ -22182,81 +22385,87 @@ msgstr "Join the waitlist"
 msgid "Gara singola"
 msgstr "Single tournament"
 
-#: templates/components/_tessera_gara.html:144
+#: templates/components/_tessera_gara.html:97
+#: templates/public/garas_list.html:26
+#, python-format
+msgid "organizza %(nome)s"
+msgstr "organized by %(nome)s"
+
+#: templates/components/_tessera_gara.html:149
 #: templates/components/_unified_cards.html:90
 msgid "Podio"
 msgstr "Podium"
 
-#: templates/components/_tessera_gara.html:159
+#: templates/components/_tessera_gara.html:164
 msgid "La classifica finale non è ancora stata pubblicata."
 msgstr "The final standings have not been published yet."
 
-#: templates/components/_tessera_gara.html:164
+#: templates/components/_tessera_gara.html:169
 #, python-format
 msgid "Sei arrivato %(pos)s pari merito su %(tot)s"
 msgstr "You finished tied %(pos)s of %(tot)s"
 
-#: templates/components/_tessera_gara.html:165
+#: templates/components/_tessera_gara.html:170
 #, python-format
 msgid "Sei arrivato %(pos)s su %(tot)s"
 msgstr "You finished %(pos)s of %(tot)s"
 
-#: templates/components/_tessera_gara.html:167
+#: templates/components/_tessera_gara.html:172
 #, python-format
 msgid "%(vinte)s vittorie su %(giocate)s"
 msgstr "%(vinte)s wins out of %(giocate)s"
 
-#: templates/components/_tessera_gara.html:214
+#: templates/components/_tessera_gara.html:219
 msgid "Riposi questo turno"
 msgstr "You sit out this round"
 
-#: templates/components/_tessera_gara.html:225
+#: templates/components/_tessera_gara.html:230
 msgid ""
 "Il tavolo non è ancora assegnato: lo assegna la gara appena se ne libera "
 "uno."
 msgstr "No table assigned yet: the competition assigns one as soon as it frees up."
 
-#: templates/components/_tessera_gara.html:237
+#: templates/components/_tessera_gara.html:242
 #, python-format
 msgid "Classifica provvisoria dopo il turno %(n)s"
 msgstr "Provisional standings after round %(n)s"
 
-#: templates/components/_tessera_gara.html:242
+#: templates/components/_tessera_gara.html:247
 #, python-format
 msgid "Sei %(pos)s pari merito su %(tot)s nel girone %(nome)s"
 msgstr "You are tied %(pos)s of %(tot)s in group %(nome)s"
 
-#: templates/components/_tessera_gara.html:243
+#: templates/components/_tessera_gara.html:248
 #, python-format
 msgid "Sei %(pos)s su %(tot)s nel girone %(nome)s"
 msgstr "You are %(pos)s of %(tot)s in group %(nome)s"
 
-#: templates/components/_tessera_gara.html:244
+#: templates/components/_tessera_gara.html:249
 #, python-format
 msgid "Sei %(pos)s pari merito su %(tot)s"
 msgstr "You are tied %(pos)s of %(tot)s"
 
-#: templates/components/_tessera_gara.html:245
+#: templates/components/_tessera_gara.html:250
 #, python-format
 msgid "Sei %(pos)s su %(tot)s"
 msgstr "You are %(pos)s of %(tot)s"
 
-#: templates/components/_tessera_gara.html:250
+#: templates/components/_tessera_gara.html:255
 msgid "Altre partite del turno"
 msgstr "Other matches this round"
 
-#: templates/components/_tessera_gara.html:250
+#: templates/components/_tessera_gara.html:255
 msgid "Ai tavoli adesso"
 msgstr "At the tables now"
 
-#: templates/components/_tessera_gara.html:256
+#: templates/components/_tessera_gara.html:261
 #, python-format
 msgid "e un'altra partita"
 msgid_plural "e altre %(num)s partite"
 msgstr[0] "and one more match"
 msgstr[1] "and %(num)s more matches"
 
-#: templates/components/_tessera_gara.html:294
+#: templates/components/_tessera_gara.html:299
 #: templates/components/_tessera_playoff.html:81
 #, python-format
 msgid "%(num)s libero"
@@ -22264,16 +22473,16 @@ msgid_plural "%(num)s liberi"
 msgstr[0] "%(num)s free"
 msgstr[1] "%(num)s free"
 
-#: templates/components/_tessera_gara.html:301
+#: templates/components/_tessera_gara.html:306
 #: templates/components/_unified_cards.html:76
 msgid "Chiudono il"
 msgstr "Close on"
 
-#: templates/components/_tessera_gara.html:314
+#: templates/components/_tessera_gara.html:319
 msgid "Serve un numero pari"
 msgstr "An even number is needed"
 
-#: templates/components/_tessera_gara.html:316
+#: templates/components/_tessera_gara.html:321
 msgid ""
 "Questa gara non prevede la X, quindi i giocatori devono essere in numero "
 "pari e l'ultimo iscritto aspetta. Appena si iscrive qualcun altro entri "
@@ -22282,12 +22491,12 @@ msgstr ""
 "This competition has no bye, so players must be an even number and the "
 "last entrant waits. As soon as someone else registers, you're in."
 
-#: templates/components/_tessera_gara.html:319
+#: templates/components/_tessera_gara.html:324
 #: templates/components/_tessera_playoff.html:91
 msgid "La gara è al completo"
 msgstr "The competition is full"
 
-#: templates/components/_tessera_gara.html:321
+#: templates/components/_tessera_gara.html:326
 #: templates/components/_tessera_playoff.html:93
 msgid ""
 "Se qualcuno si ritira entri tu, in ordine di posizione: succede da solo, "
@@ -22296,59 +22505,59 @@ msgstr ""
 "If someone withdraws you get in, in order of position: it happens on its "
 "own, no need to register again."
 
-#: templates/components/_tessera_gara.html:332
+#: templates/components/_tessera_gara.html:337
 msgid "Non ci sono ancora abbastanza iscritti"
 msgstr "Not enough entrants yet"
 
-#: templates/components/_tessera_gara.html:334
+#: templates/components/_tessera_gara.html:339
 #, python-format
 msgid "Ne servono almeno %(min)s, per ora sono %(now)s."
 msgstr "At least %(min)s are needed, so far there are %(now)s."
 
-#: templates/components/_tessera_gara.html:341
+#: templates/components/_tessera_gara.html:346
 #, python-format
 msgid "Il turno %(n)s aspetta"
 msgstr "Round %(n)s is waiting"
 
-#: templates/components/_tessera_gara.html:341
+#: templates/components/_tessera_gara.html:346
 msgid "La chiusura della gara aspetta"
 msgstr "Closing the competition is waiting"
 
-#: templates/components/_tessera_gara.html:343
+#: templates/components/_tessera_gara.html:348
 #, python-format
 msgid "Mancano ancora: %(cosa)s."
 msgstr "Still missing: %(cosa)s."
 
-#: templates/components/_tessera_gara.html:353
+#: templates/components/_tessera_gara.html:358
 msgid "Risultati"
 msgstr "Results"
 
-#: templates/components/_tessera_gara.html:364
+#: templates/components/_tessera_gara.html:369
 #: templates/direttore/_avvia_gara.html:39
 #: templates/direttore/_avvia_gara.html:176 templates/direttore/_macros.html:50
 msgid "Avvia la gara"
 msgstr "Start the competition"
 
-#: templates/components/_tessera_gara.html:367
+#: templates/components/_tessera_gara.html:372
 #: templates/direttore/_fase_gioco.html:67
 msgid "Avvia lo spareggio"
 msgstr "Start the tiebreaker"
 
-#: templates/components/_tessera_gara.html:368
+#: templates/components/_tessera_gara.html:373
 #: templates/direttore/_fase_gioco.html:71
 #: templates/direttore/_fase_spareggio.html:42
 msgid "Termina la gara"
 msgstr "End the competition"
 
-#: templates/components/_tessera_gara.html:374
+#: templates/components/_tessera_gara.html:379
 msgid "Segui la diretta"
 msgstr "Watch live"
 
-#: templates/components/_tessera_gara.html:382
+#: templates/components/_tessera_gara.html:387
 msgid "Mettiti in lista d'attesa"
 msgstr "Join the waitlist"
 
-#: templates/components/_tessera_gara.html:403
+#: templates/components/_tessera_gara.html:408
 msgid "Serve un account gratuito: ci vogliono trenta secondi"
 msgstr "A free account is needed: it takes thirty seconds"
 
@@ -22581,7 +22790,7 @@ msgstr "No championships or competitions to show yet."
 msgid "Crea un campionato"
 msgstr "Create a championship"
 
-#: templates/components/_unified_dashboard_header.html:26
+#: templates/components/_unified_dashboard_header.html:28
 msgid "Crea sfida"
 msgstr "Create Match"
 
@@ -24015,30 +24224,30 @@ msgstr "free"
 msgid "finali"
 msgstr "final"
 
-#: templates/direttore/_fase_iscrizioni.html:28
+#: templates/direttore/_fase_iscrizioni.html:37
 msgid "Aprono da sole"
 msgstr "They open on their own"
 
-#: templates/direttore/_fase_iscrizioni.html:30
+#: templates/direttore/_fase_iscrizioni.html:39
 msgid "La gara è già pubblica: chi la trova legge quando potrà iscriversi."
 msgstr ""
 "The competition is already public: whoever finds it reads when "
 "registrations will open."
 
-#: templates/direttore/_fase_iscrizioni.html:32
+#: templates/direttore/_fase_iscrizioni.html:41
 msgid "Iscrizioni scadute"
 msgstr "Entries closed"
 
-#: templates/direttore/_fase_iscrizioni.html:34
+#: templates/direttore/_fase_iscrizioni.html:43
 #, python-format
 msgid "Chiuse il %(quando)s"
 msgstr "Closed on %(quando)s"
 
-#: templates/direttore/_fase_iscrizioni.html:34
+#: templates/direttore/_fase_iscrizioni.html:43
 msgid "Chiuse"
 msgstr "Closed"
 
-#: templates/direttore/_fase_iscrizioni.html:38
+#: templates/direttore/_fase_iscrizioni.html:47
 #, python-format
 msgid ""
 "Sono arrivati %(n)s iscritti sugli %(min)s che servono. Puoi allungare i "
@@ -24049,7 +24258,7 @@ msgstr ""
 "deadline or cancel the competition: either way the registered players are"
 " notified."
 
-#: templates/direttore/_fase_iscrizioni.html:40
+#: templates/direttore/_fase_iscrizioni.html:49
 #, python-format
 msgid ""
 "%(n)s iscritti, il minimo c’è: puoi avviare la gara o riaprire le "
@@ -24058,71 +24267,89 @@ msgstr ""
 "%(n)s registered, the minimum is there: you can start the competition or "
 "reopen registrations."
 
-#: templates/direttore/_fase_iscrizioni.html:46
+#: templates/direttore/_fase_iscrizioni.html:55
 #, python-format
 msgid "%(n)s iscritti su %(max)s"
 msgstr "%(n)s registered out of %(max)s"
 
-#: templates/direttore/_fase_iscrizioni.html:54
+#: templates/direttore/_fase_iscrizioni.html:65
+#, python-format
+msgid ""
+"È la tua prima gara: si gioca con almeno %(min)s iscritti, anche non "
+"registrati, e per ora sono %(n)s."
+msgstr ""
+"This is your first competition: it needs at least %(min)s players, "
+"unregistered ones included, and so far there are %(n)s."
+
+#: templates/direttore/_fase_iscrizioni.html:67
+#, python-format
+msgid ""
+"È la tua prima gara: vale il minimo della gara, %(min)s iscritti, e per "
+"ora sono %(n)s."
+msgstr ""
+"This is your first competition: the competition's minimum applies, "
+"%(min)s players, and so far there are %(n)s."
+
+#: templates/direttore/_fase_iscrizioni.html:70
 #, python-format
 msgid "Servono almeno %(min)s iscritti"
 msgstr "At least %(min)s registrations are needed"
 
-#: templates/direttore/_fase_iscrizioni.html:54
+#: templates/direttore/_fase_iscrizioni.html:71
 #, python-format
 msgid "chiudono %(quando)s"
 msgstr "they close %(quando)s"
 
-#: templates/direttore/_fase_iscrizioni.html:63
+#: templates/direttore/_fase_iscrizioni.html:80
 msgid "Modifica le date"
 msgstr "Edit the dates"
 
-#: templates/direttore/_fase_iscrizioni.html:77
+#: templates/direttore/_fase_iscrizioni.html:94
 #, python-format
 msgid "Manca %(n)d iscritto"
 msgid_plural "Mancano %(n)d iscritti"
 msgstr[0] "%(n)d registration missing"
 msgstr[1] "%(n)d registrations missing"
 
-#: templates/direttore/_fase_iscrizioni.html:89
+#: templates/direttore/_fase_iscrizioni.html:106
 msgid "Annulla la gara"
 msgstr "Cancel the competition"
 
-#: templates/direttore/_fase_iscrizioni.html:91
+#: templates/direttore/_fase_iscrizioni.html:108
 #, python-format
 msgid "L’iscritto riceve la notifica dell’annullamento."
 msgid_plural "I %(n)d iscritti ricevono la notifica dell’annullamento."
 msgstr[0] "The registered player gets the cancellation notice."
 msgstr[1] "The %(n)d registered players get the cancellation notice."
 
-#: templates/direttore/_fase_iscrizioni.html:119
+#: templates/direttore/_fase_iscrizioni.html:136
 msgid "Da tenere d'occhio"
 msgstr "Worth keeping an eye on"
 
-#: templates/direttore/_fase_iscrizioni.html:123
+#: templates/direttore/_fase_iscrizioni.html:140
 msgid "cambia prima di avviare"
 msgstr "change them before starting"
 
-#: templates/direttore/_fase_iscrizioni.html:123
+#: templates/direttore/_fase_iscrizioni.html:140
 #: templates/direttore/_fase_preparazione.html:159
 msgid "nessun tavolo: la sala non ne ha dichiarati"
 msgstr "no tables: the venue has not declared any"
 
-#: templates/direttore/_fase_iscrizioni.html:133
+#: templates/direttore/_fase_iscrizioni.html:150
 #: templates/direttore/_fase_preparazione.html:182
 #, python-format
 msgid "se si arriva a %(n)s iscritti"
 msgstr "if %(n)s players register"
 
-#: templates/direttore/_fase_iscrizioni.html:137
+#: templates/direttore/_fase_iscrizioni.html:154
 msgid "senza scadenza"
 msgstr "no deadline"
 
-#: templates/direttore/_fase_iscrizioni.html:142
+#: templates/direttore/_fase_iscrizioni.html:159
 msgid "Chiudi le iscrizioni"
 msgstr "Close registrations"
 
-#: templates/direttore/_fase_iscrizioni.html:142
+#: templates/direttore/_fase_iscrizioni.html:159
 msgid "la gara torna in preparazione"
 msgstr "the competition goes back to preparation"
 
@@ -25391,18 +25618,18 @@ msgstr "The whole bracket"
 msgid "Gestione Gara %(id)s - Admin"
 msgstr "Competition %(id)s Management - Admin"
 
-#: templates/direttore/gara.html:33 templates/direttore/gara.html:76
+#: templates/direttore/gara.html:33 templates/direttore/gara.html:80
 #: templates/direttore/impostazioni.html:16
 #: templates/direttore/impostazioni.html:20
 msgid "Impostazioni gara"
 msgstr "Competition settings"
 
-#: templates/direttore/gara.html:49
+#: templates/direttore/gara.html:53
 #, python-format
 msgid "Gara %(n)s di %(tot)s"
 msgstr "Competition %(n)s of %(tot)s"
 
-#: templates/direttore/gara.html:76
+#: templates/direttore/gara.html:80
 msgid "direttori, vetrina, tavoli"
 msgstr "directors, showcase, tables"
 
@@ -30749,12 +30976,12 @@ msgid "Aiuta gli altri a scegliere"
 msgstr "Help others choose"
 
 #: templates/player/challenge_detail.html:70
-#: templates/player/giudizio_gara.html:49
+#: templates/player/giudizio_gara.html:50
 msgid "Il tuo voto, da 1 a 5"
 msgstr "Your rating, from 1 to 5"
 
 #: templates/player/challenge_detail.html:74
-#: templates/player/giudizio_gara.html:54
+#: templates/player/giudizio_gara.html:55
 #, python-format
 msgid "%(num)s bilia su 5"
 msgid_plural "%(num)s bilie su 5"
@@ -30949,43 +31176,67 @@ msgid_plural "Su %(num)s giocatori"
 msgstr[0] "Of %(num)s player"
 msgstr[1] "Of %(num)s players"
 
-#: templates/player/giudizio_gara.html:59
+#: templates/player/giudizio_gara.html:60
 msgid "Che cosa è andato bene (facoltativo)"
 msgstr "What went well (optional)"
 
-#: templates/player/giudizio_gara.html:67
+#: templates/player/giudizio_gara.html:68
 msgid "Invia"
 msgstr "Send"
 
-#: templates/player/giudizio_gara.html:77
+#: templates/player/giudizio_gara.html:79
 #, python-format
 msgid "Ha organizzato · voto %(voto)s su %(num)s giudizio"
 msgid_plural "Ha organizzato · voto %(voto)s su %(num)s giudizi"
 msgstr[0] "Organised · rating %(voto)s from %(num)s review"
 msgstr[1] "Organised · rating %(voto)s from %(num)s reviews"
 
-#: templates/player/giudizio_gara.html:79
+#: templates/player/giudizio_gara.html:81
 #, python-format
 msgid "Ha organizzato · il voto si vede da %(soglia)s giudizi, ne manca %(num)s"
 msgid_plural "Ha organizzato · il voto si vede da %(soglia)s giudizi, ne mancano %(num)s"
 msgstr[0] "Organised · the rating shows from %(soglia)s reviews, %(num)s to go"
 msgstr[1] "Organised · the rating shows from %(soglia)s reviews, %(num)s to go"
 
-#: templates/player/giudizio_gara.html:89
+#: templates/player/giudizio_gara.html:93
+msgid ""
+"Sei iscritto a questa gara. Se non l'hai giocata, dillo: le partite di "
+"questa gara non conteranno per te, né per l'ELO né nel tuo profilo."
+msgstr ""
+"You are entered in this competition. If you did not play it, say so: its "
+"matches will not count for you, neither for the Elo nor in your profile."
+
+#: templates/player/giudizio_gara.html:99
+msgid ""
+"Dire che non hai giocato questa gara? Le tue partite di questa gara non "
+"conteranno più né per l'ELO né nel tuo profilo, e non si torna indietro. "
+"Se lo dicono due iscritti, la gara non conta per nessuno."
+msgstr ""
+"Say you did not play this competition? Your matches in it will no longer "
+"count for the Elo or in your profile, and this cannot be undone. If two "
+"entrants say so, the competition counts for nobody."
+
+#: templates/player/giudizio_gara.html:99
+msgid "Non ho giocato"
+msgstr "I did not play"
+
+#: templates/player/giudizio_gara.html:100
+msgid "Non ho giocato questa gara"
+msgstr "I did not play this competition"
+
+#: templates/player/giudizio_gara.html:104
 msgid ""
 "Segnalare che la gara non si è giocata? Al posto del voto resta la tua "
-"segnalazione, e non si cambia. Se lo dice anche un altro giocatore, "
-"l'amministratore controlla la gara."
+"segnalazione, e non si cambia."
 msgstr ""
 "Report that the competition was not played? Your report takes the place "
-"of a rating, and it cannot be changed. If another player says so too, the"
-" administrator will check the competition."
+"of a rating, and it cannot be changed."
 
-#: templates/player/giudizio_gara.html:89
+#: templates/player/giudizio_gara.html:104
 msgid "Segnala la gara"
 msgstr "Report the competition"
 
-#: templates/player/giudizio_gara.html:90
+#: templates/player/giudizio_gara.html:105
 msgid "La gara non si è giocata"
 msgstr "The competition was not played"
 
@@ -31597,12 +31848,12 @@ msgstr "rules, play-offs and history of changes"
 msgid "locandina e link da condividere"
 msgstr "poster and link to share"
 
-#: templates/public/campionatos_list.html:5 templates/public/garas_list.html:50
+#: templates/public/campionatos_list.html:5 templates/public/garas_list.html:57
 #: templates/public/storico_gare.html:11
 msgid "Torna alla home"
 msgstr "Back to the home page"
 
-#: templates/public/campionatos_list.html:8 templates/public/garas_list.html:53
+#: templates/public/campionatos_list.html:8 templates/public/garas_list.html:60
 msgid "Lista pubblica: si consulta senza registrarsi."
 msgstr "Public list: you can read it without registering."
 
@@ -31629,15 +31880,15 @@ msgstr "There are no published championships right now."
 msgid "Gare aperte a tutti"
 msgstr "Tournaments open to everyone"
 
-#: templates/public/garas_list.html:59
+#: templates/public/garas_list.html:66
 msgid "Attive e prossime"
 msgstr "Active and upcoming"
 
-#: templates/public/garas_list.html:66
+#: templates/public/garas_list.html:73
 msgid "Non ci sono gare attive in questo momento."
 msgstr "There are no active tournaments right now."
 
-#: templates/public/garas_list.html:73
+#: templates/public/garas_list.html:80
 msgid "Gare passate"
 msgstr "Past competitions"
 
@@ -31947,11 +32198,6 @@ msgstr ""
 msgid "Iscriviti alla gara"
 msgstr "Register for the competition"
 
-#: templates/public/vetrina_campionato.html:256
-#: templates/public/vetrina_gara.html:208
-msgid "Organizza"
-msgstr "Organised by"
-
 #: templates/public/vetrina_gara.html:104
 msgid "Come è andata"
 msgstr "How it went"
@@ -31979,11 +32225,16 @@ msgstr "%(iscritti)s of %(posti)s seats"
 msgid "Posti occupati"
 msgstr "Seats taken"
 
-#: templates/public/vetrina_gara.html:175
+#: templates/public/vetrina_gara.html:159
+#, python-format
+msgid "Con %(min)s iscritti la gara si gioca: per ora %(n)s."
+msgstr "With %(min)s players the competition is on: %(n)s so far."
+
+#: templates/public/vetrina_gara.html:188
 msgid "Condividi il risultato"
 msgstr "Share the result"
 
-#: templates/public/vetrina_gara.html:179
+#: templates/public/vetrina_gara.html:192
 msgid "Vedi le altre gare"
 msgstr "See other competitions"
 

@@ -4936,7 +4936,7 @@ class TestPrimoDegliEsclusiDiUnaFascia:
 
 @pytest.mark.unit
 class TestGiudizioDopoLaGara:
-    """`SPECIFICHE.md`, «Il giudizio dopo la gara» (righe 197–209)."""
+    """`SPECIFICHE.md`, «Il giudizio dopo la gara» (righe 225–238)."""
 
     @staticmethod
     def _gara_giocata(db_session, organizzatore, coppie):
@@ -4971,7 +4971,7 @@ class TestGiudizioDopoLaGara:
         return gara
 
     def test_il_voto_va_da_1_a_5(self, db_session):
-        """`SPECIFICHE.md` riga 201.
+        """`SPECIFICHE.md` riga 229.
 
         > un **voto da 1 a 5**, disegnato a cinque bilie
         """
@@ -4987,7 +4987,7 @@ class TestGiudizioDopoLaGara:
         assert GiudizioService.giudica(gara.id, b.id, 5).voto == 5
 
     def test_il_voto_di_chi_organizza_si_vede_da_5_giudizi(self, db_session):
-        """`SPECIFICHE.md` riga 206.
+        """`SPECIFICHE.md` riga 234.
 
         > Il **voto di chi organizza** è la media dei voti delle gare di cui è
         > titolare […] e si mostra solo da **5 giudizi** in su: prima si legge
@@ -5010,11 +5010,13 @@ class TestGiudizioDopoLaGara:
         assert cinque.media == pytest.approx(3.0)
 
     def test_la_contesa_scatta_alla_seconda_segnalazione(self, db_session):
-        """`SPECIFICHE.md` riga 207.
+        """`SPECIFICHE.md` riga 235.
 
         > Quando almeno **2** giocatori dicono che la gara non si è giocata, la
-        > gara è **contesa** e l'amministratore riceve una notifica
+        > gara è **contesa**. […] fino a quella data la contesa mandava una
+        > notifica all'amministratore […] Tolta: la contestazione agisce da sola.
         """
+        from models.giudizio.models import GaraContesa
         from models.giudizio.service import GiudizioService
         from models.notification.models import Notification, NotificationType
 
@@ -5023,18 +5025,22 @@ class TestGiudizioDopoLaGara:
         org, a, b = _utente(db_session), _utente(db_session), _utente(db_session)
         gara = self._gara_giocata(db_session, org, [(a, b)])
 
-        def notifiche() -> int:
-            return Notification.query.filter_by(
-                user_id=admin.id, notification_type=NotificationType.GARA_CONTESTATA
-            ).count()
+        def contese() -> int:
+            return GaraContesa.query.filter_by(gara_id=gara.id).count()
 
         GiudizioService.segnala_non_giocata(gara.id, a.id)
-        assert notifiche() == 0
+        assert contese() == 0
         GiudizioService.segnala_non_giocata(gara.id, b.id)
-        assert notifiche() == 1
+        assert contese() == 1
+        assert (
+            Notification.query.filter_by(
+                notification_type=NotificationType.GARA_CONTESTATA
+            ).count()
+            == 0
+        )
 
     def test_non_disputata_dopo_24_ore(self, db_session):
-        """`SPECIFICHE.md` riga 208.
+        """`SPECIFICHE.md` riga 236.
 
         > le gare **non disputate** — mai avviate (né annullate) con la data
         > passata da più di **24 ore**
@@ -5059,3 +5065,115 @@ class TestGiudizioDopoLaGara:
         inizio = datetime(2026, 12, 10, 21, 0)
         assert not gara_non_disputata(gara, inizio + timedelta(hours=24))
         assert gara_non_disputata(gara, inizio + timedelta(hours=24, minutes=1))
+
+
+class TestChiOrganizzaUnaGara:
+    """SPECIFICHE.md, «Gare» → «Chi organizza una gara» (ADR-089, 2026-12-20).
+
+    «Chi non ha ancora portato a termine una gara è alla prima gara. Finché lo
+    è: […] può avere aperta una sola gara singola alla volta […] la gara si
+    gioca solo da 3 iscritti in su.» Era 4 fino al 2026-12-20.
+    """
+
+    def test_la_prima_gara_si_gioca_da_tre_iscritti(self):
+        """«la gara si gioca solo da 3 iscritti in su»."""
+        from models.organizzatore.prima_gara import MINIMO_ISCRITTI_PRIMA_GARA
+
+        assert MINIMO_ISCRITTI_PRIMA_GARA == 3
+
+    def test_alla_prima_gara_una_gara_aperta_alla_volta(self):
+        """«può avere aperta una sola gara singola alla volta»."""
+        from models.organizzatore.prima_gara import GARE_APERTE_ALLA_PRIMA_GARA
+
+        assert GARE_APERTE_ALLA_PRIMA_GARA == 1
+
+    def test_anche_il_non_registrato_fa_numero(self):
+        """«Nei 3 iscritti contano **anche i giocatori non ancora registrati**»
+        (`SPECIFICHE.md` riga 188, decisione del committente del 2026-12-20)."""
+        from models.organizzatore.prima_gara import conta_per_la_prima_gara
+        from models.user.models import User
+
+        assert conta_per_la_prima_gara(User(username="vero", is_placeholder=False))
+        assert conta_per_la_prima_gara(User(username="nonreg", is_placeholder=True))
+
+    def test_la_prova_non_e_mai_una_prima_gara(self, db_session):
+        """«Le gare di prova (ADR-058) non contano in nessuno di questi conti»."""
+        from models.organizzatore.prima_gara import e_prima_gara
+
+        gara = Gara(
+            number=1,
+            name=f"Prova {uuid.uuid4().hex[:6]}",
+            date=date.today(),
+            discipline=Discipline.NINE_BALL.value,
+            distance=3,
+            is_prova=True,
+        )
+        assert not e_prima_gara(gara)
+
+
+# ══ La gara di chi non è ancora garante (ADR-093) ══════════════════════════
+
+
+@pytest.mark.unit
+class TestLaGaraDiChiNonEAncoraGarante:
+    """`SPECIFICHE.md`, «Chi organizza una gara» → «La gara di chi non è ancora
+    garante» (righe 192–203), regola del committente del 2026-12-20."""
+
+    def test_si_diventa_garanti_da_5_giudizi(self):
+        """`SPECIFICHE.md` riga 198.
+
+        > Chi organizza da sé diventa **garante** quando il suo voto è
+        > visibile, cioè da **5 giudizi**
+        """
+        from models.giudizio.regole import GIUDIZI_PER_MOSTRARE_IL_VOTO
+        from models.organizzatore.garanzia import GIUDIZI_PER_ESSERE_GARANTE
+
+        assert GIUDIZI_PER_ESSERE_GARANTE == 5
+        assert GIUDIZI_PER_ESSERE_GARANTE == GIUDIZI_PER_MOSTRARE_IL_VOTO
+
+    def test_l_elo_aspetta_7_giorni_dalla_conclusione(self, db_session):
+        """`SPECIFICHE.md` riga 200.
+
+        > non muovono l'ELO […] per **7 giorni** dalla conclusione. Passati i
+        > 7 giorni senza che la gara sia contestata diventano **definitive da
+        > sole**
+        """
+        from datetime import datetime, timedelta
+
+        from models.organizzatore.garanzia import (
+            GIORNI_DI_ATTESA,
+            StatoGaranzia,
+            fissa_alla_conclusione,
+            stato_della_gara,
+        )
+
+        assert GIORNI_DI_ATTESA == 7
+        concl = datetime(2026, 12, 1, 22, 0)
+        gara = Gara(
+            name=f"Attesa {uuid.uuid4().hex[:6]}",
+            number=1,
+            date=date(2026, 12, 1),
+            discipline=Discipline.NINE_BALL.value,
+            distance=5,
+            status=GaraStatus.COMPLETED.value,
+            completed_at=concl,
+            attende_garanzia=True,
+        )
+        db_session.add(gara)
+        db_session.flush()
+        fissa_alla_conclusione(gara)
+        quasi = concl + timedelta(days=7) - timedelta(seconds=1)
+        assert stato_della_gara(gara, quasi) is StatoGaranzia.IN_ATTESA
+        assert (
+            stato_della_gara(gara, concl + timedelta(days=7))
+            is StatoGaranzia.DEFINITIVA
+        )
+
+    def test_la_gara_e_contestata_da_2_contestazioni(self):
+        """`SPECIFICHE.md` riga 202.
+
+        > Con **2 contestazioni** la gara è **contestata**
+        """
+        from models.organizzatore.garanzia import CONTESTAZIONI_PER_LA_GARA
+
+        assert CONTESTAZIONI_PER_LA_GARA == 2

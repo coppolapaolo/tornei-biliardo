@@ -181,3 +181,25 @@ citata in `SPECIFICHE.md` e verificata in
 - ADR-058 (gara di prova), ADR-062 (lingua di chi riceve), ADR-065 (voto a
   bilie), ADR-074 (conferme), ADR-085 (giocatori non registrati), ADR-089
   (chiunque organizza)
+
+## Emendamento (2026-12-20): la contesa non avvisa più l'amministratore
+
+Il committente ha deciso, con la regola della gara di chi non è ancora
+garante (ADR-093), che **la contestazione agisce da sola e non arriva mai
+all'amministratore**. Alla seconda segnalazione «la gara non si è giocata» la
+gara resta **contesa** — la riga di `GaraContesa` si scrive come prima, una
+volta sola, e diventa il fatto che l'ADR-093 legge — ma nessuna notifica
+parte: `_avvisa_gli_amministratori` è tolta, e così il testo «l'amministratore
+controlla la gara» dal foglio di conferma e dal messaggio dopo l'invio.
+`NotificationType.GARA_CONTESTATA` resta nell'enum solo per leggere le
+notifiche già scritte.
+
+Cambia anche chi può segnalare. Sulla gara che attende la garanzia la
+segnalazione è la **contestazione** dell'ADR-093: la fa ogni iscritto, anche
+senza aver giocato una partita, e ha effetti sull'ELO e sui conti di chi
+organizza. Sulle altre gare resta quella di questo ADR — chi ha giocato, una
+volta, al posto del voto — ed è un fatto senza effetti.
+
+Il voto di chi organizza non conta più i giudizi delle gare in attesa poi
+contestate (`_gare_organizzate`): una gara finta con cinque amici che la
+votano non deve far diventare garante chi l'ha inventata.

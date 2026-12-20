@@ -1,0 +1,39 @@
+{# templates/components/_gara_garanzia.html — Design System 7c
+
+   La gara di chi non è ancora garante (ADR-093): in cima alla pagina, per
+   chiunque la apra — giocatore, ospite, direttore. Riceve `garanzia_gara`
+   (dict con `stato` «attesa» o «contestata», `fino_al`, `contesta`,
+   `giudizi` e `giorni` dalle regole) o None:
+   lo decide la route, e una gara garantita o definitiva non mostra niente.
+
+   La forma è quella del richiamo del giudizio (`c7-giudizio-richiamo`), sui
+   toni di stato del tema: avviso per l'attesa, errore tenue per la gara
+   contestata. «Non ho giocato» porta alla pagina del giudizio, dove la
+   conferma la chiede il foglio (ADR-074). Nessun `id` né script. #}
+{% if garanzia_gara %}
+{% if garanzia_gara.stato == 'contestata' %}
+<div class="c7-card c7-card--err c7-giudizio-richiamo" data-garanzia="contestata">
+  <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
+  <span class="c7-giudizio-richiamo__testo">
+    <span class="c7-rows__title">{{ _("Gara contestata") }}</span>
+    <span class="c7-rows__sub">{{ _("Due iscritti dicono di non averla giocata: le sue partite non contano per l'ELO di nessuno. La classifica resta com'è.") }}</span>
+  </span>
+</div>
+{% else %}
+<div class="c7-card c7-card--warn c7-giudizio-richiamo" data-garanzia="attesa">
+  <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+  <span class="c7-giudizio-richiamo__testo">
+    {% if garanzia_gara.fino_al %}
+    <span class="c7-rows__title">{{ _("In attesa fino al %(data)s", data=garanzia_gara.fino_al|date_local) }}</span>
+    <span class="c7-rows__sub">{{ _("Chi organizza non ha ancora %(giudizi)s giudizi: le partite entrano nell'ELO a quella data, se la gara non viene contestata.", giudizi=garanzia_gara.giudizi) }}</span>
+    {% else %}
+    <span class="c7-rows__title">{{ _("In attesa di garanzia") }}</span>
+    <span class="c7-rows__sub">{{ _("Chi organizza non ha ancora %(giudizi)s giudizi: le partite entrano nell'ELO %(giorni)s giorni dopo la fine della gara, se non viene contestata.", giudizi=garanzia_gara.giudizi, giorni=garanzia_gara.giorni) }}</span>
+    {% endif %}
+    {% if garanzia_gara.contesta and feature_visible('player.giudizio_gara') %}
+    <a class="c7-garanzia__contesta" href="{{ url_for('player.giudizio_gara', gara_id=gara.id) }}">{{ _("Non hai giocato? Dillo") }}</a>
+    {% endif %}
+  </span>
+</div>
+{% endif %}
+{% endif %}

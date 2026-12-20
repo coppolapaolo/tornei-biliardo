@@ -128,6 +128,10 @@
             {% import "components/_preset_modulo.html" as preset with context %}
             <div class="mb-4" data-solo-completa {% if e_semplice %}hidden{% endif %}>{{ preset.barra('#gara-form') }}</div>
 
+            {# Chi è alla prima gara ne ha una aperta alla volta (ADR-089):
+               lo si dice prima del modulo, che resta buono per una prova. #}
+            {% include "components/_prima_gara_aperta.html" %}
+
             <!-- Wizard Progress -->
             <div class="wizard-progress" data-solo-completa {% if e_semplice %}hidden{% endif %}>
                 <div class="progress-line" id="progress-line"></div>

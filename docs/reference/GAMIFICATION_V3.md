@@ -119,6 +119,17 @@ successivo. I nuovi utenti lo eseguono dopo la registrazione.
 > soglie basse all'inizio). La console `/admin/features` con preview d'impatto è
 > il luogo per la calibrazione.
 
+> **Emendamento del 2026-12-20 (ADR-089), deciso dal committente.** Le righe
+> «Richiedere ruolo director» e «Creare gara» non valgono più per la **gara
+> singola**: **niente approvazione**, qualunque giocatore registrato che ha
+> finito l'onboarding crea una gara singola e ne diventa il direttore,
+> prendendo il ruolo da sé. Il freno al rumore non è più un permesso ma la
+> **prima gara**: chi non ha ancora portato a termine una gara ne ha aperta una
+> sola alla volta, la sua gara porta l'etichetta «PRIMA GARA» e si gioca solo da
+> 3 iscritti in su (SPECIFICHE.md, «Chi organizza una gara»). Le gare di prova
+> non contano e non fanno direttori. La richiesta di diventare direttore resta per chi la vuole, e la
+> riga «Creare campionato» resta com'è.
+
 ## 9. Creare drill per altri — slot a engagement
 
 **Ingresso (metrica pura)**: chi ha completato **N drill** (proposta: N=10,

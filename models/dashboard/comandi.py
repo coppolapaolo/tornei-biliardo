@@ -123,28 +123,33 @@ def comando_per(gara: Gara) -> Optional[ComandoVM]:
     if stato == GaraStatus.SETUP.value:
         return ComandoVM(tipo=ComandoDirezione.APRI_ISCRIZIONI)
 
+    # Il requisito di iscritti lo dice `prima_gara`: alla prima gara di chi
+    # organizza servono 3 iscritti, non registrati compresi (ADR-089),
+    # altrimenti il minimo della gara sugli iscritti attivi.
     if reale == GaraStatus.INSCRIPTION.value:
-        iscritti = gara.get_active_inscriptions_count()
-        minimo = gara.min_participants or 0
+        from models.organizzatore.prima_gara import requisito_di_avvio
+
+        requisito = requisito_di_avvio(gara)
         return ComandoVM(
             tipo=ComandoDirezione.AVVIA_GARA,
-            bloccato=iscritti < minimo,
-            iscritti=iscritti,
-            minimo=minimo,
+            bloccato=requisito.bloccato,
+            iscritti=requisito.iscritti,
+            minimo=requisito.minimo,
         )
 
     if reale == ProvaDerivedStatus.INSCRIPTION_CLOSED.value:
-        iscritti = gara.get_active_inscriptions_count()
-        minimo = gara.min_participants or 0
-        if iscritti >= minimo:
+        from models.organizzatore.prima_gara import requisito_di_avvio
+
+        requisito = requisito_di_avvio(gara)
+        if not requisito.bloccato:
             return ComandoVM(tipo=ComandoDirezione.AVVIA_GARA)
         # Le iscrizioni sono scadute e i giocatori non bastano: l'unica mossa
         # che sblocca la gara è riaprire la finestra.
         return ComandoVM(
             tipo=ComandoDirezione.ESTENDI_ISCRIZIONI,
             bloccato=True,
-            iscritti=iscritti,
-            minimo=minimo,
+            iscritti=requisito.iscritti,
+            minimo=requisito.minimo,
         )
 
     if reale == ProvaDerivedStatus.INSCRIPTION_NOT_YET_OPEN.value:

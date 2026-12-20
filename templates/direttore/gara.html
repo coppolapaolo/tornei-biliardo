@@ -38,6 +38,10 @@
 {% block content %}
 {# Competizione di prova (ADR-058): il banner viene prima di tutto. #}
 {% include "direttore/_prova_in_testa.html" %}
+{# La gara di chi non è ancora garante (ADR-093): anche chi la dirige lo legge. #}
+{% if garanzia_gara %}
+<div class="mb-3">{% include "components/_gara_garanzia.html" %}</div>
+{% endif %}
 
 {# La gara dentro un campionato: da dove viene e quanto pesa, sopra la
    striscia. Il titolo e' della gara; qui il campionato, che la testata dice

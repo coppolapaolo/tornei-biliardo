@@ -519,6 +519,133 @@ def _nomi_del_tabellone_da_sorteggiare(gara: Gara) -> dict:
     return albero.nomi_turni() if albero is not None else {}
 
 
+def _organizza_e_avvio(gara: Gara, user_can_manage: bool):
+    """(organizza, requisito_avvio) per la pagina della gara (ADR-089).
+
+    ``organizza`` serve alla card «Organizza» di chi guarda: c'è per le gare
+    singole vere, non per quelle di un campionato né per una prova, e solo
+    quando ha qualcosa da dire che la riga «Direzione di gara» non dice già.
+    Lo decide :func:`_card_organizza_ha_da_dire`, un punto solo: sulle gare
+    dei direttori di oggi la pagina resta quella di prima.
+    ``requisito_avvio`` c'è solo finché la gara può ancora partire — in
+    preparazione o in iscrizione: una gara annullata prima del turno 1 ha
+    ancora ``current_round == 0``, e non deve dire «con 3 iscritti si gioca».
+    """
+    from models.organizzatore.prima_gara import (
+        STATI_PRIMA_DELL_AVVIO,
+        chi_organizza,
+        e_prima_gara,
+        requisito_di_avvio,
+    )
+
+    requisito = (
+        requisito_di_avvio(gara) if gara.status in STATI_PRIMA_DELL_AVVIO else None
+    )
+    organizza = None
+    organizzatore = chi_organizza(gara)
+    if organizzatore is not None and not gara.is_prova and not user_can_manage:
+        prima_gara = (
+            requisito.prima_gara if requisito is not None else e_prima_gara(gara)
+        )
+        from models.giudizio.service import voto_di_chi_organizza
+
+        voto = voto_di_chi_organizza(organizzatore.id)
+        if _card_organizza_ha_da_dire(
+            prima_gara=prima_gara, voto_visibile=voto.mostrabile
+        ):
+            organizza = {
+                "user": organizzatore,
+                "partite": _partite_visibili(organizzatore.id),
+                "prima_gara": prima_gara,
+                "voto": voto if voto.mostrabile else None,
+            }
+    return organizza, requisito
+
+
+def _garanzia_della_pagina(gara: Gara, giudizio_in_sospeso: bool):
+    """Lo stato della garanzia da mostrare in cima alla gara, o None (ADR-093).
+
+    Solo per la gara di chi non è ancora garante, e solo finché ha qualcosa
+    da dire: in attesa (con la data, se la gara è conclusa) o contestata.
+    Definitiva, la pagina torna quella di tutte le gare. ``contesta`` c'è per
+    l'iscritto che può ancora dire «non ho giocato» e non ha già il richiamo
+    del giudizio, che porta alla stessa pagina.
+    """
+    if not gara.attende_garanzia:
+        return None
+    from models.giudizio.service import giudizio_di
+    from models.organizzatore.garanzia import (
+        GIORNI_DI_ATTESA,
+        GIUDIZI_PER_ESSERE_GARANTE,
+        StatoGaranzia,
+        puo_contestare,
+        stato_della_gara,
+    )
+
+    regole = {"giudizi": GIUDIZI_PER_ESSERE_GARANTE, "giorni": GIORNI_DI_ATTESA}
+    stato = stato_della_gara(gara)
+    if stato is StatoGaranzia.CONTESTATA:
+        return {"stato": "contestata", "fino_al": None, "contesta": False, **regole}
+    if stato is not StatoGaranzia.IN_ATTESA:
+        return None
+    contesta = bool(
+        current_user.is_authenticated
+        and not giudizio_in_sospeso
+        and puo_contestare(gara, current_user)
+        and giudizio_di(gara.id, current_user.id) is None
+    )
+    return {
+        "stato": "attesa",
+        "fino_al": gara.garanzia_fino_al,
+        "contesta": contesta,
+        **regole,
+    }
+
+
+def _card_organizza_ha_da_dire(*, prima_gara: bool, voto_visibile: bool) -> bool:
+    """Se la card «Organizza» ha qualcosa da dire che la pagina non dice già.
+
+    Il nome di chi dirige c'è già nella riga «Direzione di gara»: ripeterlo in
+    una card in cima a ogni gara singola cambiava la pagina di tutte le gare
+    esistenti senza aggiungere niente. La card compare solo con una notizia:
+
+    * chi organizza è **alla prima gara** (ADR-089);
+    * oppure chi organizza ha un **voto visibile**, cioè da
+      `GIUDIZI_PER_MOSTRARE_IL_VOTO` giudizi in su (ADR-091,
+      `voto_di_chi_organizza`): la card lo scrive.
+
+    La decisione resta qui, in un punto solo: il template mostra quello che
+    riceve.
+    """
+    return prima_gara or voto_visibile
+
+
+def _partite_visibili(user_id: int) -> Optional[int]:
+    """Quante partite di chi organizza può vedere chi legge, o None.
+
+    Stesse regole del profilo altrui: il numero c'è solo se le statistiche
+    sono visibili a chi legge (``PrivacyService.can_view_field``), e si conta
+    su tutto lo storico dopo aver tolto le partite nascoste
+    (``filter_visible_entries``).
+    """
+    from models.player.history_service import HistoryFilters, PlayerHistoryService
+    from models.user.privacy_service import PrivacyService
+
+    viewer_id = current_user.id if current_user.is_authenticated else None
+    is_admin = bool(current_user.is_authenticated and current_user.is_admin)
+    if not is_admin and not PrivacyService.can_view_field(
+        viewer_id, user_id, "statistics"
+    ):
+        return None
+    pagina, _stats = PlayerHistoryService.get_unified_match_history(
+        user_id, HistoryFilters(), per_page=1_000_000
+    )
+    visibili = PlayerHistoryService.filter_visible_entries(
+        user_id, viewer_id, pagina.items, is_admin=is_admin
+    )
+    return PlayerHistoryService.stats_of(visibili).total_matches
+
+
 @competition_bp.route("/<int:gara_id>")
 def gara_detail(gara_id):
     """
@@ -559,6 +686,8 @@ def gara_detail(gara_id):
     )
     if giudizio_in_sospeso and request.args.get("giudizio") != "dopo":
         return redirect(url_for("player.giudizio_gara", gara_id=gara_id))
+
+    garanzia_gara = _garanzia_della_pagina(gara, giudizio_in_sospeso)
 
     # Carica dati in base al contesto utente
     if user_can_manage:
@@ -1001,9 +1130,16 @@ def gara_detail(gara_id):
             )
         )
 
+    # Chiunque organizza (ADR-089): chi ha creato la gara singola, se è alla
+    # prima gara, e il requisito di iscritti per avviarla. Le tre cose le sa
+    # `models/organizzatore/prima_gara.py`; qui si raccolgono per i template.
+    organizza, requisito_avvio = _organizza_e_avvio(gara, user_can_manage)
+
     contesto_pagina = dict(
         gara=gara,
         **vista,
+        organizza=organizza,
+        requisito_avvio=requisito_avvio,
         prova_iscrizioni=prova_iscrizioni,
         x_choice_last_inscribed=x_choice_last_inscribed,
         anteprima_gironi=anteprima_gironi,
@@ -1063,6 +1199,7 @@ def gara_detail(gara_id):
         nomi_turno_finali=nomi_turno_finali,
         nomi_partite_finali=nomi_partite_finali,
         giudizio_in_sospeso=giudizio_in_sospeso,
+        garanzia_gara=garanzia_gara,
     )
     # Due chiamate letterali, non un nome in variabile: l'analisi di
     # raggiungibilita' dei template (`test_no_orphan_templates`) legge il

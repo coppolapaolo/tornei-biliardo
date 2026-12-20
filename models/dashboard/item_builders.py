@@ -13,6 +13,7 @@ from models.campionato.models import Campionato
 from models.user.models import DirectorAssignment, User
 from models.competition.models import Gara
 from models.status_enum import GaraStatus
+from models.user.permissions import PermissionChecker
 from models.user.role_enum import UserRole
 
 from .view_models import (
@@ -233,10 +234,22 @@ def caps_for(user: User) -> CapabilityVM:
         can_create_campionato = user.can_access("create_campionato")
     else:
         can_create_campionato = is_admin or is_director
+    # Il direttore che il ruolo l'ha preso da sé (ADR-089) vede il pulsante
+    # solo quando il server glielo lascerebbe usare. Per tutti gli altri la
+    # risposta è quella di prima: la seconda condizione per loro è vera.
+    if can_create_campionato and is_director and not is_admin:
+        from models.organizzatore.prima_gara import puo_creare_un_campionato
+
+        can_create_campionato = puo_creare_un_campionato(user)
 
     return CapabilityVM(
         can_create_campionato=can_create_campionato,
-        can_create_standalone=is_admin or is_director,
+        # Chiunque organizza (ADR-089): anche il giocatore, finito l'onboarding.
+        can_create_standalone=bool(
+            is_admin
+            or is_director
+            or PermissionChecker.can_create_standalone_gara(user)
+        ),
         can_register_self=not is_admin,
         can_create_match_proposal=is_player and not is_admin,
     )

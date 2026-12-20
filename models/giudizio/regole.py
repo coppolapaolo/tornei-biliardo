@@ -16,9 +16,9 @@ VOTO_MASSIMO = 5
 GIUDIZI_PER_MOSTRARE_IL_VOTO = 5
 
 #: Quanti giocatori devono dire «la gara non si è giocata» perché la gara sia
-#: **contesa** e l'amministratore riceva la notifica. Scelta da confermare col
-#: committente (20/12/2026): con uno solo basterebbe un giocatore indispettito
-#: per disturbare l'amministratore.
+#: **contesa**. Con uno solo basterebbe un giocatore indispettito. Dal
+#: 2026-12-20 la contesa non avvisa più l'amministratore: sulla gara di chi non
+#: è ancora garante agisce da sola, sulle altre è un fatto (ADR-093).
 SEGNALAZIONI_PER_LA_CONTESA = 2
 
 #: Una gara mai avviata conta come «non disputata» quando la sua data è

@@ -120,10 +120,9 @@ def test_player_blocked_from_director_only(app, production_mode):
     with app.app_context():
         player = FakeUser(is_authenticated=True, is_player=True)
         assert is_endpoint_visible("admin.campionato.wizard_start", player) is False
-        assert (
-            is_endpoint_visible("admin.competition.create_gara_standalone", player)
-            is False
-        )
+        # `create_gara_standalone` non è più fra queste: dal 2026-12-20 chiunque
+        # organizza una gara singola (ADR-089), decisione del committente. Lo
+        # presidia `test_il_giocatore_raggiunge_il_modulo_di_creazione` qui sotto.
         # admin.match.match_detail is the unified match view (player + director),
         # see B8 fix and the comment in utils/feature_flags.py.
         assert (
@@ -465,3 +464,10 @@ def test_logged_in_user_blocked_from_anonymous_only(app, production_mode):
         assert is_endpoint_visible("auth.login", player) is False
         assert is_endpoint_visible("auth.login", director) is False
         assert is_endpoint_visible("auth.login", admin) is True
+
+
+def test_il_giocatore_raggiunge_il_modulo_di_creazione(app, production_mode):
+    """ADR-089: in produzione il giocatore apre il modulo della gara singola."""
+    with app.app_context():
+        player = FakeUser(is_authenticated=True, is_player=True)
+        assert is_endpoint_visible("admin.competition.create_gara_standalone", player)

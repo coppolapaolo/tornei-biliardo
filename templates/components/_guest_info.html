@@ -1,11 +1,25 @@
 {# templates/components/_guest_info.html — 7c #}
 {# Box informazioni per ospiti / non iscritti #}
 
-<section class="c7-card">
+<section class="c7-card" data-guest-info>
+    {# La frase segue cosa può fare chi legge: a chi si può iscrivere non si
+       dice «non puoi partecipare» sotto il pulsante Iscriviti. #}
+    {% if can_inscribe_now %}
+    <div class="c7-kicker">{{ _('Non sei ancora iscritto') }}</div>
+    <p class="text-muted" style="margin: 8px 0 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">
+        {{ _('Le iscrizioni sono aperte: iscriviti per giocare questa gara.') }}
+    </p>
+    {% elif show_login_to_inscribe %}
+    <div class="c7-kicker">{{ _('Stai guardando come ospite') }}</div>
+    <p class="text-muted" style="margin: 8px 0 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">
+        {{ _('Le iscrizioni sono aperte: accedi per iscriverti e giocare questa gara.') }}
+    </p>
+    {% else %}
     <div class="c7-kicker">{{ _('Stai guardando come ospite') }}</div>
     <p class="text-muted" style="margin: 8px 0 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">
         {{ _('Vedi risultati e classifica, ma non puoi partecipare.') }}
     </p>
+    {% endif %}
 
     <hr class="c7-divider">
 
@@ -22,7 +36,9 @@
 
     {# Iscrizione dalla pagina della gara (issue #61): è qui che atterra
        chi segue il link pubblico. #}
-    {% if can_inscribe_now %}
+    {# Con la prima gara il pulsante sta nel blocco scuro (ADR-089). #}
+    {% if iscrizione_nel_blocco %}
+    {% elif can_inscribe_now %}
     <form method="POST" action="{{ url_for('player.inscribe_to_gara', gara_id=gara.id) }}" style="margin-top: 16px;">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="next" value="{{ request.path }}">

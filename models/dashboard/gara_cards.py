@@ -230,6 +230,9 @@ class GaraCardVM:
     #: dei gironi e nelle gare a turni, dove resta «Turno N». La riempie
     #: `enrich_with_progress`.
     nome_partita: Optional[Any] = None
+    #: La gara è la prima di chi la organizza (ADR-089): la tessera porta la
+    #: pastiglia «Prima gara». La riempie `enrich_with_prima_gara`.
+    prima_gara: bool = False
 
     #: Negli elenchi può stare anche una `PlayoffCardVM` (il playoff prima del
     #: primo turno): il template le distingue da qui.
@@ -505,6 +508,31 @@ def build_gara_cards(
     elenchi.concluse = finestra_concluse(tutte_le_concluse, oggi)
     elenchi.concluse_totali = len(tutte_le_concluse)
     return elenchi
+
+
+def enrich_with_prima_gara(elenchi: "ElenchiGare") -> None:
+    """Segna le tessere delle gare che sono una prima gara (ADR-089).
+
+    Due query per tutti gli elenchi, non una per tessera: la domanda la fa
+    `prima_gara.prime_gare_fra`, l'unico posto che sa chi è alla prima gara.
+    Le concluse non si guardano: chi ha concluso una gara non è più alla prima.
+    """
+    from models.organizzatore.prima_gara import prime_gare_fra
+
+    tessere = [
+        c
+        for elenco in (
+            elenchi.mie,
+            elenchi.in_diretta,
+            elenchi.aperte,
+            elenchi.in_arrivo,
+        )
+        for c in elenco
+        if isinstance(c, GaraCardVM)
+    ]
+    prime = prime_gare_fra(c.gara for c in tessere)
+    for c in tessere:
+        c.prima_gara = c.gara.id in prime
 
 
 #: Quante partite degli altri mostrare sotto la propria. Tre bastano a capire

@@ -19,6 +19,15 @@
 {% set minimo = gara.min_participants or 0 %}
 {% set massimo = gara.max_participants %}
 {% set mancano = minimo - iscritti if iscritti < minimo else 0 %}
+{# Alla prima gara di chi organizza servono 3 iscritti, anche non registrati (ADR-089): il
+   requisito lo calcola `prima_gara.requisito_di_avvio`, e vince sul conto
+   fatto qui sopra quando c'è. #}
+{% set _prima = requisito_avvio is defined and requisito_avvio and requisito_avvio.prima_gara %}
+{% if requisito_avvio is defined and requisito_avvio %}
+{% set minimo = requisito_avvio.minimo %}
+{% set mancano = requisito_avvio.mancano %}
+{% endif %}
+{% set contati = requisito_avvio.iscritti if (requisito_avvio is defined and requisito_avvio) else iscritti %}
 {% set _tavoli = gara.get_available_tables() %}
 
 <section class="c7-card c7-card--accent c7-fascia">
@@ -35,7 +44,7 @@
     </h3>
     <div class="c7-fascia__corpo">
       {% if mancano %}
-      {{ _('Sono arrivati %(n)s iscritti sugli %(min)s che servono. Puoi allungare i tempi o annullare la gara: in entrambi i casi gli iscritti ricevono la notifica.', n=iscritti, min=minimo) }}
+      {{ _('Sono arrivati %(n)s iscritti sugli %(min)s che servono. Puoi allungare i tempi o annullare la gara: in entrambi i casi gli iscritti ricevono la notifica.', n=contati, min=minimo) }}
       {% else %}
       {{ _('%(n)s iscritti, il minimo c’è: puoi avviare la gara o riaprire le iscrizioni.', n=iscritti) }}{{ sc.senza_categoria() }}
       {% endif %}
@@ -51,7 +60,15 @@
       <span class="c7-bar"><span class="c7-bar__fill" style="width:{{ [100, (iscritti * 100 / _tot)|round|int]|min }}%"></span></span>
     </div>
     <div class="c7-fascia__corpo">
-      {{ _('Servono almeno %(min)s iscritti', min=minimo) }}{% if gara.inscription_end %} · {{ _('chiudono %(quando)s', quando=gara.inscription_end|datetime_local) }}{% endif %}{{ sc.senza_categoria() }}
+      {% if _prima %}
+      {% if not requisito_avvio.del_minimo_della_gara %}
+      {{ _('È la tua prima gara: si gioca con almeno %(min)s iscritti, anche non registrati, e per ora sono %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
+      {% else %}
+      {{ _('È la tua prima gara: vale il minimo della gara, %(min)s iscritti, e per ora sono %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
+      {% endif %}
+      {% else %}
+      {{ _('Servono almeno %(min)s iscritti', min=minimo) }}
+      {% endif %}{% if gara.inscription_end %} · {{ _('chiudono %(quando)s', quando=gara.inscription_end|datetime_local) }}{% endif %}{{ sc.senza_categoria() }}
     </div>
     {% endif %}
   </div>

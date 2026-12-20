@@ -165,8 +165,35 @@ blocks:
     text: >-
       If the competition did not actually take place, instead of rating tap
       **The competition was not played** and confirm. When at least two
-      players say so, the administrator is alerted and checks. Standings and
-      Elo do not change on their own.
+      players say so, the competition stays marked as disputed. Standings and
+      podium do not change.
+
+  - type: heading
+    id: in_attesa
+    title: "«Pending until …»: competitions by new organisers"
+
+  - type: text
+    text: >-
+      Someone who organises on their own, without being appointed competition
+      director, is not yet a **guarantor** for a while: they become one with 5
+      reviews. Their competitions are played like any other, but the matches
+      count for the Elo **7 days after the competition ends**. At the top of
+      the competition, and next to the matches in your history, you read
+      **«Pending until …»** with the date. You do not have to do anything:
+      after that date the matches count on their own.
+
+  - type: note
+    tone: warning
+    title: "Didn't you play that competition? Say so"
+    text: >-
+      If you were entered in a pending competition you did not play, tap
+      **Didn't play? Say so** at the top of the competition, then **I did not
+      play this competition** and confirm. Any entrant can do it, even after
+      the 7 days. From then on your matches in that competition no longer
+      count for the Elo or in your profile, and do not move your opponents'
+      Elo. When two entrants say so the competition becomes **disputed**:
+      anyone who opens it can read it, and it counts for nobody's Elo. The
+      competition standings stay as they are.
 
   - type: faq
     items:

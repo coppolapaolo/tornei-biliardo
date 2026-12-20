@@ -49,7 +49,10 @@ blocks:
       The competition director is the person who organises. On top of
       everything a player does, they can create competitions and championships,
       open and close registrations, start rounds, assign tables and correct
-      wrong results.
+      wrong results. Any player becomes one by themselves, creating their
+      first single competition with «Organize a competition». Championships
+      have rules of their own: the «New Championship» button appears once
+      you meet them.
 
   - type: shot
     shot: dashboard-direttore

@@ -54,7 +54,6 @@ from models.match.models import Match, TrioMatch
 from models.status_enum import EntityType, GaraStatus, MatchStatus
 from models.transaction.manager import transactional
 from models.user.models import DirectorAssignment, User
-from models.user.role_enum import UserRole
 
 # ── Chi organizza ────────────────────────────────────────────────────────────
 
@@ -77,17 +76,26 @@ def organizzatori_della_gara(gara: Any) -> List[Any]:
 
 
 def _gare_organizzate(user_id: int):
-    """La condizione SQL «gara di cui `user_id` è titolare», fuori le prove."""
+    """La condizione SQL «gara di cui `user_id` è titolare».
+
+    Fuori le prove e le gare contestate (ADR-093).
+    """
     campionati = db.select(DirectorAssignment.entity_id).where(
         DirectorAssignment.user_id == user_id,
         DirectorAssignment.entity_type == EntityType.CAMPIONATO.value,
     )
+    from models.organizzatore.garanzia import condizione_non_contestata
+
     return db.and_(
         Gara.is_prova.is_(False),
         db.or_(
             db.and_(Gara.campionato_id.is_(None), Gara.director_id == user_id),
             Gara.campionato_id.in_(campionati),
         ),
+        # Una gara in attesa di garanzia e poi contestata non vale fra le gare
+        # di chi organizza, e i suoi voti non lo fanno diventare garante
+        # (ADR-093).
+        condizione_non_contestata(),
     )
 
 
@@ -315,13 +323,6 @@ def segnalazioni_di(gara_id: int) -> int:
     )
 
 
-def _url_della_gara(gara_id: int) -> str:
-    """L'indirizzo della gara, anche fuori da una richiesta (scheduled task)."""
-    if has_request_context():
-        return url_for("admin.competition.gara_detail", gara_id=gara_id)
-    return f"/admin/gara/{gara_id}"
-
-
 def _url_del_giudizio(gara_id: int) -> str:
     if has_request_context():
         return url_for("player.giudizio_gara", gara_id=gara_id)
@@ -396,14 +397,38 @@ class GiudizioService:
     @staticmethod
     @transactional(domain="giudizio")
     def segnala_non_giocata(gara_id: int, user_id: int) -> GiudizioGara:
-        """Registra «la gara non si è giocata».
+        """Registra «la gara non si è giocata» — «non ho giocato».
 
         Quando le segnalazioni arrivano a `SEGNALAZIONI_PER_LA_CONTESA` la
-        gara è contesa e gli amministratori ricevono una notifica — una volta
-        sola per gara, ricordata da `GaraContesa`. Nessun effetto su
-        classifiche ed ELO: decide una persona.
+        gara è contesa, e lo ricorda `GaraContesa`. Non avvisa nessuno: dal
+        2026-12-20 la contestazione agisce da sola (ADR-093, emendamento
+        all'ADR-091).
+
+        Sulla gara di chi non è ancora garante la segnalazione è una
+        **contestazione**: la può fare ogni iscritto, anche chi non ha giocato
+        una partita, e toglie le sue partite dall'ELO e dal suo profilo; alla
+        soglia la gara non conta per nessuno. Passata l'attesa l'ELO si
+        rigioca da capo (`dopo_una_contestazione`). Sulle altre gare resta un
+        fatto senza effetti. Classifiche e podio non si toccano mai.
         """
-        gara, _user = GiudizioService._controlla(gara_id, user_id)
+        from models.organizzatore.garanzia import (
+            dopo_una_contestazione,
+            puo_contestare,
+        )
+
+        gara = db.session.get(Gara, gara_id)
+        if gara is None:
+            raise NotFoundError(_("Gara non trovata"))
+        user = db.session.get(User, user_id)
+        if not (puo_giudicare(gara, user) or puo_contestare(gara, user)):
+            raise PermissionDeniedError(
+                _(
+                    "Lo può dire solo chi era iscritto alla gara, a gara "
+                    "conclusa, e non chi la organizza o la dirige."
+                )
+            )
+        if giudizio_di(gara_id, user_id) is not None:
+            raise ConflictError(_("Hai già dato il tuo giudizio su questa gara."))
         giudizio = GiudizioGara(
             gara_id=gara_id,
             user_id=user_id,
@@ -416,15 +441,21 @@ class GiudizioService:
 
         if segnalazioni_di(gara_id) >= SEGNALAZIONI_PER_LA_CONTESA:
             GiudizioService._apri_la_contesa(gara)
+        # Sulla gara che attende la garanzia, passata l'attesa, l'ELO si
+        # rigioca senza le partite tolte. Durante l'attesa non c'è niente da
+        # disfare: le partite non sono ancora entrate.
+        dopo_una_contestazione(gara)
         return giudizio
 
     @staticmethod
     def _apri_la_contesa(gara: Any) -> None:
-        """Avvisa gli amministratori, se non è già stato fatto per la gara.
+        """Scrive che la gara è contesa, una volta sola.
 
         Lo stato sta su `GaraContesa`, non nel conto delle segnalazioni: il
         conto può scendere e risalire (una riassegnazione cancella un
-        giudizio), e ripassare dalla soglia non deve rimandare l'avviso.
+        giudizio), e una gara contestata non torna valida perché un conto è
+        sceso. Fino al 2026-12-20 qui partiva anche un avviso agli
+        amministratori: tolto, la contestazione agisce da sola (ADR-093).
         """
         gia = db.session.execute(
             db.select(GaraContesa.id).where(GaraContesa.gara_id == gara.id)
@@ -433,39 +464,9 @@ class GiudizioService:
             return
         db.session.add(GaraContesa(gara_id=gara.id, avvisata_at=utc_now()))
         db.session.flush()
-        _avvisa_gli_amministratori(gara)
 
 
 # ── Notifiche ────────────────────────────────────────────────────────────────
-
-
-def _avvisa_gli_amministratori(gara: Any) -> None:
-    """La contesa all'amministratore, nella sua lingua (ADR-062)."""
-    from models.notification.models import NotificationPriority, NotificationType
-    from models.notification.services import NotificationService
-
-    amministratori = (
-        db.session.execute(db.select(User.id).where(User.role == UserRole.ADMIN.value))
-        .scalars()
-        .all()
-    )
-    nome = gara.display_name
-    for admin_id in amministratori:
-        NotificationService.create_notification(
-            user_id=admin_id,
-            notification_type=NotificationType.GARA_CONTESTATA,
-            title=_l("Gara contesa: %(gara)s", gara=nome),
-            message=_l(
-                "%(quanti)s giocatori dicono che «%(gara)s» non si è giocata. "
-                "Classifiche ed ELO non sono cambiati: decidi tu.",
-                quanti=segnalazioni_di(gara.id),
-                gara=nome,
-            ),
-            priority=NotificationPriority.HIGH,
-            related_entities={"gara_id": gara.id},
-            action_url=_url_della_gara(gara.id),
-            action_text=_l("Apri la gara"),
-        )
 
 
 def avvisa_chi_puo_giudicare(gara_id: int) -> int:

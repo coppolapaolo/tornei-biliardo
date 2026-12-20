@@ -24,6 +24,7 @@ from models.giudizio.regole import VOTO_MASSIMO, VOTO_MINIMO
 from models.giudizio.service import (
     GiudizioService,
     da_giudicare,
+    giudizio_di,
     organizzatori_della_gara,
     voto_di_chi_organizza,
 )
@@ -72,8 +73,19 @@ def piazzamento_di(gara: Gara, user_id: int) -> Optional[Dict[str, Any]]:
 @player_only
 def giudizio_gara(gara_id: int):
     """La pagina del giudizio. Chi non può (o ha già) giudicato va alla gara."""
+    from models.organizzatore.garanzia import puo_contestare
+
     gara = db.get_or_404(Gara, gara_id)
-    if not da_giudicare(gara, current_user):
+    giudica = da_giudicare(gara, current_user)
+    # Sulla gara di chi non è ancora garante «non ho giocato» lo dice ogni
+    # iscritto, anche chi non ha giocato una partita e quindi non vota
+    # (ADR-093): per lui la pagina ha solo quel comando.
+    solo_contestazione = (
+        not giudica
+        and puo_contestare(gara, current_user)
+        and giudizio_di(gara.id, current_user.id) is None
+    )
+    if not (giudica or solo_contestazione):
         return _alla_gara(gara_id)
 
     organizzatori = organizzatori_della_gara(gara)
@@ -88,6 +100,7 @@ def giudizio_gara(gara_id: int):
         ),
         etichette=list(EtichettaGiudizio),
         voti=range(VOTO_MINIMO, VOTO_MASSIMO + 1),
+        solo_contestazione=solo_contestazione,
     )
 
 
@@ -116,17 +129,22 @@ def giudica_gara(gara_id: int):
 @player_only
 def segnala_gara_non_giocata(gara_id: int):
     """Registra «la gara non si è giocata» (la conferma la chiede la pagina)."""
-    db.get_or_404(Gara, gara_id)
+    gara = db.get_or_404(Gara, gara_id)
     try:
         GiudizioService.segnala_non_giocata(gara_id, current_user.id)
     except DomainError as errore:
         flash(str(errore), "error")
         return redirect(url_for("player.giudizio_gara", gara_id=gara_id))
-    flash(
-        _(
-            "Segnalazione registrata. Se anche altri giocatori la confermano, "
-            "l'amministratore controlla la gara."
-        ),
-        "success",
-    )
+    # Dal 2026-12-20 non avvisa più l'amministratore: la contestazione agisce
+    # da sola, e il messaggio dice che cosa fa (ADR-093).
+    if gara.attende_garanzia:
+        flash(
+            _(
+                "Registrato: le tue partite di questa gara non contano più "
+                "né per l'ELO né nel tuo profilo."
+            ),
+            "success",
+        )
+    else:
+        flash(_("Segnalazione registrata."), "success")
     return _alla_gara(gara_id, giudizio="dopo")

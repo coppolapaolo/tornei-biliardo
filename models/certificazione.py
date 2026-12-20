@@ -57,12 +57,15 @@ from models.status_enum import MatchStatus
 if TYPE_CHECKING:
     from models.individual_match.match_models import IndividualMatch
     from models.match.models import Match
+    from models.organizzatore.garanzia import IndiceGaranzia
 
 __all__ = [
     "Livello",
     "Vista",
     "VISTA_PREDEFINITA",
     "livello_di_partita",
+    "livello_di_partita_per",
+    "partite_della_vista",
     "livello_di_sfida",
     "livello_di_sfida_per",
     "esito_dichiarato",
@@ -114,12 +117,66 @@ VISTA_PREDEFINITA = Vista.CONFERMATE
 
 
 def livello_di_partita(match: "Match") -> Optional[Livello]:
-    """Una partita di torneo conclusa è sempre di livello *Torneo*.
+    """Una partita di torneo conclusa è di livello *Torneo*, per la coppia.
 
     Che conti anche per l'ELO lo decide un'altra regola, `RatingEligibility`
-    (ADR-049): un walkover è un risultato certificato che non misura la forza.
+    (ADR-049): un walkover è un risultato certificato che non misura la forza,
+    e la partita di una gara che attende la garanzia (ADR-093) resta *Torneo*
+    — si vede nello storico e nelle statistiche — mentre l'ELO aspetta.
     """
     return Livello.TORNEO if MatchStatus.is_finished(_valore(match.status)) else None
+
+
+def livello_di_partita_per(
+    match: "Match",
+    user_id: int,
+    indice: Optional["IndiceGaranzia"] = None,
+) -> Optional[Livello]:
+    """Il livello della partita di torneo **per questo giocatore**.
+
+    Come `livello_di_partita`, tranne per chi ha detto «non ho giocato» su
+    una gara che attende la garanzia (ADR-093): per lui la partita non ha
+    livello, quindi non entra in nessuna vista del suo profilo. Per i suoi
+    avversari resta *Torneo*: la regola toglie a loro l'ELO, non la partita.
+    """
+    livello = livello_di_partita(match)
+    if livello is None:
+        return None
+    from models.organizzatore.garanzia import ha_contestato
+
+    if ha_contestato(getattr(match, "gara", None), user_id, indice):
+        return None
+    return livello
+
+
+def partite_della_vista(vista: Vista, user_id: int) -> Any:
+    """La regola di `livello_di_partita_per`, come condizione SQL su `Match`.
+
+    Per le query che contano o sommano sulle partite di torneo di un
+    giocatore, come i runout: le concluse, nelle viste che comprendono il
+    livello *Torneo* — tutte e tre —, tranne quelle di una gara in attesa di
+    garanzia su cui lui ha detto «non ho giocato» (ADR-093).
+    """
+    from models.base import db
+    from models.competition.models import Gara
+    from models.giudizio.models import GiudizioGara
+    from models.match.models import Match
+
+    if Livello.TORNEO not in vista.livelli:
+        return false()
+    ha_contestato = Match.gara_id.in_(
+        db.select(GiudizioGara.gara_id)
+        .join(Gara, Gara.id == GiudizioGara.gara_id)
+        .where(
+            GiudizioGara.user_id == user_id,
+            GiudizioGara.non_giocata.is_(True),
+            Gara.attende_garanzia.is_(True),
+        )
+    )
+    return and_(
+        Match.status.in_(MatchStatus.finished_values()),
+        or_(Match.gara_id.is_(None), not_(ha_contestato)),
+    )
 
 
 def livello_di_sfida(sfida: "IndividualMatch") -> Optional[Livello]:

@@ -309,10 +309,13 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.campionato.salva_campionato_vetrina": {"director"},
     "admin.campionato.carica_banner_campionato": {"director"},
     "admin.campionato.rimuovi_banner_campionato": {"director"},
-    "admin.competition.create_gara_standalone": {"director"},
+    # Chiunque organizza una gara singola (ADR-089): il giocatore la crea e
+    # ne diventa il direttore. La route controlla onboarding e prima gara.
+    "admin.competition.create_gara_standalone": {"player", "director"},
     # Il selettore Semplice / Completa ricorda la scelta (ADR-090): chi vede
-    # il modulo della gara singola deve poterla salvare.
-    "admin.competition.ricorda_modulo_gara": {"director"},
+    # il modulo della gara singola deve poterla salvare, anche il giocatore
+    # che organizza la sua prima gara (ADR-089).
+    "admin.competition.ricorda_modulo_gara": {"player", "director"},
     "admin.competition.create_gara": {"director"},
     "admin.competition.edit_gara": {"director"},
     # I preset dei direttori (ADR-082): ognuno vede e usa solo i suoi.
@@ -668,7 +671,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # Elenco degli esercizi offribili per la X, letto dal modulo di
     # creazione/modifica gara per ricaricarsi dopo che il direttore ne ha
     # creato uno nuovo (issue #267).
-    "admin.competition.x_challenges_json": {"director"},
+    # Lo usa il modulo di creazione, che dal 2026-12 apre anche il giocatore
+    # (ADR-089): e' solo l'elenco degli esercizi offribili per la X.
+    "admin.competition.x_challenges_json": {"player", "director"},
     "challenge.complete_x_replacement": {"player", "director"},
     # Autorialità e statistiche: portano @director_required, quindi la matrice
     # non deve prometterle a un player — vedrebbe il pulsante e si prenderebbe
@@ -945,6 +950,65 @@ def aperto_ai_giocatori(endpoint: str) -> bool:
     )
 
 
+def _gara_della_richiesta() -> int | None:
+    """L'id della gara a cui si riferisce la richiesta corrente, se c'e'.
+
+    Le route del direttore portano la gara (`gara_id`) o un suo pezzo: la
+    partita, il trio, il rack.
+    """
+    from flask import has_request_context, request
+
+    if not has_request_context() or not request.view_args:
+        return None
+    argomenti = request.view_args
+    if isinstance(argomenti.get("gara_id"), int):
+        return argomenti["gara_id"]
+
+    from models.base import db
+
+    if isinstance(argomenti.get("match_id"), int):
+        from models.match.models import Match
+
+        partita = db.session.get(Match, argomenti["match_id"])
+        return partita.gara_id if partita else None
+    if isinstance(argomenti.get("trio_id"), int):
+        from models import TrioMatch
+
+        trio = db.session.get(TrioMatch, argomenti["trio_id"])
+        return trio.match.gara_id if trio and trio.match else None
+    if isinstance(argomenti.get("rack_id"), int):
+        from models import Rack
+
+        rack = db.session.get(Rack, argomenti["rack_id"])
+        return rack.match.gara_id if rack and rack.match else None
+    return None
+
+
+def prova_del_giocatore(user) -> bool:
+    """True se un giocatore sta lavorando sulla **sua** prova (ADR-089).
+
+    Dal 2026-12-20 creare una prova non fa direttori: chi la crea resta
+    giocatore, e per dirla gli servono gli endpoint del direttore. Non glieli
+    apre tutti: solo nelle richieste che riguardano una prova di cui e' il
+    `director_id`. Le prove di un giocatore le conosce gia' il filtro di
+    visibilita' (`models/prova/visibility.py`, calcolato una volta per
+    richiesta): chi non ne ha non paga nessuna query in piu'.
+
+    Vale anche dentro i template: ``feature_visible`` sulla pagina della prova
+    legge la stessa richiesta, quindi i comandi del direttore compaiono.
+    """
+    if not getattr(user, "is_authenticated", False):
+        return False
+    if getattr(user, "is_director", False) or getattr(user, "is_admin", False):
+        return False
+    from models.prova.visibility import ambito_corrente
+
+    prove = ambito_corrente().gare
+    if not prove:
+        return False
+    return _gara_della_richiesta() in prove
+
+
 def is_endpoint_visible(endpoint: str | None, user) -> bool:
     """Return True if ``endpoint`` should be reachable for ``user``.
 
@@ -982,6 +1046,12 @@ def is_endpoint_visible(endpoint: str | None, user) -> bool:
             return True
         if (allowed & GRANTABLE_ROLES) and (_grantable_roles(user) & allowed):
             return True
+
+    # La prova del giocatore (ADR-089, decisione del 2026-12-20): creare una
+    # prova non da' il ruolo di direttore, ma chi l'ha creata la dirige. Il
+    # ruolo «director» gli vale solo per le richieste **su quella prova**.
+    if "director" in allowed and prova_del_giocatore(user):
+        return True
 
     # Il beta tester si guarda per ultimo, e non e' un ruolo della matrice: e'
     # il contrario di una riga in ``ENDPOINT_ROLES``. La matrice dice cosa e'

@@ -3,26 +3,48 @@ section: account
 kind: tutorial
 audience: [giocatore]
 minutes: 3
-summary: "How to ask to organise competitions, how to ask to look after a venue's page, and what changes once you have it."
+summary: "How you become a competition director by organising your first competition, how to ask to look after a venue's page, and what changes once you have it."
 screens: [player.profile, player.my_venue_requests, admin.venue.venue_detail]
 related: [chi_fa_cosa, creare_una_gara]
 
 blocks:
   - type: text
     text: >-
-      Every account starts as a **player**. There are two extra roles you can
-      ask for, and you ask for both from your profile: they add to what you
+      Every account starts as a **player**. There are two extra roles:
+      competition director, which you take yourself by organising a
+      competition, and venue manager, which you ask for. They add to what you
       already do, they do not replace it.
 
   - type: heading
     id: direttore
-    title: "Asking to become a competition director"
+    title: "Becoming a competition director"
 
   - type: text
     text: >-
-      You need this if you want to **organise** competitions and championships:
-      open registrations, start rounds, correct results. You go on playing as
-      before.
+      You need this if you want to **organise**: open registrations, start
+      rounds, correct results. You go on playing as before. For a **single
+      competition** you do not need to ask anyone: on your home tap
+      **«Organize a competition»**, fill in the form and, as soon as the
+      competition is created, you are its competition director.
+
+  - type: note
+    tone: info
+    title: "Your first competition"
+    text: >-
+      Until you have completed a competition you are «on your first
+      competition»: it shows the **FIRST COMPETITION** label next to your name,
+      you can have **one open at a time**, and it is played only with at least
+      **3 players**, unregistered ones included (or the competition's minimum,
+      if higher). Once
+      the first is completed, these limits go away. Trial competitions do not
+      count, have no limits and do not make you a director.
+
+  - type: text
+    text: >-
+      A **championship** has rules of its own: if you got the role by
+      organising, you can create one after **three competitions organised**
+      (cancelled ones and trials do not count). The **New Championship**
+      button appears on your home once you get there.
 
   - type: steps
     items:
@@ -108,8 +130,9 @@ blocks:
     tone: tip
     title: "First evening? Run a trial"
     text: >-
-      As soon as you have the role, create a **trial competition**: only you
-      can see it, you fill it with fictitious players and run it to the end
+      Before the real competition, create a **trial competition**: it needs
+      no role and gives you none — you stay a player until you create a real
+      competition. Only you can see it, you fill it with fictitious players and run it to the end
       with simulated results, with the tips switched on in every screen. When
       you are done you delete it. See
       [Running a trial](/aiuto/organizzare/fare_una_prova).

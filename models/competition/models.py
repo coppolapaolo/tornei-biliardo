@@ -90,6 +90,16 @@ class Gara(SoftDeleteMixin, db.Model):
     #: (ADR-091), che vale solo per le gare concluse dopo il suo arrivo.
     completed_at = db.Column(db.DateTime, nullable=True)
 
+    #: La gara di chi organizza da sé e non è ancora un garante (ADR-093):
+    #: fissato all'avvio, non si rilegge dopo. Le sue partite non muovono
+    #: l'ELO finché la gara non è definitiva. `models/organizzatore/garanzia.py`.
+    attende_garanzia = db.Column(db.Boolean, nullable=False, default=False)
+    #: Fissata alla conclusione: `completed_at` più i giorni di attesa.
+    garanzia_fino_al = db.Column(db.DateTime, nullable=True, index=True)
+    #: Quando l'ELO delle sue partite è stato applicato: lo scrive chi vince
+    #: la corsa fra i processi web, una volta sola.
+    elo_definitivo_at = db.Column(db.DateTime, nullable=True)
+
     # FK nullable per supportare standalone competitions
     # RESOLVED: See docs/_archive/2025-12-architectural-decisions-pre-adr.md ADR-002.
     # Decision: Keep FK in Gara (natural direction, efficient queries).

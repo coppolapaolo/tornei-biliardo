@@ -43,6 +43,8 @@ class NotificationType(Enum):
     #: A chi ha giocato una gara appena conclusa: com'è andata? (ADR-091)
     GARA_DA_GIUDICARE = "gara_da_giudicare"
     #: All'amministratore: più giocatori dicono che una gara non si è giocata.
+    #: Non si manda più dal 2026-12-20 (ADR-093, la contestazione agisce da
+    #: sola); resta per leggere le notifiche già scritte.
     GARA_CONTESTATA = "gara_contestata"
     # Al direttore: una partita riaperta non ha ritrovato il suo tavolo
     TAVOLO_DA_SISTEMARE = "tavolo_da_sistemare"
