@@ -112,3 +112,32 @@ def test_migration_senza_tabella_user_non_solleva(tmp_path):
         assert conn.execute("SELECT COUNT(*) FROM citta").fetchone()[0] > 7500
     finally:
         conn.close()
+
+
+def test_la_migration_regge_la_tabella_nata_dal_modello(tmp_path):
+    """Se l'app parte col codice nuovo prima della migration, `create_all`
+    crea `citta` dal modello: `created_at`/`updated_at` NOT NULL e senza
+    DEFAULT in SQL. La migration deve riuscire lo stesso, altrimenti
+    `auto_deploy` la ritenta ogni notte e il deploy resta fermo."""
+    from sqlalchemy import create_engine
+
+    from models.location.citta import Citta
+
+    db = tmp_path / "nata_dal_modello.db"
+    motore = create_engine(f"sqlite:///{db}")
+    Citta.__table__.create(motore)
+    motore.dispose()
+    conn = sqlite3.connect(db)
+    conn.execute('CREATE TABLE "user" (id INTEGER PRIMARY KEY)')
+    conn.commit()
+    conn.close()
+
+    _migration().upgrade_sqlite(str(db))
+
+    conn = sqlite3.connect(db)
+    quante, senza_data = conn.execute(
+        "SELECT COUNT(*), SUM(created_at IS NULL OR updated_at IS NULL) FROM citta"
+    ).fetchone()
+    conn.close()
+    assert quante > 7500
+    assert senza_data == 0

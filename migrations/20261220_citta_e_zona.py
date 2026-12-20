@@ -9,6 +9,12 @@
    della zona (`home_radius_km`). Nessun backfill: chi aveva scritto la città a
    mano la tiene com'è, e la zona la ritrova per nome.
 
+Le date di `created_at`/`updated_at` si scrivono nell'INSERT, senza contare
+sul DEFAULT della tabella: se l'app parte col codice nuovo prima della
+migration, `db.create_all()` crea `citta` dal modello, cioè con le due colonne
+NOT NULL e senza DEFAULT in SQL, e il `CREATE TABLE IF NOT EXISTS` qui sotto
+non la tocca più.
+
 Un file assente o una tabella `user` assente sono un no-op dichiarato, non un
 errore: una migration che solleva non viene marcata applicata e `auto_deploy`
 la ritenta ogni notte per niente.
@@ -42,8 +48,8 @@ CREATE TABLE IF NOT EXISTS citta (
 
 UPSERT = """
 INSERT INTO citta (id, nome, chiave, provincia, regione, paese,
-                   latitude, longitude, popolazione)
-VALUES (?, ?, ?, ?, ?, 'IT', ?, ?, ?)
+                   latitude, longitude, popolazione, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, 'IT', ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 ON CONFLICT(id) DO UPDATE SET
     nome = excluded.nome,
     chiave = excluded.chiave,
