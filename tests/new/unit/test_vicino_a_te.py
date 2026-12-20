@@ -311,11 +311,10 @@ def test_giocatori_con_la_citta_scritta_a_mano(citta):
 def test_le_richieste_di_gara_si_contano_nel_raggio(citta):
     from models.demand.models import DemandSignal, DemandSignalStatus
 
-    u = _utente()
     for lat in (44.01, 44.02, 44.54):
         db.session.add(
             DemandSignal(
-                user_id=u.id,
+                user_id=_utente().id,
                 latitude=lat,
                 longitude=11.0,
                 status=DemandSignalStatus.ACTIVE,

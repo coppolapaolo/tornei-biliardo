@@ -173,8 +173,37 @@ class DemandSignalService:
 
     @staticmethod
     def count_active_within(lat: float, lng: float, radius_km: float) -> int:
-        """Numero di segnali attivi entro il raggio (per il conteggio zona)."""
-        return len(DemandSignalService._active_signals_within(lat, lng, radius_km))
+        """Quante **persone** chiedono una gara entro il raggio.
+
+        È il conto che decide la soglia (avviso ai director e agli admin, anche
+        alla promozione) e quello mostrato sulla home pubblica come N/6: un
+        punto solo, letto da tutti. Si contano gli utenti distinti, non le
+        righe: da quando una richiesta è per città (ADR-092) una persona può
+        averne in più comuni della stessa zona, e sei richieste sue in sei
+        paesi vicini non sono sei persone. È l'equivalente di
+        ``COUNT(DISTINCT user_id)`` sui segnali attivi nel raggio; il filtro
+        sulla distanza vera resta in Python, dopo il riquadro in SQL.
+        """
+        min_lat, max_lat, min_lng, max_lng = bounding_box(lat, lng, radius_km)
+        righe = (
+            db.session.query(
+                DemandSignal.user_id, DemandSignal.latitude, DemandSignal.longitude
+            )
+            .filter(
+                DemandSignal.status == DemandSignalStatus.ACTIVE,
+                DemandSignal.expires_at > utc_now(),
+                DemandSignal.latitude.between(min_lat, max_lat),
+                DemandSignal.longitude.between(min_lng, max_lng),
+            )
+            .all()
+        )
+        return len(
+            {
+                user_id
+                for user_id, s_lat, s_lng in righe
+                if haversine_km(lat, lng, s_lat, s_lng) <= radius_km
+            }
+        )
 
     # ── trigger director (fronte di salita ≥ soglia) ─────────────────────────
 

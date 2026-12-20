@@ -422,3 +422,89 @@ def test_unire_due_account_che_hanno_chiesto_la_stessa_citta_lascia_una_richiest
 
     righe = _richieste()
     assert [r.user_id for r in righe] == [nuovo.id]
+
+
+# ── si contano le persone, non le richieste ──────────────────────────────────
+
+
+def _citta_vicine(n):
+    """``n`` comuni a pochi chilometri da Borgorichiesta, tutti nella zona."""
+    vicine = []
+    for i in range(n):
+        c = Citta(
+            id=CITTA_ID + 1 + i,
+            nome=f"Vicinrichiesta{i}",
+            chiave=normalizza_nome_citta(f"Vicinrichiesta{i}"),
+            provincia="ZZ",
+            regione="Prova",
+            latitude=43.0 + 0.01 * (i + 1),
+            longitude=12.0,
+            popolazione=500,
+        )
+        db.session.add(c)
+        vicine.append(c)
+    db.session.commit()
+    return vicine
+
+
+@pytest.mark.integration
+def test_una_persona_con_richieste_in_piu_citta_della_zona_conta_una(app, citta):
+    from models.demand.service import DEMAND_THRESHOLD, DemandSignalService
+
+    direttore = _utente(
+        role=UserRole.DIRECTOR.value,
+        home_city="Borgorichiesta",
+        home_city_id=CITTA_ID,
+    )
+    sola = _utente()
+    for c in [citta, *_citta_vicine(DEMAND_THRESHOLD)]:
+        DemandSignalService.richiedi_in_citta(sola.id, c.id)
+
+    assert DemandSignal.query.filter_by(user_id=sola.id).count() == (
+        DEMAND_THRESHOLD + 1
+    )
+    assert DemandSignalService.count_active_within(43.0, 12.0, 30) == 1
+    assert _avvisi(direttore.id) == []
+
+    # Il numero mostrato in pagina è lo stesso conto.
+    client = app.test_client()
+    client.set_cookie(NOME_COOKIE, f"{CITTA_ID}:30")
+    html = client.get("/").get_data(as_text=True)
+    assert re.search(r'c7-vicino__soglia-n">(\d+)<', html).group(1) == "1"
+
+
+@pytest.mark.integration
+def test_sei_persone_in_citta_diverse_della_zona_fanno_un_avviso(app, citta):
+    from models.demand.service import DEMAND_THRESHOLD, DemandSignalService
+
+    direttore = _utente(
+        role=UserRole.DIRECTOR.value,
+        home_city="Borgorichiesta",
+        home_city_id=CITTA_ID,
+    )
+    vicine = _citta_vicine(DEMAND_THRESHOLD)
+    persone = [_utente() for _ in range(DEMAND_THRESHOLD)]
+    # Ognuna chiede in due comuni: le richieste sono il doppio, le persone sei.
+    for i, p in enumerate(persone):
+        DemandSignalService.richiedi_in_citta(p.id, vicine[i].id)
+        DemandSignalService.richiedi_in_citta(p.id, citta.id)
+        if i < DEMAND_THRESHOLD - 1:
+            assert _avvisi(direttore.id) == []
+    assert DemandSignalService.count_active_within(43.0, 12.0, 30) == DEMAND_THRESHOLD
+    assert len(_avvisi(direttore.id)) == 1
+
+
+@pytest.mark.integration
+def test_la_promozione_a_direttore_conta_le_persone(app, citta):
+    """Anche il percorso dell'ADR-036 alla promozione legge il conto nuovo."""
+    from models.demand.service import DEMAND_THRESHOLD, DemandSignalService
+
+    sola = _utente()
+    for c in [citta, *_citta_vicine(DEMAND_THRESHOLD)]:
+        DemandSignalService.richiedi_in_citta(sola.id, c.id)
+    nuovo = _utente(
+        role=UserRole.DIRECTOR.value,
+        home_city="Borgorichiesta",
+        home_city_id=CITTA_ID,
+    )
+    assert DemandSignalService.evaluate_zone_for_new_director(nuovo.id) is False
