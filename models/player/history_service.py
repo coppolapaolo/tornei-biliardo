@@ -11,12 +11,13 @@ from flask_sqlalchemy.pagination import Pagination
 from sqlalchemy import or_, and_, func, select
 from sqlalchemy.orm import joinedload, selectinload
 
-from models.base import db
+from models.base import db, utc_now
 from models.certificazione import (
     VISTA_PREDEFINITA,
     Livello,
     Vista,
     esito_dichiarato,
+    livello_di_partita_per,
     livello_di_sfida_per,
     sfide_della_vista,
 )
@@ -136,6 +137,11 @@ class MatchEntry:
     #: (2026-10-18): ``"registrata"``, ``"contestata"`` o ``None``. Il
     #: livello è *In attesa* in tutti e due i casi; la riga dice perché.
     firma: Optional[str] = None
+    #: La gara di chi non è ancora garante (ADR-093): ``"attesa"`` finché
+    #: l'attesa non è scaduta, ``"contestata"`` se due iscritti l'hanno
+    #: contestata, ``None`` altrimenti. La riga lo dice, con la data.
+    garanzia: Optional[str] = None
+    garanzia_fino_al: Optional[datetime] = None
 
     @property
     def in_attesa(self) -> bool:
@@ -507,9 +513,21 @@ class PlayerHistoryService:
         user_id: int, filters: HistoryFilters
     ) -> List["MatchEntry"]:
         """Le partite di gara, nella forma comune."""
+        from models.organizzatore.garanzia import (
+            IndiceGaranzia,
+            StatoGaranzia,
+            stato_della_gara,
+        )
+
         query = PlayerHistoryService._build_match_history_query(user_id, filters)
         voci: List[MatchEntry] = []
-        for match in query.all():
+        partite = query.all()
+        # La gara che attende la garanzia (ADR-093), letta una volta per tutte
+        # le partite: il livello è per giocatore, e chi ha detto «non ho
+        # giocato» non vede quelle partite in nessuna vista.
+        garanzia = IndiceGaranzia.per_le_partite(partite)
+        adesso = utc_now()
+        for match in partite:
             gara = match.gara
             campionato = gara.campionato if gara else None
             if campionato is not None:
@@ -545,7 +563,11 @@ class PlayerHistoryService:
                     is_trio=bool(match.is_trio),
                     gara_id=gara.id if gara else None,
                     campionato_id=campionato.id if campionato else None,
-                    livello=Livello.TORNEO,
+                    livello=livello_di_partita_per(match, user_id, garanzia),
+                    garanzia=_garanzia_della_riga(
+                        stato_della_gara(gara, adesso, garanzia), StatoGaranzia
+                    ),
+                    garanzia_fino_al=(gara.garanzia_fino_al if gara else None),
                 )
             )
         return voci
@@ -1318,3 +1340,12 @@ class PlayerHistoryService:
             "campionati": campionati,
             "disciplines": disciplines,
         }
+
+
+def _garanzia_della_riga(stato: Any, StatoGaranzia: Any) -> Optional[str]:
+    """Il segno della riga per la gara che attende la garanzia (ADR-093)."""
+    if stato is StatoGaranzia.CONTESTATA:
+        return "contestata"
+    if stato is StatoGaranzia.IN_ATTESA:
+        return "attesa"
+    return None

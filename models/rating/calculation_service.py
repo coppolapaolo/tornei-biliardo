@@ -6,11 +6,12 @@ Supports both standard 1v1 matches and Trio matches (treated as multi-way compar
 """
 
 import math
+from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 from models.rating.models import RatingSystem, PlayerRating, MatchRatingHistory
 from models.match.models import Match, TrioMatch
 from models.rating.eligibility import RatingEligibility
-from models.base import db
+from models.base import db, utc_now
 import logging
 
 logger = logging.getLogger(__name__)
@@ -147,18 +148,33 @@ class RatingCalculationService:
         db.session.flush()
 
         # 3. Replay finished matches chronologically.
-        matches = (
-            Match.query.filter(Match.status.in_(MatchStatus.finished_values()))
-            .order_by(Match.ended_at.asc(), Match.id.asc())
-            .all()
-        )
+        from models.organizzatore.garanzia import IndiceGaranzia, momento_elo
+
+        matches = Match.query.filter(
+            Match.status.in_(MatchStatus.finished_values())
+        ).all()
         # Le categorie di tutte le gare toccate in una query sola: senza,
         # l'eleggibilità farebbe due letture per ogni match del replay.
         categorie = RatingEligibility.build_index(matches)
+        # La gara che attendeva la garanzia (ADR-093) entra alla scadenza
+        # dell'attesa, non quando le partite si sono chiuse: è lì che
+        # `rendi_definitive` la applica dal vivo. Per tutte le altre l'ordine
+        # è quello di sempre, `ended_at` e poi id, coi vuoti in testa come li
+        # mette SQLite.
+        garanzia = IndiceGaranzia.per_le_partite(matches)
+        adesso = utc_now()
+
+        def _ordine(m):
+            quando = momento_elo(m, m.ended_at, garanzia)
+            return (quando is not None, quando or datetime.min, m.id)
+
+        matches.sort(key=_ordine)
         processed = 0
         skipped = 0
         for match in matches:
-            if not RatingEligibility.counts_for_rating(match, categorie):
+            if not RatingEligibility.counts_for_rating(
+                match, categorie, adesso=adesso, garanzia=garanzia
+            ):
                 skipped += 1
                 continue
             # Solo pool competitivo: il pool globale è path-dependent e va
@@ -253,7 +269,16 @@ class RatingCalculationService:
             if sfida_conta_per_elo(im)
         ]
 
+        from models.organizzatore.garanzia import IndiceGaranzia, momento_elo
+
+        garanzia = IndiceGaranzia.per_le_partite([m for _kind, m in tournament])
+        adesso = utc_now()
+
         def _quando(obj):
+            if isinstance(obj, Match):
+                # La gara che attendeva la garanzia entra alla scadenza
+                # dell'attesa (ADR-093), come dal vivo.
+                return momento_elo(obj, obj.ended_at, garanzia)
             if obj.ended_at is not None:
                 return obj.ended_at
             firme = [
@@ -281,7 +306,9 @@ class RatingCalculationService:
         skipped = 0
         for kind, obj in merged:
             if kind == "match":
-                if not RatingEligibility.counts_for_rating(obj, categorie):
+                if not RatingEligibility.counts_for_rating(
+                    obj, categorie, adesso=adesso, garanzia=garanzia
+                ):
                     skipped += 1
                     continue
                 RatingCalculationService.process_match_result(obj, systems=[system])

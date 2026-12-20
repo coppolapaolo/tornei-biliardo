@@ -262,27 +262,21 @@ def _notifiche(tipo, user_id=None):
     return q.all()
 
 
-def test_una_segnalazione_sola_non_disturba_l_amministratore(db_session, scena):
-    admin = _utente(db_session, UserRole.ADMIN)
-    db_session.commit()
-    gara, _org, (a, _b, _c) = scena
-    GiudizioService.segnala_non_giocata(gara.id, a.id)
-    assert _notifiche(NotificationType.GARA_CONTESTATA, admin.id) == []
+def test_la_contesa_non_avvisa_l_amministratore(db_session, scena):
+    """Dal 2026-12-20 la contestazione agisce da sola (ADR-093): alla seconda
+    segnalazione la gara è contesa, e nessun avviso parte."""
+    from models.giudizio.models import GaraContesa
 
-
-def test_alla_seconda_segnalazione_l_amministratore_e_avvisato_una_volta(
-    db_session, scena
-):
     admin = _utente(db_session, UserRole.ADMIN)
     db_session.commit()
     gara, _org, (a, b, c) = scena
     GiudizioService.segnala_non_giocata(gara.id, a.id)
+    assert GaraContesa.query.filter_by(gara_id=gara.id).count() == 0
     GiudizioService.segnala_non_giocata(gara.id, b.id)
-    notifiche = _notifiche(NotificationType.GARA_CONTESTATA, admin.id)
-    assert len(notifiche) == 1
-    assert str(gara.id) in (notifiche[0].action_url or "")
     GiudizioService.segnala_non_giocata(gara.id, c.id)
-    assert len(_notifiche(NotificationType.GARA_CONTESTATA, admin.id)) == 1
+    assert GaraContesa.query.filter_by(gara_id=gara.id).count() == 1
+    assert _notifiche(NotificationType.GARA_CONTESTATA, admin.id) == []
+    assert _notifiche(NotificationType.GARA_CONTESTATA) == []
 
 
 def test_la_contesa_non_tocca_la_gara(db_session, scena):

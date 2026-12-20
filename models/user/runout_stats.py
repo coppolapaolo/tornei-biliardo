@@ -42,8 +42,8 @@ from sqlalchemy import case, func
 from models.base import db
 from models.certificazione import (
     VISTA_PREDEFINITA,
-    Livello,
     Vista,
+    partite_della_vista,
     sfide_della_vista,
 )
 
@@ -91,7 +91,6 @@ def _dai_triangoli(user_id: int, vista: Vista) -> Dict[str, int]:
     """
     from models.individual_match.match_models import IndividualMatch, IndividualRack
     from models.match.models import Match, Rack
-    from models.status_enum import MatchStatus
 
     # La partita di ogni tabella dei triangoli, e quando la vista la comprende.
     sorgenti = [
@@ -102,15 +101,18 @@ def _dai_triangoli(user_id: int, vista: Vista) -> Dict[str, int]:
             sfide_della_vista(vista, user_id=user_id),
         )
     ]
-    if Livello.TORNEO in vista.livelli:
-        sorgenti.append(
-            (
-                Rack,
-                Match,
-                Rack.match_id == Match.id,
-                Match.status.in_(MatchStatus.finished_values()),
-            )
+    # Le partite di torneo della vista: di norma tutte le concluse nelle viste
+    # che comprendono il livello *Torneo*; la gara che attende la garanzia e
+    # quella contestata da chi guarda le decide la stessa regola dello
+    # storico (ADR-093).
+    sorgenti.append(
+        (
+            Rack,
+            Match,
+            Rack.match_id == Match.id,
+            partite_della_vista(vista, user_id),
         )
+    )
 
     totale = 0
     con_spaccata = 0

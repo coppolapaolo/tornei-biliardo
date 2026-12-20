@@ -562,6 +562,46 @@ def _organizza_e_avvio(gara: Gara, user_can_manage: bool):
     return organizza, requisito
 
 
+def _garanzia_della_pagina(gara: Gara, giudizio_in_sospeso: bool):
+    """Lo stato della garanzia da mostrare in cima alla gara, o None (ADR-093).
+
+    Solo per la gara di chi non è ancora garante, e solo finché ha qualcosa
+    da dire: in attesa (con la data, se la gara è conclusa) o contestata.
+    Definitiva, la pagina torna quella di tutte le gare. ``contesta`` c'è per
+    l'iscritto che può ancora dire «non ho giocato» e non ha già il richiamo
+    del giudizio, che porta alla stessa pagina.
+    """
+    if not gara.attende_garanzia:
+        return None
+    from models.giudizio.service import giudizio_di
+    from models.organizzatore.garanzia import (
+        GIORNI_DI_ATTESA,
+        GIUDIZI_PER_ESSERE_GARANTE,
+        StatoGaranzia,
+        puo_contestare,
+        stato_della_gara,
+    )
+
+    regole = {"giudizi": GIUDIZI_PER_ESSERE_GARANTE, "giorni": GIORNI_DI_ATTESA}
+    stato = stato_della_gara(gara)
+    if stato is StatoGaranzia.CONTESTATA:
+        return {"stato": "contestata", "fino_al": None, "contesta": False, **regole}
+    if stato is not StatoGaranzia.IN_ATTESA:
+        return None
+    contesta = bool(
+        current_user.is_authenticated
+        and not giudizio_in_sospeso
+        and puo_contestare(gara, current_user)
+        and giudizio_di(gara.id, current_user.id) is None
+    )
+    return {
+        "stato": "attesa",
+        "fino_al": gara.garanzia_fino_al,
+        "contesta": contesta,
+        **regole,
+    }
+
+
 def _card_organizza_ha_da_dire(*, prima_gara: bool, voto_visibile: bool) -> bool:
     """Se la card «Organizza» ha qualcosa da dire che la pagina non dice già.
 
@@ -646,6 +686,8 @@ def gara_detail(gara_id):
     )
     if giudizio_in_sospeso and request.args.get("giudizio") != "dopo":
         return redirect(url_for("player.giudizio_gara", gara_id=gara_id))
+
+    garanzia_gara = _garanzia_della_pagina(gara, giudizio_in_sospeso)
 
     # Carica dati in base al contesto utente
     if user_can_manage:
@@ -1157,6 +1199,7 @@ def gara_detail(gara_id):
         nomi_turno_finali=nomi_turno_finali,
         nomi_partite_finali=nomi_partite_finali,
         giudizio_in_sospeso=giudizio_in_sospeso,
+        garanzia_gara=garanzia_gara,
     )
     # Due chiamate letterali, non un nome in variabile: l'analisi di
     # raggiungibilita' dei template (`test_no_orphan_templates`) legge il

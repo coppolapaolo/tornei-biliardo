@@ -188,6 +188,19 @@ _Regola del 2026-12-20, decisa dal committente (ADR-089, `docs/redesign-7c/accog
 - Nei 3 iscritti contano solo gli **account veri**: un giocatore non ancora registrato è iscritto, gioca, ma non fa numero per avviare la prima gara. _Scelta presa nell'implementazione, da confermare col committente._
 - Le **gare di prova** (ADR-058) non contano in nessuno di questi conti e non sono limitate. **Creare una prova non dà il ruolo di director** (_decisione del 2026-12-20_): chi ha solo prove resta player e la sua home resta quella del giocatore, ma la prova la dirige lo stesso fino in fondo — la apre, la popola, la avvia, ne segna i punteggi, la elimina. Il ruolo lo dà la prima gara vera.
 - È **esente** chi il ruolo di director l'ha avuto da un amministratore — approvazione della richiesta o nomina diretta —, e lo è l'amministratore: quell'approvazione era la garanzia che la prima gara sostituisce. _Scelta presa nell'implementazione, da confermare._
+
+##### La gara di chi non è ancora garante
+
+_Regola del 2026-12-20, decisa dal committente (ADR-093). Vale solo per le gare di chi il ruolo di director l'ha preso da sé: per i direttori nominati da un amministratore e per l'amministratore non cambia niente._
+
+Le iscrizioni fatte dal direttore e i giocatori non ancora registrati restano permessi anche alla prima gara. La difesa contro le gare finte è il tempo e la **contestazione**, che agisce da sola e non arriva all'amministratore.
+
+- Chi organizza da sé diventa **garante** quando il suo voto è visibile, cioè da **5 giudizi** (la soglia del voto, «Il giudizio dopo la gara»). Da lì le sue gare contano subito, come quelle di un direttore nominato.
+- La gara di chi non è ancora garante **attende la garanzia**. Lo si decide quando la gara **parte** e non si rilegge dopo: chi diventa garante a gara in corso non cambia quella gara.
+- Le partite di una gara in attesa **non muovono l'ELO**, in nessuna delle tre viste, finché la gara è in corso e per **7 giorni** dalla conclusione. Passati i 7 giorni senza che la gara sia contestata diventano **definitive da sole**, anche per chi non apre mai l'app: vale il silenzio, non la conferma. Da quel momento entrano nell'ELO, al momento della scadenza.
+- La **contestazione** è «non ho giocato», il gesto del giudizio. La fa ogni **iscritto** alla gara, a gara conclusa, **in qualunque momento**, anche senza aver giocato una partita; non chi la organizza o la dirige, non un giocatore non registrato. Le partite di chi contesta, in quella gara, **non contano nel suo profilo** — né ELO né statistiche — e **non muovono l'ELO** dei suoi avversari in quelle partite. Entro i 7 giorni non c'è niente da disfare; dopo, l'ELO si ricalcola da capo.
+- Con **2 contestazioni** la gara è **contestata**: chiunque la apra lo legge, non conta per l'ELO di nessuno e **non conta fra le gare organizzate** — non fa uscire dalla prima gara, non vale per il campionato dopo tre gare, e i suoi giudizi non fanno diventare garanti.
+- La **classifica** della gara, il **podio** e il **campionato** non si toccano mai.
 I **player** si iscrivono/disiscrivono alle **gare**, quando le iscrizioni sono aperte. ``admin`` o un utente ``director`` apre le iscrizioni definendo data di inizio e fine. La fine delle iscrizioni deve essere antecendente alla data e ora di inizio della gara. 
 Una **gara** si svolge in una **sala biliardi** con una data e ora di inizio. 
 La **gara** ha un numero minimo e massimo di iscritti (opzionali) e una quota di iscrizione in euro.
@@ -219,7 +232,7 @@ A gara **conclusa**, ogni giocatore registrato che ci ha giocato almeno una part
 - Non giudica chi **organizza o dirige** la gara (titolari, co-direttori, amministratori), non si giudicano le **gare di prova**, e non giudicano i **giocatori non ancora registrati**.
 - A gara conclusa chi può giudicarla riceve una notifica nell'app, nella sua lingua. Niente email, niente notifiche push.
 - Il **voto di chi organizza** è la media dei voti delle gare di cui è titolare (gare singole che ha creato, gare dei campionati che dirige) e si mostra solo da **5 giudizi** in su: prima si legge quanti ne mancano. Si calcola, non si salva.
-- Quando almeno **2** giocatori dicono che la gara non si è giocata, la gara è **contesa** e l'amministratore riceve una notifica con il link alla gara. *(Soglia da confermare.)* Nessun effetto automatico su classifiche ed ELO: decide una persona.
+- Quando almeno **2** giocatori dicono che la gara non si è giocata, la gara è **contesa**. Nessun effetto su classifiche e podio. _Nota del 2026-12-20 (ADR-093): fino a quella data la contesa mandava una notifica all'amministratore, che poi decideva. Tolta: la contestazione agisce da sola. Sulla gara di chi non è ancora garante dirlo lo può ogni iscritto e ha gli effetti di «La gara di chi non è ancora garante»; sulle altre gare resta un fatto senza effetti._
 - Nel profilo di chi organizza compaiono le gare dirette fino alla fine, le gare **non disputate** — mai avviate (né annullate) con la data passata da più di **24 ore** *(scelta da confermare)* — e il voto. Anche le non disputate si calcolano.
 - Un giudizio non dà XP, non entra nella gamification e non tocca l'ELO.
 - Si giudicano solo le gare **concluse dopo l'arrivo del giudizio** su quel database: conta il momento in cui la gara è stata conclusa, non la sua data in calendario. Una gara conclusa prima — o di cui il momento della conclusione non è registrato, come tutte quelle chiuse prima di questa funzione — non reindirizza al giudizio, non mostra il richiamo, non manda la notifica, e non accetta né voti né segnalazioni. _Nota del 2026-12-20: decisione del committente. Il confine non è una data scritta nel codice ma il momento in cui la migration porta la funzione su quel database (ADR-091)._
@@ -507,6 +520,10 @@ Un risultato vale quanto chi lo garantisce. Ogni partita ha un **livello di cert
 | Sfida di un terzo, per il giocatore che l'ha **confermata** | **Confermata** | solo se l'hanno confermata **entrambi** |
 | Sfida di un terzo, dichiarata, per il giocatore che non ha **ancora deciso** | **In attesa** | nella vista *Tutte* |
 | Sfida di un terzo **rifiutata** da uno dei due | nessuno, per tutti e due | no |
+| Partita di una gara che **attende la garanzia**, in corso o conclusa da meno di 7 giorni (ADR-093) | **Torneo** — lo storico lo segna «in attesa fino al …» | **no**, in nessuna vista, fino alla scadenza |
+| Partita di una gara in attesa **definitiva** (passati i 7 giorni) | **Torneo** | sì, dalla scadenza |
+| Partita di una gara **contestata** | **Torneo** — lo storico lo segna «gara contestata» | no |
+| Partita di una gara in attesa, per chi ha detto **«non ho giocato»** | nessuno | no, per nessuno dei giocatori della partita |
 
 Le prestazioni di un giocatore — ELO, vittorie, sconfitte e pareggi, TPA, runout — si leggono in **tre viste cumulative**:
 

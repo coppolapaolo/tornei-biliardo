@@ -616,6 +616,20 @@ def create_app(config_name=None, *, da_script: bool = False):
         ricorda_lingua_dedotta(current_user)
         return None
 
+    # La gara di chi non è ancora garante diventa definitiva da sola, passati
+    # i giorni di attesa (ADR-093): niente scheduled task, la prima richiesta
+    # dopo la scadenza applica l'ELO. Il controllo è una lettura con indice;
+    # scrive solo quando c'è una gara da prendere, e i tre processi web se la
+    # contendono con un UPDATE condizionato. Gli statici non lo pagano.
+    from models.organizzatore.garanzia import rendi_definitive_se_serve
+
+    @app.before_request
+    def rendi_definitive_le_gare_in_attesa():
+        if request.endpoint == "static":
+            return None
+        rendi_definitive_se_serve()
+        return None
+
     @app.context_processor
     def inject_endpoint_visibility():
         def feature_visible(endpoint: str) -> bool:

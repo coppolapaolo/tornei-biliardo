@@ -39,6 +39,16 @@ class RatingEventHandlers:
             logger.warning(f"Match {event.match_id} not found for rating update")
             return
 
+        # Fuori da una richiesta (uno script, un task) nessun `before_request`
+        # ha reso definitive le gare in attesa scadute (ADR-093): lo si fa qui,
+        # prima di questa partita, così l'ordine resta quello del ricalcolo.
+        from flask import has_request_context
+
+        if not has_request_context():
+            from models.organizzatore.garanzia import rendi_definitive_se_serve
+
+            rendi_definitive_se_serve(annulla_la_sessione=False)
+
         motivo = RatingEligibility.exclusion_reason(match)
         if motivo is not None:
             logger.info(

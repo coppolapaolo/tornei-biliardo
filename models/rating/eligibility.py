@@ -24,10 +24,14 @@ perché andrebbe ricostruito a valle, cioè riscritto.
 
 from __future__ import annotations
 
+from datetime import datetime
 from enum import Enum
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 from models.base import db
+
+if TYPE_CHECKING:
+    from models.organizzatore.garanzia import IndiceGaranzia
 
 #: Chiave dell'indice: la categoria è per (gara, giocatore), non per giocatore.
 CategoriaKey = Tuple[int, int]
@@ -42,12 +46,23 @@ class RatingExclusion(Enum):
     HANDICAP_DIFFERENT_CATEGORY = "handicap_different_category"
     #: Competizione di prova (ADR-058): giocatori fittizi, niente rating.
     PROVA = "prova"
+    #: La gara di chi non è ancora garante, nei giorni di attesa (ADR-093).
+    GARANZIA_IN_ATTESA = "garanzia_in_attesa"
+    #: La gara contestata da due iscritti (ADR-093): fuori per tutti.
+    GARA_CONTESTATA = "gara_contestata"
+    #: Uno dei giocatori ha detto «non ho giocato» (ADR-093).
+    NON_GIOCATA = "non_giocata"
 
     @property
     def description(self) -> str:
         """Testo per log e diagnostica — non è rivolto agli utenti finali."""
         return {
             RatingExclusion.PROVA: "competizione di prova: i fittizi non hanno rating",
+            RatingExclusion.GARANZIA_IN_ATTESA: (
+                "gara di chi non è ancora garante: attesa non scaduta"
+            ),
+            RatingExclusion.GARA_CONTESTATA: "gara contestata dagli iscritti",
+            RatingExclusion.NON_GIOCATA: "un giocatore dice di non averla giocata",
             RatingExclusion.WALKOVER: "walkover: nessun rack giocato",
             RatingExclusion.HANDICAP_CATEGORY_MISSING: (
                 "handicap: categoria non assegnata a uno dei giocatori"
@@ -159,12 +174,17 @@ class RatingEligibility:
         *,
         is_walkover: Optional[bool] = None,
         sostituite: Optional[CategoriaIndex] = None,
+        adesso: Optional[datetime] = None,
+        garanzia: Optional["IndiceGaranzia"] = None,
     ) -> Optional[RatingExclusion]:
         """Il motivo per cui questa partita non conta, o ``None`` se conta.
 
         ``index`` è l'indice di ``build_index`` per i lotti; omesso, le
         categorie si leggono dal DB (due query, irrilevanti sul match singolo).
         ``is_walkover`` permette a chi ha già calcolato i rack di non rifarlo.
+        ``adesso`` e ``garanzia`` servono alla gara che attende la garanzia
+        (ADR-093): la risposta dipende dall'orologio, e i ricalcoli passano
+        l'indice di `IndiceGaranzia` per non leggere gara per gara.
         """
         # Prima di tutto il resto: in una prova non c'è niente da misurare.
         # `match.gara` è un caricamento di relazione, che il filtro di
@@ -172,6 +192,15 @@ class RatingEligibility:
         gara = getattr(match, "gara", None)
         if gara is not None and getattr(gara, "is_prova", False):
             return RatingExclusion.PROVA
+
+        # La gara di chi non è ancora garante: la regola sta in `garanzia`,
+        # qui si traduce il motivo.
+        if gara is not None and getattr(gara, "attende_garanzia", False):
+            from models.organizzatore.garanzia import motivo_fuori_dall_elo
+
+            motivo_garanzia = motivo_fuori_dall_elo(match, adesso, garanzia)
+            if motivo_garanzia is not None:
+                return _MOTIVI_DELLA_GARANZIA[motivo_garanzia]
 
         walkover = match.is_walkover if is_walkover is None else is_walkover
         if walkover:
@@ -210,9 +239,24 @@ class RatingEligibility:
         index: Optional[CategoriaIndex] = None,
         *,
         is_walkover: Optional[bool] = None,
+        adesso: Optional[datetime] = None,
+        garanzia: Optional["IndiceGaranzia"] = None,
     ) -> bool:
         """Questa partita contribuisce ai rating?"""
         return (
-            RatingEligibility.exclusion_reason(match, index, is_walkover=is_walkover)
+            RatingEligibility.exclusion_reason(
+                match,
+                index,
+                is_walkover=is_walkover,
+                adesso=adesso,
+                garanzia=garanzia,
+            )
             is None
         )
+
+
+_MOTIVI_DELLA_GARANZIA = {
+    "in_attesa": RatingExclusion.GARANZIA_IN_ATTESA,
+    "contestata": RatingExclusion.GARA_CONTESTATA,
+    "non_giocata": RatingExclusion.NON_GIOCATA,
+}

@@ -98,8 +98,9 @@ def gare_organizzate(user_id: int) -> int:
     """Quante gare ha organizzato ``user_id``: la soglia del campionato.
 
     Le stesse tre strade di :func:`_gare_dirette_da`, e solo gare vere: non
-    una prova, non una gara **annullata**, e non una cancellata — quella la
-    toglie già il filtro della soft delete, che vale su ogni query di `Gara`.
+    una prova, non una gara **annullata**, non una gara **contestata**
+    (ADR-093), e non una cancellata — quella la toglie già il filtro della
+    soft delete, che vale su ogni query di `Gara`.
     Conta anche le gare non ancora giocate: «organizzare» è il verbo della
     regola del campionato. Chi è alla prima gara ne ha comunque una aperta
     alla volta, quindi per arrivare a tre deve averne portata a termine una.
@@ -108,12 +109,15 @@ def gare_organizzate(user_id: int) -> int:
     righe di `DirectorAssignment` sulla gara — cioè i co-direttori — e la gara
     singola creata da sé, che ha solo `director_id`, non contava mai.
     """
+    from models.organizzatore.garanzia import condizione_non_contestata
+
     return (
         db.session.query(Gara.id)
         .filter(
             Gara.is_prova.is_(False),
             Gara.status != GaraStatus.CANCELLED.value,
             _gare_dirette_da([user_id]),
+            condizione_non_contestata(),
         )
         .distinct()
         .count()
@@ -164,12 +168,16 @@ def _hanno_portato_a_termine(user_ids: Set[int]) -> Set[int]:
     """Fra questi utenti, chi ha diretto almeno una gara conclusa vera."""
     if not user_ids:
         return set()
+    from models.organizzatore.garanzia import condizione_non_contestata
+
     concluse = (
         db.session.query(Gara)
         .filter(
             Gara.status == GaraStatus.COMPLETED.value,
             Gara.is_prova.is_(False),
             _gare_dirette_da(user_ids),
+            # Una gara contestata (ADR-093) non è «portata a termine».
+            condizione_non_contestata(),
         )
         .all()
     )

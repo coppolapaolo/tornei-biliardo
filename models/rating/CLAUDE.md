@@ -85,9 +85,21 @@ muovono i rating in modo diverso. Scala di FargoRate (100 punti), partenza
 
 `RatingEligibility.exclusion_reason` restituisce il **motivo**
 (`RatingExclusion`: `WALKOVER`, `HANDICAP_CATEGORY_MISSING`,
-`HANDICAP_DIFFERENT_CATEGORY`, `PROVA`) o `None`. Con l'handicap l'ELO si
+`HANDICAP_DIFFERENT_CATEGORY`, `PROVA`, `GARANZIA_IN_ATTESA`,
+`GARA_CONTESTATA`, `NON_GIOCATA`) o `None`. Con l'handicap l'ELO si
 muove solo fra giocatori della **stessa categoria**; l'handicap da solo non
 esclude. `counts_for_rating` e' la forma booleana.
+
+Gli ultimi tre vengono dalla gara di chi non è ancora garante (ADR-093,
+`models/organizzatore/garanzia.py`) e **dipendono dall'orologio**: la stessa
+partita è esclusa oggi e conta fra sette giorni. Quindi:
+
+- nei ricalcoli l'ordine non è `ended_at` ma `momento_elo` (la scadenza, per
+  le partite di quelle gare): ordinare per `ended_at` dà un ELO diverso dal
+  vivo, e il test `test_il_ricalcolo_da_lo_stesso_elo_del_vivo` lo vede;
+- l'ELO di una gara che diventa definitiva lo applica `rendi_definitive`
+  (dal `before_request` o, fuori richiesta, dall'handler): non serve uno
+  scheduled task, e non va aggiunto.
 
 Handler (`RatingEventHandlers`), ricalcoli e `scripts/diagnose_elo.py` passano
 tutti da qui: `process_match_result` **non** rilegge la regola, quindi chi lo

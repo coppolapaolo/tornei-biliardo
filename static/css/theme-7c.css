@@ -5481,6 +5481,17 @@ button.c7-seg__item { border: 0; background: transparent; }
 .c7-giudizio-richiamo__testo { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .c7-giudizio-richiamo > i { color: var(--c7-ink-faint); }
 
+/* La gara di chi non è ancora garante (ADR-093): lo stesso richiamo, sui toni
+   di stato. L'icona prende il colore del tono invece del grigio tenue, e
+   «Non hai giocato? Dillo» è un comando vero: alto quanto un tocco. */
+.c7-card--warn.c7-giudizio-richiamo > i,
+.c7-card--err.c7-giudizio-richiamo > i { color: inherit; }
+.c7-garanzia__contesta {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  min-height: var(--c7-touch);
+  font-weight: 700; color: inherit; text-decoration: underline;
+}
+
 
 /* Le pastiglie dei raggi nel foglio «Dove giochi?» (ADR-088, aggiunte con la
    home pubblica): il raggio scelto viaggia con la città. */

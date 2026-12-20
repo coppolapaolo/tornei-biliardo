@@ -42,6 +42,7 @@
   </div>
   {% endif %}
 
+  {% if not solo_contestazione %}
   <form class="c7-card c7-giudizio__voto" method="POST" action="{{ url_for('player.giudica_gara', gara_id=gara.id) }}" data-giudizio>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <h2 class="c7-giudizio__domanda">{{ _("Com'è andata la gara?") }}</h2>
@@ -66,6 +67,7 @@
 
     <button type="submit" class="btn btn-primary w-100">{{ _("Invia") }}</button>
   </form>
+  {% endif %}
 
   {% if organizzatore %}
   <a class="c7-card c7-giudizio__chi" href="{{ url_for('player.view_profile', user_id=organizzatore.id) }}">
@@ -83,12 +85,26 @@
   </a>
   {% endif %}
 
+  {# Sulla gara di chi non è ancora garante il gesto è «non ho giocato», e
+     agisce da solo (ADR-093): il foglio dice che cosa toglie. Sulle altre
+     gare resta la segnalazione di sempre, che dal 2026-12-20 non avvisa più
+     l'amministratore. #}
+  {% if solo_contestazione %}
+  <p class="c7-rows__sub c7-giudizio__spiega">{{ _("Sei iscritto a questa gara. Se non l'hai giocata, dillo: le partite di questa gara non conteranno per te, né per l'ELO né nel tuo profilo.") }}</p>
+  {% endif %}
   <form method="POST" action="{{ url_for('player.segnala_gara_non_giocata', gara_id=gara.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if gara.attende_garanzia %}
     <button type="submit" class="btn btn-danger w-100 c7-giudizio__non-giocata"
-            onclick='return confirmSubmit(this.form, {{ _("Segnalare che la gara non si è giocata? Al posto del voto resta la tua segnalazione, e non si cambia. Se lo dice anche un altro giocatore, l'amministratore controlla la gara.")|tojson }}, {confirmText: {{ _("Segnala la gara")|tojson }}, confirmClass: "btn-danger"})'>
+            onclick='return confirmSubmit(this.form, {{ _("Dire che non hai giocato questa gara? Le tue partite di questa gara non conteranno più né per l'ELO né nel tuo profilo, e non si torna indietro. Se lo dicono due iscritti, la gara non conta per nessuno.")|tojson }}, {confirmText: {{ _("Non ho giocato")|tojson }}, confirmClass: "btn-danger"})'>
+      {{ _("Non ho giocato questa gara") }}
+    </button>
+    {% else %}
+    <button type="submit" class="btn btn-danger w-100 c7-giudizio__non-giocata"
+            onclick='return confirmSubmit(this.form, {{ _("Segnalare che la gara non si è giocata? Al posto del voto resta la tua segnalazione, e non si cambia.")|tojson }}, {confirmText: {{ _("Segnala la gara")|tojson }}, confirmClass: "btn-danger"})'>
       {{ _("La gara non si è giocata") }}
     </button>
+    {% endif %}
   </form>
 </div>
 {% endblock %}

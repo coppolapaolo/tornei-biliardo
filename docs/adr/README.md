@@ -106,6 +106,7 @@ Crea un ADR quando:
 | ADR-090 | [Il modulo della gara singola: Semplice o Completa](ADR-090-modulo-semplice-o-completo.md) | Accepted | 2026-12-20 |
 | ADR-091 | [Il giudizio dopo la gara](ADR-091-giudizio-dopo-la-gara.md) | Accepted | 2026-12-20 |
 | ADR-092 | [La home pubblica è «vicino a te», con una mappa ferma di OpenStreetMap](ADR-092-home-pubblica-vicino-a-te-con-mappa-osm.md) | Proposed | 2026-12-20 |
+| ADR-093 | [La gara di chi non è ancora garante: l'ELO aspetta sette giorni, la contestazione agisce da sola](ADR-093-la-gara-di-chi-non-e-ancora-garante.md) | Accepted | 2026-12-20 |
 
 ## Come Creare un Nuovo ADR
 

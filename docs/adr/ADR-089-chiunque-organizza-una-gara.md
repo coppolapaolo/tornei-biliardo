@@ -286,3 +286,12 @@ Due scelte prese nell'implementazione, da confermare col committente:
 - `docs/reference/GAMIFICATION_V3.md` §8, emendamento del 2026-12-20
 - ADR-028 (allowlist), ADR-041 (ruoli concedibili), ADR-058 (prova), ADR-085
   (non registrati)
+
+## Emendamento (2026-12-20): la difesa contro le gare finte
+
+Il committente ha deciso che iscrizioni d'ufficio e giocatori non registrati
+restano permessi anche alla prima gara, e che la difesa contro le gare finte
+è la contestazione, che agisce da sola: la gara di chi organizza da sé e non
+è ancora garante non muove l'ELO per sette giorni, e due iscritti che dicono
+«non ho giocato» la tolgono dall'ELO e dai conti di chi organizza — prima
+gara, campionato dopo tre gare, voto. Disegno e motivi nell'ADR-093.

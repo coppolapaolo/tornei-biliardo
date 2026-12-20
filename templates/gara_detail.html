@@ -67,6 +67,10 @@
   <i class="fas fa-chevron-right" aria-hidden="true"></i>
 </a>
 {% endif %}
+{# La gara di chi non è ancora garante (ADR-093): in attesa o contestata. #}
+{% if garanzia_gara %}
+<div class="mb-3">{% include "components/_gara_garanzia.html" %}</div>
+{% endif %}
 {# Chiunque organizza (ADR-089): la prima gara di chi organizza ha in cima il
    blocco scuro col conto verso gli iscritti che servono, e porta il pulsante
    d'iscrizione: il box dell'ospite allora non lo ripete. Il blocco sta dentro

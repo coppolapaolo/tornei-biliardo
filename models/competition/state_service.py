@@ -144,12 +144,18 @@ class StateService:
                 )
             )
 
-        # Alla prima gara di chi organizza servono 4 account veri (ADR-089).
+        # Alla prima gara di chi organizza servono 3 account veri (ADR-089).
         # Il requisito si chiede a `prima_gara`, l'unico posto che lo sa.
         StateService.verifica_requisito_di_avvio(gara)
 
         gara.status = GaraStatus.PLAYING.value
         gara.current_round = 1
+        # Se chi organizza non è ancora un garante, le partite di questa gara
+        # aspettano prima di muovere l'ELO (ADR-093). Si fissa qui, prima
+        # della prima partita, e non si rilegge dopo.
+        from models.organizzatore.garanzia import fissa_all_avvio
+
+        fissa_all_avvio(gara)
         db.session.add(gara)
 
         # Gara di playoff: all'avvio gli inviti ancora senza risposta scadono.
@@ -270,6 +276,11 @@ class StateService:
         # le gare concluse dopo il suo arrivo (ADR-091). Una gara riaperta e
         # richiusa prende l'ora della chiusura nuova.
         gara.completed_at = utc_now()
+        # La gara che attende la garanzia: da qui partono i giorni di attesa
+        # (ADR-093). Una volta sola, anche se la gara si riapre.
+        from models.organizzatore.garanzia import fissa_alla_conclusione
+
+        fissa_alla_conclusione(gara)
         db.session.add(gara)
 
         # Emit CompetitionCompletedEvent for gamification
