@@ -137,6 +137,12 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # NULL = mai dedotta: si ripiega sull'italiano, il comportamento di prima.
     language = db.Column(db.String(8), nullable=True)
 
+    # Il modulo della gara singola che l'utente ha lasciato aperto l'ultima
+    # volta: "semplice" o "completa" (`ModuloGara`, ADR-090). Sul DB e non nel
+    # browser: la scelta si ritrova su un altro telefono. NULL = mai scelto, e
+    # allora decide l'esperienza (`modulo_gara.modulo_di_partenza`).
+    modulo_gara = db.Column(db.String(10), nullable=True)
+
     # Onboarding obbligatorio (una volta sola) — ADR-035. Default False per
     # tutti, inclusi gli account esistenti (backfill): ognuno esegue
     # l'onboarding al primo login successivo al rilascio.

@@ -16,14 +16,43 @@ blocks:
       championships see [Creating a
       championship](/aiuto/organizzare/creare_un_campionato).
 
+  - type: heading
+    id: semplice-o-completa
+    title: "Simple or Full"
+
+  - type: text
+    text: >-
+      At the top of the form you choose between **Simple** and **Full**. The
+      app remembers your choice: next time the form opens the way you left
+      it, even on another phone. If you have not created a competition yet
+      you start from «Simple», otherwise from «Full».
+
+  - type: list
+    title: "The simple form asks only five things"
+    items:
+      - "**When**: day and time."
+      - "**Where**: the venue. Pick a registered one or write a new one."
+      - "**Discipline**: 9-ball, 8-ball or 10-ball."
+      - "**Format**: **Round-robin** (everyone plays everyone, 3 to 8 players) or **Single elimination** (lose and you're out, 4 to 32 players)."
+      - "**Distance**: how many racks win the match. It starts at 5."
+
+  - type: text
+    text: >-
+      Everything else takes the values the full form proposes, and the app
+      composes the competition name, for example «9-Ball, 12 August»: you can
+      change it by editing the competition. Switching to «Full» loses nothing
+      you have written: you find the same values and can change the rest.
+      **«Try it first»** creates a [trial
+      competition](/aiuto/organizzare/fare_una_prova) with the same values,
+      which only you can see.
+
   - type: note
     tone: tip
     title: "If it is your first time"
     text: >-
-      Leave every value as the app proposes it and change only the name, date,
-      venue and discipline. The proposed values are the ones that suit an
-      ordinary club evening. You can explore the rest at your leisure in [All
-      the options](/aiuto/organizzare/opzioni_della_gara).
+      Use the simple form. You can explore the other options at your leisure
+      in [All the options](/aiuto/organizzare/opzioni_della_gara). The steps
+      below describe the full form.
 
   - type: heading
     id: creare

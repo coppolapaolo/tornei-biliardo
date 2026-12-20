@@ -1,0 +1,108 @@
+{# Il modulo semplice della gara singola (ADR-090), tavola `Gara1`.
+
+   Cinque domande: quando, dove, disciplina, formato, distanza. I comandi qui
+   **non hanno `name`**: scrivono nei campi del modulo completo, che restano
+   nel form nascosti con i loro valori di partenza e sono gli unici a essere
+   inviati. Cosi' l'invio passa dallo stesso parser e dagli stessi controlli,
+   e passare al completo non perde niente: i valori sono gia' la'.
+   Li collega `static/js/modulo_semplice.js`. #}
+<div class="c7-stack c7-semplice" data-solo-semplice {% if not e_semplice %}hidden{% endif %}
+     data-distanza-di-partenza="{{ distanza_semplice }}"
+     data-disciplina-di-partenza="{{ discipline_semplici[0].value }}"
+     data-formato-di-partenza="{{ formati_semplici[0].strategia.value }}"
+     data-testo-al="{{ _('si vince a {n} triangoli') }}"
+     data-testo-esatti="{{ _('si giocano {n} triangoli') }}">
+
+    <div class="c7-semplice__quando">
+        <div>
+            <label class="c7-label" for="s-date">{{ _("Quando") }}</label>
+            <input type="date" class="form-control" id="s-date" data-specchio="date"
+                   {% if e_semplice %}required{% endif %}>
+        </div>
+        <div>
+            <label class="c7-label" for="s-time">{{ _("Ora") }}</label>
+            <input type="time" class="form-control" id="s-time" data-specchio="time" value="20:00">
+        </div>
+    </div>
+
+    <div>
+        <label class="c7-label" for="s-location">{{ _("Dove") }}</label>
+        <input type="text" class="form-control" id="s-location" data-specchio="location"
+               list="venue-suggestions" autocomplete="off"
+               placeholder="{{ _('Scegli la sala o scrivine una nuova') }}">
+    </div>
+
+    <div>
+        <div class="c7-label" id="s-disciplina-label">{{ _("Disciplina") }}</div>
+        <div class="c7-semplice__discipline" role="radiogroup" aria-labelledby="s-disciplina-label">
+            {% for d in discipline_semplici %}
+            <button type="button" role="radio" class="c7-choice{{ ' is-selected' if loop.first }}"
+                    aria-checked="{{ 'true' if loop.first else 'false' }}"
+                    data-disciplina="{{ d.value }}">{{ d.display_name }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <div class="c7-label" id="s-formato-label">{{ _("Formato") }}</div>
+        <div class="c7-stack" role="radiogroup" aria-labelledby="s-formato-label">
+            {% for f in formati_semplici %}
+            <button type="button" role="radio" class="c7-choice c7-semplice__formato{{ ' is-selected' if loop.first }}"
+                    aria-checked="{{ 'true' if loop.first else 'false' }}"
+                    data-formato="{{ f.strategia.value }}"
+                    data-min="{{ f.min_iscritti }}" data-max="{{ f.max_iscritti }}">
+                <span class="flex-fill">
+                    {% if f.strategia == MatchmakingStrategy.ROUND_ROBIN %}
+                    <span class="c7-choice__title d-block">{{ _("Girone all'italiana") }}</span>
+                    <span class="c7-choice__desc d-block">{{ _("Tutti contro tutti, da %(min)s a %(max)s giocatori", min=f.min_iscritti, max=f.max_iscritti) }}</span>
+                    {% else %}
+                    <span class="c7-choice__title d-block">{{ _("Eliminazione diretta") }}</span>
+                    <span class="c7-choice__desc d-block">{{ _("Chi perde esce, da %(min)s a %(max)s giocatori", min=f.min_iscritti, max=f.max_iscritti) }}</span>
+                    {% endif %}
+                </span>
+                <i class="fas fa-circle-check c7-choice__mark" aria-hidden="true"></i>
+                <span class="c7-semplice__anello" aria-hidden="true"></span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <div class="c7-label">{{ _("Distanza") }}</div>
+        <div class="c7-stepper">
+            <div class="c7-stepper__row">
+                <button type="button" data-distanza-passo="-1" aria-label="{{ _('Meno un triangolo') }}"><i class="fas fa-minus"></i></button>
+                <div class="flex-fill">
+                    <div class="c7-stepper__value" data-distanza-valore>{{ distanza_semplice }}</div>
+                    <div class="c7-stepper__hint" data-distanza-testo>{{ _("si vince a %(n)s triangoli", n=distanza_semplice) }}</div>
+                </div>
+                <button type="button" data-distanza-passo="1" aria-label="{{ _('Più un triangolo') }}"><i class="fas fa-plus"></i></button>
+            </div>
+        </div>
+    </div>
+
+    {# La gara di prova (ADR-058) e' la stessa gara con la spunta: «Provala
+       prima» crea con questi valori una prova che vede solo chi la crea. #}
+    {% set prove_al_limite = prove_attive is defined and prove_attive >= limite_prove %}
+    <button type="button" class="c7-choice c7-semplice__prova{{ ' is-locked' if prove_al_limite }}"
+            data-provala {% if prove_al_limite %}disabled{% endif %}>
+        <span class="flex-fill">
+            <span class="c7-choice__title d-block">{{ _("Provala prima") }}</span>
+            <span class="c7-choice__desc d-block">
+                {% if prove_al_limite %}
+                {{ _("Hai già %(n)s prove aperte: eliminane una per crearne un'altra.", n=limite_prove) }}
+                {% else %}
+                {{ _("Una gara finta che non vede nessuno") }}
+                {% endif %}
+            </span>
+        </span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+
+    <div class="c7-semplice__azioni">
+        <a class="btn btn-light btn-lg" href="{{ url_for('dashboard.dashboard') }}">{{ _("Annulla") }}</a>
+        <button type="submit" class="btn btn-success btn-lg" data-semplice-crea>
+            <i class="fas fa-check me-2" aria-hidden="true"></i>{{ _("Crea gara") }}
+        </button>
+    </div>
+</div>

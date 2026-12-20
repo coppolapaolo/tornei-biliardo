@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ _("Crea Gara Singola") }}{% endblock %}
+{# Il titolo segue il modulo: «Nuova gara» nel semplice, come nella tavola;
+   il completo tiene quello di sempre. Cambiando modulo lo aggiorna
+   modulo_semplice.js, dai due data-titolo-* del selettore. #}
+{% block title %}{% if modulo == ModuloGara.SEMPLICE.value %}{{ _("Nuova gara") }}{% else %}{{ _("Crea Gara Singola") }}{% endif %}{% endblock %}
 
 {% block content %}
 <style>
@@ -90,6 +93,9 @@
 <div class="container mt-4 mb-5">
     <div class="row">
         <div class="col-md-8 mx-auto">
+            {# Il titolo del wizard: `hidden` sta sull'involucro, perche' su un
+               elemento `d-flex` vincerebbe l'utility di Bootstrap. #}
+            <div data-solo-completa {% if modulo == ModuloGara.SEMPLICE.value %}hidden{% endif %}>
             <div class="d-flex align-items-center mb-4">
                 <span class="fs-2 me-3">🎱</span>
                 <div>
@@ -97,13 +103,33 @@
                     <p class="text-muted mb-0">{{ _("Procedura guidata per la creazione di una competizione indipendente.") }}</p>
                 </div>
             </div>
+            </div>
+
+            {# Semplice / Completa (ADR-090): la scelta si ricorda per utente,
+               sul DB. Il semplice e' lo stesso modulo con cinque domande in
+               vista: precompila i campi del completo e invia quelli. #}
+            {% set e_semplice = modulo == ModuloGara.SEMPLICE.value %}
+            <div class="c7-modulo-scelta mb-4" data-modulo-gara
+                 data-modulo="{{ modulo }}"
+                 data-titolo-semplice="{{ _('Nuova gara') }}"
+                 data-titolo-completa="{{ _('Crea Gara Singola') }}"
+                 data-url-ricorda="{{ url_for('admin.competition.ricorda_modulo_gara') }}">
+                <div class="c7-seg c7-seg--accent" role="group" aria-label="{{ _('Modulo della gara') }}">
+                    <button type="button" class="c7-seg__item{{ ' is-on' if e_semplice }}"
+                            data-modulo-scelta="{{ ModuloGara.SEMPLICE.value }}"
+                            aria-pressed="{{ 'true' if e_semplice else 'false' }}">{{ _("Semplice") }}</button>
+                    <button type="button" class="c7-seg__item{{ ' is-on' if not e_semplice }}"
+                            data-modulo-scelta="{{ ModuloGara.COMPLETA.value }}"
+                            aria-pressed="{{ 'false' if e_semplice else 'true' }}">{{ _("Completa") }}</button>
+                </div>
+            </div>
 
             {# Parti da un preset / Salva come preset (ADR-082). #}
             {% import "components/_preset_modulo.html" as preset with context %}
-            <div class="mb-4">{{ preset.barra('#gara-form') }}</div>
+            <div class="mb-4" data-solo-completa {% if e_semplice %}hidden{% endif %}>{{ preset.barra('#gara-form') }}</div>
 
             <!-- Wizard Progress -->
-            <div class="wizard-progress">
+            <div class="wizard-progress" data-solo-completa {% if e_semplice %}hidden{% endif %}>
                 <div class="progress-line" id="progress-line"></div>
                 <div class="progress-node active" data-step="1">1</div>
                 <div class="progress-node" data-step="2">2</div>
@@ -113,6 +139,9 @@
 
             <form id="gara-form" method="POST" action="{{ url_for('admin.competition.create_gara_standalone') }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="modulo" value="{{ modulo }}" data-modulo-campo>
+                {% include "admin/_gara_modulo_semplice.html" %}
+                <div data-solo-completa {% if e_semplice %}hidden{% endif %}>
                 <!-- STEP 1: DATI INFORMATIVI -->
                 <div class="wizard-step active" id="step-1">
                     <div class="card shadow-sm mb-4">
@@ -526,6 +555,7 @@
                         <i class="fas fa-plus-circle me-2"></i> {{ _("Crea Gara") }}
                     </button>
                 </div>
+                </div>{# /data-solo-completa #}
             </form>
         </div>
     </div>
@@ -539,6 +569,7 @@
 <script src="{{ url_for('static', filename='js/campo_punti.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/strategia_gara.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/preset_modulo.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/modulo_semplice.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // ANTIGRAVITY FIX: Ensuring clean script scope and syntax

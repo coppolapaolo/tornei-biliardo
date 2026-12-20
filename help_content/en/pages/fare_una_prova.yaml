@@ -51,10 +51,12 @@ blocks:
         shot: dashboard-direttore
       - title: "Switch on «Trial competition»"
         text: >-
-          It is the first choice in the form. From there on fill it in as you
-          really would: name, date, venue, discipline, distance, and every
-          option you want to try. If you already have three open trials the
-          switch is off, and the note says why.
+          It is the first choice in the full form. From there on fill it in
+          as you really would: name, date, venue, discipline, distance, and
+          every option you want to try. If you already have three open trials
+          the switch is off, and the note says why. In the simple form of a
+          stand-alone competition just tap **«Try it first»**: the trial is
+          created with the values you chose (without a date, it is today).
         shot: prova-spunta
       - title: "Recognise it by the banner"
         text: >-
