@@ -152,6 +152,10 @@ _GARA_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
 _DELETE_SOURCE_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
     "hidden_match": _by_parent("match_id", "match", "match"),
     "hidden_inscription": _by_parent("inscription_id", "inscription", "inscription"),
+    # Il giudizio è l'opinione di chi stava dietro l'account sbagliato, che la
+    # gara non l'ha giocata (ADR-091): non si regala al destinatario, che il
+    # suo giudizio lo darà da sé.
+    "giudizio_gara": _by_gara("gara_id"),
 }
 
 #: Tabelle raggiungibili dalla gara che NON vanno toccate, e perché.
@@ -161,6 +165,9 @@ _SKIPPED_TABLES: Dict[str, str] = {
     "player_encounter": "ordinamento p1<p2 dentro un UNIQUE: si rigenera dalle partite",
     "hidden_match": "preferenza di visibilità di chi l'ha messa: si cancella",
     "hidden_inscription": "preferenza di visibilità di chi l'ha messa: si cancella",
+    "giudizio_gara": (
+        "opinione di chi usava l'account iscritto per errore (ADR-091): si " "cancella"
+    ),
     "demand_signal": "segnale di disponibilità dell'utente, non un fatto della gara",
     "match_correction": (
         "corrected_by_id: è il direttore che ha corretto il risultato, "

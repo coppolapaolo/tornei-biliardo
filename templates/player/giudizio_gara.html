@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{# Il giudizio dopo la gara (ADR-091): la tavola «Gara3» del progetto
+   dell'accoglienza (`docs/redesign-7c/accoglienza/`).
+
+   Dall'alto: il piazzamento di chi guarda in tre numeri, il giudizio (cinque
+   bilie, quattro etichette facoltative, Invia), chi ha organizzato col suo
+   voto — o quanti giudizi mancano perché si veda — e in fondo «La gara non si
+   è giocata», che tocca altri e quindi chiede conferma col foglio (ADR-074).
+
+   Le bilie sono quelle del voto degli esercizi (`c7-ballvote`, ADR-065), in
+   grande: la tavola disegnava dischi numerati, il segno del progetto per un
+   voto è la bilia. Sono radio veri dentro un form vero: il JavaScript accende
+   soltanto le bilie fino a quella scelta. #}
+
+{% block title %}{{ _("Gara conclusa") }} - {{ gara.display_name }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back c7-giudizio__chiudi" href="{{ url_for('admin.competition.gara_detail', gara_id=gara.id, giudizio='dopo') }}"
+   aria-label="{{ _('Chiudi e vai alla gara') }}"><i class="fas fa-xmark"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Gara conclusa") }}{% endblock %}
+{% block page_sub %}{{ gara.display_name }} · {{ gara.date|date_local }}{% endblock %}
+
+{% block content %}
+<div class="c7-stack c7-giudizio" data-help="giudizio-gara">
+
+  {% if piazzamento %}
+  <div class="c7-grid c7-giudizio__numeri">
+    <div class="c7-card">
+      <div class="c7-num-lg">{{ piazzamento.posto|ordinale }}</div>
+      <div class="c7-rows__sub">{% if piazzamento.pari_merito %}{{ ngettext("Pari merito, su %(num)s giocatore", "Pari merito, su %(num)s giocatori", piazzamento.giocatori) }}{% else %}{{ ngettext("Su %(num)s giocatore", "Su %(num)s giocatori", piazzamento.giocatori) }}{% endif %}</div>
+    </div>
+    <div class="c7-card">
+      <div class="c7-num-lg">{{ piazzamento.vittorie }}</div>
+      <div class="c7-rows__sub">{{ _("Vittorie") }}</div>
+    </div>
+    <div class="c7-card">
+      <div class="c7-num-lg">{{ '+' if piazzamento.rack > 0 }}{{ piazzamento.rack }}</div>
+      <div class="c7-rows__sub">{{ _("Triangoli") }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <form class="c7-card c7-giudizio__voto" method="POST" action="{{ url_for('player.giudica_gara', gara_id=gara.id) }}" data-giudizio>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2 class="c7-giudizio__domanda">{{ _("Com'è andata la gara?") }}</h2>
+
+    <fieldset class="c7-ballvote c7-ballvote--grande" role="radiogroup" aria-label="{{ _('Il tuo voto, da 1 a 5') }}">
+      {% for n in voti %}
+      <label class="c7-ballvote__ball" data-ball="{{ n }}">
+        <input type="radio" name="voto" value="{{ n }}" class="visually-hidden" required>
+        <span aria-hidden="true">{{ n }}</span>
+        <span class="visually-hidden">{{ ngettext('%(num)s bilia su 5', '%(num)s bilie su 5', n) }}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset class="c7-chips c7-giudizio__etichette" aria-label="{{ _('Che cosa è andato bene (facoltativo)') }}">
+      {% for e in etichette %}
+      <label class="c7-chip c7-giudizio__etichetta">
+        <input type="checkbox" name="etichette" value="{{ e.value }}" class="visually-hidden">{{ e.display_name }}
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary w-100">{{ _("Invia") }}</button>
+  </form>
+
+  {% if organizzatore %}
+  <a class="c7-card c7-giudizio__chi" href="{{ url_for('player.view_profile', user_id=organizzatore.id) }}">
+    <span class="c7-avatar c7-avatar--lg" aria-hidden="true">{{ organizzatore.username[:2]|upper }}</span>
+    <span class="c7-giudizio__chi-testo">
+      <span class="c7-rows__title">{{ organizzatore.username }}</span>
+      <span class="c7-rows__sub">
+        {%- if voto_organizzatore.mostrabile -%}
+        {{ ngettext("Ha organizzato · voto %(voto)s su %(num)s giudizio", "Ha organizzato · voto %(voto)s su %(num)s giudizi", voto_organizzatore.giudizi, voto=("%.1f"|format(voto_organizzatore.media))|replace(".", _(","))) }}
+        {%- else -%}
+        {{ ngettext("Ha organizzato · il voto si vede da %(soglia)s giudizi, ne manca %(num)s", "Ha organizzato · il voto si vede da %(soglia)s giudizi, ne mancano %(num)s", voto_organizzatore.mancano, soglia=voto_organizzatore.soglia) }}
+        {%- endif -%}
+      </span>
+    </span>
+  </a>
+  {% endif %}
+
+  <form method="POST" action="{{ url_for('player.segnala_gara_non_giocata', gara_id=gara.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-danger w-100 c7-giudizio__non-giocata"
+            onclick='return confirmSubmit(this.form, {{ _("Segnalare che la gara non si è giocata? Al posto del voto resta la tua segnalazione, e non si cambia. Se lo dice anche un altro giocatore, l'amministratore controlla la gara.")|tojson }}, {confirmText: {{ _("Segnala la gara")|tojson }}, confirmClass: "btn-danger"})'>
+      {{ _("La gara non si è giocata") }}
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Le bilie si accendono fino a quella scelta, ognuna col suo colore: lo
+  // stesso gesto del voto degli esercizi. Il valore lo porta il radio.
+  (function () {
+    var form = document.querySelector('[data-giudizio]');
+    if (!form) return;
+    var palle = form.querySelectorAll('.c7-ballvote__ball');
+    function accendi() {
+      var scelto = form.querySelector('input[name="voto"]:checked');
+      var valore = scelto ? Number(scelto.value) : 0;
+      palle.forEach(function (p) {
+        p.classList.toggle('is-on', Number(p.dataset.ball) <= valore);
+      });
+    }
+    form.addEventListener('change', function (ev) {
+      if (ev.target.name === 'voto') accendi();
+      if (ev.target.name === 'etichette') {
+        ev.target.closest('label').classList.toggle('is-on', ev.target.checked);
+      }
+    });
+    accendi();
+  })();
+</script>
+{% endblock %}

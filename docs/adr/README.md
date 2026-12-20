@@ -103,6 +103,7 @@ Crea un ADR quando:
 | ADR-087 | [L'immagine di un drill è un diagramma, e un diagramma non si taglia](ADR-087-drill-diagram-is-never-cropped.md) | Accepted | 2026-08-16 |
 | ADR-088 | [La zona è una città più un raggio, con l'elenco delle città offline](ADR-088-zona-citta-piu-raggio.md) | Accepted | 2026-12-20 |
 | ADR-090 | [Il modulo della gara singola: Semplice o Completa](ADR-090-modulo-semplice-o-completo.md) | Accepted | 2026-12-20 |
+| ADR-091 | [Il giudizio dopo la gara](ADR-091-giudizio-dopo-la-gara.md) | Accepted | 2026-12-20 |
 
 ## Come Creare un Nuovo ADR
 

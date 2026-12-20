@@ -1,0 +1,37 @@
+{# templates/components/_player_organizzatore.html — 7c
+
+   Chi organizza gare (ADR-091): quante ne ha dirette fino alla fine, quante
+   non sono state disputate, e il voto dei giocatori. Il voto si mostra da
+   `conto.voto.soglia` giudizi in su; prima si dice quanti ne mancano.
+
+   Parametri: `conto_organizzatore` (`conto_di_chi_organizza`). Compare solo a
+   chi ha organizzato almeno una gara.
+
+   «Non disputate» si conta, non si salva: gare mai avviate con la data
+   passata da più di un giorno (`gara_non_disputata`). La forma è quella delle
+   statistiche accanto: `c7-sechead` e una griglia di `c7-card`. #}
+{% set conto = conto_organizzatore %}
+{% if conto and conto.ha_organizzato %}
+<section class="c7-stack" data-organizzatore data-help="profilo-organizzatore">
+  <div class="c7-sechead"><h2>{{ _("Gare organizzate") }}</h2></div>
+  <div class="c7-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr))">
+    <div class="c7-card">
+      <div class="c7-num-lg" data-stat="gare-dirette">{{ conto.gare_dirette }}</div>
+      <div class="c7-rows__sub">{{ ngettext("Gara diretta", "Gare dirette", conto.gare_dirette) }}</div>
+    </div>
+    <div class="c7-card{{ ' c7-card--warn' if conto.non_disputate }}">
+      <div class="c7-num-lg" data-stat="non-disputate">{{ conto.non_disputate }}</div>
+      <div class="c7-rows__sub">{{ ngettext("Non disputata", "Non disputate", conto.non_disputate) }}</div>
+    </div>
+    <div class="c7-card">
+      {% if conto.voto.mostrabile %}
+      <div class="c7-num-lg" data-stat="voto-organizzatore"><span class="c7-ballmark" aria-hidden="true"></span>&nbsp;{{ ("%.1f"|format(conto.voto.media))|replace(".", _(",")) }}</div>
+      <div class="c7-rows__sub">{{ ngettext("Voto, su %(num)s giudizio", "Voto, su %(num)s giudizi", conto.voto.giudizi) }}</div>
+      {% else %}
+      <div class="c7-num-lg" data-stat="voto-organizzatore">—</div>
+      <div class="c7-rows__sub">{{ ngettext("Il voto si vede da %(soglia)s giudizi: ne manca %(num)s", "Il voto si vede da %(soglia)s giudizi: ne mancano %(num)s", conto.voto.mancano, soglia=conto.voto.soglia) }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}

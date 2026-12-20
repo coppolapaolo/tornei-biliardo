@@ -194,6 +194,21 @@ Una **gara** ha una **policy per il forfait** il cui valore di default è defini
 
 Nel match in cui avviene il forfait, l'avversario vince tutti i rack rimanenti fino alla distanza. Nel trio, gli altri due giocatori vincono i rack rimanenti.
 
+### Il giudizio dopo la gara
+
+> **Nota (2026-12-20, ADR-091).** Regole nuove, dal progetto dell'accoglienza (`docs/redesign-7c/accoglienza/`).
+
+A gara **conclusa**, ogni giocatore registrato che ci ha giocato almeno una partita finita (la X non conta) dà **un giudizio** sulla gara: un **voto da 1 a 5**, disegnato a cinque bilie, più etichette facoltative prese da un vocabolario fisso — *Puntuale*, *Ben organizzata*, *Tavoli a posto*, *Bel clima*. Al posto del voto può dire **«La gara non si è giocata»**, e la pagina chiede conferma prima di registrarlo.
+
+- **Un giocatore, un giudizio per gara**, e un giudizio dato non si cambia.
+- Non giudica chi **organizza o dirige** la gara (titolari, co-direttori, amministratori), non si giudicano le **gare di prova**, e non giudicano i **giocatori non ancora registrati**.
+- A gara conclusa chi può giudicarla riceve una notifica nell'app, nella sua lingua. Niente email, niente notifiche push.
+- Il **voto di chi organizza** è la media dei voti delle gare di cui è titolare (gare singole che ha creato, gare dei campionati che dirige) e si mostra solo da **5 giudizi** in su: prima si legge quanti ne mancano. Si calcola, non si salva.
+- Quando almeno **2** giocatori dicono che la gara non si è giocata, la gara è **contesa** e l'amministratore riceve una notifica con il link alla gara. *(Soglia da confermare.)* Nessun effetto automatico su classifiche ed ELO: decide una persona.
+- Nel profilo di chi organizza compaiono le gare dirette fino alla fine, le gare **non disputate** — mai avviate (né annullate) con la data passata da più di **24 ore** *(scelta da confermare)* — e il voto. Anche le non disputate si calcolano.
+- Un giudizio non dà XP, non entra nella gamification e non tocca l'ELO.
+- Si giudicano solo le gare **concluse dopo l'arrivo del giudizio** su quel database: conta il momento in cui la gara è stata conclusa, non la sua data in calendario. Una gara conclusa prima — o di cui il momento della conclusione non è registrato, come tutte quelle chiuse prima di questa funzione — non reindirizza al giudizio, non mostra il richiamo, non manda la notifica, e non accetta né voti né segnalazioni. _Nota del 2026-12-20: decisione del committente. Il confine non è una data scritta nel codice ma il momento in cui la migration porta la funzione su quel database (ADR-091)._
+
 ### Turno
 
 Un turno è legato ad una gara. È dato da un abbinamento di giocatori che giocano contemporanemente un match di tipo uguale (non è possibile, ad esempio, che in un turno due giocatori giochino a palla 9 e altri tue a palla 8, oppure che due giochino al meglio di 5 e altri al meglio di 7; tutti i match hanno le stesse caratteristiche. L'unica eccezione sono i match a tre, nella strategia di abbinamento casuale con classifiche basate sulla differenza di rack, descritti più avanti).

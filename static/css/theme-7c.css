@@ -5397,3 +5397,44 @@ button.c7-seg__item { border: 0; background: transparent; }
    Bootstrap con `!important`, ma pannello e barra dei passi hanno un
    `display` loro: la regola qui non dipende dal foglio di un CDN. */
 .c7-semplice[hidden], .wizard-progress[hidden], [data-solo-completa][hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------------------
+   Il giudizio dopo la gara (ADR-091, tavola «Gara3» dell'accoglienza).
+   Una colonna sola anche al computer: è un modulo breve, e stirato su 1200px
+   le cinque bilie finirebbero lontanissime l'una dall'altra. La croce resta
+   visibile anche da lg, dove la freccia delle altre pagine sparisce: qui è
+   l'unico modo di dire «non adesso». */
+.c7-giudizio { max-width: 560px; width: 100%; margin: 0 auto; }
+.c7-giudizio__chiudi { width: var(--c7-touch); height: var(--c7-touch); flex-shrink: 0; }
+@media (min-width: 992px) { .c7-head__back.c7-giudizio__chiudi { display: grid; } }
+.c7-giudizio__numeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c7-giudizio__voto { display: flex; flex-direction: column; gap: 18px; padding: 18px; border-radius: var(--c7-r-card-lg); }
+.c7-giudizio__domanda {
+  margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em;
+}
+.c7-giudizio fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+/* Le bilie del voto in grande: stesse bilie di `c7-ballvote`, larghe quanto
+   la tavola (52px) e distribuite su tutta la riga. */
+.c7-ballvote--grande { justify-content: space-between; gap: 4px; }
+.c7-ballvote--grande .c7-ballvote__ball { width: 52px; height: 52px; margin: 0; }
+.c7-ballvote--grande .c7-ballvote__ball span[aria-hidden] {
+  width: 26px; height: 26px; font-size: calc(14 * var(--c7-tpx));
+}
+.c7-ballvote__ball:has(input:focus-visible) { outline: 2px solid var(--c7-accent); outline-offset: 2px; }
+/* Le etichette: chip sul fondo pagina, accese in accento come nella tavola. */
+.c7-giudizio__etichetta { background: var(--c7-bg); color: var(--c7-ink-soft); font-size: calc(13 * var(--c7-tpx)); padding: 0 16px; }
+.c7-giudizio__etichetta.is-on, .c7-giudizio__etichetta.is-on:hover { background: var(--c7-accent); color: var(--c7-accent-ink); }
+.c7-giudizio__etichetta:has(input:focus-visible) { outline: 2px solid var(--c7-accent); outline-offset: 2px; }
+.c7-giudizio__chi {
+  display: flex; align-items: center; gap: 14px; min-height: 76px;
+  color: inherit; text-decoration: none;
+}
+.c7-giudizio__chi-testo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.c7-giudizio__non-giocata { min-height: 52px; font-weight: 800; }
+/* Il richiamo nella pagina della gara, per chi ha rimandato il giudizio. */
+.c7-giudizio-richiamo {
+  display: flex; align-items: center; gap: 12px; min-height: 64px;
+  color: inherit; text-decoration: none;
+}
+.c7-giudizio-richiamo__testo { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.c7-giudizio-richiamo > i { color: var(--c7-ink-faint); }

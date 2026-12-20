@@ -223,6 +223,20 @@ blocks:
       [Privacy and data](/aiuto/account/privacy_e_dati).
 
   - type: heading
+    id: organizzatore
+    title: "Competitions organised"
+
+  - type: text
+    text: >-
+      Anyone who has organised at least one competition has three more numbers
+      on their profile: the competitions **directed** to the end, those **not
+      played** — never started, with the date more than a day past — and the
+      **rating** players gave after their competitions. The rating appears
+      from 5 reviews up; before that the profile says how many are missing.
+      Whoever opens the profile sees these numbers, even with statistics
+      hidden: they help people decide whether to enter the next competition.
+
+  - type: heading
     id: profili_altrui
     title: "Other people's profiles"
 

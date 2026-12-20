@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 14:46+0100\n"
+"POT-Creation-Date: 2026-12-20 15:12+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -628,6 +628,8 @@ msgstr "attempt %(n)s"
 
 #: models/challenge/execution_view.py:85 models/training_sheet/measure.py:281
 #: templates/challenge/_exercise_bits.html:34
+#: templates/components/_player_organizzatore.html:28
+#: templates/player/giudizio_gara.html:77
 msgid ","
 msgstr "."
 
@@ -758,6 +760,7 @@ msgstr ""
 "it, not remove it"
 
 #: models/challenge/rating_service.py:65 models/challenge/rating_service.py:67
+#: models/giudizio/service.py:379 models/giudizio/service.py:381
 msgid "Il voto è un numero da 1 a 5"
 msgstr "The rating is a number from 1 to 5"
 
@@ -1135,6 +1138,7 @@ msgstr "No criteria left to add."
 #: templates/components/_history_matches_tab.html:23
 #: templates/components/_player_statistics.html:61
 #: templates/components/_playoff_config_form.html:71
+#: templates/player/giudizio_gara.html:36
 msgid "Vittorie"
 msgstr "Wins"
 
@@ -1633,7 +1637,7 @@ msgstr "The start date must be before the end date!"
 
 #: models/competition/inscription_service.py:984
 #: models/competition/inscription_service.py:1028
-#: models/competition/participant_reassign_service.py:366
+#: models/competition/participant_reassign_service.py:373
 #: models/competition/round_cancellation.py:33
 #: models/competition/round_cancellation.py:154
 #: models/competition/round_creation.py:429
@@ -1667,14 +1671,14 @@ msgstr "Dates cannot be changed: the first round has already started!"
 msgid "Le iscrizioni non possono terminare dopo la data della gara!"
 msgstr "Registration cannot close after the competition date!"
 
-#: models/competition/models.py:775
+#: models/competition/models.py:781
 #: templates/admin/amalfi_classification.html:23
 #: templates/components/_new_gara_modal.html:120
 #, python-format
 msgid "Gara %(number)s"
 msgstr "Competition %(number)s"
 
-#: models/competition/models.py:895 models/competition/services.py:1078
+#: models/competition/models.py:901 models/competition/services.py:1078
 #: models/competition/services.py:1157
 #: templates/admin/gara_create_standalone.html:321
 msgid ""
@@ -1694,46 +1698,46 @@ msgstr "Unknown form: %(v)s"
 msgid "%(disciplina)s del %(data)s"
 msgstr "%(disciplina)s, %(data)s"
 
-#: models/competition/participant_reassign_service.py:373
+#: models/competition/participant_reassign_service.py:380
 #, python-format
 msgid "Utente sorgente %(id)s non trovato"
 msgstr "Source user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:376
+#: models/competition/participant_reassign_service.py:383
 #, python-format
 msgid "Utente destinazione %(id)s non trovato"
 msgstr "Target user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:379
+#: models/competition/participant_reassign_service.py:386
 msgid "Sorgente e destinazione coincidono"
 msgstr "Source and target are the same"
 
-#: models/competition/participant_reassign_service.py:382
+#: models/competition/participant_reassign_service.py:389
 msgid "Impossibile spostare la partecipazione di un amministratore"
 msgstr "An administrator's participation cannot be moved"
 
-#: models/competition/participant_reassign_service.py:388
+#: models/competition/participant_reassign_service.py:395
 msgid "Solo un amministratore può spostare una partecipazione"
 msgstr "Only an administrator can move a participation"
 
-#: models/competition/participant_reassign_service.py:394
+#: models/competition/participant_reassign_service.py:401
 #, python-format
 msgid "L'utente %(utente)s non risulta iscritto alla gara %(gara)s"
 msgstr "User %(utente)s is not registered for competition %(gara)s"
 
-#: models/competition/participant_reassign_service.py:405
+#: models/competition/participant_reassign_service.py:412
 msgid "iscrizione"
 msgstr "registration"
 
-#: models/competition/participant_reassign_service.py:410
+#: models/competition/participant_reassign_service.py:417
 msgid "partita"
 msgstr "match"
 
-#: models/competition/participant_reassign_service.py:418
+#: models/competition/participant_reassign_service.py:425
 msgid "spareggio"
 msgstr "tiebreaker"
 
-#: models/competition/participant_reassign_service.py:422
+#: models/competition/participant_reassign_service.py:429
 #, python-format
 msgid ""
 "L'utente %(utente)s compare già nella gara %(gara)s (%(dove)s): "
@@ -1742,7 +1746,7 @@ msgstr ""
 "User %(utente)s already appears in competition %(gara)s (%(dove)s): move "
 "cancelled. The two participations must be merged by hand."
 
-#: models/competition/participant_reassign_service.py:529
+#: models/competition/participant_reassign_service.py:536
 #, python-format
 msgid ""
 "Conflitto su %(colonna)s: il destinatario ha già una riga equivalente. "
@@ -1873,7 +1877,7 @@ msgstr "Match not found"
 #: models/competition/spareggio_service.py:760
 #: models/competition/spareggio_service.py:964
 #: models/competition/withdraw_policy_service.py:95
-#: models/prova/simulation_service.py:374
+#: models/giudizio/service.py:350 models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr "Competition not found"
 
@@ -2192,6 +2196,8 @@ msgstr "%(campionato)s · competition %(n)s"
 #: models/competition/showcase_view.py:650 routes/main.py:566
 #: templates/direttore/_fase_conclusa.html:26
 #: templates/direttore/_fase_conclusa.html:74
+#: templates/player/giudizio_gara.html:16
+#: templates/player/giudizio_gara.html:22
 msgid "Gara conclusa"
 msgstr "Competition finished"
 
@@ -2882,6 +2888,7 @@ msgstr "How your competitions are going"
 
 #: models/dashboard/activity_feedback.py:1656
 #: routes/gamification/features.py:47
+#: templates/components/_player_organizzatore.html:16
 msgid "Gare organizzate"
 msgstr "Competitions organized"
 
@@ -3037,119 +3044,119 @@ msgstr ""
 "Your request for a tournament in your area is about to expire. Confirm it"
 " if you are still interested."
 
-#: models/events/notification_handlers.py:50
-#: models/events/notification_handlers.py:377
-#: models/events/notification_handlers.py:430
+#: models/events/notification_handlers.py:51
+#: models/events/notification_handlers.py:386
+#: models/events/notification_handlers.py:439
 #: models/notification/factory.py:269
 #, python-format
 msgid "presso %(luogo)s"
 msgstr "at %(luogo)s"
 
-#: models/events/notification_handlers.py:55
-#: models/events/notification_handlers.py:384
+#: models/events/notification_handlers.py:56
+#: models/events/notification_handlers.py:393
 #: models/notification/factory.py:272
 #, python-format
 msgid "il %(quando)s"
 msgstr "on %(quando)s"
 
-#: models/events/notification_handlers.py:60
+#: models/events/notification_handlers.py:61
 #, python-format
 msgid "Le iscrizioni per '%(nome)s'%(dove)s%(quando)s sono ora aperte!"
 msgstr "Entries for '%(nome)s'%(dove)s%(quando)s are now open!"
 
-#: models/events/notification_handlers.py:67
+#: models/events/notification_handlers.py:68
 #, python-format
 msgid "Scadenza iscrizioni: %(scadenza)s."
 msgstr "Entry deadline: %(scadenza)s."
 
-#: models/events/notification_handlers.py:155
+#: models/events/notification_handlers.py:164
 msgid "Nuova Richiesta Direttore"
 msgstr "New director request"
 
-#: models/events/notification_handlers.py:157
+#: models/events/notification_handlers.py:166
 #, python-format
 msgid "L'utente %(username)s ha richiesto di diventare direttore."
 msgstr "%(username)s has asked to become a director."
 
-#: models/events/notification_handlers.py:167
-#: models/events/notification_handlers.py:281
+#: models/events/notification_handlers.py:176
+#: models/events/notification_handlers.py:290
 msgid "Gestisci Richiesta"
 msgstr "Manage request"
 
-#: models/events/notification_handlers.py:185
+#: models/events/notification_handlers.py:194
 msgid "Richiesta Direttore Approvata"
 msgstr "Director request approved"
 
-#: models/events/notification_handlers.py:188
+#: models/events/notification_handlers.py:197
 msgid "Richiesta Direttore Rifiutata"
 msgstr "Director request declined"
 
-#: models/events/notification_handlers.py:194
+#: models/events/notification_handlers.py:203
 msgid ""
 "Congratulazioni! La tua richiesta di diventare direttore è stata "
 "approvata."
 msgstr "Congratulations! Your request to become a director has been approved."
 
-#: models/events/notification_handlers.py:198
-#: models/events/notification_handlers.py:323
-#: models/events/notification_handlers.py:397
+#: models/events/notification_handlers.py:207
+#: models/events/notification_handlers.py:332
+#: models/events/notification_handlers.py:406
 #, python-format
 msgid "Note: %(note)s"
 msgstr "Notes: %(note)s"
 
-#: models/events/notification_handlers.py:200
+#: models/events/notification_handlers.py:209
 msgid "La tua richiesta di diventare direttore è stata rifiutata."
 msgstr "Your request to become a director has been declined."
 
-#: models/events/notification_handlers.py:202
-#: models/events/notification_handlers.py:337
+#: models/events/notification_handlers.py:211
+#: models/events/notification_handlers.py:346
 #, python-format
 msgid "Motivo: %(motivo)s"
 msgstr "Reason: %(motivo)s"
 
-#: models/events/notification_handlers.py:206
-#: models/events/notification_handlers.py:315
+#: models/events/notification_handlers.py:215
+#: models/events/notification_handlers.py:324
 msgid "Per maggiori informazioni, contatta l'amministratore."
 msgstr "For more information, contact the administrator."
 
-#: models/events/notification_handlers.py:242
+#: models/events/notification_handlers.py:251
 msgid "Nuova Richiesta Gestore (CONTESA)"
 msgstr "New venue manager request (contested)"
 
-#: models/events/notification_handlers.py:244
+#: models/events/notification_handlers.py:253
 msgid "Nuova Richiesta Gestore"
 msgstr "New venue manager request"
 
-#: models/events/notification_handlers.py:249
+#: models/events/notification_handlers.py:258
 #, python-format
 msgid "L'utente %(username)s ha richiesto di gestire la sede '%(sede)s'."
 msgstr "%(username)s has asked to manage the venue '%(sede)s'."
 
-#: models/events/notification_handlers.py:255
+#: models/events/notification_handlers.py:264
 #, python-format
 msgid "Motivazione: %(motivazione)s"
 msgstr "Motivation: %(motivazione)s"
 
-#: models/events/notification_handlers.py:259
+#: models/events/notification_handlers.py:268
 msgid "ATTENZIONE: Questa richiesta è contesa da altri gestori esistenti."
 msgstr "WARNING: this request is contested by other existing managers."
 
-#: models/events/notification_handlers.py:301
+#: models/events/notification_handlers.py:310
 #, python-format
 msgid "Richiesta Gestore '%(sede)s' Approvata"
 msgstr "Manager request for '%(sede)s' approved"
 
-#: models/events/notification_handlers.py:308
+#: models/events/notification_handlers.py:317
 #, python-format
 msgid "Gestione Sede '%(sede)s' Revocata"
 msgstr "Management of '%(sede)s' revoked"
 
-#: models/events/notification_handlers.py:311
+#: models/events/notification_handlers.py:320
 #, python-format
 msgid "Richiesta Gestore '%(sede)s' Rifiutata"
 msgstr "Manager request for '%(sede)s' declined"
 
-#: models/events/notification_handlers.py:318
+#: models/events/notification_handlers.py:327
 #, python-format
 msgid ""
 "Congratulazioni! La tua richiesta di gestire la sede '%(sede)s' è stata "
@@ -3158,110 +3165,110 @@ msgstr ""
 "Congratulations! Your request to manage the venue '%(sede)s' has been "
 "approved."
 
-#: models/events/notification_handlers.py:327
+#: models/events/notification_handlers.py:336
 #, python-format
 msgid "La gestione della sede '%(sede)s' ti è stata revocata."
 msgstr "Your management of the venue '%(sede)s' has been revoked."
 
-#: models/events/notification_handlers.py:332
+#: models/events/notification_handlers.py:341
 #, python-format
 msgid "La tua richiesta di gestire la sede '%(sede)s' è stata rifiutata."
 msgstr "Your request to manage the venue '%(sede)s' has been declined."
 
-#: models/events/notification_handlers.py:391
+#: models/events/notification_handlers.py:400
 #, python-format
 msgid "%(proposer)s ti ha proposto una partita%(dove)s%(quando)s."
 msgstr "%(proposer)s proposed a match to you%(dove)s%(quando)s."
 
-#: models/events/notification_handlers.py:404
+#: models/events/notification_handlers.py:413
 #: models/notification/factory.py:254
 msgid "Nuova Proposta di Partita"
 msgstr "New match proposal"
 
-#: models/events/notification_handlers.py:415
+#: models/events/notification_handlers.py:424
 #: models/notification/factory.py:285
 msgid "Visualizza Proposta"
 msgstr "View proposal"
 
-#: models/events/notification_handlers.py:437
+#: models/events/notification_handlers.py:446
 #, python-format
 msgid "per il %(quando)s"
 msgstr "for %(quando)s"
 
-#: models/events/notification_handlers.py:444
+#: models/events/notification_handlers.py:453
 #, python-format
 msgid "%(accepter)s ha accettato la tua proposta di partita%(dove)s%(quando)s."
 msgstr "%(accepter)s accepted your match proposal%(dove)s%(quando)s."
 
-#: models/events/notification_handlers.py:455
+#: models/events/notification_handlers.py:464
 msgid "Proposta di Partita Accettata!"
 msgstr "Match proposal accepted!"
 
-#: models/events/notification_handlers.py:467
+#: models/events/notification_handlers.py:476
 #: models/notification/factory.py:282
 msgid "Visualizza Partita"
 msgstr "View match"
 
-#: models/events/notification_handlers.py:491 utils/status_ui.py:99
+#: models/events/notification_handlers.py:500 utils/status_ui.py:99
 #: utils/status_ui.py:146
 msgid "Iscrizioni Aperte"
 msgstr "Open Registrations"
 
-#: models/events/notification_handlers.py:501
+#: models/events/notification_handlers.py:510
 msgid "Iscriviti Ora"
 msgstr "Enter now"
 
-#: models/events/notification_handlers.py:522
+#: models/events/notification_handlers.py:531
 #, python-format
 msgid "Sei stato nominato co-direttore della gara '%(nome)s'"
 msgstr "You've been appointed co-director of the competition '%(nome)s'"
 
-#: models/events/notification_handlers.py:527
+#: models/events/notification_handlers.py:536
 msgid "Gestisci Gara"
 msgstr "Manage competition"
 
-#: models/events/notification_handlers.py:530
+#: models/events/notification_handlers.py:539
 #, python-format
 msgid "Sei stato nominato co-direttore del campionato '%(nome)s'"
 msgstr "You've been appointed co-director of the championship '%(nome)s'"
 
-#: models/events/notification_handlers.py:534
+#: models/events/notification_handlers.py:543
 msgid "Gestisci Campionato"
 msgstr "Manage championship"
 
-#: models/events/notification_handlers.py:539
+#: models/events/notification_handlers.py:548
 msgid "Nominato co-direttore"
 msgstr "Appointed co-director"
 
-#: models/events/notification_handlers.py:568
+#: models/events/notification_handlers.py:577
 #, python-format
 msgid "Sei stato rimosso dal ruolo di co-direttore della gara '%(nome)s'"
 msgstr "You've been removed as co-director of the competition '%(nome)s'"
 
-#: models/events/notification_handlers.py:573
+#: models/events/notification_handlers.py:582
 #: models/notification/factory.py:213
 msgid "Visualizza Gara"
 msgstr "View competition"
 
-#: models/events/notification_handlers.py:576
+#: models/events/notification_handlers.py:585
 #, python-format
 msgid "Sei stato rimosso dal ruolo di co-direttore del campionato '%(nome)s'"
 msgstr "You've been removed as co-director of the championship '%(nome)s'"
 
-#: models/events/notification_handlers.py:581
+#: models/events/notification_handlers.py:590
 msgid "Visualizza Campionato"
 msgstr "View championship"
 
-#: models/events/notification_handlers.py:586
+#: models/events/notification_handlers.py:595
 msgid "Rimosso da co-direttore"
 msgstr "Removed as co-director"
 
-#: models/events/notification_handlers.py:618
+#: models/events/notification_handlers.py:650
 #: models/individual_match/availability_service.py:295
 msgid "Giocatore Disponibile"
 msgstr "Player available"
 
-#: models/events/notification_handlers.py:623
+#: models/events/notification_handlers.py:655
 msgid "Visualizza Disponibilità"
 msgstr "View availability"
 
@@ -3644,6 +3651,72 @@ msgstr "Win a match this week"
 #: models/gamification/quest_seeds.py:48
 msgid "Conquista almeno una vittoria questa settimana."
 msgstr "Win at least one match this week."
+
+#: models/giudizio/models.py:44
+msgid "Puntuale"
+msgstr "On time"
+
+#: models/giudizio/models.py:45
+msgid "Ben organizzata"
+msgstr "Well organised"
+
+#: models/giudizio/models.py:46
+msgid "Tavoli a posto"
+msgstr "Tables in order"
+
+#: models/giudizio/models.py:47
+msgid "Bel clima"
+msgstr "Good atmosphere"
+
+#: models/giudizio/service.py:337
+#, python-format
+msgid "Etichetta sconosciuta: %(v)s"
+msgstr "Unknown label: %(v)s"
+
+#: models/giudizio/service.py:355
+msgid ""
+"Giudica una gara solo chi l'ha giocata, a gara conclusa, e non chi la "
+"organizza o la dirige."
+msgstr ""
+"Only players who played a finished competition can review it, not those "
+"who organise or direct it."
+
+#: models/giudizio/service.py:360
+msgid "Hai già dato il tuo giudizio su questa gara."
+msgstr "You have already reviewed this competition."
+
+#: models/giudizio/service.py:457
+#, python-format
+msgid "Gara contesa: %(gara)s"
+msgstr "Disputed competition: %(gara)s"
+
+#: models/giudizio/service.py:459
+#, python-format
+msgid ""
+"%(quanti)s giocatori dicono che «%(gara)s» non si è giocata. Classifiche "
+"ed ELO non sono cambiati: decidi tu."
+msgstr ""
+"%(quanti)s players say «%(gara)s» was not played. Standings and Elo have "
+"not changed: it is your call."
+
+#: models/giudizio/service.py:467
+msgid "Apri la gara"
+msgstr "Open the competition"
+
+#: models/giudizio/service.py:497
+#, python-format
+msgid "Com'è andata «%(gara)s»?"
+msgstr "How did «%(gara)s» go?"
+
+#: models/giudizio/service.py:499
+msgid ""
+"La gara è conclusa: dai un voto a come è stata organizzata. Basta un "
+"tocco."
+msgstr "The competition is finished: rate how it was organised. It takes one tap."
+
+#: models/giudizio/service.py:505
+msgid "Dai il tuo giudizio"
+msgstr "Give your review"
 
 #: models/individual_match/availability_service.py:62
 #, python-format
@@ -6013,6 +6086,7 @@ msgstr "Based on championship standings"
 #: templates/components/_unified_rack_history.html:61
 #: templates/direttore/preparazione/_turni.html:91
 #: templates/individual_match/tpa_referto.html:103
+#: templates/player/giudizio_gara.html:40
 msgid "Triangoli"
 msgstr "Racks"
 
@@ -6410,7 +6484,7 @@ msgstr "This item does not belong to this sheet"
 msgid "La scheda è già tua"
 msgstr "The sheet is already yours"
 
-#: models/training_sheet/services.py:318 routes/player/profile.py:276
+#: models/training_sheet/services.py:318 routes/player/profile.py:289
 msgid "Utente non trovato"
 msgstr "User not found"
 
@@ -9629,6 +9703,18 @@ msgstr "The export file does not exist or has expired."
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr "The export file has expired. Request a new export."
 
+#: routes/player/giudizio.py:110
+msgid "Grazie: il tuo giudizio è registrato."
+msgstr "Thanks: your review has been recorded."
+
+#: routes/player/giudizio.py:127
+msgid ""
+"Segnalazione registrata. Se anche altri giocatori la confermano, "
+"l'amministratore controlla la gara."
+msgstr ""
+"Report recorded. If other players confirm it, the administrator will "
+"check the competition."
+
 #: routes/player/matches.py:131
 msgid "Puoi ritirare solo te stesso da questo trio"
 msgstr "You can only forfeit yourself from this trio"
@@ -9697,11 +9783,11 @@ msgstr "Championship visible"
 msgid "Campionato non era nascosto"
 msgstr "Championship was not hidden"
 
-#: routes/player/profile.py:314
+#: routes/player/profile.py:327
 msgid "Salvato."
 msgstr "Saved."
 
-#: routes/player/profile.py:484
+#: routes/player/profile.py:498
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
@@ -9709,40 +9795,40 @@ msgstr ""
 "Information updated. A new verification email has been sent to the new "
 "address."
 
-#: routes/player/profile.py:490
+#: routes/player/profile.py:504
 msgid "Informazioni aggiornate correttamente."
 msgstr "Information updated successfully."
 
-#: routes/player/profile.py:495
+#: routes/player/profile.py:509
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr "An error occurred during the update."
 
-#: routes/player/profile.py:520
+#: routes/player/profile.py:534
 msgid "La tua email è già verificata."
 msgstr "Your email is already verified."
 
-#: routes/player/profile.py:529
+#: routes/player/profile.py:543
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr "Verification email sent. Check your inbox."
 
-#: routes/player/profile.py:533
+#: routes/player/profile.py:547
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr "Could not send the email. Please try again later."
 
-#: routes/player/profile.py:535
+#: routes/player/profile.py:549
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr "Error while sending: %(detail)s"
 
-#: routes/player/profile.py:550
+#: routes/player/profile.py:564
 msgid "La nuova password e la conferma non coincidono."
 msgstr "The new password and its confirmation do not match."
 
-#: routes/player/profile.py:563
+#: routes/player/profile.py:577
 msgid "Password aggiornata correttamente."
 msgstr "Password updated successfully."
 
-#: routes/player/profile.py:565
+#: routes/player/profile.py:579
 msgid "Password attuale errata o nuova password non valida."
 msgstr "Current password is wrong, or the new password is not valid."
 
@@ -9965,7 +10051,7 @@ msgstr "Information"
 #: templates/components/_page_modal.html:17
 #: templates/components/_player_activity_feedback.html:211
 #: templates/components/_soft_delete_modal.html:7
-#: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:251
+#: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:264
 #: templates/individual_match/create_proposal.html:17
 #: templates/individual_match/edit_match.html:12
 #: templates/individual_match/quick_match.html:17
@@ -10270,7 +10356,7 @@ msgstr "Save"
 #: templates/direttore/_fase_iscrizioni.html:133
 #: templates/direttore/_fase_preparazione.html:182
 #: templates/direttore/_tabellino.html:46 templates/gara_bracket.html:4
-#: templates/gara_bracket.html:12 templates/gara_detail.html:142
+#: templates/gara_bracket.html:12 templates/gara_detail.html:155
 #: templates/public/schermo_sala.html:174
 msgid "Tabellone"
 msgstr "Bracket"
@@ -10364,23 +10450,31 @@ msgstr "Standings"
 msgid "Iscritti"
 msgstr "Registered"
 
+#: templates/gara_detail.html:64 templates/player/giudizio_gara.html:47
+msgid "Com'è andata la gara?"
+msgstr "How did the competition go?"
+
+#: templates/gara_detail.html:65
+msgid "Dai il tuo giudizio a chi l'ha organizzata: basta un tocco."
+msgstr "Review whoever organised it: it takes one tap."
+
 #: templates/direttore/_fase_conclusa.html:101
 #: templates/direttore/_fase_gioco.html:217
-#: templates/direttore/_tabellino.html:74 templates/gara_detail.html:143
+#: templates/direttore/_tabellino.html:74 templates/gara_detail.html:156
 msgid "Il percorso della gara, turno per turno"
 msgstr "The competition path, round by round"
 
 #: templates/components/_gara_info.html:13
 #: templates/direttore/_fase_preparazione.html:173
-#: templates/gara_detail.html:205
+#: templates/gara_detail.html:218
 msgid "Informazioni gara"
 msgstr "Tournament information"
 
-#: templates/gara_detail.html:250
+#: templates/gara_detail.html:263
 msgid "Con che squadra giochi?"
 msgstr "Which team are you playing for?"
 
-#: templates/gara_detail.html:255
+#: templates/gara_detail.html:268
 msgid ""
 "Questa gara tiene lontani i compagni di squadra nel sorteggio. Dicci con "
 "chi giochi, così il tabellone può farlo."
@@ -10976,7 +11070,7 @@ msgid "Giocatore non registrato"
 msgstr "Unregistered player"
 
 #: templates/admin/_elimina_utente.html:25
-#: templates/player/delete_account.html:9 templates/player/profile.html:119
+#: templates/player/delete_account.html:9 templates/player/profile.html:121
 msgid "Elimina l'account"
 msgstr "Delete the account"
 
@@ -11098,7 +11192,7 @@ msgid "Meno un triangolo"
 msgstr "One rack less"
 
 #: templates/admin/_gara_modulo_semplice.html:77
-#, python-brace-format, python-format
+#, python-format
 msgid "si vince a %(n)s triangoli"
 msgstr "race to %(n)s racks"
 
@@ -20565,6 +20659,32 @@ msgstr "Standalone competitions"
 #: templates/components/_player_inscriptions.html:79
 msgid "Non sei ancora iscritto a nessuna gara."
 msgstr "You have not entered any competition yet."
+
+#: templates/components/_player_organizzatore.html:20
+msgid "Gara diretta"
+msgid_plural "Gare dirette"
+msgstr[0] "Competition directed"
+msgstr[1] "Competitions directed"
+
+#: templates/components/_player_organizzatore.html:24
+msgid "Non disputata"
+msgid_plural "Non disputate"
+msgstr[0] "Not played"
+msgstr[1] "Not played"
+
+#: templates/components/_player_organizzatore.html:29
+#, python-format
+msgid "Voto, su %(num)s giudizio"
+msgid_plural "Voto, su %(num)s giudizi"
+msgstr[0] "Rating, from %(num)s review"
+msgstr[1] "Rating, from %(num)s reviews"
+
+#: templates/components/_player_organizzatore.html:32
+#, python-format
+msgid "Il voto si vede da %(soglia)s giudizi: ne manca %(num)s"
+msgid_plural "Il voto si vede da %(soglia)s giudizi: ne mancano %(num)s"
+msgstr[0] "The rating shows from %(soglia)s reviews: %(num)s to go"
+msgstr[1] "The rating shows from %(soglia)s reviews: %(num)s to go"
 
 #: templates/components/_player_personal_info.html:13
 msgid "Informazioni personali"
@@ -30487,10 +30607,12 @@ msgid "Aiuta gli altri a scegliere"
 msgstr "Help others choose"
 
 #: templates/player/challenge_detail.html:70
+#: templates/player/giudizio_gara.html:49
 msgid "Il tuo voto, da 1 a 5"
 msgstr "Your rating, from 1 to 5"
 
 #: templates/player/challenge_detail.html:74
+#: templates/player/giudizio_gara.html:54
 #, python-format
 msgid "%(num)s bilia su 5"
 msgid_plural "%(num)s bilie su 5"
@@ -30666,6 +30788,64 @@ msgstr "You have used every attempt allowed for this drill."
 #: templates/player/notifications.html:116
 msgid "Salvataggio…"
 msgstr "Saving…"
+
+#: templates/player/giudizio_gara.html:20
+msgid "Chiudi e vai alla gara"
+msgstr "Close and go to the competition"
+
+#: templates/player/giudizio_gara.html:32
+#, python-format
+msgid "Pari merito, su %(num)s giocatore"
+msgid_plural "Pari merito, su %(num)s giocatori"
+msgstr[0] "Tied, of %(num)s player"
+msgstr[1] "Tied, of %(num)s players"
+
+#: templates/player/giudizio_gara.html:32
+#, python-format
+msgid "Su %(num)s giocatore"
+msgid_plural "Su %(num)s giocatori"
+msgstr[0] "Of %(num)s player"
+msgstr[1] "Of %(num)s players"
+
+#: templates/player/giudizio_gara.html:59
+msgid "Che cosa è andato bene (facoltativo)"
+msgstr "What went well (optional)"
+
+#: templates/player/giudizio_gara.html:67
+msgid "Invia"
+msgstr "Send"
+
+#: templates/player/giudizio_gara.html:77
+#, python-format
+msgid "Ha organizzato · voto %(voto)s su %(num)s giudizio"
+msgid_plural "Ha organizzato · voto %(voto)s su %(num)s giudizi"
+msgstr[0] "Organised · rating %(voto)s from %(num)s review"
+msgstr[1] "Organised · rating %(voto)s from %(num)s reviews"
+
+#: templates/player/giudizio_gara.html:79
+#, python-format
+msgid "Ha organizzato · il voto si vede da %(soglia)s giudizi, ne manca %(num)s"
+msgid_plural "Ha organizzato · il voto si vede da %(soglia)s giudizi, ne mancano %(num)s"
+msgstr[0] "Organised · the rating shows from %(soglia)s reviews, %(num)s to go"
+msgstr[1] "Organised · the rating shows from %(soglia)s reviews, %(num)s to go"
+
+#: templates/player/giudizio_gara.html:89
+msgid ""
+"Segnalare che la gara non si è giocata? Al posto del voto resta la tua "
+"segnalazione, e non si cambia. Se lo dice anche un altro giocatore, "
+"l'amministratore controlla la gara."
+msgstr ""
+"Report that the competition was not played? Your report takes the place "
+"of a rating, and it cannot be changed. If another player says so too, the"
+" administrator will check the competition."
+
+#: templates/player/giudizio_gara.html:89
+msgid "Segnala la gara"
+msgstr "Report the competition"
+
+#: templates/player/giudizio_gara.html:90
+msgid "La gara non si è giocata"
+msgstr "The competition was not played"
 
 #: templates/player/history.html:10
 msgid "Tutto quello che hai giocato: partite, gare, campionati, esercizi ed esami"
@@ -30952,11 +31132,11 @@ msgstr "Private profile"
 msgid "Questo giocatore ha scelto di tenere riservati i propri dati di gioco."
 msgstr "This player chose to keep their playing data private."
 
-#: templates/player/profile.html:117
+#: templates/player/profile.html:119
 msgid "Azioni irreversibili"
 msgstr "Irreversible actions"
 
-#: templates/player/profile.html:118
+#: templates/player/profile.html:120
 msgid ""
 "Eliminando l'account perdi storico, iscrizioni e statistiche. Non si "
 "torna indietro."

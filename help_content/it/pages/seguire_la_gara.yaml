@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore, tutti]
 minutes: 4
 summary: "La pagina della gara ha tre viste: le partite del turno, la classifica e gli iscritti. Come si leggono e cosa vuol dire ogni etichetta."
-screens: [admin.competition.gara_detail, main.gara_detail_public]
+screens: [admin.competition.gara_detail, main.gara_detail_public, player.giudizio_gara]
 related: [giocare_una_partita, classifiche]
 
 blocks:
@@ -132,6 +132,38 @@ blocks:
       alla classifica generale, che trovi nella pagina del campionato. Per
       arrivarci dalla gara, su telefono tocca la freccia in alto a sinistra; su
       computer, in alto a destra, c'è un pulsante con il nome del campionato.
+
+  - type: heading
+    id: giudizio
+    title: "Com'è andata? Il giudizio"
+
+  - type: text
+    text: >-
+      Quando la gara è conclusa, chi l'ha giocata riceve una notifica: «Com'è
+      andata?». Aprendo la gara trovi prima il tuo piazzamento e una domanda
+      sola. Tocca una delle cinque bilie per dare un voto da 1 a 5 a come è
+      stata organizzata, scegli se vuoi una o più parole — **Puntuale**,
+      **Ben organizzata**, **Tavoli a posto**, **Bel clima** — e tocca
+      **Invia**. La croce in alto ti porta alla gara senza votare: ritrovi la
+      domanda in cima alla pagina finché non rispondi.
+
+  - type: list
+    title: "Da sapere"
+    items:
+      - "Un giudizio per gara, e una volta inviato non si cambia."
+      - "Si giudicano solo le gare concluse dopo l'arrivo di questa funzione: le gare chiuse prima non chiedono niente."
+      - "Giudica solo chi ha giocato almeno una partita. Chi organizza o dirige la gara non la giudica, e le gare di prova non si giudicano."
+      - "Il voto di chi organizza è la media dei voti delle sue gare, e si vede nel suo profilo solo da 5 giudizi in su."
+      - "Il giudizio non dà punti esperienza e non cambia l'Elo."
+
+  - type: note
+    tone: warning
+    title: "La gara non si è giocata"
+    text: >-
+      Se la gara in realtà non c'è stata, al posto del voto tocca **La gara
+      non si è giocata** e conferma. Quando lo dicono almeno due giocatori,
+      l'amministratore riceve un avviso e controlla. Classifiche ed Elo non
+      cambiano da soli.
 
   - type: faq
     items:

@@ -84,6 +84,12 @@ class Gara(SoftDeleteMixin, db.Model):
     prova_expires_at = db.Column(db.DateTime, nullable=True)
     prova_avviso_inviato_at = db.Column(db.DateTime, nullable=True)
 
+    #: Quando la gara è stata conclusa (`StateService.complete`), in UTC.
+    #: NULL per le gare concluse prima del 2026-12-20, quando la colonna è
+    #: nata: per loro il momento non si sa. Serve al giudizio dopo la gara
+    #: (ADR-091), che vale solo per le gare concluse dopo il suo arrivo.
+    completed_at = db.Column(db.DateTime, nullable=True)
+
     # FK nullable per supportare standalone competitions
     # RESOLVED: See docs/_archive/2025-12-architectural-decisions-pre-adr.md ADR-002.
     # Decision: Keep FK in Gara (natural direction, efficient queries).

@@ -40,6 +40,10 @@ class NotificationType(Enum):
     #: Le impostazioni di una gara a cui sei iscritto sono cambiate: le
     #: modifiche ravvicinate arrivano in una notifica sola (ADR-075).
     GARA_MODIFICATA = "gara_modificata"
+    #: A chi ha giocato una gara appena conclusa: com'è andata? (ADR-091)
+    GARA_DA_GIUDICARE = "gara_da_giudicare"
+    #: All'amministratore: più giocatori dicono che una gara non si è giocata.
+    GARA_CONTESTATA = "gara_contestata"
     # Al direttore: una partita riaperta non ha ritrovato il suo tavolo
     TAVOLO_DA_SISTEMARE = "tavolo_da_sistemare"
 

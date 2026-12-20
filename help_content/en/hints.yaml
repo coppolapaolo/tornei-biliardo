@@ -28,6 +28,23 @@ hints:
   - dashboard.dashboard
   page: primo_accesso
   section: come_stai_andando
+- id: gara.giudizio
+  label: How did the competition go?
+  short: A rating from 1 to 5 balls for how it was organised, and a few words if you like. One per competition, and it cannot be changed. No points, no effect on the Elo.
+  anchor: giudizio-gara
+  screens:
+  - player.giudizio_gara
+  page: seguire_la_gara
+  section: giudizio
+- id: profilo.organizzatore
+  label: Competitions organised
+  short: Competitions directed to the end, competitions never started after their date, and the players' rating, shown from 5 reviews up.
+  anchor: profilo-organizzatore
+  screens:
+  - player.view_profile
+  - player.profile
+  page: profilo_e_statistiche
+  section: organizzatore
 - id: gara.turni
   label: Rounds
   short: The matches of the current round, with the finished rounds below.
