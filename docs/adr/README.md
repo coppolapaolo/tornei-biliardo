@@ -100,6 +100,7 @@ Crea un ADR quando:
 | ADR-084 | [Istruttori e direttori tengono il TPA della partita di altri due](ADR-084-tpa-tenuto-da-un-terzo.md) | Accepted | 2026-10-17 |
 | ADR-085 | [Direttori e istruttori creano giocatori non ancora registrati](ADR-085-giocatori-non-ancora-registrati.md) | Accepted | 2026-10-17 |
 | ADR-086 | [Chi si registra riscatta il proprio giocatore non registrato](ADR-086-riscatto-dei-giocatori-non-registrati.md) | Accepted | 2026-10-17 |
+| ADR-088 | [La zona è una città più un raggio, con l'elenco delle città offline](ADR-088-zona-citta-piu-raggio.md) | Accepted | 2026-12-20 |
 
 ## Come Creare un Nuovo ADR
 

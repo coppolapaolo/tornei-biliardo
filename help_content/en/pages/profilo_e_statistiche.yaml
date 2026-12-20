@@ -30,7 +30,13 @@ blocks:
       - name: "Email"
         text: "Used for password recovery and notifications. Editable, with a fresh verification."
       - name: "Town"
-        text: "Optional: it only serves to show you nearby competitions first. Never your precise location."
+        text: >-
+          Optional: it only serves to show you nearby competitions first. Tap
+          the field and pick the town from the list: type the first letters, or
+          tap «Use my location» and the app finds the nearest town. Your precise
+          location is never saved. If you had typed the town by hand, the app
+          tells you: pick it from the list to find nearby venues and
+          competitions.
       - name: "Team"
         text: >-
           Free text, written by you. Organisers use it when a competition runs

@@ -5288,3 +5288,74 @@ html[data-vista-attiva="tutte"] [data-vista-scelta="tutte"] { background: var(--
 }
 .c7-nonreg-crea__apri::-webkit-details-marker { display: none; }
 .c7-nonreg-crea[open] .c7-nonreg-crea__apri { color: var(--c7-ink); }
+
+/* --------------------------------------------------------------------------
+   Il foglio «Dove giochi?» e il campo città (ADR-088)
+   Tavole Posizione2 (ricerca mentre si scrive) e Posizione3 (posizione non
+   disponibile) del progetto «accoglienza». Sul telefono il foglio copre lo
+   schermo, come nelle tavole; da lg in su sta al centro. Fondo pagina e
+   campi in superficie card: lo stesso tono della pagina che lo apre.
+   -------------------------------------------------------------------------- */
+.c7-dove .modal-content { background: var(--c7-bg); border: 0; color: var(--c7-ink); }
+@media (min-width: 992px) {
+  .c7-dove .modal-dialog { max-width: 480px; }
+  .c7-dove .modal-content { border-radius: var(--c7-r-card-lg); }
+}
+.c7-dove__testa { padding: 20px var(--c7-gutter) 12px; display: flex; align-items: center; gap: 12px; }
+.c7-dove__chiudi {
+  width: var(--c7-touch); height: var(--c7-touch); flex-shrink: 0;
+  border: 0; border-radius: 50%; background: var(--c7-card); color: var(--c7-accent);
+  display: grid; place-items: center; font-size: calc(16 * var(--c7-tpx));
+}
+.c7-dove__titolo { margin: 0; font-size: calc(18 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.025em; }
+.c7-dove__corpo { padding: 6px var(--c7-gutter) 40px; display: flex; flex-direction: column; gap: var(--c7-gap); }
+.c7-dove__avviso { border-radius: var(--c7-r-card); background: var(--c7-warn-bg); padding: 15px 16px; }
+.c7-dove__avviso strong { display: block; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; color: var(--c7-warn-ink); }
+.c7-dove__avviso span { display: block; margin-top: 4px; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; line-height: 1.5; color: var(--c7-warn-body); }
+.c7-dove__cerca {
+  margin: 0; min-height: var(--c7-field-h); padding: 0 16px;
+  border-radius: var(--c7-r-field); background: var(--c7-card); color: var(--c7-ink-muted);
+  display: flex; align-items: center; gap: 10px; font-size: calc(15 * var(--c7-tpx));
+}
+.c7-dove__cerca:focus-within { outline: 2px solid var(--c7-accent); outline-offset: -2px; }
+.c7-dove__cerca input {
+  flex: 1; min-width: 0; min-height: var(--c7-field-h); padding: 0;
+  border: 0; background: transparent; outline: none;
+  font-family: inherit; font-size: calc(16 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink);
+}
+.c7-dove__cerca input::placeholder { color: var(--c7-ink-muted); opacity: 1; }
+.c7-dove__posizione {
+  width: 100%; min-height: var(--c7-field-h); padding: 0 16px;
+  border: 0; border-radius: var(--c7-r-field); background: var(--c7-card);
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  font-family: inherit; font-size: calc(15 * var(--c7-tpx)); font-weight: 800; color: var(--c7-accent);
+}
+.c7-dove__posizione[aria-busy="true"] { opacity: .62; }
+.c7-dove__nota { margin: -4px 4px 0; }
+.c7-dove__vuoto { margin: 0; padding: 4px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-dove__sechead { margin-top: 12px; justify-content: space-between; }
+.c7-dove__sechead .c7-sechead__note { padding-right: 30px; }
+.c7-dove .c7-rows__sub { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; }
+.c7-dove__hl { color: var(--c7-accent); }
+.c7-dove__conto { font-size: calc(13 * var(--c7-tpx)); font-weight: 800; font-variant-numeric: tabular-nums; }
+.c7-dove .c7-rows__row--btn { min-height: var(--c7-touch); }
+
+/* Il campo «La tua città» dei moduli: un pulsante con la forma di un campo
+   che apre il foglio, più «Togli». Il valore viaggia in due campi nascosti. */
+.c7-campo-citta__riga { display: flex; align-items: center; gap: 8px; }
+.c7-campo-citta__bottone {
+  flex: 1; min-width: 0; min-height: var(--c7-field-h); padding: 0 16px;
+  border: 0; border-radius: var(--c7-r-field); background: var(--c7-card);
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  font-family: inherit; font-size: calc(15 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink);
+}
+/* Come `.form-control`: dentro una card prende il fondo pagina, se no non si
+   vedrebbe. */
+.card .c7-campo-citta__bottone, .c7-card .c7-campo-citta__bottone { background: var(--c7-bg); }
+.c7-campo-citta__bottone .fa-location-dot { color: var(--c7-accent); }
+.c7-campo-citta__testo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c7-campo-citta__testo.is-vuoto { color: var(--c7-ink-muted); }
+.c7-campo-citta__togli {
+  min-height: var(--c7-touch); padding: 0 12px; border: 0; background: transparent;
+  font-family: inherit; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent);
+}

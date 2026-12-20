@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-12 16:17+0100\n"
+"POT-Creation-Date: 2026-12-20 13:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1050,6 +1050,7 @@ msgstr ""
 
 #: models/classification/editor_catena.py:139
 #: templates/admin/preset_miei.html:25
+#: templates/components/_dove_giochi.html:118
 #: templates/components/_sequence_editor.html:75
 #: templates/direttore/_foglio_esercizio.html:107
 #: templates/exam/examiners.html:28 templates/istruttore/gruppo.html:145
@@ -3403,7 +3404,7 @@ msgid ""
 "a un esaminatore per farlo valere."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:508 templates/base.html:598
+#: models/gamification/frontend_bridge.py:508 templates/base.html:602
 msgid "Diventa esaminatore"
 msgstr ""
 
@@ -5157,8 +5158,8 @@ msgstr ""
 #: templates/gamification/admin/quests.html:22
 #: templates/individual_match/quick_match.html:226
 #: templates/individual_match/scored_match.html:47
-#: templates/individual_match/scored_match.html:60 templates/onboarding.html:95
-#: templates/player/profile_edit.html:25 templates/player/venue_detail.html:49
+#: templates/individual_match/scored_match.html:60 templates/onboarding.html:92
+#: templates/player/profile_edit.html:26 templates/player/venue_detail.html:49
 #: templates/sheet/compose.html:89
 msgid "Nome"
 msgstr ""
@@ -5790,13 +5791,13 @@ msgstr ""
 msgid "%(n)s minuti"
 msgstr ""
 
-#: models/storia/etichette.py:302 templates/base.html:587
-#: templates/base.html:590
+#: models/storia/etichette.py:302 templates/base.html:591
+#: templates/base.html:594
 msgid "sì"
 msgstr ""
 
 #: models/storia/etichette.py:302 models/training_sheet/summary_view.py:48
-#: templates/base.html:587 templates/base.html:590
+#: templates/base.html:591 templates/base.html:594
 #: templates/exam/session.html:42
 msgid "no"
 msgstr ""
@@ -6556,7 +6557,7 @@ msgstr ""
 msgid "L'indirizzo email non può restare vuoto."
 msgstr ""
 
-#: models/user/profile_service.py:367
+#: models/user/profile_service.py:370
 msgid "Questo indirizzo email non si può usare: scrivine un altro."
 msgstr ""
 
@@ -6776,7 +6777,7 @@ msgstr ""
 msgid "Che piacere rivederti!"
 msgstr ""
 
-#: routes/auth.py:160 templates/base.html:720
+#: routes/auth.py:160 templates/base.html:724
 msgid "Tutto pronto per giocare?"
 msgstr ""
 
@@ -6798,7 +6799,7 @@ msgstr ""
 msgid "Registrazione completata! Controlla la tua email per verificare l'account."
 msgstr ""
 
-#: routes/auth.py:278 templates/onboarding.html:12
+#: routes/auth.py:278 templates/onboarding.html:13
 msgid "Ti diamo il benvenuto!"
 msgstr ""
 
@@ -7282,7 +7283,7 @@ msgid ""
 "«Iscriviti»."
 msgstr ""
 
-#: routes/onboarding.py:54
+#: routes/onboarding.py:55
 msgid "Tutto pronto! Buon divertimento."
 msgstr ""
 
@@ -7333,6 +7334,14 @@ msgstr ""
 
 #: routes/role_grant.py:255
 msgid "Ruolo concesso (debug)."
+msgstr ""
+
+#: routes/zona.py:119
+msgid "Scegli prima una città."
+msgstr ""
+
+#: routes/zona.py:121
+msgid "Questa città non è nell'elenco."
 msgstr ""
 
 #: routes/admin/campionato.py:120 routes/admin/campionato.py:433
@@ -8048,7 +8057,7 @@ msgid "Turni"
 msgstr ""
 
 #: routes/admin/competition/preparazione.py:31 templates/base.html:230
-#: templates/base.html:546 templates/challenge/today.html:14
+#: templates/base.html:550 templates/challenge/today.html:14
 #: templates/challenge/today.html:15 templates/components/_gara_info.html:80
 #: templates/components/_history_campionati_tab.html:95
 #: templates/components/_history_campionati_tab.html:96
@@ -9264,46 +9273,46 @@ msgstr ""
 msgid "Salvato."
 msgstr ""
 
-#: routes/player/profile.py:472
+#: routes/player/profile.py:484
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
 msgstr ""
 
-#: routes/player/profile.py:478
+#: routes/player/profile.py:490
 msgid "Informazioni aggiornate correttamente."
 msgstr ""
 
-#: routes/player/profile.py:483
+#: routes/player/profile.py:495
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr ""
 
-#: routes/player/profile.py:495
+#: routes/player/profile.py:520
 msgid "La tua email è già verificata."
 msgstr ""
 
-#: routes/player/profile.py:504
+#: routes/player/profile.py:529
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr ""
 
-#: routes/player/profile.py:508
+#: routes/player/profile.py:533
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr ""
 
-#: routes/player/profile.py:510
+#: routes/player/profile.py:535
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr ""
 
-#: routes/player/profile.py:525
+#: routes/player/profile.py:550
 msgid "La nuova password e la conferma non coincidono."
 msgstr ""
 
-#: routes/player/profile.py:538
+#: routes/player/profile.py:563
 msgid "Password aggiornata correttamente."
 msgstr ""
 
-#: routes/player/profile.py:540
+#: routes/player/profile.py:565
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
@@ -9383,7 +9392,7 @@ msgstr ""
 msgid "Generale"
 msgstr ""
 
-#: templates/admin/kpi.html:37 templates/base.html:221 templates/base.html:528
+#: templates/admin/kpi.html:37 templates/base.html:221 templates/base.html:532
 msgid "Dashboard"
 msgstr ""
 
@@ -9396,7 +9405,7 @@ msgstr ""
 msgid "Schede"
 msgstr ""
 
-#: templates/base.html:240 templates/base.html:553
+#: templates/base.html:240 templates/base.html:557
 #: templates/components/_training_rooms.html:27 templates/exam/catalog.html:10
 #: templates/exam/catalog.html:12 templates/player/history.html:34
 msgid "Esami"
@@ -9432,7 +9441,7 @@ msgid "Persone"
 msgstr ""
 
 #: templates/admin/accessi.html:37 templates/admin/users_list.html:12
-#: templates/base.html:276 templates/base.html:541
+#: templates/base.html:276 templates/base.html:545
 #: templates/gamification/admin/dashboard.html:103
 msgid "Utenti"
 msgstr ""
@@ -9466,7 +9475,7 @@ msgstr ""
 msgid "Debug"
 msgstr ""
 
-#: templates/base.html:326 templates/base.html:631
+#: templates/base.html:326 templates/base.html:635
 msgid "Reset DB"
 msgstr ""
 
@@ -9516,9 +9525,10 @@ msgstr ""
 msgid "Informazione"
 msgstr ""
 
-#: templates/base.html:470 templates/base.html:780
+#: templates/base.html:470 templates/base.html:784
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
+#: templates/components/_dove_giochi.html:50
 #: templates/components/_history_drills_tab.html:47
 #: templates/components/_page_modal.html:17
 #: templates/components/_player_activity_feedback.html:211
@@ -9542,110 +9552,114 @@ msgstr ""
 msgid "Segnala un contenuto"
 msgstr ""
 
-#: templates/admin/venue_manager_requests.html:14 templates/base.html:532
+#: templates/admin/venue_detail.html:81 templates/base.html:518
+msgid "Città:"
+msgstr ""
+
+#: templates/admin/venue_manager_requests.html:14 templates/base.html:536
 msgid "Sale"
 msgstr ""
 
-#: templates/base.html:537
+#: templates/base.html:541
 msgid "Sfide"
 msgstr ""
 
-#: templates/base.html:557 templates/components/_user_menu.html:8
+#: templates/base.html:561 templates/components/_user_menu.html:8
 #: templates/player/notifications.html:3 templates/player/notifications.html:8
 msgid "Notifiche"
 msgstr ""
 
-#: templates/base.html:567
+#: templates/base.html:571
 msgid "DEBUG MODE - Informazioni Sistema"
 msgstr ""
 
-#: templates/base.html:571
+#: templates/base.html:575
 msgid "Utente:"
 msgstr ""
 
-#: templates/base.html:578
+#: templates/base.html:582
 msgid "User ID:"
 msgstr ""
 
-#: templates/base.html:585
+#: templates/base.html:589
 msgid "Esami:"
 msgstr ""
 
-#: templates/base.html:587 templates/components/_history_exams_tab.html:66
+#: templates/base.html:591 templates/components/_history_exams_tab.html:66
 msgid "esaminatore"
 msgstr ""
 
-#: templates/base.html:590
+#: templates/base.html:594
 msgid "override"
 msgstr ""
 
-#: templates/base.html:606
+#: templates/base.html:610
 msgid "Endpoint:"
 msgstr ""
 
-#: templates/base.html:610
+#: templates/base.html:614
 msgid "Method:"
 msgstr ""
 
-#: templates/base.html:616 templates/base.html:630
+#: templates/base.html:620 templates/base.html:634
 msgid "Database:"
 msgstr ""
 
-#: templates/base.html:624
+#: templates/base.html:628
 msgid "Not accessible"
 msgstr ""
 
-#: templates/base.html:632
+#: templates/base.html:636
 msgid "Save Reset"
 msgstr ""
 
-#: templates/base.html:635
+#: templates/base.html:639
 msgid "Quick Login:"
 msgstr ""
 
-#: templates/base.html:648
+#: templates/base.html:652
 msgid "Test Fixtures:"
 msgstr ""
 
-#: templates/base.html:650
+#: templates/base.html:654
 msgid "Player"
 msgstr ""
 
-#: templates/base.html:655
+#: templates/base.html:659
 msgid "Fill Gara"
 msgstr ""
 
-#: templates/base.html:659 templates/components/_gara_inscriptions.html:69
+#: templates/base.html:663 templates/components/_gara_inscriptions.html:69
 msgid "Iscrivi"
 msgstr ""
 
-#: templates/base.html:663
+#: templates/base.html:667
 msgid "Completare le partite in corso del turno attuale con risultati random?"
 msgstr ""
 
-#: templates/base.html:664
+#: templates/base.html:668
 msgid "Completa turno"
 msgstr ""
 
-#: templates/base.html:668
+#: templates/base.html:672
 msgid "Completa partita"
 msgstr ""
 
-#: templates/base.html:672
+#: templates/base.html:676
 msgid "Completare l'intera gara con risultati random fino alla fine?"
 msgstr ""
 
-#: templates/base.html:673
+#: templates/base.html:677
 msgid "Complete Gara"
 msgstr ""
 
-#: templates/base.html:685 templates/base.html:689 templates/base.html:695
+#: templates/base.html:689 templates/base.html:693 templates/base.html:699
 #: templates/challenge/_run_cloth.html:98
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr ""
 
-#: templates/base.html:690 templates/base.html:799
+#: templates/base.html:694 templates/base.html:803
 msgid "Close"
 msgstr ""
 
@@ -9658,8 +9672,8 @@ msgstr ""
 #: templates/admin/gara_edit.html:11 templates/admin/gara_edit_avviata.html:18
 #: templates/admin/gara_edit_avviata.html:304
 #: templates/admin/venue_form.html:296
-#: templates/admin/venue_manager_requests.html:155 templates/base.html:694
-#: templates/base.html:812 templates/challenge/_training_board.html:92
+#: templates/admin/venue_manager_requests.html:155 templates/base.html:698
+#: templates/base.html:816 templates/challenge/_training_board.html:92
 #: templates/challenge/builder.html:32 templates/challenge/builder.html:436
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
@@ -9684,123 +9698,123 @@ msgstr ""
 #: templates/player/delete_account.html:7
 #: templates/player/delete_account.html:42
 #: templates/player/my_venue_requests.html:66
-#: templates/player/profile_edit.html:81 templates/player/venue_detail.html:287
+#: templates/player/profile_edit.html:83 templates/player/venue_detail.html:287
 #: templates/player/venues.html:99 templates/roles/request_form.html:63
 #: templates/sheet/compose.html:178
 msgid "Annulla"
 msgstr ""
 
-#: templates/base.html:710
+#: templates/base.html:714
 msgid "XP OTTENUTI"
 msgstr ""
 
-#: templates/base.html:711
+#: templates/base.html:715
 msgid "LEVEL UP!"
 msgstr ""
 
-#: templates/base.html:712
+#: templates/base.html:716
 msgid "Nuovo livello raggiunto!"
 msgstr ""
 
-#: templates/base.html:713
+#: templates/base.html:717
 msgid "NUOVO TRAGUARDO!"
 msgstr ""
 
-#: templates/base.html:714
+#: templates/base.html:718
 msgid "STREAK!"
 msgstr ""
 
-#: templates/base.html:715
+#: templates/base.html:719
 msgid "Freeze attivo"
 msgstr ""
 
-#: templates/base.html:716
+#: templates/base.html:720
 msgid "STREAK PERSA"
 msgstr ""
 
-#: templates/base.html:717
+#: templates/base.html:721
 msgid "Non mollare, riprovare!"
 msgstr ""
 
-#: templates/base.html:718
+#: templates/base.html:722
 msgid "QUEST COMPLETATA!"
 msgstr ""
 
-#: templates/base.html:719
+#: templates/base.html:723
 msgid "TI DIAMO IL BENTORNATO!"
 msgstr ""
 
-#: templates/base.html:721
+#: templates/base.html:725
 msgid "Ciao!"
 msgstr ""
 
-#: templates/base.html:722
+#: templates/base.html:726
 #, python-format
 msgid "Ciao %(username)s!"
 msgstr ""
 
-#: templates/base.html:750
+#: templates/base.html:754
 msgid "La sessione è scaduta"
 msgstr ""
 
-#: templates/base.html:751
+#: templates/base.html:755
 msgid ""
 "Gli aggiornamenti in tempo reale si sono fermati: accedi di nuovo per "
 "riprenderli."
 msgstr ""
 
-#: templates/base.html:752
+#: templates/base.html:756
 msgid "Accedi di nuovo"
 msgstr ""
 
-#: templates/base.html:778
+#: templates/base.html:782
 msgid "Aiuto"
 msgstr ""
 
-#: templates/base.html:779
+#: templates/base.html:783
 msgid "Leggi nella guida"
 msgstr ""
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:522 templates/base.html:781
+#: templates/admin/gara_create_standalone.html:522 templates/base.html:785
 #: templates/components/_new_gara_modal.html:528
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr ""
 
-#: templates/base.html:782 templates/components/_page_modal.html:31
+#: templates/base.html:786 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr ""
 
-#: templates/base.html:783
+#: templates/base.html:787
 msgid "Salta"
 msgstr ""
 
-#: templates/base.html:784
+#: templates/base.html:788
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr ""
 
-#: templates/base.html:785
+#: templates/base.html:789
 msgid "Presentazione"
 msgstr ""
 
-#: templates/base.html:798
+#: templates/base.html:802
 msgid "Save Reset Snapshot"
 msgstr ""
 
-#: templates/base.html:803
+#: templates/base.html:807
 msgid "Nome snapshot"
 msgstr ""
 
-#: templates/base.html:807
+#: templates/base.html:811
 msgid "Descrizione (opzionale)"
 msgstr ""
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:813
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:817
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
@@ -9813,7 +9827,7 @@ msgstr ""
 #: templates/individual_match/edit_match.html:122
 #: templates/istruttore/gruppo.html:223
 #: templates/player/privacy_settings.html:98
-#: templates/player/profile_edit.html:78 templates/player/roles.html:103
+#: templates/player/profile_edit.html:80 templates/player/roles.html:103
 msgid "Salva"
 msgstr ""
 
@@ -10175,67 +10189,57 @@ msgid ""
 "apre uno, lo trovi qui."
 msgstr ""
 
-#: templates/onboarding.html:3
+#: templates/onboarding.html:4
 msgid "Benvenuto!"
 msgstr ""
 
-#: templates/onboarding.html:17
+#: templates/onboarding.html:18
 msgid ""
 "Due informazioni veloci per proporti subito qualcosa di utile. Puoi "
 "cambiarle in qualsiasi momento dal tuo profilo."
 msgstr ""
 
-#: templates/onboarding.html:26
+#: templates/onboarding.html:27
 msgid "Dove vuoi giocare?"
 msgstr ""
 
-#: templates/onboarding.html:30
-msgid "La tua città"
-msgstr ""
-
 #: templates/onboarding.html:34
-msgid "Es. Napoli"
+msgid "Serve a trovare sale e gare vicino a te. Puoi cambiarla dal tuo profilo."
 msgstr ""
 
-#: templates/onboarding.html:36 templates/player/profile_edit.html:62
-msgid ""
-"Usata per trovare sale e proposte vicino a te quando il GPS non è "
-"disponibile."
-msgstr ""
-
-#: templates/onboarding.html:42
+#: templates/onboarding.html:39
 msgid "Le sale dove giochi (opzionale)"
 msgstr ""
 
-#: templates/onboarding.html:44
+#: templates/onboarding.html:41
 msgid "Selezionale per ricevere proposte di sfida in quelle sale."
 msgstr ""
 
-#: templates/onboarding.html:66
+#: templates/onboarding.html:63
 msgid "Cosa ti interessa di più?"
 msgstr ""
 
-#: templates/onboarding.html:69
+#: templates/onboarding.html:66
 msgid "Scegli quello che preferisci (puoi selezionarne più di uno)."
 msgstr ""
 
-#: templates/onboarding.html:73
+#: templates/onboarding.html:70
 msgid "Allenarmi con gli esercizi"
 msgstr ""
 
-#: templates/onboarding.html:73
+#: templates/onboarding.html:70
 msgid "Proporre sfide individuali"
 msgstr ""
 
-#: templates/onboarding.html:73
+#: templates/onboarding.html:70
 msgid "Partecipare ai tornei"
 msgstr ""
 
-#: templates/onboarding.html:88
+#: templates/onboarding.html:85
 msgid "Come ti chiami?"
 msgstr ""
 
-#: templates/onboarding.html:91
+#: templates/onboarding.html:88
 msgid ""
 "Facoltativo. Se hai già giocato in sala senza account, così ritroviamo le"
 " tue partite."
@@ -10246,12 +10250,12 @@ msgstr ""
 #: templates/components/_user_info_card.html:120
 #: templates/individual_match/quick_match.html:228
 #: templates/individual_match/scored_match.html:49
-#: templates/individual_match/scored_match.html:62
-#: templates/onboarding.html:101 templates/player/profile_edit.html:30
+#: templates/individual_match/scored_match.html:62 templates/onboarding.html:98
+#: templates/player/profile_edit.html:31
 msgid "Cognome"
 msgstr ""
 
-#: templates/onboarding.html:109
+#: templates/onboarding.html:106
 msgid "Inizia a giocare"
 msgstr ""
 
@@ -10311,11 +10315,19 @@ msgid ""
 " consenso perché senza di essi il sito non può funzionare."
 msgstr ""
 
-#: templates/privacy.html:39
+#: templates/privacy.html:37
+msgid ""
+"Se scegli la tua zona senza avere un account, la ricordiamo in un cookie "
+"per un anno: contiene solo la città scelta e il raggio. Se usi «Usa la "
+"mia posizione», la posizione del telefono serve solo a trovare la città "
+"più vicina e non viene salvata né nel cookie né sul server."
+msgstr ""
+
+#: templates/privacy.html:43
 msgid "Cookie analitici (Google Analytics)"
 msgstr ""
 
-#: templates/privacy.html:41
+#: templates/privacy.html:45
 msgid ""
 "Usiamo Google Analytics 4 per capire come viene utilizzato il sito: "
 "quante persone lo visitano, quali pagine consultano, da quale dispositivo"
@@ -10323,14 +10335,14 @@ msgid ""
 "piattaforma."
 msgstr ""
 
-#: templates/privacy.html:44
+#: templates/privacy.html:48
 msgid ""
 "Google Analytics 4 non registra il tuo indirizzo IP completo e non lo usa"
 " per identificarti. Non inviamo a Google il tuo nome, la tua email o "
 "altri dati che permettano di risalire alla tua identità."
 msgstr ""
 
-#: templates/privacy.html:47
+#: templates/privacy.html:51
 msgid ""
 "Puoi disattivare la raccolta installando il componente aggiuntivo "
 "ufficiale per la disattivazione di Google Analytics, disponibile su "
@@ -10338,11 +10350,11 @@ msgid ""
 " del tuo browser."
 msgstr ""
 
-#: templates/privacy.html:53
+#: templates/privacy.html:57
 msgid "Segnalazioni (GitHub)"
 msgstr ""
 
-#: templates/privacy.html:55
+#: templates/privacy.html:59
 msgid ""
 "Se ci segnali un problema dall'app, il testo che scrivi viene trasmesso a"
 " GitHub, il servizio dove teniamo l'elenco dei lavori da fare. Insieme al"
@@ -10350,7 +10362,7 @@ msgid ""
 "ruolo, il browser e la lingua: servono a capire cosa non ha funzionato."
 msgstr ""
 
-#: templates/privacy.html:58
+#: templates/privacy.html:62
 msgid ""
 "Non inviamo il tuo indirizzo email: la segnalazione porta solo il tuo "
 "nome utente, e il collegamento con il tuo account resta sui nostri "
@@ -10359,11 +10371,11 @@ msgid ""
 "resto."
 msgstr ""
 
-#: templates/privacy.html:67
+#: templates/privacy.html:71
 msgid "Contenuti pubblicati sul sito"
 msgstr ""
 
-#: templates/privacy.html:69
+#: templates/privacy.html:73
 msgid ""
 "Le immagini che vedi sulla piattaforma — le locandine dei campionati e "
 "delle gare, le foto delle sale, le fotografie degli esercizi — le "
@@ -10371,7 +10383,7 @@ msgid ""
 "usare solo materiale di cui hanno i diritti."
 msgstr ""
 
-#: templates/privacy.html:72
+#: templates/privacy.html:76
 #, python-format
 msgid ""
 "Se ritieni che un contenuto pubblicato qui violi un tuo diritto, sia "
@@ -10380,11 +10392,11 @@ msgid ""
 "prontamente il materiale quando è fondata."
 msgstr ""
 
-#: templates/privacy.html:77
+#: templates/privacy.html:81
 msgid "I tuoi diritti"
 msgstr ""
 
-#: templates/privacy.html:79
+#: templates/privacy.html:83
 msgid ""
 "Puoi in qualsiasi momento accedere ai tuoi dati, correggerli, chiederne "
 "la cancellazione o opporti al trattamento. La maggior parte delle "
@@ -10392,7 +10404,7 @@ msgid ""
 " per le altre puoi contattarci all'indirizzo indicato sopra."
 msgstr ""
 
-#: templates/privacy.html:84
+#: templates/privacy.html:88
 msgid "Ultimo aggiornamento: agosto 2026."
 msgstr ""
 
@@ -10434,7 +10446,7 @@ msgstr ""
 #: templates/components/_player_personal_info.html:18
 #: templates/components/_user_info_card.html:11
 #: templates/player/privacy_settings.html:19 templates/player/profile.html:89
-#: templates/player/profile_edit.html:41 templates/player/venue_detail.html:70
+#: templates/player/profile_edit.html:42 templates/player/venue_detail.html:70
 #: templates/register.html:23
 msgid "Email"
 msgstr ""
@@ -10443,7 +10455,7 @@ msgstr ""
 #: templates/components/_player_personal_info.html:21
 #: templates/components/_user_info_card.html:37
 #: templates/player/privacy_settings.html:29 templates/player/profile.html:93
-#: templates/player/profile_edit.html:56 templates/player/venue_detail.html:63
+#: templates/player/profile_edit.html:57 templates/player/venue_detail.html:63
 #: templates/register.html:28
 msgid "Telefono"
 msgstr ""
@@ -12192,6 +12204,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/admin/gara_challenge_classification.html:136
+#: templates/components/_dove_giochi.html:82
 #: templates/components/_tessera_gara.html:185
 msgid "giocatori"
 msgstr ""
@@ -13466,10 +13479,6 @@ msgstr ""
 msgid "Non specificato"
 msgstr ""
 
-#: templates/admin/venue_detail.html:81
-msgid "Città:"
-msgstr ""
-
 #: templates/admin/venue_detail.html:81 templates/admin/venue_detail.html:97
 #: templates/admin/venue_detail.html:111
 #: templates/components/_user_info_card.html:11
@@ -13646,8 +13655,9 @@ msgid "Nome Sala"
 msgstr ""
 
 #: templates/admin/venue_form.html:60 templates/admin/venues_list.html:32
+#: templates/components/_dove_giochi.html:63
 #: templates/components/_player_personal_info.html:24
-#: templates/player/profile_edit.html:60 templates/player/venue_detail.html:58
+#: templates/player/profile_edit.html:63 templates/player/venue_detail.html:58
 msgid "Città"
 msgstr ""
 
@@ -17380,6 +17390,88 @@ msgstr ""
 msgid "Ogni girone qualifica quattro giocatori: due imbattuti e due ripescati."
 msgstr ""
 
+#: templates/components/_dove_giochi.html:23
+#: templates/components/_dove_giochi.html:37
+msgid "1 sala"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:23
+#: templates/components/_dove_giochi.html:38
+#, python-brace-format
+msgid "{n} sale"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:39
+#, python-brace-format
+msgid "{n} giocatori"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:40
+#: templates/components/_dove_giochi.html:58
+msgid "Scrivi la città: funziona allo stesso modo."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:41
+msgid ""
+"Non troviamo una città italiana vicino a te. Scrivila: funziona allo "
+"stesso modo."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:42
+msgid "Cerco la tua posizione…"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:43
+#: templates/components/_dove_giochi.html:74
+msgid "Usa la mia posizione"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:44
+msgid "La ricerca non ha risposto. Riprova fra poco."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:45
+msgid "Non siamo riusciti a salvare la zona. Riprova fra poco."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:53
+msgid "Dove giochi?"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:57
+msgid "Posizione non disponibile"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:66
+msgid "Scrivi la città"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:70
+msgid "Nessuna città con questo nome. Prova con il comune più vicino."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:76
+msgid "La posizione serve solo a trovare la città più vicina. Non viene salvata."
+msgstr ""
+
+#: templates/components/_dove_giochi.html:81
+msgid "Dove si gioca già"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:107
+msgid "La tua città"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:115
+msgid "Scegli la città"
+msgstr ""
+
+#: templates/components/_dove_giochi.html:121
+msgid ""
+"Questa città l'avevi scritta a mano: sceglila dall'elenco per trovare "
+"sale e gare vicine."
+msgstr ""
+
 #: templates/components/_gamification_labels.html:22
 msgid "Attività settimanale"
 msgstr ""
@@ -19487,7 +19579,7 @@ msgstr ""
 
 #: templates/components/_player_personal_info.html:27
 #: templates/direttore/_squadre_categorie.html:184
-#: templates/player/profile_edit.html:69
+#: templates/player/profile_edit.html:71
 msgid "Squadra"
 msgstr ""
 
@@ -21340,7 +21432,7 @@ msgid "Perc. Vittorie"
 msgstr ""
 
 #: templates/components/_user_info_card.html:9
-#: templates/player/profile_edit.html:15
+#: templates/player/profile_edit.html:16
 msgid "Username"
 msgstr ""
 
@@ -29382,38 +29474,42 @@ msgid ""
 "torna indietro."
 msgstr ""
 
-#: templates/player/profile_edit.html:2
+#: templates/player/profile_edit.html:3
 msgid "Modifica Informazioni Personali"
 msgstr ""
 
-#: templates/player/profile_edit.html:9
+#: templates/player/profile_edit.html:10
 msgid "Modifica Informazioni personali"
 msgstr ""
 
-#: templates/player/profile_edit.html:17
+#: templates/player/profile_edit.html:18
 msgid "L'username deve essere unico"
 msgstr ""
 
-#: templates/player/profile_edit.html:37
+#: templates/player/profile_edit.html:38
 msgid ""
 "Facoltativi. Li vede il direttore delle gare a cui ti iscrivi, per non "
 "confondere due giocatori con username simili. Non compaiono nel tuo "
 "profilo pubblico né nelle classifiche, dove resti il tuo username."
 msgstr ""
 
-#: templates/player/profile_edit.html:44 templates/riscatto/richiesta.html:79
+#: templates/player/profile_edit.html:45 templates/riscatto/richiesta.html:79
 msgid "Email verificata"
 msgstr ""
 
-#: templates/player/profile_edit.html:47
+#: templates/player/profile_edit.html:48
 msgid "Email non verificata."
 msgstr ""
 
-#: templates/player/profile_edit.html:50
+#: templates/player/profile_edit.html:51
 msgid "Invia link di verifica"
 msgstr ""
 
-#: templates/player/profile_edit.html:73
+#: templates/player/profile_edit.html:64
+msgid "Serve a trovare sale e gare vicino a te."
+msgstr ""
+
+#: templates/player/profile_edit.html:75
 msgid ""
 "Il circolo o la società con cui giochi di solito. Viene proposta quando "
 "ti iscrivi a una gara che tiene conto delle squadre; lì potrai sempre "

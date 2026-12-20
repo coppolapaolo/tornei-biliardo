@@ -60,6 +60,25 @@ def clamp_radius(
     return min(value, maximum)
 
 
+def normalizza_nome_citta(testo: Optional[str]) -> str:
+    """La chiave di ricerca di un nome di città (ADR-088).
+
+    Minuscolo, senza accenti, con apostrofi, trattini e punti ridotti a uno
+    spazio: «Sant'Agata de' Goti», «sant agata de goti» e «SANT’AGATA» danno
+    la stessa chiave. È la stessa funzione che ha prodotto la colonna
+    ``chiave`` del file delle città (``data/geonames/citta_it.tsv``): un test
+    controlla che le due cose non divergano.
+    """
+    import unicodedata
+
+    if not testo:
+        return ""
+    scomposto = unicodedata.normalize("NFKD", testo)
+    senza_accenti = "".join(c for c in scomposto if not unicodedata.combining(c))
+    pulito = "".join(c if c.isalnum() else " " for c in senza_accenti.casefold())
+    return " ".join(pulito.split())
+
+
 def city_centroid(
     coords: Iterable[Tuple[Optional[float], Optional[float]]],
 ) -> Optional[Tuple[float, float]]:

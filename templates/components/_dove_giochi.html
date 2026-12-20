@@ -1,0 +1,125 @@
+{#- Il foglio «Dove giochi?» e il campo città (ADR-088).
+
+    Tavole Posizione2 e Posizione3 del progetto «accoglienza». Due macro:
+
+    * `foglio_dove_giochi(citta_vive, modo, next)` — il foglio. Si include
+      una volta sola per pagina (ha un id). `modo`:
+        - "zona": la città scelta diventa la zona di chi guarda (POST /zona),
+          poi si torna a `next` o si ricarica la pagina. È il modo della home
+          pubblica;
+        - "campo": la città scelta riempie il `campo_citta` della pagina.
+      Chi vuole fare altro ascolta l'evento `dovegiochi:scelta` sul foglio
+      (detail = la città) e chiama `preventDefault()`.
+    * `campo_citta(valore, citta_id, ...)` — il campo «La tua città» dei
+      moduli. Manda `home_city` (il nome) e `home_city_id` (vuoto per un nome
+      scritto a mano prima di questa versione, che resta com'è).
+
+    `citta_vive` è la forma di `ZonaService.citta_dove_si_gioca()`.
+    JavaScript: `static/js/dove_giochi.js`, da caricare nella pagina. -#}
+
+{#- Il sottotitolo di una città: regione (se richiesta) e sale. Niente
+    `set _` qui: fuori da un ciclo quel nome è `gettext`. -#}
+{% macro _sotto_citta(c, con_regione=True) -%}
+  {%- set sale = _("1 sala") if c.sale == 1 else (_("{n} sale").replace("{n}", c.sale|string) if c.sale else "") -%}
+  {%- set regione = c.regione if con_regione else "" -%}
+  {{ [regione, sale]|select|join(" · ") }}
+{%- endmacro %}
+
+{% macro foglio_dove_giochi(citta_vive=[], modo="zona", next=None) %}
+<div class="modal fade c7-dove" id="doveGiochi" tabindex="-1"
+     aria-labelledby="doveGiochiTitolo" aria-hidden="true"
+     data-dove-giochi data-modo="{{ modo }}"
+     data-next="{{ next or '' }}"
+     data-url-cerca="{{ url_for('zona.cerca_citta') }}"
+     data-url-vicina="{{ url_for('zona.citta_vicina') }}"
+     data-url-zona="{{ url_for('zona.scegli_zona') }}"
+     data-testi='{{ {
+        "sala": _("1 sala"),
+        "sale": _("{n} sale"),
+        "giocatori": _("{n} giocatori"),
+        "avviso": _("Scrivi la città: funziona allo stesso modo."),
+        "lontano": _("Non troviamo una città italiana vicino a te. Scrivila: funziona allo stesso modo."),
+        "cerco": _("Cerco la tua posizione…"),
+        "posizione": _("Usa la mia posizione"),
+        "errore": _("La ricerca non ha risposto. Riprova fra poco."),
+        "errore_zona": _("Non siamo riusciti a salvare la zona. Riprova fra poco.")
+     }|tojson }}'>
+  <div class="modal-dialog modal-fullscreen-lg-down">
+    <div class="modal-content">
+      <div class="c7-dove__testa">
+        <button type="button" class="c7-dove__chiudi" data-bs-dismiss="modal" aria-label="{{ _('Chiudi') }}">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+        <h2 class="c7-dove__titolo" id="doveGiochiTitolo">{{ _("Dove giochi?") }}</h2>
+      </div>
+      <div class="c7-dove__corpo">
+        <div class="c7-dove__avviso" data-avviso role="status" hidden>
+          <strong>{{ _("Posizione non disponibile") }}</strong>
+          <span data-avviso-testo>{{ _("Scrivi la città: funziona allo stesso modo.") }}</span>
+        </div>
+
+        <label class="c7-dove__cerca">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="visually-hidden">{{ _("Città") }}</span>
+          <input type="text" inputmode="search" data-cerca autocomplete="off" autocapitalize="words"
+                 spellcheck="false" enterkeyhint="search" maxlength="80"
+                 placeholder="{{ _('Scrivi la città') }}">
+        </label>
+
+        <div class="c7-rows" data-risultati hidden></div>
+        <p class="c7-dove__vuoto" data-nessuno hidden>{{ _("Nessuna città con questo nome. Prova con il comune più vicino.") }}</p>
+
+        <button type="button" class="c7-dove__posizione" data-posizione>
+          <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+          <span data-posizione-testo>{{ _("Usa la mia posizione") }}</span>
+        </button>
+        <p class="c7-nota c7-dove__nota" data-posizione-nota>{{ _("La posizione serve solo a trovare la città più vicina. Non viene salvata.") }}</p>
+
+        {% if citta_vive %}
+        <section data-vive>
+          <div class="c7-sechead c7-dove__sechead">
+            <h3>{{ _("Dove si gioca già") }}</h3>
+            <span class="c7-sechead__note">{{ _("giocatori") }}</span>
+          </div>
+          <div class="c7-rows mt-2">
+            {% for c in citta_vive %}
+            <button type="button" class="c7-rows__row c7-rows__row--btn" data-citta='{{ c|tojson }}'>
+              <span class="c7-rows__main">
+                <span class="c7-rows__title d-block">{{ c.nome }}</span>
+                {% set sotto = _sotto_citta(c, con_regione=False) %}
+                {% if sotto|trim %}<span class="c7-rows__sub d-block">{{ sotto }}</span>{% endif %}
+              </span>
+              {% if c.giocatori %}<span class="c7-dove__conto">{{ c.giocatori }}</span>{% endif %}
+              <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+            </button>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro campo_citta(valore="", citta_id=None, etichetta=None, aiuto=None) %}
+<div class="c7-campo-citta" data-campo-citta>
+  <label class="form-label" for="campoCittaScelta">{{ etichetta or _("La tua città") }}</label>
+  <input type="hidden" name="home_city" value="{{ valore or '' }}" data-campo-nome>
+  <input type="hidden" name="home_city_id" value="{{ citta_id or '' }}" data-campo-id>
+  <div class="c7-campo-citta__riga">
+    <button type="button" id="campoCittaScelta" class="c7-campo-citta__bottone"
+            data-bs-toggle="modal" data-bs-target="#doveGiochi">
+      <i class="fas fa-location-dot" aria-hidden="true"></i>
+      <span class="c7-campo-citta__testo{% if not valore %} is-vuoto{% endif %}" data-campo-testo
+            data-vuoto="{{ _('Scegli la città') }}">{{ valore or _("Scegli la città") }}</span>
+      <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="c7-campo-citta__togli" data-campo-togli{% if not valore %} hidden{% endif %}>{{ _("Togli") }}</button>
+  </div>
+  <div class="form-text text-muted" data-campo-a-mano{% if not valore or citta_id %} hidden{% endif %}>
+    {{ _("Questa città l'avevi scritta a mano: sceglila dall'elenco per trovare sale e gare vicine.") }}
+  </div>
+  {% if aiuto %}<div class="form-text text-muted">{{ aiuto }}</div>{% endif %}
+</div>
+{% endmacro %}

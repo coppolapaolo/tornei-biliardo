@@ -124,6 +124,7 @@ from .location.models import (
     UserLocationAvailability,
     DayOfWeek,
 )
+from .location.citta import Citta
 from .demand.models import DemandSignal, DemandSignalStatus
 from .squadra.models import Squadra
 from .categoria.models import Categoria
@@ -283,6 +284,7 @@ __all__ = [
     "NotificationStatus",
     # Location domain models (Phase 3)
     "BilliardHall",
+    "Citta",
     "UserLocationAvailability",
     "DemandSignal",
     "DemandSignalStatus",

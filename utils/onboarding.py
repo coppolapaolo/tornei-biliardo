@@ -17,7 +17,12 @@ ONBOARDING_ENDPOINT = "onboarding.onboarding"
 # stesso, il logout, il cambio lingua e l'infrastruttura (static, SSE/polling).
 # Evita redirect loop e blocchi di funzioni essenziali.
 ONBOARDING_EXEMPT_ENDPOINTS: frozenset[str] = frozenset(
-    INFRASTRUCTURE_ALLOWLIST | {ONBOARDING_ENDPOINT, "auth.logout", "i18n.set_language"}
+    INFRASTRUCTURE_ALLOWLIST
+    | {ONBOARDING_ENDPOINT, "auth.logout", "i18n.set_language"}
+    # Il campo città dell'onboarding cerca mentre si scrive e chiede la città
+    # più vicina alla posizione (ADR-088): senza, la ricerca riceverebbe un
+    # redirect al posto del JSON proprio nella pagina che la usa.
+    | {"zona.cerca_citta", "zona.citta_vicina"}
 )
 
 

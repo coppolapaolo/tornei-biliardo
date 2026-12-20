@@ -512,6 +512,10 @@
                     <span class="c7-sep mx-2">&middot;</span>
                     <a href="{{ url_for('main.privacy_policy') }}#contenuti" style="color:var(--c7-ink-muted)">{{ _('Segnala un contenuto') }}</a>
                     {% endif %}
+                    {# L'elenco delle città viene da GeoNames, licenza CC BY 4.0:
+                       l'attribuzione è una condizione della licenza (ADR-088). #}
+                    <span class="c7-sep mx-2">&middot;</span>
+                    <span>{{ _("Città:") }} <a href="https://www.geonames.org" rel="noopener" target="_blank" style="color:var(--c7-ink-muted)">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener license" target="_blank" style="color:var(--c7-ink-muted)">CC BY 4.0</a>)</span>
                     <span class="c7-sep mx-2">&middot;</span>
                     <a href="{{ url_for('i18n.set_language', language='en' if get_locale() == 'it' else 'it') }}"
                        style="color:var(--c7-ink-muted)">{{ 'English' if get_locale() == 'it' else 'Italiano' }}</a>

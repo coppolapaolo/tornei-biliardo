@@ -326,6 +326,9 @@ class UserProfileService:
             "email",
             "phone",
             "home_city",
+            # La città scelta dall'elenco (ADR-088): la scrive il campo città
+            # del profilo insieme a `home_city`.
+            "home_city_id",
             "squadra",
             "first_name",
             "last_name",

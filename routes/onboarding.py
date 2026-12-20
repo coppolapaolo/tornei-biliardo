@@ -49,6 +49,7 @@ def onboarding():
             interests=interests,
             first_name=request.form.get("first_name", ""),
             last_name=request.form.get("last_name", ""),
+            home_city_id=request.form.get("home_city_id", type=int),
         )
 
         flash(_("Tutto pronto! Buon divertimento."), "success")
@@ -64,8 +65,17 @@ def onboarding():
     active_venues = (
         BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
     )
+    # La città: quella del profilo, oppure quella scelta prima di registrarsi
+    # sulla home pubblica (cookie della zona, ADR-088), come proposta.
+    from routes.zona import zona_corrente
+    from models.location.zona import ZonaService
+
+    zona = zona_corrente()
     return render_template(
         "onboarding.html",
         active_venues=active_venues,
         valid_interests=VALID_INTERESTS,
+        citta_nome=zona.nome if zona else "",
+        citta_id=zona.citta_id if zona else None,
+        citta_vive=ZonaService.citta_dove_si_gioca(),
     )

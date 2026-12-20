@@ -37,10 +37,13 @@ class OnboardingService:
         interests: Optional[Iterable[str]] = None,
         first_name: Optional[str] = None,
         last_name: Optional[str] = None,
+        home_city_id: Optional[int] = None,
     ) -> User:
         """Salva i dati dell'onboarding e marca il flag come completato.
 
-        - ``home_city``: stringa città (opt-in), fallback centroide geo.
+        - ``home_city``/``home_city_id``: la città (opt-in). Scelta
+          dall'elenco arriva con l'id; scritta a mano solo col nome, che
+          resta com'è (ADR-088). Vuota non cancella quella che c'era.
         - ``venue_ids``: sale per cui creare ``UserLocationAvailability``.
         - ``interests``: sottoinsieme di :data:`VALID_INTERESTS`.
         - ``first_name``/``last_name``: l'anagrafica facoltativa. Qui serve a
@@ -56,9 +59,12 @@ class OnboardingService:
             if pulito:
                 setattr(user, campo, pulito)
 
-        cleaned_city = (home_city or "").strip() or None
-        if cleaned_city:
-            user.home_city = cleaned_city
+        from models.location.zona import ZonaService
+
+        nome_citta, citta_id = ZonaService.citta_dal_modulo(home_city, home_city_id)
+        if nome_citta:
+            user.home_city = nome_citta
+            user.home_city_id = citta_id
 
         # Interessi: filtra sul set chiuso, preserva l'ordine canonico.
         chosen = set(interests or [])

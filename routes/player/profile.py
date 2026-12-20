@@ -457,6 +457,18 @@ def edit_profile():
             for campo in CAMPI_PROFILO
             if campo in request.form
         }
+        # La città arriva dal campo con la ricerca (ADR-088): scelta
+        # dall'elenco porta anche l'id; un nome scritto a mano prima resta
+        # com'è, e vuota la città si toglie.
+        if "home_city" in request.form:
+            from models.location.zona import ZonaService
+
+            (
+                aggiornamenti["home_city"],
+                aggiornamenti["home_city_id"],
+            ) = ZonaService.citta_dal_modulo(
+                request.form["home_city"], request.form.get("home_city_id")
+            )
 
         try:
             user = UserService.update_user(current_user.id, **aggiornamenti)
@@ -483,7 +495,20 @@ def edit_profile():
             flash(_("Si è verificato un errore durante l'aggiornamento."), "error")
 
     # GET o POST fallito → ripresenta il form
-    return render_template("player/profile_edit.html", user=current_user)
+    from models.location.zona import ZonaService
+
+    # Un nome scritto a mano che indica un comune solo si mostra già
+    # collegato all'elenco: salvando, diventa la città dell'elenco.
+    citta_nome, citta_id = ZonaService.citta_dal_modulo(
+        current_user.home_city, current_user.home_city_id
+    )
+    return render_template(
+        "player/profile_edit.html",
+        user=current_user,
+        citta_nome=citta_nome or "",
+        citta_id=citta_id,
+        citta_vive=ZonaService.citta_dove_si_gioca(),
+    )
 
 
 @player_bp.route("/profile/verify-email", methods=["POST"])
