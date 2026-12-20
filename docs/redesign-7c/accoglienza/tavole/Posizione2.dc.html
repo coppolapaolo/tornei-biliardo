@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Posizione: cerca la città</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 560px; box-sizing: border-box; background: #E4E8E7; color: #1B2124; font-family: Manrope, system-ui, sans-serif">
+
+  <div style="padding: 20px 18px 12px; display: flex; align-items: center; gap: 12px">
+    <button type="button" aria-label="Chiudi" style="width: 46px; height: 46px; border-radius: 50%; background: #F5F7F6; border: 0; color: #2C4A52; display: grid; place-items: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -.025em">Dove giochi?</div></div>
+  </div>
+  <div style="padding: 6px 18px 0">
+    <label style="height: 58px; border-radius: 18px; background: #F5F7F6; padding: 0 16px; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7679" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input type="text" value="Bolo" placeholder="Scrivi la città" style="flex: 1; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: 16px; font-weight: 700; color: #1B2124; outline: none"></label>
+  </div>
+  <div style="padding: 12px 18px 0">
+    <div style="border-radius: 24px; background: #F5F7F6; overflow: hidden">
+      <a href="#bologna" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gna</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Emilia-Romagna · 5 sale · 16 giocatori</div></div>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#c" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gnano</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Abruzzo</div></div>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#c" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gnola</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Marche</div></div>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#c" style="padding: 15px 18px; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>tana</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Sardegna</div></div>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div style="padding: 10px 18px 0">
+    <button type="button" style="width: 100%; height: 56px; border: 0; border-radius: 18px; background: #F5F7F6; color: #2C4A52; font-family: inherit; font-size: 14px; font-weight: 800; padding: 0 16px; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg> Usa la mia posizione</button>
+  </div>
+  <div style="height: 40px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

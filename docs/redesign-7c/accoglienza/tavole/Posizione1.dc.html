@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Posizione: primo arrivo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #E4E8E7; color: #1B2124; font-family: Manrope, system-ui, sans-serif">
+
+  <div style="padding: 20px 18px 0; display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1; font-size: 17px; font-weight: 800; letter-spacing: -.025em">Tornei Biliardo</div>
+    <a href="#accedi" style="height: 44px; padding: 0 16px; border-radius: 999px; background: #F5F7F6; color: #3D474A; display: flex; align-items: center; font-size: 13px; font-weight: 700">Accedi</a>
+  </div>
+  <div style="padding: 26px 18px 0">
+    <div style="font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.08">Il pool vicino a te</div>
+    <div style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #6B7679">Sale, giocatori e gare della tua zona</div>
+  </div>
+
+  <div style="padding: 20px 18px 0">
+    <div style="border-radius: 24px; background: #F5F7F6; padding: 18px">
+      <div style="font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #6B7679">DOVE GIOCHI?</div>
+      <button type="button" style="margin-top: 14px; width: 100%; height: 56px; border: 0; border-radius: 18px; background: #1B2124; color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg> Usa la mia posizione</button>
+      <label style="margin-top: 10px; height: 56px; border-radius: 18px; background: #E4E8E7; padding: 0 16px; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7679" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input type="text" placeholder="Oppure scrivi la città" style="flex: 1; min-width: 0; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: #1B2124; outline: none"></label>
+      <div style="margin-top: 12px; font-size: 12px; font-weight: 600; color: #6B7679; line-height: 1.45">La posizione serve a ordinare sale e gare. Non viene salvata.</div>
+    </div>
+  </div>
+
+  <div style="padding: 24px 18px 0; display: flex; align-items: baseline; justify-content: space-between"><strong style="font-size: 17px; font-weight: 800; letter-spacing: -.02em">Dove si gioca già</strong><span style="font-size: 12px; font-weight: 700; color: #6B7679; padding-right: 30px">giocatori</span></div>
+  <div style="padding: 12px 18px 12px">
+    <div style="border-radius: 24px; background: #F5F7F6; overflow: hidden">
+      <a href="#riga" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 800">Udine</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">3 sale · 2 gare in programma</div></div>
+        <span style="font-size: 13px; font-weight: 800">41</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#riga" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 800">Trieste</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">2 sale · 1 gara in programma</div></div>
+        <span style="font-size: 13px; font-weight: 800">18</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#riga" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 800">Bologna</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">5 sale</div></div>
+        <span style="font-size: 13px; font-weight: 800">16</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#riga" style="padding: 15px 18px; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1"><div style="font-size: 14px; font-weight: 800">Padova</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">1 sala</div></div>
+        <span style="font-size: 13px; font-weight: 800">7</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div style="padding: 24px 18px 0; display: flex; align-items: baseline; justify-content: space-between"><strong style="font-size: 17px; font-weight: 800; letter-spacing: -.02em">In corso adesso</strong></div>
+  <div style="padding: 12px 18px 32px">
+    <a href="#gara" style="border-radius: 22px; background: #F5F7F6; padding: 16px; display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"><div style="font-size: 15px; font-weight: 700; letter-spacing: -.01em">Gara 4 — 9-Ball</div><div style="margin-top: 4px; font-size: 12px; font-weight: 500; color: #6B7679">Udine · turno 3 di 5</div></div>
+      <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #FDEDEB; color: #C4443A; display: flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap">IN CORSO</span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9AA3A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
