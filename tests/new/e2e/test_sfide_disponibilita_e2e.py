@@ -15,6 +15,8 @@ telefono diverso.
 
 from __future__ import annotations
 
+from datetime import date, timedelta
+
 import pytest
 
 from models.status_enum import MatchStatus
@@ -274,18 +276,22 @@ class TestMiChiedeUnaPartita:
         disponibile, _cercatore = self._disponibile(sfida)
         sfida.imposta_fuso("Asia/Tokyo")
 
+        # Una data sempre futura: con «2026-12-01» scritto a mano il test è
+        # diventato rosso il 2 dicembre, perché una sfida nel passato non si
+        # può chiedere.
+        giorno = date.today() + timedelta(days=30)
         sfida.chiedi_partita(
             disponibile,
             location="Sala Regina",
-            proposed_date="2026-12-01",
+            proposed_date=giorno.isoformat(),
             proposed_time="21:00",
         )
 
         proposta = sfida.ultima_proposta()
         assert proposta is not None
-        # Tokyo è +9: le 21:00 di lì sono le 12:00 UTC.
+        # Tokyo è +9: le 21:00 di lì sono le 12:00 UTC dello stesso giorno.
         assert proposta.scheduled_at.hour == 12
-        assert proposta.scheduled_at.day == 1
+        assert proposta.scheduled_at.date() == giorno
 
         # E chi l'ha scritta rilegge quello che ha scritto.
         pagina = sfida.client.get(f"/match/proposals/{proposta.id}").get_data(
