@@ -31,6 +31,15 @@ from utils import (
 )
 from utils.analytics import AnalyticsEvent, track_event
 from models.competition.services import GaraService
+from models.competition.modulo_gara import (
+    DISCIPLINE_SEMPLICI,
+    DISTANZA_SEMPLICE,
+    FORMATI_SEMPLICI,
+    ModuloGara,
+    modulo_di_partenza,
+    nome_composto,
+    ricorda_modulo,
+)
 from models.matchmaking.configuration import get_available_strategies
 from models.location.models import BilliardHall
 from models.location.services import LocationService
@@ -69,14 +78,22 @@ def create_gara_standalone():
         try:
             from .form_parser import GaraFormParser
 
+            # Il modulo semplice invia lo stesso modulo del completo, con i
+            # campi che non chiede ai valori di partenza (ADR-090). L'unica
+            # cosa che manca è il nome, che si compone da disciplina e data.
+            modulo = ModuloGara.normalize(request.form.get("modulo"))
             name = request.form.get("name", "").strip()
-            if not name:
+            if not name and modulo is not ModuloGara.SEMPLICE:
                 flash(_("Il nome della competizione è obbligatorio!"), "error")
                 return redirect(url_for("admin.competition.create_gara_standalone"))
 
             # Parse common fields
             parser = GaraFormParser(campionato=None)
             data = parser.parse()
+            if not name:
+                name = nome_composto(data["discipline"], data["date"])
+            if modulo is not None:
+                ricorda_modulo(current_user, modulo.value)
             # Il listino si legge prima di creare: una quota sbagliata non deve
             # lasciare dietro di sé una gara mezza fatta (ADR-079).
             voci_listino = leggi_dal_modulo(request.form)
@@ -170,7 +187,29 @@ def create_gara_standalone():
         discipline_choices=Discipline.get_choices(),
         prove_attive=len(ProvaService.prove_attive(current_user.id)),
         limite_prove=LIMITE_PROVE_ATTIVE,
+        modulo=modulo_di_partenza(current_user).value,
+        ModuloGara=ModuloGara,
+        formati_semplici=FORMATI_SEMPLICI,
+        discipline_semplici=DISCIPLINE_SEMPLICI,
+        distanza_semplice=DISTANZA_SEMPLICE,
     )
+
+
+@competition_bp.route("/modulo", methods=["POST"])
+@login_required
+@director_or_admin_required
+def ricorda_modulo_gara():
+    """Ricorda il modulo della gara singola scelto: Semplice o Completa.
+
+    Lo chiama il selettore in cima al modulo, a ogni cambio: «la prossima
+    volta si apre come l'hai lasciata», anche se la gara non la crei (ADR-090).
+    """
+    payload = request.get_json(silent=True) or {}
+    try:
+        modulo = ricorda_modulo(current_user, payload.get("modulo"))
+    except ValueError as e:
+        return ajax_error(str(e), 400)
+    return ajax_success(data={"modulo": modulo.value})
 
 
 @competition_bp.route("/api/strategy_constraints/<strategy>")

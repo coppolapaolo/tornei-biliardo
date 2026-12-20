@@ -51,10 +51,12 @@ blocks:
         shot: dashboard-direttore
       - title: "Accendi «Competizione di prova»"
         text: >-
-          È la prima scelta del modulo. Da lì in poi compila come faresti
-          davvero: nome, data, sala, disciplina, distanza, e tutte le opzioni
-          che vuoi provare. Se hai già tre prove aperte l'interruttore è
-          spento, e la nota dice perché.
+          È la prima scelta del modulo completo. Da lì in poi compila come
+          faresti davvero: nome, data, sala, disciplina, distanza, e tutte le
+          opzioni che vuoi provare. Se hai già tre prove aperte l'interruttore
+          è spento, e la nota dice perché. Nel modulo semplice della gara
+          singola basta toccare **«Provala prima»**: la prova nasce con i
+          valori che hai scelto (senza data, si fa oggi).
         shot: prova-spunta
       - title: "Riconoscila dal banner"
         text: >-

@@ -15,14 +15,42 @@ blocks:
       dentro un campionato. Qui vediamo la gara singola; per il campionato
       vedi [Creare un campionato](/aiuto/organizzare/creare_un_campionato).
 
+  - type: heading
+    id: semplice-o-completa
+    title: "Semplice o Completa"
+
+  - type: text
+    text: >-
+      In cima al modulo scegli fra **Semplice** e **Completa**. L'app ricorda
+      la tua scelta: la prossima volta il modulo si apre come l'hai lasciato,
+      anche da un altro telefono. Se non hai ancora creato nessuna gara parti
+      da «Semplice», altrimenti da «Completa».
+
+  - type: list
+    title: "Il modulo semplice chiede solo cinque cose"
+    items:
+      - "**Quando**: giorno e ora."
+      - "**Dove**: la sala. Scegline una registrata o scrivine una nuova."
+      - "**Disciplina**: palla 9, palla 8 o palla 10."
+      - "**Formato**: **Girone all'italiana** (tutti contro tutti, da 3 a 8 giocatori) oppure **Eliminazione diretta** (chi perde esce, da 4 a 32 giocatori)."
+      - "**Distanza**: a quanti triangoli si vince. Si parte da 5."
+
+  - type: text
+    text: >-
+      Tutto il resto prende i valori che il modulo completo propone, e il nome
+      della gara lo compone l'app, per esempio «Palla 9 del 12 agosto»: lo puoi
+      cambiare dalla modifica della gara. Passare a «Completa» non perde
+      niente di ciò che hai scritto: ritrovi gli stessi valori e puoi
+      cambiare il resto. **«Provala prima»** crea con gli stessi valori una
+      [gara di prova](/aiuto/organizzare/fare_una_prova), che vedi solo tu.
+
   - type: note
     tone: tip
     title: "Se è la prima volta"
     text: >-
-      Lascia tutti i valori come li propone l'app e cambia solo nome, data,
-      sala e disciplina. I valori proposti sono quelli che vanno bene per una
-      serata normale di circolo. Le altre opzioni le puoi scoprire con calma
-      in [Tutte le opzioni](/aiuto/organizzare/opzioni_della_gara).
+      Usa il modulo semplice. Le altre opzioni le puoi scoprire con calma in
+      [Tutte le opzioni](/aiuto/organizzare/opzioni_della_gara). I passi qui
+      sotto descrivono il modulo completo.
 
   - type: heading
     id: creare

@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-10-18 20:00 UTC
+> Last updated: 2026-12-20 13:46 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -46,9 +46,12 @@
 | `elo_rating` | INTEGER | YES |  |  |  |
 | `previous_username` | VARCHAR(80) | YES |  |  |  |
 | `home_city` | VARCHAR(100) | YES |  |  |  |
+| `home_city_id` | INTEGER | YES | FK→citta.id |  |  |
+| `home_radius_km` | INTEGER | YES |  |  |  |
 | `squadra` | VARCHAR(100) | YES |  |  |  |
 | `timezone` | VARCHAR(64) | YES |  |  |  |
 | `language` | VARCHAR(8) | YES |  |  |  |
+| `modulo_gara` | VARCHAR(10) | YES |  |  |  |
 | `onboarding_completed` | BOOLEAN | NO |  | False |  |
 | `onboarding_interests` | VARCHAR(100) | YES |  |  |  |
 | `signal_radius_km` | INTEGER | NO |  | 30 |  |
@@ -71,6 +74,7 @@
 
 **Foreign Keys:**
 - `created_by_id` → `user.id` (ON DELETE SET NULL)
+- `home_city_id` → `citta.id` (ON DELETE NO ACTION)
 
 ### director_assignment
 
@@ -1929,6 +1933,22 @@
 **Foreign Keys:**
 - `challenge_id` → `challenge.id` (ON DELETE CASCADE)
 
+### citta
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `nome` | VARCHAR(120) | NO |  |  |  |
+| `chiave` | VARCHAR(120) | NO |  |  |  |
+| `provincia` | VARCHAR(3) | YES |  |  |  |
+| `regione` | VARCHAR(60) | YES |  |  |  |
+| `paese` | VARCHAR(2) | NO |  | IT |  |
+| `latitude` | FLOAT | NO |  |  |  |
+| `longitude` | FLOAT | NO |  |  |  |
+| `popolazione` | INTEGER | NO |  | 0 |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
 ### claim_request
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2632,5 +2652,5 @@
 
 ## Summary
 
-- **Total tables**: 109
+- **Total tables**: 110
 - **Domains**: 13

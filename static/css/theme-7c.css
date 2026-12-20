@@ -1,4 +1,5 @@
-/* ==========================================================================
+/* ===================================================================
+/* --------------------------------------------------------------------------
    Design System 7c — tema
    Caricare DOPO bootstrap, variables.css, main.css e tokens-7c.css.
    Sovrascrive i componenti Bootstrap usati dal progetto; le pagine ereditano
@@ -5359,3 +5360,40 @@ html[data-vista-attiva="tutte"] [data-vista-scelta="tutte"] { background: var(--
   min-height: var(--c7-touch); padding: 0 12px; border: 0; background: transparent;
   font-family: inherit; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent);
 }
+=======
+   Modulo della gara singola: Semplice o Completa (ADR-090, tavola `Gara1`).
+   -------------------------------------------------------------------------- */
+/* Il selettore in cima: la scelta accesa prende l'accento, come nella tavola;
+   le due voci sono bottoni, quindi niente bordo e fondo del browser. */
+button.c7-seg__item { border: 0; background: transparent; }
+.c7-seg--accent .c7-seg__item.is-on,
+.c7-seg--accent .c7-seg__item.is-on:hover { background: var(--c7-accent); color: var(--c7-accent-ink); }
+/* Le scelte del semplice sono bottoni: il tocco fa la scelta. */
+.c7-semplice button.c7-choice {
+  width: 100%; border: 0; color: var(--c7-ink); text-align: left; min-height: var(--c7-touch);
+  transition: transform var(--c7-dur-quick) var(--c7-ease);
+}
+.c7-semplice button.c7-choice:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
+.c7-semplice button.c7-choice.is-selected { color: var(--c7-accent-ink); }
+.c7-semplice__quando { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.c7-semplice .form-control { min-height: 56px; }
+/* Disciplina: tre pastiglie uguali, quella scelta in inchiostro pieno. */
+.c7-semplice__discipline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.c7-semplice__discipline .c7-choice {
+  justify-content: center; text-align: center; padding: 12px 8px;
+  font-size: calc(15 * var(--c7-tpx)); font-weight: 800;
+}
+.c7-semplice .c7-semplice__discipline .c7-choice.is-selected { background: var(--c7-ink); color: var(--c7-on-ink); }
+/* Formato: la scelta non accesa mostra l'anello vuoto, quella accesa la spunta. */
+.c7-semplice__formato .c7-choice__mark { font-size: calc(26 * var(--c7-tpx-lento)); color: var(--c7-accent-bright); }
+.c7-semplice__anello {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--c7-line); flex-shrink: 0;
+}
+.c7-semplice__formato.is-selected .c7-semplice__anello { display: none; }
+.c7-semplice__prova i { color: var(--c7-ink-faint); }
+.c7-semplice__azioni { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 10px; }
+.c7-semplice__azioni .btn { min-height: 56px; }
+/* Le due viste si nascondono con `hidden`. Oggi lo fa gia' il reboot di
+   Bootstrap con `!important`, ma pannello e barra dei passi hanno un
+   `display` loro: la regola qui non dipende dal foglio di un CDN. */
+.c7-semplice[hidden], .wizard-progress[hidden], [data-solo-completa][hidden] { display: none !important; }

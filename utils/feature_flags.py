@@ -301,6 +301,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.campionato.carica_banner_campionato": {"director"},
     "admin.campionato.rimuovi_banner_campionato": {"director"},
     "admin.competition.create_gara_standalone": {"director"},
+    # Il selettore Semplice / Completa ricorda la scelta (ADR-090): chi vede
+    # il modulo della gara singola deve poterla salvare.
+    "admin.competition.ricorda_modulo_gara": {"director"},
     "admin.competition.create_gara": {"director"},
     "admin.competition.edit_gara": {"director"},
     # I preset dei direttori (ADR-082): ognuno vede e usa solo i suoi.

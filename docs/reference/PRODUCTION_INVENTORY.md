@@ -64,6 +64,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/admin/gara/<int:gara_id>` | GET | `admin.competition.gara_detail` | *(nessuno: controlli sul ruolo inline)* | UI page | Dettaglio gara (view unificata per admin/director/player/anonimo) |
 | `/admin/gara/<int:gara_id>/tabellone` | GET | `admin.competition.gara_bracket` | *(nessuno: pagina pubblica)* | UI page | Tabellone della gara in sola lettura (solo formule a eliminazione) |
 | `/admin/gara/create_standalone` | GET, POST | `admin.competition.create_gara_standalone` | `@director_or_admin_required` | UI page + action | Crea gara standalone |
+| `/admin/gara/modulo` | POST | `admin.competition.ricorda_modulo_gara` | `@director_or_admin_required` | JSON action | Ricorda il modulo Semplice / Completa della gara singola (ADR-090) |
 | `/admin/gara/create` | POST | `admin.competition.create_gara` | `@login_required` (permessi sul campionato verificati inline) | action | Crea gara entro campionato (POST via wizard) |
 | `/admin/gara/<int:gara_id>/edit` | GET, POST | `admin.competition.edit_gara` | `@gara_manager_required` | UI page + action | Modifica configurazione gara |
 | `/admin/gara/<int:gara_id>/avviso/invia` | POST | `admin.competition.invia_avviso_modifiche` | `@gara_manager_required` | action | Manda subito agli iscritti la notifica accorpata delle modifiche (ADR-075) |
