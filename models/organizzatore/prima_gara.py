@@ -60,12 +60,13 @@ STATI_PRIMA_DELL_AVVIO = (GaraStatus.SETUP.value, GaraStatus.INSCRIPTION.value)
 def conta_per_la_prima_gara(user: Optional[User]) -> bool:
     """Se un iscritto conta fra quelli che fanno partire la prima gara.
 
-    Contano solo gli account veri: un giocatore non ancora registrato
-    (ADR-085) lo crea chi dirige, e tre nomi scritti da lui non
-    dimostrano che la gara si giochi. **Scelta da confermare** col
-    committente: è l'unico punto da cambiare per farli contare.
+    Contano tutti, anche i giocatori non ancora registrati (ADR-085) che chi
+    organizza ha creato e iscritto: il committente, il 2026-12-20, vuole che
+    si possa fare una gara anche solo con loro. Fino a quel giorno contavano
+    solo gli account veri. La difesa contro la gara finta non è qui ma
+    nell'attesa della garanzia (ADR-093).
     """
-    return user is not None and not user.is_placeholder
+    return user is not None
 
 
 # ── La domanda ──────────────────────────────────────────────────────────────
@@ -315,25 +316,16 @@ def gara_che_blocca(user: Optional[User]) -> Optional[Gara]:
 class RequisitoDiAvvio:
     """Quanti iscritti servono perché la gara parta, e quanti ce ne sono.
 
-    ``iscritti`` e ``minimo`` sono la coppia del requisito che **ferma** la
-    gara, e ``solo_registrati`` dice di quale si tratta:
-
-    * ``True`` — i 3 account veri della prima gara: ``iscritti`` conta i soli
-      registrati;
-    * ``False`` — il minimo della gara: ``iscritti`` conta tutti gli attivi,
-      non registrati compresi.
-
-    Alla prima gara valgono tutti e due: si mostra prima quello che manca, e a
-    requisiti soddisfatti il più alto. ``registrati`` e ``attivi`` restano
-    sempre distinti, così nessuna schermata confonde i due numeri.
+    ``iscritti`` conta gli attivi, non registrati compresi (ADR-085). Alla
+    prima gara ``minimo`` è il più alto fra i 3 della prima gara e il minimo
+    della gara, e ``del_minimo_della_gara`` dice quale dei due vale: le
+    schermate lo scrivono con parole diverse.
     """
 
     iscritti: int
     minimo: int
-    attivi: int
     prima_gara: bool
-    registrati: int = 0
-    solo_registrati: bool = False
+    del_minimo_della_gara: bool = True
 
     @property
     def mancano(self) -> int:
@@ -342,11 +334,6 @@ class RequisitoDiAvvio:
     @property
     def bloccato(self) -> bool:
         return self.mancano > 0
-
-    @property
-    def non_registrati_esclusi(self) -> int:
-        """Quanti iscritti attivi non contano per i 3 della prima gara."""
-        return self.attivi - self.registrati if self.solo_registrati else 0
 
 
 def _iscritti_attivi(gara_id: int):
@@ -360,27 +347,14 @@ def requisito_di_avvio(gara: Gara) -> RequisitoDiAvvio:
     minimo_gara = gara.min_participants or 0
     if not e_prima_gara(gara):
         attivi = gara.get_active_inscriptions_count()
-        return RequisitoDiAvvio(attivi, minimo_gara, attivi, False, attivi)
+        return RequisitoDiAvvio(attivi, minimo_gara, False)
 
-    attive = _iscritti_attivi(gara.id).all()
-    attivi = len(attive)
-    veri = sum(1 for i in attive if conta_per_la_prima_gara(i.user))
-
-    def dei_registrati() -> RequisitoDiAvvio:
-        return RequisitoDiAvvio(
-            veri, MINIMO_ISCRITTI_PRIMA_GARA, attivi, True, veri, True
-        )
-
-    def della_gara() -> RequisitoDiAvvio:
-        return RequisitoDiAvvio(attivi, minimo_gara, attivi, True, veri, False)
-
-    if veri < MINIMO_ISCRITTI_PRIMA_GARA:
-        return dei_registrati()
-    if attivi < minimo_gara:
-        return della_gara()
-    return (
-        della_gara() if minimo_gara > MINIMO_ISCRITTI_PRIMA_GARA else dei_registrati()
+    attivi = sum(
+        1 for i in _iscritti_attivi(gara.id).all() if conta_per_la_prima_gara(i.user)
     )
+    if minimo_gara > MINIMO_ISCRITTI_PRIMA_GARA:
+        return RequisitoDiAvvio(attivi, minimo_gara, True, True)
+    return RequisitoDiAvvio(attivi, MINIMO_ISCRITTI_PRIMA_GARA, True, False)
 
 
 __all__ = [

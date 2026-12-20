@@ -5087,13 +5087,14 @@ class TestChiOrganizzaUnaGara:
 
         assert GARE_APERTE_ALLA_PRIMA_GARA == 1
 
-    def test_il_non_registrato_non_fa_numero(self):
-        """«Nei 3 iscritti contano solo gli account veri» (da confermare)."""
+    def test_anche_il_non_registrato_fa_numero(self):
+        """«Nei 3 iscritti contano **anche i giocatori non ancora registrati**»
+        (`SPECIFICHE.md` riga 188, decisione del committente del 2026-12-20)."""
         from models.organizzatore.prima_gara import conta_per_la_prima_gara
         from models.user.models import User
 
         assert conta_per_la_prima_gara(User(username="vero", is_placeholder=False))
-        assert not conta_per_la_prima_gara(User(username="nonreg", is_placeholder=True))
+        assert conta_per_la_prima_gara(User(username="nonreg", is_placeholder=True))
 
     def test_la_prova_non_e_mai_una_prima_gara(self, db_session):
         """«Le gare di prova (ADR-058) non contano in nessuno di questi conti»."""

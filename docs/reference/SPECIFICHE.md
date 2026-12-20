@@ -185,7 +185,7 @@ _Regola del 2026-12-20, decisa dal committente (ADR-089, `docs/redesign-7c/accog
   1. la sua gara porta l'etichetta **«PRIMA GARA»**, accanto a chi organizza, nella pagina della gara e negli elenchi;
   2. può avere aperta **una sola gara singola alla volta** (aperta = né conclusa né annullata);
   3. la gara **si gioca solo da 3 iscritti** in su: l'avvio resta spento, e la pagina della gara dice «Con 3 iscritti la gara si gioca» col conto. Se il minimo della gara è più alto, vale quello (l'eliminazione diretta ne chiede comunque 4). _Era 4 fino al 2026-12-20, quando il committente l'ha abbassato a 3._
-- Nei 3 iscritti contano solo gli **account veri**: un giocatore non ancora registrato è iscritto, gioca, ma non fa numero per avviare la prima gara. _Scelta presa nell'implementazione, da confermare col committente._
+- Nei 3 iscritti contano **anche i giocatori non ancora registrati** (ADR-085) creati e iscritti da chi organizza: una gara si può fare anche solo con loro. _Decisione del committente del 2026-12-20, che corregge la scelta dell'implementazione per cui contavano solo gli account veri._
 - Le **gare di prova** (ADR-058) non contano in nessuno di questi conti e non sono limitate. **Creare una prova non dà il ruolo di director** (_decisione del 2026-12-20_): chi ha solo prove resta player e la sua home resta quella del giocatore, ma la prova la dirige lo stesso fino in fondo — la apre, la popola, la avvia, ne segna i punteggi, la elimina. Il ruolo lo dà la prima gara vera.
 - È **esente** chi il ruolo di director l'ha avuto da un amministratore — approvazione della richiesta o nomina diretta —, e lo è l'amministratore: quell'approvazione era la garanzia che la prima gara sostituisce. _Scelta presa nell'implementazione, da confermare._
 

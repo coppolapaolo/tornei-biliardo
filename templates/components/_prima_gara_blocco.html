@@ -1,7 +1,7 @@
 {# templates/components/_prima_gara_blocco.html — Design System 7c
 
    Il blocco scuro della prima gara (ADR-089, tavola `accoglienza/Gara2`):
-   data e ora, quanti iscritti contano, la barra verso il minimo e «Con 3 iscritti
+   data e ora, quanti iscritti ci sono — non registrati compresi —, la barra verso il minimo e «Con 3 iscritti
    la gara si gioca». Il pulsante per iscriversi sta qui dentro, ed è per
    questo che `_guest_info.html` non lo ripete quando questo blocco c'è.
 
@@ -36,9 +36,6 @@
       {{ _('Con %(min)s iscritti la gara si gioca', min=r.minimo) }}
     {% else %}
       {{ _('Ci sono i %(min)s iscritti: la gara si gioca', min=r.minimo) }}
-    {% endif %}
-    {% if r.non_registrati_esclusi %}
-      <br>{{ ngettext('%(num)d iscritto non ancora registrato non conta.', '%(num)d iscritti non ancora registrati non contano.', r.non_registrati_esclusi) }}
     {% endif %}
   </p>
   {% if can_inscribe_now %}

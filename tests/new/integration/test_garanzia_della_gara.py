@@ -571,3 +571,96 @@ class TestCosaSiVede:
         _login(client, a)
         pagina = client.get("/player/history").get_data(as_text=True)
         assert 'data-garanzia="attesa"' in pagina
+
+
+# ── 7. Una gara di soli giocatori non registrati ────────────────────────────
+
+
+class TestSoliNonRegistrati:
+    """Il committente, 20/12/2026: «deve essere possibile fare gare anche solo
+    con non iscritti». Nessuno di loro può giudicarla né contestarla: la gara
+    si conclude, aspetta i 7 giorni e diventa definitiva da sola, e le sue
+    partite seguono le regole dei non registrati dell'ADR-085 — ELO vero —
+    senza eccezioni nuove."""
+
+    def test_si_avvia_si_conclude_e_diventa_definitiva(self, db_session):
+        from models.competition.inscription_service import InscriptionService
+        from models.competition.round_service import RoundService
+        from models.competition.state_service import StateService
+        from models.organizzatore.service import crea_gara_singola
+        from models.user.services import UserService
+
+        organizzatore = _utente(db_session)
+        gara = crea_gara_singola(
+            organizzatore.id,
+            name=f"Soli ospiti {_uid()}",
+            date=date.today() + timedelta(days=3),
+            discipline=Discipline.NINE_BALL.value,
+            distance=3,
+            rounds_count=1,
+            min_participants=2,
+            max_participants=8,
+        )
+        InscriptionService.open_inscriptions(
+            gara.id, utc_now() - timedelta(hours=1), utc_now() + timedelta(hours=1)
+        )
+        direttore = db_session.get(User, organizzatore.id)
+        ospiti = [
+            UserService.create_placeholder(f"Ospite{_uid()}", "Rossi", direttore)
+            for _ in range(4)
+        ]
+        db_session.commit()
+        _iscrivi(db_session, gara, *ospiti)
+
+        RoundService.start_first_round(gara.id)
+        gara = db_session.get(Gara, gara.id)
+        assert gara.attende_garanzia is True
+
+        # Il direttore chiude le partite del turno.
+        partite = Match.query.filter_by(gara_id=gara.id).all()
+        giocate = [m for m in partite if m.player1_id and m.player2_id]
+        assert giocate
+        fine = utc_now()
+        for m in giocate:
+            m.player1_score, m.player2_score = 3, 1
+            m.winner_id = m.player1_id
+            m.status = MatchStatus.CONFIRMED_BY_BOTH.value
+            m.ended_at = fine
+        db_session.commit()
+        for m in giocate:
+            _vivo(m)
+            assert _storia(m) == 0  # l'ELO aspetta
+
+        StateService.complete(gara)
+        db_session.commit()
+        gara = db_session.get(Gara, gara.id)
+        assert gara.garanzia_fino_al == gara.completed_at + timedelta(days=7)
+
+        # Nessun ospite può giudicarla né contestarla.
+        for ospite in ospiti:
+            assert not garanzia.puo_contestare(gara, ospite)
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.IN_ATTESA
+
+        # Passano otto giorni: si spostano indietro i fatti, non l'orologio,
+        # così il ricalcolo qui sotto legge la stessa ora del vivo.
+        otto = timedelta(days=8)
+        gara.completed_at -= otto
+        gara.garanzia_fino_al -= otto
+        for m in giocate:
+            m.ended_at -= otto
+        db_session.commit()
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.DEFINITIVA
+        assert garanzia.rendi_definitive() == 1
+        for m in giocate:
+            assert _storia(m) == 2 * len(POOL)  # ELO vero, come ADR-085
+            assert RatingEligibility.exclusion_reason(m) is None
+
+        # Il ricalcolo da zero arriva allo stesso ELO.
+        vivo = _fotografia(ospiti)
+        RatingCalculationService.recalculate_all_pools()
+        db_session.commit()
+        assert _fotografia(ospiti) == vivo
+
+        # E conta fra le gare organizzate: esce dalla prima gara.
+        assert prima_gara.gare_organizzate(organizzatore.id) == 1
+        assert not prima_gara.e_alla_prima_gara(db_session.get(User, organizzatore.id))

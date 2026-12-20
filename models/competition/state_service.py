@@ -34,20 +34,21 @@ class StateService:
     def verifica_requisito_di_avvio(gara: Gara) -> None:
         """Solleva se la prima gara di chi organizza non ha i suoi iscritti.
 
-        ADR-089: alla prima gara contano solo gli account veri. Il minimo della
-        gara lo controlla già `start_playing`; qui si aggiunge quello della
-        prima gara, letto da `models/organizzatore/prima_gara.py`.
+        ADR-089: alla prima gara servono 3 iscritti, non registrati compresi
+        dal 2026-12-20. Il minimo della gara lo controlla già `start_playing`;
+        qui si aggiunge quello della prima gara, letto da
+        `models/organizzatore/prima_gara.py`.
         """
         from models.organizzatore.prima_gara import requisito_di_avvio
 
         requisito = requisito_di_avvio(gara)
         if not (requisito.prima_gara and requisito.bloccato):
             return
-        if requisito.solo_registrati:
+        if not requisito.del_minimo_della_gara:
             raise InvalidTransitionError(
                 _(
                     "È la prima gara di chi la organizza: si gioca con almeno "
-                    "%(minimo)s iscritti registrati, e per ora sono %(iscritti)s.",
+                    "%(minimo)s iscritti, e per ora sono %(iscritti)s.",
                     minimo=requisito.minimo,
                     iscritti=requisito.iscritti,
                 )
@@ -144,7 +145,8 @@ class StateService:
                 )
             )
 
-        # Alla prima gara di chi organizza servono 3 account veri (ADR-089).
+        # Alla prima gara di chi organizza servono 3 iscritti, anche non
+        # registrati (ADR-089).
         # Il requisito si chiede a `prima_gara`, l'unico posto che lo sa.
         StateService.verifica_requisito_di_avvio(gara)
 

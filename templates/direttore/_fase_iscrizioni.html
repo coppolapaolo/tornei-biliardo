@@ -19,7 +19,7 @@
 {% set minimo = gara.min_participants or 0 %}
 {% set massimo = gara.max_participants %}
 {% set mancano = minimo - iscritti if iscritti < minimo else 0 %}
-{# Alla prima gara di chi organizza servono 4 account veri (ADR-089): il
+{# Alla prima gara di chi organizza servono 3 iscritti, anche non registrati (ADR-089): il
    requisito lo calcola `prima_gara.requisito_di_avvio`, e vince sul conto
    fatto qui sopra quando c'è. #}
 {% set _prima = requisito_avvio is defined and requisito_avvio and requisito_avvio.prima_gara %}
@@ -61,8 +61,8 @@
     </div>
     <div class="c7-fascia__corpo">
       {% if _prima %}
-      {% if requisito_avvio.solo_registrati %}
-      {{ _('È la tua prima gara: si gioca con almeno %(min)s iscritti registrati, e per ora sono %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
+      {% if not requisito_avvio.del_minimo_della_gara %}
+      {{ _('È la tua prima gara: si gioca con almeno %(min)s iscritti, anche non registrati, e per ora sono %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
       {% else %}
       {{ _('È la tua prima gara: vale il minimo della gara, %(min)s iscritti, e per ora sono %(n)s.', min=requisito_avvio.minimo, n=requisito_avvio.iscritti) }}
       {% endif %}

@@ -124,8 +124,8 @@ def comando_per(gara: Gara) -> Optional[ComandoVM]:
         return ComandoVM(tipo=ComandoDirezione.APRI_ISCRIZIONI)
 
     # Il requisito di iscritti lo dice `prima_gara`: alla prima gara di chi
-    # organizza servono 4 account veri (ADR-089), altrimenti il minimo della
-    # gara sugli iscritti attivi.
+    # organizza servono 3 iscritti, non registrati compresi (ADR-089),
+    # altrimenti il minimo della gara sugli iscritti attivi.
     if reale == GaraStatus.INSCRIPTION.value:
         from models.organizzatore.prima_gara import requisito_di_avvio
 

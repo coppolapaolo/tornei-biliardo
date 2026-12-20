@@ -276,7 +276,8 @@ che il modulo di creazione ricarica, si apre a chi può creare una gara.
 Due scelte prese nell'implementazione, da confermare col committente:
 
 1. nei 3 iscritti **non contano i giocatori non ancora registrati**
-   (`conta_per_la_prima_gara`, un punto solo da cambiare);
+   (`conta_per_la_prima_gara`, un punto solo da cambiare) — **ribaltata il
+   2026-12-20**, vedi l'emendamento in fondo;
 2. i direttori approvati da un amministratore sono **esenti** dalla prima gara.
 
 ## Riferimenti
@@ -295,3 +296,24 @@ restano permessi anche alla prima gara, e che la difesa contro le gare finte
 è ancora garante non muove l'ELO per sette giorni, e due iscritti che dicono
 «non ho giocato» la tolgono dall'ELO e dai conti di chi organizza — prima
 gara, campionato dopo tre gare, voto. Disegno e motivi nell'ADR-093.
+
+## Emendamento (2026-12-20): i non registrati fanno numero
+
+Il committente ha approvato la PR con una correzione: fra i 3 iscritti che
+avviano la prima gara **contano anche i giocatori non ancora registrati**,
+perché «deve essere possibile fare gare anche solo con non iscritti». La
+scelta dell'implementazione — tre nomi scritti da chi organizza non provano
+che la gara si giochi — perde il suo motivo con l'ADR-093: la gara di chi non
+è ancora garante non muove l'ELO per sette giorni, e chi è stato iscritto
+senza giocare può dirlo.
+
+`conta_per_la_prima_gara` ora vuole solo un utente; `RequisitoDiAvvio` ha
+perso la distinzione fra registrati e attivi e dice soltanto quale minimo
+vale, quello della prima gara o quello della gara (`del_minimo_della_gara`).
+
+Una gara di soli non registrati segue le regole che già valgono per loro
+(ADR-085), senza eccezioni: nessuno di loro può giudicarla né contestarla,
+quindi si conclude, aspetta i sette giorni e poi le sue partite entrano
+nell'ELO vero dei non registrati; e, conclusa, conta fra le gare organizzate
+— fa uscire dalla prima gara e vale per il campionato dopo tre gare. La prova
+è `TestSoliNonRegistrati` in `tests/new/integration/test_garanzia_della_gara.py`.

@@ -154,9 +154,7 @@ class TestChiPuoCreare:
         _login(client, giocatore)
         assert client.get("/admin/gara/create_standalone").status_code == 200
 
-    def test_il_giocatore_salva_la_scelta_semplice_o_completa(
-        self, client, db_session
-    ):
+    def test_il_giocatore_salva_la_scelta_semplice_o_completa(self, client, db_session):
         """Il selettore del modulo (ADR-090) vale anche per chi organizza la
         sua prima gara: la route non chiede più il ruolo di direttore."""
         from utils.feature_flags import ENDPOINT_ROLES
@@ -346,7 +344,7 @@ class TestAvvioDellaPrimaGara:
         requisito = prima_gara.requisito_di_avvio(gara)
         assert (requisito.iscritti, requisito.minimo) == (2, 3)
         assert requisito.bloccato
-        with pytest.raises(ValueError, match="almeno 3 iscritti registrati"):
+        with pytest.raises(ValueError, match="almeno 3 iscritti"):
             RoundService.start_first_round(gara.id)
         assert db_session.get(Gara, gara.id).current_round == 0
 
@@ -359,18 +357,55 @@ class TestAvvioDellaPrimaGara:
         RoundService.start_first_round(gara.id)
         assert db_session.get(Gara, gara.id).status == GaraStatus.PLAYING.value
 
-    def test_il_non_registrato_non_fa_numero(self, db_session):
+    def test_tre_non_registrati_iscritti_dal_direttore_la_fanno_partire(
+        self, client, db_session
+    ):
+        """Il committente, 20/12/2026: «deve essere possibile fare gare anche
+        solo con non iscritti». Tre giocatori non registrati, creati e
+        iscritti da chi organizza col suo gesto di sempre, bastano."""
         organizzatore = _utente(db_session)
         gara = crea_gara_singola(organizzatore.id, **_dati_servizio())
-        iscritti = [_utente(db_session) for _ in range(2)]
-        iscritti.append(_non_registrato(db_session))
-        _apri_e_iscrivi(db_session, gara, iscritti)
+        _apri_e_iscrivi(db_session, gara, [])
+        _login(client, db_session.get(User, organizzatore.id))
+        for n in range(3):
+            risposta = client.post(
+                f"/admin/gara/{gara.id}/admin_inscribe_placeholder",
+                data={"first_name": f"Ospite{_uid()}", "last_name": f"N{n}"},
+            )
+            assert risposta.status_code == 302
+
+        iscritti = Inscription.query.filter_by(gara_id=gara.id).all()
+        assert len(iscritti) == 3
+        assert all(i.user.is_placeholder for i in iscritti)
+        assert not prima_gara.requisito_di_avvio(gara).bloccato
+        RoundService.start_first_round(gara.id)
+        assert db_session.get(Gara, gara.id).status == GaraStatus.PLAYING.value
+
+    def test_con_due_non_registrati_non_parte(self, db_session):
+        organizzatore = _utente(db_session)
+        gara = crea_gara_singola(organizzatore.id, **_dati_servizio())
+        _apri_e_iscrivi(
+            db_session, gara, [_non_registrato(db_session) for _ in range(2)]
+        )
 
         requisito = prima_gara.requisito_di_avvio(gara)
-        assert (requisito.iscritti, requisito.attivi) == (2, 3)
-        assert requisito.non_registrati_esclusi == 1
-        with pytest.raises(ValueError):
+        assert (requisito.iscritti, requisito.minimo) == (2, 3)
+        with pytest.raises(ValueError, match="almeno 3 iscritti"):
             RoundService.start_first_round(gara.id)
+        assert db_session.get(Gara, gara.id).current_round == 0
+
+    def test_registrati_e_non_registrati_contano_insieme(self, db_session):
+        organizzatore = _utente(db_session)
+        gara = crea_gara_singola(organizzatore.id, **_dati_servizio())
+        _apri_e_iscrivi(
+            db_session, gara, [_utente(db_session), _non_registrato(db_session)]
+        )
+        assert prima_gara.requisito_di_avvio(gara).iscritti == 2
+        db_session.add(
+            Inscription(gara_id=gara.id, user_id=_non_registrato(db_session).id)
+        )
+        db_session.commit()
+        assert not prima_gara.requisito_di_avvio(gara).bloccato
 
     def test_il_minimo_della_gara_resta_se_e_piu_alto(self, db_session):
         organizzatore = _utente(db_session)
@@ -582,22 +617,23 @@ class TestRevisione:
 
         assert "data-prima-gara-blocco" not in pagina
 
-    def test_registrati_e_attivi_restano_distinti(self, db_session):
+    def test_il_minimo_della_gara_conta_anche_i_non_registrati(self, db_session):
         organizzatore = _utente(db_session)
         gara = crea_gara_singola(organizzatore.id, **_dati_servizio(min_participants=8))
         veri = [_utente(db_session) for _ in range(2)]
-        finti = [_non_registrato(db_session) for _ in range(3)]
+        finti = [_non_registrato(db_session) for _ in range(5)]
         _apri_e_iscrivi(db_session, gara, veri + finti)
 
         r = prima_gara.requisito_di_avvio(db_session.get(Gara, gara.id))
-        assert (r.iscritti, r.minimo, r.solo_registrati) == (2, 3, True)
-        assert r.non_registrati_esclusi == 3
+        assert (r.iscritti, r.minimo, r.del_minimo_della_gara) == (7, 8, True)
+        assert r.bloccato
 
-        db_session.add(Inscription(gara_id=gara.id, user_id=_utente(db_session).id))
+        db_session.add(
+            Inscription(gara_id=gara.id, user_id=_non_registrato(db_session).id)
+        )
         db_session.commit()
         r = prima_gara.requisito_di_avvio(db_session.get(Gara, gara.id))
-        assert (r.iscritti, r.minimo, r.solo_registrati) == (6, 8, False)
-        assert r.registrati == 3 and r.bloccato
+        assert (r.iscritti, r.minimo) == (8, 8) and not r.bloccato
 
     def test_il_co_direttore_nominato_dopo_la_gara_non_ha_esperienza(self, db_session):
         from models.user.models import DirectorAssignment

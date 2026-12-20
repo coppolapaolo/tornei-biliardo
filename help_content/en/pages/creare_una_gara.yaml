@@ -67,7 +67,8 @@ blocks:
           **«Organize a competition»** panel: there is no role to ask for, you
           become competition director by creating the competition. On your
           first competition you can have one open at a time, and it is played
-          with at least 3 registered players. Until you have 5 reviews the
+          with at least 3 players, including unregistered players you
+          enroll yourself. Until you have 5 reviews the
           matches of your competitions count for the Elo 7 days after the end,
           and anyone who did not play can say so. A trial competition, instead,
           does not make you a director.

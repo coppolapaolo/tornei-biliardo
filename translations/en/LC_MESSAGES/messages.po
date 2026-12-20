@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 21:08+0100\n"
+"POT-Creation-Date: 2026-12-20 21:35+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -2319,16 +2319,16 @@ msgstr "SSR scores for position %(posizione)s saved"
 msgid "Classifica finale aggiornata"
 msgstr "Final standings updated"
 
-#: models/competition/state_service.py:49
+#: models/competition/state_service.py:50
 #, python-format
 msgid ""
 "È la prima gara di chi la organizza: si gioca con almeno %(minimo)s "
-"iscritti registrati, e per ora sono %(iscritti)s."
+"iscritti, e per ora sono %(iscritti)s."
 msgstr ""
 "This is the organizer's first competition: it needs at least %(minimo)s "
-"registered players, and so far there are %(iscritti)s."
+"players, and so far there are %(iscritti)s."
 
-#: models/competition/state_service.py:57
+#: models/competition/state_service.py:58
 #, python-format
 msgid ""
 "Servono almeno %(minimo)s iscritti per avviare la gara, e per ora sono "
@@ -2337,24 +2337,24 @@ msgstr ""
 "At least %(minimo)s players are needed to start the competition, and so "
 "far there are %(iscritti)s."
 
-#: models/competition/state_service.py:71
+#: models/competition/state_service.py:72
 #, python-format
 msgid "Transizione non ammessa: la gara è «%(attuale)s», serve «%(richiesto)s»."
 msgstr ""
 "Transition not allowed: the competition is “%(attuale)s”, it must be "
 "“%(richiesto)s”."
 
-#: models/competition/state_service.py:94
+#: models/competition/state_service.py:95
 msgid "Al playoff si entra accettando l'invito: non ci sono iscrizioni da aprire."
 msgstr ""
 "Players join a playoff by accepting the invitation: there are no "
 "registrations to open."
 
-#: models/competition/state_service.py:101
+#: models/competition/state_service.py:102
 msgid "Date di iscrizione non impostate"
 msgstr "Registration dates not set"
 
-#: models/competition/state_service.py:140
+#: models/competition/state_service.py:141
 #, python-format
 msgid ""
 "Giocatori insufficienti per iniziare la gara (minimo: %(minimo)s, "
@@ -2363,12 +2363,12 @@ msgstr ""
 "Not enough players to start the competition (minimum: %(minimo)s, "
 "registered: %(iscritti)s)"
 
-#: models/competition/state_service.py:192
-#: models/competition/state_service.py:266
+#: models/competition/state_service.py:194
+#: models/competition/state_service.py:268
 msgid "Partite ancora in corso"
 msgstr "Matches still in progress"
 
-#: models/competition/state_service.py:236
+#: models/competition/state_service.py:238
 #, python-format
 msgid ""
 "Transizione non ammessa: la gara è «%(attuale)s», serve uno fra "
@@ -19485,7 +19485,7 @@ msgstr "You can see results and standings, but you cannot take part."
 
 #: templates/components/_guest_info.html:45
 #: templates/components/_nearby_gare.html:43
-#: templates/components/_prima_gara_blocco.html:49
+#: templates/components/_prima_gara_blocco.html:46
 #: templates/components/_tessera_gara.html:75
 #: templates/components/_tessera_gara.html:387
 #: templates/components/_unified_cards.html:143
@@ -19496,7 +19496,7 @@ msgid "Iscriviti"
 msgstr "Register"
 
 #: templates/components/_guest_info.html:48
-#: templates/components/_prima_gara_blocco.html:54
+#: templates/components/_prima_gara_blocco.html:51
 msgid "Accedi per iscriverti"
 msgstr "Log in to register"
 
@@ -21465,13 +21465,6 @@ msgstr "With %(min)s players the competition is on"
 #, python-format
 msgid "Ci sono i %(min)s iscritti: la gara si gioca"
 msgstr "The %(min)s players are in: the competition is on"
-
-#: templates/components/_prima_gara_blocco.html:41
-#, python-format
-msgid "%(num)d iscritto non ancora registrato non conta."
-msgid_plural "%(num)d iscritti non ancora registrati non contano."
-msgstr[0] "%(num)d player without an account does not count."
-msgstr[1] "%(num)d players without an account do not count."
 
 #: templates/components/_proposal_labels.html:19
 #: templates/individual_match/proposals.html:169
@@ -24282,11 +24275,11 @@ msgstr "%(n)s registered out of %(max)s"
 #: templates/direttore/_fase_iscrizioni.html:65
 #, python-format
 msgid ""
-"È la tua prima gara: si gioca con almeno %(min)s iscritti registrati, e "
-"per ora sono %(n)s."
+"È la tua prima gara: si gioca con almeno %(min)s iscritti, anche non "
+"registrati, e per ora sono %(n)s."
 msgstr ""
-"This is your first competition: it needs at least %(min)s registered "
-"players, and so far there are %(n)s."
+"This is your first competition: it needs at least %(min)s players, "
+"unregistered ones included, and so far there are %(n)s."
 
 #: templates/direttore/_fase_iscrizioni.html:67
 #, python-format

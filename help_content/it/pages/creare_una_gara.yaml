@@ -64,7 +64,8 @@ blocks:
           Se sei un giocatore trovi nella home il riquadro **«Organizza una
           gara»**: non serve chiedere il ruolo, diventi direttore di gara
           creando la gara. Alla prima gara ne puoi avere aperta una alla volta,
-          e si gioca da 3 iscritti registrati in su. Finché non hai 5 giudizi
+          e si gioca da 3 iscritti in su, anche giocatori non registrati che
+          iscrivi tu. Finché non hai 5 giudizi
           le partite delle tue gare entrano nell'Elo 7 giorni dopo la fine, e
           chi non ha giocato può dirlo. Una competizione di prova invece non ti
           fa direttore.
