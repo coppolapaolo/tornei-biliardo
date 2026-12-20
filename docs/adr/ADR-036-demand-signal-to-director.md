@@ -140,14 +140,22 @@ di default (30 km) e nessun director copre il punto:
   non registrati (ADR-085) non lo ricevono, ma restano nel conto, come prima;
 - il testo è «Siete in N a volere una gara nella zona di X. Uno di voi può
   organizzarla.», o «nella vostra zona» se la richiesta non ha città, composto
-  nella lingua di chi riceve (ADR-062);
+  nella lingua di chi riceve (ADR-062). Il nome X viene **dall'elenco delle
+  città**: quella della richiesta (`citta_id`, ADR-092) o, senza, la più
+  vicina alle coordinate (`ZonaService.citta_piu_vicina`, ADR-088); se non
+  se ne trova nessuna il testo dice «nella vostra zona». Mai `signal.city`:
+  è testo libero scritto da chi chiede, e chi fa scattare la soglia
+  sceglierebbe cosa leggono gli altri. Per la stessa ragione in
+  `related_entities` va l'id della città, non il nome. L'avviso al director
+  non ha mai portato il nome della zona;
 - il pulsante «Organizza una gara» porta alla creazione della gara singola
   solo se quella persona può davvero crearla
   (`PermissionChecker.can_create_standalone_gara`); altrimenti l'avviso resta
   senza pulsante;
 - il cooldown di `DEMAND_COOLDOWN_DAYS` è **per persona e per zona**: chi ha
   già ricevuto l'avviso per una zona il cui centro dista meno di 30 km non lo
-  riceve di nuovo. Chi si aggiunge dopo la soglia riceve il suo, una volta,
+  riceve di nuovo: il confronto è sulle coordinate, quindi cambiare il nome
+  della città non lo aggira. Chi si aggiunge dopo la soglia riceve il suo, una volta,
   senza farlo ripartire per gli altri. Il vecchio cooldown per nome di città
   non bastava più: con le richieste per città (ADR-092) sei comuni vicini
   avrebbero rifatto partire l'avviso a tutti sei volte;

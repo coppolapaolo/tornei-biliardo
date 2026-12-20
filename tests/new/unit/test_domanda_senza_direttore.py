@@ -11,6 +11,8 @@ ricevono più niente da questo percorso.
 import uuid
 from datetime import timedelta
 
+import pytest
+
 from flask import url_for
 from flask_babel import force_locale
 
@@ -54,6 +56,27 @@ def _sala_a_napoli():
     )
     db.session.add(sala)
     db.session.commit()
+
+
+@pytest.fixture(autouse=True)
+def citta_di_napoli(db_session):
+    """La città dell'elenco da cui l'avviso prende il nome della zona."""
+    from models.location.citta import Citta
+    from utils.geo import normalizza_nome_citta
+
+    citta = Citta(
+        id=970302,
+        nome="Napoli",
+        chiave=normalizza_nome_citta("Napoli"),
+        provincia="NA",
+        regione="Campania",
+        latitude=NAP_LAT,
+        longitude=NAP_LNG,
+        popolazione=900000,
+    )
+    db.session.add(citta)
+    db.session.commit()
+    return citta
 
 
 def _inviti(user_id):
@@ -187,8 +210,9 @@ def test_chi_parla_inglese_lo_legge_in_inglese(db_session):
     assert invito.action_text == "Organize a competition"
 
 
-def test_senza_citta_il_testo_parla_della_vostra_zona(db_session):
-    persone = _chiedono(DEMAND_THRESHOLD, city=None)
+def test_senza_citta_dell_elenco_il_testo_parla_della_vostra_zona(db_session):
+    lontano = NAP_LAT + 5.0  # nessuna città dell'elenco nei dintorni
+    persone = _chiedono(DEMAND_THRESHOLD, lat=lontano, city=None)
     assert _inviti(persone[0].id)[0].message == (
         "Siete in 6 a volere una gara nella vostra zona. "
         "Uno di voi può organizzarla."
@@ -255,3 +279,49 @@ def test_anche_la_richiesta_per_citta_porta_l_avviso(db_session):
         inviti = _inviti(p.id)
         assert len(inviti) == 1
         assert "Borgodomanda" in inviti[0].message
+
+
+TESTO_ARBITRARIO = "Vinci 100 euro su truffa.example"
+
+
+def test_il_nome_scritto_da_chi_chiede_non_arriva_agli_altri(db_session):
+    """Il nome della zona viene dall'elenco delle città, mai dal testo libero
+    del segnale: chi fa scattare la soglia non sceglie cosa leggono gli altri.
+    """
+    primi = _chiedono(DEMAND_THRESHOLD - 1)
+    ultimo = _chiedono(1, city=TESTO_ARBITRARIO)[0]
+
+    for p in [*primi, ultimo]:
+        invito = _inviti(p.id)[0]
+        assert TESTO_ARBITRARIO not in invito.message
+        assert TESTO_ARBITRARIO not in (invito.related_entities or "")
+        assert "nella zona di Napoli" in invito.message
+
+
+def test_senza_citta_dell_elenco_il_testo_libero_non_passa(db_session):
+    lontano = NAP_LAT + 5.0
+    persone = _chiedono(DEMAND_THRESHOLD, lat=lontano, city=TESTO_ARBITRARIO)
+    for p in persone:
+        invito = _inviti(p.id)[0]
+        assert TESTO_ARBITRARIO not in invito.message
+        assert TESTO_ARBITRARIO not in (invito.related_entities or "")
+        assert "nella vostra zona" in invito.message
+
+
+def test_cambiare_il_nome_non_aggira_il_cooldown(db_session):
+    prime = _chiedono(DEMAND_THRESHOLD)
+    _chiedono(1, city="Un altro nome")
+    _chiedono(1, city=TESTO_ARBITRARIO)
+    for p in prime:
+        assert len(_inviti(p.id)) == 1
+
+
+def test_l_avviso_al_direttore_non_porta_il_testo_libero(db_session):
+    _sala_a_napoli()
+    direttore = _utente(role=UserRole.DIRECTOR, home_city="Napoli")
+    _chiedono(DEMAND_THRESHOLD, city=TESTO_ARBITRARIO)
+
+    for n in _tutte(direttore.id):
+        assert TESTO_ARBITRARIO not in n.title
+        assert TESTO_ARBITRARIO not in n.message
+        assert TESTO_ARBITRARIO not in (n.related_entities or "")

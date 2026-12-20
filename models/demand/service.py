@@ -364,7 +364,8 @@ class DemandSignalService:
         from models.notification.services import NotificationService
         from models.user.permissions import PermissionChecker
 
-        zona = (new_signal.city or "").strip()
+        citta = DemandSignalService._citta_della_zona(new_signal)
+        zona = citta.nome if citta is not None else ""
         if zona:
             message = _l(
                 "Siete in %(count)s a volere una gara nella zona di %(city)s. "
@@ -396,7 +397,7 @@ class DemandSignalService:
                     message=message,
                     priority=NotificationPriority.NORMAL,
                     related_entities={
-                        "zone": zona,
+                        "citta_id": citta.id if citta is not None else None,
                         "count": count,
                         "lat": lat,
                         "lng": lng,
@@ -415,6 +416,27 @@ class DemandSignalService:
             if notifica is not None:
                 scritte += 1
         return scritte
+
+    @staticmethod
+    def _citta_della_zona(signal: DemandSignal):
+        """La città dell'elenco che dà il nome alla zona dell'avviso.
+
+        Mai ``signal.city``: è testo libero, scritto da chi crea la richiesta
+        (il parametro ``city`` di ``create_signal``, o il nome della città del
+        profilo), e da quando l'avviso va agli altri richiedenti chi fa
+        scattare la soglia sceglierebbe cosa leggono. Si usa la città
+        dell'elenco della richiesta (ADR-092) quando c'è, altrimenti la più
+        vicina alle coordinate (ADR-088). Se nessuna delle due si trova,
+        ``None``: il messaggio dice «nella vostra zona».
+        """
+        from models.location.citta import Citta
+        from models.location.zona import ZonaService
+
+        if signal.citta_id:
+            citta = db.session.get(Citta, signal.citta_id)
+            if citta is not None:
+                return citta
+        return ZonaService.citta_piu_vicina(signal.latitude, signal.longitude)
 
     @staticmethod
     def _url_creazione_gara() -> Optional[str]:
