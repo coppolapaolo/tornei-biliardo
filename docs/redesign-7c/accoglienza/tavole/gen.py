@@ -432,7 +432,6 @@ def g1():
       <button type="button" aria-pressed="true" style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #2C4A52; color: #fff; font-family: inherit; font-size: 14px; font-weight: 800">Semplice</button>
       <button type="button" aria-pressed="false" style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #E4E8E7; color: #3D474A; font-family: inherit; font-size: 14px; font-weight: 700">Completa</button>
     </div>
-    <div style="margin-top: 9px; padding-left: 4px; font-size: 12px; font-weight: 600; color: #6B7679">La prossima volta si apre come l'hai lasciata</div>
   </div>
 
   <div style="padding: 20px 18px 0; display: flex; flex-direction: column; gap: 20px">
