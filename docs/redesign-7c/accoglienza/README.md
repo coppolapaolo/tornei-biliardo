@@ -98,12 +98,15 @@ bozzetti. Nell'app valgono le regole di sempre: token di `tokens-7c.css`,
 1. A gara conclusa ogni giocatore che l'ha giocata dà **un voto da 1 a 5**,
    disegnato a cinque bilie (non stelle), più etichette facoltative:
    Puntuale, Ben organizzata, Tavoli a posto, Bel clima.
-2. Al posto del voto può dire **«La gara non si è giocata»**.
+2. Al posto del voto può dire **«La gara non si è giocata»**. Lo dice chi
+   risulta averla giocata: è il caso dei risultati scritti per una gara mai
+   disputata. La gara mai avviata non ha bisogno di segnalazioni: passate 24
+   ore dalla sua data conta da sola come non disputata.
 3. Il voto di chi organizza è la media dei voti delle sue gare e si vede
    solo da **5 giudizi** in su. Prima si legge che mancano.
 4. Chi organizza non vota la propria gara. Un giocatore, un giudizio per gara.
-5. All'amministratore arrivano solo le contese: più giocatori dicono che la
-   gara non c'è stata.
+5. All'amministratore arrivano solo le contese: almeno due giocatori dicono
+   che la gara non c'è stata.
 
 ## Cosa resta fuori
 
