@@ -455,7 +455,7 @@ def g1():
     <div>{etichetta("FORMATO")}
       <div style="margin-top: 9px; display: flex; flex-direction: column; gap: 8px">
         <div style="border-radius: 20px; background: #2C4A52; color: #F2F8F7; padding: 16px; display: flex; align-items: center; gap: 12px">
-          <div style="flex: 1"><div style="font-size: 15px; font-weight: 800">Girone all'italiana</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #A9C4C7">Tutti contro tutti, fino a 8 giocatori</div></div>
+          <div style="flex: 1"><div style="font-size: 15px; font-weight: 800">Girone all'italiana</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #A9C4C7">Tutti contro tutti, da 3 a 8 giocatori</div></div>
           <span style="width: 26px; height: 26px; border-radius: 50%; background: #5AA6C9; color: #0D2A36; display: grid; place-items: center">{CHECK}</span>
         </div>
         <div style="border-radius: 20px; background: #F5F7F6; padding: 16px; display: flex; align-items: center; gap: 12px">
@@ -509,9 +509,9 @@ def g2():
         <span style="height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(242,248,247,.14); color: #F2F8F7; display: flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .06em">SABATO 12 AGOSTO</span>
         <span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #A9C4C7">20:30</span>
       </div>
-      <div style="margin-top: 18px; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 52px; font-weight: 800; letter-spacing: -.05em; line-height: 1">3</span><span style="font-size: 16px; font-weight: 700; color: #A9C4C7">iscritti</span></div>
-      {barrette(3, 4)}
-      <div style="margin-top: 9px; font-size: 12px; font-weight: 600; color: #A9C4C7">Con 4 iscritti la gara si gioca</div>
+      <div style="margin-top: 18px; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 52px; font-weight: 800; letter-spacing: -.05em; line-height: 1">2</span><span style="font-size: 16px; font-weight: 700; color: #A9C4C7">iscritti</span></div>
+      {barrette(2, 3)}
+      <div style="margin-top: 9px; font-size: 12px; font-weight: 600; color: #A9C4C7">Con 3 iscritti la gara si gioca</div>
       <a href="#iscriviti" style="margin-top: 18px; height: 54px; border-radius: 18px; background: #5AA6C9; color: #0D2A36; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800">Iscriviti {ARROW}</a>
     </div>
   </div>

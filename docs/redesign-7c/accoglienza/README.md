@@ -76,8 +76,9 @@ bozzetti. Nell'app valgono le regole di sempre: token di `tokens-7c.css`,
    GAMIFICATION_V3 §8, che va emendata. Il campionato resta com'è.
 2. Chi non ha ancora portato a termine una gara è alla **prima gara**:
    la sua gara porta l'etichetta «PRIMA GARA», ne può avere aperta **una
-   sola alla volta**, e si gioca solo da **4 iscritti** in su.
-3. Le gare di prova (ADR-058) non contano in nessuno di questi conti.
+   sola alla volta**, e si gioca solo da **3 iscritti** in su.
+3. Le gare di prova (ADR-058) non contano in nessuno di questi conti, e chi
+   crea solo una prova resta giocatore: direttore si diventa con una gara vera.
 
 ### Modulo semplice e completo
 
@@ -87,7 +88,7 @@ bozzetti. Nell'app valgono le regole di sempre: token di `tokens-7c.css`,
    «Semplice». Il modulo completo è quello di oggi e non cambia.
 3. Il modulo semplice chiede cinque cose: quando, dove, disciplina, formato,
    distanza. I formati sono due: **Girone all'italiana** (tutti contro tutti,
-   fino a 8 giocatori) ed **Eliminazione diretta** (da 4 a 32).
+   da 3 a 8 giocatori) ed **Eliminazione diretta** (da 4 a 32).
 4. Tutto il resto prende i valori di partenza, e l'invio passa dallo stesso
    controllo del modulo completo: il modulo semplice precompila, non è una
    seconda strada (stesso principio dei preset, ADR-082).
