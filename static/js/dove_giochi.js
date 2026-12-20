@@ -107,7 +107,17 @@
       return b;
     }
 
+    // Ogni ricerca ha un numero; una risposta che arriva dopo un'altra
+    // battitura, un campo svuotato o il foglio riaperto non è più la domanda
+    // in corso e si butta. Si annulla anche l'attesa della ricerca pendente.
+    function invalida() {
+      clearTimeout(timer);
+      timer = null;
+      ultima++;
+    }
+
     function statoIniziale() {
+      invalida();
       risultati.hidden = true;
       risultati.replaceChildren();
       nessuno.hidden = true;
@@ -196,7 +206,7 @@
     }
 
     input.addEventListener('input', function () {
-      clearTimeout(timer);
+      invalida();
       timer = setTimeout(cerca, ATTESA_MS);
     });
 

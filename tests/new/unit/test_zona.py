@@ -272,3 +272,32 @@ def test_dove_si_gioca_ignora_i_non_registrati(citta):
         _user(home_city="San Lazzaro di Borgoprova", is_placeholder=True)
     voci = {v["id"] for v in ZonaService.citta_dove_si_gioca(limite=50)}
     assert 990003 not in voci
+
+
+def test_statistiche_solo_le_citta_chieste(citta):
+    """La ricerca conta solo le città che restituisce: niente conti per le altre."""
+    from models.location.models import BilliardHall
+
+    _user(home_city_id=990001, home_city="Borgoprova")
+    _user(home_city="borgoprovano")  # scritta a mano
+    _user(home_city="Borgoprovano", is_placeholder=True)  # non registrato: fuori
+    db.session.add(BilliardHall(name="Sala Prova", city="Borgoprovano", is_active=True))
+    db.session.commit()
+
+    conti = ZonaService.statistiche_citta([citta["piccola"]])
+    assert conti == {990002: {"giocatori": 1, "sale": 1}}
+
+
+def test_statistiche_solo_il_nome_a_mano_va_al_piu_popoloso_degli_omonimi(citta):
+    """Cercando il comune piccolo, un «Castroprova» scritto a mano resta del grande."""
+    for _ in range(2):
+        _user(home_city="Castroprova")
+
+    assert ZonaService.statistiche_citta([citta["omonima_b"]]) == {}
+    assert ZonaService.statistiche_citta([citta["omonima_a"], citta["omonima_b"]]) == {
+        990004: {"giocatori": 2, "sale": 0}
+    }
+    # Stesso risultato del conto completo, ristretto a quelle città.
+    tutte = ZonaService.statistiche_citta()
+    assert tutte[990004] == {"giocatori": 2, "sale": 0}
+    assert 990005 not in tutte

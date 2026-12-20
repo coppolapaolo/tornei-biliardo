@@ -174,6 +174,25 @@ class TestSceltaRegistrato:
         )
         assert client.get_cookie(NOME_COOKIE) is None
 
+    def test_solo_raggio_porta_nel_profilo_la_citta_del_cookie(self, app, citta):
+        """Registrato senza città, zona scelta prima nel cookie: cambiare il
+        raggio non deve lasciare il profilo con un raggio e nessuna città."""
+        user = _user()
+        client = app.test_client()
+        client.set_cookie(NOME_COOKIE, "980001:30")
+        _login(client, user)
+
+        risposta = client.post("/zona", json={"raggio": 50})
+        assert risposta.status_code == 200
+        zona = risposta.get_json()["zona"]
+        assert (zona["citta_id"], zona["raggio_km"]) == (980001, 50)
+        dopo = db.session.get(User, user.id)
+        assert (dopo.home_city, dopo.home_city_id, dopo.home_radius_km) == (
+            "Borgoprova",
+            980001,
+            50,
+        )
+
 
 @pytest.mark.integration
 class TestCampoCitta:
@@ -247,3 +266,50 @@ class TestCampoCitta:
         corpo = client.get("/player/profile/edit").get_data(as_text=True)
         assert 'name="home_city_id" value="980001"' in corpo
         assert "data-campo-a-mano hidden" in corpo
+
+    def test_onboarding_nome_a_mano_ambiguo_non_si_collega_a_un_omonimo(
+        self, app, citta
+    ):
+        """Un nome con più comuni non diventa il più popoloso solo salvando.
+
+        Prima il modulo riceveva l'id del più popoloso dalla zona, e salvando
+        senza toccare il campo il profilo finiva su un comune mai scelto.
+        """
+        for cid, prov, pop in ((980011, "AA", 5000), (980012, "BB", 300)):
+            db.session.add(
+                Citta(
+                    id=cid,
+                    nome="Castelprova",
+                    chiave="castelprova",
+                    provincia=prov,
+                    regione="Prova",
+                    latitude=41.0,
+                    longitude=14.0,
+                    popolazione=pop,
+                )
+            )
+        db.session.commit()
+        user = _user(onboarding_completed=False, home_city="Castelprova")
+        client = app.test_client()
+        client.set_cookie(NOME_COOKIE, "980001:30")  # il profilo ha già una città
+        _login(client, user)
+        corpo = client.get("/onboarding").get_data(as_text=True)
+        assert 'name="home_city" value="Castelprova"' in corpo
+        assert 'name="home_city_id" value=""' in corpo
+        assert "980011" not in corpo and 'value="980001"' not in corpo
+
+    def test_ricerca_conta_sale_e_giocatori_delle_citta_trovate(self, app, citta):
+        from models.location.models import BilliardHall
+
+        for _ in range(3):
+            _user(home_city="borgoprova")
+        db.session.add(BilliardHall(name="Sala", city="Borgoprova", is_active=True))
+        db.session.commit()
+        voci = {
+            v["id"]: v
+            for v in app.test_client()
+            .get("/zona/citta?q=borgoprova")
+            .get_json()["citta"]
+        }
+        assert (voci[980001]["giocatori"], voci[980001]["sale"]) == (3, 1)
+        assert (voci[980002]["giocatori"], voci[980002]["sale"]) == (None, 0)

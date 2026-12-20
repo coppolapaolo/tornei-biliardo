@@ -67,7 +67,7 @@ def _dati_richiesta() -> dict:
 def cerca_citta():
     """Le città il cui nome comincia col testo scritto, con sale e giocatori."""
     trovate = ZonaService.cerca_citta(request.args.get("q", ""))
-    conti = ZonaService.statistiche_citta() if trovate else {}
+    conti = ZonaService.statistiche_citta(trovate) if trovate else {}
     return jsonify(
         citta=[
             c.come_dict(
@@ -125,6 +125,12 @@ def scegli_zona():
         return redirect(safe_next_url(dati.get("next")) or url_for("main.index"))
 
     if current_user.is_authenticated:
+        # Registrato senza città nel profilo, ma con la zona nel cookie
+        # (scelta prima di registrarsi): cambiare il raggio porta nel profilo
+        # anche la città del cookie, se no il profilo resterebbe con un
+        # raggio e nessuna città.
+        if citta_id is None and attuale is not None and not attuale.da_profilo:
+            citta_id = attuale.citta_id
         ZonaService.salva_zona_utente(
             current_user.id, citta_id=citta_id, raggio_km=raggio
         )

@@ -279,53 +279,76 @@ class ZonaService:
     # ── dove si gioca già ───────────────────────────────────────────────────
 
     @staticmethod
-    def statistiche_citta() -> Dict[int, Dict[str, int]]:
+    def statistiche_citta(
+        solo: Optional[List[Citta]] = None,
+    ) -> Dict[int, Dict[str, int]]:
         """Per città: quanti giocatori ci dicono di giocare e quante sale ci sono.
 
         I giocatori sono quelli con quella città nel profilo, anche scritta a
         mano (si ritrova per nome). Le sale sono quelle attive con quella città.
+
+        Con ``solo`` si contano soltanto quelle città: è il caso della ricerca,
+        che chiama a ogni lettera e non deve leggere tutti gli utenti. I conti
+        si fanno in SQL, raggruppati; in Python resta solo il confronto dei
+        nomi scritti a mano, che vanno normalizzati (accenti, maiuscole) e
+        quindi non si confrontano in SQL — ma arrivano già raggruppati, un
+        nome distinto per riga.
         """
         from models.location.models import BilliardHall
         from models.user.models import User
 
+        ammessi = {c.id for c in solo} if solo is not None else None
         conti: Dict[int, Dict[str, int]] = {}
 
-        def aggiungi(cid: Optional[int], campo: str) -> None:
-            if cid is None:
+        def aggiungi(cid: Optional[int], campo: str, quanti: int) -> None:
+            if cid is None or (ammessi is not None and cid not in ammessi):
                 return
             voce = conti.setdefault(cid, {"giocatori": 0, "sale": 0})
-            voce[campo] += 1
+            voce[campo] += quanti
 
-        giocatori = (
-            db.session.query(User.home_city_id, User.home_city)
-            .filter(
-                db.or_(User.home_city_id.isnot(None), User.home_city.isnot(None)),
-                User.is_placeholder.is_(False),
-            )
+        veri = User.is_placeholder.is_(False)
+        per_id = db.session.query(User.home_city_id, db.func.count()).filter(
+            User.home_city_id.isnot(None), veri
+        )
+        if ammessi is not None:
+            per_id = per_id.filter(User.home_city_id.in_(ammessi))
+        for cid, quanti in per_id.group_by(User.home_city_id).all():
+            aggiungi(cid, "giocatori", quanti)
+
+        a_mano = (
+            db.session.query(User.home_city, db.func.count())
+            .filter(User.home_city_id.is_(None), User.home_city.isnot(None), veri)
+            .group_by(User.home_city)
             .all()
         )
         sale = (
-            db.session.query(BilliardHall.city)
+            db.session.query(BilliardHall.city, db.func.count())
             .filter(BilliardHall.is_active.is_(True), BilliardHall.city.isnot(None))
+            .group_by(BilliardHall.city)
             .all()
         )
-        nomi = {normalizza_nome_citta(n) for _, n in giocatori if n}
-        nomi |= {normalizza_nome_citta(c) for (c,) in sale}
+        if solo is not None:
+            nomi = {c.chiave for c in solo}
+        else:
+            nomi = {normalizza_nome_citta(n) for n, _ in a_mano}
+            nomi |= {normalizza_nome_citta(n) for n, _ in sale}
         nomi.discard("")
         per_chiave: Dict[str, int] = {}
         if nomi:
-            # Più popolosa prima: con due omonimi il nome va al comune grande.
-            for citta in (
-                Citta.query.filter(Citta.chiave.in_(nomi))
+            # Più popolosa per ultima, così vince: con due omonimi il nome va
+            # al comune grande, anche se quello cercato è il piccolo.
+            for cid, chiave in (
+                db.session.query(Citta.id, Citta.chiave)
+                .filter(Citta.chiave.in_(nomi))
                 .order_by(Citta.popolazione.asc())
                 .all()
             ):
-                per_chiave[citta.chiave] = citta.id
+                per_chiave[chiave] = cid
 
-        for cid, nome in giocatori:
-            aggiungi(cid or per_chiave.get(normalizza_nome_citta(nome)), "giocatori")
-        for (citta_sala,) in sale:
-            aggiungi(per_chiave.get(normalizza_nome_citta(citta_sala)), "sale")
+        for nome, quanti in a_mano:
+            aggiungi(per_chiave.get(normalizza_nome_citta(nome)), "giocatori", quanti)
+        for nome, quanti in sale:
+            aggiungi(per_chiave.get(normalizza_nome_citta(nome)), "sale", quanti)
         return conti
 
     @staticmethod
