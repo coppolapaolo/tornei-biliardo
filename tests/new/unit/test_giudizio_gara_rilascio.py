@@ -143,3 +143,41 @@ def test_la_migration_rieseguita_non_sposta_la_data(tmp_path):
     assert len(prima) == 1 and prima == dopo
     # La gara già conclusa non riceve un momento di conclusione inventato.
     assert gara == (None,)
+
+
+def test_la_migration_regge_le_tabelle_nate_dal_modello(tmp_path):
+    """Se l'app parte col codice nuovo prima della migration, `create_all`
+    crea le tabelle del giudizio dal modello: `created_at`/`updated_at` NOT
+    NULL e senza DEFAULT in SQL, e il `CREATE TABLE IF NOT EXISTS` della
+    migration non le tocca più. La migration deve riuscire lo stesso —
+    altrimenti `auto_deploy` la ritenta ogni notte — e `gara.completed_at`,
+    che `create_all` non aggiunge a una tabella esistente, deve nascere.
+
+    In questo caso la riga di attivazione nasce quando gira la migration."""
+    from sqlalchemy import create_engine
+
+    from models.giudizio.models import GaraContesa, GiudizioGara
+
+    db = tmp_path / "nate_dal_modello.db"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE gara (id INTEGER PRIMARY KEY, status VARCHAR)")
+    conn.execute('CREATE TABLE "user" (id INTEGER PRIMARY KEY)')
+    conn.commit()
+    conn.close()
+    motore = create_engine(f"sqlite:///{db}")
+    for modello in (GiudizioGara, GaraContesa, GiudizioAttivazione):
+        modello.__table__.create(motore)
+    motore.dispose()
+
+    _migration().upgrade_sqlite(str(db))
+    _migration().upgrade_sqlite(str(db))
+
+    conn = sqlite3.connect(db)
+    righe = conn.execute(
+        "SELECT COUNT(*), SUM(attivato_at IS NULL OR created_at IS NULL "
+        "OR updated_at IS NULL) FROM giudizio_attivazione"
+    ).fetchone()
+    colonne = {r[1] for r in conn.execute("PRAGMA table_info(gara)")}
+    conn.close()
+    assert righe == (1, 0)
+    assert "completed_at" in colonne
