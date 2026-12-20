@@ -1,0 +1,235 @@
+{% extends "public_base.html" %}
+{% import "components/_vicino_a_te.html" as v with context %}
+{% from "components/_dove_giochi.html" import foglio_dove_giochi, sotto_citta %}
+
+{#- La home di chi non è entrato: il pool vicino a te (ADR-092).
+
+    QUESTA PAGINA LA VEDONO SOLO GLI OSPITI: `main.index` rimanda alla
+    dashboard chiunque sia autenticato, prima di caricare qualunque dato.
+
+    Due forme. Senza zona (tavola Posizione1) chiede dove giochi, e sotto
+    mostra le città dove si gioca già e le gare in corso: mai una pagina
+    vuota. Con la zona (tavole HomeB0–B3, HomeBDesktop) mostra mappa, numeri
+    e un solo blocco scuro, scelto così: la gara in corso nel raggio (caso 4),
+    altrimenti la prossima in programma (caso 3), altrimenti la richiesta
+    «Vorrei una gara qui» (casi 1 e 2).
+
+    Sul telefono l'ordine delle sezioni cambia col caso, come nelle tavole; da
+    lg in su la mappa e i numeri stanno a sinistra e il resto a destra. Le due
+    colonne sono due contenitori che sotto lg diventano `display: contents`,
+    così l'ordine lo decidono le classi `c7-vicino__oN` senza ripetere niente.
+
+    Il guscio è quello pubblico (`public_base.html`): niente barra laterale,
+    niente nav flottante, una testata con «Accedi». -#}
+
+{% block title %}{{ _("Il pool vicino a te") }} - {{ config.APP_NAME }}{% endblock %}
+
+{% block social_meta %}
+<meta name="description" content="{{ _('Sale, giocatori e gare di pool della tua zona.') }}">
+{% endblock %}
+
+{% block content %}
+<div class="c7-vicino{{ ' c7-vicino--senza-zona' if not vista }}">
+
+  <div class="c7-vicino__bar">
+    <a class="c7-vicino__marchio" href="{{ url_for('main.index') }}">{{ config.APP_NAME }}</a>
+    <a class="c7-vicino__accedi" href="{{ url_for('auth.login') }}">{{ _("Accedi") }}</a>
+    <a class="c7-vicino__registrati d-none d-lg-inline-flex" href="{{ url_for('auth.register') }}">{{ _("Registrati") }}</a>
+  </div>
+
+{% if not vista %}
+  {#- ── Senza zona: tavola Posizione1 ─────────────────────────────────── -#}
+  <div class="c7-vicino__testa">
+    <h1 class="c7-vicino__titolo">{{ _("Il pool vicino a te") }}</h1>
+    <p class="c7-vicino__sottotitolo">{{ _("Sale, giocatori e gare della tua zona") }}</p>
+  </div>
+
+  <div class="c7-vicino__griglia c7-vicino__griglia--inizio">
+    <div class="c7-vicino__col">
+      <section class="c7-card c7-vicino__dove" aria-labelledby="vicinoDove">
+        <h2 class="c7-label" id="vicinoDove">{{ _("Dove giochi?") }}</h2>
+        <button type="button" class="btn btn-dark c7-vicino__posizione" data-dove-apri="posizione">
+          <i class="fas fa-location-crosshairs" aria-hidden="true"></i> {{ _("Usa la mia posizione") }}
+        </button>
+        <button type="button" class="c7-vicino__cerca" data-dove-apri="cerca">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i> {{ _("Oppure scrivi la città") }}
+        </button>
+        <p class="c7-nota c7-vicino__dove-nota">{{ _("La posizione serve a trovare la città più vicina. Non viene salvata.") }}</p>
+      </section>
+    </div>
+
+    <div class="c7-vicino__col">
+      {% if citta_vive %}
+      <section>
+        {{ v.sezione(_("Dove si gioca già"), nota=_("giocatori")) }}
+        <div class="c7-rows">
+          {% for c in citta_vive %}
+          {#- Un modulo per riga: scegliere la città funziona anche senza
+              JavaScript, e il raggio resta quello di partenza. -#}
+          <form method="POST" action="{{ url_for('zona.scegli_zona') }}" class="c7-vicino__form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="citta_id" value="{{ c.id }}">
+            <input type="hidden" name="next" value="{{ url_for('main.index') }}">
+            <button type="submit" class="c7-rows__row c7-rows__row--btn c7-vicino__riga">
+              <span class="c7-rows__main">
+                <span class="c7-rows__title d-block">{{ c.nome }}</span>
+                {% set sotto = sotto_citta(c, con_regione=False) %}
+                {% if sotto|trim %}<span class="c7-rows__sub d-block">{{ sotto }}</span>{% endif %}
+              </span>
+              {% if c.giocatori %}<span class="c7-vicino__conto c7-num">{{ c.giocatori }}</span>{% endif %}
+              <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+            </button>
+          </form>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if in_corso %}
+      <section>
+        {{ v.sezione(_("In corso adesso")) }}
+        <div class="c7-rows">
+          {% for g in in_corso %}
+          <a class="c7-rows__row c7-vicino__riga" href="{{ url_for('main.gara_detail_public', gara_id=g.gara.id) }}">
+            <span class="c7-rows__main">
+              <span class="c7-rows__title d-block">{{ g.gara.display_name }}</span>
+              <span class="c7-rows__sub d-block">{{ [g.luogo.citta, (_("turno %(n)s di %(tot)s", n=g.gara.display_round, tot=g.gara.rounds_count) if g.gara.rounds_count else _("turno %(n)s", n=g.gara.display_round))]|select|join(" · ") }}</span>
+            </span>
+            <span class="c7-state c7-state--err">{{ _("In corso") }}</span>
+            <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+{% else %}
+  {#- ── Con la zona: tavole HomeB0–B3 ──────────────────────────────────── -#}
+  <div class="c7-vicino__testa c7-vicino__testa--zona">
+    <h1 class="c7-vicino__titolo">{{ _("Il pool vicino a te") }}</h1>
+    <div class="c7-vicino__zona">
+      <button type="button" class="c7-vicino__citta" data-bs-toggle="modal" data-bs-target="#doveGiochi"
+              aria-label="{{ _('Cambia città: ora %(citta)s', citta=vista.zona.nome) }}">
+        {{ vista.zona.nome }} <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      {% for km in raggi %}
+      {#- I raggi sono moduli: funzionano anche senza JavaScript. -#}
+      <form method="POST" action="{{ url_for('zona.scegli_zona') }}" class="c7-vicino__form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="raggio" value="{{ km }}">
+        <input type="hidden" name="next" value="{{ url_for('main.index') }}">
+        <button type="submit" class="c7-vicino__raggio{{ ' is-active' if km == vista.zona.raggio_km }}"
+                aria-pressed="{{ 'true' if km == vista.zona.raggio_km else 'false' }}">
+          {%- if km == vista.zona.raggio_km %}{{ _("%(n)s km", n=km) }}{% else %}{{ km }}<span class="visually-hidden"> km</span>{% endif -%}
+        </button>
+      </form>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% set caso_1 = vista.vuota %}
+  {% set caso_2 = vista.senza_gare %}
+  {% set caso_3 = vista.con_gara_in_programma %}
+  {% set caso_4 = vista.con_gara_in_corso %}
+  {#- L'ordine sul telefono, per caso (M mappa, K numeri, D blocco scuro,
+      P prossime gare, S sale, A «fai partire la zona», I intanto, L più
+      lontano):  1 = M D A I L · 2 = M K D S L · 3 = M D K P S L ·
+      4 = D K P M S. -#}
+  {% set o_mappa = 4 if caso_4 else 1 %}
+  {% set o_scuro = 1 if caso_4 else (3 if caso_2 else 2) %}
+  {% set o_numeri = 2 if (caso_2 or caso_4) else 3 %}
+
+  <div class="c7-vicino__griglia c7-vicino__griglia--caso-{{ vista.caso.value }}">
+    <div class="c7-vicino__col c7-vicino__col--mappa">
+      <div class="c7-vicino__o{{ o_mappa }}">
+        {% if caso_1 %}
+          {% set legenda = [("", _("nessuna sala entro %(km)s km", km=vista.zona.raggio_km))] %}
+        {% elif not caso_4 and vista.sale %}
+          {% set legenda = [("pieno", _("si gioca")), ("vuoto", _("nessuno, per ora"))] %}
+        {% else %}
+          {% set legenda = [] %}
+        {% endif %}
+        {{ v.mappa(vista, punti, dati_mappa, legenda) }}
+      </div>
+      {% if not caso_1 %}
+      <div class="c7-vicino__o{{ o_numeri }}">{{ v.numeri(vista) }}</div>
+      {% endif %}
+    </div>
+
+    <div class="c7-vicino__col c7-vicino__col--lato">
+      <div class="c7-vicino__o{{ o_scuro }}">
+        {% if caso_4 %}{{ v.blocco_diretta(vista.diretta) }}
+        {% elif caso_3 %}{{ v.blocco_gara(vista.prossima) }}
+        {% elif caso_2 %}{{ v.blocco_richiesta(vista, _("Manca una gara a %(citta)s", citta=vista.zona.nome), gia_chiesto=gia_chiesto) }}
+        {% else %}{{ v.blocco_richiesta(vista, _("Porta una gara a %(citta)s", citta=vista.zona.nome), gia_chiesto=gia_chiesto) }}{% endif %}
+      </div>
+
+      {% if caso_1 %}
+      <div class="c7-vicino__o3 c7-rows">
+        {{ v.riga_azione(_("Conosci una sala?"), _("Segnalacela e la mettiamo sulla mappa"), url_for('auth.register', next=url_for('feedback.nuova_segnalazione'))) }}
+        {#- Solo quando un giocatore può davvero creare una gara: oggi la
+            creazione è dei direttori, e la #791 la apre a tutti. -#}
+        {% if organizzare_aperto %}
+        {{ v.riga_azione(_("Vuoi organizzare tu?"), _("Crea una gara"), url_for('auth.register', next=url_for('admin.competition.create_gara_standalone'))) }}
+        {% endif %}
+      </div>
+      <section class="c7-vicino__o4">
+        {{ v.sezione(_("Intanto")) }}
+        <div class="c7-rows">
+          {{ v.riga_azione(_("Segna una partita"), _("Con chi vuoi, in qualsiasi sala"), url_for('auth.register', next=url_for('individual_match.dashboard'))) }}
+          {{ v.riga_azione(_("Allenati"), _("Esercizi con il punteggio"), url_for('auth.register', next=url_for('challenge.today'))) }}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if vista.prossime_gare %}
+      <section class="c7-vicino__o{{ 3 if caso_4 else 4 }}">
+        {{ v.sezione(_("Prossime gare"), piu=_("Vedi tutte"), piu_href=url_for('main.public_garas_list')) }}
+        <div class="c7-stack">
+          {% for g in vista.prossime_gare %}{{ v.riga_gara(g) }}{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if vista.sale %}
+      <section class="c7-vicino__o5">
+        {{ v.sezione(_("Sale"), nota=_("giocatori")) }}
+        <div class="c7-rows">
+          {% for s in vista.sale %}{{ v.riga_sala(s) }}{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% set lontana = vista.sala_lontana if caso_1 else None %}
+      {% if not caso_4 and (lontana or vista.gara_lontana) %}
+      <section class="c7-vicino__o6">
+        {{ v.sezione(_("Più lontano")) }}
+        <div class="c7-stack">
+          {% if lontana %}<div class="c7-rows">{{ v.riga_sala(lontana) }}</div>{% endif %}
+          {% if vista.gara_lontana %}{{ v.riga_gara(vista.gara_lontana, con_distanza=True) }}{% endif %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+</div>
+
+{{ foglio_dove_giochi(citta_vive, modo="zona", raggi=raggi, raggio=(vista.zona.raggio_km if vista else None)) }}
+{% endblock %}
+
+{% block head_extra %}
+{% if vista %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}?v={{ config.ASSET_VERSION }}">
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% if vista %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/mappa_zona.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endif %}
+{% endblock %}

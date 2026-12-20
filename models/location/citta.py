@@ -43,7 +43,9 @@ class Citta(BaseModel):
         """«Bologna (BO)»: il nome con la sigla, che distingue gli omonimi."""
         return f"{self.nome} ({self.provincia})" if self.provincia else self.nome
 
-    def come_dict(self, sale: int = 0, giocatori: Optional[int] = None) -> dict:
+    def come_dict(
+        self, sale: int = 0, giocatori: Optional[int] = None, gare: int = 0
+    ) -> dict:
         """La forma che la ricerca manda al browser."""
         return {
             "id": self.id,
@@ -52,6 +54,7 @@ class Citta(BaseModel):
             "regione": self.regione or "",
             "sale": sale,
             "giocatori": giocatori,
+            "gare": gare,
         }
 
     def __repr__(self) -> str:  # pragma: no cover - debug

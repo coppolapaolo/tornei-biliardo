@@ -104,13 +104,13 @@ def test_create_signal_no_position_raises(db_session):
 
 
 def test_count_active_within_filters_radius_and_status(db_session):
-    user = _user()
-    # 2 vicini, 1 lontano (~110 km a 1° di latitudine), 1 scaduto
-    DemandSignalService.create_signal(user.id, NAP_LAT, NAP_LNG)
-    DemandSignalService.create_signal(user.id, NAP_LAT + 0.01, NAP_LNG)
-    DemandSignalService.create_signal(user.id, NAP_LAT + 1.0, NAP_LNG)  # lontano
+    # 2 vicini, 1 lontano (~110 km a 1° di latitudine), 1 scaduto. Una persona
+    # per segnale: il conto è di persone distinte (ADR-092).
+    DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG)
+    DemandSignalService.create_signal(_user().id, NAP_LAT + 0.01, NAP_LNG)
+    DemandSignalService.create_signal(_user().id, NAP_LAT + 1.0, NAP_LNG)  # lontano
     expired = DemandSignal(
-        user_id=user.id,
+        user_id=_user().id,
         latitude=NAP_LAT,
         longitude=NAP_LNG,
         status=DemandSignalStatus.ACTIVE,
@@ -120,6 +120,14 @@ def test_count_active_within_filters_radius_and_status(db_session):
     db.session.commit()
 
     assert DemandSignalService.count_active_within(NAP_LAT, NAP_LNG, 30) == 2
+
+
+def test_count_active_within_conta_le_persone_non_le_righe(db_session):
+    """Due segnali vicini della stessa persona sono una persona sola."""
+    user = _user()
+    DemandSignalService.create_signal(user.id, NAP_LAT, NAP_LNG)
+    DemandSignalService.create_signal(user.id, NAP_LAT + 0.01, NAP_LNG)
+    assert DemandSignalService.count_active_within(NAP_LAT, NAP_LNG, 30) == 1
 
 
 # ── fronte di salita ─────────────────────────────────────────────────────────

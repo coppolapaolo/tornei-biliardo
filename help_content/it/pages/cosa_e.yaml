@@ -19,7 +19,51 @@ blocks:
 
   - type: shot
     shot: home-pubblica
-    caption: "La pagina iniziale si apre con «In diretta ora» e subito sotto le gare con le iscrizioni aperte, anche per chi non ha ancora un account."
+    caption: "La pagina iniziale vista da chi non è entrato: il pool vicino a te, con la mappa della zona, la prossima gara e le sale."
+
+  - type: heading
+    id: vicino_a_te
+    title: "La pagina iniziale: il pool vicino a te"
+
+  - type: text
+    text: >-
+      Se non sei entrato, la pagina iniziale ti chiede **Dove giochi?**. Tocca
+      **Usa la mia posizione** oppure scrivi la tua città: la posizione serve
+      solo a trovare la città più vicina e non viene salvata. Sotto ci sono già
+      le città dove si gioca e le gare in corso in quel momento: tocca una
+      città e la pagina mostra la sua zona.
+
+  - type: text
+    text: >-
+      La zona è la tua città più un raggio di **30, 50 o 100 km**, che cambi
+      con le pastiglie in cima; toccando il nome della città ne scegli
+      un'altra. La pagina mostra la **mappa** con le sale della zona, quante
+      sale, giocatori e gare ci sono, e l'elenco delle sale. Dove ci giocano
+      almeno tre persone la sala dice quante sono; se sono meno, dice solo che
+      lì si gioca.
+
+  - type: list
+    title: "Cosa trovi, secondo cosa c'è nella zona"
+    items:
+      - "**Una gara in corso**: la partita più combattuta in quel momento, con il punteggio, e il pulsante **Guarda la gara**."
+      - "**Una gara in programma**: la prossima, con data, sala, posti liberi e il pulsante **Iscriviti**."
+      - "**Sale ma nessuna gara**: il riquadro **Manca una gara**, con il pulsante **Vorrei una gara qui**."
+      - "**Niente nel raggio**: il riquadro **Porta una gara**, il modo per segnalarci una sala, e sotto **Più lontano** la sala e la gara più vicine fuori dal raggio."
+
+  - type: text
+    text: >-
+      **Vorrei una gara qui** registra la tua richiesta per quella città: serve
+      un account, e se non sei entrato l'app ti chiede prima l'accesso e poi
+      la registra da sola. Ogni persona conta una volta. Il numero accanto,
+      per esempio **2 / 6**, dice quante richieste ci sono nella zona: a sei
+      avvisiamo i direttori di gara della zona, e quando apre una gara vicino
+      ti arriva una notifica.
+
+  - type: text
+    text: >-
+      Se la mappa non si carica, al suo posto resta uno schema con il cerchio
+      della zona e le sale: le informazioni sono le stesse. Chi è entrato non
+      vede questa pagina: va dritto alla sua home.
 
   - type: heading
     id: senza_account
@@ -38,7 +82,7 @@ blocks:
       - "L'elenco delle gare e dei campionati."
       - "Il dettaglio di una gara: iscritti, turni, partite e classifica."
       - "I punteggi che si aggiornano mentre si gioca."
-      - "La pagina di un campionato: a che punto è la stagione, la classifica generale con chi andrebbe ai playoff, le gare con chi le ha vinte e, a campionato finito, il campione. Ci arrivi dalla scheda del campionato in pagina iniziale, con il pulsante **Classifica e risultati**."
+      - "La pagina di un campionato: a che punto è la stagione, la classifica generale con chi andrebbe ai playoff, le gare con chi le ha vinte e, a campionato finito, il campione. Ci arrivi dall'elenco dei campionati, o dalla scheda del campionato nella tua home con il pulsante **Classifica e risultati**."
       - "Lo **storico**: tutte le gare concluse, mese per mese, con chi ha vinto ciascuna."
 
   - type: shot
@@ -51,7 +95,7 @@ blocks:
 
   - type: text
     text: >-
-      In pagina iniziale, e nella home di chi è entrato, fra le gare concluse
+      Nella home di chi è entrato, fra le gare concluse
       ci sono solo l'ultima e quelle dell'ultimo mese. Tutte le altre stanno
       nello **storico**: lo apri dal collegamento **Storico** accanto a
       «Concluse». Si cerca per nome o per sala e si sceglie l'anno; in cima ci

@@ -65,6 +65,11 @@ class RoleRequirement:
                 abort(403)
             return f(*args, **kwargs)
 
+        # Come `_richiede_admin`: chi chiede «un giocatore può usarla?»
+        # (`feature_flags.aperto_ai_giocatori`) legge il decoratore, che vince
+        # sulla matrice quando i due divergono. `wraps` lo porta fino alla
+        # vista registrata, anche sotto `login_required`.
+        decorated_function._richiede_direttore = True
         return decorated_function
 
     @staticmethod

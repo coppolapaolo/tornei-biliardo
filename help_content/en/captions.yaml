@@ -7,8 +7,7 @@
 # Pages may override these with their own `caption:` on a block. What is here
 # is the fallback used when they do not.
 
-home-come-si-partecipa: "The «How to take part» panel at the bottom of the home page: the three steps and the Sign in and Register buttons."
-home-pubblica: "The Tornei Biliardo home page as seen by someone without an account: it opens with «Live now», then the competitions open for registration, the ones finished in the last month and the championships. The cards are the same ones a signed-in user sees."
+home-pubblica: "The Tornei Biliardo home page as seen by someone without an account: pool near you, with the chosen area, the map of the venues, the next competition or the one in progress, and the list of venues."
 registrazione: "The sign-up form: username, email and password."
 storico-gare: "The history of finished competitions, with search, filters and the «You played» badge on your own."
 campionati-pubblici: "The list of championships in progress."

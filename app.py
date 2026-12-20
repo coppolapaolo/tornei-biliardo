@@ -931,6 +931,8 @@ def create_app(config_name=None, *, da_script: bool = False):
         "https://*.googletagmanager.com"
     )
 
+    from utils.mappa import ORIGINE_TESSERE
+
     # Security headers
     @app.after_request
     def set_security_headers(response):
@@ -939,7 +941,9 @@ def create_app(config_name=None, *, da_script: bool = False):
 
         ga_enabled = bool(app.config.get("GA_MEASUREMENT_ID"))
         script_src = "'self' 'unsafe-inline' cdn.jsdelivr.net code.jquery.com"
-        img_src = "'self' data:"
+        # Le tessere della mappa della zona (ADR-092): solo immagini, solo da
+        # OpenStreetMap. Leaflet lo serviamo noi, quindi script-src non cambia.
+        img_src = f"'self' data: {ORIGINE_TESSERE}"
         connect_src = "'self'"
         if ga_enabled:
             script_src += f" {_GA_SCRIPT_SRC}"

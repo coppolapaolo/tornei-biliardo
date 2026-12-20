@@ -184,17 +184,17 @@ class TestHomepageCompletedCampionato:
     def test_guest_homepage_renders_with_completed_only(
         self, app, db_session, isolated_director_user
     ):
-        """Smoke: GET / works with only completed campionati, and the
-        campionato stands under «Campionati conclusi», not among the active."""
+        """Con soli campionati conclusi, il campionato sta fra i conclusi e
+        non fra gli attivi. Dal 2026-12-20 la home dell'ospite è la pagina
+        «vicino a te» (ADR-092): qui resta il view model dell'ospite."""
         campionato = _make_campionato("Past", isolated_director_user.id)
         _add_completed_gara(db_session, campionato.id, 1, isolated_director_user.id)
         _chiudi(db_session, campionato)
 
-        response = _guest_render(app, "/")
-        assert response.status_code == 200, response.data[:200]
-        body = response.get_data(as_text=True)
-        assert "Campionati conclusi" in body
-        assert campionato.name in body.split("Campionati conclusi", 1)[1]
+        tessere = DashboardService.for_guest().campionati_tessere
+        assert tessere is not None
+        assert campionato.id in {c.id for c in tessere.conclusi}
+        assert campionato.id not in {c.id for c in tessere.attivi}
 
     def test_homepage_setup_with_future_date_visible_to_guest(
         self, app, db_session, isolated_director_user
@@ -415,18 +415,7 @@ class TestHomepageActionableSections:
         card = next(c for c in gare.aperte if c.id == gara.id)
         assert not card.ha_un_fatto_mio
 
-        body = _guest_render(app, "/").get_data(as_text=True)
-        assert "Coppa Aperta" in body
-        assert "Iscrizioni aperte" in body
-        tessera = body.split("Coppa Aperta", 1)[1].split("</article>", 1)[0]
-        assert "2/4" in tessera
-        assert "2</span> liberi" in tessera or "2 liberi" in tessera
-        assert "Chiudono il" in tessera
-        # La stessa tessera di chi è entrato: l'ospite ha «Iscriviti» che
-        # porta al login e torna qui, e sa che l'account è gratuito.
-        assert "Iscriviti" in tessera
-        assert "account gratuito" in tessera
-        assert "btn-sm" not in tessera
+        assert card.gara.get_active_inscriptions_count() == 2
 
     def test_live_section_shows_match_at_table(
         self, app, db_session, isolated_director_user, isolated_players
@@ -456,17 +445,6 @@ class TestHomepageActionableSections:
         assert gare is not None
         card = next(c for c in gare.in_diretta if c.id == gara.id)
         assert [m.id for m in card.altre_partite] == [match.id]
-
-        body = _guest_render(app, "/").get_data(as_text=True)
-        assert "In diretta ora" in body
-        tessera = body.split("Gara Live", 1)[0].rsplit("<article", 1)[1]
-        tessera += body.split("Gara Live", 1)[1].split("</article>", 1)[0]
-        assert "c7-card--accent" in tessera
-        assert "Ai tavoli adesso" in tessera
-        assert p1.username in tessera and p2.username in tessera
-        assert "3–2" in tessera
-        assert "Segui la diretta" in tessera
-        assert "/gara/" in tessera and "/public" in tessera
 
 
 @pytest.mark.integration

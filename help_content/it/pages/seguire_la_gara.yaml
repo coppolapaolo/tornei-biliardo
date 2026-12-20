@@ -108,12 +108,15 @@ blocks:
   - type: text
     text: >-
       Mentre si gioca, la pagina si aggiorna da sola ogni pochi secondi: non
-      serve ricaricarla. Le gare con partite in corso compaiono nella pagina
-      iniziale sotto **In diretta ora**, con il punteggio dei tavoli attivi.
+      serve ricaricarla. Se sei entrato, le gare con partite in corso
+      compaiono nella tua home sotto **In diretta ora**, con il punteggio dei
+      tavoli attivi. Senza account le trovi nella pagina iniziale: sotto
+      **In corso adesso** finché non hai scelto la zona, e nel riquadro scuro
+      con **Guarda la gara** quando se ne gioca una nella tua zona.
 
   - type: shot
     shot: home-pubblica
-    caption: "La sezione «In diretta ora» mostra le gare in corso e i punteggi ai tavoli, visibile anche senza account."
+    caption: "La pagina iniziale senza account: il riquadro scuro in cima porta alla gara che si sta giocando nella zona, o alla prossima."
 
   - type: heading
     id: fine_gara

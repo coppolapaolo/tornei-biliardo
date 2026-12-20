@@ -127,6 +127,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "zona.cerca_citta": {"anonimo", "player", "director"},
     "zona.citta_vicina": {"anonimo", "player", "director"},
     "zona.scegli_zona": {"anonimo", "player", "director"},
+    # «Vorrei una gara qui» sulla home pubblica (ADR-092): l'anonimo viene
+    # mandato ad accedere, e la richiesta parte al login.
+    "zona.vorrei_una_gara": {"anonimo", "player", "director"},
     # Segnale-domanda → director (ADR-036): maturity-gated, admin/director-only
     # in prod nel beta; promozione ai player col maturity-gate quando validato.
     "demand.create_signal": {"director"},
@@ -915,6 +918,31 @@ def _e_beta_tester(user) -> bool:
     if chiave not in memoria:
         memoria[chiave] = bool(getattr(user, "is_beta_tester", False))
     return memoria[chiave]
+
+
+def aperto_ai_giocatori(endpoint: str) -> bool:
+    """True se in produzione un giocatore qualunque può usare ``endpoint``.
+
+    Non è ``is_endpoint_visible``: quella risponde per l'utente di adesso e in
+    sviluppo e nei test lascia passare tutto. Qui la domanda è un'altra — «una
+    pagina pubblica può già promettere questa funzione a chi si registra?» — e
+    la risposta deve essere la stessa in ogni ambiente, quindi si leggono i
+    due strati veri: la matrice (ADR-028) e il decoratore della vista, che
+    quando divergono vince. Così un collegamento verso una funzione chiusa
+    resta nascosto, e compare da solo il giorno in cui la si apre.
+    """
+    if "player" not in ENDPOINT_ROLES.get(endpoint, set()):
+        return False
+    try:
+        vista = current_app.view_functions.get(endpoint)
+    except RuntimeError:
+        return False
+    if vista is None:
+        return False
+    return not (
+        getattr(vista, "_richiede_admin", False)
+        or getattr(vista, "_richiede_direttore", False)
+    )
 
 
 def is_endpoint_visible(endpoint: str | None, user) -> bool:

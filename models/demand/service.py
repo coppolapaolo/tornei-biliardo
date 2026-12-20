@@ -97,6 +97,59 @@ class DemandSignalService:
             DemandSignalService._maybe_notify_admins_no_director(signal)
         return signal
 
+    @staticmethod
+    @transactional(domain="demand")
+    def richiedi_in_citta(user_id: int, citta_id: int) -> Tuple[DemandSignal, bool]:
+        """«Vorrei una gara qui» per una città dell'elenco (ADR-092).
+
+        Una persona chiede una gara per una città una volta sola: se la
+        richiesta c'è già ed è attiva non cambia niente; se era scaduta,
+        consumata o ritirata si riaccende con una scadenza nuova. Ritorna la
+        richiesta e ``True`` se da questa chiamata è diventata attiva — solo
+        allora si guarda la soglia, così chi ripete il gesto non fa salire il
+        conto né partire avvisi.
+
+        Le coordinate sono quelle della città, mai di chi chiede (ADR-034).
+        Solleva ``ValueError`` se la città non è nell'elenco.
+        """
+        from models.location.citta import Citta
+
+        citta = db.session.get(Citta, citta_id)
+        if citta is None:
+            raise ValueError(f"Città {citta_id} non trovata")
+
+        segnale = DemandSignal.query.filter_by(
+            user_id=user_id, citta_id=citta.id
+        ).first()
+        if segnale is not None and segnale.is_active():
+            return segnale, False
+
+        scade = utc_now() + timedelta(days=DEMAND_EXPIRY_DAYS)
+        if segnale is None:
+            segnale = DemandSignal(user_id=user_id, citta_id=citta.id)
+            db.session.add(segnale)
+        segnale.latitude = citta.latitude
+        segnale.longitude = citta.longitude
+        segnale.city = citta.nome
+        segnale.status = DemandSignalStatus.ACTIVE
+        segnale.expires_at = scade
+        segnale.reminded_at = None
+        segnale.consumed_by_gara_id = None
+        db.session.flush()
+
+        covered = DemandSignalService._notify_directors_rising_edge(segnale)
+        if not covered:
+            DemandSignalService._maybe_notify_admins_no_director(segnale)
+        return segnale, True
+
+    @staticmethod
+    def ha_chiesto(user_id: int, citta_id: int) -> bool:
+        """True se ``user_id`` ha una richiesta attiva per la città."""
+        segnale = DemandSignal.query.filter_by(
+            user_id=user_id, citta_id=citta_id
+        ).first()
+        return segnale is not None and segnale.is_active()
+
     # ── query di prossimità ────────────────────────────────────────────────
 
     @staticmethod
@@ -120,8 +173,37 @@ class DemandSignalService:
 
     @staticmethod
     def count_active_within(lat: float, lng: float, radius_km: float) -> int:
-        """Numero di segnali attivi entro il raggio (per il conteggio zona)."""
-        return len(DemandSignalService._active_signals_within(lat, lng, radius_km))
+        """Quante **persone** chiedono una gara entro il raggio.
+
+        È il conto che decide la soglia (avviso ai director e agli admin, anche
+        alla promozione) e quello mostrato sulla home pubblica come N/6: un
+        punto solo, letto da tutti. Si contano gli utenti distinti, non le
+        righe: da quando una richiesta è per città (ADR-092) una persona può
+        averne in più comuni della stessa zona, e sei richieste sue in sei
+        paesi vicini non sono sei persone. È l'equivalente di
+        ``COUNT(DISTINCT user_id)`` sui segnali attivi nel raggio; il filtro
+        sulla distanza vera resta in Python, dopo il riquadro in SQL.
+        """
+        min_lat, max_lat, min_lng, max_lng = bounding_box(lat, lng, radius_km)
+        righe = (
+            db.session.query(
+                DemandSignal.user_id, DemandSignal.latitude, DemandSignal.longitude
+            )
+            .filter(
+                DemandSignal.status == DemandSignalStatus.ACTIVE,
+                DemandSignal.expires_at > utc_now(),
+                DemandSignal.latitude.between(min_lat, max_lat),
+                DemandSignal.longitude.between(min_lng, max_lng),
+            )
+            .all()
+        )
+        return len(
+            {
+                user_id
+                for user_id, s_lat, s_lng in righe
+                if haversine_km(lat, lng, s_lat, s_lng) <= radius_km
+            }
+        )
 
     # ── trigger director (fronte di salita ≥ soglia) ─────────────────────────
 
@@ -325,7 +407,22 @@ class DemandSignalService:
 
     @staticmethod
     def _director_origin(director) -> Optional[Tuple[float, float]]:
-        """Centroide delle sale della ``home_city`` del director (ADR-034)."""
+        """Il centro della zona del director.
+
+        Prima la città scelta dall'elenco (ADR-088), che ha sempre le sue
+        coordinate; poi, per chi ha solo il nome scritto a mano, il centroide
+        delle sale con quel nome (ADR-034). Senza il primo passo un director
+        di una città senza sale geolocalizzate non copriva nessuna zona, e
+        l'avviso della soglia finiva agli admin invece che a lui.
+        """
+        citta_id = getattr(director, "home_city_id", None)
+        if citta_id:
+            from models.location.citta import Citta
+
+            citta = db.session.get(Citta, citta_id)
+            if citta is not None:
+                return (citta.latitude, citta.longitude)
+
         from models.individual_match.availability_service import AvailabilityService
 
         return AvailabilityService.city_centroid_for(

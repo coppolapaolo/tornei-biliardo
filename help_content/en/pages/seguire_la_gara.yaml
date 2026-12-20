@@ -106,12 +106,15 @@ blocks:
   - type: text
     text: >-
       While play is under way the page refreshes itself every few seconds: no
-      need to reload. Competitions with matches in progress appear on the home
-      page under **Live now**, with the score at each active table.
+      need to reload. If you are signed in, competitions with matches in
+      progress appear on your home under **Live now**, with the score at each
+      active table. Without an account you find them on the home page: under
+      **Happening now** until you have picked your area, and in the dark panel
+      with **Watch the tournament** when one is being played in your area.
 
   - type: shot
     shot: home-pubblica
-    caption: "The «Live now» section shows competitions in progress and the scores at the tables, visible without an account."
+    caption: "The home page without an account: the dark panel at the top leads to the competition being played in the area, or to the next one."
 
   - type: heading
     id: fine_gara

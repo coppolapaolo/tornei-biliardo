@@ -596,6 +596,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [088](docs/adr/ADR-088-zona-citta-piu-raggio.md) | la **zona** è una città dell'elenco offline (GeoNames, CC BY 4.0, solo comuni italiani, tabella `citta`) più un raggio 30/50/100; nel profilo per chi è registrato, nel cookie `zona` per l'anonimo; la posizione del telefono trova la città e non si salva; un solo servizio, `ZonaService` |
 | [090](docs/adr/ADR-090-modulo-semplice-o-completo.md) | il modulo della gara singola è **Semplice o Completa**, scelta ricordata su `User.modulo_gara`; il semplice non ha campi propri, scrive in quelli del completo e passa dallo stesso parser; nome composto da disciplina e data |
 | [091](docs/adr/ADR-091-giudizio-dopo-la-gara.md) | il **giudizio dopo la gara**: un voto 1–5 (o «non si è giocata») per giocatore e gara, unicità nello schema; voto di chi organizza **calcolato** da 5 giudizi (`voto_di_chi_organizza`); contese all'amministratore da 2 segnalazioni; niente XP né ELO |
+| [092](docs/adr/ADR-092-home-pubblica-vicino-a-te-con-mappa-osm.md) | `/` per l'anonimo è la pagina della **zona** (chi è entrato va in dashboard come prima): quattro casi da `VicinoATeService.vista`, una gara è nella zona se lo è la sua sala; conti dei giocatori solo da **tre** in su; mappa **ferma** con Leaflet servito da `static/vendor/` e tessere di OpenStreetMap (solo `img-src` nella CSP), schema SVG del server quando mancano JavaScript o tessere |
 
 ---
 
