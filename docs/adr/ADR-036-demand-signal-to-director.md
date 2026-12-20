@@ -105,6 +105,8 @@ dev/test l'allowlist è pass-through.
 2. ~~**Segnale-admin** per zone senza director~~ — **FATTO**:
    `_maybe_notify_admins_no_director` su crossing soglia quando nessun director
    copre il punto (`NotificationType.DEMAND_ZONE_NO_DIRECTOR`).
+   *Sostituito il 2026-12-20: l'avviso va a chi ha chiesto, non agli admin
+   — vedi «Emendamento del 2026-12-20» sotto.*
 3. **Auto-refresh + prompt di riconferma + scadenza** — **FATTO**:
    - `User.last_active_at` (migrazione `20260607_user_last_active`) aggiornato
      da un hook `before_request` *throttled* (`utils.activity.touch_user_activity`,
@@ -120,6 +122,43 @@ dev/test l'allowlist è pass-through.
 4. **Tarature**: soglia (6), raggio default (30 km), cooldown (7 gg), scadenza
    (60 gg), finestra promemoria (7 gg), finestra "attivo" (30 gg), throttle
    attività (60 min) — costanti documentate, affinare sui dati reali.
+
+## Emendamento del 2026-12-20 — la zona senza director avvisa chi ha chiesto
+
+Il committente non vuole più ricevere l'avviso «N giocatori vorrebbero una
+gara a X, una zona senza un direttore di gara. Valuta di reclutarne o
+promuoverne uno». Da quando chiunque organizza una gara singola (ADR-089)
+reclutare un director non è più l'unica strada: le persone che hanno chiesto
+la gara sono già abbastanza per giocarla, e una di loro può organizzarla.
+
+Da questa data, quando una richiesta porta a sei o più le persone nel raggio
+di default (30 km) e nessun director copre il punto:
+
+- l'avviso va a **ciascuna persona contata** da `count_active_within`: i
+  destinatari e il conto escono dalla stessa funzione,
+  `DemandSignalService._persone_entro`. Gli utenti cancellati e i giocatori
+  non registrati (ADR-085) non lo ricevono, ma restano nel conto, come prima;
+- il testo è «Siete in N a volere una gara nella zona di X. Uno di voi può
+  organizzarla.», o «nella vostra zona» se la richiesta non ha città, composto
+  nella lingua di chi riceve (ADR-062);
+- il pulsante «Organizza una gara» porta alla creazione della gara singola
+  solo se quella persona può davvero crearla
+  (`PermissionChecker.can_create_standalone_gara`); altrimenti l'avviso resta
+  senza pulsante;
+- il cooldown di `DEMAND_COOLDOWN_DAYS` è **per persona e per zona**: chi ha
+  già ricevuto l'avviso per una zona il cui centro dista meno di 30 km non lo
+  riceve di nuovo. Chi si aggiunge dopo la soglia riceve il suo, una volta,
+  senza farlo ripartire per gli altri. Il vecchio cooldown per nome di città
+  non bastava più: con le richieste per città (ADR-092) sei comuni vicini
+  avrebbero rifatto partire l'avviso a tutti sei volte;
+- il tipo è nuovo, `NotificationType.DEMAND_ZONE_ORGANIZE`: destinatario e
+  significato sono cambiati, e le preferenze di notifica si leggono per tipo.
+  `DEMAND_ZONE_NO_DIRECTOR` resta solo per leggere le notifiche già scritte.
+  Nessuna migration: la colonna è un testo senza vincolo sui valori.
+
+Gli amministratori non ricevono più niente da questo percorso. La
+rivalutazione alla promozione di un director (open item 1) non avvisava gli
+admin e resta com'era, così come l'avviso al director che copre la zona.
 
 ## Note implementative
 - `models/demand/` (`models.py` `DemandSignal`, `service.py`

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 21:35+0100\n"
+"POT-Creation-Date: 2026-12-20 21:58+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -1610,7 +1610,7 @@ msgstr "You've been moved up from the waiting list for '%(gara)s'"
 msgid "Aggiornamento gara"
 msgstr "Competition update"
 
-#: models/competition/inscription_service.py:735 models/demand/service.py:511
+#: models/competition/inscription_service.py:735 models/demand/service.py:574
 #: templates/components/_vicino_a_te.html:107
 msgid "Vedi la gara"
 msgstr "View the tournament"
@@ -3007,33 +3007,38 @@ msgstr "Player Dashboard"
 msgid "Vista Pubblica"
 msgstr "Public View"
 
-#: models/demand/service.py:346
+#: models/demand/service.py:370
 #, python-format
 msgid ""
-"%(count)s giocatori vorrebbero una gara a %(city)s, una zona senza un "
-"direttore di gara. Valuta di reclutarne o promuoverne uno."
+"Siete in %(count)s a volere una gara nella zona di %(city)s. Uno di voi "
+"può organizzarla."
 msgstr ""
-"%(count)s players would like a tournament in %(city)s, an area without a "
-"director. Consider recruiting or promoting one."
+"There are %(count)s of you who want a competition in the %(city)s area. "
+"One of you can organize it."
 
-#: models/demand/service.py:353
+#: models/demand/service.py:377
 #, python-format
 msgid ""
-"%(count)s giocatori vorrebbero una gara in una zona senza un direttore di"
-" gara. Valuta di reclutarne o promuoverne uno."
+"Siete in %(count)s a volere una gara nella vostra zona. Uno di voi può "
+"organizzarla."
 msgstr ""
-"%(count)s players would like a tournament in an area without a director. "
-"Consider recruiting or promoting one."
+"There are %(count)s of you who want a competition in your area. One of "
+"you can organize it."
 
-#: models/demand/service.py:361
-msgid "Domanda in una zona senza direttore di gara"
-msgstr "Demand in an area without a director"
+#: models/demand/service.py:381
+msgid "Siete abbastanza per una gara"
+msgstr "There are enough of you for a competition"
 
-#: models/demand/service.py:442
+#: models/demand/service.py:405 models/gamification/frontend_bridge.py:497
+#: templates/components/_organizza_una_gara.html:15
+msgid "Organizza una gara"
+msgstr "Organize a competition"
+
+#: models/demand/service.py:505
 msgid "C'è domanda nella tua zona!"
 msgstr "There's demand in your area!"
 
-#: models/demand/service.py:444
+#: models/demand/service.py:507
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara vicino a te. Potrebbe essere il "
@@ -3042,11 +3047,11 @@ msgstr ""
 "%(count)s players would like a tournament near you. It might be a good "
 "time to organize one."
 
-#: models/demand/service.py:503
+#: models/demand/service.py:566
 msgid "Una gara è stata aperta vicino a te!"
 msgstr "A tournament has opened near you!"
 
-#: models/demand/service.py:505
+#: models/demand/service.py:568
 msgid ""
 "La gara che aspettavi nella tua zona è stata pubblicata: dai un'occhiata "
 "e iscriviti."
@@ -3054,11 +3059,11 @@ msgstr ""
 "The tournament you were waiting for in your area has been published: take"
 " a look and sign up."
 
-#: models/demand/service.py:542
+#: models/demand/service.py:605
 msgid "La tua richiesta sta per scadere"
 msgstr "Your request is about to expire"
 
-#: models/demand/service.py:544
+#: models/demand/service.py:607
 msgid ""
 "La tua richiesta di una gara nella tua zona sta per scadere. Confermala "
 "se ti interessa ancora."
@@ -3568,11 +3573,6 @@ msgstr "Set your availability"
 #: models/gamification/frontend_bridge.py:496
 msgid "Fai sapere quando sei libero così altri possono proporti partite."
 msgstr "Let others know when you're free so they can propose matches."
-
-#: models/gamification/frontend_bridge.py:497
-#: templates/components/_organizza_una_gara.html:15
-msgid "Organizza una gara"
-msgstr "Organize a competition"
 
 #: models/gamification/frontend_bridge.py:498
 msgid "Sei pronto: puoi creare la tua prima gara standalone."

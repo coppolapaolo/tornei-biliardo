@@ -186,17 +186,22 @@ def test_rising_edge_notifies_when_threshold_jumped(db_session):
     assert len(_director_notifications(director.id)) == 1
 
 
-def test_admins_notified_when_threshold_jumped_in_zone_without_director(db_session):
-    """Regressione (gemella di quella sul director): l'avviso agli admin per una
-    zona senza director usava ``== soglia``, quindi un conteggio che SALTA il
-    valore esatto non lo faceva partire mai. Ora ``>= soglia``.
+def test_requesters_notified_when_threshold_jumped_in_zone_without_director(
+    db_session,
+):
+    """Regressione (gemella di quella sul director): l'avviso per una zona
+    senza director usava ``== soglia``, quindi un conteggio che SALTA il
+    valore esatto non lo faceva partire mai. Ora ``>= soglia``. Dal
+    2026-12-20 l'avviso va a chi ha chiesto, non agli admin.
     """
     _napoli_venue()
     admin = _user(role=UserRole.ADMIN)
 
     # Segnali attivi inseriti a mano: nessun fronte di salita valutato.
+    primi = []
     for _ in range(DEMAND_THRESHOLD):
         p = _user()
+        primi.append(p)
         db.session.add(
             DemandSignal(
                 user_id=p.id,
@@ -208,59 +213,51 @@ def test_admins_notified_when_threshold_jumped_in_zone_without_director(db_sessi
             )
         )
     db.session.commit()
-    assert _admin_notifications(admin.id) == []
+    assert all(_requester_notifications(p.id) == [] for p in primi)
 
     # Il nuovo segnale porta il conteggio a THRESHOLD+1, saltando la soglia.
-    DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG)
-    assert len(_admin_notifications(admin.id)) == 1
+    ultimo = _user()
+    DemandSignalService.create_signal(ultimo.id, NAP_LAT, NAP_LNG)
+    for p in [*primi, ultimo]:
+        assert len(_requester_notifications(p.id)) == 1
+    assert _admin_notifications(admin.id) == []
 
 
-def test_admins_not_notified_twice_for_same_zone_within_cooldown(db_session):
-    """L'anti-spam non è più implicito nel crossing: con ``>=`` ogni nuovo
-    segnale oltre soglia rifarebbe scattare l'avviso, quindi il cooldown per
-    zona deve tenere. Un solo avviso, non uno per segnale.
+def test_requesters_not_notified_twice_for_same_zone_within_cooldown(db_session):
+    """L'anti-spam non è implicito nel crossing: con ``>=`` ogni nuovo
+    segnale oltre soglia rifarebbe scattare l'avviso, quindi il cooldown
+    deve tenere. Un solo avviso a testa, non uno per segnale.
     """
     _napoli_venue()
-    admin = _user(role=UserRole.ADMIN)
+    persone = [_user() for _ in range(DEMAND_THRESHOLD + 3)]
+    for p in persone:
+        DemandSignalService.create_signal(p.id, NAP_LAT, NAP_LNG)
 
-    for _ in range(DEMAND_THRESHOLD + 3):
-        DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG)
-
-    assert len(_admin_notifications(admin.id)) == 1
+    for p in persone:
+        assert len(_requester_notifications(p.id)) == 1
 
 
-def test_admins_notified_separately_for_distinct_zones_without_city(db_session):
-    """Il cooldown non deve collassare le zone **senza città** in un'unica
-    chiave: `city` è None per chi non l'ha impostata nel profilo (segnale da
-    GPS), e con chiave vuota il primo avviso ne sopprimerebbe ogni altro per
-    tutto il cooldown, ovunque nel mondo.
+def test_requesters_notified_separately_for_distinct_zones_without_city(
+    db_session,
+):
+    """Il cooldown non deve collassare le zone **senza città** in una sola:
+    `city` è None per chi non l'ha impostata nel profilo (segnale da GPS), e
+    una seconda zona lontana deve avere il suo avviso.
     """
-    admin = _user(role=UserRole.ADMIN)
     far_lat = NAP_LAT + 5.0  # ~550 km: zona diversa, nessuna sovrapposizione
 
     # Nessuno di questi utenti ha home_city → i segnali nascono con city=None.
-    for _ in range(DEMAND_THRESHOLD):
-        DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG)
-    assert len(_admin_notifications(admin.id)) == 1
+    vicini = [_user() for _ in range(DEMAND_THRESHOLD)]
+    for p in vicini:
+        DemandSignalService.create_signal(p.id, NAP_LAT, NAP_LNG)
+    lontani = [_user() for _ in range(DEMAND_THRESHOLD)]
+    for p in lontani:
+        DemandSignalService.create_signal(p.id, far_lat, NAP_LNG)
 
-    for _ in range(DEMAND_THRESHOLD):
-        DemandSignalService.create_signal(_user().id, far_lat, NAP_LNG)
-    assert (
-        len(_admin_notifications(admin.id)) == 2
-    ), "una seconda zona senza città deve avere un avviso suo"
-
-
-def test_zone_dedup_key_is_case_insensitive_on_city(db_session):
-    """`Napoli` e `napoli` sono la stessa zona: la chiave va normalizzata,
-    altrimenti il cooldown non aggancia e l'avviso si ripete.
-    """
-    from models.demand.models import DemandSignal
-
-    a = DemandSignal(user_id=1, latitude=NAP_LAT, longitude=NAP_LNG, city="Napoli")
-    b = DemandSignal(user_id=2, latitude=NAP_LAT, longitude=NAP_LNG, city=" napoli ")
-    assert DemandSignalService._zone_dedup_key(
-        a
-    ) == DemandSignalService._zone_dedup_key(b)
+    for p in [*vicini, *lontani]:
+        assert (
+            len(_requester_notifications(p.id)) == 1
+        ), "ogni zona senza città deve avere un avviso suo"
 
 
 def test_director_outside_radius_not_notified(db_session):
@@ -323,12 +320,19 @@ def test_consume_signals_marks_and_notifies(db_session):
 
 
 def _admin_notifications(user_id):
+    """Tutto ciò che un admin riceve: dal 2026-12-20 niente, da qui."""
+    from models.notification.models import Notification
+
+    return Notification.query.filter_by(user_id=user_id).all()
+
+
+def _requester_notifications(user_id):
     from models.notification.models import Notification, NotificationType
 
     return [
         n
         for n in Notification.query.filter_by(user_id=user_id).all()
-        if n.notification_type == NotificationType.DEMAND_ZONE_NO_DIRECTOR
+        if n.notification_type == NotificationType.DEMAND_ZONE_ORGANIZE
     ]
 
 
@@ -378,27 +382,33 @@ def test_promotion_triggers_demand_reeval(db_session):
     assert db.session.get(User, cand_id).role == UserRole.DIRECTOR.value
 
 
-# ── segnale-admin per zona senza director (ADR-036 open item 2) ──────────────
+# ── zona senza director: l'avviso a chi ha chiesto (ADR-036, 2026-12-20) ─────
 
 
-def test_admin_signal_when_no_director_covers_zone(db_session):
+def test_requesters_signal_when_no_director_covers_zone(db_session):
     admin = _user(role=UserRole.ADMIN)
     # 6 segnali in una zona senza alcun director.
-    for _ in range(DEMAND_THRESHOLD):
-        DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG, city="Napoli")
+    persone = [_user() for _ in range(DEMAND_THRESHOLD)]
+    for p in persone:
+        DemandSignalService.create_signal(p.id, NAP_LAT, NAP_LNG, city="Napoli")
 
-    assert len(_admin_notifications(admin.id)) == 1
+    for p in persone:
+        assert len(_requester_notifications(p.id)) == 1
+    assert _admin_notifications(admin.id) == []
 
 
-def test_no_admin_signal_when_director_covers(db_session):
+def test_no_requesters_signal_when_director_covers(db_session):
     _napoli_venue()
     admin = _user(role=UserRole.ADMIN)
     _user(role=UserRole.DIRECTOR, home_city="Napoli", radius=30)
 
-    for _ in range(DEMAND_THRESHOLD):
-        DemandSignalService.create_signal(_user().id, NAP_LAT, NAP_LNG, city="Napoli")
+    persone = [_user() for _ in range(DEMAND_THRESHOLD)]
+    for p in persone:
+        DemandSignalService.create_signal(p.id, NAP_LAT, NAP_LNG, city="Napoli")
 
-    # Il director copre la zona → nessun segnale-admin.
+    # Il director copre la zona → l'avviso va a lui, non a chi ha chiesto.
+    for p in persone:
+        assert _requester_notifications(p.id) == []
     assert _admin_notifications(admin.id) == []
 
 

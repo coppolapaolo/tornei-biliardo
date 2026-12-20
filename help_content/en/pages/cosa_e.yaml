@@ -56,8 +56,10 @@ blocks:
       needs an account, and if you are not signed in the app asks you to sign
       in first and then records it by itself. Each person counts once. The
       number next to it, for example **2 / 6**, is how many requests there are
-      in the area: at six we notify the tournament directors in the area, and
-      when a competition opens nearby you get a notification.
+      in the area: at six we notify the competition directors in the area. If
+      there is no director in the area, the notice goes to you who asked:
+      there are enough of you, and one of you can organize the competition.
+      When a competition opens nearby you get a notification.
 
   - type: text
     text: >-

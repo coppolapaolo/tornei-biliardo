@@ -90,11 +90,11 @@ class DemandSignalService:
         db.session.flush()
 
         covered = DemandSignalService._notify_directors_rising_edge(signal)
-        # Zona senza director (ADR-036 open item 2): se nessun director copre il
-        # punto e la domanda locale tocca la soglia, avvisa gli admin (dove
-        # reclutare/promuovere un director).
+        # Zona senza director: se la domanda locale tocca la soglia, l'avviso
+        # va a chi l'ha chiesta, perché uno di loro può organizzare la gara
+        # (ADR-036, emendamento del 2026-12-20; ADR-089).
         if not covered:
-            DemandSignalService._maybe_notify_admins_no_director(signal)
+            DemandSignalService._maybe_notify_requesters_no_director(signal)
         return signal
 
     @staticmethod
@@ -139,7 +139,7 @@ class DemandSignalService:
 
         covered = DemandSignalService._notify_directors_rising_edge(segnale)
         if not covered:
-            DemandSignalService._maybe_notify_admins_no_director(segnale)
+            DemandSignalService._maybe_notify_requesters_no_director(segnale)
         return segnale, True
 
     @staticmethod
@@ -175,14 +175,24 @@ class DemandSignalService:
     def count_active_within(lat: float, lng: float, radius_km: float) -> int:
         """Quante **persone** chiedono una gara entro il raggio.
 
-        È il conto che decide la soglia (avviso ai director e agli admin, anche
-        alla promozione) e quello mostrato sulla home pubblica come N/6: un
-        punto solo, letto da tutti. Si contano gli utenti distinti, non le
-        righe: da quando una richiesta è per città (ADR-092) una persona può
-        averne in più comuni della stessa zona, e sei richieste sue in sei
-        paesi vicini non sono sei persone. È l'equivalente di
-        ``COUNT(DISTINCT user_id)`` sui segnali attivi nel raggio; il filtro
-        sulla distanza vera resta in Python, dopo il riquadro in SQL.
+        È il conto che decide la soglia (avviso ai director, anche alla
+        promozione, e a chi ha chiesto nelle zone senza director) e quello
+        mostrato sulla home pubblica come N/6: un punto solo, letto da tutti.
+        Si contano gli utenti distinti, non le righe: da quando una richiesta
+        è per città (ADR-092) una persona può averne in più comuni della
+        stessa zona, e sei richieste sue in sei paesi vicini non sono sei
+        persone.
+        """
+        return len(DemandSignalService._persone_entro(lat, lng, radius_km))
+
+    @staticmethod
+    def _persone_entro(lat: float, lng: float, radius_km: float) -> set:
+        """Gli id delle persone con una richiesta attiva entro il raggio.
+
+        È l'equivalente di ``SELECT DISTINCT user_id`` sui segnali attivi nel
+        raggio; il filtro sulla distanza vera resta in Python, dopo il
+        riquadro in SQL. Lo leggono il conto della soglia e l'avviso a chi ha
+        chiesto, così i destinatari sono esattamente le persone contate.
         """
         min_lat, max_lat, min_lng, max_lng = bounding_box(lat, lng, radius_km)
         righe = (
@@ -197,13 +207,11 @@ class DemandSignalService:
             )
             .all()
         )
-        return len(
-            {
-                user_id
-                for user_id, s_lat, s_lng in righe
-                if haversine_km(lat, lng, s_lat, s_lng) <= radius_km
-            }
-        )
+        return {
+            user_id
+            for user_id, s_lat, s_lng in righe
+            if haversine_km(lat, lng, s_lat, s_lng) <= radius_km
+        }
 
     # ── trigger director (fronte di salita ≥ soglia) ─────────────────────────
 
@@ -309,101 +317,156 @@ class DemandSignalService:
         return True
 
     @staticmethod
-    def _maybe_notify_admins_no_director(new_signal: DemandSignal) -> bool:
-        """Avvisa gli admin se la domanda locale tocca la soglia in una zona
-        senza director (ADR-036 open item 2).
+    def _maybe_notify_requesters_no_director(new_signal: DemandSignal) -> int:
+        """Avvisa chi ha chiesto una gara in una zona senza director, quando
+        le persone sono abbastanza: uno di loro può organizzarla.
 
-        Soglia con ``>=``, non uguaglianza esatta: se due segnali arrivano a
-        breve distanza il conteggio può **saltare** il valore soglia (5 → 7) e
-        con ``==`` l'avviso non sarebbe partito mai. L'anti-spam non è più
-        implicito nel crossing ma esplicito, via cooldown per zona — stesso
-        criterio usato per la notifica al director.
+        Fino al 2026-12-20 l'avviso andava agli amministratori, perché
+        reclutassero o promuovessero un director. Da quando chiunque organizza
+        una gara singola (ADR-089) va alle persone che l'hanno chiesta, cioè
+        quelle contate da ``count_active_within`` nel raggio di default
+        attorno alla nuova richiesta (emendamento dell'ADR-036).
+
+        Soglia con ``>=``, non uguaglianza esatta: il conto può **saltare** il
+        valore soglia (5 → 7), e con ``==`` l'avviso non partirebbe mai.
+        L'anti-spam sta nel cooldown, che qui è **per persona e per zona**:
+        chi ha già ricevuto l'avviso per una zona che si sovrappone a questa
+        non lo riceve di nuovo prima di ``DEMAND_COOLDOWN_DAYS``. Così chi si
+        aggiunge dopo la soglia riceve il suo, una volta, senza farlo ripartire
+        per gli altri — anche se ha chiesto per un comune vicino con un altro
+        nome. Ritorna quante notifiche ha scritto.
         """
-        count = DemandSignalService.count_active_within(
-            new_signal.latitude, new_signal.longitude, DEFAULT_DIRECTOR_RADIUS_KM
+        lat, lng = new_signal.latitude, new_signal.longitude
+        persone = DemandSignalService._persone_entro(
+            lat, lng, DEFAULT_DIRECTOR_RADIUS_KM
         )
+        count = len(persone)
         if count < DEMAND_THRESHOLD:
-            return False
+            return 0
 
         from models.user.models import User
-        from models.user.role_enum import UserRole
-        from models.notification.factory import NotificationFactory
-        from models.notification.models import NotificationType, NotificationPriority
 
-        zone = (new_signal.city or "").strip()
-        zone_key = DemandSignalService._zone_dedup_key(new_signal)
-        if DemandSignalService._admins_notified_for_zone_recently(zone_key):
-            return False
-
-        admin_ids = [
-            u.id for u in User.query.filter(User.role == UserRole.ADMIN.value).all()
+        # Il filtro di sessione toglie gli utenti cancellati; i giocatori non
+        # ancora registrati (ADR-085) non hanno un account con cui leggerla.
+        destinatari = [
+            u
+            for u in User.query.filter(User.id.in_(persone)).all()
+            if not u.is_placeholder
         ]
-        if not admin_ids:
-            return False
+        gia_avvisati = DemandSignalService._avvisati_di_recente_vicino(
+            [u.id for u in destinatari], lat, lng
+        )
+        destinatari = [u for u in destinatari if u.id not in gia_avvisati]
+        if not destinatari:
+            return 0
 
-        if zone:
+        from models.notification.models import NotificationType, NotificationPriority
+        from models.notification.services import NotificationService
+        from models.user.permissions import PermissionChecker
+
+        zona = (new_signal.city or "").strip()
+        if zona:
             message = _l(
-                "%(count)s giocatori vorrebbero una gara a %(city)s, una zona "
-                "senza un direttore di gara. Valuta di reclutarne o promuoverne uno.",
+                "Siete in %(count)s a volere una gara nella zona di %(city)s. "
+                "Uno di voi può organizzarla.",
                 count=count,
-                city=zone,
+                city=zona,
             )
         else:
             message = _l(
-                "%(count)s giocatori vorrebbero una gara in una zona senza un "
-                "direttore di gara. Valuta di reclutarne o promuoverne uno.",
+                "Siete in %(count)s a volere una gara nella vostra zona. "
+                "Uno di voi può organizzarla.",
                 count=count,
             )
+        title = _l("Siete abbastanza per una gara")
+        url_creazione = DemandSignalService._url_creazione_gara()
 
-        NotificationFactory.create_bulk_notification(
-            user_ids=admin_ids,
-            notification_type=NotificationType.DEMAND_ZONE_NO_DIRECTOR,
-            title=_l("Domanda in una zona senza direttore di gara"),
-            message=message,
-            priority=NotificationPriority.NORMAL,
-            related_entities={"zone": zone, "zone_key": zone_key, "count": count},
-        )
-        return True
+        scritte = 0
+        for utente in destinatari:
+            # Il collegamento porta alla creazione solo se questa persona può
+            # davvero creare la gara; altrimenti l'avviso resta senza.
+            puo_crearla = url_creazione is not None and (
+                PermissionChecker.can_create_standalone_gara(utente)
+            )
+            try:
+                notifica = NotificationService.create_notification(
+                    user_id=utente.id,
+                    notification_type=NotificationType.DEMAND_ZONE_ORGANIZE,
+                    title=title,
+                    message=message,
+                    priority=NotificationPriority.NORMAL,
+                    related_entities={
+                        "zone": zona,
+                        "count": count,
+                        "lat": lat,
+                        "lng": lng,
+                    },
+                    action_url=url_creazione if puo_crearla else None,
+                    action_text=_l("Organizza una gara") if puo_crearla else None,
+                )
+            except Exception:
+                import logging
+
+                logging.getLogger(__name__).warning(
+                    "Impossibile avvisare %s della domanda nella sua zona",
+                    utente.id,
+                )
+                continue
+            if notifica is not None:
+                scritte += 1
+        return scritte
 
     @staticmethod
-    def _zone_dedup_key(signal: DemandSignal) -> str:
-        """Chiave stabile con cui deduplicare gli avvisi agli admin.
+    def _url_creazione_gara() -> Optional[str]:
+        """L'indirizzo della creazione di una gara singola, se costruibile.
 
-        NON si può usare la sola ``city``: è ``None`` per chi non ha impostato
-        la città nel profilo (il segnale nasce dal GPS), e una chiave vuota
-        collasserebbe **tutte** le zone senza città in un unico secchiello — il
-        primo avviso ne sopprimerebbe ogni altro per l'intero cooldown.
-
-        Con la città si usa quella, normalizzata (``Napoli``/``napoli`` sono la
-        stessa zona). Senza, si ripiega su un riquadro di coordinate arrotondato
-        a 0.1° (~11 km): più fine del raggio di ricerca, quindi due gruppi
-        vicini possono generare due avvisi invece di uno — preferibile
-        all'opposto, perché un avviso in più si ignora mentre uno mancante non
-        si recupera.
+        Fuori da una richiesta, per esempio in uno scheduled task senza
+        ``SERVER_NAME``, ``url_for`` non sa costruirlo: allora l'avviso parte
+        senza collegamento invece di non partire.
         """
-        city = (signal.city or "").strip()
-        if city:
-            return f"city:{city.casefold()}"
-        return f"geo:{signal.latitude:.1f},{signal.longitude:.1f}"
+        from flask import url_for
+
+        try:
+            return url_for("admin.competition.create_gara_standalone")
+        except Exception:
+            return None
 
     @staticmethod
-    def _admins_notified_for_zone_recently(zone_key: str) -> bool:
-        """True se gli admin sono già stati avvisati per ``zone_key`` nel cooldown.
+    def _avvisati_di_recente_vicino(user_ids: List[int], lat: float, lng: float) -> set:
+        """Chi, fra ``user_ids``, ha già ricevuto nel cooldown l'avviso per una
+        zona che si sovrappone a quella centrata in ``(lat, lng)``.
 
-        Sostituisce il vecchio anti-spam implicito (``count == soglia``), che
-        deduplicava solo per effetto collaterale e perdeva l'avviso quando il
-        conteggio saltava la soglia. La chiave è confrontata sul JSON di
-        ``related_entities``: le notifiche nella finestra sono poche (solo
-        admin), quindi il filtro in Python è più che sufficiente.
+        Due zone si sovrappongono quando i centri distano meno del raggio di
+        default. Il nome della città non basta: da quando si chiede per città
+        (ADR-092) sei persone possono chiedere per sei comuni vicini, e ogni
+        comune rifarebbe partire l'avviso a tutti. Le notifiche nella finestra
+        sono poche — una a testa per zona — quindi il filtro in Python basta.
         """
+        if not user_ids:
+            return set()
         from models.notification.models import Notification, NotificationType
 
         cutoff = utc_now() - timedelta(days=DEMAND_COOLDOWN_DAYS)
-        recent = Notification.query.filter(
-            Notification.notification_type == NotificationType.DEMAND_ZONE_NO_DIRECTOR,
+        recenti = Notification.query.filter(
+            Notification.notification_type == NotificationType.DEMAND_ZONE_ORGANIZE,
             Notification.created_at >= cutoff,
+            Notification.user_id.in_(user_ids),
         ).all()
-        return any(n.get_related_entities().get("zone_key") == zone_key for n in recent)
+        avvisati = set()
+        for n in recenti:
+            dati = n.get_related_entities()
+            try:
+                distanza = haversine_km(
+                    lat, lng, float(dati["lat"]), float(dati["lng"])
+                )
+            except (KeyError, TypeError, ValueError):
+                # Senza centro non si può dire dove fosse: meglio un avviso
+                # in meno che uno ripetuto.
+                avvisati.add(n.user_id)
+                continue
+            if distanza < DEFAULT_DIRECTOR_RADIUS_KM:
+                avvisati.add(n.user_id)
+        return avvisati
 
     @staticmethod
     def _director_origin(director) -> Optional[Tuple[float, float]]:
@@ -413,7 +476,8 @@ class DemandSignalService:
         coordinate; poi, per chi ha solo il nome scritto a mano, il centroide
         delle sale con quel nome (ADR-034). Senza il primo passo un director
         di una città senza sale geolocalizzate non copriva nessuna zona, e
-        l'avviso della soglia finiva agli admin invece che a lui.
+        l'avviso della soglia finiva altrove invece che a lui: agli admin fino
+        al 2026-12-20, da allora a chi ha chiesto la gara.
         """
         citta_id = getattr(director, "home_city_id", None)
         if citta_id:
