@@ -163,3 +163,90 @@ def scegli_zona():
             samesite="Lax",
         )
     return risposta
+
+
+# ─────────────────────────────────────────────── «Vorrei una gara qui»
+#
+# La richiesta di una gara nella città della zona (ADR-092, ADR-036). Chi è
+# collegato la registra con il POST; chi non lo è viene mandato ad accedere, e
+# la richiesta parte al login dall'intenzione tenuta in sessione, come il
+# riscatto (ADR-086). Mai da un GET: un link preparato da qualcun altro la
+# farebbe partire all'insaputa di chi accede.
+
+#: L'intenzione di chi ha premuto il pulsante senza essere collegato. Scade:
+#: lasciata in un browser condiviso, non deve partire per il prossimo che entra.
+CHIAVE_GARA_QUI = "gara_qui_in_sospeso"
+DURATA_GARA_QUI = 60 * 60
+
+
+def _registra_richiesta(user_id: int, citta_id: int) -> None:
+    from flask import flash
+
+    from models.demand.service import DemandSignalService
+
+    try:
+        nuova = DemandSignalService.richiedi_in_citta(user_id, citta_id)[1]
+    except ValueError:
+        flash(_("Questa città non è nell'elenco."), "warning")
+        return
+    if nuova:
+        flash(
+            _(
+                "Richiesta registrata: a sei richieste nella zona avvisiamo i "
+                "direttori di gara, e ti scriviamo quando apre una gara vicino."
+            ),
+            "success",
+        )
+    else:
+        flash(_("La tua richiesta per questa città c'è già."), "info")
+
+
+def consuma_gara_qui_in_sospeso(user) -> None:
+    """Dopo il login: se c'era una richiesta in sospeso, la registra."""
+    import time
+
+    from flask import session
+
+    dato = session.pop(CHIAVE_GARA_QUI, None)
+    if not isinstance(dato, dict):
+        return
+    try:
+        citta_id = int(dato["citta"])
+        scade = int(dato["scade"])
+    except (KeyError, TypeError, ValueError):
+        return
+    if scade < time.time():
+        return
+    _registra_richiesta(user.id, citta_id)
+
+
+def dimentica_gara_qui_in_sospeso() -> None:
+    from flask import session
+
+    session.pop(CHIAVE_GARA_QUI, None)
+
+
+@zona_bp.route("/vorrei-una-gara", methods=["POST"])
+@limiter.limit("20/minute")
+def vorrei_una_gara():
+    """«Vorrei una gara qui»: la registra, o porta ad accedere."""
+    import time
+
+    from flask import abort, session
+
+    try:
+        citta_id = int(request.form.get("citta_id", ""))
+    except ValueError:
+        abort(400)
+    if db.session.get(Citta, citta_id) is None:
+        abort(404)
+
+    if current_user.is_authenticated:
+        _registra_richiesta(current_user.id, citta_id)
+        return redirect(url_for("main.index"))
+
+    session[CHIAVE_GARA_QUI] = {
+        "citta": citta_id,
+        "scade": int(time.time()) + DURATA_GARA_QUI,
+    }
+    return redirect(url_for("auth.login", next=url_for("main.index")))

@@ -34,6 +34,7 @@ def index():
     from models.location.vicino import VicinoATeService, punti_della_mappa
     from models.location.zona import RAGGI_KM, ZonaService
     from routes.zona import zona_corrente
+    from utils.feature_flags import aperto_ai_giocatori
     from utils.mappa import URL_COPYRIGHT, URL_TESSERE, ZOOM_MASSIMO
 
     zona = zona_corrente()
@@ -42,6 +43,14 @@ def index():
         "vista": vista,
         "raggi": RAGGI_KM,
         "citta_vive": ZonaService.citta_dove_si_gioca(),
+        # «Vuoi organizzare tu?» promette la creazione di una gara: si mostra
+        # solo quando un giocatore può davvero crearla (oggi no, con la #791 sì).
+        "organizzare_aperto": aperto_ai_giocatori(
+            "admin.competition.create_gara_standalone"
+        ),
+        # Chi è qui non è collegato, quindi non ha richieste sue da mostrare:
+        # la sua, se preme, parte al login (`routes.zona.vorrei_una_gara`).
+        "gia_chiesto": False,
     }
     if vista is None:
         contesto["in_corso"] = VicinoATeService.gare_in_corso()

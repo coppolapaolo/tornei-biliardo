@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 18:57+0100\n"
+"POT-Creation-Date: 2026-12-20 19:05+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -164,7 +164,7 @@ msgstr ""
 #: templates/components/_round_navigation.html:26
 #: templates/components/_sfide_in_corso.html:65
 #: templates/components/_tessera_gara.html:38
-#: templates/components/_vicino_a_te.html:108
+#: templates/components/_vicino_a_te.html:118
 #: templates/direttore/_card_partita.html:213
 #: templates/direttore/_menu_turno.html:24 templates/direttore/_partite.html:91
 #: templates/individual_match/dashboard.html:130
@@ -1517,14 +1517,14 @@ msgid "Un giocatore fittizio gioca solo nella sua prova"
 msgstr ""
 
 #: models/competition/inscription_service.py:193
-#: models/competition/showcase_view.py:458 routes/main.py:577
+#: models/competition/showcase_view.py:458 routes/main.py:586
 #: templates/components/_unified_cards.html:81
 #: templates/direttore/_fase_iscrizioni.html:27
 msgid "Iscrizioni non ancora aperte"
 msgstr ""
 
 #: models/competition/inscription_service.py:195
-#: models/competition/showcase_view.py:459 routes/main.py:588
+#: models/competition/showcase_view.py:459 routes/main.py:597
 #: templates/components/_tessera_gara.html:46
 #: templates/components/_tessera_playoff.html:55
 msgid "Iscrizioni chiuse"
@@ -1549,8 +1549,8 @@ msgstr ""
 msgid "Aggiornamento gara"
 msgstr ""
 
-#: models/competition/inscription_service.py:735 models/demand/service.py:414
-#: templates/components/_vicino_a_te.html:97
+#: models/competition/inscription_service.py:735 models/demand/service.py:482
+#: templates/components/_vicino_a_te.html:107
 msgid "Vedi la gara"
 msgstr ""
 
@@ -2083,7 +2083,7 @@ msgid "%(campionato)s · gara %(n)s"
 msgstr ""
 
 #: models/competition/showcase_view.py:449
-#: models/competition/showcase_view.py:650 routes/main.py:607
+#: models/competition/showcase_view.py:650 routes/main.py:616
 #: templates/direttore/_fase_conclusa.html:26
 #: templates/direttore/_fase_conclusa.html:74
 #: templates/player/giudizio_gara.html:16
@@ -2846,50 +2846,50 @@ msgstr ""
 msgid "Vista Pubblica"
 msgstr ""
 
-#: models/demand/service.py:264
+#: models/demand/service.py:317
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara a %(city)s, una zona senza un "
 "direttore di gara. Valuta di reclutarne o promuoverne uno."
 msgstr ""
 
-#: models/demand/service.py:271
+#: models/demand/service.py:324
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara in una zona senza un direttore di"
 " gara. Valuta di reclutarne o promuoverne uno."
 msgstr ""
 
-#: models/demand/service.py:279
+#: models/demand/service.py:332
 msgid "Domanda in una zona senza direttore di gara"
 msgstr ""
 
-#: models/demand/service.py:345
+#: models/demand/service.py:413
 msgid "C'è domanda nella tua zona!"
 msgstr ""
 
-#: models/demand/service.py:347
+#: models/demand/service.py:415
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara vicino a te. Potrebbe essere il "
 "momento di organizzarne una."
 msgstr ""
 
-#: models/demand/service.py:406
+#: models/demand/service.py:474
 msgid "Una gara è stata aperta vicino a te!"
 msgstr ""
 
-#: models/demand/service.py:408
+#: models/demand/service.py:476
 msgid ""
 "La gara che aspettavi nella tua zona è stata pubblicata: dai un'occhiata "
 "e iscriviti."
 msgstr ""
 
-#: models/demand/service.py:445
+#: models/demand/service.py:513
 msgid "La tua richiesta sta per scadere"
 msgstr ""
 
-#: models/demand/service.py:447
+#: models/demand/service.py:515
 msgid ""
 "La tua richiesta di una gara nella tua zona sta per scadere. Confermala "
 "se ti interessa ancora."
@@ -6450,7 +6450,7 @@ msgstr ""
 msgid "Se non eri tu, ignora questa email."
 msgstr ""
 
-#: models/user/attivazione.py:282 routes/auth.py:408
+#: models/user/attivazione.py:282 routes/auth.py:417
 msgid "Link di attivazione non valido o scaduto."
 msgstr ""
 
@@ -6883,47 +6883,47 @@ msgstr ""
 msgid "Vai al profilo per verificare l'email"
 msgstr ""
 
-#: routes/auth.py:214
+#: routes/auth.py:220
 msgid "Username o password errati."
 msgstr ""
 
-#: routes/auth.py:267
+#: routes/auth.py:273
 msgid "Registrazione completata! Controlla la tua email per verificare l'account."
 msgstr ""
 
-#: routes/auth.py:278 templates/onboarding.html:13
+#: routes/auth.py:284 templates/onboarding.html:13
 msgid "Ti diamo il benvenuto!"
 msgstr ""
 
-#: routes/auth.py:279
+#: routes/auth.py:285
 msgid "Registrazione completata con successo."
 msgstr ""
 
-#: routes/auth.py:326
+#: routes/auth.py:335
 msgid "Inserisci l'indirizzo email del tuo account."
 msgstr ""
 
-#: routes/auth.py:332
+#: routes/auth.py:341
 msgid "Se l'email esiste, riceverai un link per resettare la password."
 msgstr ""
 
-#: routes/auth.py:342
+#: routes/auth.py:351
 msgid "Non siamo riusciti a inviare l'email. Riprova fra qualche minuto."
 msgstr ""
 
-#: routes/auth.py:362 routes/auth.py:384
+#: routes/auth.py:371 routes/auth.py:393
 msgid "Token non valido o scaduto."
 msgstr ""
 
-#: routes/auth.py:370 routes/auth.py:416
+#: routes/auth.py:379 routes/auth.py:425
 msgid "Le password non coincidono."
 msgstr ""
 
-#: routes/auth.py:377
+#: routes/auth.py:386
 msgid "Password aggiornata con successo! Ora puoi effettuare il login."
 msgstr ""
 
-#: routes/auth.py:429
+#: routes/auth.py:438
 msgid ""
 "Account attivato! Accedi con il nome utente e la password che hai scelto:"
 " le tue partite ti aspettano."
@@ -7281,94 +7281,94 @@ msgstr ""
 msgid "Corso chiuso. Resta nello storico."
 msgstr ""
 
-#: routes/main.py:397
+#: routes/main.py:406
 msgid "Senza data"
 msgstr ""
 
-#: routes/main.py:529
+#: routes/main.py:538
 #, python-format
 msgid "Iscrizioni dal %(start)s al %(end)s."
 msgstr ""
 
-#: routes/main.py:535
+#: routes/main.py:544
 #, python-format
 msgid "Iscrizioni aperte fino al %(end)s."
 msgstr ""
 
-#: routes/main.py:540
+#: routes/main.py:549
 #, python-format
 msgid "Iscrizioni aperte dal %(start)s."
 msgstr ""
 
-#: routes/main.py:546
+#: routes/main.py:555
 msgid "Sei già iscritto"
 msgstr ""
 
-#: routes/main.py:547
+#: routes/main.py:556
 #, python-format
 msgid "Risulti iscritto a %(gara)s."
 msgstr ""
 
-#: routes/main.py:553
+#: routes/main.py:562
 msgid "Sei in lista d'attesa"
 msgstr ""
 
-#: routes/main.py:555
+#: routes/main.py:564
 #, python-format
 msgid ""
 "Sei in lista d'attesa per %(gara)s, in posizione %(position)s. Se si "
 "libera un posto entri automaticamente."
 msgstr ""
 
-#: routes/main.py:565
+#: routes/main.py:574
 msgid "Puoi iscriverti"
 msgstr ""
 
-#: routes/main.py:567
+#: routes/main.py:576
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono aperte: premi «Iscriviti» per confermare."
 msgstr ""
 
-#: routes/main.py:579
+#: routes/main.py:588
 #, python-format
 msgid "Le iscrizioni a %(gara)s non sono ancora aperte."
 msgstr ""
 
-#: routes/main.py:589
+#: routes/main.py:598
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono chiuse."
 msgstr ""
 
-#: routes/main.py:596
+#: routes/main.py:605
 msgid "Gara già iniziata"
 msgstr ""
 
-#: routes/main.py:598
+#: routes/main.py:607
 #, python-format
 msgid ""
 "%(gara)s è già iniziata: non è più possibile iscriversi, ma puoi seguire "
 "i risultati da questa pagina."
 msgstr ""
 
-#: routes/main.py:609
+#: routes/main.py:618
 #, python-format
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr ""
 
-#: routes/main.py:617 templates/direttore/_fase_conclusa.html:23
+#: routes/main.py:626 templates/direttore/_fase_conclusa.html:23
 msgid "Gara annullata"
 msgstr ""
 
-#: routes/main.py:618
+#: routes/main.py:627
 #, python-format
 msgid "%(gara)s è stata annullata."
 msgstr ""
 
-#: routes/main.py:624
+#: routes/main.py:633
 msgid "Iscrizione non riuscita"
 msgstr ""
 
-#: routes/main.py:626
+#: routes/main.py:635
 #, python-format
 msgid ""
 "Non è stato possibile iscriverti a %(gara)s. Riprova dal pulsante "
@@ -7432,8 +7432,18 @@ msgstr ""
 msgid "Scegli prima una città."
 msgstr ""
 
-#: routes/zona.py:122
+#: routes/zona.py:122 routes/zona.py:190
 msgid "Questa città non è nell'elenco."
+msgstr ""
+
+#: routes/zona.py:195
+msgid ""
+"Richiesta registrata: a sei richieste nella zona avvisiamo i direttori di"
+" gara, e ti scriviamo quando apre una gara vicino."
+msgstr ""
+
+#: routes/zona.py:201
+msgid "La tua richiesta per questa città c'è già."
 msgstr ""
 
 #: routes/admin/campionato.py:120 routes/admin/campionato.py:433
@@ -9655,7 +9665,7 @@ msgid "Città:"
 msgstr ""
 
 #: templates/admin/venue_manager_requests.html:14 templates/base.html:536
-#: templates/components/_vicino_a_te.html:140 templates/vicino_a_te.html:194
+#: templates/components/_vicino_a_te.html:150 templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr ""
 
@@ -10595,7 +10605,7 @@ msgstr ""
 #: templates/admin/gara_challenge_classification.html:136
 #: templates/components/_dove_giochi.html:99
 #: templates/components/_tessera_gara.html:185 templates/vicino_a_te.html:64
-#: templates/vicino_a_te.html:194
+#: templates/vicino_a_te.html:198
 msgid "giocatori"
 msgstr ""
 
@@ -10603,13 +10613,13 @@ msgstr ""
 msgid "In corso adesso"
 msgstr ""
 
-#: templates/components/_vicino_a_te.html:129 templates/vicino_a_te.html:96
+#: templates/components/_vicino_a_te.html:139 templates/vicino_a_te.html:96
 #, python-format
 msgid "turno %(n)s di %(tot)s"
 msgstr ""
 
 #: templates/components/_gara_header.html:74
-#: templates/components/_vicino_a_te.html:129 templates/vicino_a_te.html:96
+#: templates/components/_vicino_a_te.html:139 templates/vicino_a_te.html:96
 #, python-format
 msgid "turno %(n)s"
 msgstr ""
@@ -10630,7 +10640,6 @@ msgid "nessuna sala entro %(km)s km"
 msgstr ""
 
 #: templates/vicino_a_te.html:150
-#, python-format
 msgid "si gioca"
 msgstr ""
 
@@ -10656,46 +10665,45 @@ msgstr ""
 msgid "Segnalacela e la mettiamo sulla mappa"
 msgstr ""
 
-#: templates/vicino_a_te.html:172
+#: templates/vicino_a_te.html:175
 msgid "Vuoi organizzare tu?"
 msgstr ""
 
-#: templates/components/_unified_cards.html:196 templates/vicino_a_te.html:172
+#: templates/components/_unified_cards.html:196 templates/vicino_a_te.html:175
 msgid "Crea una gara"
 msgstr ""
 
-#: templates/vicino_a_te.html:175
+#: templates/vicino_a_te.html:179
 msgid "Intanto"
 msgstr ""
 
-#: templates/vicino_a_te.html:177
-#, python-format
+#: templates/vicino_a_te.html:181
 msgid "Segna una partita"
 msgstr ""
 
-#: templates/vicino_a_te.html:177
+#: templates/vicino_a_te.html:181
 msgid "Con chi vuoi, in qualsiasi sala"
 msgstr ""
 
-#: templates/vicino_a_te.html:178
+#: templates/vicino_a_te.html:182
 msgid "Allenati"
 msgstr ""
 
-#: templates/vicino_a_te.html:178
+#: templates/vicino_a_te.html:182
 msgid "Esercizi con il punteggio"
 msgstr ""
 
 #: templates/components/_tessera_campionato.html:88
-#: templates/vicino_a_te.html:185
+#: templates/vicino_a_te.html:189
 msgid "Prossime gare"
 msgstr ""
 
 #: templates/components/_player_dashboard_content.html:19
-#: templates/components/_sfide_in_corso.html:23 templates/vicino_a_te.html:185
+#: templates/components/_sfide_in_corso.html:23 templates/vicino_a_te.html:189
 msgid "Vedi tutte"
 msgstr ""
 
-#: templates/vicino_a_te.html:204
+#: templates/vicino_a_te.html:208
 msgid "Più lontano"
 msgstr ""
 
@@ -11245,7 +11253,7 @@ msgstr ""
 #: templates/components/_history_gare_tab.html:50
 #: templates/components/_player_statistics.html:57
 #: templates/components/_storico_seg.html:4
-#: templates/components/_vicino_a_te.html:142 templates/player/history.html:25
+#: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
 #: templates/public/campionato_detail.html:51
 #: templates/public/campionatos_list.html:67
 #: templates/public/garas_list.html:52
@@ -14460,7 +14468,7 @@ msgstr ""
 #: templates/challenge/_challenge_detail.html:71
 #: templates/components/_gara_matches.html:68
 #: templates/components/_gara_matches.html:102
-#: templates/components/_vicino_a_te.html:141
+#: templates/components/_vicino_a_te.html:151
 #: templates/public/campionato_detail.html:86
 #: templates/public/vetrina_campionato.html:143
 msgid "Giocatori"
@@ -18440,7 +18448,7 @@ msgstr ""
 #: templates/components/_tessera_gara.html:382
 #: templates/components/_unified_cards.html:143
 #: templates/components/_vicino_a_te.html:59
-#: templates/components/_vicino_a_te.html:97
+#: templates/components/_vicino_a_te.html:107
 #: templates/public/vetrina_gara.html:166
 msgid "Iscriviti"
 msgstr ""
@@ -21877,38 +21885,42 @@ msgid "Giochi qui?"
 msgstr ""
 
 #: templates/components/_vicino_a_te.html:55
-#: templates/components/_vicino_a_te.html:94
+#: templates/components/_vicino_a_te.html:104
 #, python-format
 msgid "%(num)s posto libero"
 msgid_plural "%(num)s posti liberi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_vicino_a_te.html:74
+#: templates/components/_vicino_a_te.html:76
 msgid "A sei richieste avvisiamo i direttori di gara della zona"
 msgstr ""
 
-#: templates/components/_vicino_a_te.html:75
+#: templates/components/_vicino_a_te.html:78
+msgid "La tua richiesta c'è"
+msgstr ""
+
+#: templates/components/_vicino_a_te.html:83
 msgid "Vorrei una gara qui"
 msgstr ""
 
-#: templates/components/_vicino_a_te.html:93
+#: templates/components/_vicino_a_te.html:103
 #, python-format
 msgid "%(num)s iscritto"
 msgid_plural "%(num)s iscritti"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_vicino_a_te.html:118
+#: templates/components/_vicino_a_te.html:128
 #, python-format
 msgid "%(a)s a %(b)s"
 msgstr ""
 
-#: templates/components/_vicino_a_te.html:132
+#: templates/components/_vicino_a_te.html:142
 msgid "Guarda la gara"
 msgstr ""
 
-#: templates/components/_vicino_a_te.html:149
+#: templates/components/_vicino_a_te.html:159
 #, python-format
 msgid "Mappa di %(citta)s: %(n)s sale entro %(km)s km"
 msgstr ""

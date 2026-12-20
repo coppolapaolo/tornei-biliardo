@@ -48,7 +48,16 @@ blocks:
       - "**Una gara in corso**: la partita più combattuta in quel momento, con il punteggio, e il pulsante **Guarda la gara**."
       - "**Una gara in programma**: la prossima, con data, sala, posti liberi e il pulsante **Iscriviti**."
       - "**Sale ma nessuna gara**: il riquadro **Manca una gara**, con il pulsante **Vorrei una gara qui**."
-      - "**Niente nel raggio**: il riquadro **Porta una gara**, i modi per segnalare una sala o organizzare tu, e sotto **Più lontano** la sala e la gara più vicine fuori dal raggio."
+      - "**Niente nel raggio**: il riquadro **Porta una gara**, il modo per segnalarci una sala, e sotto **Più lontano** la sala e la gara più vicine fuori dal raggio."
+
+  - type: text
+    text: >-
+      **Vorrei una gara qui** registra la tua richiesta per quella città: serve
+      un account, e se non sei entrato l'app ti chiede prima l'accesso e poi
+      la registra da sola. Ogni persona conta una volta. Il numero accanto,
+      per esempio **2 / 6**, dice quante richieste ci sono nella zona: a sei
+      avvisiamo i direttori di gara della zona, e quando apre una gara vicino
+      ti arriva una notifica.
 
   - type: text
     text: >-

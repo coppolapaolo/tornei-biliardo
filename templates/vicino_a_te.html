@@ -162,14 +162,18 @@
       <div class="c7-vicino__o{{ o_scuro }}">
         {% if caso_4 %}{{ v.blocco_diretta(vista.diretta) }}
         {% elif caso_3 %}{{ v.blocco_gara(vista.prossima) }}
-        {% elif caso_2 %}{{ v.blocco_richiesta(vista, _("Manca una gara a %(citta)s", citta=vista.zona.nome)) }}
-        {% else %}{{ v.blocco_richiesta(vista, _("Porta una gara a %(citta)s", citta=vista.zona.nome)) }}{% endif %}
+        {% elif caso_2 %}{{ v.blocco_richiesta(vista, _("Manca una gara a %(citta)s", citta=vista.zona.nome), gia_chiesto=gia_chiesto) }}
+        {% else %}{{ v.blocco_richiesta(vista, _("Porta una gara a %(citta)s", citta=vista.zona.nome), gia_chiesto=gia_chiesto) }}{% endif %}
       </div>
 
       {% if caso_1 %}
       <div class="c7-vicino__o3 c7-rows">
         {{ v.riga_azione(_("Conosci una sala?"), _("Segnalacela e la mettiamo sulla mappa"), url_for('auth.register', next=url_for('feedback.nuova_segnalazione'))) }}
+        {#- Solo quando un giocatore può davvero creare una gara: oggi la
+            creazione è dei direttori, e la #791 la apre a tutti. -#}
+        {% if organizzare_aperto %}
         {{ v.riga_azione(_("Vuoi organizzare tu?"), _("Crea una gara"), url_for('auth.register', next=url_for('admin.competition.create_gara_standalone'))) }}
+        {% endif %}
       </div>
       <section class="c7-vicino__o4">
         {{ v.sezione(_("Intanto")) }}

@@ -86,14 +86,29 @@ del telefono trova la città (ADR-088) e la mappa si centra sulla città.
 
 ### 5. Quando nella zona manca qualcosa
 
-* **«Vorrei una gara qui»** porta alla registrazione e torna alla home: il
-  segnale-domanda (ADR-036) oggi lo crea solo un direttore, e aprirlo ai
-  giocatori è una decisione da prendere a parte. Il conto N/6 è quello dei
-  segnali attivi nel raggio della zona; la nota dice «A sei richieste
-  avvisiamo i direttori di gara della zona», perché il codice avvisa i
-  direttori e non le sale.
+* **«Vorrei una gara qui»** è una richiesta vera, il segnale-domanda
+  dell'ADR-036 per la **città** della zona (`DemandSignal.citta_id`, con le
+  coordinate della città e mai di chi chiede). Chi è collegato la registra con
+  un POST col token (`zona.vorrei_una_gara`); chi non lo è viene mandato ad
+  accedere, e la richiesta parte al login dall'intenzione tenuta in sessione
+  per un'ora — come il riscatto dell'ADR-086, mai da un GET. Una persona conta
+  **una volta sola per città**, e lo dice lo schema: indice unico
+  `(user_id, citta_id)` (migration `20261220_demand_signal_citta`), così lo
+  vede anche l'unione di due account. Ripetere il gesto non fa salire il conto
+  né partire avvisi; una richiesta scaduta o consumata si riaccende.
+* Il conto N/6 è quello delle richieste attive nel raggio della zona. Alla
+  soglia parte l'avviso ai direttori di gara la cui zona contiene la città,
+  con il cooldown di sette giorni dell'ADR-036, nella lingua di chi riceve
+  (ADR-062); se nessun direttore la copre, l'avviso va agli amministratori.
+  La zona di un direttore ora parte dalla sua città dell'elenco (ADR-088) e
+  solo in mancanza dal centroide delle sale: prima un direttore di una città
+  senza sale geolocalizzate non copriva nessuna zona.
 * **«Conosci una sala?»** porta alla segnalazione, perché creare una sala è
-  dell'amministratore; **«Vuoi organizzare tu?»** porta a creare una gara.
+  dell'amministratore. **«Vuoi organizzare tu?»** porta a creare una gara e
+  compare solo quando un giocatore può davvero crearla:
+  `feature_flags.aperto_ai_giocatori` legge la matrice (ADR-028) e il
+  decoratore della vista, e oggi risponde di no. Comparirà da solo quando la
+  creazione si aprirà ai giocatori.
 * **«Più lontano»**: la sala e la gara più vicine fuori dal raggio, entro
   200 km.
 

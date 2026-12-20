@@ -64,7 +64,9 @@
 {#- Il blocco scuro dei casi 1 e 2: la richiesta «Vorrei una gara qui» col
     conto verso la soglia del segnale-domanda (ADR-036). Chi non è entrato
     passa dalla registrazione: la richiesta è di un giocatore. -#}
-{% macro blocco_richiesta(vista, titolo) %}
+{#- `gia_chiesto`: chi guarda ha già una richiesta attiva per questa città.
+    Oggi chi è collegato non vede la home pubblica, ma il blocco lo sa dire. -#}
+{% macro blocco_richiesta(vista, titolo, gia_chiesto=False) %}
 <section class="c7-card c7-card--accent c7-vicino__scuro" aria-labelledby="vicinoRichiesta">
   <div class="c7-vicino__scuro-testa">
     <h2 class="c7-vicino__scuro-titolo" id="vicinoRichiesta">{{ titolo }}</h2>
@@ -72,7 +74,15 @@
   </div>
   {{ barrette(vista.richieste, vista.soglia_richieste) }}
   <p class="c7-vicino__scuro-nota">{{ _("A sei richieste avvisiamo i direttori di gara della zona") }}</p>
-  <a class="btn btn-primary c7-vicino__scuro-cta" href="{{ url_for('auth.register', next=url_for('main.index')) }}">{{ _("Vorrei una gara qui") }}</a>
+  {% if gia_chiesto %}
+  <p class="c7-vicino__scuro-cta c7-vicino__chiesto"><i class="fas fa-check" aria-hidden="true"></i> {{ _("La tua richiesta c'è") }}</p>
+  {% else %}
+  <form method="post" action="{{ url_for('zona.vorrei_una_gara') }}" class="c7-vicino__form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="citta_id" value="{{ vista.zona.citta_id }}">
+    <button type="submit" class="btn btn-primary c7-vicino__scuro-cta">{{ _("Vorrei una gara qui") }}</button>
+  </form>
+  {% endif %}
 </section>
 {% endmacro %}
 

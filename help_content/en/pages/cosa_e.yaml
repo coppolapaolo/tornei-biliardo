@@ -48,7 +48,16 @@ blocks:
       - "**A competition in progress**: the closest match at that moment, with the score, and the **Watch the tournament** button."
       - "**An upcoming competition**: the next one, with date, venue, spots left and the **Register** button."
       - "**Venues but no competition**: the **needs a tournament** panel, with the **I want a tournament here** button."
-      - "**Nothing within the radius**: the **Bring a tournament** panel, ways to report a venue or organise one yourself, and under **Further away** the nearest venue and competition outside the radius."
+      - "**Nothing within the radius**: the **Bring a tournament** panel, a way to tell us about a venue, and under **Further away** the nearest venue and competition outside the radius."
+
+  - type: text
+    text: >-
+      **I want a tournament here** records your request for that town: it
+      needs an account, and if you are not signed in the app asks you to sign
+      in first and then records it by itself. Each person counts once. The
+      number next to it, for example **2 / 6**, is how many requests there are
+      in the area: at six we notify the tournament directors in the area, and
+      when a competition opens nearby you get a notification.
 
   - type: text
     text: >-

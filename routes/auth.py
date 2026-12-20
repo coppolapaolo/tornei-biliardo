@@ -205,6 +205,12 @@ def login():
             # richiesta parte adesso, senza un secondo clic, e porta a lei.
             from routes.riscatto import consuma_riscatto_in_sospeso
 
+            # Chi ha premuto «Vorrei una gara qui» prima di entrare (ADR-092):
+            # la richiesta si registra adesso, come il riscatto.
+            from routes.zona import consuma_gara_qui_in_sospeso
+
+            consuma_gara_qui_in_sospeso(user)
+
             dopo_il_riscatto = consuma_riscatto_in_sospeso(user)
             if dopo_il_riscatto is not None:
                 return dopo_il_riscatto
@@ -299,6 +305,9 @@ def logout():
     from routes.riscatto import dimentica_riscatto_in_sospeso
 
     dimentica_riscatto_in_sospeso()
+    from routes.zona import dimentica_gara_qui_in_sospeso
+
+    dimentica_gara_qui_in_sospeso()
     return redirect(url_for("main.index"))
 
 

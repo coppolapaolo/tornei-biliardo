@@ -5522,6 +5522,11 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-vicino__barre span.is-piena { background: var(--c7-accent-bright); }
 .c7-vicino__scuro-nota { margin: 9px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
 .c7-vicino__scuro-cta { margin-top: 18px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; }
+/* Chi ha già chiesto la gara: al posto del pulsante, la conferma. */
+.c7-vicino__chiesto {
+  margin-bottom: 0; min-height: var(--c7-btn-h); border-radius: var(--c7-r-field);
+  background: rgba(242, 248, 247, .14); color: var(--c7-accent-ink);
+}
 .c7-vicino__scuro-riga { display: flex; align-items: center; gap: 8px; }
 .c7-vicino__chip {
   min-height: 30px; padding: 4px 12px; border-radius: var(--c7-r-pill);

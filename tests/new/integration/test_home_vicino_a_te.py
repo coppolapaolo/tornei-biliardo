@@ -181,8 +181,8 @@ def test_caso_vuoto(app, citta):
     assert "Porta una gara a Borgoprova" in html
     assert "nessuna sala entro 30 km" in html
     assert "Conosci una sala?" in html
-    # «Vorrei una gara qui» porta alla registrazione e poi torna qui.
-    assert '/auth/register?next=/"' in html
+    # «Vorrei una gara qui» è una richiesta vera: test_vorrei_una_gara.py.
+    assert 'action="/zona/vorrei-una-gara"' in html
 
 
 @pytest.mark.integration

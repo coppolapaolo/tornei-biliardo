@@ -37,6 +37,14 @@ class DemandSignal(BaseModel):
     longitude = db.Column(db.Float, nullable=False)
     # Etichetta città opzionale (per il raggruppamento/lettura).
     city = db.Column(db.String(100), nullable=True)
+    # La città dell'elenco per cui si chiede la gara («Vorrei una gara qui»
+    # sulla home pubblica, ADR-092). Vuota per le richieste nate dal GPS o dal
+    # nome scritto a mano, che restano come prima.
+    citta_id = db.Column(
+        db.Integer,
+        db.ForeignKey("citta.id", ondelete="SET NULL"),
+        nullable=True,
+    )
 
     status = db.Column(
         db.String(20), nullable=False, default=DemandSignalStatus.ACTIVE, index=True
@@ -53,8 +61,14 @@ class DemandSignal(BaseModel):
 
     user = db.relationship("User", foreign_keys=[user_id])
 
-    # Pre-filtro bounding-box delle query di prossimità.
-    __table_args__ = (db.Index("ix_demand_signal_lat_lng", "latitude", "longitude"),)
+    # Pre-filtro bounding-box delle query di prossimità. Una persona chiede
+    # una gara per una città una volta sola: lo dice lo schema, così lo vede
+    # anche l'unione di due account (`UserMergeService._is_constrained`). Le
+    # righe senza città non si toccano: per SQLite due NULL sono diversi.
+    __table_args__ = (
+        db.Index("ix_demand_signal_lat_lng", "latitude", "longitude"),
+        db.Index("uq_demand_signal_user_citta", "user_id", "citta_id", unique=True),
+    )
 
     def is_active(self) -> bool:
         """Attivo e non scaduto."""
