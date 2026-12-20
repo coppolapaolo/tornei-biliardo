@@ -96,6 +96,14 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # discovery di prossimità quando il GPS del browser non è disponibile
     # (ADR-034). Opt-in; mai coordinate precise dell'utente.
     home_city = db.Column(db.String(100), nullable=True)
+    # La stessa città, scelta dall'elenco offline (ADR-088): c'è quando la
+    # città è stata presa dalla ricerca o dalla posizione del telefono. Chi
+    # l'aveva scritta a mano prima ha solo `home_city`, e la zona la ritrova
+    # per nome (`ZonaService.zona_di`). `home_city` resta il nome mostrato.
+    home_city_id = db.Column(db.Integer, db.ForeignKey("citta.id"), nullable=True)
+    # Il raggio della zona, in km: 30, 50 o 100 (ADR-088). NULL = 30, il
+    # valore di partenza.
+    home_radius_km = db.Column(db.Integer, nullable=True)
 
     # Squadra dichiarata dal giocatore: **testo libero**, non una FK. Serve
     # solo a precompilare l'iscrizione alle gare che hanno attivato le
@@ -464,6 +472,11 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         # che questa applicazione conservi.
         self.first_name = None
         self.last_name = None
+        # E con lei la città dove dice di giocare (ADR-088): è un dato che
+        # restringe chi era, e non serve più a nessuno.
+        self.home_city = None
+        self.home_city_id = None
+        self.home_radius_km = None
         # opzionale: invalidare la password
         self.password_hash = "!deleted!"
 

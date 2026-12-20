@@ -120,6 +120,13 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "dashboard.dashboard": {"player", "director"},
     # Onboarding obbligatorio (ADR-035): reachable by ogni utente loggato.
     "onboarding.onboarding": {"player", "director"},
+    # Zona e posizione (ADR-088): la ricerca delle città, la città più vicina
+    # alla posizione e la scelta della zona servono alla home pubblica «vicino
+    # a te» prima di qualunque accesso, e al campo città dell'onboarding e del
+    # profilo. "anonimo" non è opzionale.
+    "zona.cerca_citta": {"anonimo", "player", "director"},
+    "zona.citta_vicina": {"anonimo", "player", "director"},
+    "zona.scegli_zona": {"anonimo", "player", "director"},
     # Segnale-domanda → director (ADR-036): maturity-gated, admin/director-only
     # in prod nel beta; promozione ai player col maturity-gate quando validato.
     "demand.create_signal": {"director"},

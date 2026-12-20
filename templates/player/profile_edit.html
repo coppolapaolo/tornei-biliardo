@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_dove_giochi.html" import campo_citta, foglio_dove_giochi %}
 {% block title %}{{ _("Modifica Informazioni Personali") }} - {{ user.username }}{% endblock %}
 
 {% block content %}
@@ -56,10 +57,11 @@
             <label class="form-label" for="phone">{{ _("Telefono") }}</label>
             <input id="phone" name="phone" type="text" class="form-control" value="{{ user.phone or '' }}">
           </div>
+          {# La città dall'elenco offline (ADR-088). Chi l'aveva scritta a
+             mano la ritrova com'era, con l'invito a sceglierla dall'elenco. #}
           <div class="mb-3">
-            <label class="form-label" for="home_city">{{ _("Città") }}</label>
-            <input id="home_city" name="home_city" type="text" class="form-control" value="{{ user.home_city or '' }}">
-            <div class="form-text text-muted">{{ _("Usata per trovare sale e proposte vicino a te quando il GPS non è disponibile.") }}</div>
+            {{ campo_citta(citta_nome, citta_id, etichetta=_("Città"),
+                           aiuto=_("Serve a trovare sale e gare vicino a te.")) }}
           </div>
           {# Squadra: testo libero e solo tuo — né il direttore di gara né
              l'amministratore lo toccano (US-1). Da solo non produce alcun
@@ -86,4 +88,9 @@
     </div>
   </div>
 </div>
+{{ foglio_dove_giochi(citta_vive, modo="campo") }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

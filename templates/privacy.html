@@ -32,6 +32,10 @@
             <p class="text-muted">
                 {{ _('Il sito usa cookie tecnici necessari al funzionamento: mantenimento della sessione di login, protezione dei moduli contro gli invii fraudolenti (CSRF) e memorizzazione della lingua scelta. Questi cookie non richiedono consenso perché senza di essi il sito non può funzionare.') }}
             </p>
+            {# La zona di chi non ha un account (ADR-088). #}
+            <p class="text-muted">
+                {{ _('Se scegli la tua zona senza avere un account, la ricordiamo in un cookie per un anno: contiene solo la città scelta e il raggio. Se usi «Usa la mia posizione», la posizione del telefono serve solo a trovare la città più vicina e non viene salvata né nel cookie né sul server.') }}
+            </p>
         </section>
 
         {% if config.GA_MEASUREMENT_ID %}

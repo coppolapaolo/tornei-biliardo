@@ -11,6 +11,7 @@ def register_blueprints(app):
     from .i18n import i18n_bp
     from .onboarding import onboarding_bp
     from .demand import demand_bp
+    from .zona import zona_bp
     from .help import help_bp
     from .role_grant import role_grant_bp
     from .feedback import feedback_bp
@@ -41,6 +42,8 @@ def register_blueprints(app):
     app.register_blueprint(i18n_bp)
     app.register_blueprint(onboarding_bp)
     app.register_blueprint(demand_bp, url_prefix="/demand")
+    # Zona e posizione (ADR-088): aperta anche a chi non è registrato.
+    app.register_blueprint(zona_bp, url_prefix="/zona")
     # Il prefisso /aiuto lo dichiara il blueprint stesso.
     app.register_blueprint(help_bp)
     # Ruoli concedibili (ADR-041): prefix /roles, non /admin — le richieste

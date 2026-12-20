@@ -85,7 +85,8 @@ blocks:
     text: >-
       On first login the app asks a few short questions — what you are
       interested in, which town you play in, your name. They are all optional and only
-      serve to show you nearby competitions first. You can change your answers
+      serve to show you nearby competitions first. You pick the town from a
+      list: type the first letters, or tap «Use my location». You can change your answers
       at any time from your profile.
 
   - type: shot

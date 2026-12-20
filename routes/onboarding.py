@@ -49,6 +49,7 @@ def onboarding():
             interests=interests,
             first_name=request.form.get("first_name", ""),
             last_name=request.form.get("last_name", ""),
+            home_city_id=request.form.get("home_city_id", type=int),
         )
 
         flash(_("Tutto pronto! Buon divertimento."), "success")
@@ -64,8 +65,29 @@ def onboarding():
     active_venues = (
         BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
     )
+    # La città: quella del profilo, oppure — solo se il profilo non ne ha —
+    # quella scelta prima di registrarsi sulla home pubblica (cookie della
+    # zona, ADR-088), come proposta. Il campo del profilo passa da
+    # `citta_dal_modulo`, che collega un nome scritto a mano solo se indica un
+    # comune solo: la zona lo risolverebbe al più popoloso degli omonimi, e
+    # salvando senza toccare il campo il profilo finirebbe su un comune mai
+    # scelto.
+    from routes.zona import zona_corrente
+    from models.location.zona import ZonaService
+
+    if current_user.home_city or current_user.home_city_id:
+        citta_nome, citta_id = ZonaService.citta_dal_modulo(
+            current_user.home_city, current_user.home_city_id
+        )
+    else:
+        zona = zona_corrente()
+        citta_nome = zona.nome if zona else ""
+        citta_id = zona.citta_id if zona else None
     return render_template(
         "onboarding.html",
         active_venues=active_venues,
         valid_interests=VALID_INTERESTS,
+        citta_nome=citta_nome or "",
+        citta_id=citta_id,
+        citta_vive=ZonaService.citta_dove_si_gioca(),
     )

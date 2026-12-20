@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_dove_giochi.html" import campo_citta, foglio_dove_giochi %}
 
 {% block title %}{{ _("Benvenuto!") }} - {{ config.APP_NAME }}{% endblock %}
 
@@ -26,15 +27,11 @@
             {{ _("Dove vuoi giocare?") }}
           </h5>
 
+          {# La città si sceglie dall'elenco offline (ADR-088): ricerca o
+             posizione del telefono, nel foglio «Dove giochi?» in fondo. #}
           <div class="mb-3">
-            <label class="form-label" for="home_city">{{ _("La tua città") }}</label>
-            <input id="home_city" name="home_city" type="text"
-                   class="form-control"
-                   value="{{ current_user.home_city or '' }}"
-                   placeholder="{{ _('Es. Napoli') }}">
-            <div class="form-text text-muted">
-              {{ _("Usata per trovare sale e proposte vicino a te quando il GPS non è disponibile.") }}
-            </div>
+            {{ campo_citta(citta_nome, citta_id,
+                           aiuto=_("Serve a trovare sale e gare vicino a te. Puoi cambiarla dal tuo profilo.")) }}
           </div>
 
           {% if active_venues %}
@@ -113,4 +110,9 @@
     </div>
   </div>
 </div>
+{{ foglio_dove_giochi(citta_vive, modo="campo") }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

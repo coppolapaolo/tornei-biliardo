@@ -30,7 +30,13 @@ blocks:
       - name: "Email"
         text: "Serve per il recupero della password e per le notifiche. Modificabile, con una nuova verifica."
       - name: "Città"
-        text: "Facoltativa: serve solo a mostrarti per prime le gare vicine. Mai la posizione precisa."
+        text: >-
+          Facoltativa: serve solo a mostrarti per prime le gare vicine. Tocca il
+          campo e scegli la città dall'elenco: scrivi le prime lettere, oppure
+          tocca «Usa la mia posizione» e l'app trova la città più vicina. La
+          posizione precisa non viene mai salvata. Se avevi scritto la città a
+          mano, l'app te lo dice: sceglila dall'elenco per trovare sale e gare
+          vicine.
       - name: "Squadra"
         text: >-
           Testo libero, lo scrivi tu. Serve agli organizzatori quando una gara

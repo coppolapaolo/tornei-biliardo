@@ -86,7 +86,8 @@ blocks:
     text: >-
       Al primo accesso l'app fa qualche domanda breve — che cosa ti interessa
       fare, in che città giochi, come ti chiami. Sono tutte facoltative e servono solo a
-      mostrarti per prime le gare vicine a te. Puoi cambiare le risposte in
+      mostrarti per prime le gare vicine a te. La città si sceglie da un
+      elenco: scrivi le prime lettere, oppure tocca «Usa la mia posizione». Puoi cambiare le risposte in
       qualsiasi momento dal profilo.
 
   - type: shot
