@@ -150,6 +150,18 @@ def _partite_recenti(voci: list, quante: int = PARTITE_RECENTI) -> list:
     ]
 
 
+def _conto_organizzatore(user_id: int):
+    """Gare dirette, non disputate e voto di chi organizza (ADR-091).
+
+    Non dipende dalle impostazioni di privacy: è la reputazione di chi
+    organizza gare aperte a tutti, e ai giocatori serve proprio per decidere
+    se iscriversi. La sezione compare solo a chi ha organizzato qualcosa.
+    """
+    from models.giudizio.service import conto_di_chi_organizza
+
+    return conto_di_chi_organizza(user_id)
+
+
 @player_bp.route("/profile")
 @login_required
 @player_only
@@ -254,6 +266,7 @@ def profile():
         privacy=privacy,
         is_admin=current_user.is_admin,
         is_own_profile=True,
+        conto_organizzatore=_conto_organizzatore(current_user.id),
     )
 
 
@@ -413,6 +426,7 @@ def view_profile(user_id):
         privacy=privacy,
         is_admin=is_admin,
         is_own_profile=is_own_profile,
+        conto_organizzatore=_conto_organizzatore(user.id),
     )
 
 

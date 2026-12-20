@@ -4929,3 +4929,133 @@ class TestPrimoDegliEsclusiDiUnaFascia:
         assert secondo is not None and secondo.user_id == giocatori[9].id
         # «…oppure sono finiti i giocatori»: chi sta sopra la fascia non entra.
         assert terzo is None
+
+
+# ══ Il giudizio dopo la gara (ADR-091) ═══════════════════════════════════
+
+
+@pytest.mark.unit
+class TestGiudizioDopoLaGara:
+    """`SPECIFICHE.md`, «Il giudizio dopo la gara» (righe 197–209)."""
+
+    @staticmethod
+    def _gara_giocata(db_session, organizzatore, coppie):
+        from models.base import utc_now
+
+        gara = Gara(
+            name=f"Giudizio {uuid.uuid4().hex[:6]}",
+            number=1,
+            date=date(2026, 12, 1),
+            discipline=Discipline.NINE_BALL.value,
+            distance=5,
+            status=GaraStatus.COMPLETED.value,
+            completed_at=utc_now(),
+            director_id=organizzatore.id,
+            matchmaking_strategy="amalfi",
+        )
+        db_session.add(gara)
+        db_session.flush()
+        for a, b in coppie:
+            db_session.add(
+                Match(
+                    gara_id=gara.id,
+                    round_number=1,
+                    player1_id=a.id,
+                    player2_id=b.id,
+                    player1_score=5,
+                    player2_score=1,
+                    status=MatchStatus.CLOSED_UNILATERALLY.value,
+                )
+            )
+        db_session.commit()
+        return gara
+
+    def test_il_voto_va_da_1_a_5(self, db_session):
+        """`SPECIFICHE.md` riga 201.
+
+        > un **voto da 1 a 5**, disegnato a cinque bilie
+        """
+        from models.exceptions import ValidationError
+        from models.giudizio.service import GiudizioService
+
+        org, a, b = _utente(db_session), _utente(db_session), _utente(db_session)
+        gara = self._gara_giocata(db_session, org, [(a, b)])
+        for fuori in (0, 6):
+            with pytest.raises(ValidationError):
+                GiudizioService.giudica(gara.id, a.id, fuori)
+        assert GiudizioService.giudica(gara.id, a.id, 1).voto == 1
+        assert GiudizioService.giudica(gara.id, b.id, 5).voto == 5
+
+    def test_il_voto_di_chi_organizza_si_vede_da_5_giudizi(self, db_session):
+        """`SPECIFICHE.md` riga 206.
+
+        > Il **voto di chi organizza** è la media dei voti delle gare di cui è
+        > titolare […] e si mostra solo da **5 giudizi** in su: prima si legge
+        > quanti ne mancano.
+        """
+        from models.giudizio.service import GiudizioService, voto_di_chi_organizza
+
+        org = _utente(db_session)
+        g = [_utente(db_session) for _ in range(6)]
+        gara = self._gara_giocata(db_session, org, [(g[0], g[1]), (g[2], g[3])])
+        altra = self._gara_giocata(db_session, org, [(g[4], g[5])])
+        for u, voto in zip(g[:4], (5, 4, 3, 2)):
+            GiudizioService.giudica(gara.id, u.id, voto)
+        quattro = voto_di_chi_organizza(org.id)
+        assert not quattro.mostrabile and quattro.mancano == 1
+
+        GiudizioService.giudica(altra.id, g[4].id, 1)
+        cinque = voto_di_chi_organizza(org.id)
+        assert cinque.mostrabile and cinque.mancano == 0
+        assert cinque.media == pytest.approx(3.0)
+
+    def test_la_contesa_scatta_alla_seconda_segnalazione(self, db_session):
+        """`SPECIFICHE.md` riga 207.
+
+        > Quando almeno **2** giocatori dicono che la gara non si è giocata, la
+        > gara è **contesa** e l'amministratore riceve una notifica
+        """
+        from models.giudizio.service import GiudizioService
+        from models.notification.models import Notification, NotificationType
+
+        admin = _utente(db_session)
+        admin.role = UserRole.ADMIN.value
+        org, a, b = _utente(db_session), _utente(db_session), _utente(db_session)
+        gara = self._gara_giocata(db_session, org, [(a, b)])
+
+        def notifiche() -> int:
+            return Notification.query.filter_by(
+                user_id=admin.id, notification_type=NotificationType.GARA_CONTESTATA
+            ).count()
+
+        GiudizioService.segnala_non_giocata(gara.id, a.id)
+        assert notifiche() == 0
+        GiudizioService.segnala_non_giocata(gara.id, b.id)
+        assert notifiche() == 1
+
+    def test_non_disputata_dopo_24_ore(self, db_session):
+        """`SPECIFICHE.md` riga 208.
+
+        > le gare **non disputate** — mai avviate (né annullate) con la data
+        > passata da più di **24 ore**
+        """
+        from datetime import datetime, time, timedelta
+
+        from models.giudizio.service import gara_non_disputata
+
+        org = _utente(db_session)
+        gara = Gara(
+            name="Mai avviata",
+            number=1,
+            date=date(2026, 12, 10),
+            time=time(21, 0),
+            discipline=Discipline.NINE_BALL.value,
+            distance=5,
+            status=GaraStatus.INSCRIPTION.value,
+            director_id=org.id,
+        )
+        db_session.add(gara)
+        db_session.flush()
+        inizio = datetime(2026, 12, 10, 21, 0)
+        assert not gara_non_disputata(gara, inizio + timedelta(hours=24))
+        assert gara_non_disputata(gara, inizio + timedelta(hours=24, minutes=1))

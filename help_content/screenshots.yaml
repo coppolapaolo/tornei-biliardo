@@ -96,7 +96,9 @@ shots:
     caption: "Una gara in corso vista da un giocatore: le partite del turno, con i risultati già registrati."
 
   - id: gara-classifica
-    route: /admin/gara/1
+    # `giudizio=dopo`: Marco ha giocato la gara 1, conclusa, e senza il
+    # parametro verrebbe portato alla pagina del giudizio (ADR-091).
+    route: /admin/gara/1?giudizio=dopo
     as: Marco Rossi
     click: ['[data-c7-tab-btn="classifica"]']
     caption: "La classifica di una gara conclusa, ordinata per vittorie e differenza rack."

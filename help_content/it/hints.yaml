@@ -46,6 +46,22 @@ hints:
     section: come_stai_andando
 
   # --- Pagina della gara ---------------------------------------------------
+  - id: gara.giudizio
+    label: "Com'è andata la gara?"
+    short: "Un voto da 1 a 5 bilie a come è stata organizzata, e se vuoi qualche parola. Uno solo per gara, e non si cambia. Non dà punti e non tocca l'Elo."
+    anchor: giudizio-gara
+    screens: [player.giudizio_gara]
+    page: seguire_la_gara
+    section: giudizio
+
+  - id: profilo.organizzatore
+    label: "Gare organizzate"
+    short: "Gare dirette fino alla fine, gare mai partite dopo la data, e il voto dei giocatori, che si vede da 5 giudizi in su."
+    anchor: profilo-organizzatore
+    screens: [player.view_profile, player.profile]
+    page: profilo_e_statistiche
+    section: organizzatore
+
   - id: gara.turni
     label: "Turni"
     short: "Le partite del turno in corso, e sotto quelle dei turni già giocati."

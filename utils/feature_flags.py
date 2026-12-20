@@ -144,6 +144,12 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # Profile
     "player.profile": {"player", "director"},
     "player.view_profile": {"player", "director"},
+    # Il giudizio dopo la gara (ADR-091): chi ha giocato una gara conclusa.
+    # Il permesso vero (ha giocato, non dirige, gara non di prova) lo
+    # verifica il servizio; un direttore puo' giudicare le gare altrui.
+    "player.giudizio_gara": {"player", "director"},
+    "player.giudica_gara": {"player", "director"},
+    "player.segnala_gara_non_giocata": {"player", "director"},
     "player.edit_profile": {"player", "director"},
     "player.change_password": {"player", "director"},
     # «I tuoi ruoli» (ADR-069): è la pagina da cui si chiede di diventare

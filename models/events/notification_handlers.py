@@ -33,6 +33,7 @@ from .match_events import (
     MatchAcceptedEvent,
 )
 from .competition_events import (
+    CompetitionCompletedEvent,
     CompetitionRegistrationOpenedEvent,
     DirectorAssignmentAddedEvent,
     DirectorAssignmentRemovedEvent,
@@ -129,6 +130,14 @@ class NotificationEventHandlers:
         EventBus.register_handler(
             DirectorAssignmentRemovedEvent,
             NotificationEventHandlers.handle_director_assignment_removed,
+            priority=10,
+        )
+
+        # Il giudizio dopo la gara (ADR-091): a gara conclusa, un avviso a
+        # chi l'ha giocata.
+        EventBus.register_handler(
+            CompetitionCompletedEvent,
+            NotificationEventHandlers.handle_competition_completed_giudizio,
             priority=10,
         )
 
@@ -602,6 +611,29 @@ class NotificationEventHandlers:
         except Exception as e:
             logger.error(
                 f"Error handling director assignment removed event: {e}", exc_info=True
+            )
+
+    # Il giudizio dopo la gara (ADR-091)
+
+    @staticmethod
+    def handle_competition_completed_giudizio(
+        event: CompetitionCompletedEvent,
+    ) -> None:
+        """A gara conclusa, chi l'ha giocata riceve «Com'è andata?».
+
+        Chi riceve lo decide `chi_puo_giudicare`, la stessa funzione che dà
+        il permesso alla route: un avviso a chi poi non può giudicare sarebbe
+        un difetto che nessun test di un lato solo vede. Le gare di prova non
+        si giudicano, e lì non parte niente.
+        """
+        try:
+            from models.giudizio.service import avvisa_chi_puo_giudicare
+
+            avvisa_chi_puo_giudicare(event.gara_id)
+        except Exception as e:
+            logger.error(
+                f"Error handling competition completed event for giudizio: {e}",
+                exc_info=True,
             )
 
     # Availability domain notification handlers

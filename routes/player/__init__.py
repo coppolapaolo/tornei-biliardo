@@ -27,6 +27,7 @@ from . import (  # noqa: F401,E402
     challenges,
     geo,
     playoff,
+    giudizio,
 )
 
 __all__ = ["player_bp"]

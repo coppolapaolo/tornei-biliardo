@@ -4,6 +4,7 @@
 from typing import Optional
 
 from flask import (
+    redirect,
     render_template,
     request,
     url_for,
@@ -25,6 +26,7 @@ from models.status_enum import (
 from models.matchmaking.configuration import MatchmakingStrategy
 from models.classification.models import RoundClassification, GaraClassification
 from models.competition.spareggio_service import SpareggioService
+from models.giudizio.service import da_giudicare
 
 from . import competition_bp
 
@@ -545,6 +547,19 @@ def gara_detail(gara_id):
                 gara_id=gara_id, user_id=current_user.id
             ).first()
 
+    # Il giudizio dopo la gara (ADR-091): chi apre una gara conclusa che puo'
+    # giudicare e non ha ancora giudicato trova prima la pagina del giudizio
+    # (tavola «Gara3»). La croce di quella pagina torna qui con
+    # `?giudizio=dopo`, e la pagina della gara lo ricorda con una card.
+    giudizio_in_sospeso = bool(
+        user_inscription
+        and not user_can_manage
+        and gara.status == GaraStatus.COMPLETED.value
+        and da_giudicare(gara, current_user)
+    )
+    if giudizio_in_sospeso and request.args.get("giudizio") != "dopo":
+        return redirect(url_for("player.giudizio_gara", gara_id=gara_id))
+
     # Carica dati in base al contesto utente
     if user_can_manage:
         # ADMIN/DIRECTOR VIEW: Carica tutto per gestione
@@ -1047,6 +1062,7 @@ def gara_detail(gara_id):
         round_action_ready=round_action_ready,
         nomi_turno_finali=nomi_turno_finali,
         nomi_partite_finali=nomi_partite_finali,
+        giudizio_in_sospeso=giudizio_in_sospeso,
     )
     # Due chiamate letterali, non un nome in variabile: l'analisi di
     # raggiungibilita' dei template (`test_no_orphan_templates`) legge il

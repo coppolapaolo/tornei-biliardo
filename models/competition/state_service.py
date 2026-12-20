@@ -9,7 +9,7 @@ import logging
 
 from flask_babel import gettext as _
 
-from models.base import db, transactional
+from models.base import db, transactional, utc_now
 from models.status_enum import GaraStatus
 from models.exceptions import InvalidTransitionError
 from models.competition.models import Gara
@@ -231,6 +231,10 @@ class StateService:
         verifica_gara_chiudibile(gara)
 
         gara.status = GaraStatus.COMPLETED.value
+        # Il momento della conclusione: il giudizio dopo la gara vale solo per
+        # le gare concluse dopo il suo arrivo (ADR-091). Una gara riaperta e
+        # richiusa prende l'ora della chiusura nuova.
+        gara.completed_at = utc_now()
         db.session.add(gara)
 
         # Emit CompetitionCompletedEvent for gamification

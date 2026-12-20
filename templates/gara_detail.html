@@ -55,6 +55,19 @@
 {% set gara_view_active = 'turni' if all_matches else 'iscritti' %}
 {% if gara_views | length < 2 %}{% set gara_views = [] %}{% endif %}
 
+{# Il giudizio dopo la gara (ADR-091): chi l'ha rimandato con la croce lo
+   ritrova qui, sopra le linguette, finché non lo dà. `giudizio_in_sospeso`
+   lo decide la route con `da_giudicare`. #}
+{% if giudizio_in_sospeso and feature_visible('player.giudizio_gara') %}
+<a class="c7-card c7-giudizio-richiamo mb-3" href="{{ url_for('player.giudizio_gara', gara_id=gara.id) }}">
+  <span class="c7-giudizio-richiamo__testo">
+    <span class="c7-rows__title">{{ _("Com'è andata la gara?") }}</span>
+    <span class="c7-rows__sub">{{ _("Dai il tuo giudizio a chi l'ha organizzata: basta un tocco.") }}</span>
+  </span>
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endif %}
+
 {% include "components/_gara_view_tabs.html" %}
 
 <div class="c7-stack c7-sections" id="garaViews" data-gara-id="{{ gara.id }}"

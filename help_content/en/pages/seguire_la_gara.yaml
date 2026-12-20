@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore, tutti]
 minutes: 4
 summary: "The competition page has three views: the round's matches, the standings and the entrants. How to read them and what each label means."
-screens: [admin.competition.gara_detail, main.gara_detail_public]
+screens: [admin.competition.gara_detail, main.gara_detail_public, player.giudizio_gara]
 related: [giocare_una_partita, classifiche]
 
 blocks:
@@ -131,6 +131,39 @@ blocks:
       get there from the competition, on a phone tap the arrow at the top left;
       on a computer there is a button with the championship name at the top
       right.
+
+  - type: heading
+    id: giudizio
+    title: "How did it go? Your review"
+
+  - type: text
+    text: >-
+      When the competition is finished, everyone who played in it gets a
+      notification: «How did it go?». Opening the competition you first see
+      your placing and a single question. Tap one of the five balls to rate
+      how it was organised from 1 to 5, pick one or more words if you like —
+      **On time**, **Well organised**, **Tables in order**, **Good
+      atmosphere** — and tap **Send**. The cross at the top takes you to the
+      competition without rating: the question stays at the top of the page
+      until you answer.
+
+  - type: list
+    title: "Good to know"
+    items:
+      - "One review per competition, and once sent it cannot be changed."
+      - "Only competitions finished after this feature arrived can be reviewed: those finished earlier ask nothing."
+      - "Only those who played at least one match can review. Whoever organises or directs the competition does not review it, and trial competitions are not reviewed."
+      - "The organiser's rating is the average of the ratings of their competitions, and it shows on their profile only from 5 reviews up."
+      - "A review gives no experience points and does not change the Elo."
+
+  - type: note
+    tone: warning
+    title: "The competition was not played"
+    text: >-
+      If the competition did not actually take place, instead of rating tap
+      **The competition was not played** and confirm. When at least two
+      players say so, the administrator is alerted and checks. Standings and
+      Elo do not change on their own.
 
   - type: faq
     items:

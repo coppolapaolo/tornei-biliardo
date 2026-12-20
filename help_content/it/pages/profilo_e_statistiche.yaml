@@ -225,6 +225,20 @@ blocks:
       dati](/aiuto/account/privacy_e_dati).
 
   - type: heading
+    id: organizzatore
+    title: "Le gare organizzate"
+
+  - type: text
+    text: >-
+      Chi ha organizzato almeno una gara ha nel profilo tre numeri in più: le
+      **gare dirette** fino alla fine, le gare **non disputate** — mai
+      partite, con la data passata da più di un giorno — e il **voto** che gli
+      hanno dato i giocatori dopo le sue gare. Il voto compare da 5 giudizi in
+      su; prima il profilo dice quanti ne mancano. Questi numeri li vede chi
+      apre il profilo, anche con le statistiche nascoste: servono a chi decide
+      se iscriversi alla prossima gara.
+
+  - type: heading
     id: profili_altrui
     title: "I profili degli altri"
 
