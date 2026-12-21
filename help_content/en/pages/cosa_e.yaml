@@ -33,6 +33,9 @@ blocks:
       where people play and the competitions in progress right now: tap a town
       and the page shows its area.
 
+  - type: shot
+    shot: home-dove-giochi
+
   - type: text
     text: >-
       The area is your town plus a radius of **30, 50 or 100 km**, which you

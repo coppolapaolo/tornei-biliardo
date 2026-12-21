@@ -298,7 +298,7 @@ def _avvia_primo_turno(db, gara) -> None:
     db.session.commit()
 
 
-def _play_rounds(db, gara, rounds: int, leave_open_for=None):
+def _play_rounds(db, gara, rounds: int, leave_open_for=None, ordine=None):
     """Gioca `rounds` turni assegnando punteggi deterministici.
 
     `leave_open_for` e' il giocatore la cui partita dell'ultimo turno resta a
@@ -306,6 +306,10 @@ def _play_rounds(db, gara, rounds: int, leave_open_for=None):
     partita viva. Deve essere il giocatore dimostrativo principale, altrimenti
     le immagini "come segnare un rack" mostrerebbero una partita di qualcun
     altro, che l'app — giustamente — non lascerebbe toccare.
+
+    `ordine`, se c'è, è la lista dei giocatori dal più forte al più debole:
+    vince sempre chi viene prima. Serve dove la classifica non deve avere
+    pari merito in testa, che fermerebbe la gara sullo spareggio.
     """
     from models.competition.round_service import RoundService
     from models.match.models import Match
@@ -337,7 +341,12 @@ def _play_rounds(db, gara, rounds: int, leave_open_for=None):
                 match.player1_id,
                 match.player2_id,
             )
-            _score_match(db, match, partial=in_last_round and hosts_player)
+            _score_match(
+                db,
+                match,
+                partial=in_last_round and hosts_player,
+                ordine=ordine,
+            )
         db.session.commit()
         RoundService.update_round_progression(gara.id)
         db.session.commit()
@@ -350,7 +359,7 @@ def _play_rounds(db, gara, rounds: int, leave_open_for=None):
     log(f"«{gara.name}»: {rounds} turni, {finished} partite concluse")
 
 
-def _score_match(db, match, partial: bool = False) -> None:
+def _score_match(db, match, partial: bool = False, ordine=None) -> None:
     """Assegna rack alternando i vincitori, in modo riproducibile.
 
     Il vincitore lo decide la parita' dell'id del match, non un sorteggio: due
@@ -364,6 +373,9 @@ def _score_match(db, match, partial: bool = False) -> None:
         distance.get_winning_racks() if distance.is_race_to_racks else distance.racks
     )
     winner_first = match.id % 2 == 0
+    if ordine is not None:
+        forza = [p.id for p in ordine]
+        winner_first = forza.index(match.player1_id) < forza.index(match.player2_id)
     winner_id = match.player1_id if winner_first else match.player2_id
     loser_id = match.player2_id if winner_first else match.player1_id
     if not winner_id or not loser_id:
@@ -2556,6 +2568,155 @@ def _sfide_terzi_e_riscatti(db, players) -> dict:
     return ids
 
 
+#: La città della sala del dataset, col geonameid dell'elenco offline
+#: (`data/geonames/citta_it.tsv`): il cookie della zona nel manifest delle
+#: schermate la cita per id, quindi non deve cambiare.
+CITTA_DELLA_SALA = ("Udine", 3165072)
+
+#: Chi organizza da sé la sua prima gara (ADR-089): un utente nuovo, perché il
+#: ruolo che si prende cambierebbe le figure di chiunque altro.
+DEMO_ORGANIZZATORE = ("Matteo Furlan", "matteo.furlan@example.com")
+
+
+def _citta_e_zona(db, players, venue) -> None:
+    """Le città dell'elenco, e una zona con dentro sala, giocatori e gare.
+
+    La home pubblica «vicino a te» (ADR-092) e il foglio «Dove giochi?»
+    (ADR-088) leggono la tabella `citta`, che in produzione riempie la
+    migration `20261220_citta_e_zona`: qui lo schema nasce da `create_all()`
+    e la tabella resterebbe vuota. Si usa la stessa funzione della migration,
+    così le città sono le stesse.
+
+    Poi la sala diventa un posto dove si gioca: i giocatori, tranne Marco
+    Rossi, hanno Udine nel profilo e dichiarano di giocare al Biliardo
+    Centrale. Marco resta senza città perché il suo profilo è in molte figure,
+    e il foglio «Dove giochi?» si fotografa dal suo campo ancora vuoto.
+    """
+    import importlib.util
+
+    from models.location.citta import Citta
+    from models.location.models import UserLocationAvailability
+
+    percorso = REPO_ROOT / "migrations" / "20261220_citta_e_zona.py"
+    spec = importlib.util.spec_from_file_location("migrazione_citta", percorso)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"migration delle città non trovata: {percorso}")
+    migrazione = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(migrazione)
+
+    db.session.commit()
+    grezza = db.engine.raw_connection()
+    try:
+        lette = migrazione.carica_citta(grezza.cursor())
+        grezza.commit()
+    finally:
+        grezza.close()
+
+    nome, citta_id = CITTA_DELLA_SALA
+    citta = db.session.get(Citta, citta_id)
+    if citta is None or citta.nome != nome:
+        raise RuntimeError(f"{nome} non è più la città {citta_id} dell'elenco")
+    for player in players[1:]:
+        player.home_city = citta.nome
+        player.home_city_id = citta.id
+        db.session.add(
+            UserLocationAvailability(
+                user_id=player.id, billiard_hall_id=venue.id, is_available=True
+            )
+        )
+    db.session.commit()
+    log(f"città: {lette} dall'elenco; zona di {nome} con {len(players) - 1} giocatori")
+
+
+def _gara_di_chi_organizza_da_se(db, players, venue) -> None:
+    """La prima gara di un giocatore che organizza da sé, conclusa ieri.
+
+    Chi prende il ruolo organizzando non è ancora garante (ADR-093): la sua
+    gara mostra «In attesa fino al …», e i suoi iscritti possono dire «Non ho
+    giocato». La crea `crea_gara_singola`, la stessa strada del modulo, così il
+    ruolo e l'attesa nascono come nell'app.
+
+    Gli iscritti sono giocatori che le altre figure non fotografano come
+    utente nelle loro gare (Paolo Greco, Davide Moro, Chiara Fabbri) più Elena
+    Ricci, di cui la guida mostra solo pagine che non elencano le gare; Giulia
+    Conti resta in lista d'attesa. Va in
+    fondo al seed: gli id di gare e utenti già citati dal manifest non si
+    spostano.
+    """
+    from models import User
+    from models.competition.services import GaraService
+    from models.organizzatore.service import crea_gara_singola
+    from models.status_enum import Discipline
+    from models.user.role_enum import UserRole
+
+    organizzatore = User.query.filter_by(username=DEMO_ORGANIZZATORE[0]).first()
+    if organizzatore is None:
+        organizzatore = User(
+            username=DEMO_ORGANIZZATORE[0],
+            email=DEMO_ORGANIZZATORE[1],
+            role=UserRole.PLAYER.value,
+        )
+        organizzatore.set_password(DEMO_PASSWORD)
+        organizzatore.is_verified = True
+        organizzatore.onboarding_completed = True
+        db.session.add(organizzatore)
+        db.session.commit()
+
+    gara = crea_gara_singola(
+        organizzatore.id,
+        name="Torneo di Natale",
+        date=date.today() + timedelta(days=1),
+        discipline=Discipline.NINE_BALL.value,
+        distance=4,
+        creator_id=organizzatore.id,
+        time=time(20, 30),
+        min_participants=3,
+        max_participants=4,
+        billiard_hall_id=venue.id,
+        location=venue.name,
+        is_race_to=True,
+        classification_system="WINS",
+    )
+    db.session.commit()
+
+    iscritti = [players[4], players[5], players[6], players[7]]
+    # Giulia Conti si iscrive per quinta e resta in lista d'attesa: è iscritta
+    # e non ha giocato, cioè chi la guida invita a dire «Non ho giocato». A
+    # chi ha giocato la pagina propone prima il giudizio, e il collegamento
+    # «Non hai giocato? Dillo» non compare.
+    _open_and_fill(db, gara, iscritti + [players[1]])
+    # Vince sempre chi viene prima nell'elenco: 3, 2, 1 e 0 vittorie, nessun
+    # pari merito in testa e quindi nessuno spareggio che tenga aperta la gara.
+    _play_rounds(db, gara, rounds=3, ordine=iscritti)
+    # Retrodatata a ieri prima di chiuderla, come una serata vera: la
+    # scadenza dell'attesa si conta dalla conclusione, che è adesso.
+    _backdate_una(db, gara, giorni=-1)
+    GaraService.complete(gara.id)
+    db.session.commit()
+    from models.status_enum import GaraStatus
+
+    if gara.status != GaraStatus.COMPLETED.value or not gara.garanzia_fino_al:
+        # Una gara ferma sullo spareggio non mostra l'attesa con la data né
+        # «Non hai giocato? Dillo»: la figura descriverebbe un'altra cosa.
+        raise RuntimeError(f"«{gara.name}» non è conclusa in attesa: {gara.status}")
+    log(
+        f"«{gara.name}» (gara {gara.id}): prima gara di {organizzatore.username}, "
+        f"in attesa fino al {gara.garanzia_fino_al:%d/%m}"
+    )
+
+
+def _backdate_una(db, gara, giorni: int) -> None:
+    """Sposta una gara a `giorni` da oggi, con la sua finestra d'iscrizione."""
+    nuova = date.today() + timedelta(days=giorni)
+    scarto = nuova - gara.date
+    gara.date = nuova
+    if gara.inscription_start:
+        gara.inscription_start += scarto
+    if gara.inscription_end:
+        gara.inscription_end += scarto
+    db.session.commit()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -2632,6 +2793,8 @@ def main() -> int:
         _create_listino(db, gara_tabellone)
         _create_preset(db, director, gara_conclusa, campionato, serate)
         _sfide_terzi_e_riscatti(db, players)
+        _citta_e_zona(db, players, venue)
+        _gara_di_chi_organizza_da_se(db, players, venue)
 
         print("\nFatto. Credenziali dimostrative:")
         print(f"  direttore: {DEMO_DIRECTOR[0]} / {DEMO_PASSWORD}")

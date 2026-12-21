@@ -58,6 +58,9 @@ blocks:
           least one.
         hint: profilo.runout
 
+  - type: shot
+    shot: dove-giochi
+
   - type: note
     tone: info
     title: "Where runouts come from"

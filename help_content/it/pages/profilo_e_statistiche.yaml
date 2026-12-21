@@ -57,6 +57,9 @@ blocks:
           aperti tu — i *break and run*. Compare solo se ne hai almeno uno.
         hint: profilo.runout
 
+  - type: shot
+    shot: dove-giochi
+
   - type: note
     tone: info
     title: "Da dove arrivano i runout"

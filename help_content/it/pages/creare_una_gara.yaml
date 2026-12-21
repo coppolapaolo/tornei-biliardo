@@ -26,6 +26,9 @@ blocks:
       anche da un altro telefono. Se non hai ancora creato nessuna gara parti
       da «Semplice», altrimenti da «Completa».
 
+  - type: shot
+    shot: gara-nuova-semplice
+
   - type: list
     title: "Il modulo semplice chiede solo cinque cose"
     items:

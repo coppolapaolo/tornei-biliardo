@@ -27,6 +27,9 @@ blocks:
       it, even on another phone. If you have not created a competition yet
       you start from «Simple», otherwise from «Full».
 
+  - type: shot
+    shot: gara-nuova-semplice
+
   - type: list
     title: "The simple form asks only five things"
     items:

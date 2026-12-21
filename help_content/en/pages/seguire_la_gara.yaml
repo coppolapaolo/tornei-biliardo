@@ -150,6 +150,9 @@ blocks:
       competition without rating: the question stays at the top of the page
       until you answer.
 
+  - type: shot
+    shot: giudizio-gara
+
   - type: list
     title: "Good to know"
     items:
@@ -181,6 +184,9 @@ blocks:
       the competition, and next to the matches in your history, you read
       **«Pending until …»** with the date. You do not have to do anything:
       after that date the matches count on their own.
+
+  - type: shot
+    shot: gara-in-attesa
 
   - type: note
     tone: warning

@@ -33,6 +33,9 @@ blocks:
       le città dove si gioca e le gare in corso in quel momento: tocca una
       città e la pagina mostra la sua zona.
 
+  - type: shot
+    shot: home-dove-giochi
+
   - type: text
     text: >-
       La zona è la tua città più un raggio di **30, 50 o 100 km**, che cambi
