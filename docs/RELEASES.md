@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.89.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.88.1...v1.89.0) (2026-12-21)
+
+
+### Funzioni nuove
+
+* chiunque organizza una gara singola ([#791](https://github.com/coppolapaolo/tornei-biliardo/issues/791)) ([a540972](https://github.com/coppolapaolo/tornei-biliardo/commit/a540972668a9b4b7954400873658d688209dbbe6))
+* home pubblica vicino a te, con la mappa della zona ([#794](https://github.com/coppolapaolo/tornei-biliardo/issues/794)) ([94eb433](https://github.com/coppolapaolo/tornei-biliardo/commit/94eb43384f2f7db04f80047393a7cee1d53d33c3))
+* il giudizio dopo la gara ([#788](https://github.com/coppolapaolo/tornei-biliardo/issues/788)) ([7a22574](https://github.com/coppolapaolo/tornei-biliardo/commit/7a225741ac1a232d8cb13638d5743391850bfc67))
+* modulo della gara singola, Semplice o Completa ([#787](https://github.com/coppolapaolo/tornei-biliardo/issues/787)) ([fcc1bc9](https://github.com/coppolapaolo/tornei-biliardo/commit/fcc1bc9062924d37d8dc7def7db82ebe50ec55a8))
+* zona e posizione, città dall'elenco e foglio «Dove giochi?» ([#789](https://github.com/coppolapaolo/tornei-biliardo/issues/789)) ([117a134](https://github.com/coppolapaolo/tornei-biliardo/commit/117a13405bb37ebb2a1f77be8d73f2c4ef52187a))
+
+
+### Correzioni
+
+* la migration delle città regge anche la tabella creata dall'app ([#793](https://github.com/coppolapaolo/tornei-biliardo/issues/793)) ([7e8b08c](https://github.com/coppolapaolo/tornei-biliardo/commit/7e8b08c67d3089ccfbccfee3a0bb7b3ece939e8e))
+* la richiesta di gara in una zona senza direttore torna a chi l'ha fatta ([#795](https://github.com/coppolapaolo/tornei-biliardo/issues/795)) ([c1f5d9c](https://github.com/coppolapaolo/tornei-biliardo/commit/c1f5d9cb5b98d35c597e3fad5c208dbd48e6d4a4))
+
 ## [1.88.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.88.0...v1.88.1) (2026-11-19)
 
 
