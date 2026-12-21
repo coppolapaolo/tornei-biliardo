@@ -6,7 +6,7 @@
    (`MINIMO_ISCRITTI_PRIMA_GARA`, iniettato come globale). Riceve `vm`. #}
 {% if vm.caps and vm.caps.can_create_standalone and not current_user.is_admin %}
 <section class="c7-card c7-stack" data-organizza-una-gara>
-  <div class="c7-kicker">{{ _('Organizza') }}</div>
+  <div class="c7-kicker">{{ _('Organizza tu') }}</div>
   <h2 style="margin:0">{{ _('Non c’è la gara che cerchi? Organizzala tu') }}</h2>
   <p class="text-muted" style="margin:0; font-size: calc(13 * var(--c7-tpx)); line-height:1.5">
     {{ _('Crea una gara singola e ne diventi il direttore di gara. La prima si gioca da %(min)s iscritti, e finché non l’hai portata a termine ne puoi avere aperta una alla volta.', min=MINIMO_ISCRITTI_PRIMA_GARA) }}

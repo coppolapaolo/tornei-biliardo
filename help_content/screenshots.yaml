@@ -89,7 +89,7 @@ shots:
     route: /dashboard
     as: Marco Rossi
     clip: "[data-organizza-una-gara]"
-    caption: "Il riquadro «Organizza» nella home del giocatore: la regola della prima gara e il pulsante «Organizza una gara»."
+    caption: "Il riquadro «Organizza tu» nella home del giocatore: la regola della prima gara e il pulsante «Organizza una gara»."
 
   - id: gara-iscrizione
     route: /admin/gara/3
