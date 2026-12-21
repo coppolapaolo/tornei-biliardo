@@ -56,8 +56,10 @@ blocks:
       un account, e se non sei entrato l'app ti chiede prima l'accesso e poi
       la registra da sola. Ogni persona conta una volta. Il numero accanto,
       per esempio **2 / 6**, dice quante richieste ci sono nella zona: a sei
-      avvisiamo i direttori di gara della zona, e quando apre una gara vicino
-      ti arriva una notifica.
+      avvisiamo i direttori di gara della zona. Se nella zona non c'è un
+      direttore, l'avviso arriva a voi che l'avete chiesta: siete abbastanza,
+      e uno di voi può organizzare la gara. Quando apre una gara vicino ti
+      arriva una notifica.
 
   - type: text
     text: >-

@@ -98,9 +98,14 @@ class NotificationType(Enum):
     # Demand signal → director (ADR-036)
     DEMAND_THRESHOLD_REACHED = "demand_threshold_reached"  # Director: domanda ≥ soglia
     DEMAND_GARA_NEARBY = "demand_gara_nearby"  # Player: gara aperta nella tua zona
-    DEMAND_ZONE_NO_DIRECTOR = (
-        "demand_zone_no_director"  # Admin: domanda in zona senza director
-    )
+    #: All'amministratore: domanda in una zona senza direttore. Non si manda
+    #: più dal 2026-12-20 (emendamento dell'ADR-036: l'avviso va a chi ha
+    #: chiesto, ``DEMAND_ZONE_ORGANIZE``); resta per leggere le notifiche già
+    #: scritte.
+    DEMAND_ZONE_NO_DIRECTOR = "demand_zone_no_director"
+    #: A chi ha chiesto una gara in una zona senza direttore, quando sono
+    #: abbastanza: uno di voi può organizzarla (ADR-036, ADR-089).
+    DEMAND_ZONE_ORGANIZE = "demand_zone_organize"
     DEMAND_SIGNAL_EXPIRING = (
         "demand_signal_expiring"  # Player: la tua richiesta sta per scadere
     )
