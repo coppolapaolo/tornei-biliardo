@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.89.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.89.0...v1.89.1) (2026-12-21)
+
+
+### Correzioni
+
+* la card per organizzare non dice più «Organised by» in inglese ([#796](https://github.com/coppolapaolo/tornei-biliardo/issues/796)) ([1a735e1](https://github.com/coppolapaolo/tornei-biliardo/commit/1a735e1d998422bb5fd501914b93921411ceb01b))
+
 ## [1.89.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.88.1...v1.89.0) (2026-12-21)
 
 
