@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 21:58+0100\n"
+"POT-Creation-Date: 2026-12-21 09:04+0100\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -1610,7 +1610,7 @@ msgstr "You've been moved up from the waiting list for '%(gara)s'"
 msgid "Aggiornamento gara"
 msgstr "Competition update"
 
-#: models/competition/inscription_service.py:735 models/demand/service.py:574
+#: models/competition/inscription_service.py:735 models/demand/service.py:597
 #: templates/components/_vicino_a_te.html:107
 msgid "Vedi la gara"
 msgstr "View the tournament"
@@ -3007,7 +3007,7 @@ msgstr "Player Dashboard"
 msgid "Vista Pubblica"
 msgstr "Public View"
 
-#: models/demand/service.py:370
+#: models/demand/service.py:371
 #, python-format
 msgid ""
 "Siete in %(count)s a volere una gara nella zona di %(city)s. Uno di voi "
@@ -3016,7 +3016,7 @@ msgstr ""
 "There are %(count)s of you who want a competition in the %(city)s area. "
 "One of you can organize it."
 
-#: models/demand/service.py:377
+#: models/demand/service.py:378
 #, python-format
 msgid ""
 "Siete in %(count)s a volere una gara nella vostra zona. Uno di voi può "
@@ -3025,20 +3025,20 @@ msgstr ""
 "There are %(count)s of you who want a competition in your area. One of "
 "you can organize it."
 
-#: models/demand/service.py:381
+#: models/demand/service.py:382
 msgid "Siete abbastanza per una gara"
 msgstr "There are enough of you for a competition"
 
-#: models/demand/service.py:405 models/gamification/frontend_bridge.py:497
+#: models/demand/service.py:406 models/gamification/frontend_bridge.py:497
 #: templates/components/_organizza_una_gara.html:15
 msgid "Organizza una gara"
 msgstr "Organize a competition"
 
-#: models/demand/service.py:505
+#: models/demand/service.py:528
 msgid "C'è domanda nella tua zona!"
 msgstr "There's demand in your area!"
 
-#: models/demand/service.py:507
+#: models/demand/service.py:530
 #, python-format
 msgid ""
 "%(count)s giocatori vorrebbero una gara vicino a te. Potrebbe essere il "
@@ -3047,11 +3047,11 @@ msgstr ""
 "%(count)s players would like a tournament near you. It might be a good "
 "time to organize one."
 
-#: models/demand/service.py:566
+#: models/demand/service.py:589
 msgid "Una gara è stata aperta vicino a te!"
 msgstr "A tournament has opened near you!"
 
-#: models/demand/service.py:568
+#: models/demand/service.py:591
 msgid ""
 "La gara che aspettavi nella tua zona è stata pubblicata: dai un'occhiata "
 "e iscriviti."
@@ -3059,11 +3059,11 @@ msgstr ""
 "The tournament you were waiting for in your area has been published: take"
 " a look and sign up."
 
-#: models/demand/service.py:605
+#: models/demand/service.py:628
 msgid "La tua richiesta sta per scadere"
 msgstr "Your request is about to expire"
 
-#: models/demand/service.py:607
+#: models/demand/service.py:630
 msgid ""
 "La tua richiesta di una gara nella tua zona sta per scadere. Confermala "
 "se ti interessa ancora."
@@ -19333,7 +19333,6 @@ msgid "Apri"
 msgstr "Open"
 
 #: templates/components/_gara_organizza.html:11
-#: templates/components/_organizza_una_gara.html:9
 #: templates/public/vetrina_campionato.html:256
 #: templates/public/vetrina_gara.html:221
 msgid "Organizza"
@@ -20792,6 +20791,10 @@ msgid ""
 msgstr ""
 "From here the competition is public: it appears in the list and players "
 "nearby are notified."
+
+#: templates/components/_organizza_una_gara.html:9
+msgid "Organizza tu"
+msgstr "Organize it yourself"
 
 #: templates/components/_organizza_una_gara.html:10
 msgid "Non c’è la gara che cerchi? Organizzala tu"

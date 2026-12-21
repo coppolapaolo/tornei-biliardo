@@ -26,6 +26,9 @@ blocks:
       **«Organizza una gara»**, compila il modulo e, appena la gara è creata,
       sei il suo direttore di gara.
 
+  - type: shot
+    shot: organizza-una-gara
+
   - type: note
     tone: info
     title: "La tua prima gara"

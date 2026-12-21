@@ -244,10 +244,31 @@ def _fetch_external(url: str) -> tuple[int, str, bytes]:
     return payload
 
 
+def _origini_bloccate() -> tuple[str, ...]:
+    """Le origini esterne che la cattura non chiede mai: le tessere della mappa.
+
+    La mappa della home pubblica (ADR-092) chiede le tessere a OpenStreetMap,
+    che cambiano senza preavviso e dipendono dalla rete: due catture della
+    stessa pagina darebbero due figure diverse, e una figura con mezza mappa
+    caricata mentirebbe sull'app. Senza tessere la pagina mostra ciò che mostra
+    anche a chi non le riceve — il cerchio della zona e le sale su fondo
+    neutro, `static/js/mappa_zona.js` — ed è una figura che si ripete uguale.
+    L'origine viene da `utils/mappa.py`, l'unico posto che la conosce.
+    """
+    from utils.mappa import ORIGINE_TESSERE
+
+    return (ORIGINE_TESSERE,)
+
+
 def _install_asset_proxy(context, base_url: str) -> None:
+    bloccate = _origini_bloccate()
+
     def handler(route, request):
         if request.url.startswith(base_url):
             route.continue_()
+            return
+        if request.url.startswith(bloccate):
+            route.abort()
             return
         try:
             status, content_type, body = _fetch_external(request.url)
@@ -296,6 +317,11 @@ def validate_manifest(data: dict) -> list[str]:
         for viewport in shot.get("viewports") or ["mobile"]:
             if viewport not in VIEWPORTS:
                 problems.append(f"{where}: viewport sconosciuto «{viewport}»")
+        for cookie in shot.get("cookies") or []:
+            if not isinstance(cookie, dict) or not cookie.get("name"):
+                problems.append(f"{where}: ogni voce di `cookies` vuole `name`")
+            elif cookie.get("value") in (None, ""):
+                problems.append(f"{where}: il cookie «{cookie['name']}» non ha `value`")
         role = shot.get("as", "anonimo")
         if role != "anonimo" and not isinstance(role, str):
             problems.append(f"{where}: `as` deve essere il nome utente o «anonimo»")
@@ -444,6 +470,22 @@ def _capture_one(
     _install_asset_proxy(context, base_url)
     page = context.new_page()
     try:
+        # I cookie che la pagina legge per decidere cosa mostrare a chi non e'
+        # entrato: la zona della home pubblica (ADR-088) sta in un cookie, e
+        # senza la pagina chiederebbe «Dove giochi?» invece di mostrare la
+        # zona. Si scrivono come li scriverebbe l'app, sul dominio della
+        # cattura, prima di aprire qualunque pagina: anche
+        # `/set_language` atterra sulla home, e se la home e' la destinazione la
+        # cattura resta li'.
+        biscotti = shot.get("cookies") or []
+        if biscotti:
+            context.add_cookies(
+                [
+                    {"name": c["name"], "value": str(c["value"]), "url": base_url}
+                    for c in biscotti
+                ]
+            )
+
         # La lingua dell'app la decide la sessione, non l'`Accept-Language` del
         # browser: senza questo passaggio le schermate uscirebbero tutte nella
         # lingua predefinita e la guida inglese mostrerebbe pulsanti italiani.

@@ -27,6 +27,9 @@ blocks:
       **«Organize a competition»**, fill in the form and, as soon as the
       competition is created, you are its competition director.
 
+  - type: shot
+    shot: organizza-una-gara
+
   - type: note
     tone: info
     title: "Your first competition"

@@ -150,6 +150,9 @@ blocks:
       **Invia**. La croce in alto ti porta alla gara senza votare: ritrovi la
       domanda in cima alla pagina finché non rispondi.
 
+  - type: shot
+    shot: giudizio-gara
+
   - type: list
     title: "Da sapere"
     items:
@@ -179,6 +182,9 @@ blocks:
       **7 giorni dopo la fine della gara**. In cima alla gara, e accanto alle
       partite nel tuo storico, leggi **«In attesa fino al …»** con la data.
       Non devi fare niente: passata quella data le partite contano da sole.
+
+  - type: shot
+    shot: gara-in-attesa
 
   - type: note
     tone: warning
