@@ -21,6 +21,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 from models.matchmaking.configuration import (
     BRACKET_STRATEGIES,
     MatchmakingStrategy,
+    anti_rematch_for_strategy,
     first_round_policy_for_strategy,
     odd_policy_for_strategy,
 )
@@ -86,6 +87,8 @@ def ha_piu_gironi(gara: Any) -> bool:
 
 
 def non_e_a_tabellone(gara: Any) -> bool:
+    """Sul tabellone turni, dispari e anti-reincontro discendono dal formato
+    (`bracket_derived_fields`), e la classifica è il piazzamento (ADR-080)."""
     return gara.matchmaking_strategy not in BRACKET_STRATEGIES
 
 
@@ -104,10 +107,14 @@ class Impostazione:
     per_strategia: Optional[Callable[[Any, Any], Any]] = None
 
     def per_la_gara(self, gara: Any, valore: Any) -> Any:
-        """Il valore proposto, nella forma che questa gara terrebbe."""
+        """Il valore proposto, nella forma che questa gara terrebbe.
+
+        `valore` è come lo dà la storia, cioè testo: una regola che ragiona su
+        un sì o no leggerebbe «false» come vero.
+        """
         if self.per_strategia is None:
             return valore
-        return self.per_strategia(gara.matchmaking_strategy, valore)
+        return self.per_strategia(gara.matchmaking_strategy, self.dal_testo(valore))
 
 
 IMPOSTAZIONI: Tuple[Impostazione, ...] = (
@@ -127,11 +134,13 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="rounds_count",
         dal_campionato="default_rounds_count",
         dal_testo=intero,
+        vale_se=non_e_a_tabellone,
     ),
     Impostazione(
         campo="odd_number_policy",
         dal_campionato="default_odd_policy",
         dal_testo=testo_facoltativo,
+        vale_se=non_e_a_tabellone,
         per_strategia=odd_policy_for_strategy,
     ),
     Impostazione(
@@ -144,6 +153,8 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="anti_rematch_enabled",
         dal_campionato="default_anti_rematch",
         dal_testo=si_o_no,
+        vale_se=non_e_a_tabellone,
+        per_strategia=anti_rematch_for_strategy,
     ),
     Impostazione(
         campo="start_rule",
@@ -259,8 +270,7 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         vuoto=Vuoto.COME_LA_FASE_FINALE,
         vale_se=ha_piu_gironi,
     ),
-    # Il sistema delle serate di un campionato a piazzamenti (ADR-080): il
-    # tabellone ha il piazzamento, e un sistema da serata non lo riguarda.
+    # Il sistema delle serate di un campionato a piazzamenti (ADR-080).
     Impostazione(
         campo="classification_system",
         dal_campionato="default_gara_classification_system",

@@ -35,9 +35,11 @@ CAMPI_PROPOSTI: Dict[str, str] = {i.dal_campionato: i.campo for i in IMPOSTAZION
 
 @dataclass
 class CampoProposto:
+    """Un cambio da mostrare, coi valori come li scrive la storia (`serializza`)."""
+
     campo_gara: str
-    attuale: Any
-    nuovo: Any
+    attuale: str
+    nuovo: str
     spuntato: bool
 
 
@@ -87,16 +89,16 @@ def proposta(campionato: Any, cambi: Mapping[str, Iterable[Any]]) -> List[GaraPr
                 impostazione, gara, cambiano_i_gironi
             ):
                 continue
-            attuale = getattr(gara, impostazione.campo)
-            nuovo = impostazione.per_la_gara(gara, nuovo)
-            if serializza(attuale) == serializza(nuovo):
+            attuale = serializza(getattr(gara, impostazione.campo))
+            nuovo = serializza(impostazione.per_la_gara(gara, nuovo))
+            if attuale == nuovo:
                 continue  # la gara ha già il valore nuovo
             voce.campi.append(
                 CampoProposto(
                     campo_gara=impostazione.campo,
                     attuale=attuale,
                     nuovo=nuovo,
-                    spuntato=serializza(attuale) == serializza(vecchio),
+                    spuntato=attuale == serializza(vecchio),
                 )
             )
         if voce.campi:
@@ -135,7 +137,7 @@ def applica(
     from models.competition.services import GaraService
     from models.storia.models import SettingsChangeSource
 
-    ammesse = {gara.id for gara in gare_proponibili(campionato)}
+    ammesse = {gara.id: gara for gara in gare_proponibili(campionato)}
     toccate = 0
     for gara_id, campi in scelte.items():
         if gara_id not in ammesse:
@@ -143,7 +145,10 @@ def applica(
         valori: Dict[str, Any] = {}
         for campo_gara in campi:
             if campo_gara in nuovi:
-                valori.update(_valore_da_scrivere(campo_gara, nuovi[campo_gara]))
+                nuovo = PER_CAMPO[campo_gara].per_la_gara(
+                    ammesse[gara_id], nuovi[campo_gara]
+                )
+                valori.update(_valore_da_scrivere(campo_gara, nuovo))
         if not valori:
             continue
         GaraService.update_gara(

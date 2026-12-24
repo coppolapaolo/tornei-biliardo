@@ -42,6 +42,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Il campionato propone alle gare solo ciò che possono tenere.** Spento
+  l'anti-reincontro nel campionato, l'app proponeva di spegnerlo anche alle
+  gare Amalfi, che lo richiedono: accettata la proposta, la gara lo mostrava
+  «Non attivo». Gli abbinamenti non ne risentivano. Alle gare a tabellone non
+  si propongono più numero di turni, giocatori dispari e anti-reincontro, che
+  lì discendono dal formato. Nella stessa pagina un sì o no attuale si legge
+  «sì» o «no», non più «True» o «False».
 - **Il Regolamento di gara dice che si gioca a set.** Per una gara a set la
   pagina pubblica mostrava solo «Distanza 5»: né che si giocasse a set, né
   quanti ne servissero per vincere. Ora si legge «Al 3 set, ogni set al 5

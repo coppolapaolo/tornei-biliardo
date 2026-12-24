@@ -68,15 +68,16 @@ def proposta_alla_finale(
         nuovo = _valore_della_configurazione(config, campo_cfg)
         if nuovo is None:
             continue
-        attuale = getattr(gara, campo_gara, None)
-        if serializza(attuale) == serializza(nuovo):
+        attuale = serializza(getattr(gara, campo_gara, None))
+        nuovo = serializza(nuovo)
+        if attuale == nuovo:
             continue
         campi.append(
             CampoProposto(
                 campo_gara=campo_gara,
                 attuale=attuale,
-                nuovo=serializza(nuovo),
-                spuntato=serializza(vecchio) in ("", serializza(attuale)),
+                nuovo=nuovo,
+                spuntato=serializza(vecchio) in ("", attuale),
             )
         )
     return campi

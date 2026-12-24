@@ -14,7 +14,12 @@ import pytest
 
 from models.base import db
 from models.campionato.models import Campionato
-from models.campionato.proposte import CAMPI_PROPOSTI, _valore_da_scrivere, proposta
+from models.campionato.proposte import (
+    CAMPI_PROPOSTI,
+    _valore_da_scrivere,
+    applica,
+    proposta,
+)
 from models.competition.services import GaraService
 from models.location.models import BilliardHall
 from models.matchmaking.configuration import MatchmakingStrategy
@@ -93,6 +98,14 @@ DI_OGNI_FORMATO = (
     set(DAL_CAMPIONATO_ALLA_GARA.values()) - DEI_GIRONI - DELLA_FASE_FINALE
 )
 
+#: Sul tabellone discendono dal formato (`bracket_derived_fields`, ADR-080).
+DECISI_DAL_TABELLONE = {
+    "rounds_count",
+    "odd_number_policy",
+    "anti_rematch_enabled",
+    "classification_system",
+}
+
 
 @pytest.fixture
 def gara_non_avviata(db_session):
@@ -144,16 +157,17 @@ def test_quale_valore_del_campionato_va_in_quale_campo():
 class TestAQualiGareSiPropone:
     def test_amalfi_non_riceve_gironi_ne_fase_finale(self, gara_non_avviata):
         proposti = _proposti(gara_non_avviata("amalfi"))
-        assert set(proposti) == DI_OGNI_FORMATO
+        # L'anti-reincontro spento no: Amalfi lo richiede.
+        assert set(proposti) == DI_OGNI_FORMATO - {"anti_rematch_enabled"}
         assert proposti["odd_number_policy"] == "bye_with_challenge"
         assert proposti["first_round_policy"] == "classification"
 
     @pytest.mark.parametrize("strategia", ["direct_elimination", "double_knockout"])
-    def test_il_tabellone_non_riceve_il_sistema_delle_serate(
+    def test_il_tabellone_non_riceve_cio_che_decide_il_formato(
         self, gara_non_avviata, strategia
     ):
         proposti = _proposti(gara_non_avviata(strategia))
-        assert set(proposti) == DI_OGNI_FORMATO - {"classification_system"}
+        assert set(proposti) == DI_OGNI_FORMATO - DECISI_DAL_TABELLONE
 
     def test_piu_gironi_ricevono_anche_la_fase_finale(self, gara_non_avviata):
         proposti = _proposti(gara_non_avviata(GIRONE, gironi=2))
@@ -174,6 +188,45 @@ class TestAQualiGareSiPropone:
     def test_girone_unico_la_riceve_insieme_ai_gironi(self, gara_non_avviata):
         proposti = _proposti(gara_non_avviata(GIRONE))
         assert DELLA_FASE_FINALE | DEI_GIRONI <= set(proposti)
+
+
+@pytest.mark.unit
+class TestLAntiReincontro:
+    """La storia dà il valore nuovo come testo: «false» non è un sì."""
+
+    CAMBIO = {"default_anti_rematch": ("true", "false")}
+
+    def test_spento_nel_campionato_non_si_propone_a_una_gara_amalfi(
+        self, gara_non_avviata
+    ):
+        gara = gara_non_avviata("amalfi")
+        assert proposta(gara.campionato, self.CAMBIO) == []
+
+    def test_a_una_gara_random_si_propone_e_si_spegne(self, gara_non_avviata):
+        gara = gara_non_avviata("random")
+        assert [r.gara for r in proposta(gara.campionato, self.CAMBIO)] == [gara]
+        applica(
+            gara.campionato,
+            {gara.id: ["anti_rematch_enabled"]},
+            {"anti_rematch_enabled": "false"},
+        )
+        assert gara.anti_rematch_enabled is False
+
+    def test_a_una_gara_amalfi_spenta_si_applica_cio_che_si_propone(
+        self, gara_non_avviata
+    ):
+        """Una gara spenta da una proposta di prima si riaccende, non si rispegne."""
+        gara = gara_non_avviata("amalfi")
+        gara.anti_rematch_enabled = False
+        db.session.commit()
+        (riga,) = proposta(gara.campionato, self.CAMBIO)
+        assert [(c.attuale, c.nuovo) for c in riga.campi] == [("false", "true")]
+        applica(
+            gara.campionato,
+            {gara.id: ["anti_rematch_enabled"]},
+            {"anti_rematch_enabled": "false"},
+        )
+        assert gara.anti_rematch_enabled is True
 
 
 @pytest.mark.unit
