@@ -37,7 +37,7 @@
                value="{{ riga.gara.id }}:{{ campo.campo_gara }}" {% if campo.spuntato %}checked{% endif %}>
         <label class="form-check-label" for="scelta-{{ riga.gara.id }}-{{ campo.campo_gara }}">
           <span class="fw-bold">{{ etichetta_storia(campo.campo_gara) }}</span>:
-          {% if campo.campo_gara == 'billiard_hall_id' %}{{ riga.gara.location or '—' }}{% else %}{{ valore_storia(campo.campo_gara, campo.attuale|string if campo.attuale is not none else '') }}{% endif %}
+          {% if campo.campo_gara == 'billiard_hall_id' %}{{ riga.gara.location or '—' }}{% else %}{{ valore_storia(campo.campo_gara, campo.attuale) }}{% endif %}
           → {{ valore_storia(campo.campo_gara, campo.nuovo) if campo.campo_gara != 'billiard_hall_id' else _('la sala nuova del campionato') }}
           {% if not campo.spuntato %}<span class="c7-nota">· {{ _('valore scelto per questa gara') }}</span>{% endif %}
         </label>

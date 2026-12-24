@@ -34,7 +34,7 @@
                value="{{ campo.campo_gara }}" {% if campo.spuntato %}checked{% endif %}>
         <label class="form-check-label" for="scelta-{{ campo.campo_gara }}">
           <span class="fw-bold">{{ etichetta_storia(campo.campo_gara) }}</span>:
-          {{ valore_storia(campo.campo_gara, campo.attuale|string if campo.attuale is not none else '') }}
+          {{ valore_storia(campo.campo_gara, campo.attuale) }}
           → {{ valore_storia(campo.campo_gara, campo.nuovo) }}
           {% if not campo.spuntato %}<span class="c7-nota">· {{ _('valore scelto per la finale') }}</span>{% endif %}
         </label>
