@@ -846,6 +846,29 @@ def primo_turno_si_sceglie(strategy: Any) -> bool:
     )
 
 
+def finalina_si_sceglie(strategy: Any, double_ko_rounds: Optional[int]) -> bool:
+    """La finalina ha senso solo dove il terzo posto è un pari merito.
+
+    A eliminazione diretta i due semifinalisti sconfitti escono allo stesso
+    turno e restano terzi a pari merito: è lì che la finalina serve.
+
+    Nel doppio KO **pieno** no: il terzo è chi perde la finale del losers
+    bracket, un risultato sul campo e non un'ambiguità: far rigiocare quel
+    posto aggiungerebbe un match che il formato non prevede. Ma con la fase a
+    gironi (formula FISBB) il tabellone finale è a eliminazione diretta pura,
+    quindi il pari merito ricompare e la finalina torna ad avere senso.
+
+    Dopo i gironi all'italiana la finalina fa parte della fase finale
+    (ADR-081), che ha regole sue.
+    """
+    strategia = getattr(strategy, "value", strategy)
+    if strategia == MatchmakingStrategy.DIRECT_ELIMINATION.value:
+        return True
+    if strategia == MatchmakingStrategy.DOUBLE_KNOCKOUT.value:
+        return bool(double_ko_rounds)
+    return False
+
+
 def first_round_policy_for_strategy(strategy: Any, policy: Any) -> str:
     """Il primo abbinamento che la gara tiene davvero, data la strategia.
 

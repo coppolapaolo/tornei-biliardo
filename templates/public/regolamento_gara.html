@@ -30,7 +30,7 @@
   <div class="c7-card">
     <h3 class="mb-1">{{ _('In vigore') }}</h3>
     <p class="c7-nota mb-3">{{ _("Le impostazioni di adesso. Se una è stata cambiata, accanto c'è quando e da quale turno vale.") }}</p>
-    <dl class="mb-0" style="display:grid;grid-template-columns:auto 1fr;gap:8px 18px">
+    <dl class="mb-0" style="display:grid;grid-template-columns:fit-content(42%) 1fr;gap:8px 18px">
       {% for imp in r.in_vigore %}
       <dt class="text-muted" style="font-weight:700">{{ etichetta_storia(imp.campo) }}</dt>
       <dd class="mb-0">

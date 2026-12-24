@@ -23,6 +23,7 @@ from models.matchmaking.configuration import (
     FirstRoundPolicy,
     OddNumberPolicy,
     bracket_derived_fields,
+    finalina_si_sceglie,
     anti_rematch_for_strategy,
     first_round_policy_for_strategy,
     odd_policy_for_strategy,
@@ -40,25 +41,6 @@ __all__ = ["BRACKET_STRATEGIES", "GaraFormParser"]
 # La regola vive nel dominio, dove la usano anche il playoff e il cambio di
 # sistema sul campionato; qui resta il nome storico.
 _resolve_classification_system = resolve_classification_system
-
-
-def _third_place_applies(strategy: str, double_ko_rounds: Optional[int]) -> bool:
-    """La finalina ha senso solo dove il terzo posto è un pari merito.
-
-    A eliminazione diretta i due semifinalisti sconfitti escono allo stesso
-    turno e restano terzi a pari merito: è lì che la finalina serve.
-
-    Nel doppio KO **pieno** no: il terzo è chi perde la finale del losers
-    bracket, un risultato sul campo e non un'ambiguità: far rigiocare quel
-    posto aggiungerebbe un match che il formato non prevede. Ma con la fase a
-    gironi (formula FISBB) il tabellone finale è a eliminazione diretta pura,
-    quindi il pari merito ricompare e la finalina torna ad avere senso.
-    """
-    if strategy == MatchmakingStrategy.DIRECT_ELIMINATION.value:
-        return True
-    if strategy == MatchmakingStrategy.DOUBLE_KNOCKOUT.value:
-        return bool(double_ko_rounds)
-    return False
 
 
 # La regola vive nel dominio: la usa anche la finale dei playoff, che nasce
@@ -905,7 +887,7 @@ class GaraFormParser:
             "separate_teammates": request.form.get("separate_teammates") == "on",
             "third_place_match": (
                 request.form.get("third_place_match") == "on"
-                and _third_place_applies(strategy, double_ko_rounds)
+                and finalina_si_sceglie(strategy, double_ko_rounds)
             ),
             "seeding_rating": request.form.get("seeding_rating", "elo"),
             "double_ko_rounds": double_ko_rounds,
