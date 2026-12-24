@@ -28,7 +28,8 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   della formula FISBB e la sua finalina; con la X con esercizio, quale
   esercizio si gioca. Chi non usa queste opzioni vede la pagina di prima.
   Anche la storia delle modifiche ora dice il nome dell'esercizio e la taglia
-  dei gironi, non più un numero da interpretare.
+  dei gironi, non più un numero da interpretare. Sul telefono le frasi
+  lunghe hanno più spazio, qui e nel Regolamento del campionato.
 - **Correggere un risultato a gara conclusa, da console.** Il giorno dopo la
   gara 3 della Ronin Cup 2 si è scoperto che al primo turno MARCO–MAX P era
   3-2 e non 2-3. L'app corregge un risultato solo a gara in corso, e così
