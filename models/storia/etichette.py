@@ -56,7 +56,7 @@ ETICHETTE: Dict[str, object] = {
     "separate_teammates": _l("Separare i compagni di squadra"),
     "third_place_match": _l("Finalina"),
     "seeding_rating": _l("Criterio del sorteggio"),
-    "double_ko_rounds": _l("Turni della fase a gironi"),
+    "double_ko_rounds": _l("Fase a gironi"),
     # Il girone all'italiana a più gironi (ADR-076).
     "max_groups": _l("Gironi"),
     "group_seeding": _l("Composizione dei gironi"),
@@ -232,6 +232,12 @@ def valore(campo: str, grezzo: str | None) -> str:
 
         sala = db.session.get(BilliardHall, int(grezzo))
         return sala.name if sala else grezzo
+    if campo == "x_challenge_id" and grezzo:
+        from models.base import db
+        from models.challenge.models import Challenge
+
+        esercizio = db.session.get(Challenge, int(grezzo))
+        return esercizio.get_display_name() if esercizio else grezzo
     if campo == "giocatore" and grezzo:
         from models.base import db
         from models.user.models import User
@@ -257,6 +263,13 @@ def valore(campo: str, grezzo: str | None) -> str:
                 else _("come la fase finale")
             )
         return _("al %(n)s", n=grezzo)
+    if campo == "double_ko_rounds":
+        # Il direttore sceglie la taglia del girone, non i turni.
+        if not grezzo:
+            return _("Nessuna — un tabellone solo")
+        from models.matchmaking.bracket import group_size_for
+
+        return _("gironi da %(n)s", n=group_size_for(int(grezzo)))
     if grezzo is None or grezzo == "":
         if campo in (
             "start_rule",

@@ -42,11 +42,14 @@ CAMPI_IN_VIGORE: Tuple[str, ...] = (
     "time_limit_minutes",
     "matchmaking_strategy",
     "max_groups",
+    "double_ko_rounds",
     "third_place_match",
     "rounds_count",
     "first_round_policy",
+    "separate_teammates",
     "classification_system",
     "odd_number_policy",
+    "x_challenge_id",
     "anti_rematch_enabled",
     "withdraw_policy",
     "min_participants",
@@ -64,6 +67,7 @@ SI_LEGGONO_CON: Dict[str, Tuple[str, ...]] = {
     # La formula a gironi e la fase finale (`GironiService.frase`).
     "max_groups": (
         "group_seeding",
+        "separate_teammates",
         "final_phase_mode",
         "qualifiers_per_group",
         "third_place_match",
@@ -84,9 +88,6 @@ FUORI_DAL_REGOLAMENTO: Dict[str, str] = {
     "available_tables": "è l'organizzazione della sala, non una regola",
     "weight": "quanto conta la gara lo dice il Regolamento del campionato",
     "seeding_rating": "ha un valore solo, l'ELO, e non si sceglie",
-    "separate_teammates": "manca ancora: a girone unico non la dice nessuna riga",
-    "double_ko_rounds": "manca ancora",
-    "x_challenge_id": "manca ancora: la X con esercizio si legge, l'esercizio no",
 }
 
 
@@ -231,6 +232,10 @@ def _ultima_fra(
     return max(voci, key=lambda v: (v.created_at, v.id)) if voci else None
 
 
+#: Le impostazioni che parlano solo con una frase: senza, la riga non c'è, e
+#: chi non usa l'opzione vede la pagina di sempre.
+_SOLO_IN_FRASE = frozenset({"max_groups", "double_ko_rounds", "separate_teammates"})
+
 #: Il formato scritto sulla gara: tace quando nessun turno lo gioca.
 _FORMATO_DELLA_GARA = ("discipline", "distance", "is_race_to")
 
@@ -245,7 +250,8 @@ def _ultima_della_riga(
 def _ha_la_sua_riga(gara: Any, campo: str) -> bool:
     """Se per il formato di questa gara la riga dice qualcosa."""
     from ..matchmaking.configuration import (
-        MatchmakingStrategy,
+        OddNumberPolicy,
+        finalina_si_sceglie,
         primo_turno_si_sceglie,
     )
 
@@ -254,14 +260,64 @@ def _ha_la_sua_riga(gara: Any, campo: str) -> bool:
         return not gara.is_multi_set
     if campo == "third_place_match":
         # Dopo i gironi la dice la frase della fase finale.
-        return gara.matchmaking_strategy == MatchmakingStrategy.DIRECT_ELIMINATION.value
+        return finalina_si_sceglie(gara.matchmaking_strategy, gara.double_ko_rounds)
     if campo == "first_round_policy":
         return primo_turno_si_sceglie(gara.matchmaking_strategy)
+    if campo == "x_challenge_id":
+        return gara.odd_number_policy == OddNumberPolicy.BYE_WITH_CHALLENGE.value
     if campo == "time_limit_minutes":
         # Senza limite di tempo la riga non c'è: chi non usa l'opzione vede la
         # pagina di sempre (ADR-077). Se un limite c'era, lo dice la storia.
         return gara.effective_time_limit_minutes is not None
     return True
+
+
+def _frase_dei_gironi_a_doppio_ko(gara: Any) -> Optional[str]:
+    """La fase a gironi del doppio KO (formula FISBB), o None senza gironi."""
+    from ..matchmaking.bracket import group_size_for
+    from ..matchmaking.configuration import MatchmakingStrategy
+
+    if (
+        gara.matchmaking_strategy != MatchmakingStrategy.DOUBLE_KNOCKOUT.value
+        or not gara.double_ko_rounds
+    ):
+        return None
+    return _(
+        "Gironi a doppio KO fino a %(n)s giocatori: due imbattuti e due "
+        "ripescati di ogni girone vanno a un tabellone a eliminazione diretta.",
+        n=group_size_for(gara.double_ko_rounds),
+    )
+
+
+def _frase_dei_compagni(gara: Any) -> Optional[str]:
+    """La separazione dei compagni nel sorteggio di un tabellone, o None.
+
+    Nel girone all'italiana la dice la frase dei gironi, se sono più di uno.
+    """
+    from ..matchmaking.configuration import BRACKET_STRATEGIES
+
+    if (
+        not gara.separate_teammates
+        or gara.matchmaking_strategy not in BRACKET_STRATEGIES
+    ):
+        return None
+    return _(
+        "Il sorteggio li allontana il più possibile; con squadre numerose un "
+        "incontro può capitare lo stesso."
+    )
+
+
+def _frase_della_riga(gara: Any, campo: str) -> Optional[str]:
+    """La frase intera con cui si legge un'impostazione, se ne ha una."""
+    from ..competition.gironi_service import GironiService
+
+    if campo == "max_groups":
+        return GironiService.frase(gara)
+    if campo == "double_ko_rounds":
+        return _frase_dei_gironi_a_doppio_ko(gara)
+    if campo == "separate_teammates":
+        return _frase_dei_compagni(gara)
+    return None
 
 
 def _in_vigore(
@@ -298,22 +354,12 @@ def _in_vigore(
                 )
             )
             continue
-        # I gironi (ADR-076): una frase, e solo se la gara ne ha più di uno.
-        if campo == "max_groups":
-            from ..competition.gironi_service import GironiService
-
-            frase_gironi = GironiService.frase(gara)
-            if frase_gironi:
-                risultato.append(
-                    Impostazione(
-                        campo,
-                        valore,
-                        _ultima_della_riga(ultima, campo),
-                        frase=frase_gironi,
-                    )
-                )
+        frase = _frase_della_riga(gara, campo)
+        if frase is None and campo in _SOLO_IN_FRASE:
             continue
-        risultato.append(Impostazione(campo, valore, _ultima_della_riga(ultima, campo)))
+        risultato.append(
+            Impostazione(campo, valore, _ultima_della_riga(ultima, campo), frase=frase)
+        )
         if campo == "classification_system":
             risultato.extend(_punti_in_vigore(gara, ultima))
     return risultato

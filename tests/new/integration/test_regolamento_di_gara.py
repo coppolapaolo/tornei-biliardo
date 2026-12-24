@@ -13,16 +13,42 @@ import pytest
 
 from models.base import db
 from models.campionato.models import Campionato
+from models.challenge.models import Challenge
 from models.competition.round_configuration import RoundConfiguration
 from models.competition.round_creation import (
     create_matches_from_pairings,
     resolve_round_overrides,
 )
 from models.competition.services import GaraService
+from models.matchmaking.configuration import BRACKET_STRATEGIES
 from models.matchmaking.strategies.base import Pairing
 from models.storia.regolamento import regolamento
 
 pytestmark = pytest.mark.integration
+
+
+def _voci(gara):
+    return {voce.campo: voce for voce in regolamento(gara).in_vigore}
+
+
+def _singola(strategia, **valori):
+    """Una gara fuori campionato, nel formato chiesto."""
+    a_tabellone = strategia in BRACKET_STRATEGIES
+    return GaraService.create_gara(
+        number=1,
+        name="Gara singola",
+        date=date.today() + timedelta(days=10),
+        discipline="9_ball",
+        distance=5,
+        is_race_to=True,
+        rounds_count=3,
+        director_id=1,
+        matchmaking_strategy=strategia,
+        classification_system="POSITION" if a_tabellone else "WINS",
+        odd_number_policy="bye",
+        max_participants=8,
+        **valori,
+    )
 
 
 @pytest.fixture
@@ -181,32 +207,9 @@ class TestGaraASet:
 class TestPrimoTurnoEFinalina:
     """Il criterio del primo turno e la finalina, dove sono una scelta."""
 
-    @staticmethod
-    def _voci(gara):
-        return {voce.campo: voce for voce in regolamento(gara).in_vigore}
-
-    @staticmethod
-    def _singola(strategia, **valori):
-        a_tabellone = strategia == "direct_elimination"
-        return GaraService.create_gara(
-            number=1,
-            name="Gara singola",
-            date=date.today() + timedelta(days=10),
-            discipline="9_ball",
-            distance=5,
-            is_race_to=True,
-            rounds_count=3,
-            director_id=1,
-            matchmaking_strategy=strategia,
-            classification_system="POSITION" if a_tabellone else "WINS",
-            odd_number_policy="bye",
-            max_participants=8,
-            **valori,
-        )
-
     def test_il_primo_turno_si_legge(self, client, gara):
         GaraService.update_gara(gara.id, first_round_policy="rating")
-        voce = self._voci(gara)["first_round_policy"]
+        voce = _voci(gara)["first_round_policy"]
         assert voce.valore == "rating"
         assert voce.cambiata is not None
         testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
@@ -214,7 +217,7 @@ class TestPrimoTurnoEFinalina:
 
     @pytest.mark.parametrize("strategia", ["round_robin", "random"])
     def test_chi_sorteggia_sempre_non_lo_dice(self, isolated_players, strategia):
-        voci = self._voci(self._singola(strategia))
+        voci = _voci(_singola(strategia))
         assert "first_round_policy" not in voci
         assert "third_place_match" not in voci
 
@@ -222,16 +225,96 @@ class TestPrimoTurnoEFinalina:
     def test_la_finalina_dell_eliminazione_diretta(
         self, client, isolated_players, finalina, valore
     ):
-        gara = self._singola("direct_elimination", third_place_match=finalina)
-        assert self._voci(gara)["third_place_match"].valore == valore
+        gara = _singola("direct_elimination", third_place_match=finalina)
+        assert _voci(gara)["third_place_match"].valore == valore
         testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
         assert "Finalina" in testo
 
     def test_un_cambio_della_fase_finale_si_vede_accanto_ai_gironi(
         self, isolated_players
     ):
-        gara = self._singola("round_robin", max_groups=2, final_phase_mode="tabellone")
+        gara = _singola("round_robin", max_groups=2, final_phase_mode="tabellone")
         GaraService.update_gara(gara.id, final_distance=7)
-        voce = self._voci(gara)["max_groups"]
+        voce = _voci(gara)["max_groups"]
         assert voce.cambiata is not None
         assert "final_distance" in {riga.field for riga in voce.cambiata.fields}
+
+    def test_la_finalina_della_formula_fisbb(self, isolated_players):
+        """Dopo i gironi a doppio KO c'è un tabellone a eliminazione diretta."""
+        gara = _singola("double_knockout", double_ko_rounds=2, third_place_match=True)
+        assert _voci(gara)["third_place_match"].valore == "true"
+
+    def test_nel_doppio_ko_pieno_il_terzo_posto_si_gioca_gia(self, isolated_players):
+        assert "third_place_match" not in _voci(_singola("double_knockout"))
+
+
+class TestGironiADoppioKo:
+    FRASE = "Gironi a doppio KO fino a 8 giocatori"
+
+    def test_la_fase_a_gironi_si_legge(self, client, isolated_players):
+        gara = _singola("double_knockout", double_ko_rounds=2)
+        assert _voci(gara)["double_ko_rounds"].frase.startswith(self.FRASE)
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        assert self.FRASE in testo
+
+    def test_un_tabellone_solo_non_ha_la_riga(self, isolated_players):
+        assert "double_ko_rounds" not in _voci(_singola("double_knockout"))
+
+    def test_la_storia_dice_la_taglia_del_girone(self, client, isolated_players):
+        gara = _singola("double_knockout", double_ko_rounds=2)
+        GaraService.update_gara(gara.id, double_ko_rounds=3)
+        assert _voci(gara)["double_ko_rounds"].cambiata is not None
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        assert "gironi da 8" in testo and "gironi da 16" in testo
+
+
+class TestCompagniDiSquadra:
+    FRASE = "Il sorteggio li allontana il più possibile"
+
+    @pytest.mark.parametrize("strategia", ["direct_elimination", "double_knockout"])
+    def test_nel_tabellone_si_legge(self, client, isolated_players, strategia):
+        gara = _singola(strategia, separate_teammates=True)
+        assert _voci(gara)["separate_teammates"].frase.startswith(self.FRASE)
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        assert self.FRASE in testo
+
+    def test_chi_non_usa_le_squadre_non_vede_niente(self, isolated_players):
+        assert "separate_teammates" not in _voci(_singola("direct_elimination"))
+
+    def test_con_piu_gironi_lo_dice_la_frase_dei_gironi(self, isolated_players):
+        gara = _singola("round_robin", max_groups=2)
+        GaraService.update_gara(gara.id, separate_teammates=True)
+        voci = _voci(gara)
+        assert "separate_teammates" not in voci
+        assert "compagni di squadra" in voci["max_groups"].frase
+        assert voci["max_groups"].cambiata is not None
+
+
+class TestEsercizioDellaX:
+    @pytest.fixture
+    def esercizio(self, db_session):
+        esercizio = Challenge(
+            title="La fila di Belgrado", description="Dieci bilie", image_path="x.jpg"
+        )
+        db_session.add(esercizio)
+        db_session.commit()
+        return esercizio
+
+    def test_si_legge_col_suo_nome(self, client, gara, esercizio):
+        GaraService.update_gara(
+            gara.id,
+            odd_number_policy="bye_with_challenge",
+            x_challenge_id=esercizio.id,
+        )
+        voce = _voci(gara)["x_challenge_id"]
+        assert voce.valore == str(esercizio.id)
+        assert voce.cambiata is not None
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        # In vigore e nella storia: il nome, mai il numero della riga.
+        assert testo.count("La fila di Belgrado") == 2
+
+    def test_senza_x_con_esercizio_non_c_e(self, gara, esercizio):
+        GaraService.update_gara(
+            gara.id, odd_number_policy="bye", x_challenge_id=esercizio.id
+        )
+        assert "x_challenge_id" not in _voci(gara)

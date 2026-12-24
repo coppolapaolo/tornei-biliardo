@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 09:04+0100\n"
+"POT-Creation-Date: 2026-12-24 13:03+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: app.py:313
 msgid "Accedi per vedere questa pagina."
@@ -314,7 +314,7 @@ msgstr ""
 
 #: models/campionato/tournament_service.py:453
 #: models/competition/services.py:687
-#: routes/admin/competition/form_parser.py:137
+#: routes/admin/competition/form_parser.py:119
 msgid ""
 "Le finali per piazzamento si giocano fra due gironi: scegli «Gironi: fino"
 " a 2», oppure un'altra fase finale."
@@ -1277,26 +1277,26 @@ msgstr "A win must be worth more than a loss, and a draw must sit between the tw
 msgid "%(v)s punti la vittoria, %(p)s il pareggio, %(s)s la sconfitta"
 msgstr "%(v)s points for a win, %(p)s for a draw, %(s)s for a loss"
 
-#: models/competition/campi_modificabili.py:173
-#: models/competition/campi_modificabili.py:232
+#: models/competition/campi_modificabili.py:106
+#: models/competition/campi_modificabili.py:165
 msgid "La gara è chiusa."
 msgstr "The competition is closed."
 
-#: models/competition/campi_modificabili.py:180
+#: models/competition/campi_modificabili.py:113
 msgid "La gara è finita: si corregge solo quanto conta."
 msgstr "The competition has finished: only how much it counts can be corrected."
 
-#: models/competition/campi_modificabili.py:192
+#: models/competition/campi_modificabili.py:125
 msgid "Sul tabellone lo decide il formato."
 msgstr "In a bracket the format decides it."
 
-#: models/competition/campi_modificabili.py:196
+#: models/competition/campi_modificabili.py:129
 msgid "La gara è avviata: la struttura si cambia annullando l'avvio."
 msgstr ""
 "The competition has started: its structure changes only by cancelling the"
 " start."
 
-#: models/competition/campi_modificabili.py:201
+#: models/competition/campi_modificabili.py:134
 msgid ""
 "Con la strategia casuale tutti i turni esistono già: le regole di gioco "
 "non si cambiano dopo l'avvio."
@@ -1304,17 +1304,17 @@ msgstr ""
 "With the random strategy every round already exists: play rules can't "
 "change after the start."
 
-#: models/competition/campi_modificabili.py:207
+#: models/competition/campi_modificabili.py:140
 msgid ""
 "Non restano turni da avviare: un cambio di regola non avrebbe partite a "
 "cui arrivare."
 msgstr "No rounds left to start: a rule change would have no matches to apply to."
 
-#: models/competition/campi_modificabili.py:212
+#: models/competition/campi_modificabili.py:145
 msgid "Lo spareggio è già cominciato."
 msgstr "The tiebreaker has already started."
 
-#: models/competition/campi_modificabili.py:237
+#: models/competition/campi_modificabili.py:170
 msgid ""
 "Con la strategia casuale tutti i turni esistono già: le regole dei turni "
 "non si cambiano dopo l'avvio."
@@ -1322,7 +1322,7 @@ msgstr ""
 "With the random strategy every round already exists: round rules can't "
 "change after the start."
 
-#: models/competition/campi_modificabili.py:242
+#: models/competition/campi_modificabili.py:175
 #, python-format
 msgid ""
 "Il turno %(n)s è già avviato: le sue partite hanno le regole con cui sono"
@@ -1476,7 +1476,7 @@ msgstr "; the final for 1st place %(regole)s"
 
 #: models/competition/gironi_service.py:263
 #: models/competition/showcase_view.py:201
-#: models/competition/showcase_view.py:207 models/storia/etichette.py:259
+#: models/competition/showcase_view.py:207 models/storia/etichette.py:265
 #: templates/direttore/_card_partita.html:300
 #: templates/public/regolamento_gara.html:20
 #, python-format
@@ -1634,7 +1634,7 @@ msgstr "You've been moved up from the waiting list for %(gara)s"
 
 #: models/competition/inscription_service.py:979
 #: models/competition/inscription_service.py:1040
-#: models/competition/services.py:1243
+#: models/competition/services.py:1198
 msgid "La data di inizio deve essere precedente alla data di fine!"
 msgstr "The start date must be before the end date!"
 
@@ -1647,10 +1647,10 @@ msgstr "The start date must be before the end date!"
 #: models/competition/round_creation.py:469
 #: models/competition/round_manager.py:51
 #: models/competition/round_service.py:70 models/competition/services.py:363
-#: models/competition/services.py:946 models/competition/services.py:981
-#: models/competition/services.py:997 models/competition/services.py:1238
-#: models/competition/services.py:1260 models/competition/services.py:1267
-#: models/competition/services.py:1274 models/competition/services.py:1506
+#: models/competition/services.py:901 models/competition/services.py:936
+#: models/competition/services.py:952 models/competition/services.py:1193
+#: models/competition/services.py:1215 models/competition/services.py:1222
+#: models/competition/services.py:1229 models/competition/services.py:1461
 #: models/competition/showcase_service.py:188
 #: models/competition/showcase_service.py:221
 #: models/competition/withdraw_policy_service.py:262
@@ -1681,8 +1681,8 @@ msgstr "Registration cannot close after the competition date!"
 msgid "Gara %(number)s"
 msgstr "Competition %(number)s"
 
-#: models/competition/models.py:911 models/competition/services.py:1078
-#: models/competition/services.py:1157
+#: models/competition/models.py:911 models/competition/services.py:1033
+#: models/competition/services.py:1112
 #: templates/admin/gara_create_standalone.html:325
 msgid ""
 "Sul tabellone il numero massimo di iscritti è obbligatorio: dichiara "
@@ -2080,15 +2080,15 @@ msgstr ""
 "the bracket, not from the totals. The final phase is used in standalone "
 "competitions and in placement championships."
 
-#: models/competition/services.py:985
+#: models/competition/services.py:940
 msgid "Impossibile cancellare la gara: ci sono già delle iscrizioni!"
 msgstr "The competition cannot be deleted: there are already registrations!"
 
-#: models/competition/services.py:1001
+#: models/competition/services.py:956
 msgid "La gara non può essere cancellata in questo stato!"
 msgstr "The competition cannot be cancelled in this state!"
 
-#: models/competition/services.py:1036
+#: models/competition/services.py:991
 #, python-format
 msgid ""
 "La %(gara)s del campionato '%(campionato)s' del %(data)s è stata "
@@ -2097,20 +2097,20 @@ msgstr ""
 "%(gara)s of the championship '%(campionato)s' on %(data)s has been "
 "cancelled."
 
-#: models/competition/services.py:1043
+#: models/competition/services.py:998
 #, python-format
 msgid "La %(gara)s del %(data)s è stata cancellata."
 msgstr "%(gara)s on %(data)s has been cancelled."
 
-#: models/competition/services.py:1054
+#: models/competition/services.py:1009
 msgid "Gara Cancellata"
 msgstr "Competition cancelled"
 
-#: models/competition/services.py:1294
+#: models/competition/services.py:1249
 msgid "Gli admin non possono essere direttori di gara"
 msgstr "Admins cannot be competition directors"
 
-#: models/competition/services.py:1301
+#: models/competition/services.py:1256
 msgid "Solo gli utenti con ruolo direttore possono essere co-direttori"
 msgstr "Only users with the director role can be co-directors"
 
@@ -3515,18 +3515,6 @@ msgstr "You lost a %(weeks)d-week streak."
 #, python-format
 msgid "Quest completata: %(name)s — +%(xp)d XP"
 msgstr "Quest completed: %(name)s — +%(xp)d XP"
-
-#: models/gamification/frontend_bridge.py:377
-#: models/gamification/frontend_bridge.py:438
-#: models/gamification/frontend_bridge.py:462
-msgid "name"
-msgstr "name"
-
-#: models/gamification/frontend_bridge.py:378
-#: models/gamification/frontend_bridge.py:439
-#: models/gamification/frontend_bridge.py:463
-msgid "description"
-msgstr "description"
 
 #: models/gamification/frontend_bridge.py:487
 msgid "Scopri gli altri giocatori"
@@ -5297,12 +5285,12 @@ msgstr ""
 "The play-off competition has already started: the list can no longer be "
 "changed."
 
-#: models/preset/payload.py:445
+#: models/preset/payload.py:441
 #: templates/admin/campionato_wizard_step1.html:171
 msgid "Playoff Elite"
 msgstr "Playoff Elite"
 
-#: models/preset/payload.py:445
+#: models/preset/payload.py:441
 #: templates/admin/campionato_wizard_step1.html:190
 msgid "Playoff Academy"
 msgstr "Playoff Academy"
@@ -5825,9 +5813,9 @@ msgstr "3rd/4th place match"
 msgid "Criterio del sorteggio"
 msgstr "Draw criterion"
 
-#: models/storia/etichette.py:59
-msgid "Turni della fase a gironi"
-msgstr "Group stage rounds"
+#: models/storia/etichette.py:59 templates/components/_bracket_options.html:76
+msgid "Fase a gironi"
+msgstr "Group stage"
 
 #: models/storia/etichette.py:61
 #: templates/components/_campionato_details_info.html:129
@@ -6176,57 +6164,66 @@ msgstr "Leaves the competition"
 msgid "come la gara"
 msgstr "as the competition"
 
-#: models/storia/etichette.py:227 models/storia/etichette.py:274
+#: models/storia/etichette.py:227 models/storia/etichette.py:287
 msgid "come l'app"
 msgstr "app default"
 
-#: models/storia/etichette.py:244 models/storia/etichette.py:255
+#: models/storia/etichette.py:250 models/storia/etichette.py:261
 msgid "come i gironi"
 msgstr "same as the groups"
 
-#: models/storia/etichette.py:249 models/storia/etichette.py:257
+#: models/storia/etichette.py:255 models/storia/etichette.py:263
 msgid "come la fase finale"
 msgstr "same as the final phase"
 
+#: models/storia/etichette.py:269 templates/components/_bracket_options.html:79
+msgid "Nessuna — un tabellone solo"
+msgstr "None — a single bracket"
+
 #: models/storia/etichette.py:272
+#, python-format
+msgid "gironi da %(n)s"
+msgstr "groups of %(n)s"
+
+#: models/storia/etichette.py:285
 msgid "come il campionato"
 msgstr "as the championship"
 
-#: models/storia/etichette.py:291
+#: models/storia/etichette.py:304
 msgid "girone unico"
 msgstr "single group"
 
-#: models/storia/etichette.py:292
+#: models/storia/etichette.py:305
 #, python-format
 msgid "fino a %(n)s"
 msgstr "up to %(n)s"
 
-#: models/storia/etichette.py:299 templates/components/_gara_info.html:52
+#: models/storia/etichette.py:312 templates/components/_gara_info.html:52
 #: templates/components/_open_inscriptions_modal.html:37
 msgid "senza limite"
 msgstr "no limit"
 
-#: models/storia/etichette.py:300 models/training_sheet/measure.py:263
+#: models/storia/etichette.py:313 models/training_sheet/measure.py:263
 #, python-format
 msgid "%(n)s minuti"
 msgstr "%(n)s minutes"
 
-#: models/storia/etichette.py:302 templates/base.html:591
+#: models/storia/etichette.py:315 templates/base.html:591
 #: templates/base.html:594
 msgid "sì"
 msgstr "yes"
 
-#: models/storia/etichette.py:302 models/training_sheet/summary_view.py:48
+#: models/storia/etichette.py:315 models/training_sheet/summary_view.py:48
 #: templates/base.html:591 templates/base.html:594
 #: templates/exam/session.html:42
 msgid "no"
 msgstr "no"
 
-#: models/storia/regolamento.py:93
+#: models/storia/regolamento.py:132
 msgid "Ogni posto lo assegna una finale per piazzamento: niente spareggio SSR."
 msgstr "Every place is decided by a placement final: no SSR tiebreaker."
 
-#: models/storia/regolamento.py:98
+#: models/storia/regolamento.py:137
 #, python-format
 msgid ""
 "Il podio lo decide il tabellone, senza spareggio SSR. Fra chi non ci "
@@ -6234,6 +6231,24 @@ msgid ""
 msgstr ""
 "The bracket decides the podium, with no SSR tiebreaker. For those who "
 "don't reach it: %(catena)s"
+
+#: models/storia/regolamento.py:286
+#, python-format
+msgid ""
+"Gironi a doppio KO fino a %(n)s giocatori: due imbattuti e due ripescati "
+"di ogni girone vanno a un tabellone a eliminazione diretta."
+msgstr ""
+"Double-elimination groups of up to %(n)s players: two undefeated and two "
+"from the losers' side of each group go on to a single-elimination "
+"bracket."
+
+#: models/storia/regolamento.py:305
+msgid ""
+"Il sorteggio li allontana il più possibile; con squadre numerose un "
+"incontro può capitare lo stesso."
+msgstr ""
+"The draw keeps them as far apart as possible; with large teams they may "
+"still meet."
 
 #: models/tpa/services.py:118
 msgid "Il referto lo tiene chi segna la partita."
@@ -8073,7 +8088,7 @@ msgid "Locandina rimossa."
 msgstr "Poster removed."
 
 #: routes/admin/campionato_form_parser.py:198
-#: routes/admin/competition/form_parser.py:780
+#: routes/admin/competition/form_parser.py:762
 #, python-format
 msgid ""
 "Il limite di tempo si scrive in minuti, da 1 a %(max)s; lascia vuoto per "
@@ -8442,22 +8457,22 @@ msgstr "The competition was not cancelled because of an unexpected error."
 msgid "«%(nome)s» annullata: gli iscritti ricevono la notifica."
 msgstr "«%(nome)s» cancelled: registered players will be notified."
 
-#: routes/admin/competition/form_parser.py:100
+#: routes/admin/competition/form_parser.py:82
 #, python-format
 msgid "I gironi vanno da 1 (girone unico) a %(max)s."
 msgstr "Groups go from 1 (single group) to %(max)s."
 
-#: routes/admin/competition/form_parser.py:113
+#: routes/admin/competition/form_parser.py:95
 #, python-format
 msgid "Composizione dei gironi sconosciuta: %(v)s"
 msgstr "Unknown group composition: %(v)s"
 
-#: routes/admin/competition/form_parser.py:127
+#: routes/admin/competition/form_parser.py:109
 #, python-format
 msgid "Fase finale sconosciuta: %(v)s"
 msgstr "Unknown final phase: %(v)s"
 
-#: routes/admin/competition/form_parser.py:153
+#: routes/admin/competition/form_parser.py:135
 #, python-format
 msgid "Al tabellone passano da 1 a %(max)s giocatori per girone."
 msgstr "From 1 to %(max)s players per group go to the bracket."
@@ -17247,14 +17262,6 @@ msgid ""
 msgstr ""
 "The two losing semi-finalists play for third place, in the same round as "
 "the final. Without it, they share third."
-
-#: templates/components/_bracket_options.html:76
-msgid "Fase a gironi"
-msgstr "Group stage"
-
-#: templates/components/_bracket_options.html:79
-msgid "Nessuna — un tabellone solo"
-msgstr "None — a single bracket"
 
 #: templates/components/_bracket_options.html:82
 msgid "Gironi da 8 — doppio KO nei primi 2 turni (formula FISBB)"
