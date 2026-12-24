@@ -170,8 +170,8 @@ Le migrazioni devono:
 | **Env** | python-dotenv | 1.2.1 | Variabili ambiente |
 | **Testing** | pytest + pytest-xdist | latest | Test paralleli |
 | **Type Check** | pyright | latest | Static type checking |
-| **Formatting** | black | latest | Code formatting |
-| **Linting** | flake8 | latest | Linting |
+| **Formatting** | black | 26.12.0 | Code formatting |
+| **Linting** | flake8 | 7.5.0 | Linting |
 | **E2E** | playwright | latest | Test end-to-end |
 
 ---

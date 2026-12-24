@@ -82,7 +82,8 @@ black . && flake8                     # formattazione e stile
 
 ## Architettura
 
-- **Python 3.11** con **Flask**; la CI prova su questa versione
+- **Python** con **Flask**; la versione è quella della produzione, scritta in
+  [`.python-version`](.python-version), e la CI prova su quella
 - **SQLAlchemy** su **SQLite**, in sviluppo e in produzione (PythonAnywhere)
 - Codice organizzato **per domini** (`models/campionato`, `models/match`,
   `models/playoff`, `models/tpa`, `models/exam`, …), non per livelli tecnici
@@ -132,7 +133,7 @@ resto, <info@torneibiliardo.it>. Per le pull request valgono due regole:
 
 - il **titolo** segue [Conventional Commits](https://www.conventionalcommits.org)
   (`feat:`, `fix:`, `docs:`, …) perché da lì si calcola il numero di versione;
-- i test e `pyright` devono essere verdi.
+- i test, `pyright`, Black e flake8 devono essere verdi.
 
 ---
 

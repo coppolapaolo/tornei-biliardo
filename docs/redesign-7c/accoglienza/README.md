@@ -17,6 +17,8 @@ gratuita (non scrivere mai «gratis per sempre»).
 `tavole/*.dc.html` sono i sorgenti, `anteprime/*.png` le foto a 390 px
 (1280 la tavola per computer). Nomi di sale, persone e numeri sono inventati.
 La mappa disegnata è uno schizzo: quella vera è OpenStreetMap.
+Le tavole nascono da `sorgenti/gen.py`, che vuole la cartella in cui scriverle;
+`Main` è fatta a mano, e `Gara1` è stata risalvata dall'editor del canvas.
 
 | Tavola | Cosa mostra |
 |---|---|

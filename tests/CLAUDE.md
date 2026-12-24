@@ -209,7 +209,7 @@ Configuration in `pytest.ini` (`[pytest]`, `--strict-markers`: an undeclared mar
 ## Development Workflow
 
 ### Continuous Integration
-- CI (`.github/workflows/ci.yml`, job `test-and-typecheck`) runs the unit tests (`-n auto`), integration and e2e (`-n 4`), `tests/frontend/` (`npm test`) and `pyright`. Until 2026-11 only the unit tests ran there: integration, e2e and frontend failures surfaced only when someone ran them locally.
+- CI (`.github/workflows/ci.yml`, job `test-and-typecheck`) runs `black --check` and `flake8`, then the unit tests (`-n auto`), integration and e2e (`-n 4`), `tests/frontend/` (`npm test`) and `pyright`. Until 2026-11 only the unit tests ran there: integration, e2e and frontend failures surfaced only when someone ran them locally.
 - No pre-commit hooks and no coverage gate are configured.
 
 ## Testing Tools and Libraries
