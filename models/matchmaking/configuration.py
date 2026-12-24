@@ -832,6 +832,20 @@ def odd_policy_for_strategy(strategy: Any, odd_policy: Any) -> Any:
     return formula
 
 
+def primo_turno_si_sceglie(strategy: Any) -> bool:
+    """Se la strategia lascia scegliere come si abbina il primo turno.
+
+    Girone all'italiana e Random sorteggiano sempre: lì il criterio non è una
+    scelta, e non c'è niente da dire a chi legge il regolamento.
+    """
+    strategia = getattr(strategy, "value", strategy)
+    return any(
+        len(vincoli["first_round_policies"]) > 1
+        for nome, vincoli in STRATEGY_CONSTRAINTS.items()
+        if nome.value == strategia
+    )
+
+
 def first_round_policy_for_strategy(strategy: Any, policy: Any) -> str:
     """Il primo abbinamento che la gara tiene davvero, data la strategia.
 

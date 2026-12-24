@@ -35,82 +35,15 @@ from typing import Any, Dict, FrozenSet
 
 from flask_babel import lazy_gettext as _l
 
+from models.competition.impostazioni import Fascia, campi_della_fascia
 from models.status_enum import GaraStatus
 
-LOGISTICA: FrozenSet[str] = frozenset(
-    {
-        "name",
-        "location",
-        "billiard_hall_id",
-        "date",
-        "time",
-        "available_tables",
-        "entry_fee",
-        "description",
-    }
-)
-
-REGOLE: FrozenSet[str] = frozenset(
-    {
-        "distance",
-        "is_race_to",
-        "discipline",
-        "start_rule",
-        "break_rule",
-        "has_handicap",
-        "time_limit_minutes",
-        # Il limite di tempo della fase finale: come quello dei gironi, vale
-        # per le partite che nasceranno.
-        "final_phase_time_limit_minutes",
-        # Le altre regole del tabellone, per fase (ADR-081, emendamento del
-        # 2026-10-12): distanza della fase finale, limite e distanza della
-        # sola finale. Valgono per le partite che nasceranno.
-        "final_phase_distance",
-        "final_time_limit_minutes",
-        "final_distance",
-        "catena_turno",
-        "odd_number_policy",
-        "x_challenge_id",
-        "withdraw_policy",
-    }
-)
-
-#: La catena della classifica di gara, dove sta lo spareggio SSR (ADR-078):
-#: si cambia finché lo spareggio non è cominciato, e vale subito.
-SPAREGGIO: FrozenSet[str] = frozenset({"catena_gara"})
-
-STRUTTURA: FrozenSet[str] = frozenset(
-    {
-        "matchmaking_strategy",
-        "classification_system",
-        # I punti della classifica a punti: come il sistema, decidono la
-        # classifica di tutti i turni, quindi non si cambiano a gara avviata.
-        "points_win",
-        "points_draw",
-        "points_loss",
-        "rounds_count",
-        "first_round_policy",
-        "is_multi_set",
-        "match_distance",
-        "is_race_to_sets",
-        "anti_rematch_enabled",
-        "separate_teammates",
-        "third_place_match",
-        "seeding_rating",
-        "double_ko_rounds",
-        # I gironi del girone all'italiana (ADR-076): si fissano all'avvio.
-        "max_groups",
-        "group_seeding",
-        # La fase finale dopo i gironi: quanti turni ha la gara, e chi passa,
-        # si decide all'avvio.
-        "final_phase_mode",
-        "qualifiers_per_group",
-        "min_participants",
-        "max_participants",
-    }
-)
-
-PESO: FrozenSet[str] = frozenset({"weight"})
+#: Quale campo sta in quale fascia lo dice il registro (ADR-094).
+LOGISTICA = campi_della_fascia(Fascia.LOGISTICA)
+REGOLE = campi_della_fascia(Fascia.REGOLE)
+SPAREGGIO = campi_della_fascia(Fascia.SPAREGGIO)
+STRUTTURA = campi_della_fascia(Fascia.STRUTTURA)
+PESO = campi_della_fascia(Fascia.PESO)
 
 #: Le regole che sul tabellone discendono dal formato (`bracket_derived_fields`).
 #: Le catene degli spareggi non si usano sul tabellone (ADR-040).

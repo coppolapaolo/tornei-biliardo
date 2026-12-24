@@ -741,7 +741,7 @@ class GaraService:
         (ADR-094). Qui restano le regole che guardano più di un'impostazione.
         """
         from models.campionato.models import Campionato
-        from models.competition.impostazioni import IMPOSTAZIONI
+        from models.competition.impostazioni import PROPOSTE_DAL_CAMPIONATO
 
         campionato = db.session.get(Campionato, campionato_id)
         if campionato is None:
@@ -749,7 +749,7 @@ class GaraService:
         fase_finale_scelta = kwargs.get("final_phase_mode") is not None
         strategia = kwargs.get("matchmaking_strategy")
         escluse = GaraService._non_dal_campionato(kwargs)
-        for impostazione in IMPOSTAZIONI:
+        for impostazione in PROPOSTE_DAL_CAMPIONATO:
             if (
                 not impostazione.alla_nascita
                 or impostazione.campo in escluse

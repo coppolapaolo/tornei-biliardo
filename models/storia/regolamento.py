@@ -42,7 +42,9 @@ CAMPI_IN_VIGORE: Tuple[str, ...] = (
     "time_limit_minutes",
     "matchmaking_strategy",
     "max_groups",
+    "third_place_match",
     "rounds_count",
+    "first_round_policy",
     "classification_system",
     "odd_number_policy",
     "anti_rematch_enabled",
@@ -52,6 +54,40 @@ CAMPI_IN_VIGORE: Tuple[str, ...] = (
     "catena_turno",
     "catena_gara",
 )
+
+#: Le impostazioni che si leggono dentro la frase di un'altra: un loro cambio
+#: si vede accanto a quella riga.
+SI_LEGGONO_CON: Dict[str, Tuple[str, ...]] = {
+    "location": ("billiard_hall_id",),
+    # «Al 3 set, ogni set al 5 triangoli» (`Distance.to_display_string`).
+    "distance": ("is_multi_set", "match_distance", "is_race_to_sets"),
+    # La formula a gironi e la fase finale (`GironiService.frase`).
+    "max_groups": (
+        "group_seeding",
+        "final_phase_mode",
+        "qualifiers_per_group",
+        "third_place_match",
+        "final_phase_time_limit_minutes",
+        "final_phase_distance",
+        "final_time_limit_minutes",
+        "final_distance",
+    ),
+    # «3 punti la vittoria…», la riga sotto il sistema di classifica.
+    "punti_in_classifica": ("points_win", "points_draw", "points_loss"),
+}
+
+#: Le impostazioni che la pagina non dice, ciascuna col perché. Chi ne aggiunge
+#: una al registro sceglie: una riga, dentro un'altra frase, o qui.
+FUORI_DAL_REGOLAMENTO: Dict[str, str] = {
+    "name": "è il titolo della pagina",
+    "description": "sta nella pagina della gara, non è una regola",
+    "available_tables": "è l'organizzazione della sala, non una regola",
+    "weight": "quanto conta la gara lo dice il Regolamento del campionato",
+    "seeding_rating": "ha un valore solo, l'ELO, e non si sceglie",
+    "separate_teammates": "manca ancora: a girone unico non la dice nessuna riga",
+    "double_ko_rounds": "manca ancora",
+    "x_challenge_id": "manca ancora: la X con esercizio si legge, l'esercizio no",
+}
 
 
 @dataclass
@@ -198,15 +234,34 @@ def _ultima_fra(
 #: Il formato scritto sulla gara: tace quando nessun turno lo gioca.
 _FORMATO_DELLA_GARA = ("discipline", "distance", "is_race_to")
 
-#: In una gara a set questi campi si leggono in una frase sola, «Al 3 set,
-#: ogni set al 5 triangoli» (`Distance.to_display_string`).
-_DISTANZA_A_SET = (
-    "distance",
-    "is_race_to",
-    "is_multi_set",
-    "match_distance",
-    "is_race_to_sets",
-)
+
+def _ultima_della_riga(
+    ultima: Dict[str, SettingsChange], campo: str
+) -> Optional[SettingsChange]:
+    """L'ultima modifica della riga, comprese le impostazioni che racconta."""
+    return _ultima_fra(ultima, (campo, *SI_LEGGONO_CON.get(campo, ())))
+
+
+def _ha_la_sua_riga(gara: Any, campo: str) -> bool:
+    """Se per il formato di questa gara la riga dice qualcosa."""
+    from ..matchmaking.configuration import (
+        MatchmakingStrategy,
+        primo_turno_si_sceglie,
+    )
+
+    if campo == "is_race_to":
+        # A set lo dice già la frase della distanza.
+        return not gara.is_multi_set
+    if campo == "third_place_match":
+        # Dopo i gironi la dice la frase della fase finale.
+        return gara.matchmaking_strategy == MatchmakingStrategy.DIRECT_ELIMINATION.value
+    if campo == "first_round_policy":
+        return primo_turno_si_sceglie(gara.matchmaking_strategy)
+    if campo == "time_limit_minutes":
+        # Senza limite di tempo la riga non c'è: chi non usa l'opzione vede la
+        # pagina di sempre (ADR-077). Se un limite c'era, lo dice la storia.
+        return gara.effective_time_limit_minutes is not None
+    return True
 
 
 def _in_vigore(
@@ -220,8 +275,8 @@ def _in_vigore(
     for campo in CAMPI_IN_VIGORE:
         if senza_formato and campo in _FORMATO_DELLA_GARA:
             continue
-        if gara.is_multi_set and campo == "is_race_to":
-            continue  # lo dice già la frase della distanza
+        if not _ha_la_sua_riga(gara, campo):
+            continue
         valore = serializza(valori.get(campo))
         if valore == "" and campo not in _CATENE:
             continue
@@ -238,14 +293,10 @@ def _in_vigore(
                 Impostazione(
                     campo,
                     valore,
-                    _ultima_fra(ultima, _DISTANZA_A_SET),
+                    _ultima_fra(ultima, ("is_race_to", campo, *SI_LEGGONO_CON[campo])),
                     frase=gara.distance_config.to_display_string(),
                 )
             )
-            continue
-        # Senza limite di tempo la riga non c'è: chi non usa l'opzione vede la
-        # pagina di sempre (ADR-077). Se un limite c'era, lo dice la storia.
-        if campo == "time_limit_minutes" and gara.effective_time_limit_minutes is None:
             continue
         # I gironi (ADR-076): una frase, e solo se la gara ne ha più di uno.
         if campo == "max_groups":
@@ -254,10 +305,15 @@ def _in_vigore(
             frase_gironi = GironiService.frase(gara)
             if frase_gironi:
                 risultato.append(
-                    Impostazione(campo, valore, ultima.get(campo), frase=frase_gironi)
+                    Impostazione(
+                        campo,
+                        valore,
+                        _ultima_della_riga(ultima, campo),
+                        frase=frase_gironi,
+                    )
                 )
             continue
-        risultato.append(Impostazione(campo, valore, ultima.get(campo)))
+        risultato.append(Impostazione(campo, valore, _ultima_della_riga(ultima, campo)))
         if campo == "classification_system":
             risultato.extend(_punti_in_vigore(gara, ultima))
     return risultato
@@ -272,7 +328,6 @@ def _punti_in_vigore(
     la sconfitta»; accanto, l'ultima modifica di uno dei tre.
     """
     from ..classification.punti import (
-        COLONNE_DELLA_GARA,
         descrivi_punti,
         punti_della_gara,
     )
@@ -288,7 +343,7 @@ def _punti_in_vigore(
         Impostazione(
             "punti_in_classifica",
             serializza(list(punti.come_tupla())),
-            _ultima_fra(ultima, COLONNE_DELLA_GARA),
+            _ultima_della_riga(ultima, "punti_in_classifica"),
             frase=descrivi_punti(punti),
         )
     ]

@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
-from models.competition.impostazioni import IMPOSTAZIONI, Vuoto
+from models.competition.impostazioni import PROPOSTE_DAL_CAMPIONATO, Vuoto
 from models.preset.models import TipoPreset
 
 #: La forma del payload scritta oggi. Si alza quando un campo cambia
@@ -133,7 +133,7 @@ POSTI_DEL_WIZARD = 2
 #: scrivono espliciti: applicato altrove, deve dire cosa si giocava davvero.
 _EREDITATI_DAL_CAMPIONATO = {
     i.campo: i.dal_campionato
-    for i in IMPOSTAZIONI
+    for i in PROPOSTE_DAL_CAMPIONATO
     if i.vuoto is Vuoto.COME_IL_CAMPIONATO
 }
 

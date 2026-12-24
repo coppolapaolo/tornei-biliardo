@@ -176,3 +176,62 @@ class TestGaraASet:
         )
         db_session.commit()
         assert regolamento(gara_a_set).per_turno == []
+
+
+class TestPrimoTurnoEFinalina:
+    """Il criterio del primo turno e la finalina, dove sono una scelta."""
+
+    @staticmethod
+    def _voci(gara):
+        return {voce.campo: voce for voce in regolamento(gara).in_vigore}
+
+    @staticmethod
+    def _singola(strategia, **valori):
+        a_tabellone = strategia == "direct_elimination"
+        return GaraService.create_gara(
+            number=1,
+            name="Gara singola",
+            date=date.today() + timedelta(days=10),
+            discipline="9_ball",
+            distance=5,
+            is_race_to=True,
+            rounds_count=3,
+            director_id=1,
+            matchmaking_strategy=strategia,
+            classification_system="POSITION" if a_tabellone else "WINS",
+            odd_number_policy="bye",
+            max_participants=8,
+            **valori,
+        )
+
+    def test_il_primo_turno_si_legge(self, client, gara):
+        GaraService.update_gara(gara.id, first_round_policy="rating")
+        voce = self._voci(gara)["first_round_policy"]
+        assert voce.valore == "rating"
+        assert voce.cambiata is not None
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        assert "Basato su rating" in testo
+
+    @pytest.mark.parametrize("strategia", ["round_robin", "random"])
+    def test_chi_sorteggia_sempre_non_lo_dice(self, isolated_players, strategia):
+        voci = self._voci(self._singola(strategia))
+        assert "first_round_policy" not in voci
+        assert "third_place_match" not in voci
+
+    @pytest.mark.parametrize("finalina, valore", [(True, "true"), (False, "false")])
+    def test_la_finalina_dell_eliminazione_diretta(
+        self, client, isolated_players, finalina, valore
+    ):
+        gara = self._singola("direct_elimination", third_place_match=finalina)
+        assert self._voci(gara)["third_place_match"].valore == valore
+        testo = client.get(f"/gara/{gara.id}/regolamento").get_data(as_text=True)
+        assert "Finalina" in testo
+
+    def test_un_cambio_della_fase_finale_si_vede_accanto_ai_gironi(
+        self, isolated_players
+    ):
+        gara = self._singola("round_robin", max_groups=2, final_phase_mode="tabellone")
+        GaraService.update_gara(gara.id, final_distance=7)
+        voce = self._voci(gara)["max_groups"]
+        assert voce.cambiata is not None
+        assert "final_distance" in {riga.field for riga in voce.cambiata.fields}

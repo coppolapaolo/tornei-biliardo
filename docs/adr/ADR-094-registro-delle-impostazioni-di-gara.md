@@ -73,7 +73,8 @@ solo i triangoli (PR #799).
 
 - Un posto in più da tenere allineato alle colonne: è il prezzo del registro
   separato, e lo paga il test.
-- Il lavoro è a metà finché gli altri elenchi non passano dal registro.
+- Etichette e modulo restano elenchi propri: del modulo un test controlla che
+  dica le stesse impostazioni.
 
 ### Rischi
 
@@ -101,9 +102,20 @@ e formato, primo abbinamento della finale dei playoff. Sei impostazioni hanno
 `alla_nascita=False` perché le propone il modulo di creazione: sala, quota,
 turni, dispari, anti-reincontro e sistema di classifica.
 
-Passi successivi, ciascuno in una PR: etichette, fasce e Regolamento pubblico,
-dove un test chiederà che ogni impostazione sia mostrata oppure dichiarata
-omessa con un motivo.
+**Il registro completo** (terzo passo, 2026-12-24). `IMPOSTAZIONI` contiene
+tutte le impostazioni della gara: quelle che il campionato propone
+(`ImpostazioneProposta`) e quelle che la gara decide da sé. Ognuna dice la sua
+`Fascia`, e le fasce di `campi_modificabili` (ADR-075) si ricavano da lì.
+
+Il Regolamento pubblico dichiara accanto alla pagina, in
+`models/storia/regolamento.py`, dove si legge ogni impostazione: una riga sua
+(`CAMPI_IN_VIGORE`), dentro la frase di un'altra (`SI_LEGGONO_CON`), oppure
+fuori con un motivo (`FUORI_DAL_REGOLAMENTO`). Non sta nel registro perché è
+presentazione, come le etichette. Un test fallisce se una impostazione del
+registro non compare in nessuno dei tre.
+
+Le etichette restano in `models/storia/etichette.py`: sono già una tabella
+sola, e nel registro mescolerebbero dominio e testi.
 
 ## Riferimenti
 
