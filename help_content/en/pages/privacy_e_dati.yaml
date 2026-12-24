@@ -150,7 +150,7 @@ blocks:
       - q: "Who can see my email address?"
         a: "No other player, not even competition directors. It is stored encrypted and used only for the app's own messages."
       - q: "What is the difference between the CSV and the full export?"
-        a: "The CSV is your results history, handy to read. The full export covers everything the app has recorded about you, and is the one that answers a data access request."
+        a: "The CSV lists the matches you have played, in competitions and in individual challenges, and your drill attempts. Its last column says how well certified each match is: tournament, confirmed or pending. The full export covers everything the app has recorded about you, and is the one that answers a data access request."
       - q: "I have seen a photo that I do not think should be there."
         a: "Write to **info@torneibiliardo.it** saying which page you saw it on. The **Report content** link at the foot of every page takes you to the explanation with the address."
       - q: "Can I change my mind after deleting my account?"

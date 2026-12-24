@@ -53,6 +53,15 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Lo storico e i due export contano le stesse partite.** Nello storico i
+  triangoli erano sbagliati per le partite a set, che contavano i set, e per
+  quelle a tre, che contavano zero triangoli persi. Fra i filtri mancavano gli
+  avversari e le sale delle sfide. L'export CSV e l'archivio dei dati personali
+  non avevano le sfide né, per il terzo giocatore, le partite a tre; il CSV
+  segnava il pareggio come sconfitta e non si scaricava se una partita aveva
+  perso la sua gara. Ora le partite di un giocatore le legge un posto solo
+  (ADR-095). Nel CSV la X non c'è più, perché non è una partita, e l'ultima
+  colonna dice quanto ogni partita è certificata.
 - **Il campionato propone alle gare solo ciò che possono tenere.** Spento
   l'anti-reincontro nel campionato, l'app proponeva di spegnerlo anche alle
   gare Amalfi, che lo richiedono: accettata la proposta, la gara lo mostrava

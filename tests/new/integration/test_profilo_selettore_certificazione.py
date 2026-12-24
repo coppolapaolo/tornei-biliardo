@@ -493,9 +493,9 @@ def _stats(confermate: int, tutte: int):
     from dataclasses import replace
 
     from models.certificazione import Vista
-    from models.player.history_service import PlayerHistoryService
+    from models.partite.conteggio import statistiche
 
-    vuote = PlayerHistoryService.stats_of([])
+    vuote = statistiche([])
     return {
         Vista.TORNEI: vuote,
         Vista.CONFERMATE: replace(vuote, total_matches=confermate),

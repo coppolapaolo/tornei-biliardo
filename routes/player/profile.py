@@ -55,10 +55,6 @@ def _training_overview(user_id: int) -> dict:
 #: Quante partite recenti mostra il profilo, in ciascuna vista.
 PARTITE_RECENTI = 10
 
-#: Lo storico intero, non una pagina: le statistiche delle tre viste si
-#: contano su tutte le partite, e la paginazione dello storico è in memoria.
-_TUTTO_LO_STORICO = 1_000_000
-
 
 def _voci_del_profilo(user_id: int) -> list:
     """Tutte le partite del giocatore, nella vista più larga (ADR-083).
@@ -67,16 +63,9 @@ def _voci_del_profilo(user_id: int) -> list:
     rileggendo il database: così i numeri dei tre blocchi del profilo vengono
     dallo stesso elenco e non possono contraddirsi.
     """
-    from models.player.history_service import HistoryFilters, PlayerHistoryService
+    from models.partite.lettura import partite_di
 
-    pagina, _stats = PlayerHistoryService.get_unified_match_history(
-        user_id=user_id,
-        filters=HistoryFilters(),
-        page=1,
-        per_page=_TUTTO_LO_STORICO,
-        vista=Vista.TUTTE,
-    )
-    return pagina.items
+    return partite_di(user_id, vista=Vista.TUTTE)
 
 
 def _numeri_per_vista(user: User, voci: list) -> list:
@@ -90,10 +79,10 @@ def _numeri_per_vista(user: User, voci: list) -> list:
     TPA e runout si chiedono per vista: il runout prende il TPA della **stessa**
     vista, che è quella in cui va contato il referto.
     """
-    from models.player.history_service import PlayerHistoryService
+    from models.partite.conteggio import statistiche_per_vista
     from models.tpa.stats_service import TpaStatsService
 
-    stats = PlayerHistoryService.stats_per_vista(voci)
+    stats = statistiche_per_vista(voci)
     elo = _elo_per_vista(user, stats)
 
     viste = []

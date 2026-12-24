@@ -108,6 +108,7 @@ Crea un ADR quando:
 | ADR-092 | [La home pubblica è «vicino a te», con una mappa ferma di OpenStreetMap](ADR-092-home-pubblica-vicino-a-te-con-mappa-osm.md) | Proposed | 2026-12-20 |
 | ADR-093 | [La gara di chi non è ancora garante: l'ELO aspetta sette giorni, la contestazione agisce da sola](ADR-093-la-gara-di-chi-non-e-ancora-garante.md) | Accepted | 2026-12-20 |
 | ADR-094 | [Le impostazioni di gara si descrivono una volta, in un registro](ADR-094-registro-delle-impostazioni-di-gara.md) | Accepted | 2026-12-24 |
+| ADR-095 | [Le partite di un giocatore le legge un posto solo](ADR-095-un-solo-lettore-per-le-partite-di-un-giocatore.md) | Accepted | 2026-12-24 |
 
 ## Come Creare un Nuovo ADR
 

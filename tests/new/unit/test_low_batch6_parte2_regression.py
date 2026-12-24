@@ -91,7 +91,8 @@ def test_opponent_filter_includes_trio_matches(db_session):
     dalla history filtrata.
     """
     from models.match.models import Match, TrioMatch
-    from models.player.history_service import HistoryFilters, PlayerHistoryService
+    from models.partite.filtri import HistoryFilters
+    from models.partite.lettura import partite_di
     from models.status_enum import MatchStatus
 
     suffix = uuid.uuid4().hex[:8]
@@ -122,12 +123,9 @@ def test_opponent_filter_includes_trio_matches(db_session):
     db.session.add(trio)
     db.session.commit()
 
-    pagination, stats = PlayerHistoryService.get_match_history(
-        user.id, HistoryFilters(opponent_id=opponent.id)
-    )
+    voci = partite_di(user.id, HistoryFilters(opponent_id=opponent.id))
 
-    assert stats.total_matches == 1
-    assert [m.id for m in pagination.items] == [match.id]
+    assert [v.match_id for v in voci] == [match.id]
 
 
 @pytest.mark.unit

@@ -23,7 +23,8 @@ from models.user.role_enum import UserRole
 from models.match.models import Match
 from models.match.set_models import Set
 from models.status_enum import MatchStatus
-from models.player.history_service import PlayerHistoryService
+from models.partite.conteggio import statistiche
+from models.partite.lettura import partite_di
 
 
 def _user(db_session) -> User:
@@ -79,7 +80,7 @@ def test_multiset_counts_real_racks_not_sets(db_session):
     _add_set(db_session, match, 4, 5, 0)
     db_session.flush()
 
-    stats = PlayerHistoryService._calculate_match_stats([match], a.id)
+    stats = statistiche(partite_di(a.id))
 
     # Prima del fix: 3 / 1 (conteggio set). Dopo: rack reali dai set.
     assert stats.total_racks_won == 16
@@ -106,6 +107,6 @@ def test_single_set_unchanged(db_session):
     db_session.add(match)
     db_session.flush()
 
-    stats = PlayerHistoryService._calculate_match_stats([match], a.id)
+    stats = statistiche(partite_di(a.id))
     assert stats.total_racks_won == 5
     assert stats.total_racks_lost == 3
