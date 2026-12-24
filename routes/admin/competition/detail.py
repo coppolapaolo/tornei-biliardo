@@ -628,7 +628,8 @@ def _partite_visibili(user_id: int) -> Optional[int]:
     su tutto lo storico dopo aver tolto le partite nascoste
     (``filter_visible_entries``).
     """
-    from models.player.history_service import HistoryFilters, PlayerHistoryService
+    from models.partite.lettura import partite_di
+    from models.player.history_service import PlayerHistoryService
     from models.user.privacy_service import PrivacyService
 
     viewer_id = current_user.id if current_user.is_authenticated else None
@@ -637,13 +638,10 @@ def _partite_visibili(user_id: int) -> Optional[int]:
         viewer_id, user_id, "statistics"
     ):
         return None
-    pagina, _stats = PlayerHistoryService.get_unified_match_history(
-        user_id, HistoryFilters(), per_page=1_000_000
-    )
     visibili = PlayerHistoryService.filter_visible_entries(
-        user_id, viewer_id, pagina.items, is_admin=is_admin
+        user_id, viewer_id, partite_di(user_id), is_admin=is_admin
     )
-    return PlayerHistoryService.stats_of(visibili).total_matches
+    return len(visibili)
 
 
 @competition_bp.route("/<int:gara_id>")

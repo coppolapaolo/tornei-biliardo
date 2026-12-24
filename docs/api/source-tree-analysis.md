@@ -252,6 +252,12 @@ tornei-biliardo/
 │   │   ├── email_service.py       # EmailService (Flask-Mail)
 │   │   └── utils.py               # Utility condivise
 │   │
+│   ├── partite/                    # Le partite di un giocatore, da tutte le tabelle (ADR-096)
+│   │   ├── voce.py                # MatchEntry: una riga vista da chi l'ha giocata
+│   │   ├── lettura.py             # partite_di: quali partite contano
+│   │   ├── conteggio.py           # statistiche su un elenco di voci
+│   │   └── filtri.py              # HistoryFilters
+│   │
 │   └── player/                     # Storico giocatore
 │       └── history_service.py     # PlayerHistoryService
 │

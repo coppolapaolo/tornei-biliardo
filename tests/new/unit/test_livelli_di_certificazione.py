@@ -23,6 +23,7 @@ from models.certificazione import (
 )
 from models.individual_match.match_models import IndividualMatch
 from models.match.models import Match
+from models.partite.conteggio import statistiche_per_vista
 from models.player.history_service import HistoryFilters, PlayerHistoryService
 from models.status_enum import Discipline, MatchStatus
 
@@ -209,7 +210,7 @@ class TestStoricoPerVista:
             paolo.id, HistoryFilters(), per_page=100, vista=Vista.TUTTE
         )
 
-        per_vista = PlayerHistoryService.stats_per_vista(pagina.items)
+        per_vista = statistiche_per_vista(pagina.items)
 
         assert [per_vista[v].total_matches for v in Vista] == [0, 2, 3]
 

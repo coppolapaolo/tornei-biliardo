@@ -4,7 +4,7 @@ Filtrava `Match.status == CLOSED_UNILATERALLY`, cioè le sole partite chiuse
 dal direttore, a forfait o con la X: quelle chiuse dai due giocatori con la
 doppia conferma (`CONFIRMED_BY_BOTH`) sparivano dal file, senza errori. È lo
 stesso scambio che teneva monco lo storico dei profili (CLAUDE.md, «partita
-giocata»). Anche la X a tavolino ha il suo nome: prima era «Bye».
+giocata»). La X a tavolino non c'è: non è una partita (ADR-096).
 """
 
 from __future__ import annotations
@@ -68,6 +68,7 @@ def test_l_export_contiene_anche_le_partite_confermate_dai_giocatori(
             player1_score=0,
             player2_score=0,
             winner_id=giocatore.id,
+            is_bye=True,
             status=MatchStatus.CLOSED_UNILATERALLY.value,
         )
     )
@@ -77,7 +78,5 @@ def test_l_export_contiene_anche_le_partite_confermate_dai_giocatori(
 
     assert response.status_code == 200
     partite = [r for r in _righe(response)[1:] if r and r[0] == "Tournament Match"]
-    assert sorted(int(r[6]) for r in partite) == [1, 2, 3]
-    avversari = {int(r[6]): r[3] for r in partite}
-    assert avversari[3] == "X a tavolino"
+    assert sorted(int(r[6]) for r in partite) == [1, 2]
     assert "Bye" not in response.get_data(as_text=True)

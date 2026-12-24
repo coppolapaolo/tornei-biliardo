@@ -22,14 +22,42 @@ from flask_login import login_required, current_user
 from flask_babel import _
 from werkzeug.exceptions import abort
 
-from models import db, Match, User
-from models.status_enum import MatchStatus
+from models import db, User
 from models.base import utc_now
+from models.certificazione import Vista
+from models.partite.lettura import partite_di, righe_di_gara, righe_di_sfida
+from models.partite.voce import MatchEntry, voce_da_match, voce_da_sfida
+from models.status_enum import MatchStatus
 from utils import player_only
 
 from . import player_bp
 
 # ============ PROFILE EXPORT ============
+
+#: I valori del CSV restano in inglese, come sono sempre stati: chi ha già un
+#: foglio di calcolo che li legge non deve cambiarlo.
+_TIPO_CSV = {"tournament": "Tournament Match", "individual": "Individual Match"}
+_ESITO_CSV = {"won": "Win", "lost": "Loss", "tie": "Tie"}
+
+
+def _riga_csv(voce: MatchEntry) -> list:
+    """Una partita giocata nelle colonne dell'export CSV."""
+    punteggio = str(voce.my_score or 0)
+    if not voce.is_trio:
+        punteggio += f"-{voce.opponent_score or 0}"
+    return [
+        _TIPO_CSV[voce.source],
+        voce.played_on.isoformat() if voce.played_on else "",
+        voce.competition or "",
+        " / ".join(voce.opponents),
+        _ESITO_CSV[voce.outcome],
+        punteggio,
+        voce.round_number or "",
+        "",
+        "",
+        "",
+        voce.livello.value if voce.livello else "",
+    ]
 
 
 @player_bp.route("/profile/<int:user_id>/export/csv")
@@ -43,11 +71,7 @@ def export_profile_csv(user_id):
 
     target_user = db.get_or_404(User, user_id)
 
-    # Get all completed matches for the user
-    matches = Match.query.filter(
-        (Match.player1_id == user_id) | (Match.player2_id == user_id),
-        Match.status.in_(MatchStatus.finished_values()),
-    ).all()
+    partite = partite_di(user_id, vista=Vista.TUTTE)
 
     # Get challenge attempts
     from models.challenge.models import ChallengeAttempt
@@ -71,42 +95,11 @@ def export_profile_csv(user_id):
             "challenge",
             "valore",
             "superato",
+            "certificazione",
         ]
     )
 
-    # Write match data
-    for match in matches:
-        opponent = ""
-        result = ""
-        if match.player1_id == user_id:
-            opponent = match.player2.username if match.player2 else _("X a tavolino")
-            result = "Win" if match.winner_id == user_id else "Loss"
-        else:
-            opponent = match.player1.username
-            result = "Win" if match.winner_id == user_id else "Loss"
-
-        competition_name = ""
-        if match.gara.campionato:
-            competition_name = (
-                f"{match.gara.campionato.name} - Gara {match.gara.number}"
-            )
-        else:
-            competition_name = match.gara.name
-
-        writer.writerow(
-            [
-                "Tournament Match",
-                match.gara.date.strftime("%Y-%m-%d") if match.gara.date else "",
-                competition_name,
-                opponent,
-                result,
-                f"{match.player1_score}-{match.player2_score}",
-                match.round_number,
-                "",
-                "",
-                "",
-            ]
-        )
+    writer.writerows(_riga_csv(voce) for voce in partite)
 
     # Write challenge data
     for attempt in challenges:
@@ -128,6 +121,7 @@ def export_profile_csv(user_id):
                 challenge_name,
                 attempt.score,
                 "Yes" if attempt.passed else "No",
+                "",
             ]
         )
 
@@ -182,11 +176,33 @@ def _cleanup_old_exports(export_dir: Path) -> None:
             pass
 
 
+_ESITO_ARCHIVIO = {"won": "win", "lost": "loss", "tie": "tie"}
+
+
+def _partita_per_archivio(voce: MatchEntry, status: str) -> Dict[str, Any]:
+    """Ciò che una partita di gara e una sfida hanno in comune nell'archivio.
+
+    Finché la partita non è conclusa l'esito resta «pending»: il punteggio
+    parziale non dice chi ha vinto.
+    """
+    return {
+        "opponent": " / ".join(voce.opponents) or None,
+        "discipline": voce.discipline,
+        "my_score": voce.my_score,
+        "opponent_score": voce.opponent_score,
+        "result": (
+            _ESITO_ARCHIVIO[voce.outcome]
+            if MatchStatus.is_finished(status)
+            else "pending"
+        ),
+        "status": status,
+    }
+
+
 def _collect_user_data(user_id: int) -> Dict[str, Any]:
     """Collect all user data for GDPR export."""
     from models.user.models import User
     from models.competition.models import Inscription
-    from models.match.models import Match
     from models.classification.models import Classification
     from models.challenge.models import ChallengeAttempt
     from models.gamification.models import (
@@ -275,10 +291,8 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
         for insc in inscriptions
     ]
 
-    # 4. Matches
-    matches = Match.query.filter(
-        db.or_(Match.player1_id == user_id, Match.player2_id == user_id)
-    ).all()
+    # 4. Partite di gara e sfide individuali, in qualunque stato: è la copia di
+    #    tutto ciò che riguarda la persona, non lo storico delle giocate.
     matches_data = [
         {
             "match_id": match.id,
@@ -293,30 +307,21 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
                 if match.gara and match.gara.date
                 else None
             ),
-            "opponent": (
-                match.player2.username
-                if match.player1_id == user_id and match.player2
-                else (match.player1.username if match.player1 else None)
-            ),
-            "my_score": (
-                match.player1_score
-                if match.player1_id == user_id
-                else match.player2_score
-            ),
-            "opponent_score": (
-                match.player2_score
-                if match.player1_id == user_id
-                else match.player1_score
-            ),
-            "result": (
-                "win"
-                if match.winner_id == user_id
-                else "loss" if match.winner_id else "pending"
-            ),
+            **_partita_per_archivio(voce_da_match(match, user_id), match.status),
             "round_number": match.round_number,
-            "status": match.status,
         }
-        for match in matches
+        for match in righe_di_gara(user_id)
+    ]
+    individual_matches_data = [
+        {
+            "match_id": sfida.id,
+            "scheduled_at": serialize_date(sfida.scheduled_at),
+            "ended_at": serialize_date(sfida.ended_at) if sfida.ended_at else None,
+            "location": sfida.location,
+            "description": sfida.description,
+            **_partita_per_archivio(voce_da_sfida(sfida, user_id), sfida.status.value),
+        }
+        for sfida in righe_di_sfida(user_id)
     ]
 
     # 5. Classifications
@@ -422,6 +427,7 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
         "privacy_settings": privacy_data,
         "inscriptions": inscriptions_data,
         "matches": matches_data,
+        "individual_matches": individual_matches_data,
         "classifications": classifications_data,
         "challenges": challenges_data,
         "gamification": gamification_data,

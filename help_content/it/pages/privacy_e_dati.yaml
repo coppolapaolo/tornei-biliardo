@@ -152,7 +152,7 @@ blocks:
       - q: "Chi può vedere il mio indirizzo email?"
         a: "Nessun altro giocatore, e nemmeno i direttori di gara. È conservato cifrato e serve solo alle comunicazioni dell'app."
       - q: "Che differenza c'è tra CSV ed export completo?"
-        a: "Il CSV è lo storico dei risultati, comodo da consultare. L'export completo comprende tutto ciò che l'app ha registrato su di te, ed è quello previsto dal diritto di accesso ai dati."
+        a: "Il CSV è l'elenco delle partite che hai giocato, in gara e nelle sfide, e delle prove. L'ultima colonna dice quanto è certificata ogni partita: di torneo, confermata o in attesa. L'export completo comprende tutto ciò che l'app ha registrato su di te, ed è quello previsto dal diritto di accesso ai dati."
       - q: "Ho visto una foto che secondo me non dovrebbe esserci."
         a: "Scrivi a **info@torneibiliardo.it** indicando la pagina in cui l'hai vista. Il collegamento **Segnala un contenuto**, in fondo a ogni pagina, ti porta alla spiegazione con l'indirizzo."
       - q: "Posso ripensarci dopo aver eliminato l'account?"

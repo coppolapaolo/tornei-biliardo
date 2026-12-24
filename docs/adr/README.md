@@ -109,6 +109,7 @@ Crea un ADR quando:
 | ADR-093 | [La gara di chi non è ancora garante: l'ELO aspetta sette giorni, la contestazione agisce da sola](ADR-093-la-gara-di-chi-non-e-ancora-garante.md) | Accepted | 2026-12-20 |
 | ADR-094 | [Le impostazioni di gara si descrivono una volta, in un registro](ADR-094-registro-delle-impostazioni-di-gara.md) | Accepted | 2026-12-24 |
 | ADR-095 | [L'handicap in triangoli: chi è di categoria inferiore parte in vantaggio](ADR-095-handicap-in-triangoli-per-categoria.md) | Accepted | 2026-12-24 |
+| ADR-096 | [Le partite di un giocatore le legge un posto solo](ADR-096-un-solo-lettore-per-le-partite-di-un-giocatore.md) | Accepted | 2026-12-24 |
 
 ## Come Creare un Nuovo ADR
 

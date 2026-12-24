@@ -68,17 +68,13 @@ class TestComEFinita:
         assert pari.outcome_for(2) == "tie"
 
     def test_lo_stesso_vocabolario_dello_storico(self):
-        """`PlayerHistoryService` usa già questi tre nomi.
+        """`models/partite/voce.py` usa questi tre nomi.
 
         Due vocabolari per la stessa cosa sono il modo in cui, un domani, il
         profilo e le statistiche tornano a contare in modo diverso.
         """
-        from models.player.history_service import PlayerHistoryService
+        from models.partite.voce import esito_per
 
         for winner_id, atteso in ((1, "won"), (2, "lost"), (None, "tie")):
             partita = _partita(winner_id=winner_id)
-            assert (
-                partita.outcome_for(1)
-                == PlayerHistoryService._outcome_of(winner_id, 1)
-                == atteso
-            )
+            assert partita.outcome_for(1) == esito_per(winner_id, 1) == atteso

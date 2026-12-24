@@ -1,0 +1,308 @@
+"""Storico, CSV e archivio danno la stessa risposta: quante partite ho giocato.
+
+Fino al 2026-12-24 ogni lettore interrogava le tabelle per conto suo, e lo
+stesso giocatore risultava aver giocato 8 partite nello storico e 5 nei due
+export (ADR-096). Il giocatore di questi test ha una partita di ogni specie:
+quelle che un lettore scritto a mano dimentica sono a set, a tre, il pareggio,
+la sfida e il turno di riposo.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import uuid
+from datetime import date
+
+import pytest
+from sqlalchemy import event
+
+from models import db, Gara, Match
+from models.base import utc_now
+from models.certificazione import Vista
+from models.individual_match.match_models import IndividualMatch, IndividualSet
+from models.match.models import TrioMatch, TrioRack
+from models.match.set_models import Set
+from models.partite.conteggio import statistiche
+from models.partite.filtri import HistoryFilters
+from models.partite.lettura import avversari_di, partite_di
+from models.player.history_service import PlayerHistoryService
+from models.status_enum import Discipline, MatchStatus
+from models.user.models import User
+
+pytestmark = pytest.mark.integration
+
+CHIUSA = MatchStatus.CLOSED_UNILATERALLY
+CONFERMATA = MatchStatus.CONFIRMED_BY_BOTH
+
+
+def _utente(nome: str) -> User:
+    sigla = uuid.uuid4().hex[:8]
+    user = User(username=f"{nome}_{sigla}", email=f"{sigla}@test.com", role="player")
+    user.set_password("x")
+    db.session.add(user)
+    db.session.flush()
+    return user
+
+
+def _di_gara(gara, uno, due, punti, vincitore, status=CHIUSA, **campi) -> Match:
+    match = Match(
+        gara_id=gara.id if gara else None,
+        round_number=1,
+        player1_id=uno.id,
+        player2_id=due.id if due else None,
+        player1_score=punti[0],
+        player2_score=punti[1],
+        winner_id=vincitore.id if vincitore else None,
+        status=status.value,
+        ended_at=utc_now(),
+        **campi,
+    )
+    db.session.add(match)
+    db.session.flush()
+    return match
+
+
+def _sfida(uno, due, punti, vincitore, status=CONFERMATA, **campi) -> IndividualMatch:
+    sfida = IndividualMatch(
+        player1_id=uno.id,
+        player2_id=due.id,
+        location="Sala delle sfide",
+        scheduled_at=utc_now(),
+        ended_at=utc_now() if MatchStatus.is_finished(status.value) else None,
+        distance=5,
+        is_race_to=True,
+        player1_score=punti[0],
+        player2_score=punti[1],
+        winner_id=vincitore.id if vincitore else None,
+        status=status,
+        **campi,
+    )
+    db.session.add(sfida)
+    db.session.flush()
+    return sfida
+
+
+def _trio_perso_dal_terzo(gara, uno, due, terzo) -> None:
+    """Finisce 2-1-1. Il terzo non compare su ``match``, solo su ``trio_match``."""
+    match = _di_gara(gara, uno, due, (0, 0), uno, is_trio=True)
+    trio = TrioMatch(
+        match_id=match.id, player1_id=uno.id, player2_id=due.id, player3_id=terzo.id
+    )
+    db.session.add(trio)
+    db.session.flush()
+    incontri = [(uno, due, terzo), (uno, terzo, due), (due, terzo, uno)]
+    incontri.append((terzo, uno, due))
+    for numero, (vince, perde, aspetta) in enumerate(incontri, start=1):
+        db.session.add(
+            TrioRack(
+                trio_match_id=trio.id,
+                rack_number=numero,
+                winner_id=vince.id,
+                player1_id=vince.id,
+                player2_id=perde.id,
+                waiting_player_id=aspetta.id,
+            )
+        )
+
+
+@pytest.fixture
+def scenario(logged_in_client):
+    """8 partite giocate (5 di gara, 3 sfide), una X e una sfida in attesa."""
+    client, io_ = logged_in_client(role="player", username_prefix="io")
+    anna, bruno, carla = _utente("anna"), _utente("bruno"), _utente("carla")
+    gara = Gara(
+        name="Tappa",
+        number=1,
+        date=date(2026, 3, 10),
+        discipline=Discipline.EIGHT_BALL.value,
+        distance=5,
+        location="Sala della gara",
+    )
+    db.session.add(gara)
+    db.session.flush()
+
+    _di_gara(gara, io_, anna, (5, 2), io_)
+    _di_gara(gara, bruno, io_, (3, 5), io_, CONFERMATA)
+    a_set = _di_gara(gara, io_, anna, (2, 0), io_, is_multi_set=True, match_distance=2)
+    for numero in (1, 2):
+        db.session.add(
+            Set(
+                match_id=a_set.id,
+                set_number=numero,
+                distance=5,
+                player1_racks=5,
+                player2_racks=4,
+                status=CHIUSA.value,
+            )
+        )
+    _di_gara(gara, io_, anna, (3, 3), None)
+    _trio_perso_dal_terzo(gara, anna, bruno, io_)
+    _di_gara(gara, io_, None, (5, 0), io_, is_bye=True)
+
+    _sfida(io_, carla, (5, 1), io_)
+    _sfida(carla, io_, (5, 1), carla)
+    _sfida(io_, carla, (3, 3), None)
+    _sfida(io_, carla, (5, 0), None, MatchStatus.IN_PROGRESS, player1_confirmed=True)
+    db.session.commit()
+    return client, io_, (anna, bruno, carla)
+
+
+def _csv(client, user) -> list:
+    response = client.get(f"/player/profile/{user.id}/export/csv")
+    assert response.status_code == 200
+    return list(csv.DictReader(io.StringIO(response.get_data(as_text=True))))
+
+
+def test_lo_storico_conta_ogni_partita_e_i_triangoli_veri(scenario):
+    _client, io_, _altri = scenario
+
+    _pagina, stats = PlayerHistoryService.get_unified_match_history(
+        io_.id, HistoryFilters()
+    )
+
+    assert stats.total_matches == 8
+    assert (stats.won_matches, stats.lost_matches, stats.tied_matches) == (4, 2, 2)
+    # 5+5+10+3+1 in gara, 5+1+3 nelle sfide: la partita a set vale 10-8, non
+    # 2-0, e nel trio a distanza 5 si giocano 4 triangoli a testa.
+    assert (stats.total_racks_won, stats.total_racks_lost) == (33, 28)
+
+
+def test_anche_una_sfida_a_set_conta_i_triangoli(db_session):
+    uno, due = _utente("uno"), _utente("due")
+    sfida = _sfida(uno, due, (1, 0), uno, is_multi_set=True, match_distance=1)
+    db_session.add(
+        IndividualSet(
+            match_id=sfida.id,
+            set_number=1,
+            distance=5,
+            player1_racks=5,
+            player2_racks=4,
+        )
+    )
+    db_session.commit()
+
+    stats = statistiche(partite_di(due.id))
+
+    assert (stats.total_racks_won, stats.total_racks_lost) == (4, 5)
+
+
+@pytest.mark.parametrize(
+    "punti, triangoli",
+    [
+        pytest.param((4, 3), (2, 3), id="giocata"),
+        # Persa a tavolino prima di cominciare: il vantaggio non è entrato.
+        pytest.param((5, 0), (5, 0), id="a-tavolino"),
+    ],
+)
+def test_il_vantaggio_di_partenza_non_e_un_triangolo_vinto(
+    db_session, punti, triangoli
+):
+    """Chi parte da +2 vince 4-3 avendo vinto due triangoli su cinque (ADR-095)."""
+    uno, due = _utente("uno"), _utente("due")
+    regole = {"match_distance": 5, "is_race_to": False, "player1_handicap": 2}
+    _di_gara(None, uno, due, punti, uno, **regole)
+    db_session.commit()
+
+    (di_uno,), (di_due,) = partite_di(uno.id), partite_di(due.id)
+
+    assert (di_uno.my_score, di_uno.opponent_score) == punti
+    assert (di_uno.racks_won, di_uno.racks_lost) == triangoli
+    assert (di_due.racks_lost, di_due.racks_won) == triangoli
+
+
+def test_il_csv_ha_le_partite_dello_storico_piu_quelle_in_attesa(scenario):
+    client, io_, _altri = scenario
+
+    righe = _csv(client, io_)
+
+    assert len(righe) == len(partite_di(io_.id, vista=Vista.TUTTE)) == 9
+    per_livello = [r["certificazione"] for r in righe]
+    assert per_livello.count("torneo") == 5
+    assert per_livello.count("confermata") == 3
+    assert per_livello.count("in_attesa") == 1
+    # Il pareggio non è una sconfitta.
+    assert [r["risultato"] for r in righe if r["punteggio"] == "3-3"] == ["Tie", "Tie"]
+
+
+def test_il_csv_si_scarica_anche_se_una_partita_ha_perso_la_gara(logged_in_client):
+    client, io_ = logged_in_client(role="player", username_prefix="orfano")
+    _di_gara(None, io_, _utente("avv"), (5, 2), io_)
+    db.session.commit()
+
+    (riga,) = _csv(client, io_)
+
+    assert (riga["competizione"], riga["risultato"]) == ("", "Win")
+
+
+def test_l_archivio_contiene_ogni_riga_anche_non_conclusa(scenario):
+    from routes.player.exports import _collect_user_data
+
+    _client, io_, (_anna, _bruno, carla) = scenario
+    _sfida(io_, carla, (0, 0), None, MatchStatus.SCHEDULED)
+    db.session.commit()
+
+    dati = _collect_user_data(io_.id)
+
+    assert len(dati["matches"]) == 6  # anche la X e la partita a tre
+    assert [m["result"] for m in dati["matches"]].count("tie") == 1
+    sfide = dati["individual_matches"]
+    assert sorted(s["result"] for s in sfide) == [
+        "loss",
+        "pending",
+        "pending",
+        "tie",
+        "win",
+    ]
+    assert {s["opponent"] for s in sfide} == {carla.username}
+
+
+def test_i_filtri_offrono_avversari_e_sale_delle_sfide(scenario):
+    _client, io_, altri = scenario
+
+    opzioni = PlayerHistoryService.get_filter_options(io_.id)
+
+    assert {u.id for u in opzioni["opponents"]} == {u.id for u in altri}
+    assert opzioni["venues"] == ["Sala della gara", "Sala delle sfide"]
+
+
+def test_gli_avversari_offerti_sono_quelli_delle_partite(scenario):
+    """Due letture diverse, una sola regola: id in SQL e voci in memoria."""
+    _client, io_, _altri = scenario
+
+    for vista in Vista:
+        dalle_voci = {
+            i for v in partite_di(io_.id, vista=vista) for i in v.opponent_ids
+        }
+        assert avversari_di(io_.id, vista) == dalle_voci
+
+
+def test_le_query_non_crescono_con_le_partite(db_session):
+    uno, due = _utente("uno"), _utente("due")
+
+    def _query_per_leggere() -> int:
+        db_session.commit()
+        db_session.expunge_all()
+        contate = []
+
+        def _conta(*_args):
+            contate.append(1)
+
+        event.listen(db.engine, "before_cursor_execute", _conta)
+        try:
+            partite_di(id_uno)
+        finally:
+            event.remove(db.engine, "before_cursor_execute", _conta)
+        return len(contate)
+
+    id_uno = uno.id
+    _di_gara(None, uno, due, (5, 2), uno)
+    _sfida(uno, due, (5, 2), uno)
+    con_due = _query_per_leggere()
+
+    uno, due = db_session.get(User, id_uno), _utente("tre")
+    for _ in range(10):
+        _di_gara(None, uno, due, (5, 2), uno)
+        _sfida(uno, due, (5, 2), uno)
+
+    assert _query_per_leggere() == con_due
