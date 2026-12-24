@@ -20,17 +20,19 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional
 
 from models.base import db
 from models.competition.impostazioni import (
-    IMPOSTAZIONI,
-    PER_CAMPO,
-    PER_COLONNA_DEL_CAMPIONATO,
-    Impostazione,
+    PROPOSTE_DAL_CAMPIONATO,
+    PROPOSTE_PER_CAMPO,
+    PROPOSTE_PER_COLONNA,
+    ImpostazioneProposta,
     e_a_girone,
     ha_piu_gironi,
 )
 from models.storia.service import serializza
 
 #: Il valore del campionato → il campo della gara che lo riceve.
-CAMPI_PROPOSTI: Dict[str, str] = {i.dal_campionato: i.campo for i in IMPOSTAZIONI}
+CAMPI_PROPOSTI: Dict[str, str] = {
+    i.dal_campionato: i.campo for i in PROPOSTE_DAL_CAMPIONATO
+}
 
 
 @dataclass
@@ -62,7 +64,9 @@ def gare_proponibili(campionato: Any) -> List[Any]:
     ]
 
 
-def _si_propone(impostazione: Impostazione, gara: Any, cambiano_i_gironi: bool) -> bool:
+def _si_propone(
+    impostazione: ImpostazioneProposta, gara: Any, cambiano_i_gironi: bool
+) -> bool:
     """Se il valore del campionato ha senso per questa gara, com'è o come sarebbe.
 
     A una gara a girone unico la fase finale si propone solo insieme ai
@@ -84,7 +88,7 @@ def proposta(campionato: Any, cambi: Mapping[str, Iterable[Any]]) -> List[GaraPr
     for gara in gare_proponibili(campionato):
         voce = GaraProposta(gara=gara)
         for campo_camp, (vecchio, nuovo) in cambi.items():
-            impostazione = PER_COLONNA_DEL_CAMPIONATO.get(campo_camp)
+            impostazione = PROPOSTE_PER_COLONNA.get(campo_camp)
             if impostazione is None or not _si_propone(
                 impostazione, gara, cambiano_i_gironi
             ):
@@ -108,7 +112,7 @@ def proposta(campionato: Any, cambi: Mapping[str, Iterable[Any]]) -> List[GaraPr
 
 def _valore_da_scrivere(campo_gara: str, grezzo: Any) -> Dict[str, Any]:
     """Il valore salvato nella storia (testo) → i campi della gara da scrivere."""
-    valore = PER_CAMPO[campo_gara].dal_testo(grezzo)
+    valore = PROPOSTE_PER_CAMPO[campo_gara].dal_testo(grezzo)
     if campo_gara != "billiard_hall_id":
         return {campo_gara: valore}
 
@@ -145,7 +149,7 @@ def applica(
         valori: Dict[str, Any] = {}
         for campo_gara in campi:
             if campo_gara in nuovi:
-                nuovo = PER_CAMPO[campo_gara].per_la_gara(
+                nuovo = PROPOSTE_PER_CAMPO[campo_gara].per_la_gara(
                     ammesse[gara_id], nuovi[campo_gara]
                 )
                 valori.update(_valore_da_scrivere(campo_gara, nuovo))

@@ -19,6 +19,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Il Regolamento di gara dice come si abbina il primo turno e se c'è la
+  finalina.** Il criterio del primo turno si legge dove si sceglie (Amalfi e
+  tabelloni), la finalina per il 3° posto nell'eliminazione diretta. Accanto
+  alla formula a gironi si vede ora anche l'ultima modifica della fase finale.
 - **Correggere un risultato a gara conclusa, da console.** Il giorno dopo la
   gara 3 della Ronin Cup 2 si è scoperto che al primo turno MARCO–MAX P era
   3-2 e non 2-3. L'app corregge un risultato solo a gara in corso, e così
