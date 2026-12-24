@@ -51,6 +51,15 @@ class TestIlParserLeggeLaCasella:
         data = _parse(app, BASE_FORM)
         assert data["has_handicap"] is None
 
+    def test_il_tipo_di_handicap(self, app):
+        """Assente dal modulo non si tocca, sconosciuto si rifiuta (ADR-095)."""
+        assert "handicap_type" not in _parse(app, BASE_FORM)
+        for scritto, letto in (("triangoli", "triangoli"), ("", "al_tavolo")):
+            data = _parse(app, {**BASE_FORM, "handicap_type": scritto})
+            assert data["handicap_type"] == letto
+        with pytest.raises(ValueError):
+            _parse(app, {**BASE_FORM, "handicap_type": "palline"})
+
     def test_il_menu_del_campionato_conserva_i_tre_stati(self, app):
         """Dentro un campionato «eredita» è uno stato reale, non un'assenza."""
         assert (

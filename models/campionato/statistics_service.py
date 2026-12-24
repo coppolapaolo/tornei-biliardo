@@ -148,9 +148,17 @@ class TournamentStatisticsService:
         )
         total_completed_matches = completed_matches_query.scalar() or 0
 
-        # Rack totali giocati (somma dei punteggi di tutti i match completati)
+        # Rack totali giocati: la somma dei punteggi di tutti i match completati,
+        # senza il vantaggio di partenza, che non si gioca (ADR-095)
         rack_sum_query = (
-            db.session.query(func.sum(Match.player1_score + Match.player2_score))
+            db.session.query(
+                func.sum(
+                    Match.player1_score
+                    + Match.player2_score
+                    - func.coalesce(Match.player1_handicap, 0)
+                    - func.coalesce(Match.player2_handicap, 0)
+                )
+            )
             .join(Gara, Match.gara_id == Gara.id)
             .filter(
                 Gara.campionato_id == campionato_id,

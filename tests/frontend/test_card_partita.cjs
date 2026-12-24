@@ -116,6 +116,16 @@ async function la_partita_a_due_si_ferma_alla_distanza() {
   assert.strictEqual(esatto.piu(2).disabled, true);
 }
 
+async function il_vantaggio_di_partenza_non_si_toglie() {
+  // C contro A, cinque triangoli: C parte da 2 e la somma arriva a 7.
+  const a = ambiente('data-tipo="due" data-punti="2,4" data-min="2,0" data-max="7" data-race-to="0" ' +
+    'data-url="/admin/match/9/punteggio" data-campi="player1_score,player2_score" data-stato="in_corso"', 2, []);
+  a.w.CardPartita.aggiorna(a.card);
+  assert.strictEqual(a.card.querySelector('.c7-partita__meno[data-lato="1"]').disabled, true);
+  assert.strictEqual(a.card.querySelector('.c7-partita__meno[data-lato="2"]').disabled, false);
+  assert.strictEqual(a.piu(1).disabled, false, "a 6 manca ancora un triangolo");
+}
+
 async function il_trio_segue_i_piu_del_server() {
   const a = ambiente('data-tipo="trio" data-punti="0,0,0" data-piu="1,1,0" ' +
     'data-url="/admin/gara/trio/7/punteggio" data-campi="player1_racks,player2_racks,player3_racks" data-stato="in_corso"', 3,
@@ -341,6 +351,7 @@ async function se_la_pagina_se_ne_va_la_validazione_parte_lo_stesso() {
 (async function () {
   const prove = [
     la_partita_a_due_si_ferma_alla_distanza,
+    il_vantaggio_di_partenza_non_si_toglie,
     il_trio_segue_i_piu_del_server,
     alla_chiusura_la_pagina_si_ricarica,
     un_rifiuto_rimette_la_card_com_era,

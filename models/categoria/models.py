@@ -12,13 +12,11 @@ una scelta arbitraria di chi organizza, e altrove nel mondo il vocabolario è
 un altro. Un elenco unico d'istanza renderebbe chi lo cura il collo di
 bottiglia di ogni torneo.
 
-Nessuna colonna d'ordinamento: le categorie si mostrano in ordine alfabetico.
-La regola che le usa — l'ELO nelle gare con handicap — confronta soltanto
-l'uguaglianza, quindi l'ordine non le serve. Scelta presa sapendo che
-l'alfabeto mente su questa scala (``A B C E N`` mette gli esordienti prima dei
-nazionali). Quando arriverà l'handicap sul punteggio, dove la differenza fra
-due categorie *è* il numero di rack, servirà aggiungere l'ordine: è una
-colonna, non un rifacimento. Vedi ADR-049.
+Le categorie si mostrano in ordine alfabetico, e per l'ELO nelle gare con
+handicap conta solo l'uguaglianza (ADR-049). La forza sta in ``livello``: la
+usa solo l'handicap in triangoli, dove la differenza fra due livelli è il
+vantaggio di partenza (ADR-095). L'alfabeto non può darla: ``A B C E N`` mette
+gli esordienti prima dei nazionali.
 """
 
 from __future__ import annotations
@@ -28,6 +26,9 @@ from ..shared.naming import clean_display_name, normalize_list_name
 
 #: I nomi delle categorie sono sigle o parole singole: "N", "B", "Esordienti".
 MAX_NAME_LENGTH = 50
+
+#: Oltre, più che una categoria debole è un errore di battitura.
+MAX_LIVELLO = 20
 
 
 class Categoria(BaseModel):
@@ -75,6 +76,10 @@ class Categoria(BaseModel):
     # informazione: compone il listino che la vetrina mostra. NULL = la
     # categoria non è nel listino.
     entry_fee = db.Column(db.Float, nullable=True)
+
+    # Quanto è forte la categoria: 1 la più forte. Due categorie possono avere
+    # lo stesso livello. NULL = nessuno l'ha scritto (ADR-095).
+    livello = db.Column(db.Integer, nullable=True)
 
     campionato = db.relationship("Campionato", foreign_keys=[campionato_id])
     gara = db.relationship("Gara", foreign_keys=[gara_id])

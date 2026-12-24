@@ -451,6 +451,10 @@
                             <small class="text-muted">{{ _("Le partite con handicap non aggiornano il rating Elo quando i giocatori sono di categorie diverse.") }}</small>
                         </div>
 
+{% with handicap_da='create_has_handicap', handicap_id='create_handicap_type', handicap_ereditato=campionato and campionato.has_handicap %}
+{% include "components/_campo_tipo_handicap.html" %}
+{% endwith %}
+
                         {# Limite di tempo (ADR-077): il valore del campionato
                            compare già scritto, perché la gara lo riceve quando
                            nasce (ADR-075). #}

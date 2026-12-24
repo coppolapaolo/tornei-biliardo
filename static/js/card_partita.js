@@ -14,6 +14,9 @@
  * - `x`    — un lato, da 0 a `data-max`. Non salva: il punteggio parte con
  *            «Convalida».
  *
+ * `data-min` («2,0», facoltativo) e' il vantaggio di partenza dell'handicap in
+ * triangoli: sotto non si scende, e `data-max` lo comprende (ADR-095).
+ *
  * Il punteggio sta in `data-punti` («3,1» o «2,1,0»), i nomi dei campi da
  * inviare in `data-campi`, l'indirizzo in `data-url`. I pulsanti portano
  * `data-lato` (da 1) e i numeri `data-num` (da 1).
@@ -61,7 +64,8 @@
     const tipo = el.dataset.tipo || 'due';
     const p = punti(el);
     const max = parseInt(el.dataset.max || '0', 10);
-    const meno = p.map(function (v) { return v > 0; });
+    const min = numeri(el.dataset.min);
+    const meno = p.map(function (v, i) { return v > (min[i] || 0); });
     let piu;
     if (tipo === 'trio' && el.dataset.piu !== undefined) {
       const accesi = numeri(el.dataset.piu);

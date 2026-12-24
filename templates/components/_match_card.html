@@ -69,7 +69,7 @@
       {# Il menu della partita (canvas, 2S): cambia tavolo, azzera, apri il
          segnapunti. Il foglio e' uno solo e legge questi attributi. #}
       {% if user_can_manage and not match.is_bye and not match.is_trio %}
-      {% set _has_scores = (match.player1_score > 0 or match.player2_score > 0) %}
+      {% set _has_scores = match.has_scored_racks %}
       <button type="button" class="c7-iconbtn c7-iconbtn--menu" onclick="apriMenuPartita(this)"
               aria-label="{{ _('Menu della partita') }}" title="{{ _('Menu della partita') }}"
               data-match-id="{{ match.id }}"
@@ -187,7 +187,7 @@
     {% if user_can_manage %}
       {% set can_modify = match_can_modify.get(match.id, True) %}
       {% set has_table = match.table_assignment %}
-      {% set has_scores = (match.player1_score > 0 or match.player2_score > 0) %}
+      {% set has_scores = match.has_scored_racks %}
       {% if match.is_trio and match.trio_match %}
         {% set has_scores = (match.trio_match.player1_racks > 0 or match.trio_match.player2_racks > 0 or match.trio_match.player3_racks > 0) %}
       {% endif %}
@@ -207,7 +207,7 @@
               </button>
             {% else %}
               <button class="btn btn-primary" style="flex: 1;" data-bs-toggle="modal" data-bs-target="#quickResultModal"
-                      onclick='openQuickResult({{ match.id }}, {{ match.player1.username|tojson }}, {{ match.player2.username|tojson }}, {{ match.player1_score }}, {{ match.player2_score }}, {{ (match.started_at|time_local|string if match.started_at else "")|tojson }}, {{ match.effective_distance }}, {{ 'true' if match.effective_is_race_to else 'false' }})'>
+                      onclick='openQuickResult({{ match.id }}, {{ match.player1.username|tojson }}, {{ match.player2.username|tojson }}, {{ match.player1_score }}, {{ match.player2_score }}, {{ (match.started_at|time_local|string if match.started_at else "")|tojson }}, {{ match.score_limit }}, {{ 'true' if match.effective_is_race_to else 'false' }}, {{ match.start_scores|list|tojson }})'>
                 {{ _('Inserisci risultato') }}
               </button>
             {% endif %}

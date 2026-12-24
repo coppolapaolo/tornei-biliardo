@@ -86,6 +86,16 @@ def leggi_tetto_dei_gironi(grezzo: Any) -> int:
     return tetto
 
 
+def leggi_tipo_di_handicap(grezzo: Any) -> str:
+    """Il tipo di handicap dal modulo; vuoto è quello di sempre, al tavolo."""
+    from models.status_enum import HandicapType, choices
+
+    valore = str(grezzo or "").strip() or HandicapType.AL_TAVOLO.value
+    if valore not in choices(HandicapType):
+        raise ValueError(_("Tipo di handicap sconosciuto: %(v)s", v=valore))
+    return valore
+
+
 def leggi_composizione(grezzo: Any) -> str:
     """La composizione dei gironi dal modulo: una delle voci ammesse."""
     from models.matchmaking.gironi import ComposizioneGironi
@@ -311,6 +321,11 @@ class GaraFormParser:
             data["has_handicap"] = False
         else:
             data["has_handicap"] = None  # eredita dal campionato
+        # Assente dal modulo = non toccare.
+        if "handicap_type" in request.form:
+            data["handicap_type"] = leggi_tipo_di_handicap(
+                request.form.get("handicap_type")
+            )
 
         # ── Limite di tempo per partita (ADR-077) ────────────────
         # Assente dal modulo = non toccare (in creazione: come il campionato).
@@ -495,6 +510,7 @@ class GaraFormParser:
         "match_distance",
         "is_race_to_sets",
         "has_handicap",
+        "handicap_type",
         "time_limit_minutes",
         "start_rule",
         "break_rule",
@@ -611,6 +627,8 @@ class GaraFormParser:
             data["has_handicap"] = (
                 True if grezzo == "true" else False if grezzo == "false" else None
             )
+        if "handicap_type" in ammessi and "handicap_type" in form:
+            data["handicap_type"] = leggi_tipo_di_handicap(form.get("handicap_type"))
         if "time_limit_minutes" in ammessi and "time_limit_minutes" in form:
             data["time_limit_minutes"] = self._parse_time_limit()
         if (

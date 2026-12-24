@@ -290,6 +290,17 @@ class TestDistanceFactoryMethods:
         assert distance.is_race_to_racks is False
         assert distance.get_winning_racks() == 4
 
+    def test_il_vantaggio_sposta_il_limite_non_i_triangoli(self):
+        """Con 2 di vantaggio se ne giocano 5 e il punteggio arriva a 7 (ADR-095)."""
+        distance = Distance(racks=5, is_race_to_racks=False, head_start=2)
+        assert (distance.racks, distance.score_limit) == (5, 7)
+
+    def test_il_vantaggio_vuole_triangoli_esatti(self):
+        with pytest.raises(ValueError):
+            Distance(racks=5, is_race_to_racks=True, head_start=2)
+        with pytest.raises(ValueError):
+            Distance(racks=5, is_race_to_racks=False, head_start=-1)
+
     def test_from_match_single_set(self):
         """Create Distance from single-set match.
 
@@ -312,6 +323,7 @@ class TestDistanceFactoryMethods:
             effective_distance = 5
             effective_is_race_to = True
             effective_is_race_to_sets = True
+            start_scores = (0, 0)
 
         match = MockMatch()
         distance = Distance.from_match(match)

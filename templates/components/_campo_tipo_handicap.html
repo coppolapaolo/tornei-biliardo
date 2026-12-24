@@ -1,0 +1,38 @@
+{# Il tipo di handicap (ADR-095) — Design System 7c.
+
+   Sta sotto «Gioco con handicap» nei moduli della gara, e si vede solo
+   quando l'handicap c'è. Nascosto viaggia comunque: il tipo scelto non si
+   perde spegnendo e riaccendendo l'handicap, e senza handicap non conta.
+
+   Parametri:
+   - handicap_da: id del comando «Gioco con handicap» (default `has_handicap`),
+     una casella o un menu a tre voci
+   - handicap_id: id del menu (default `handicap_type`)
+   - handicap_tipo: il valore scelto (default «al tavolo»)
+   - handicap_ereditato: cosa vuol dire la voce «eredita» del menu #}
+{% set _da = handicap_da|default('has_handicap') %}
+{% set _id = handicap_id|default('handicap_type') %}
+{% set _tipo = handicap_tipo|default(none) or HandicapType.AL_TAVOLO.value %}
+<div class="mb-3" id="{{ _id }}_campo">
+  <label for="{{ _id }}" class="form-label" data-help="gara-tipo-di-handicap">{{ _('Tipo di handicap') }}</label>
+  <select class="form-select" id="{{ _id }}" name="handicap_type">
+    <option value="{{ HandicapType.AL_TAVOLO.value }}"{% if _tipo == HandicapType.AL_TAVOLO.value %} selected{% endif %}>{{ _('Concordato al tavolo') }}</option>
+    <option value="{{ HandicapType.TRIANGOLI.value }}"{% if _tipo == HandicapType.TRIANGOLI.value %} selected{% endif %}>{{ _('In triangoli, per categoria') }}</option>
+  </select>
+  <small class="text-muted">{{ _('In triangoli, chi è di categoria inferiore parte da +1 per ogni livello di differenza. Serve un numero esatto di triangoli; il livello si scrive nell’elenco «Categorie».') }}</small>
+</div>
+<script>
+  (function () {
+    const comando = document.getElementById({{ _da|tojson }});
+    const campo = document.getElementById({{ (_id ~ '_campo')|tojson }});
+    if (!comando || !campo) return;
+    const ereditato = {{ (handicap_ereditato|default(false) and true)|tojson }};
+    function aggiorna() {
+      campo.hidden = comando.type === 'checkbox'
+        ? !comando.checked
+        : !(comando.value === 'true' || (comando.value === '' && ereditato));
+    }
+    comando.addEventListener('change', aggiorna);
+    aggiorna();
+  })();
+</script>

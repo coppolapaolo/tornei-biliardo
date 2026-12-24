@@ -1,0 +1,10 @@
+{# Il vantaggio di partenza dell'handicap in triangoli (ADR-095), in parole.
+   Vuoto quando non c'è: le sfide individuali non hanno `start_scores`. Si
+   importa `with context`, per la traduzione. #}
+{% macro vantaggio(match) -%}
+{% set _parte = match.start_scores if match.start_scores is defined else (0, 0) -%}
+{% if _parte[0] or _parte[1] -%}
+{% set _nome = match.player1.username if _parte[0] else match.player2.username -%}
+{{ _('%(nome)s parte da +%(n)s', nome=_nome, n=_parte|sum) }}
+{%- endif %}
+{%- endmacro %}

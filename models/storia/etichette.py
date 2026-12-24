@@ -37,6 +37,7 @@ ETICHETTE: Dict[str, object] = {
     "match_distance": _l("Set per vincere"),
     "is_race_to_sets": _l("Si vince al numero di set"),
     "has_handicap": _l("Handicap"),
+    "handicap_type": _l("Tipo di handicap"),
     "time_limit_minutes": _l("Limite di tempo per partita"),
     "start_rule": _l("Chi apre"),
     "break_rule": _l("Chi spacca"),
@@ -196,6 +197,10 @@ def _valori_noti() -> Dict[str, Dict[str, object]]:
         "risposta": {
             "accettato": _l("ha accettato"),
             "rifiutato": _l("ha rifiutato"),
+        },
+        "handicap_type": {
+            "al_tavolo": _l("concordato al tavolo"),
+            "triangoli": _l("in triangoli, per categoria"),
         },
         "group_seeding": {
             "sorteggio": _l("a sorteggio"),

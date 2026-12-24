@@ -243,6 +243,9 @@
             {%- elif match.gara %}{{ match.gara|gara_display_name }} <span class="c7-sep">·</span> {{ _('Turno') }} {{ match.round_number }}
             {%- else %}{{ _('Sfida individuale') }}{% endif -%}
             {%- if distance %} <span class="c7-sep">·</span> {{ distance|format_distance }}{% endif -%}
+            {%- import "components/_vantaggio.html" as v with context %}
+            {%- set _vantaggio = v.vantaggio(match)|trim %}
+            {%- if _vantaggio %} <span class="c7-sep">·</span> {{ _vantaggio }}{% endif -%}
             {#- L'ora d'inizio e' naive-UTC sul DB: `|time_local` la riporta nel
                 fuso di chi legge (ADR-043). Scriverla grezza la sposterebbe, in
                 silenzio. -#}

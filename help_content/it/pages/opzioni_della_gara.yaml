@@ -154,14 +154,25 @@ blocks:
       - name: "Gioco con handicap"
         values: "predefinito no"
         text: >-
-          Dichiara che in questa gara i giocatori non partono alla pari: il
-          vantaggio lo concordate voi al tavolo, l'app non toglie né aggiunge
-          triangoli. Quello che cambia è il **rating**: si aggiorna solo nelle
+          Dichiara che in questa gara i giocatori non partono alla pari. Da
+          dove viene il vantaggio lo dice il **tipo di handicap**, qui sotto.
+          In ogni caso cambia il **rating**: si aggiorna solo nelle
           partite fra giocatori della stessa [categoria](/aiuto/organizzare/categorie), e
           resta fermo in tutte le altre. Va deciso **prima di aprire le
           iscrizioni**: chi si iscrive ha diritto di sapere se la gara è con
           handicap.
         hint: gara.handicap
+      - name: "Tipo di handicap"
+        values: "concordato al tavolo · in triangoli, per categoria · predefinito al tavolo"
+        text: >-
+          **Concordato al tavolo**: il vantaggio lo decidete voi e l'app non
+          toglie né aggiunge triangoli. **In triangoli, per categoria**: chi è
+          di categoria inferiore parte da +1 per ogni livello di differenza, e
+          il punteggio comincia da lì. Serve un numero **esatto** di triangoli;
+          non si usa con i set, con il trio o con un tabellone. Prima di
+          avviare, ogni iscritto deve avere la categoria e ogni categoria il
+          suo [livello](/aiuto/organizzare/categorie).
+        hint: gara.tipo_di_handicap
       - name: "Limite di tempo per partita"
         values: "facoltativo · da 1 a 600 minuti · vuoto = nessun limite"
         text: >-
@@ -382,4 +393,4 @@ blocks:
       - q: "Perché non riesco a selezionare «Trio»?"
         a: "Il trio è possibile solo per distanze fra 2 e 7 e non con le strategie a tabellone. Se la distanza è fuori da quell'intervallo, l'opzione non è disponibile."
       - q: "L'handicap incide sulle classifiche?"
-        a: "Sì: la classifica usa i punteggi effettivi, cioè quelli che avete scritto dopo aver applicato l'handicap. Il rating personale invece si muove solo nelle partite fra giocatori della stessa categoria."
+        a: "Sì: la classifica usa i punteggi effettivi, handicap compreso: nel tipo «In triangoli» il vantaggio di partenza conta anche nella differenza triangoli. Il rating personale invece si muove solo nelle partite fra giocatori della stessa categoria."

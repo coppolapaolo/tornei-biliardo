@@ -60,6 +60,7 @@ from models.base import db
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
 
+from .handicap_triangoli import verifica_punteggio
 from .models import Match, MatchCorrection, Rack
 
 
@@ -532,6 +533,7 @@ class MatchCorrectionService:
             raise ValueError(str(_("I triangoli non possono essere negativi")))
 
         distanza = match.distance_config
+        verifica_punteggio(match, p1, p2)
 
         if match.closed_on_time:
             # Interrotta a tempo (ADR-077): il punteggio può restare sotto la
@@ -548,7 +550,7 @@ class MatchCorrectionService:
                             )
                         )
                     )
-            elif p1 + p2 > distanza.racks:
+            elif p1 + p2 > distanza.score_limit:
                 raise ValueError(
                     str(
                         _(
@@ -580,13 +582,14 @@ class MatchCorrectionService:
 
         # Esattamente N triangoli: si giocano tutti, e il pareggio esiste
         # quando N è pari.
-        if p1 + p2 != distanza.racks:
+        if p1 + p2 != distanza.score_limit:
             raise ValueError(
                 str(
                     _(
                         "Si giocano esattamente %(n)s triangoli: la somma dei "
-                        "due punteggi deve fare %(n)s",
+                        "due punteggi deve fare %(somma)s",
                         n=distanza.racks,
+                        somma=distanza.score_limit,
                     )
                 )
             )

@@ -2,8 +2,8 @@ title: "Categories"
 section: organizzare
 kind: approfondimento
 audience: [direttore, giocatore]
-minutes: 4
-summary: "In handicap competitions, categories decide which matches count towards the rating; with a fee list they tell who pays what."
+minutes: 5
+summary: "In handicap competitions, categories decide which matches count towards the rating and, if you want, how far ahead each player starts; with a fee list they tell who pays what."
 screens: [admin.competition.gara_detail, admin.competition.gara_impostazioni]
 related: [opzioni_della_gara, gestire_le_iscrizioni, profilo_e_statistiche]
 
@@ -99,6 +99,25 @@ blocks:
       still opens, but only to read it.
 
   - type: heading
+    id: livello
+    title: "The level, for the handicap in racks"
+
+  - type: text
+    text: >-
+      If the competition uses the handicap **in racks, by category**, the app
+      needs to know which category is stronger. Open the **Categories** list,
+      tap an entry and write its **level**: 1 is the strongest, then 2, 3 and
+      so on. Between two players, the one with the higher number starts ahead
+      by as many racks as the difference.
+
+  - type: text
+    text: >-
+      The round **does not start** while an entrant has no category or a
+      category in use has no level: the app tells you who and which. Like the
+      category, a level changed once play is under way applies to the matches
+      of later rounds.
+
+  - type: heading
     id: quando
     title: "How long you can change them"
 
@@ -117,6 +136,8 @@ blocks:
       If you start the first round with somebody who has no category, the app
       tells you before going ahead. You can carry on anyway — you may not know a
       guest's level — but their matches will stay out of the rating.
+      With the handicap in racks, though, the round does not start: without a
+      category the head start cannot be worked out.
 
   - type: heading
     id: listino
@@ -170,7 +191,7 @@ blocks:
       - q: "I left somebody without a category: what happens?"
         a: "Their matches do not count towards the rating, just as before categories existed. \"I don't know\" is not the same as \"same level\": the app does not guess."
       - q: "Do categories change the score of a match?"
-        a: "No. You apply the handicap at the table; the app neither adds nor removes racks. Categories only decide which matches count towards the rating."
+        a: "It depends on the type of handicap. If it is agreed at the table, no: the app neither adds nor removes racks, and categories only decide which matches count towards the rating. If it is in racks, yes: the lower-category player starts from +1 for every level of difference."
       - q: "Do I have to reassign them for every competition in the championship?"
         a: "No: at the next competition each player's category comes back automatically. You only correct whoever has moved up or down in the meantime."
       - q: "What order do they appear in?"

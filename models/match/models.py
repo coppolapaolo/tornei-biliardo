@@ -175,12 +175,11 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
     # NULL = eredita da gara (→ campionato). Vedi effective_has_handicap.
     # Un match con handicap effettivo NON aggiorna il rating Elo.
     has_handicap = db.Column(db.Boolean, nullable=True, default=None)
-    player1_handicap = db.Column(
-        db.Integer, default=0
-    )  # Starting advantage for player1
-    player2_handicap = db.Column(
-        db.Integer, default=0
-    )  # Starting advantage for player2
+    # Il vantaggio di partenza nell'handicap a triangoli (ADR-095): il
+    # punteggio di ognuno comincia da qui e lo comprende. Si legge da
+    # `start_scores`; lo scrive `handicap_triangoli.fissa_vantaggio`.
+    player1_handicap = db.Column(db.Integer, default=0)
+    player2_handicap = db.Column(db.Integer, default=0)
     # NB: c'era una `handicap_rule_id` con FK verso `handicap_rule`, tolta con
     # quella tabella (ADR-049). Sui DB con SQLite < 3.35 la colonna sopravvive
     # sul disco, orfana: non essendo dichiarata qui, SQLAlchemy non la
@@ -345,7 +344,7 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
 
         For regular matches:
         - Race to N: one player reached N racks
-        - Exactly N: total racks played == N
+        - Exactly N: total racks played == N, plus the head start (ADR-095)
 
         For trio matches:
         - All required racks have been played per TrioConfig
@@ -367,10 +366,43 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
 
         # Regular 2-player match — usa Distance VO per rispettare gli override
         # per match/turno (ADR-027). Niente accesso diretto a self.gara.distance.
-        distance = self.effective_distance
+        limit = self.score_limit
         if self.effective_is_race_to:
-            return self.player1_score >= distance or self.player2_score >= distance
-        return self.player1_score + self.player2_score == distance
+            return self.player1_score >= limit or self.player2_score >= limit
+        return self.player1_score + self.player2_score == limit
+
+    @property
+    def start_scores(self) -> tuple[int, int]:
+        """Da quanto parte il punteggio dei due giocatori (ADR-095)."""
+        return self.player1_handicap or 0, self.player2_handicap or 0
+
+    @property
+    def score_limit(self) -> int:
+        """Il punteggio a cui la partita finisce, vantaggio compreso (ADR-095).
+
+        È nell'unità di `player*_score`: set nelle partite a set, triangoli
+        nelle altre (dove coincide con `Distance.score_limit`).
+        """
+        return self.effective_distance + sum(self.start_scores)
+
+    @property
+    def has_scored_racks(self) -> bool:
+        """Il punteggio si è mosso da quello di partenza."""
+        return (self.player1_score or 0, self.player2_score or 0) != self.start_scores
+
+    @property
+    def racks_won(self) -> tuple[int, int]:
+        """I triangoli vinti sul tavolo: il punteggio senza il vantaggio.
+
+        Una partita persa a tavolino prima di cominciare finisce ``r``–0, un
+        punteggio che il vantaggio non lo comprende: è la sola che si chiude
+        sotto il limite.
+        """
+        score1, score2 = self.player1_score or 0, self.player2_score or 0
+        if MatchStatus.is_finished(self.status) and score1 + score2 < self.score_limit:
+            return score1, score2
+        start1, start2 = self.start_scores
+        return score1 - start1, score2 - start2
 
     @property
     def has_time_limit(self) -> bool:
@@ -413,7 +445,7 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
         """
         if self.table_assignment:
             return False
-        if (self.player1_score or 0) + (self.player2_score or 0):
+        if self.has_scored_racks:
             return False
         if self.is_trio:
             # I triangoli del trio stanno su `TrioRack`, non su `self.racks`.

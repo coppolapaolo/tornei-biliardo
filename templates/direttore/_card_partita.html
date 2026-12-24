@@ -6,7 +6,7 @@
 
    - in corso      → gli stepper: − e + segnano il punteggio dalla card e
                      salvano al tocco; il + si spegne al limite (distanza del
-                     turno, `effective_distance`, ADR-027). Al limite la
+                     turno più il vantaggio, `score_limit`). Al limite la
                      partita si chiude e il tavolo passa alla prima in attesa;
    - da validare   → card verde: arrivata alla distanza dal segnapunti dei
                      giocatori senza le conferme. Si corregge con − e + e poi
@@ -48,15 +48,19 @@
 {% set _set = scheda.set if scheda and scheda.set else none %}
 {% set mia = current_user.is_authenticated and not finita and (match.player1_id == current_user.id or match.player2_id == current_user.id or (_trio and current_user.id in _trio.ids)) %}
 {% set con_stepper = not mia and can_modify and stato in ('in_corso', 'da_validare') %}
-{% set distanza = match.effective_distance %}
+{# Il limite del punteggio comprende il vantaggio di partenza (ADR-095);
+   sotto il vantaggio non si scende. #}
+{% set limite = match.score_limit %}
+{% set partenza = match.start_scores %}
 {# Nei tabelloni la card dice dove va chi vince (issue #240). #}
 {% set _dest = destinazioni.get(match.id) if destinazioni is defined and destinazioni else none %}
 {% import "components/_tabellone_macros.html" as t with context %}
+{% import "components/_vantaggio.html" as v with context %}
 
-{% macro stepper(n, nome, punti, piu_acceso, unita) -%}
+{% macro stepper(n, nome, punti, piu_acceso, unita, minimo=0) -%}
 <div class="c7-partita__step">
   <button type="button" class="c7-partita__meno" data-lato="{{ n }}" onclick="passoPunteggio(this, -1)"
-          aria-label="{{ _('Un triangolo in meno a %(nome)s', nome=nome) if unita == 'triangoli' else _('Un punto in meno a %(nome)s', nome=nome) }}"{% if punti <= 0 %} disabled{% endif %}>
+          aria-label="{{ _('Un triangolo in meno a %(nome)s', nome=nome) if unita == 'triangoli' else _('Un punto in meno a %(nome)s', nome=nome) }}"{% if punti <= minimo %} disabled{% endif %}>
     <i class="fas fa-minus"></i>
   </button>
   <span class="c7-partita__num c7-num" data-num="{{ n }}">{{ punti }}</span>
@@ -161,8 +165,8 @@
         (1, match.player1.username, _set.set_vinti[0], forfeit_user_ids is defined and match.player1_id in forfeit_user_ids, finita and match.winner_id == match.player1_id, match.player1_id == current_user.id, false),
         (2, match.player2.username, _set.set_vinti[1], forfeit_user_ids is defined and match.player2_id in forfeit_user_ids, finita and match.winner_id == match.player2_id, match.player2_id == current_user.id, false)] %}
 {% else %}
-  {% set ha_punti = match.player1_score > 0 or match.player2_score > 0 %}
-  {% set _stop = (match.player1_score >= distanza or match.player2_score >= distanza) if match.effective_is_race_to else (match.player1_score + match.player2_score >= distanza) %}
+  {% set ha_punti = match.has_scored_racks %}
+  {% set _stop = (match.player1_score >= limite or match.player2_score >= limite) if match.effective_is_race_to else (match.player1_score + match.player2_score >= limite) %}
   {% set lati = [
         (1, match.player1.username, match.player1_score, forfeit_user_ids is defined and match.player1_id in forfeit_user_ids, finita and match.winner_id == match.player1_id, match.player1_id == current_user.id, not _stop),
         (2, match.player2.username, match.player2_score, forfeit_user_ids is defined and match.player2_id in forfeit_user_ids, finita and match.winner_id == match.player2_id, match.player2_id == current_user.id, not _stop)] %}
@@ -190,7 +194,7 @@
          data-match-id="{{ match.id }}" data-stato="{{ stato }}"
          data-p1="{{ match.player1_score }}" data-p2="{{ match.player2_score }}"
          data-p1-name="{{ match.player1.username }}" data-p2-name="{{ match.player2.username if match.player2 else '' }}"
-         data-max="{{ distanza }}" data-race-to="{{ '1' if match.effective_is_race_to else '0' }}"
+         data-max="{{ limite }}" data-min="{{ partenza|join(',') }}" data-race-to="{{ '1' if match.effective_is_race_to else '0' }}"
          {% if forma == 'due' and con_stepper %}data-tipo="due" data-punti="{{ match.player1_score }},{{ match.player2_score }}"
          data-url="{{ url_for('admin.match.punteggio_partita', match_id=match.id) }}" data-campi="player1_score,player2_score"
          {% elif forma == 'trio' and con_stepper %}data-tipo="trio" data-punti="{{ _trio.punti|join(',') }}"
@@ -278,7 +282,7 @@
         {% if vince %}<i class="fas fa-crown c7-partita__corona" title="{{ _('Ha vinto') }}"></i>{% endif %}
       </div>
       {% if _stepper_ai_lati %}
-      {{ stepper(n, nome, punti, piu_acceso, 'triangoli') }}
+      {{ stepper(n, nome, punti, piu_acceso, 'triangoli', partenza[n - 1] if forma == 'due' else 0) }}
       {% elif stato == 'da_giocare' and not _set %}
       <div class="c7-partita__num c7-num c7-partita__num--vuoto">–</div>
       {% else %}
@@ -288,6 +292,9 @@
     </div>
     {% endfor %}
   </div>
+
+  {% set _vantaggio = v.vantaggio(match)|trim %}
+  {% if _vantaggio %}<div class="c7-partita__hint">{{ _vantaggio }}</div>{% endif %}
 
   {# La partita a set: sotto i set vinti, il set che si gioca. #}
   {% if _set and not finita and not mia %}
@@ -345,7 +352,7 @@
     {{ _('Giocati tutti i triangoli dal segnapunti dei giocatori, senza le tre conferme. Se il punteggio non è quello, correggilo con − e + prima di validare.') }}
     {% if _trio.vincitore_id is none %}{{ _('Così è un pareggio: nessuno vince la partita.') }}{% endif %}
     {% else %}
-    {{ _('Chiusa dal segnapunti dei giocatori senza la doppia conferma. Se il punteggio non è quello, correggilo con − e + prima di validare: al %(n)s il + si spegne, è la distanza del turno.', n=distanza) }}
+    {{ _('Chiusa dal segnapunti dei giocatori senza la doppia conferma. Se il punteggio non è quello, correggilo con − e + prima di validare: al %(n)s il + si spegne, è la distanza del turno.', n=match.effective_distance) }}
     {% endif %}
     {% if prossima_in_attesa and match.table_assignment %}
     {{ _('Validare la completa: il tavolo %(t)s passa a %(p1)s – %(p2)s.', t=match.table_assignment, p1=prossima_in_attesa.player1.username, p2=prossima_in_attesa.player2.username) }}
@@ -361,8 +368,8 @@
     {% elif _set %}
     {{ _('si vince a %(n)s set', n=_set.set_da_vincere) if _set.race_to_set else _('esattamente %(n)s set', n=_set.set_da_vincere) }}
     {% if _set.chiusi %}· {% for num, a, b in _set.chiusi %}{{ a }}–{{ b }}{% if not loop.last %} <span class="c7-sep">·</span> {% endif %}{% endfor %}{% endif %}
-    {% elif match.effective_is_race_to %}{{ _('si vince a %(n)s', n=distanza) }} · {{ _('alla distanza la partita si chiude e il tavolo si libera') }}
-    {% else %}{{ _('esattamente %(n)s triangoli', n=distanza) }} · {{ _('alla distanza la partita si chiude e il tavolo si libera') }}{% endif %}
+    {% elif match.effective_is_race_to %}{{ _('si vince a %(n)s', n=limite) }} · {{ _('alla distanza la partita si chiude e il tavolo si libera') }}
+    {% else %}{{ _('esattamente %(n)s triangoli', n=match.effective_distance) }} · {{ _('alla distanza la partita si chiude e il tavolo si libera') }}{% endif %}
   </div>
   {% elif finita and _set and _set.chiusi %}
   <div class="c7-partita__hint">{% for num, a, b in _set.chiusi %}{{ a }}–{{ b }}{% if not loop.last %} <span class="c7-sep">·</span> {% endif %}{% endfor %}</div>

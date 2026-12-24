@@ -155,13 +155,24 @@ blocks:
       - name: "Play with handicap"
         values: "default off"
         text: >-
-          Declares that players do not start level in this competition: you
-          agree the head start at the table, the app neither adds nor removes
-          racks. What changes is the **rating**: it is only updated in matches
+          Declares that players do not start level in this competition. Where
+          the head start comes from is set by the **type of handicap**, below.
+          Either way the **rating** changes: it is only updated in matches
           between players of the same [category](/aiuto/organizzare/categorie), and stays
           put in all the others. Decide it **before opening entries**: whoever
           enters has a right to know whether the competition has a handicap.
         hint: gara.handicap
+      - name: "Type of handicap"
+        values: "agreed at the table · in racks, by category · default at the table"
+        text: >-
+          **Agreed at the table**: you decide the head start, and the app
+          neither adds nor removes racks. **In racks, by category**: the
+          lower-category player starts from +1 for every level of difference,
+          and the score begins there. It needs an **exact** number of racks,
+          and does not work with sets, trio matches or a bracket. Before the
+          start, every entrant needs a category and every category its
+          [level](/aiuto/organizzare/categorie).
+        hint: gara.tipo_di_handicap
       - name: "Time limit per match"
         values: "optional · 1 to 600 minutes · empty = no limit"
         text: >-
@@ -381,4 +392,4 @@ blocks:
       - q: "Why can I not select «Trio»?"
         a: "Trio is only possible for distances between 2 and 7, and not with bracket strategies. If the distance is outside that range the option is unavailable."
       - q: "Does the handicap affect the standings?"
-        a: "Yes: the standings use the effective scores, that is the ones you wrote after applying the handicap. The personal rating, on the other hand, only moves in matches between players of the same category."
+        a: "Yes: the standings use the effective scores, handicap included: with the «In racks» type the head start also counts in the rack difference. The personal rating, on the other hand, only moves in matches between players of the same category."

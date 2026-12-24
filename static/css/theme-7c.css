@@ -4419,6 +4419,10 @@ button.c7-tavolo:not(:disabled):hover { filter: brightness(.96); }
 .c7-elenco__campo .form-select { flex: 1; min-width: 0; }
 /* La quota della categoria (ADR-079): stretta, accanto al nome. */
 .c7-elenco__campo .c7-elenco__quota { flex: 0 0 5.5rem; }
+/* Il livello della categoria (ADR-095): una riga sua, sotto nome e quota. */
+.c7-elenco__campo:has(.c7-elenco__livello) { flex-wrap: wrap; }
+.c7-elenco__livello { order: 1; flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.c7-elenco__campo .c7-elenco__livello > .form-control { flex: 0 0 5.5rem; }
 /* Il listino delle quote nei moduli (ADR-079): nome largo, quota stretta. */
 .c7-listino__righe { gap: 8px; }
 .c7-listino__riga { display: flex; gap: 8px; align-items: center; }

@@ -5177,3 +5177,52 @@ class TestLaGaraDiChiNonEAncoraGarante:
         from models.organizzatore.garanzia import CONTESTAZIONI_PER_LA_GARA
 
         assert CONTESTAZIONI_PER_LA_GARA == 2
+
+
+class TestHandicapInTriangoli:
+    """`SPECIFICHE.md`, «Match», nota del 2026-12-24 (ADR-095)."""
+
+    @staticmethod
+    def _partita(vantaggio: int, player1_score: int, player2_score: int) -> Match:
+        gara = Gara(distance=5, is_race_to=False)
+        return Match(
+            gara=gara,
+            has_handicap=True,
+            player1_id=1,
+            player2_id=2,
+            player1_handicap=vantaggio,
+            player2_handicap=0,
+            player1_score=player1_score,
+            player2_score=player2_score,
+        )
+
+    @pytest.mark.parametrize(
+        "livello1, livello2, attesi",
+        [(3, 1, (2, 0)), (2, 1, (1, 0)), (2, 3, (0, 1)), (2, 2, (0, 0))],
+    )
+    def test_parte_da_piu_n_chi_e_di_categoria_inferiore(
+        self, livello1, livello2, attesi
+    ):
+        """
+        > ogni categoria ha un **livello** (1 è la più forte) e chi è di
+        > categoria inferiore parte da **+n**, con n la differenza dei livelli
+        """
+        from models.match.handicap_triangoli import vantaggi
+
+        assert vantaggi(livello1, livello2) == attesi
+
+    def test_la_partita_si_chiude_a_r_piu_n(self):
+        """
+        > Si giocano sempre **esattamente r triangoli**, quindi la partita si
+        > chiude quando la somma dei punteggi fa **r + n**
+        """
+        assert self._partita(2, 3, 2).score_limit == 7
+        assert not self._partita(2, 3, 3).is_at_distance
+        assert self._partita(2, 4, 3).is_at_distance
+
+    def test_il_vantaggio_non_e_un_triangolo_vinto(self):
+        """
+        > Non conta fra i triangoli **vinti** nelle statistiche del giocatore.
+        """
+        partita = self._partita(2, 4, 3)
+        assert partita.racks_won == (2, 3)

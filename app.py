@@ -485,6 +485,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             ClassificationSystem,
             Discipline,
             GaraStatus,
+            HandicapType,
             MatchStatus,
             ProvaDerivedStatus,
         )
@@ -567,6 +568,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             # non scritta a mano nei template: cambiare il default deve
             # cambiare tutti i moduli insieme.
             "DEFAULT_START_RULE": DEFAULT_START_RULE,
+            "HandicapType": HandicapType,
         }
 
     # Production endpoint allowlist (ADR-028) — pass-through in dev/test.

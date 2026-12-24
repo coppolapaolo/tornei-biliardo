@@ -92,7 +92,7 @@ Parametri:
         {% set match_at_distance = (total_sets >= winning_score) %}
     {% endif %}
 {% elif match.distance_config is defined and match.distance_config %}
-    {% set winning_score = match.effective_distance if match.effective_distance is defined else match.distance_config.get_winning_racks() %}
+    {% set winning_score = match.score_limit if match.score_limit is defined else match.distance_config.score_limit %}
     {% set is_race_to = match.distance_config.is_race_to_racks %}
     {% if is_race_to %}
         {% set match_at_distance = (match.player1_score >= winning_score or match.player2_score >= winning_score) %}

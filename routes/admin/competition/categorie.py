@@ -64,6 +64,18 @@ def avviso_senza_categoria(gara) -> str:
     if not gara.effective_has_handicap:
         return ""
 
+    if gara.handicap_in_triangoli:
+        # Qui non è un avviso ma un blocco: lo dice prima ciò che
+        # `handicap_triangoli.verifica_avvio` direbbe dopo.
+        mancanze = CategoriaService.mancanze_per_il_vantaggio(gara)
+        if not mancanze:
+            return ""
+        return _(
+            "Il turno non partirà: l'handicap in triangoli si calcola dalle "
+            "categorie. %(mancanze)s",
+            mancanze=" ".join(mancanze),
+        )
+
     senza = CategoriaService.count_senza_categoria(gara.id)
     if not senza:
         return ""
@@ -149,27 +161,34 @@ def set_inscription_categoria(gara_id: int, inscription_id: int):
 @login_required
 @gara_manager_required
 def rename_categoria(gara_id: int, categoria_id: int):
-    """Rinomina una voce e, se il foglio la porta, ne cambia la quota (ADR-079).
+    """Rinomina una voce e ne cambia quota e livello, se il foglio li porta.
 
-    La quota si legge prima di toccare il nome: una quota sbagliata deve
+    La quota è del listino (ADR-079), il livello dell'handicap in triangoli
+    (ADR-095). Si leggono prima di toccare il nome: un valore sbagliato deve
     lasciare la voce com'era, non rinominata a metà.
     """
     gara = db.get_or_404(Gara, gara_id)
     porta_quota = "entry_fee" in request.form
+    porta_livello = "livello" in request.form
 
     def aggiorna():
         quota = quota_dal_testo(request.form.get("entry_fee"))
+        livello = CategoriaService.livello_dal_testo(request.form.get("livello"))
         CategoriaService.rename(
             gara, categoria_id, request.form.get("name", ""), current_user
         )
         if porta_quota:
             ListinoService.imposta_quota(categoria_id, quota, current_user)
+        if porta_livello:
+            CategoriaService.imposta_livello(gara, categoria_id, livello, current_user)
 
     return handle_service_action(
         action=aggiorna,
         redirect_url=_back_to_gara(gara_id),
         success_message=(
-            _("Categoria aggiornata") if porta_quota else _("Categoria rinominata")
+            _("Categoria aggiornata")
+            if porta_quota or porta_livello
+            else _("Categoria rinominata")
         ),
         error_prefix=None,
     )

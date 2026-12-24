@@ -439,6 +439,14 @@ Un'altra variante, che si accompagna al break continuo per il set (il giocatore 
 
 Un **match** può essere con handicap o no. Se c'è l'handicap allora dipende dalla differenza di categoria dei giocatori o dalla differenza di rating (elo) dei giocatori. Un esempio di handicap può essere questo: se un giocatore di categoria A è abbinato con uno di categoria C, parte da -2, se è abbinato con uno di categoria B parte da -1 come pure un giocatore di categoria B abbinato con uno di C.
 
+> **Nota (2026-12-24, ADR-095).** L'handicap di una gara ha un **tipo**. **Concordato al tavolo**, il default: il vantaggio lo decidono i giocatori e l'app non tocca i punteggi. **In triangoli, per categoria**: ogni categoria ha un **livello** (1 è la più forte) e chi è di categoria inferiore parte da **+n**, con n la differenza dei livelli. È il vantaggio dell'esempio qui sopra, dato a chi è più debole invece che tolto a chi è più forte: il punteggio non è mai negativo.
+>
+> - Si giocano sempre **esattamente r triangoli**, quindi la partita si chiude quando la somma dei punteggi fa **r + n**. Se finisce pari valgono le regole del pareggio: zero vittorie e zero differenza.
+> - Il **+n conta nella differenza triangoli** della classifica. Senza, chi vince potrebbe avere una differenza negativa e stare dietro a chi ha avuto la X. Non conta fra i triangoli **vinti** nelle statistiche del giocatore.
+> - La **X** resta com'è: una vittoria e zero differenza. A chi non si presenta la partita si dà persa **r–0**, senza vantaggio; chi abbandona a partita cominciata lascia all'avversario i triangoli ancora da giocare.
+> - Non si combina con «al N», i set, il trio, i tabelloni.
+> - Il turno **non parte** se un iscritto non ha la categoria o se una categoria in uso non ha il livello. Categorie e livelli cambiati a gara avviata valgono dal turno successivo.
+
 La app permette anche agli utenti ``player`` di organizzare **match _standalone_** (casual match) con un altro utente. Questi match utilizzano la stessa interfaccia di gestione dei rack dei match di torneo tramite un componente unificato (**BaseMatchMixin**), garantendo una UX coerente.
 
 ### Limite di tempo
