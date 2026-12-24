@@ -735,113 +735,68 @@ class GaraService:
 
     @staticmethod
     def _copia_dal_campionato(campionato_id: int, kwargs: Dict[str, Any]) -> None:
-        """I valori che una volta la gara rileggeva dal campionato, copiati."""
+        """Scrive in ``kwargs`` i valori del campionato che nessuno ha scelto.
+
+        Quali sono e come si leggono lo dice il registro delle impostazioni
+        (ADR-094). Qui restano le regole che guardano più di un'impostazione.
+        """
         from models.campionato.models import Campionato
-        from models.match.break_rules import (
-            DEFAULT_BREAK_RULE,
-            LEGACY_START_RULE,
-            BreakRule,
-            StartRule,
-        )
+        from models.competition.impostazioni import IMPOSTAZIONI
 
         campionato = db.session.get(Campionato, campionato_id)
         if campionato is None:
             return
-        if kwargs.get("start_rule") is None:
-            kwargs["start_rule"] = (
-                StartRule.normalize(campionato.default_start_rule) or LEGACY_START_RULE
-            ).value
-        if kwargs.get("break_rule") is None:
-            kwargs["break_rule"] = (
-                BreakRule.normalize(campionato.default_break_rule) or DEFAULT_BREAK_RULE
-            ).value
-        if kwargs.get("has_handicap") is None:
-            kwargs["has_handicap"] = bool(campionato.has_handicap)
-        if kwargs.get("time_limit_minutes") is None:
-            # Lo zero si copia: «senza limite» è un valore, e copiato confronta
-            # pari col campionato quando un cambio gli si propone (ADR-077).
-            kwargs["time_limit_minutes"] = int(
-                campionato.default_time_limit_minutes or 0
+        fase_finale_scelta = kwargs.get("final_phase_mode") is not None
+        strategia = kwargs.get("matchmaking_strategy")
+        escluse = GaraService._non_dal_campionato(kwargs)
+        for impostazione in IMPOSTAZIONI:
+            if (
+                not impostazione.alla_nascita
+                or impostazione.campo in escluse
+                or impostazione.decisa_in(kwargs)
+            ):
+                continue
+            kwargs[impostazione.campo] = impostazione.valore_alla_nascita(
+                campionato, strategia or campionato.campionato_type
             )
-        # Il primo abbinamento, nella forma che la strategia ammette: girone e
-        # Random sorteggiano sempre. La finale dei playoff ha valori suoi.
-        if kwargs.get("first_round_policy") is None and not kwargs.get(
-            "playoff_config_id"
-        ):
-            from models.matchmaking.configuration import (
-                first_round_policy_for_strategy,
+        if not fase_finale_scelta:
+            kwargs["final_phase_mode"] = GaraService._fase_finale_coi_gironi(
+                kwargs["final_phase_mode"], kwargs["max_groups"]
             )
 
-            kwargs["first_round_policy"] = first_round_policy_for_strategy(
-                kwargs.get("matchmaking_strategy") or campionato.campionato_type,
-                campionato.default_first_round_policy,
-            )
-        # I gironi del girone all'italiana (ADR-076): tetto e composizione.
-        if kwargs.get("max_groups") is None:
-            kwargs["max_groups"] = int(campionato.default_max_groups or 1)
-        if kwargs.get("group_seeding") is None:
-            kwargs["group_seeding"] = campionato.default_group_seeding
-        # La fase finale dopo i gironi (ADR-081): vale solo per il girone
-        # all'italiana, e la finalina proposta è quella del tabellone dopo i
-        # gironi — una gara a eliminazione diretta decide la sua.
+    @staticmethod
+    def _non_dal_campionato(kwargs: Dict[str, Any]) -> set[str]:
+        """Le impostazioni che questa gara decide da sé, qualunque campionato."""
         from models.matchmaking.configuration import MatchmakingStrategy
 
-        from models.matchmaking.fase_finale import FaseFinale
+        escluse = set()
+        # La finale dei playoff ha un primo abbinamento suo.
+        if kwargs.get("playoff_config_id"):
+            escluse.add("first_round_policy")
+        # La finalina del campionato è quella del tabellone dopo i gironi
+        # (ADR-081): una gara a eliminazione diretta decide la sua.
+        if kwargs.get("matchmaking_strategy") != MatchmakingStrategy.ROUND_ROBIN.value:
+            escluse.add("third_place_match")
+        return escluse
+
+    @staticmethod
+    def _fase_finale_coi_gironi(proposta: Any, max_groups: Any) -> str:
+        """La fase finale proposta, se i gironi della gara la reggono.
+
+        Il tabellone è fra i primi di ogni girone: una gara che nasce a girone
+        unico non lo riceve (decisione del 2026-10-11). Le finali per
+        piazzamento vogliono due gironi esatti.
+        """
+        from models.matchmaking.fase_finale import FaseFinale, verifica_piazzamento
         from models.matchmaking.gironi import tetto_di_gironi
 
-        if kwargs.get("final_phase_mode") is None:
-            # Il tabellone è fra i primi di ogni girone: una gara che nasce a
-            # girone unico non lo riceve (decisione del 2026-10-11). Le finali
-            # per piazzamento vogliono due gironi esatti.
-            from models.matchmaking.fase_finale import verifica_piazzamento
-
-            tetto = tetto_di_gironi(kwargs.get("max_groups"))
-            proposta = FaseFinale.resolve(campionato.default_final_phase_mode)
-            if tetto <= 1 or (
-                proposta is FaseFinale.PIAZZAMENTO
-                and verifica_piazzamento(tetto) is not None
-            ):
-                proposta = FaseFinale.NESSUNA
-            kwargs["final_phase_mode"] = proposta.value
-        if kwargs.get("qualifiers_per_group") is None:
-            kwargs["qualifiers_per_group"] = campionato.default_qualifiers_per_group
-        if "final_phase_time_limit_minutes" not in kwargs:
-            kwargs["final_phase_time_limit_minutes"] = (
-                campionato.default_final_phase_time_limit_minutes
-            )
-        # Le altre regole del tabellone, per fase (emendamento del 2026-10-12):
-        # NULL vuol dire «come prima» anche sul campionato.
-        for campo in (
-            "final_phase_distance",
-            "final_time_limit_minutes",
-            "final_distance",
-        ):
-            if campo not in kwargs:
-                kwargs[campo] = getattr(campionato, f"default_{campo}")
-        if (
-            kwargs.get("third_place_match") is None
-            and kwargs.get("matchmaking_strategy")
-            == MatchmakingStrategy.ROUND_ROBIN.value
-        ):
-            kwargs["third_place_match"] = bool(campionato.default_third_place_match)
-        # I punti della classifica a punti, proposti dal campionato: si
-        # copiano sempre, anche a un campionato con un altro sistema, così una
-        # gara ha i suoi valori scritti e un cambio di sistema non la lascia a
-        # leggere quelli del campionato in diretta (ADR-075).
-        from models.classification.punti import COLONNE_DELLA_GARA, punti_proposti
-
-        for colonna, valore in zip(
-            COLONNE_DELLA_GARA, punti_proposti(campionato).come_tupla()
-        ):
-            if kwargs.get(colonna) is None:
-                kwargs[colonna] = valore
-        # Le catene degli spareggi proposte (ADR-078), già ammesse al livello.
-        from models.classification.catene import COLONNA_DELLA_GARA, catena_proposta
-        from models.classification.ordinamento import testo_della_catena
-
-        for livello, campo in COLONNA_DELLA_GARA.items():
-            if kwargs.get(campo) is None:
-                kwargs[campo] = testo_della_catena(catena_proposta(campionato, livello))
+        fase = FaseFinale.resolve(proposta)
+        tetto = tetto_di_gironi(max_groups)
+        if tetto <= 1:
+            return FaseFinale.NESSUNA.value
+        if fase is FaseFinale.PIAZZAMENTO and verifica_piazzamento(tetto) is not None:
+            return FaseFinale.NESSUNA.value
+        return fase.value
 
     @staticmethod
     def _catene_alla_nascita(kwargs: Dict[str, Any]) -> None:

@@ -2,9 +2,9 @@
 
 Il campionato propone, la gara decide (ADR-075): di ogni impostazione proposta
 questo registro dice in quale campo della gara va, da quale colonna del
-campionato viene, come si rilegge dalla storia, che cosa vuol dire lasciarla
-vuota e a quali gare ha senso proporla. Chi ne ha bisogno la ricava da qui
-invece di tenerne un elenco suo.
+campionato viene, se la gara la riceve quando nasce, come si rilegge dalla
+storia, che cosa vuol dire lasciarla vuota e a quali gare ha senso proporla.
+Chi ne ha bisogno la ricava da qui invece di tenerne un elenco suo.
 
 Dentro la descrizione sta ciò che riguarda **una** impostazione. I controlli
 che ne legano più d'una (la finale che pretende i gironi, i punti in ordine) e
@@ -16,8 +16,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
+from models.match.break_rules import (
+    DEFAULT_BREAK_RULE,
+    LEGACY_START_RULE,
+    BreakRule,
+    StartRule,
+)
 from models.matchmaking.configuration import (
     BRACKET_STRATEGIES,
     MatchmakingStrategy,
@@ -38,6 +44,11 @@ class Vuoto(Enum):
     COME_IL_CAMPIONATO = "come_il_campionato"
     COME_I_GIRONI = "come_i_gironi"
     COME_LA_FASE_FINALE = "come_la_fase_finale"
+
+
+#: I vuoti che la gara risolve da sé, senza il campionato: sceglierli è una
+#: scelta come un'altra, e il valore del campionato non la sostituisce.
+VUOTI_DELLA_GARA = frozenset({Vuoto.COME_I_GIRONI, Vuoto.COME_LA_FASE_FINALE})
 
 
 # ── Dal testo della storia al valore ────────────────────────────────────────
@@ -70,6 +81,40 @@ def testo_facoltativo(testo: Any) -> Any:
     return None if testo == "" else testo
 
 
+# ── Dal campionato alla gara che nasce ──────────────────────────────────────
+# Solo dove non basta copiare la colonna.
+
+
+def regola_di_inizio(campionato: Any) -> str:
+    regola = StartRule.normalize(campionato.default_start_rule)
+    return (regola or LEGACY_START_RULE).value
+
+
+def regola_di_apertura(campionato: Any) -> str:
+    regola = BreakRule.normalize(campionato.default_break_rule)
+    return (regola or DEFAULT_BREAK_RULE).value
+
+
+def catena_di_turno(campionato: Any) -> str:
+    from models.classification.ordinamento import Livello
+
+    return _catena(campionato, Livello.TURNO)
+
+
+def catena_di_gara(campionato: Any) -> str:
+    from models.classification.ordinamento import Livello
+
+    return _catena(campionato, Livello.GARA)
+
+
+def _catena(campionato: Any, livello: Any) -> str:
+    """La catena proposta (ADR-078), già ammessa al livello."""
+    from models.classification.catene import catena_proposta
+    from models.classification.ordinamento import testo_della_catena
+
+    return testo_della_catena(catena_proposta(campionato, livello))
+
+
 # ── A quali gare si propone ─────────────────────────────────────────────────
 
 
@@ -100,11 +145,33 @@ class Impostazione:
     dal_campionato: str
     dal_testo: Callable[[Any], Any]
     vuoto: Vuoto = Vuoto.NON_PREVISTO
+    #: Se il servizio la scrive sulla gara che nasce. Le altre le propone il
+    #: modulo di creazione, e chi crea la gara senza modulo le dice da sé.
+    alla_nascita: bool = True
+    #: `campionato` → valore per la gara che nasce, dove non basta copiare la
+    #: colonna.
+    letto_con: Optional[Callable[[Any], Any]] = None
     #: A quali gare ha senso proporre il valore del campionato.
     vale_se: Callable[[Any], bool] = ogni_gara
     #: `(strategia, valore)` → la forma del valore che la strategia ammette.
     #: None se ogni strategia lo tiene com'è.
     per_strategia: Optional[Callable[[Any, Any], Any]] = None
+
+    def decisa_in(self, scelte: Mapping[str, Any]) -> bool:
+        """Se chi crea la gara ha già scelto, e il campionato non propone."""
+        if self.campo not in scelte:
+            return False
+        return scelte[self.campo] is not None or self.vuoto in VUOTI_DELLA_GARA
+
+    def valore_alla_nascita(self, campionato: Any, strategia: Any) -> Any:
+        """Il valore che una gara con questa strategia riceve nascendo."""
+        if self.letto_con is not None:
+            valore = self.letto_con(campionato)
+        else:
+            valore = getattr(campionato, self.dal_campionato)
+        if self.per_strategia is None:
+            return valore
+        return self.per_strategia(strategia, valore)
 
     def per_la_gara(self, gara: Any, valore: Any) -> Any:
         """Il valore proposto, nella forma che questa gara terrebbe.
@@ -122,24 +189,28 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="billiard_hall_id",
         dal_campionato="default_venue_id",
         dal_testo=intero_facoltativo,
+        alla_nascita=False,
         vuoto=Vuoto.ASSENTE,
     ),
     Impostazione(
         campo="entry_fee",
         dal_campionato="default_entry_fee",
         dal_testo=importo_facoltativo,
+        alla_nascita=False,
         vuoto=Vuoto.ASSENTE,
     ),
     Impostazione(
         campo="rounds_count",
         dal_campionato="default_rounds_count",
         dal_testo=intero,
+        alla_nascita=False,
         vale_se=non_e_a_tabellone,
     ),
     Impostazione(
         campo="odd_number_policy",
         dal_campionato="default_odd_policy",
         dal_testo=testo_facoltativo,
+        alla_nascita=False,
         vale_se=non_e_a_tabellone,
         per_strategia=odd_policy_for_strategy,
     ),
@@ -153,6 +224,7 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="anti_rematch_enabled",
         dal_campionato="default_anti_rematch",
         dal_testo=si_o_no,
+        alla_nascita=False,
         vale_se=non_e_a_tabellone,
         per_strategia=anti_rematch_for_strategy,
     ),
@@ -160,12 +232,14 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="start_rule",
         dal_campionato="default_start_rule",
         dal_testo=testo_facoltativo,
+        letto_con=regola_di_inizio,
         vuoto=Vuoto.COME_IL_CAMPIONATO,
     ),
     Impostazione(
         campo="break_rule",
         dal_campionato="default_break_rule",
         dal_testo=testo_facoltativo,
+        letto_con=regola_di_apertura,
         vuoto=Vuoto.COME_IL_CAMPIONATO,
     ),
     Impostazione(
@@ -184,11 +258,13 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="catena_turno",
         dal_campionato="default_catena_turno",
         dal_testo=testo_facoltativo,
+        letto_con=catena_di_turno,
     ),
     Impostazione(
         campo="catena_gara",
         dal_campionato="default_catena_gara",
         dal_testo=testo_facoltativo,
+        letto_con=catena_di_gara,
     ),
     Impostazione(
         campo="points_win",
@@ -275,6 +351,7 @@ IMPOSTAZIONI: Tuple[Impostazione, ...] = (
         campo="classification_system",
         dal_campionato="default_gara_classification_system",
         dal_testo=testo_facoltativo,
+        alla_nascita=False,
         vale_se=non_e_a_tabellone,
     ),
 )
