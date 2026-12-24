@@ -32,6 +32,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
+from models.competition.impostazioni import IMPOSTAZIONI, Vuoto
 from models.preset.models import TipoPreset
 
 #: La forma del payload scritta oggi. Si alza quando un campo cambia
@@ -131,14 +132,9 @@ POSTI_DEL_WIZARD = 2
 #: NULL, con la colonna del campionato da cui si leggono. Nel preset si
 #: scrivono espliciti: applicato altrove, deve dire cosa si giocava davvero.
 _EREDITATI_DAL_CAMPIONATO = {
-    "has_handicap": "has_handicap",
-    "start_rule": "default_start_rule",
-    "break_rule": "default_break_rule",
-    "time_limit_minutes": "default_time_limit_minutes",
-    "max_groups": "default_max_groups",
-    "group_seeding": "default_group_seeding",
-    "final_phase_mode": "default_final_phase_mode",
-    "qualifiers_per_group": "default_qualifiers_per_group",
+    i.campo: i.dal_campionato
+    for i in IMPOSTAZIONI
+    if i.vuoto is Vuoto.COME_IL_CAMPIONATO
 }
 
 
