@@ -133,7 +133,7 @@ resto, <info@torneibiliardo.it>. Per le pull request valgono due regole:
 
 - il **titolo** segue [Conventional Commits](https://www.conventionalcommits.org)
   (`feat:`, `fix:`, `docs:`, …) perché da lì si calcola il numero di versione;
-- i test e `pyright` devono essere verdi.
+- i test, `pyright`, Black e flake8 devono essere verdi.
 
 ---
 

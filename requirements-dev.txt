@@ -1,6 +1,9 @@
 # requirements-dev.txt
-flake8
-black
+# Black e flake8 sono fissati perché bloccano la CI: Black cambia stile col primo
+# rilascio di ogni anno, e una versione libera fermerebbe tutte le PR insieme.
+# Gli aggiornamenti li propone Dependabot.
+flake8==7.5.0
+black==26.12.0
 pytest
 pytest-xdist  # For parallel test execution with -n auto
 autoflake

@@ -100,7 +100,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest pytest-xdist pyright
+          # `-c`: le versioni di requirements-dev.txt, senza installare il resto.
+          pip install -c requirements-dev.txt pytest pytest-xdist pyright black flake8
+
+      # Prima dei test: dura pochi secondi, e chi ha dimenticato di formattare
+      # lo sa subito.
+      - name: Check formatting and style
+        if: steps.scope.outputs.docs_only != 'true'
+        run: |
+          black --check --diff .
+          flake8
 
       - name: Run unit tests
         if: steps.scope.outputs.docs_only != 'true'

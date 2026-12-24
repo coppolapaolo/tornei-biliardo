@@ -159,7 +159,7 @@ opzioni vere e guarda cosa arriva al trasporto.
 
 | Job | Quando gira | Cosa fa |
 |-----|-------------|---------|
-| `test-and-typecheck` | push su `main` **e** PR **verso `main`** | unit test, integrazione ed e2e, test frontend (`npm test`) e pyright; su una PR di sola documentazione li salta. Status check richiesto. Il workflow ha `on: push: branches: [main]` e `pull_request: branches: [main]`, quindi **una PR con base diversa da `main` non fa girare nessun check** e resta bloccata per sempre: le PR impilate vanno riportate su `main` prima del merge |
+| `test-and-typecheck` | push su `main` **e** PR **verso `main`** | Black e flake8, unit test, integrazione ed e2e, test frontend (`npm test`) e pyright; su una PR di sola documentazione li salta. Status check richiesto. Il workflow ha `on: push: branches: [main]` e `pull_request: branches: [main]`, quindi **una PR con base diversa da `main` non fa girare nessun check** e resta bloccata per sempre: le PR impilate vanno riportate su `main` prima del merge |
 | `pr-title` | PR verso `main` | titolo in formato Conventional Commits. Status check richiesto |
 
 Il codice, le dipendenze, le migration e il reload li porta **solo**

@@ -82,7 +82,8 @@ status check richiesti sono due, `test-and-typecheck` e `pr-title` (vedi il
 punto 4).
 
 `test-and-typecheck` parte sempre, ma su una PR di **sola documentazione**
-(Markdown, testo, `docs/` senza sorgenti Python) salta test e pyright e chiude
+(Markdown, testo, `docs/` senza sorgenti Python) salta test, pyright, Black e
+flake8 e chiude
 in pochi secondi: il passo «Decide what to run» lo scrive nel log. Un `.py`
 toccato per un docstring, un template o uno YAML della guida contano come
 codice, e allora dura i soliti 4-5 minuti.

@@ -175,8 +175,8 @@ Questo è il punto d'ingresso rapido per riprendere. Per il dettaglio:
   Nota: la suite integration completa può mostrare 1-2 falsi fallimenti
   *transitori* (concorrenza SQLite, es. `test_inscription_blocked_after_gara_start`)
   che passano isolati e al rerun — non sono regressioni.
-- **NON** lanciare `black` sull'intero albero: il repo non è black-clean,
-  reformatterebbe 100+ file estranei. Black solo sui file toccati.
+- `black .` si lancia sull'intero albero: il repo è formattato per intero e la
+  CI lo controlla.
 - **i18n**: il `.po` EN usa `msgstr ""` come *prima riga* di traduzioni
   multi-linea → NON contare le untranslated con `grep '^msgstr ""'` (falsa
   positivi). Usare `polib` (`e.translated()`). L'IT ha msgstr vuoti per design
