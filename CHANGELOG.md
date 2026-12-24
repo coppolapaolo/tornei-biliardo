@@ -42,6 +42,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Il Regolamento di gara dice che si gioca a set.** Per una gara a set la
+  pagina pubblica mostrava solo «Distanza 5»: né che si giocasse a set, né
+  quanti ne servissero per vincere. Ora si legge «Al 3 set, ogni set al 5
+  triangoli», nelle impostazioni in vigore e turno per turno. Corretto anche
+  l'elenco dei turni, che separava un turno già nato da quelli da giocare
+  benché avessero le stesse regole: della partita a set leggeva il numero di
+  set al posto dei triangoli.
 - **Amalfi: il primo non gioca più col secondo quando la classifica dice il
   terzo.** Alla Ronin Cup 2, gara 3 (18/11/2026), al turno 2 di 3 con dieci
   giocatori il salto chiedeva 1º–3º, 2º–4º, 5º–7º, 6º–8º, 9º–10º, senza
