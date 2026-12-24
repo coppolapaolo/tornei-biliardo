@@ -11,10 +11,13 @@ if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
 fi
 
 VENV="$HOME/.venv-tornei"
+# Il Python della produzione: il `python3` dell'immagine può essere più nuovo.
+PYTHON="python$(cat "$CLAUDE_PROJECT_DIR/.python-version")"
 
-# Idempotente: ricostruisce solo se pytest non c'è già (state cache del container).
-if [ ! -x "$VENV/bin/pytest" ]; then
-  python3 -m venv "$VENV"
+# Idempotente: ricostruisce solo se il venv non c'è già (state cache del
+# container) o se è nato con un altro Python.
+if [ ! -x "$VENV/bin/pytest" ] || [ ! -x "$VENV/bin/$PYTHON" ]; then
+  "$PYTHON" -m venv --clear "$VENV"
   "$VENV/bin/pip" install --quiet --upgrade pip setuptools wheel
   "$VENV/bin/pip" install --quiet -r "$CLAUDE_PROJECT_DIR/requirements.txt"
   "$VENV/bin/pip" install --quiet -r "$CLAUDE_PROJECT_DIR/requirements-dev.txt"

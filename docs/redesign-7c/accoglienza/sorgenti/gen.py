@@ -3,6 +3,7 @@
 Ogni tavola e' una pagina .dc.html a 390px; i frammenti comuni (testata, mappa,
 righe) stanno qui una volta sola, cosi' i casi restano identici dove devono.
 """
+
 import pathlib
 import sys
 
@@ -64,6 +65,7 @@ def titolo_zona(citta, raggio=30):
         if km == raggio:
             return f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #2C4A52; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700">{km} km</button>'
         return f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #F5F7F6; color: #3D474A; font-family: inherit; font-size: 13px; font-weight: 700">{km}</button>'
+
     return f"""
   <div style="padding: 26px 18px 0">
     <div style="font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.08">Il pool vicino a te</div>
@@ -172,7 +174,11 @@ def richiesta(titolo, n, bottone="Vorrei una gara qui"):
 
 
 def sezione(t, destra="", didascalia=""):
-    d = f'<a href="#tutte" style="font-size: 13px; font-weight: 700; color: #2C4A52">{destra}</a>' if destra else ""
+    d = (
+        f'<a href="#tutte" style="font-size: 13px; font-weight: 700; color: #2C4A52">{destra}</a>'
+        if destra
+        else ""
+    )
     if didascalia:
         d = f'<span style="font-size: 12px; font-weight: 700; color: #6B7679; padding-right: 30px">{didascalia}</span>'
     return f'\n  <div style="padding: 24px 18px 0; display: flex; align-items: baseline; justify-content: space-between"><strong style="font-size: 17px; font-weight: 800; letter-spacing: -.02em">{t}</strong>{d}</div>'
@@ -189,7 +195,11 @@ def righe(voci, fondo=12):
             d = f'<span style="font-size: 13px; font-weight: 800">{dx}</span>'
         else:
             d = ""
-        sotto = f'<div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">{sub}</div>' if sub else ""
+        sotto = (
+            f'<div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">{sub}</div>'
+            if sub
+            else ""
+        )
         s += f"""
       <a href="#riga" style="padding: 15px 18px; {bordo}display: flex; align-items: center; gap: 12px">
         <div style="flex: 1"><div style="font-size: 14px; font-weight: 800">{t}</div>{sotto}</div>
@@ -222,8 +232,11 @@ VUOTI_BO = [(244, 76), (86, 216), (312, 138)]
 
 # ---------------------------------------------------------------- posizione
 
+
 def p1():
-    return testata() + f"""
+    return (
+        testata()
+        + f"""
   <div style="padding: 26px 18px 0">
     <div style="font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.08">Il pool vicino a te</div>
     <div style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #6B7679">Sale, giocatori e gare della tua zona</div>
@@ -237,23 +250,36 @@ def p1():
       <div style="margin-top: 12px; font-size: 12px; font-weight: 600; color: #6B7679; line-height: 1.45">La posizione serve a ordinare sale e gare. Non viene salvata.</div>
     </div>
   </div>
-""" + sezione("Dove si gioca già", didascalia="giocatori") + righe([
-        ("Udine", "3 sale · 2 gare in programma", "41"),
-        ("Trieste", "2 sale · 1 gara in programma", "18"),
-        ("Bologna", "5 sale", "16"),
-        ("Padova", "1 sala", "7"),
-    ]) + sezione("In corso adesso") + """
+"""
+        + sezione("Dove si gioca già", didascalia="giocatori")
+        + righe(
+            [
+                ("Udine", "3 sale · 2 gare in programma", "41"),
+                ("Trieste", "2 sale · 1 gara in programma", "18"),
+                ("Bologna", "5 sale", "16"),
+                ("Padova", "1 sala", "7"),
+            ]
+        )
+        + sezione("In corso adesso")
+        + """
   <div style="padding: 12px 18px 32px">
     <a href="#gara" style="border-radius: 22px; background: #F5F7F6; padding: 16px; display: flex; align-items: center; gap: 12px">
       <div style="flex: 1"><div style="font-size: 15px; font-weight: 700; letter-spacing: -.01em">Gara 4 — 9-Ball</div><div style="margin-top: 4px; font-size: 12px; font-weight: 500; color: #6B7679">Udine · turno 3 di 5</div></div>
       <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #FDEDEB; color: #C4443A; display: flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap">IN CORSO</span>
-      """ + CHEV + """
+      """
+        + CHEV
+        + """
     </a>
   </div>"""
+    )
 
 
 def foglio_testa(titolo, sotto=""):
-    s = f'<div style="font-size: 12px; font-weight: 600; color: #6B7679">{sotto}</div>' if sotto else ""
+    s = (
+        f'<div style="font-size: 12px; font-weight: 600; color: #6B7679">{sotto}</div>'
+        if sotto
+        else ""
+    )
     return f"""
   <div style="padding: 20px 18px 12px; display: flex; align-items: center; gap: 12px">
     <button type="button" aria-label="Chiudi" style="width: 46px; height: 46px; border-radius: 50%; background: #F5F7F6; border: 0; color: #2C4A52; display: grid; place-items: center">{CLOSE}</button>
@@ -277,71 +303,123 @@ def riga_posizione():
 
 
 def p2():
-    return foglio_testa("Dove giochi?") + campo_citta("Bolo") + """
+    return (
+        foglio_testa("Dove giochi?")
+        + campo_citta("Bolo")
+        + """
   <div style="padding: 12px 18px 0">
     <div style="border-radius: 24px; background: #F5F7F6; overflow: hidden">
       <a href="#bologna" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
         <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gna</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Emilia-Romagna · 5 sale · 16 giocatori</div></div>
-        """ + CHEV + """
+        """
+        + CHEV
+        + """
       </a>
       <a href="#c" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
         <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gnano</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Abruzzo</div></div>
-        """ + CHEV + """
+        """
+        + CHEV
+        + """
       </a>
       <a href="#c" style="padding: 15px 18px; border-bottom: 1px solid #E4E8E7; display: flex; align-items: center; gap: 12px">
         <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>gnola</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Marche</div></div>
-        """ + CHEV + """
+        """
+        + CHEV
+        + """
       </a>
       <a href="#c" style="padding: 15px 18px; display: flex; align-items: center; gap: 12px">
         <div style="flex: 1"><div style="font-size: 15px; font-weight: 800"><span style="color: #2C4A52">Bolo</span>tana</div><div style="margin-top: 3px; font-size: 12px; font-weight: 600; color: #6B7679">Sardegna</div></div>
-        """ + CHEV + """
+        """
+        + CHEV
+        + """
       </a>
     </div>
-  </div>""" + riga_posizione() + """
+  </div>"""
+        + riga_posizione()
+        + """
   <div style="height: 40px"></div>"""
+    )
 
 
 def p3():
-    return foglio_testa("Dove giochi?") + """
+    return (
+        foglio_testa("Dove giochi?")
+        + """
   <div style="padding: 6px 18px 6px">
     <div style="border-radius: 20px; background: #F0E9D8; padding: 15px 16px">
       <div style="font-size: 13px; font-weight: 800; color: #6E5417">Posizione non disponibile</div>
       <div style="margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 1.5; color: #6E6047">Scrivi la città: funziona allo stesso modo.</div>
     </div>
-  </div>""" + campo_citta() + sezione("Dove si gioca già", didascalia="giocatori") + righe([
-        ("Udine", "3 sale · 2 gare in programma", "41"),
-        ("Trieste", "2 sale · 1 gara in programma", "18"),
-        ("Bologna", "5 sale", "16"),
-        ("Padova", "1 sala", "7"),
-    ], fondo=40)
+  </div>"""
+        + campo_citta()
+        + sezione("Dove si gioca già", didascalia="giocatori")
+        + righe(
+            [
+                ("Udine", "3 sale · 2 gare in programma", "41"),
+                ("Trieste", "2 sale · 1 gara in programma", "18"),
+                ("Bologna", "5 sale", "16"),
+                ("Padova", "1 sala", "7"),
+            ],
+            fondo=40,
+        )
+    )
 
 
 # ---------------------------------------------------------------- home B, i casi
 
+
 def b0():
-    return testata() + titolo_zona("Campobasso") + mappa(
-        "Mappa di Campobasso: nessuna sala entro 30 chilometri",
-        specchio=True, legenda=[("", "nessuna sala entro 30 km")],
-    ) + richiesta("Porta una gara<br>a Campobasso", 0) + righe([
-        ("Conosci una sala?", "Aggiungila alla mappa", ""),
-        ("Vuoi organizzare tu?", "Crea una gara", ""),
-    ], fondo=0) + sezione("Intanto") + righe([
-        ("Segna una partita", "Con chi vuoi, in qualsiasi sala", ""),
-        ("Allenati", "Esercizi con il punteggio", ""),
-    ], fondo=0) + sezione("Più lontano") + righe([
-        ("Biliardi Adriatico", "Termoli · 58 km · 6 tavoli", "9"),
-    ], fondo=0) + gara_riga("19", "AGO", "Open di Foggia", "79 km · 5 posti liberi", fondo=32)
+    return (
+        testata()
+        + titolo_zona("Campobasso")
+        + mappa(
+            "Mappa di Campobasso: nessuna sala entro 30 chilometri",
+            specchio=True,
+            legenda=[("", "nessuna sala entro 30 km")],
+        )
+        + richiesta("Porta una gara<br>a Campobasso", 0)
+        + righe(
+            [
+                ("Conosci una sala?", "Aggiungila alla mappa", ""),
+                ("Vuoi organizzare tu?", "Crea una gara", ""),
+            ],
+            fondo=0,
+        )
+        + sezione("Intanto")
+        + righe(
+            [
+                ("Segna una partita", "Con chi vuoi, in qualsiasi sala", ""),
+                ("Allenati", "Esercizi con il punteggio", ""),
+            ],
+            fondo=0,
+        )
+        + sezione("Più lontano")
+        + righe(
+            [
+                ("Biliardi Adriatico", "Termoli · 58 km · 6 tavoli", "9"),
+            ],
+            fondo=0,
+        )
+        + gara_riga("19", "AGO", "Open di Foggia", "79 km · 5 posti liberi", fondo=32)
+    )
 
 
 def b1():
-    return testata() + titolo_zona("Bologna") + mappa(
-        "Mappa di Bologna: due sale dove si gioca, tre senza giocatori",
-        pieni=PIENI_BO, vuoti=VUOTI_BO,
-        legenda=[("pieno", "si gioca"), ("vuoto", "nessuno, per ora")],
-    ) + kpi([(5, "Sale"), (16, "Giocatori"), (0, "Gare")]) + richiesta(
-        "Manca una gara<br>a Bologna", 4
-    ) + sezione("Sale", didascalia="giocatori") + righe(SALE_BO, fondo=0) + sezione("Più lontano") + gara_riga(
-        "12", "AGO", "Open di Modena", "41 km · 3 posti liberi", fondo=32
+    return (
+        testata()
+        + titolo_zona("Bologna")
+        + mappa(
+            "Mappa di Bologna: due sale dove si gioca, tre senza giocatori",
+            pieni=PIENI_BO,
+            vuoti=VUOTI_BO,
+            legenda=[("pieno", "si gioca"), ("vuoto", "nessuno, per ora")],
+        )
+        + kpi([(5, "Sale"), (16, "Giocatori"), (0, "Gare")])
+        + richiesta("Manca una gara<br>a Bologna", 4)
+        + sezione("Sale", didascalia="giocatori")
+        + righe(SALE_BO, fondo=0)
+        + sezione("Più lontano")
+        + gara_riga("12", "AGO", "Open di Modena", "41 km · 3 posti liberi", fondo=32)
     )
 
 
@@ -364,11 +442,22 @@ def tessera_gara():
 
 def b2():
     tessera = tessera_gara()
-    return testata() + titolo_zona("Bologna") + mappa(
-        "Mappa di Bologna: la gara di sabato 12 agosto all'Accademia del Pool",
-        pieni=PIENI_BO, vuoti=VUOTI_BO, gara=(118, 104, "12 AGO"), alta=220,
-    ) + tessera + kpi([(5, "Sale"), (16, "Giocatori"), (1, "Gare")]) + sezione("Sale", didascalia="giocatori") + righe(SALE_BO, fondo=0) + sezione("Più lontano") + gara_riga(
-        "19", "AGO", "Open di Modena", "41 km · 3 posti liberi", fondo=32
+    return (
+        testata()
+        + titolo_zona("Bologna")
+        + mappa(
+            "Mappa di Bologna: la gara di sabato 12 agosto all'Accademia del Pool",
+            pieni=PIENI_BO,
+            vuoti=VUOTI_BO,
+            gara=(118, 104, "12 AGO"),
+            alta=220,
+        )
+        + tessera
+        + kpi([(5, "Sale"), (16, "Giocatori"), (1, "Gare")])
+        + sezione("Sale", didascalia="giocatori")
+        + righe(SALE_BO, fondo=0)
+        + sezione("Più lontano")
+        + gara_riga("19", "AGO", "Open di Modena", "41 km · 3 posti liberi", fondo=32)
     )
 
 
@@ -400,28 +489,41 @@ def b3():
       <a href="#gara" style="margin-top: 18px; height: 54px; border-radius: 18px; background: #5AA6C9; color: #0D2A36; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800">Guarda la gara {ARROW}</a>
     </div>
   </div>"""
-    return testata() + titolo_zona("Bologna") + tessera + kpi(
-        [(5, "Sale"), (19, "Giocatori"), (2, "Gare")]
-    ) + sezione("Prossime gare", "Vedi tutte") + gara_riga(
-        "26", "AGO", "8-Ball del sabato", "Bologna · 6 posti liberi"
-    ) + mappa(
-        "Mappa di Bologna: tre sale dove si gioca, due senza giocatori",
-        pieni=[(118, 104, 14), (250, 204, 4), (244, 76, 1)], vuoti=[(86, 216), (312, 138)], alta=220,
-    ) + sezione("Sale", didascalia="giocatori") + righe([
-        ("Accademia del Pool", "Bologna · 2,4 km · 8 tavoli", "14"),
-        ("Biliardi San Lazzaro", "San Lazzaro · 7,8 km · 5 tavoli", "4"),
-        ("Sala Reno", "Casalecchio · 6,1 km", "1"),
-    ], fondo=32)
+    return (
+        testata()
+        + titolo_zona("Bologna")
+        + tessera
+        + kpi([(5, "Sale"), (19, "Giocatori"), (2, "Gare")])
+        + sezione("Prossime gare", "Vedi tutte")
+        + gara_riga("26", "AGO", "8-Ball del sabato", "Bologna · 6 posti liberi")
+        + mappa(
+            "Mappa di Bologna: tre sale dove si gioca, due senza giocatori",
+            pieni=[(118, 104, 14), (250, 204, 4), (244, 76, 1)],
+            vuoti=[(86, 216), (312, 138)],
+            alta=220,
+        )
+        + sezione("Sale", didascalia="giocatori")
+        + righe(
+            [
+                ("Accademia del Pool", "Bologna · 2,4 km · 8 tavoli", "14"),
+                ("Biliardi San Lazzaro", "San Lazzaro · 7,8 km · 5 tavoli", "4"),
+                ("Sala Reno", "Casalecchio · 6,1 km", "1"),
+            ],
+            fondo=32,
+        )
+    )
 
 
 # ---------------------------------------------------------------- organizzare
+
 
 def etichetta(t):
     return f'<div style="font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #6B7679; padding-left: 4px">{t}</div>'
 
 
 def g1():
-    return f"""
+    return (
+        f"""
   <div style="padding: 20px 18px 12px; display: flex; align-items: center; gap: 12px">
     <button type="button" aria-label="Indietro" style="width: 46px; height: 46px; border-radius: 50%; background: #F5F7F6; border: 0; color: #2C4A52; display: grid; place-items: center">{BACK}</button>
     <div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -.025em">Nuova gara</div><div style="font-size: 12px; font-weight: 600; color: #6B7679">Gara singola</div></div>
@@ -473,13 +575,19 @@ def g1():
       </div>
     </div>
   </div>
-""" + righe([
-        ("Provala prima", "Una gara finta che non vede nessuno", ""),
-    ], fondo=0).replace("padding: 12px 18px 0px", "padding: 20px 18px 0") + f"""
+"""
+        + righe(
+            [
+                ("Provala prima", "Una gara finta che non vede nessuno", ""),
+            ],
+            fondo=0,
+        ).replace("padding: 12px 18px 0px", "padding: 20px 18px 0")
+        + f"""
   <div style="padding: 20px 18px 24px; display: flex; gap: 10px">
     <a href="#annulla" style="height: 56px; padding: 0 20px; border-radius: 18px; background: #F5F7F6; color: #5A6568; display: flex; align-items: center; font-size: 14px; font-weight: 700">Annulla</a>
     <a href="#crea" style="flex: 1; height: 56px; border-radius: 18px; background: #1F7A5C; color: #fff; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 15px; font-weight: 800">{CHECK} Crea gara</a>
   </div>"""
+    )
 
 
 def organizzatore(sigla, nome, sotto, destra=""):
@@ -492,12 +600,17 @@ def organizzatore(sigla, nome, sotto, destra=""):
 
 
 def g2():
-    info = [("Disciplina", "9-Ball · Al 5"), ("Formato", "Girone all'italiana"), ("Posti", "8")]
+    info = [
+        ("Disciplina", "9-Ball · Al 5"),
+        ("Formato", "Girone all'italiana"),
+        ("Posti", "8"),
+    ]
     rows = ""
     for i, (k, v) in enumerate(info):
         b = "border-bottom: 1px solid #E4E8E7; " if i < len(info) - 1 else ""
         rows += f'\n      <div style="padding: 14px 18px; {b}display: flex; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 700; color: #6B7679; width: 110px">{k}</span><span style="flex: 1; font-size: 14px; font-weight: 700; text-align: right">{v}</span></div>'
-    return f"""
+    return (
+        f"""
   <div style="padding: 20px 18px 12px; display: flex; align-items: center; gap: 12px">
     <button type="button" aria-label="Indietro" style="width: 46px; height: 46px; border-radius: 50%; background: #F5F7F6; border: 0; color: #2C4A52; display: grid; place-items: center">{BACK}</button>
     <div style="flex: 1"><div style="font-size: 18px; font-weight: 800; letter-spacing: -.025em">9-Ball del sabato</div><div style="font-size: 12px; font-weight: 600; color: #6B7679">Accademia del Pool, Bologna</div></div>
@@ -517,19 +630,31 @@ def g2():
   </div>
 
   <div style="padding: 22px 18px 0">{etichetta("ORGANIZZA")}</div>
-  <div style="padding: 12px 18px 0">""" + organizzatore(
-        "MV", "marcov", "14 partite giocate",
-        '<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #E4E8E7; color: #5A6568; display: flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap">PRIMA GARA</span>',
-    ) + f"""
+  <div style="padding: 12px 18px 0">"""
+        + organizzatore(
+            "MV",
+            "marcov",
+            "14 partite giocate",
+            '<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #E4E8E7; color: #5A6568; display: flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap">PRIMA GARA</span>',
+        )
+        + f"""
   </div>
 
   <div style="padding: 12px 18px 0">
     <div style="border-radius: 24px; background: #F5F7F6; overflow: hidden">{rows}
     </div>
   </div>
-""" + sezione("Iscritti") + righe([
-        ("Rossi M.", "", ""), ("Bianchi L.", "", ""), ("Ferri A.", "", ""),
-    ], fondo=32)
+"""
+        + sezione("Iscritti")
+        + righe(
+            [
+                ("Rossi M.", "", ""),
+                ("Bianchi L.", "", ""),
+                ("Ferri A.", "", ""),
+            ],
+            fondo=32,
+        )
+    )
 
 
 def bilie(scelte):
@@ -547,7 +672,10 @@ def g3():
         if on:
             return f'<span style="height: 44px; padding: 0 16px; border-radius: 999px; background: #2C4A52; color: #fff; display: flex; align-items: center; font-size: 13px; font-weight: 700">{t}</span>'
         return f'<span style="height: 44px; padding: 0 16px; border-radius: 999px; background: #E4E8E7; color: #3D474A; display: flex; align-items: center; font-size: 13px; font-weight: 700">{t}</span>'
-    return foglio_testa("Gara conclusa", "9-Ball del sabato · 12 agosto") + f"""
+
+    return (
+        foglio_testa("Gara conclusa", "9-Ball del sabato · 12 agosto")
+        + f"""
   <div style="padding: 6px 18px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
     <div style="border-radius: 20px; background: #F5F7F6; padding: 14px"><div style="font-size: 26px; font-weight: 800; letter-spacing: -.04em">2º</div><div style="margin-top: 6px; font-size: 11px; font-weight: 700; color: #6B7679; line-height: 1.3">Su 6 giocatori</div></div>
     <div style="border-radius: 20px; background: #F5F7F6; padding: 14px"><div style="font-size: 26px; font-weight: 800; letter-spacing: -.04em">4</div><div style="margin-top: 6px; font-size: 11px; font-weight: 700; color: #6B7679; line-height: 1.3">Vittorie</div></div>
@@ -565,21 +693,31 @@ def g3():
     </div>
   </div>
 
-  <div style="padding: 12px 18px 0">""" + organizzatore(
-        "MV", "marcov", "Ha organizzato · il voto si vede da 5 giudizi"
-    ) + """
+  <div style="padding: 12px 18px 0">"""
+        + organizzatore("MV", "marcov", "Ha organizzato · il voto si vede da 5 giudizi")
+        + """
   </div>
 
   <div style="padding: 12px 18px 32px">
     <a href="#non-giocata" style="height: 52px; border-radius: 18px; background: #FDEDEB; color: #A8352C; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">La gara non si è giocata</a>
   </div>"""
+    )
 
 
 def d1():
-    chip = lambda t, on: (f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #2C4A52; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700">{t}</button>' if on else f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #F5F7F6; color: #3D474A; font-family: inherit; font-size: 13px; font-weight: 700">{t}</button>')
-    pin = lambda x, y, n: f'<circle cx="{x}" cy="{y}" r="22" fill="#2C4A52" stroke="#F5F7F6" stroke-width="3"/><text x="{x}" y="{y + 5}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">{n}</text>'
-    vuoto = lambda x, y: f'<circle cx="{x}" cy="{y}" r="12" fill="#F5F7F6" stroke="#6B7679" stroke-width="2.5"/>'
-    return f"""
+    def chip(t, on):
+        if on:
+            return f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #2C4A52; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700">{t}</button>'
+        return f'<button type="button" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #F5F7F6; color: #3D474A; font-family: inherit; font-size: 13px; font-weight: 700">{t}</button>'
+
+    def pin(x, y, n):
+        return f'<circle cx="{x}" cy="{y}" r="22" fill="#2C4A52" stroke="#F5F7F6" stroke-width="3"/><text x="{x}" y="{y + 5}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">{n}</text>'
+
+    def vuoto(x, y):
+        return f'<circle cx="{x}" cy="{y}" r="12" fill="#F5F7F6" stroke="#6B7679" stroke-width="2.5"/>'
+
+    return (
+        f"""
   <div style="padding: 24px 40px 0; display: flex; align-items: center; gap: 10px">
     <div style="flex: 1; font-size: 19px; font-weight: 800; letter-spacing: -.025em">Tornei Biliardo</div>
     <a href="#accedi" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #F5F7F6; color: #3D474A; display: flex; align-items: center; font-size: 13px; font-weight: 700">Accedi</a>
@@ -621,12 +759,21 @@ def d1():
           <span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #F5F7F6; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #3D474A"><span style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #6B7679"></span>nessuno, per ora</span>
         </div>
       </div>
-      <div style="margin: 0 -18px">""" + kpi([(5, "Sale"), (16, "Giocatori"), (1, "Gare")]) + """
+      <div style="margin: 0 -18px">"""
+        + kpi([(5, "Sale"), (16, "Giocatori"), (1, "Gare")])
+        + """
       </div>
     </div>
-    <div style="margin-top: -12px">""" + tessera_gara() + sezione("Sale", didascalia="giocatori") + righe(SALE_BO, fondo=0) + sezione("Più lontano") + gara_riga("19", "AGO", "Open di Modena", "41 km · 3 posti liberi") + """
+    <div style="margin-top: -12px">"""
+        + tessera_gara()
+        + sezione("Sale", didascalia="giocatori")
+        + righe(SALE_BO, fondo=0)
+        + sezione("Più lontano")
+        + gara_riga("19", "AGO", "Open di Modena", "41 km · 3 posti liberi")
+        + """
     </div>
   </div>"""
+    )
 
 
 TAVOLE = [
@@ -648,6 +795,10 @@ BASSE = {"HomeBDesktop": 800, "Posizione2": 560, "Posizione3": 600, "Gara3": 700
 OUT.mkdir(parents=True, exist_ok=True)
 for nome, titolo, f in TAVOLE:
     (OUT / f"{nome}.dc.html").write_text(
-        PAGE.replace("@TITLE@", titolo).replace("@BODY@", f()).replace("@MINH@", str(BASSE.get(nome, 844))).replace("@W@", str(LARGHE.get(nome, 390))), encoding="utf-8"
+        PAGE.replace("@TITLE@", titolo)
+        .replace("@BODY@", f())
+        .replace("@MINH@", str(BASSE.get(nome, 844)))
+        .replace("@W@", str(LARGHE.get(nome, 390))),
+        encoding="utf-8",
     )
     print(nome)

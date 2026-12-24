@@ -82,7 +82,8 @@ black . && flake8                     # formattazione e stile
 
 ## Architettura
 
-- **Python 3.11** con **Flask**; la CI prova su questa versione
+- **Python** con **Flask**; la versione è quella della produzione, scritta in
+  [`.python-version`](.python-version), e la CI prova su quella
 - **SQLAlchemy** su **SQLite**, in sviluppo e in produzione (PythonAnywhere)
 - Codice organizzato **per domini** (`models/campionato`, `models/match`,
   `models/playoff`, `models/tpa`, `models/exam`, …), non per livelli tecnici

@@ -51,6 +51,16 @@ def test_la_ci_legge_la_versione_dal_file():
     )
 
 
+def test_il_venv_delle_sessioni_remote_usa_la_versione_di_produzione():
+    """Il `python3` dell'immagine remota è un altro (3.13 nel dicembre 2026)."""
+    hook = (PROJECT_ROOT / ".claude" / "hooks" / "session-start.sh").read_text(
+        encoding="utf-8"
+    )
+    assert 'PYTHON="python$(cat "$CLAUDE_PROJECT_DIR/.python-version")"' in hook
+    creazioni = re.findall(r"^\s*(\S+) -m venv\b", hook, flags=re.MULTILINE)
+    assert creazioni == ['"$PYTHON"']
+
+
 def test_pyright_controlla_la_versione_di_produzione():
     config = json.loads(
         (PROJECT_ROOT / "pyrightconfig.json").read_text(encoding="utf-8")
