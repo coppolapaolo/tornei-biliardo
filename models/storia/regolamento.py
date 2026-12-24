@@ -18,9 +18,11 @@ da giocare le regole di adesso, con i cambi per turno.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from flask_babel import gettext as _
+
+from models.match.distance import Distance
 
 from .models import SettingsChange
 from .service import StoriaModificheService, serializza
@@ -185,8 +187,26 @@ def _ultima_modifica(storia: List[SettingsChange]) -> Dict[str, SettingsChange]:
     return ultima
 
 
+def _ultima_fra(
+    ultima: Dict[str, SettingsChange], campi: Iterable[str]
+) -> Optional[SettingsChange]:
+    """La più recente fra le modifiche di campi che si leggono insieme."""
+    voci = [ultima[campo] for campo in campi if campo in ultima]
+    return max(voci, key=lambda v: (v.created_at, v.id)) if voci else None
+
+
 #: Il formato scritto sulla gara: tace quando nessun turno lo gioca.
 _FORMATO_DELLA_GARA = ("discipline", "distance", "is_race_to")
+
+#: In una gara a set questi campi si leggono in una frase sola, «Al 3 set,
+#: ogni set al 5 triangoli» (`Distance.to_display_string`).
+_DISTANZA_A_SET = (
+    "distance",
+    "is_race_to",
+    "is_multi_set",
+    "match_distance",
+    "is_race_to_sets",
+)
 
 
 def _in_vigore(
@@ -200,6 +220,8 @@ def _in_vigore(
     for campo in CAMPI_IN_VIGORE:
         if senza_formato and campo in _FORMATO_DELLA_GARA:
             continue
+        if gara.is_multi_set and campo == "is_race_to":
+            continue  # lo dice già la frase della distanza
         valore = serializza(valori.get(campo))
         if valore == "" and campo not in _CATENE:
             continue
@@ -210,6 +232,16 @@ def _in_vigore(
                 risultato.append(
                     Impostazione(campo, valore, ultima.get(campo), frase=frase)
                 )
+            continue
+        if gara.is_multi_set and campo == "distance":
+            risultato.append(
+                Impostazione(
+                    campo,
+                    valore,
+                    _ultima_fra(ultima, _DISTANZA_A_SET),
+                    frase=gara.distance_config.to_display_string(),
+                )
+            )
             continue
         # Senza limite di tempo la riga non c'è: chi non usa l'opzione vede la
         # pagina di sempre (ADR-077). Se un limite c'era, lo dice la storia.
@@ -252,23 +284,23 @@ def _punti_in_vigore(
     ):
         return []
     punti = punti_della_gara(gara)
-    voci = [ultima[c] for c in COLONNE_DELLA_GARA if c in ultima]
-    cambiata = max(voci, key=lambda v: (v.created_at, v.id)) if voci else None
     return [
         Impostazione(
             "punti_in_classifica",
             serializza(list(punti.come_tupla())),
-            cambiata,
+            _ultima_fra(ultima, COLONNE_DELLA_GARA),
             frase=descrivi_punti(punti),
         )
     ]
 
 
 def _regole_del_turno(gara: Any, numero: int) -> Tuple[str, ...]:
-    """Disciplina, distanza, «al N», chi apre, chi spacca, minuti, pari merito.
+    """Disciplina, triangoli, «al N», chi apre, chi spacca, minuti, pari
+    merito, set.
 
     I minuti sono "0" senza limite di tempo (ADR-077); i pari merito sono la
-    catena di turno in vigore a quel turno (ADR-078).
+    catena di turno in vigore a quel turno (ADR-078). I set sono la frase
+    intera della distanza, vuota se il turno si gioca a set unico.
     """
     from ..competition.round_creation import resolve_round_overrides
     from ..match.models import Match
@@ -280,25 +312,40 @@ def _regole_del_turno(gara: Any, numero: int) -> Tuple[str, ...]:
         .first()
     )
     if partita is not None:
+        distanza = partita.distance_config
         return (
             serializza(partita.get_effective_discipline()),
-            serializza(partita.effective_distance),
-            serializza(partita.effective_is_race_to),
+            serializza(distanza.racks),
+            serializza(distanza.is_race_to_racks),
             serializza(partita.effective_start_rule),
             serializza(partita.effective_break_rule),
             serializza(partita.time_limit_minutes or 0),
             _catena_del_turno(gara, numero),
+            _frase_dei_set(distanza),
         )
     turno = resolve_round_overrides(gara, numero)
+    a_set = bool(turno["round_is_multi_set"])
+    distanza = Distance(
+        racks=turno["round_distance"],
+        is_race_to_racks=turno["round_is_race_to"],
+        is_multi_set=a_set,
+        sets=(turno["round_match_distance"] or 1) if a_set else 1,
+        is_race_to_sets=turno["round_is_race_to_sets"],
+    )
     return (
         serializza(turno["round_discipline"] or gara.discipline),
-        serializza(turno["round_distance"]),
-        serializza(turno["round_is_race_to"]),
+        serializza(distanza.racks),
+        serializza(distanza.is_race_to_racks),
         serializza(gara.effective_start_rule),
         serializza(gara.effective_break_rule),
         serializza(limite_del_turno(gara, numero) or 0),
         _catena_del_turno(gara, numero),
+        _frase_dei_set(distanza),
     )
+
+
+def _frase_dei_set(distanza: Distance) -> str:
+    return distanza.to_display_string() if distanza.is_multi_set else ""
 
 
 def _catena_del_turno(gara: Any, numero: int) -> str:
