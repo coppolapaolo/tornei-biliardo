@@ -575,7 +575,7 @@ class TableAssignmentService:
         old_table = match.table_assignment
 
         # Check if match has racks played (via scores)
-        has_racks = (match.player1_score or 0) + (match.player2_score or 0) > 0
+        has_racks = match.has_scored_racks
 
         # Check if players are busy in another match (when assigning a table)
         # This only applies when assigning a new table, not when removing
@@ -634,9 +634,7 @@ class TableAssignmentService:
 
         if occupying_match:
             # Check if occupying match has racks played
-            occupying_has_racks = (occupying_match.player1_score or 0) + (
-                occupying_match.player2_score or 0
-            ) > 0
+            occupying_has_racks = occupying_match.has_scored_racks
 
             # Automatic swap/eviction with occupying match
             swapped = False

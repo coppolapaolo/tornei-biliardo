@@ -411,6 +411,7 @@ SOLO_DELLA_GARA: Tuple[Impostazione, ...] = (
     Impostazione("discipline", Fascia.REGOLE),
     Impostazione("distance", Fascia.REGOLE),
     Impostazione("is_race_to", Fascia.REGOLE),
+    Impostazione("handicap_type", Fascia.REGOLE),
     Impostazione("x_challenge_id", Fascia.REGOLE),
     Impostazione("withdraw_policy", Fascia.REGOLE),
     Impostazione("matchmaking_strategy", Fascia.STRUTTURA),

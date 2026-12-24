@@ -215,6 +215,10 @@
       <div class="form-text">{{ _("Le partite con handicap non aggiornano il rating Elo quando i giocatori sono di categorie diverse.") }}</div>
     </div>
 
+{% with handicap_tipo=gara.handicap_type, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
+{% include "components/_campo_tipo_handicap.html" %}
+{% endwith %}
+
     {# Limite di tempo (ADR-077). #}
     {% set limite_valore = gara.effective_time_limit_minutes %}
     {% include "components/_campo_limite_tempo.html" %}

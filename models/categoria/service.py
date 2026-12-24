@@ -40,7 +40,7 @@ from models.shared.naming import clean_display_name, normalize_list_name
 from models.status_enum import GaraStatus
 from models.transaction.manager import transactional
 
-from .models import MAX_NAME_LENGTH, Categoria
+from .models import MAX_LIVELLO, MAX_NAME_LENGTH, Categoria
 
 # Stati in cui le categorie sono ancora modificabili. Oltre, il primo turno è
 # partito: le partite sono estratte e l'eleggibilità all'ELO è decisa.
@@ -236,6 +236,34 @@ class CategoriaService:
         return categoria
 
     @staticmethod
+    def livello_dal_testo(testo: Optional[str]) -> Optional[int]:
+        """Il livello scritto nel foglio: vuoto è «nessun livello»."""
+        pulito = (testo or "").strip()
+        if not pulito:
+            return None
+        if not pulito.isdecimal() or not 1 <= int(pulito) <= MAX_LIVELLO:
+            raise ValidationError(
+                _("Il livello va da 1, la più forte, a %(max)s", max=MAX_LIVELLO)
+            )
+        return int(pulito)
+
+    @staticmethod
+    @transactional(domain="categoria")
+    def imposta_livello(
+        gara, categoria_id: int, livello: Optional[int], actor=None
+    ) -> Categoria:
+        """Scrive la forza della categoria, 1 la più forte (ADR-095).
+
+        Vale per le partite che nasceranno: quelle già nate hanno il vantaggio
+        scritto addosso.
+        """
+        CategoriaService._assert_can_manage(gara, actor)
+        CategoriaService.assert_editable(gara)
+        categoria = CategoriaService._owned(gara, categoria_id)
+        categoria.livello = livello
+        return categoria
+
+    @staticmethod
     @transactional(domain="categoria")
     def set_active(gara, categoria_id: int, active: bool, actor=None) -> Categoria:
         """Toglie (o rimette) una categoria dalle scelte future.
@@ -411,3 +439,41 @@ class CategoriaService:
             Inscription.is_withdrawn.is_(False),
             Inscription.is_waitlist.is_(False),
         ).count()
+
+    @staticmethod
+    def mancanze_per_il_vantaggio(gara) -> List[str]:
+        """Cosa manca per calcolare l'handicap in triangoli, in frasi (ADR-095).
+
+        Guarda chi gioca ancora: i ritirati, la lista d'attesa e chi ha dato
+        forfait non fermano il turno. Lista vuota: non manca niente.
+        """
+        from models.competition.models import Inscription
+
+        iscritti = (
+            Inscription.query.filter(
+                Inscription.gara_id == gara.id,
+                Inscription.is_withdrawn.is_(False),
+                Inscription.is_waitlist.is_(False),
+                Inscription.is_forfeit.is_(False),
+            )
+            .order_by(Inscription.id)
+            .all()
+        )
+        senza_categoria = [i.user.username for i in iscritti if not i.categoria]
+        senza_livello = sorted(
+            {
+                i.categoria.name
+                for i in iscritti
+                if i.categoria and i.categoria.livello is None
+            }
+        )
+        frasi = []
+        if senza_categoria:
+            frasi.append(
+                _("Senza categoria: %(nomi)s.", nomi=", ".join(senza_categoria))
+            )
+        if senza_livello:
+            frasi.append(
+                _("Categorie senza livello: %(nomi)s.", nomi=", ".join(senza_livello))
+            )
+        return frasi

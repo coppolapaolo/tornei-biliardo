@@ -67,18 +67,19 @@
 {%- endmacro %}
 
 {# Il nome della voce, quanti iscritti ha qui, se e' disattivata. #}
-{% macro _sotto(iscritti, attiva, quota=none) -%}
+{% macro _sotto(iscritti, attiva, quota=none, livello=none) -%}
 {%- if iscritti %}{{ ngettext('%(num)s iscritto in questa gara', '%(num)s iscritti in questa gara', iscritti) }}{% else %}{{ _('Nessun iscritto in questa gara') }}{% endif -%}
 {%- if quota is not none %} · {{ _('quota %(fee)s', fee=quota|quota) }}{% endif -%}
+{%- if livello is not none %} · {{ _('livello %(n)s', n=livello) }}{% endif -%}
 {%- if not attiva %} · {{ _('Disattivata') }}{% endif -%}
 {%- endmacro %}
 
 {# La testa di una voce dell'elenco: la stessa riga, da leggere o da aprire. #}
-{% macro _voce(icona, nome, iscritti, attiva, apribile, quota=none) -%}
+{% macro _voce(icona, nome, iscritti, attiva, apribile, quota=none, livello=none) -%}
 <span class="c7-tile c7-tile--sm {{ 'c7-tile--neutral' if attiva else 'c7-tile--locked' }}"><i class="fas {{ icona }}"></i></span>
 <span class="c7-rows__main">
   <span class="c7-rows__title d-block">{{ nome }}</span>
-  <span class="c7-rows__sub d-block">{{ _sotto(iscritti, attiva, quota) }}</span>
+  <span class="c7-rows__sub d-block">{{ _sotto(iscritti, attiva, quota, livello) }}</span>
 </span>
 {% if apribile %}<i class="fas fa-chevron-down c7-rows__chev c7-voce__chev" aria-hidden="true"></i>{% endif %}
 {%- endmacro %}
@@ -227,7 +228,7 @@
           {% set iscritti = categoria_counts.get(categoria.id, 0) %}
           {% if categorie_editable %}
           <details class="c7-voce">
-            <summary class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, true, categoria.entry_fee) }}</summary>
+            <summary class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, true, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none) }}</summary>
             <div class="c7-voce__corpo c7-stack">
               <form method="POST" action="{{ url_for('admin.competition.rename_categoria', gara_id=gara.id, categoria_id=categoria.id) }}" class="c7-elenco__campo">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -239,6 +240,14 @@
                        inputmode="decimal" placeholder="€"
                        value="{{ formatta_quota(categoria.entry_fee) if categoria.entry_fee is not none else '' }}"
                        aria-label="{{ _('Quota della categoria, in euro') }}" title="{{ _('Quota della categoria, in euro') }}">
+                {% if gara.handicap_in_triangoli %}
+                {# Il livello dell'handicap in triangoli (ADR-095). #}
+                <label class="c7-elenco__livello">
+                  <span>{{ _('Livello (1 è la più forte)') }}</span>
+                  <input type="number" name="livello" class="form-control c7-num" min="1" max="20" step="1" inputmode="numeric"
+                         value="{{ categoria.livello if categoria.livello is not none else '' }}">
+                </label>
+                {% endif %}
                 <button type="submit" class="btn btn-secondary">{{ _('Salva') }}</button>
               </form>
               <form method="POST" action="{{ url_for('admin.competition.toggle_categoria', gara_id=gara.id, categoria_id=categoria.id) }}">
@@ -262,7 +271,7 @@
             </div>
           </details>
           {% else %}
-          <div class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, false, categoria.entry_fee) }}</div>
+          <div class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, false, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none) }}</div>
           {% endif %}
           {% endfor %}
         </div>
@@ -271,6 +280,7 @@
         {% endif %}
 
         <div class="c7-nota">
+          {% if gara.handicap_in_triangoli %}{{ _('Fra due giocatori, chi è di categoria inferiore parte da +1 per ogni livello di differenza: senza categoria, o senza livello, il turno non parte. Un cambio vale dal turno successivo.') }}{% endif %}
           {% if gara.effective_has_handicap %}{{ _('In una gara con handicap l’Elo si aggiorna solo nelle partite fra giocatori della stessa categoria.') }}{% else %}{{ _('Senza handicap le categorie servono al listino delle quote: non cambiano l’Elo e non cambiano le partite.') }}{% endif %}
           {% if categorie_editable %}{{ _('Le categorie si scrivono accanto a ogni iscritto: un nome nuovo entra da solo in elenco. Da qui si riparano i refusi.') }}{% endif %}
         </div>

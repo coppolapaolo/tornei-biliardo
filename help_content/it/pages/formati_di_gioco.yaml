@@ -131,9 +131,24 @@ blocks:
     text: >-
       Quando una gara ammette livelli molto diversi, il direttore può dichiarare
       che si gioca **con handicap**: il giocatore di categoria inferiore parte
-      con qualche triangolo di vantaggio, così la partita resta incerta. Il
-      vantaggio lo concordate al tavolo — l'app non toglie né aggiunge
-      triangoli, si limita a sapere che quella gara si gioca così.
+      con un vantaggio, così la partita resta incerta. Il direttore sceglie
+      fra due tipi.
+
+  - type: options
+    items:
+      - name: "Concordato al tavolo"
+        text: >-
+          Il vantaggio lo decidete voi. L'app non toglie né aggiunge triangoli,
+          si limita a sapere che quella gara si gioca così.
+      - name: "In triangoli, per categoria"
+        text: >-
+          Chi è di categoria inferiore parte da **+1 per ogni livello di
+          differenza**: se la A ha livello 1 e la C livello 3, il giocatore di C
+          comincia da 2 a 0. Si giocano **tutti** i triangoli previsti, quindi
+          con 5 triangoli quella partita si chiude quando la somma fa 7: per
+          esempio 4 a 3. Il vantaggio conta nella differenza triangoli, e se si
+          finisce pari nessuno prende la vittoria. Il segnapunti lo ricorda con
+          una riga: «parte da +2».
 
   - type: note
     tone: info

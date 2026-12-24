@@ -568,6 +568,8 @@ class SimulationService:
             vincitore = rng.choice([p1, p2])
             perdente = p2 if vincitore == p1 else p1
         else:
+            # Si distribuiscono i triangoli da giocare: il vantaggio di partenza
+            # è già nel punteggio, e chi vince lo decide chi li segna.
             totali = distanza.racks
             a_p1 = rng.randint(0, totali)
             a_p2 = totali - a_p1

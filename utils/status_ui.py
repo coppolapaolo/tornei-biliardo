@@ -358,7 +358,7 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
             winning = distance.get_winning_racks()
             at_distance = p1 >= winning or p2 >= winning
         else:
-            at_distance = (p1 + p2) >= distance.racks
+            at_distance = (p1 + p2) >= distance.score_limit
 
     user_id = (
         getattr(user, "id", None) if getattr(user, "is_authenticated", False) else None

@@ -173,6 +173,11 @@
         <option value="false" {% if gara.has_handicap is false or (gara.has_handicap is none and not gara.campionato) %}selected{% endif %}>{{ _("No") }}</option>
       </select>
     </div>
+    <div style="max-width:320px">
+{% with handicap_tipo=gara.handicap_type, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
+{% include "components/_campo_tipo_handicap.html" %}
+{% endwith %}
+    </div>
     {% if 'time_limit_minutes' in ammessi %}
     {# Limite di tempo (ADR-077): come le altre regole, vale dal turno dopo. #}
     <div style="max-width:320px">

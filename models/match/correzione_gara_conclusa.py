@@ -430,10 +430,10 @@ def _verifica_ammissibile(match, gara, autore, p1: int, p2: int) -> None:
             "Il campionato ha già inviti ai playoff, fatti sulla classifica di prima"
         )
     vinti = _triangoli_per_giocatore(match)
-    if (vinti.get(match.player1_id, 0), vinti.get(match.player2_id, 0)) != (
-        match.player1_score,
-        match.player2_score,
-    ):
+    if (
+        vinti.get(match.player1_id, 0),
+        vinti.get(match.player2_id, 0),
+    ) != match.racks_won:
         raise CorrezioneRifiutata(
             "I triangoli registrati non tornano col punteggio salvato"
         )
@@ -441,10 +441,10 @@ def _verifica_ammissibile(match, gara, autore, p1: int, p2: int) -> None:
 
 def _verifica_coerenza(match) -> None:
     vinti = _triangoli_per_giocatore(match)
-    if (vinti.get(match.player1_id, 0), vinti.get(match.player2_id, 0)) != (
-        match.player1_score,
-        match.player2_score,
-    ):
+    if (
+        vinti.get(match.player1_id, 0),
+        vinti.get(match.player2_id, 0),
+    ) != match.racks_won:
         raise CorrezioneRifiutata("Dopo la correzione i triangoli non tornano")
     if match.winner_id != _vincitore(match, match.player1_score, match.player2_score):
         raise CorrezioneRifiutata("Dopo la correzione il vincitore non torna")

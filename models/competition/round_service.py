@@ -97,6 +97,13 @@ class RoundService:
 
         StateService.verifica_requisito_di_avvio(gara)
 
+        # L'handicap in triangoli (ADR-095): la strategia casuale crea subito
+        # tutti i turni, le altre solo il primo.
+        from models.match.handicap_triangoli import verifica_avvio
+
+        casuale = gara.matchmaking_strategy == MatchmakingStrategy.RANDOM.value
+        verifica_avvio(gara, range(1, gara.rounds_count + 1) if casuale else [1])
+
         # Seme del sorteggio: generato una volta sola e persistito, così il
         # tabellone e' riproducibile e contestabile a posteriori.
         # `cancel_first_round_startup` lo azzera, quindi riavviare il turno 1
