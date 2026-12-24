@@ -91,7 +91,7 @@
             <i class="fas fa-pen" style="font-size: calc(9 * var(--c7-tpx));"></i> {{ _('corretto') }}
         </a>
         {% endif %}
-        {% elif match.player1_score > 0 or match.player2_score > 0 %}
+        {% elif match.has_scored_racks %}
         <span class="c7-num" style="color: var(--c7-warn-ink);">{{ match.player1_score }}–{{ match.player2_score }}</span>
         {% else %}
         <span style="color: var(--c7-ink-faint);">—</span>
@@ -176,7 +176,7 @@
                 </button>
                 {% else %}
                 <button class="c7-iconbtn" title="{{ _('Risultato rapido') }}" data-bs-toggle="modal" data-bs-target="#quickResultModal"
-                    onclick='openQuickResult({{ match.id }}, {{ match.player1.username|tojson }}, {{ match.player2.username|tojson }}, {{ match.player1_score }}, {{ match.player2_score }}, {{ (match.started_at|time_local|string if match.started_at else "")|tojson }}, {{ match.effective_distance }}, {{ "true" if match.effective_is_race_to else "false" }})'>
+                    onclick='openQuickResult({{ match.id }}, {{ match.player1.username|tojson }}, {{ match.player2.username|tojson }}, {{ match.player1_score }}, {{ match.player2_score }}, {{ (match.started_at|time_local|string if match.started_at else "")|tojson }}, {{ match.score_limit }}, {{ "true" if match.effective_is_race_to else "false" }}, {{ match.start_scores|list|tojson }})'>
                     <i class="fas fa-bolt"></i>
                 </button>
                 {% endif %}
@@ -193,7 +193,7 @@
             </button>
             {% endif %}
 
-            {% set has_scores = (match.player1_score > 0 or match.player2_score > 0) %}
+            {% set has_scores = match.has_scored_racks %}
             {% if match.is_trio and match.trio_match %}
                 {% set has_scores = (match.trio_match.player1_racks > 0 or match.trio_match.player2_racks > 0 or match.trio_match.player3_racks > 0) %}
             {% endif %}

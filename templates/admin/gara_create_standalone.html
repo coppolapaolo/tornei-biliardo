@@ -367,6 +367,8 @@
                                         <small class="text-muted">{{ _("Le partite con handicap non aggiornano il rating Elo quando i giocatori sono di categorie diverse.") }}</small>
                                     </div>
 
+                                    {% include "components/_campo_tipo_handicap.html" %}
+
                                     <div class="row" id="strategy_config_section">
                                         <div class="col-sm-6 mb-2">
                                             <label for="first_round_policy" class="form-label small" data-help="gara-primo-turno">{{ _("Primo Turno") }}</label>

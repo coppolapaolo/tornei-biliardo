@@ -83,6 +83,7 @@ FASCE = {
         "final_phase_distance",
         "final_phase_time_limit_minutes",
         "final_time_limit_minutes",
+        "handicap_type",
         "has_handicap",
         "is_race_to",
         "odd_number_policy",

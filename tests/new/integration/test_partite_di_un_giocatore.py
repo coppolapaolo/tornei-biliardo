@@ -2,7 +2,7 @@
 
 Fino al 2026-12-24 ogni lettore interrogava le tabelle per conto suo, e lo
 stesso giocatore risultava aver giocato 8 partite nello storico e 5 nei due
-export (ADR-095). Il giocatore di questi test ha una partita di ogni specie:
+export (ADR-096). Il giocatore di questi test ha una partita di ogni specie:
 quelle che un lettore scritto a mano dimentica sono a set, a tre, il pareggio,
 la sfida e il turno di riposo.
 """
@@ -185,6 +185,30 @@ def test_anche_una_sfida_a_set_conta_i_triangoli(db_session):
     stats = statistiche(partite_di(due.id))
 
     assert (stats.total_racks_won, stats.total_racks_lost) == (4, 5)
+
+
+@pytest.mark.parametrize(
+    "punti, triangoli",
+    [
+        pytest.param((4, 3), (2, 3), id="giocata"),
+        # Persa a tavolino prima di cominciare: il vantaggio non è entrato.
+        pytest.param((5, 0), (5, 0), id="a-tavolino"),
+    ],
+)
+def test_il_vantaggio_di_partenza_non_e_un_triangolo_vinto(
+    db_session, punti, triangoli
+):
+    """Chi parte da +2 vince 4-3 avendo vinto due triangoli su cinque (ADR-095)."""
+    uno, due = _utente("uno"), _utente("due")
+    regole = {"match_distance": 5, "is_race_to": False, "player1_handicap": 2}
+    _di_gara(None, uno, due, punti, uno, **regole)
+    db_session.commit()
+
+    (di_uno,), (di_due,) = partite_di(uno.id), partite_di(due.id)
+
+    assert (di_uno.my_score, di_uno.opponent_score) == punti
+    assert (di_uno.racks_won, di_uno.racks_lost) == triangoli
+    assert (di_due.racks_lost, di_due.racks_won) == triangoli
 
 
 def test_il_csv_ha_le_partite_dello_storico_piu_quelle_in_attesa(scenario):

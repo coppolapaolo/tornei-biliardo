@@ -155,8 +155,7 @@ class RackService:
         # lo stesso match, il pair resta "incontrato" per l'anti-rematch.
 
         # Reset match scores
-        match.player1_score = 0
-        match.player2_score = 0
+        match.player1_score, match.player2_score = match.start_scores
         match.winner_id = None
         # Il limite di tempo (ADR-077): la partita si rigioca, quindi non è
         # più interrotta, e il conto alla rovescia ripartirà quando
@@ -253,7 +252,7 @@ class RackService:
             if max(match.player1_score, match.player2_score) < winning_score:
                 should_clear_winner = True
         else:  # esatto numero
-            if (match.player1_score + match.player2_score) < distance.racks:
+            if (match.player1_score + match.player2_score) < distance.score_limit:
                 should_clear_winner = True
 
         # «Chiusa» sono tutte e due le chiusure. Fino al 2026-11-10 qui si

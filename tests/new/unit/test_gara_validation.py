@@ -580,6 +580,7 @@ class TestValidateGaraIntegration:
         """Gara Amalfi viene validata come WINS."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "amalfi"
             odd_number_policy = "bye"
             is_race_to = True
@@ -593,6 +594,7 @@ class TestValidateGaraIntegration:
         """Gara Eliminazione viene validata come POSITION."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "direct_elimination"
             odd_number_policy = "bye"
             is_race_to = True
@@ -606,6 +608,7 @@ class TestValidateGaraIntegration:
         """Gara Eliminazione + Exactly = errore, a prescindere dalla parita'."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "direct_elimination"
             odd_number_policy = "bye"
             is_race_to = False  # Exactly
@@ -620,6 +623,7 @@ class TestValidateGaraIntegration:
         """Gara RACK + multi-set = errore."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "amalfi"
             odd_number_policy = "bye"
             is_race_to = False
@@ -636,6 +640,7 @@ class TestValidateGaraIntegration:
         """Double KO viene mappato a POSITION automaticamente."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "double_knockout"
             odd_number_policy = "bye"
             is_race_to = True
@@ -650,6 +655,7 @@ class TestValidateGaraIntegration:
         """Trio con distanza 2-7 è valido."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "random"
             odd_number_policy = "trio"
             is_race_to = True
@@ -663,6 +669,7 @@ class TestValidateGaraIntegration:
         """Trio con distanza > 7 è errore."""
 
         class MockGara:
+            handicap_in_triangoli = False
             matchmaking_strategy = "random"
             odd_number_policy = "trio"
             is_race_to = True
@@ -677,6 +684,7 @@ class TestValidateGaraIntegration:
         """validate_gara() usa il campo classification_system se presente."""
 
         class MockGaraWithField:
+            handicap_in_triangoli = False
             matchmaking_strategy = "amalfi"
             odd_number_policy = "bye"
             is_race_to = False  # Exactly
@@ -693,6 +701,7 @@ class TestValidateGaraIntegration:
         """Campo classification_system sovrascrive l'inferenza da matchmaking."""
 
         class MockGaraElimination:
+            handicap_in_triangoli = False
             matchmaking_strategy = "direct_elimination"
             odd_number_policy = "bye"
             is_race_to = True
@@ -710,6 +719,7 @@ class TestValidateGaraIntegration:
         """Campo POSITION viene usato correttamente."""
 
         class MockGaraPosition:
+            handicap_in_triangoli = False
             matchmaking_strategy = "direct_elimination"
             odd_number_policy = "bye"
             is_race_to = True

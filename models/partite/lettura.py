@@ -1,4 +1,4 @@
-"""Quali partite ha giocato una persona: l'unico posto che lo decide (ADR-095).
+"""Quali partite ha giocato una persona: l'unico posto che lo decide (ADR-096).
 
 Le partite di gara stanno su ``match`` (e il terzo di una partita a tre solo su
 ``trio_match``), le sfide su ``individual_match``. Chi chiede le partite di un

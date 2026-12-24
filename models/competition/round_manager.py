@@ -360,17 +360,14 @@ class AdvancedRoundManager:
         # partial result.
         # Dal 2026-08-23 quel punteggio è `0` (SPECIFICHE.md righe 64 e 71, era
         # `round_distance`), quindi un bye non supererebbe comunque il test
-        # `score > 0`. L'esclusione esplicita resta perché la ragione non è il
+        # `has_scored_racks`. L'esclusione esplicita resta perché la ragione non è il
         # valore ma la natura del bye: regge anche per la variante con
         # challenge, dove il punteggio torna a essere diverso da zero.
         # Walkovers (2-player forfeit, trio walkover) remain included — they
         # represent human actions (iscritto forfeit) and must be reset
         # deliberately before round cancellation.
         matches_with_results = [
-            m
-            for m in round_matches
-            if not m.is_bye
-            and ((m.player1_score or 0) > 0 or (m.player2_score or 0) > 0)
+            m for m in round_matches if not m.is_bye and m.has_scored_racks
         ]
         if matches_with_results:
             return (

@@ -64,6 +64,8 @@ SI_LEGGONO_CON: Dict[str, Tuple[str, ...]] = {
     "location": ("billiard_hall_id",),
     # «Al 3 set, ogni set al 5 triangoli» (`Distance.to_display_string`).
     "distance": ("is_multi_set", "match_distance", "is_race_to_sets"),
+    # «Sì: chi è di categoria inferiore parte in vantaggio…» (ADR-095).
+    "has_handicap": ("handicap_type",),
     # La formula a gironi e la fase finale (`GironiService.frase`).
     "max_groups": (
         "group_seeding",
@@ -317,6 +319,12 @@ def _frase_della_riga(gara: Any, campo: str) -> Optional[str]:
         return _frase_dei_gironi_a_doppio_ko(gara)
     if campo == "separate_teammates":
         return _frase_dei_compagni(gara)
+    if campo == "has_handicap" and gara.handicap_in_triangoli:
+        return _(
+            "sì, in triangoli: chi è di categoria inferiore parte in vantaggio di "
+            "un triangolo per ogni livello di differenza, e il vantaggio conta "
+            "nella differenza triangoli"
+        )
     return None
 
 

@@ -34,6 +34,7 @@ __all__ = [
     "PlayoffConfirmationStatus",
     "Discipline",
     "WithdrawPolicy",
+    "HandicapType",
     "EntityType",
     "choices",
     "parse_enum",
@@ -572,6 +573,19 @@ class WithdrawPolicy(_StrEnum):
 
     FORFEIT = "Forfeit"
     EXCLUDE = "Exclude"
+
+
+class HandicapType(_StrEnum):
+    """Come funziona l'handicap di una gara che ce l'ha (ADR-095).
+
+    Persistito: ``gara.handicap_type``.
+    """
+
+    #: Se lo accordano i giocatori al tavolo: l'app non lo calcola.
+    AL_TAVOLO = "al_tavolo"
+    #: Chi è di categoria inferiore parte in vantaggio di un triangolo per
+    #: livello di differenza.
+    TRIANGOLI = "triangoli"
 
 
 def choices(enum_cls: Type[E]) -> Tuple[str, ...]:

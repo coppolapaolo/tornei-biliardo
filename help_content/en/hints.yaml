@@ -169,12 +169,21 @@ hints:
   section: doppio_ko
 - id: gara.handicap
   label: Play with handicap
-  short: 'You agree the head start at the table. What changes here is the rating: it only moves between
-    players of the same category.'
+  short: 'With a handicap the rating changes: it only moves between players of the same category.'
   anchor: gara-handicap
   screens:
   - admin.competition.create_gara_standalone
   - admin.campionato.wizard_step2
+  page: formati_di_gioco
+  section: handicap
+- id: gara.tipo_di_handicap
+  label: Type of handicap
+  short: 'At the table: you agree the head start yourselves. In racks: the lower-category player starts from +1 for every level of difference.'
+  anchor: gara-tipo-di-handicap
+  screens:
+  - admin.competition.create_gara_standalone
+  - admin.competition.edit_gara
+  - admin.campionato.campionato_detail
   page: formati_di_gioco
   section: handicap
 - id: gara.gironi

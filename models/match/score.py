@@ -111,7 +111,7 @@ class RackScore:
             total_racks = self.player1_racks + self.player2_racks
             if self.player3_racks is not None:
                 total_racks += self.player3_racks
-            return total_racks >= self.distance.racks
+            return total_racks >= self.distance.score_limit
 
     def get_winner(self) -> Optional[int]:
         """Get the winning player number.

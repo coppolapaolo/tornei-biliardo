@@ -514,6 +514,10 @@ class RoundCreationService:
                 )
             )
 
+        from models.match.handicap_triangoli import verifica_avvio
+
+        verifica_avvio(gara, [round_number])
+
         # Genera gli abbinamenti usando l'interfaccia della strategia
         pairings = strategy.create_round(gara, round_number)
 

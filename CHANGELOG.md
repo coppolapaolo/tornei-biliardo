@@ -19,6 +19,15 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Handicap in triangoli, per categoria.** Una gara con handicap ora ha un
+  tipo: «concordato al tavolo», com'era, oppure «in triangoli». Nel secondo
+  chi è di categoria inferiore parte da +1 per ogni livello di differenza, e
+  il segnapunti comincia da lì. Si giocano sempre tutti i triangoli previsti,
+  e il vantaggio conta nella differenza triangoli della classifica. Il livello
+  si scrive nell'elenco delle categorie (1 è la più forte); se manca, o se un
+  iscritto è senza categoria, il turno non parte e l'app dice chi. Vale per
+  gare a triangoli esatti: non con i set, il trio o un tabellone. L'ELO non
+  cambia regola: si muove solo fra giocatori della stessa categoria.
 - **Il Regolamento di gara dice come si abbina il primo turno e se c'è la
   finalina.** Il criterio del primo turno si legge dove si sceglie (Amalfi e
   tabelloni), la finalina per il 3° posto nell'eliminazione diretta. Accanto
@@ -60,7 +69,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   non avevano le sfide né, per il terzo giocatore, le partite a tre; il CSV
   segnava il pareggio come sconfitta e non si scaricava se una partita aveva
   perso la sua gara. Ora le partite di un giocatore le legge un posto solo
-  (ADR-095). Nel CSV la X non c'è più, perché non è una partita, e l'ultima
+  (ADR-096). Nel CSV la X non c'è più, perché non è una partita, e l'ultima
   colonna dice quanto ogni partita è certificata.
 - **Il campionato propone alle gare solo ciò che possono tenere.** Spento
   l'anti-reincontro nel campionato, l'app proponeva di spegnerlo anche alle

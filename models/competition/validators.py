@@ -383,7 +383,7 @@ def validate_gara(
         else:
             classification_system = _infer_classification_system(matchmaking)
 
-    return validate_gara_configuration(
+    errors, warnings = validate_gara_configuration(
         classification_system=classification_system,
         distance_type=distance_type,
         distance=distance,
@@ -394,3 +394,6 @@ def validate_gara(
         sets_distance_type=sets_distance_type,
         sets_distance=sets_distance,
     )
+    from models.match.handicap_triangoli import errori_di_configurazione
+
+    return errors + errori_di_configurazione(gara), warnings

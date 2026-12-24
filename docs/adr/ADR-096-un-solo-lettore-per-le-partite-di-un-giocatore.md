@@ -1,4 +1,4 @@
-# [095] Le partite di un giocatore le legge un posto solo
+# [096] Le partite di un giocatore le legge un posto solo
 
 **Data**: 2026-12-24
 **Stato**: Accepted
@@ -70,9 +70,9 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
 - Storico, CSV e archivio partono dalle stesse righe.
 - I triangoli tornano giusti per le partite a set e a tre: lo storico
   sommava i set, e nelle partite a tre contava zero triangoli persi.
-- Un modo nuovo di segnare il punteggio si insegna in un punto solo. Un
-  vantaggio di partenza, per esempio, sta nel punteggio ma non è un triangolo
-  giocato: si toglie in `_triangoli`, in `voce.py`.
+- Un modo nuovo di segnare il punteggio si insegna in un punto solo. Il
+  vantaggio di partenza (ADR-095), per esempio, sta nel punteggio ma non è un
+  triangolo giocato: si toglie in `_triangoli`, in `voce.py`.
 
 ### Negative
 
@@ -89,6 +89,7 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
 
 ## Riferimenti
 
-- ADR-083 (livelli di certificazione), ADR-093 (garanzia della gara)
+- ADR-083 (livelli di certificazione), ADR-093 (garanzia della gara),
+  ADR-095 (handicap in triangoli)
 - File: `models/partite/`, `routes/player/exports.py`
 - Test: `tests/new/integration/test_partite_di_un_giocatore.py`

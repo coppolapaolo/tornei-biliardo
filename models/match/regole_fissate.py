@@ -87,6 +87,7 @@ def fissa_categorie(session: Session, match: Any, extra_ids: Iterable[int] = ())
 def fissa_regole(session: Session, match: Any) -> None:
     """Riempie le regole ancora vuote con quelle effettive della gara."""
     from models.competition.models import Gara
+    from models.match.handicap_triangoli import fissa_vantaggio
     from models.matchmaking.configuration import OddNumberPolicy
 
     if not match.gara_id:
@@ -126,6 +127,8 @@ def fissa_regole(session: Session, match: Any) -> None:
             gara.odd_number_policy == OddNumberPolicy.BYE_WITH_CHALLENGE.value
         )
     fissa_categorie(session, match)
+    # Dopo le categorie, da cui dipende.
+    fissa_vantaggio(session, match, gara)
 
 
 def correggi_categoria(gara_id: int, user_id: int, categoria_id: Optional[int]) -> int:

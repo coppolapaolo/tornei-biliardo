@@ -625,7 +625,7 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         )
 
         total_racks_won = sum(self._racks_won(m) for m in matches)
-        total_racks_played = sum(m.player1_score + m.player2_score for m in matches)
+        total_racks_played = sum(sum(m.racks_won) for m in matches)
         rack_win_percentage = (
             (total_racks_won / total_racks_played * 100) if total_racks_played else 0
         )
@@ -646,9 +646,9 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # helper ────────────────────────────────────────────────────────────────────
     def _racks_won(self, match: "Match") -> int:
         if match.player1_id == self.id:
-            return match.player1_score
+            return match.racks_won[0]
         if match.player2_id == self.id:
-            return match.player2_score
+            return match.racks_won[1]
         return 0
 
     # ───────────────────

@@ -173,9 +173,17 @@ hints:
 
   - id: gara.handicap
     label: "Gioco con handicap"
-    short: "Il vantaggio lo concordate al tavolo. Qui cambia il rating: si muove solo fra giocatori della stessa categoria."
+    short: "Con l'handicap cambia il rating: si muove solo fra giocatori della stessa categoria."
     anchor: gara-handicap
     screens: [admin.competition.create_gara_standalone, admin.campionato.wizard_step2]
+    page: formati_di_gioco
+    section: handicap
+
+  - id: gara.tipo_di_handicap
+    label: "Tipo di handicap"
+    short: "Al tavolo: il vantaggio lo concordate voi. In triangoli: chi è di categoria inferiore parte da +1 per ogni livello di differenza."
+    anchor: gara-tipo-di-handicap
+    screens: [admin.competition.create_gara_standalone, admin.competition.edit_gara, admin.campionato.campionato_detail]
     page: formati_di_gioco
     section: handicap
 

@@ -587,8 +587,9 @@
   /**
    * Apre il modal Quick Result per match normali (2 giocatori)
    * @param {string} startTime - Pre-fill start time (HH:MM format or empty)
-   * @param {number} effectiveDistance - Match-effective distance (B29: respects RoundConfiguration)
+   * @param {number} scoreLimit - `Match.score_limit`: distanza del turno più vantaggio di partenza
    * @param {boolean} isRaceTo - True if race-to-N, false if exactly-N
+   * @param {number[]} startScores - Da quanto parte il punteggio dei due (ADR-095)
    */
   /**
    * Stepper dei punteggi del modal risultato rapido. Rispetta i limiti
@@ -606,7 +607,7 @@
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  function openQuickResult(matchId, player1Name, player2Name, player1Score, player2Score, startTime, effectiveDistance, isRaceTo) {
+  function openQuickResult(matchId, player1Name, player2Name, player1Score, player2Score, startTime, scoreLimit, isRaceTo, startScores) {
     currentMatchId = matchId;
     document.getElementById('quickMatchId').value = matchId;
     document.getElementById('quickIsTrio').value = 'false';
@@ -621,14 +622,18 @@
 
     // B29: configure mode label + max via match-effective values (RoundConfiguration aware).
     // Fallback to gara defaults if caller didn't pass them (back-compat).
-    const dist = (typeof effectiveDistance === 'number' && effectiveDistance > 0) ? effectiveDistance : {{ gara.distance }};
+    const dist = (typeof scoreLimit === 'number' && scoreLimit > 0) ? scoreLimit : {{ gara.distance }};
+    const partenza = startScores || [0, 0];
     const raceTo = (typeof isRaceTo === 'boolean') ? isRaceTo : {{ 'true' if gara.is_race_to else 'false' }};
     document.getElementById('quickResultModeRaceTo').style.display = raceTo ? 'inline' : 'none';
     document.getElementById('quickResultModeExact').style.display = raceTo ? 'none' : 'inline';
     document.querySelectorAll('#quickResultNormalInfo [data-modal-distance]').forEach(el => { el.textContent = dist; });
+    document.querySelector('#quickResultNormalInfo [data-modal-racks]').textContent = dist - partenza[0] - partenza[1];
     // For race-to, sum can reach 2*N - 1; for exact, max per player = dist.
     document.getElementById('quickPlayer1Score').max = dist;
     document.getElementById('quickPlayer2Score').max = dist;
+    document.getElementById('quickPlayer1Score').min = partenza[0];
+    document.getElementById('quickPlayer2Score').min = partenza[1];
     // B15: store config on the form for live validation
     const qrForm = document.getElementById('quickResultForm');
     qrForm.dataset.distance = dist;
@@ -1473,8 +1478,14 @@
     // (`CardPartita.limiti`, forma `trio` senza `data-piu`).
     lati.dataset.tipo = trio ? 'trio' : 'due';
     lati.classList.toggle('c7-partita__lati--tre', trio);
-    lati.dataset.punti = trio ? (d.puntiTrio || '0,0,0') : (d.p1 || '0') + ',' + (d.p2 || '0');
+    // Una partita persa a tavolino sta sotto il vantaggio di partenza: il
+    // foglio la riapre da li', perche' a giocarla non poteva finire cosi'.
+    const partenza = (trio ? '' : d.min || '').split(',');
+    lati.dataset.punti = trio ? (d.puntiTrio || '0,0,0') : [d.p1, d.p2].map(function (p, i) {
+      return Math.max(parseInt(p, 10) || 0, parseInt(partenza[i], 10) || 0);
+    }).join(',');
     lati.dataset.max = d.max || '0';
+    lati.dataset.min = partenza.join(',');
     lati.dataset.raceTo = d.raceTo || '1';
     lati.dataset.massimo = d.massimo || '0';
     lati.dataset.totale = d.totale || '0';

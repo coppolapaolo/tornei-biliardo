@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-20 13:46 UTC
+> Last updated: 2026-12-24 13:58 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -64,6 +64,7 @@
 | `is_placeholder` | BOOLEAN | NO |  | False |  |
 | `created_by_id` | INTEGER | YES | FK→user.id |  |  |
 | `claimed_at` | DATETIME | YES |  |  |  |
+| `self_promoted_director_at` | DATETIME | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 | `deleted_at` | DATETIME | YES |  |  |  |
@@ -312,6 +313,10 @@
 | `is_prova` | BOOLEAN | NO |  | False |  |
 | `prova_expires_at` | DATETIME | YES |  |  |  |
 | `prova_avviso_inviato_at` | DATETIME | YES |  |  |  |
+| `completed_at` | DATETIME | YES |  |  |  |
+| `attende_garanzia` | BOOLEAN | NO |  | False |  |
+| `garanzia_fino_al` | DATETIME | YES |  |  |  |
+| `elo_definitivo_at` | DATETIME | YES |  |  |  |
 | `campionato_id` | INTEGER | YES | FK→campionato.id |  |  |
 | `director_id` | INTEGER | YES | FK→user.id |  |  |
 | `number` | INTEGER | NO |  |  |  |
@@ -341,6 +346,7 @@
 | `match_distance` | INTEGER | YES |  |  |  |
 | `is_race_to_sets` | BOOLEAN | YES |  | True |  |
 | `has_handicap` | BOOLEAN | YES |  |  |  |
+| `handicap_type` | VARCHAR(20) | NO |  | al_tavolo |  |
 | `time_limit_minutes` | INTEGER | YES |  |  |  |
 | `start_rule` | VARCHAR(20) | YES |  |  |  |
 | `break_rule` | VARCHAR(20) | YES |  |  |  |
@@ -1845,6 +1851,7 @@
 | `gara_id` | INTEGER | YES | FK→gara.id |  |  |
 | `is_active` | BOOLEAN | NO |  | True |  |
 | `entry_fee` | FLOAT | YES |  |  |  |
+| `livello` | INTEGER | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 
@@ -2032,6 +2039,7 @@
 | `latitude` | FLOAT | NO |  |  |  |
 | `longitude` | FLOAT | NO |  |  |  |
 | `city` | VARCHAR(100) | YES |  |  |  |
+| `citta_id` | INTEGER | YES | FK→citta.id |  |  |
 | `status` | VARCHAR(20) | NO |  | active |  |
 | `expires_at` | DATETIME | NO |  |  |  |
 | `reminded_at` | DATETIME | YES |  |  |  |
@@ -2040,6 +2048,7 @@
 | `updated_at` | DATETIME | NO |  | func |  |
 
 **Foreign Keys:**
+- `citta_id` → `citta.id` (ON DELETE SET NULL)
 - `consumed_by_gara_id` → `gara.id` (ON DELETE SET NULL)
 - `user_id` → `user.id` (ON DELETE CASCADE)
 
@@ -2150,6 +2159,52 @@
 | `etag` | VARCHAR(200) | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
+
+### gara_contesa
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `gara_id` | INTEGER | NO | FK→gara.id, UQ |  |  |
+| `avvisata_at` | DATETIME | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(gara_id)
+
+**Foreign Keys:**
+- `gara_id` → `gara.id` (ON DELETE CASCADE)
+
+### giudizio_attivazione
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `attivato_at` | DATETIME | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+### giudizio_gara
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `gara_id` | INTEGER | NO | FK→gara.id |  |  |
+| `user_id` | INTEGER | NO | FK→user.id |  |  |
+| `voto` | INTEGER | YES |  |  |  |
+| `non_giocata` | BOOLEAN | NO |  | False |  |
+| `etichette_json` | TEXT | NO |  | [] |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- CHECK: (non_giocata = 0 AND voto IS NOT NULL AND voto BETWEEN 1 AND 5) OR (non_giocata = 1 AND voto IS NULL)
+- UNIQUE(gara_id, user_id)
+
+**Foreign Keys:**
+- `gara_id` → `gara.id` (ON DELETE CASCADE)
+- `user_id` → `user.id` (ON DELETE CASCADE)
 
 ### individual_set
 
@@ -2652,5 +2707,5 @@
 
 ## Summary
 
-- **Total tables**: 110
+- **Total tables**: 113
 - **Domains**: 13

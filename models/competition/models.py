@@ -7,7 +7,12 @@ Dependencies: models.base.db, datetime
 
 from models.base import db, SoftDeleteMixin, utc_now
 from enum import Enum
-from models.status_enum import GaraStatus, MatchStatus, WithdrawPolicy  # noqa: F401
+from models.status_enum import (  # noqa: F401
+    GaraStatus,
+    HandicapType,
+    MatchStatus,
+    WithdrawPolicy,
+)
 from models.match.break_rules import (
     DEFAULT_BREAK_RULE,
     LEGACY_START_RULE,
@@ -199,6 +204,13 @@ class Gara(SoftDeleteMixin, db.Model):
     # Handicap mode: NULL = eredita dal campionato (vedi effective_has_handicap).
     # I match di una gara con handicap non aggiornano il rating Elo.
     has_handicap = db.Column(db.Boolean, nullable=True)
+    # Come funziona, quando c'è (`HandicapType`, ADR-095).
+    handicap_type = db.Column(
+        db.String(20),
+        nullable=False,
+        default=HandicapType.AL_TAVOLO.value,
+        server_default=HandicapType.AL_TAVOLO.value,
+    )
 
     # Limite di tempo per partita, in minuti (ADR-077). Tre valori:
     # NULL = come il campionato (su una gara singola: nessun limite), 0 =
@@ -526,6 +538,14 @@ class Gara(SoftDeleteMixin, db.Model):
         if self.campionato is not None:
             return bool(self.campionato.has_handicap)
         return False
+
+    @property
+    def handicap_in_triangoli(self) -> bool:
+        """Chi è di categoria inferiore parte in vantaggio (ADR-095)."""
+        return (
+            self.effective_has_handicap
+            and self.handicap_type == HandicapType.TRIANGOLI.value
+        )
 
     @property
     def usa_categorie(self) -> bool:
@@ -1139,7 +1159,7 @@ class Gara(SoftDeleteMixin, db.Model):
                     continue  # Skip bye matches - they're auto-completed
 
                 # Check normal match scores
-                if match.player1_score > 0 or match.player2_score > 0:
+                if match.has_scored_racks:
                     return False
 
                 # Check trio match scores

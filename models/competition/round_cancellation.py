@@ -173,11 +173,7 @@ class RoundCancellationService:
         # Note: match.status == PLAYING just means a table was assigned,
         # not that results have been entered. Only check actual scores.
         for match in current_round_matches:
-            if (
-                match.player1_score > 0
-                or match.player2_score > 0
-                or match.winner_id is not None
-            ):
+            if match.has_scored_racks or match.winner_id is not None:
                 raise ValueError(
                     _(
                         "Impossibile cancellare l'avvio: sono già stati inseriti "

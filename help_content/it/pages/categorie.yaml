@@ -2,8 +2,8 @@ title: "Le categorie"
 section: organizzare
 kind: approfondimento
 audience: [direttore, giocatore]
-minutes: 4
-summary: "Nelle gare con handicap le categorie decidono quali partite contano per il rating; con il listino delle quote dicono chi paga quanto."
+minutes: 5
+summary: "Nelle gare con handicap le categorie decidono quali partite contano per il rating e, se vuoi, da quanto parte ciascuno; con il listino delle quote dicono chi paga quanto."
 screens: [admin.competition.gara_detail, admin.competition.gara_impostazioni]
 related: [opzioni_della_gara, gestire_le_iscrizioni, profilo_e_statistiche]
 
@@ -99,6 +99,25 @@ blocks:
       ancora, ma solo per leggerlo.
 
   - type: heading
+    id: livello
+    title: "Il livello, per l'handicap in triangoli"
+
+  - type: text
+    text: >-
+      Se la gara usa l'handicap **in triangoli, per categoria**, l'app deve
+      sapere quale categoria è più forte. Apri l'elenco **Categorie**, tocca
+      una voce e scrivi il suo **livello**: 1 è la più forte, poi 2, 3 e così
+      via. Fra due giocatori, chi ha il livello più alto parte da tanti
+      triangoli quanta è la differenza.
+
+  - type: text
+    text: >-
+      Il turno **non parte** finché un iscritto è senza categoria o una
+      categoria usata è senza livello: l'app ti dice chi e quale. Come la
+      categoria, un livello cambiato a gara avviata vale per le partite dei
+      turni successivi.
+
+  - type: heading
     id: quando
     title: "Fino a quando si possono cambiare"
 
@@ -117,6 +136,8 @@ blocks:
       Se avvii il primo turno con qualcuno senza categoria, l'app te lo dice
       prima di procedere. Puoi andare avanti lo stesso — magari di un ospite non
       conosci il livello — ma le sue partite resteranno fuori dal rating.
+      Con l'handicap in triangoli invece il turno non parte: senza categoria il
+      vantaggio non si può calcolare.
 
   - type: heading
     id: listino
@@ -170,7 +191,7 @@ blocks:
       - q: "Ho lasciato qualcuno senza categoria: cosa succede?"
         a: "Le sue partite non contano per il rating, come accadeva prima che le categorie esistessero. «Non lo so» non equivale a «sono dello stesso livello»: l'app non tira a indovinare."
       - q: "Le categorie cambiano il punteggio delle partite?"
-        a: "No. L'handicap lo applicate voi al tavolo; l'app non toglie né aggiunge triangoli. Le categorie servono solo a decidere quali partite contano per il rating."
+        a: "Dipende dal tipo di handicap. Se è concordato al tavolo no: l'app non toglie né aggiunge triangoli, e le categorie decidono solo quali partite contano per il rating. Se è in triangoli sì: chi è di categoria inferiore parte da +1 per ogni livello di differenza."
       - q: "Devo riassegnarle a ogni gara del campionato?"
         a: "No: alla gara successiva la categoria di ogni giocatore si ripropone da sola. Correggi solo chi nel frattempo è cambiato di categoria."
       - q: "In che ordine compaiono?"

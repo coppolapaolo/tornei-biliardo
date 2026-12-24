@@ -212,12 +212,15 @@ def _dal_mio_lato(uno: Optional[int], due: Optional[int], sono_p1: bool) -> Tupl
 def _triangoli(partita: "Match | IndividualMatch", sono_p1: bool) -> Tuple[int, int]:
     """Triangoli vinti e persi in una partita a due, di gara o sfida.
 
-    Nelle partite a set ``player*_score`` conta i **set**: i triangoli stanno
-    sui set.
+    ``player*_score`` non li dice sempre: nelle partite a set conta i **set**, e
+    nella partita di gara comprende il vantaggio di partenza, che non si gioca
+    (ADR-095).
     """
     if partita.is_multi_set:
         uno = sum(s.player1_racks or 0 for s in partita.sets)
         due = sum(s.player2_racks or 0 for s in partita.sets)
+    elif isinstance(partita, Match):
+        uno, due = partita.racks_won
     else:
         uno, due = partita.player1_score or 0, partita.player2_score or 0
     return _dal_mio_lato(uno, due, sono_p1)

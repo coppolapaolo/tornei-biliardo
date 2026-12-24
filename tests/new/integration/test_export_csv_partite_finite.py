@@ -4,7 +4,7 @@ Filtrava `Match.status == CLOSED_UNILATERALLY`, cioè le sole partite chiuse
 dal direttore, a forfait o con la X: quelle chiuse dai due giocatori con la
 doppia conferma (`CONFIRMED_BY_BOTH`) sparivano dal file, senza errori. È lo
 stesso scambio che teneva monco lo storico dei profili (CLAUDE.md, «partita
-giocata»). La X a tavolino non c'è: non è una partita (ADR-095).
+giocata»). La X a tavolino non c'è: non è una partita (ADR-096).
 """
 
 from __future__ import annotations

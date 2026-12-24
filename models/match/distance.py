@@ -36,6 +36,9 @@ class Distance:
         is_multi_set: If True, match has multiple sets
         sets: Number of sets (only relevant if is_multi_set=True)
         is_race_to_sets: If True, "race to N sets". If False, "exactly N sets"
+        head_start: Racks già sul tabellone prima di cominciare, sommati sui due
+            giocatori (ADR-095). Non si giocano: `racks` resta quanti se ne
+            giocano, `score_limit` a quanto arriva il punteggio.
     """
 
     racks: int
@@ -43,6 +46,7 @@ class Distance:
     is_multi_set: bool = False
     sets: int = 1
     is_race_to_sets: bool = True
+    head_start: int = 0
 
     def __post_init__(self) -> None:
         """Validate Distance configuration."""
@@ -52,6 +56,19 @@ class Distance:
             raise ValueError("sets must be positive")
         if not self.is_multi_set and self.sets != 1:
             raise ValueError("sets must be 1 for single-set matches")
+        if self.head_start < 0:
+            raise ValueError("head_start cannot be negative")
+        if self.head_start and (self.is_multi_set or self.is_race_to_racks):
+            raise ValueError("head_start requires a single set of exactly N racks")
+
+    @property
+    def score_limit(self) -> int:
+        """Il punteggio a cui il set finisce.
+
+        «Al N»: quello di chi vince. «Esattamente N»: la somma dei due, che
+        comprende il vantaggio di partenza.
+        """
+        return self.racks + self.head_start
 
     def get_winning_racks(self) -> int:
         """Get number of racks needed to win ONE set.
@@ -167,6 +184,7 @@ class Distance:
                 is_multi_set=False,
                 sets=1,
                 is_race_to_sets=True,
+                head_start=sum(match.start_scores),
             )
 
         # Multi-set: i rack-per-set sono fissati sulla partita quando nasce

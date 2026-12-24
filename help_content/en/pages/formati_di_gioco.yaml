@@ -129,9 +129,24 @@ blocks:
     text: >-
       When a competition takes in very different levels, the director can
       declare that it is played **with a handicap**: the lower-category player
-      starts with a few racks in hand, so the match stays uncertain. You agree
-      the head start at the table — the app neither adds nor removes racks, it
-      simply knows the competition is played that way.
+      starts with an advantage, so the match stays uncertain. The director
+      picks one of two types.
+
+  - type: options
+    items:
+      - name: "Agreed at the table"
+        text: >-
+          You decide the head start. The app neither adds nor removes racks, it
+          simply knows the competition is played that way.
+      - name: "In racks, by category"
+        text: >-
+          The lower-category player starts from **+1 for every level of
+          difference**: if A is level 1 and C is level 3, the C player starts
+          2–0 up. **All** the scheduled racks are played, so with 5 racks that
+          match closes when the total reaches 7: 4–3, for example. The head
+          start counts in the rack difference, and if the match ends level
+          nobody takes the win. The scoreboard reminds you with a line:
+          «starts from +2».
 
   - type: note
     tone: info

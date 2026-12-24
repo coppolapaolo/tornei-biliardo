@@ -17,6 +17,7 @@ from models.base import db, utc_now
 from models.exceptions import ConflictError, NotFoundError
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
+from .handicap_triangoli import verifica_punteggio
 from .models import Match, Rack
 
 
@@ -494,7 +495,7 @@ class ScoringService:
         if distance.is_race_to_racks:
             winning_score = distance.get_winning_racks()
             return max(match.player1_score, match.player2_score) < winning_score
-        return (match.player1_score + match.player2_score) < distance.racks
+        return (match.player1_score + match.player2_score) < distance.score_limit
 
     @staticmethod
     def _validate_forfeit(match: Match, user_id: int) -> None:
@@ -547,6 +548,10 @@ class ScoringService:
         giocati vanno al vincitore, così l'invariante p1+p2 == racks resta valida
         (altrimenti winner=racks totali + rack del perdente → somma incoerente).
 
+        Col vantaggio di partenza (ADR-095) una partita mai cominciata finisce
+        `racks`–0, senza il vantaggio; una già cominciata si chiude alla somma
+        di `score_limit`, e chi abbandona tiene il punteggio che ha.
+
         Lo score del perdente viene SEMPRE normalizzato a int (mai None): un
         record legacy con score NULL romperebbe le stringhe punteggio ("None-6")
         e la classificazione, che somma player*_score direttamente senza `or 0`
@@ -555,16 +560,21 @@ class ScoringService:
         distance = match.distance_config
         exact_racks = not match.is_multi_set and not distance.is_race_to_racks
 
+        if exact_racks and not match.has_scored_racks:
+            match.player1_score = 0 if forfeit_player == 1 else winning_score
+            match.player2_score = 0 if forfeit_player == 2 else winning_score
+            return
+
         if forfeit_player == 1:
             # Player 1 forfeits (loser).
             if exact_racks:
-                # Clampa il perdente a [0, racks] e deriva il vincitore come
-                # differenza: mantiene p1+p2 == racks anche con record legacy
-                # incoerenti (None, negativi, o score > racks).
+                # Clampa il perdente a [0, limite] e deriva il vincitore come
+                # differenza: mantiene p1+p2 == limite anche con record legacy
+                # incoerenti (None, negativi, o score > limite).
                 match.player1_score = min(
-                    max(match.player1_score or 0, 0), distance.racks
+                    max(match.player1_score or 0, 0), distance.score_limit
                 )
-                match.player2_score = distance.racks - match.player1_score
+                match.player2_score = distance.score_limit - match.player1_score
             else:
                 # Race-to: il perdente tiene i rack già vinti (normalizzati a int).
                 match.player1_score = match.player1_score or 0
@@ -574,9 +584,9 @@ class ScoringService:
             # Player 2 forfeits (loser).
             if exact_racks:
                 match.player2_score = min(
-                    max(match.player2_score or 0, 0), distance.racks
+                    max(match.player2_score or 0, 0), distance.score_limit
                 )
-                match.player1_score = distance.racks - match.player2_score
+                match.player1_score = distance.score_limit - match.player2_score
             else:
                 match.player2_score = match.player2_score or 0
                 if (match.player1_score or 0) < winning_score:
@@ -606,7 +616,7 @@ class ScoringService:
                 )
         else:
             total_racks = temp_p1_score + temp_p2_score
-            if total_racks > distance.racks:
+            if total_racks > distance.score_limit:
                 raise ValueError(
                     _(
                         "Non è possibile superare il limite di %(n)s triangoli "
@@ -666,7 +676,7 @@ class ScoringService:
 
         # ADR-027: usa match.distance_config per rispettare override per turno.
         distance = match.distance_config
-        max_score = distance.racks
+        max_score = distance.score_limit
         if player1_score > max_score or player2_score > max_score:
             raise ValueError(f"I punteggi non possono superare {max_score}!")
 
@@ -681,7 +691,8 @@ class ScoringService:
                     )
                 )
         else:
-            total_racks = player1_score + player2_score
+            verifica_punteggio(match, player1_score, player2_score)
+            total_racks = player1_score + player2_score - distance.head_start
             if parziale:
                 if total_racks > distance.racks:
                     raise ValueError(
@@ -718,7 +729,7 @@ class ScoringService:
             return False, None
         else:
             total_racks = player1_score + player2_score
-            if total_racks == distance.racks:
+            if total_racks == distance.score_limit:
                 if player1_score > player2_score:
                     return True, match.player1_id
                 elif player2_score > player1_score:
@@ -747,8 +758,9 @@ class ScoringService:
         # questo modulo `_` è gettext, e assegnarlo in un `for` lo renderebbe
         # una variabile locale per tutta la funzione — con un `_()` più su,
         # sarebbe UnboundLocalError.
+        start1, start2 = match.start_scores
         rack_number = 1
-        for _indice in range(player1_score):
+        for _indice in range(player1_score - start1):
             RackService.add_rack_result(
                 match.id,
                 rack_number,
@@ -759,7 +771,7 @@ class ScoringService:
             )
             rack_number += 1
 
-        for _indice in range(player2_score):
+        for _indice in range(player2_score - start2):
             RackService.add_rack_result(
                 match.id,
                 rack_number,
