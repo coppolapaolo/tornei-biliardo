@@ -91,13 +91,24 @@ nascita: per loro il vuoto è `NON_PREVISTO`.
 impostazione: a una gara a girone unico la fase finale si propone quando la
 stessa modifica propone anche più gironi.
 
-Passi successivi, ciascuno in una PR: la copia dal campionato alla nascita
-della gara, poi etichette, fasce e Regolamento pubblico, dove un test chiederà
-che ogni impostazione sia mostrata oppure dichiarata omessa con un motivo.
+**La nascita della gara** (secondo passo, 2026-12-24).
+`GaraService._copia_dal_campionato` scorre il registro: `alla_nascita` dice se
+il servizio scrive il valore, `letto_con` come si legge quando non basta
+copiare la colonna. Un NULL che la gara risolve da sé («come i gironi», «come
+la fase finale») è una scelta e non si sovrascrive. Nel servizio restano le
+tre regole che guardano più di un'impostazione: fase finale e gironi, finalina
+e formato, primo abbinamento della finale dei playoff. Sei impostazioni hanno
+`alla_nascita=False` perché le propone il modulo di creazione: sala, quota,
+turni, dispari, anti-reincontro e sistema di classifica.
+
+Passi successivi, ciascuno in una PR: etichette, fasce e Regolamento pubblico,
+dove un test chiederà che ogni impostazione sia mostrata oppure dichiarata
+omessa con un motivo.
 
 ## Riferimenti
 
 - ADR-075 (il campionato propone), ADR-076, ADR-080, ADR-081, ADR-082
 - `models/competition/impostazioni.py`
 - `tests/new/unit/test_impostazioni_di_gara.py`,
-  `tests/new/unit/test_proposte_del_campionato.py`
+  `tests/new/unit/test_proposte_del_campionato.py`,
+  `tests/new/unit/test_la_gara_nasce_dal_campionato.py`
