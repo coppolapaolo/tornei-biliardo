@@ -15,7 +15,7 @@ ordinerebbe anche per «chi ha finito prima».
 Questo modulo decide **cosa** si proietta e non tocca il database: riceve le
 partite, le righe di classifica già calcolate e i tavoli della gara. La
 classifica in particolare non si ricalcola qui, come per la vetrina
-(`showcase_service.classifica_gia_calcolata`): la pagina è anonima e si
+(`classifica_di_turno.classifica_corrente`): la pagina è anonima e si
 ricarica a ogni evento live, e un ricalcolo per ogni passaggio vorrebbe dire
 scritture innescate da chiunque abbia il link.
 

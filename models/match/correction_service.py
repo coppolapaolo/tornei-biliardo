@@ -119,7 +119,6 @@ class MatchCorrectionService:
             ValueError: se la partita non è correggibile o il punteggio non è
                 un risultato possibile per la distanza di quel turno.
         """
-        from models.competition.round_manager import AdvancedRoundManager
         from models.match.state_service import MatchStateService
 
         consentito, motivo = MatchCorrectionService.can_correct(match_id)
@@ -200,10 +199,6 @@ class MatchCorrectionService:
         # potuto reinserire — e senza questo non si potrebbe chiudere.
         MatchStateService.to_completed(match.id, closed_by_director=True)
 
-        AdvancedRoundManager._recalculate_affected_classifications(
-            match.gara_id, match.round_number
-        )
-
         return traccia
 
     # ------------------------------------------------------------------
@@ -224,7 +219,6 @@ class MatchCorrectionService:
         del trio sono i suoi triangoli, quindi si riscrivono nell'ordine del
         girone invece di sparire.
         """
-        from models.competition.round_manager import AdvancedRoundManager
         from models.match.state_service import MatchStateService
 
         from .models import TrioRack
@@ -301,10 +295,6 @@ class MatchCorrectionService:
 
         MatchStateService.to_completed(match.id, closed_by_director=True)
 
-        AdvancedRoundManager._recalculate_affected_classifications(
-            match.gara_id, match.round_number
-        )
-
         return traccia
 
     @staticmethod
@@ -323,7 +313,6 @@ class MatchCorrectionService:
         come nella partita a due.
         """
         from models.base import utc_now
-        from models.competition.round_manager import AdvancedRoundManager
         from models.match.state_service import MatchStateService
 
         from .set_models import Set
@@ -403,10 +392,6 @@ class MatchCorrectionService:
         db.session.add(match)
 
         MatchStateService.to_completed(match.id, closed_by_director=True)
-
-        AdvancedRoundManager._recalculate_affected_classifications(
-            match.gara_id, match.round_number
-        )
 
         return traccia
 

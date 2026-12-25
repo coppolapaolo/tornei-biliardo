@@ -23,6 +23,7 @@ from typing import List
 
 import pytest
 
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models import Gara, Match, User
 from models.base import utc_now
 from models.classification.bracket_standings import bracket_positions
@@ -208,6 +209,7 @@ class TestGaraATurni:
                 status=MatchStatus.CLOSED_UNILATERALLY.value,
             )
         )
+        aggiorna_classifiche(gara.id)
         db_session.commit()
 
         page = _pagina(admin_client, gara)

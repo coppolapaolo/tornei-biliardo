@@ -24,7 +24,7 @@ from models.status_enum import (
     ProvaDerivedStatus,
 )
 from models.matchmaking.configuration import MatchmakingStrategy
-from models.classification.models import RoundClassification, GaraClassification
+from models.classification.classifica_di_turno import classifica_corrente
 from models.competition.spareggio_service import SpareggioService
 from models.giudizio.service import da_giudicare
 
@@ -747,103 +747,16 @@ def gara_detail(gara_id):
             can_modify, _ = AdvancedRoundManager.can_modify_match(match.id)
             match_can_modify[match.id] = can_modify
 
-    # Ottieni l'ultima classificazione disponibile per turni completati
-    current_round_classification = None
+    # Le righe le scrive chi cambia un risultato (ADR-097): qui si legge.
+    # Nella formula casuale la classifica somma tutti i turni, e il turno 0
+    # dice al template di chiamarla «complessiva».
+    current_round_classification = classifica_corrente(gara_id) or None
     latest_round_with_classification = None
-
-    # Check if SSR has been applied (positions adjusted for tiebreakers)
-    # If so, skip recalculation to preserve SSR-corrected positions
-    # Just check if any SSR score exists, regardless of gara status
-    ssr_has_been_applied = (
-        GaraClassification.query.filter(
-            GaraClassification.gara_id == gara_id,
-            GaraClassification.spot_shot_wins.isnot(None),
-        ).first()
-        is not None
-    )
-
-    if gara.current_round > 0:
-        # For Random strategy: show overall classification if ANY matches are completed
-        # For other strategies: show classification only for completed rounds
-        if gara.matchmaking_strategy == MatchmakingStrategy.RANDOM.value:
-            # Random: classifica complessiva da tutte le partite finite —
-            # chiuse dal direttore o confermate dai due giocatori, che sono
-            # finite quanto le altre (`finished_values`, CLAUDE.md).
-            completed_count = (
-                Match.query.filter_by(gara_id=gara_id)
-                .filter(Match.status.in_(MatchStatus.finished_values()))
-                .count()
-            )
-
-            if completed_count > 0:
-                # Usa il numero massimo di turni (query dal database)
-                # per la classifica complessiva
-                from sqlalchemy import func
-
-                max_round = (
-                    db.session.query(func.max(Match.round_number))
-                    .filter(Match.gara_id == gara_id)
-                    .scalar()
-                    or gara.current_round
-                )
-
-                # Skip recalculation if SSR has been applied (preserva
-                # le posizioni corrette)
-                if not ssr_has_been_applied:
-                    RoundClassification.calculate_classification_after_round(
-                        gara_id, max_round
-                    )
-
-                # `ordered_for_display`, non `order_by(position)`: i parimerito
-                # condividono la posizione (#67) e vanno elencati in ordine di
-                # estrazione.
-                classification = RoundClassification.ordered_for_display(
-                    gara_id, max_round
-                )
-                if classification:
-                    current_round_classification = classification
-                    # For Random, use 0 to indicate overall classification
-                    latest_round_with_classification = 0
-        else:
-            # Amalfi/other strategies: classification per completed round
-            def is_round_completed(round_number):
-                round_matches = Match.query.filter_by(
-                    gara_id=gara_id, round_number=round_number
-                ).all()
-                if not round_matches:
-                    return False
-                # Exclude bye matches; VALIDATED conta come finito (post-COMPLETED).
-                finished = (
-                    MatchStatus.CLOSED_UNILATERALLY.value,
-                    MatchStatus.CONFIRMED_BY_BOTH.value,
-                )
-                return all(
-                    match.status in finished or match.is_bye for match in round_matches
-                )
-
-            # Cerca la classificazione del turno completato più recente
-            for round_num in range(gara.current_round, 0, -1):
-                if is_round_completed(round_num):
-                    # Skip recalculation if SSR has been applied (preserva
-                    # le posizioni corrette)
-                    if not ssr_has_been_applied:
-                        # SEMPRE ricalcola la classificazione per garantire dati
-                        # aggiornati. Necessario perché i risultati potrebbero essere
-                        # stati modificati dopo il calcolo iniziale
-                        RoundClassification.calculate_classification_after_round(
-                            gara_id, round_num
-                        )
-
-                    # Carica la classificazione (parimerito in ordine di
-                    # estrazione, vedi sopra)
-                    classification = RoundClassification.ordered_for_display(
-                        gara_id, round_num
-                    )
-
-                    if classification:
-                        current_round_classification = classification
-                        latest_round_with_classification = round_num
-                        break
+    if current_round_classification:
+        complessiva = gara.matchmaking_strategy == MatchmakingStrategy.RANDOM.value
+        latest_round_with_classification = (
+            0 if complessiva else current_round_classification[0].round_number
+        )
 
     # Get challenge data
     challenge_classification = None

@@ -73,10 +73,10 @@ def gara_bracket(gara_id):
             segna_il_taglio,
         )
         from models.competition.fase_finale_service import chi_va_al_tabellone
-        from models.competition.showcase_service import classifica_gia_calcolata
+        from models.classification.classifica_di_turno import classifica_corrente
 
         gironi = segna_il_taglio(
-            dividi_per_girone(classifica_gia_calcolata(gara.id)),
+            dividi_per_girone(classifica_corrente(gara.id)),
             chi_va_al_tabellone(gara, matches),
         )
 

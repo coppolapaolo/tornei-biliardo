@@ -74,6 +74,16 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   ignorava le sfide. Ora contano le partite di gara e le sfide confermate, mai
   la X. I badge già presi restano. Anche la scheda del giocatore vista
   dall'admin mostra lo stesso totale, e un pareggio non è più una sconfitta.
+- **La classifica del turno è pronta appena finisce l'ultima partita.** Prima
+  la scriveva l'apertura della pagina della gara: se l'ultima partita la
+  chiudevano i due giocatori, lo schermo in sala restava senza classifica e il
+  turno successivo non partiva finché qualcuno non apriva la pagina. Ora la
+  scrive chi cambia il risultato, comprese correzioni, riaperture, ritiri e
+  prova della X. Durante il primo turno lo schermo in sala non mostra più
+  l'ordine del sorteggio come se fosse una classifica. Per i turni rimasti
+  senza classifica nelle gare passate c'è
+  `scripts/scrivi_classifiche_di_turno_mancanti.py`, che di norma elenca e
+  basta (ADR-097).
 - **Lo storico e i due export contano le stesse partite.** Nello storico i
   triangoli erano sbagliati per le partite a set, che contavano i set, e per
   quelle a tre, che contavano zero triangoli persi. Fra i filtri mancavano gli

@@ -28,6 +28,7 @@ from models.competition.inscription_service import InscriptionService
 from models.competition.round_manager import AdvancedRoundManager
 from models.competition.round_service import RoundService
 from models.competition.services import GaraService
+from models.match.scoring_service import ScoringService
 from models.status_enum import GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
 
@@ -192,17 +193,24 @@ class TestSeedingLifecycle:
         success, message = AdvancedRoundManager.reset_match_with_validation(target.id)
         assert success, message
         db_session.flush()
+        assert (
+            RoundClassification.query.filter_by(gara_id=gara.id, round_number=1).count()
+            == 0
+        ), "un turno riaperto non ha classifica"
+
+        # Si rigioca col risultato cambiato.
+        ScoringService.set_match_result_direct(target.id, 2, 5)
 
         # Il seeding è intatto...
         assert _seeding_order(gara.id) == original
 
         # ...ed è ancora la sorgente di `previous_position` del turno 1,
-        # ricostruito da zero dal ricalcolo post-reset.
+        # riscritto da zero alla chiusura della partita rigiocata.
         seeding_positions = SeedingService.get_seeding_positions(gara.id)
         round1 = RoundClassification.query.filter_by(
             gara_id=gara.id, round_number=1
         ).all()
-        assert round1, "il ricalcolo deve aver riscritto la classifica del turno 1"
+        assert round1, "la chiusura deve aver riscritto la classifica del turno 1"
         for rc in round1:
             assert rc.previous_position == seeding_positions[rc.user_id]
 

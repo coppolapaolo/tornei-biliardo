@@ -352,12 +352,12 @@ class TestCompleteSetExactMode:
 # ---------------------------------------------------------------------------
 # Bug 5 — round_manager._recalculate_affected_classifications: dict-vs-ORM + bare except
 # ---------------------------------------------------------------------------
-class TestRecalculateAffectedClassifications:
+class TestClassificaRicalcolataDaiMatch:
     def test_recalc_repopulates_and_does_not_swallow(self, db_session):
         """Il ricalcolo deve RICREARE la RoundClassification dai match,
         non lasciare la tabella vuota (vecchio bug: requery di tabella svuotata
         + TypeError dict-vs-ORM ingoiato dal bare except)."""
-        from models.competition.round_manager import AdvancedRoundManager
+        from models.classification.classifica_di_turno import aggiorna_classifiche
 
         suffix = uuid.uuid4().hex[:8]
         p1 = _make_user(suffix, "rc_p1")
@@ -409,7 +409,7 @@ class TestRecalculateAffectedClassifications:
         db_session.flush()
 
         # Non deve sollevare e deve ripopolare la classifica dai match
-        AdvancedRoundManager._recalculate_affected_classifications(gara.id, 1)
+        aggiorna_classifiche(gara.id, 1)
         db_session.flush()
 
         rows = RoundClassification.query.filter_by(

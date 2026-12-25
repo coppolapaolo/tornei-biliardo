@@ -16,6 +16,7 @@ from datetime import date
 
 import pytest
 
+from models.classification.models import RoundClassification
 from models import Gara, Match
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
@@ -200,6 +201,8 @@ def test_a_gara_conclusa_la_fascia_dice_chi_ha_vinto(admin_client, db_session):
         db_session, GaraStatus.COMPLETED.value, rounds_count=1, current_round=1
     )
     m = _match(db_session, gara, 5, 3, MatchStatus.CLOSED_UNILATERALLY.value)
+    RoundClassification.calculate_classification_after_round(gara.id, 1)
+    db_session.commit()
     html = admin_client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)
     assert "Gara conclusa" in html
     assert f"Ha vinto {m.player1.username}" in html
@@ -326,6 +329,7 @@ def test_a_gara_conclusa_il_vincitore_c_e_anche_con_le_partite_confermate_dai_du
     )
     m = _match(db_session, gara, 5, 3, MatchStatus.CONFIRMED_BY_BOTH.value)
     m.winner_id = m.player1_id
+    RoundClassification.calculate_classification_after_round(gara.id, 1)
     db_session.commit()
 
     html = admin_client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)

@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Optional
 
 from models.base import db
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.status_enum import MatchStatus
 from .models import Match, Rack
 from models.transaction.manager import transactional
@@ -176,6 +177,8 @@ class RackService:
             match.status = MatchStatus.PLAYING.value
         else:
             match.status = MatchStatus.PENDING.value
+        if match.gara_id:
+            aggiorna_classifiche(match.gara_id, match.round_number)
 
         # Qui c'era un `if hasattr(match, "validated_by_admin"):
         # match.validated_by_admin = False`. Su `Match` quella colonna non

@@ -196,8 +196,8 @@ In produzione: **solo con web app Disabled** (tab Web), poi Reload — e con
 > ⚠️ **`recalc_elo.py` è un dry-run finché non gli si passa `--commit`.**
 > Senza, rigioca tutta la storia, stampa cosa cambierebbe e fa rollback: sembra
 > aver lavorato, e non ha scritto niente. Vale anche per
-> `repair_match_ended_at.py` e `repair_round_classification_racks.py`
-> (`--apply`): è la convenzione degli script che toccano dati storici, e va
+> `repair_match_ended_at.py`, `repair_round_classification_racks.py` e
+> `scrivi_classifiche_di_turno_mancanti.py` (`--apply`): è la convenzione degli script che toccano dati storici, e va
 > verificata sul singolo script invece che ricordata a memoria, perché il nome
 > del flag non è lo stesso per tutti.
 

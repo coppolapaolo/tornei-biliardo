@@ -747,6 +747,10 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
 
         PlayerEncounterService.record_match_encounters(self)
 
+        from models.classification.classifica_di_turno import aggiorna_classifiche
+
+        aggiorna_classifiche(self.gara_id, self.round_number)
+
         from .table_assignment_service import TableAssignmentService
 
         TableAssignmentService.release_and_reassign_table(self.id)

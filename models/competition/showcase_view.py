@@ -21,7 +21,7 @@ la data tornasse dentro `righe` finirebbe in mezzo alle altre voci, e la prima
 cosa che si cerca su un volantino sarebbe l'ultima a farsi trovare.
 
 **Nessuna scrittura.** Nemmeno indiretta: la classifica si legge già
-calcolata (vedi `showcase_service.classifica_gia_calcolata`), perché questa
+calcolata (vedi `classifica_di_turno.classifica_corrente`), perché questa
 pagina la aprono i crawler e ogni loro passaggio innescherebbe altrimenti un
 ricalcolo con relativo commit.
 """
@@ -505,7 +505,7 @@ def _righe_classifica(classifiche) -> List[RigaClassifica]:
 def costruisci_vetrina(gara: Gara) -> Vetrina:
     """Prepara tutto ciò che la vetrina pubblica di una gara mostra."""
     from models.competition.invite_service import GaraInviteService
-    from models.competition.showcase_service import classifica_gia_calcolata
+    from models.classification.classifica_di_turno import classifica_corrente
     from utils.image_paths import ImagePathManager
 
     iscritti = (
@@ -611,7 +611,7 @@ def costruisci_vetrina(gara: Gara) -> Vetrina:
         stato_tono=stato_tono,
         conclusa=conclusa,
         classifica=(
-            _righe_classifica(classifica_gia_calcolata(gara.id)) if conclusa else []
+            _righe_classifica(classifica_corrente(gara.id)) if conclusa else []
         ),
         link_esterno=link[0] if link else None,
         etichetta_link=(link[1] if link else None) or _("Regolamento e informazioni"),
