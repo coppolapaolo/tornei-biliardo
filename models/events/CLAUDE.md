@@ -72,10 +72,9 @@ Central dispatcher using publish-subscribe pattern.
 
 | File | Events |
 |------|--------|
-| `match_events.py` | `MatchProposalCreatedEvent`, `MatchAcceptedEvent`, `MatchCompletedEvent`, `MatchReopenedEvent`, `IndividualMatchCreatedEvent`, `IndividualMatchCompletedEvent` |
-| `competition_events.py` | `CampionatoCreatedEvent`, `CompetitionCreatedEvent`, `CompetitionRegistrationOpenedEvent`, `CompetitionStartedEvent`, `CompetitionCompletedEvent`, `InscriptionCreatedEvent`, `DirectorAssignmentAddedEvent`, `DirectorAssignmentRemovedEvent` |
-| `user_events.py` | `UserRegisteredEvent`, `DirectorRequestCreatedEvent`, `DirectorRequestProcessedEvent`, `VenueManagerRequestCreatedEvent`, `VenueManagerRequestProcessedEvent` |
-| `availability_events.py` | `PlayerAvailabilityCreatedEvent`, `AvailabilityNotificationEvent` |
+| `match_events.py` | `MatchCompletedEvent`, `MatchReopenedEvent`, `IndividualMatchCompletedEvent` |
+| `competition_events.py` | `CampionatoCreatedEvent`, `CompetitionCreatedEvent`, `CompetitionCompletedEvent`, `InscriptionCreatedEvent`, `DirectorAssignmentAddedEvent`, `DirectorAssignmentRemovedEvent` |
+| `user_events.py` | `DirectorRequestCreatedEvent`, `DirectorRequestProcessedEvent`, `VenueManagerRequestCreatedEvent`, `VenueManagerRequestProcessedEvent` |
 
 ---
 
@@ -127,6 +126,7 @@ class MyNewEvent(DomainEvent):
 
 ## Do Not
 
+- **Do not add an event without both a publisher and a handler** - `tests/new/unit/test_eventi_pubblicati_e_ascoltati.py` fails: a handler nobody triggers reads like a working feature
 - **Do not forget to import handlers in app.py** - Handlers must be imported to register
 - **Do not publish events outside transactions** - Events should be part of the transactional boundary
 - **Do not raise exceptions in handlers** - They're logged but don't stop other handlers

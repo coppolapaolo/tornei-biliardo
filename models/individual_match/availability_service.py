@@ -22,8 +22,6 @@ from models.individual_match.models import MatchProposal
 from models.location.models import BilliardHall, UserLocationAvailability
 from models.status_enum import Discipline
 from models.user.models import User
-from models.notification.factory import NotificationFactory
-from models.notification.models import NotificationType, NotificationPriority
 
 
 def _format_time_range(start, end) -> Optional[str]:
@@ -265,42 +263,6 @@ class AvailabilityService:
             .all()
         }
         return list(active_ids)
-
-    @staticmethod
-    @transactional(domain="individual_match")
-    def notify_players_of_availability(
-        user_id: int, location: str, message: Optional[str] = None
-    ) -> int:
-        """Notify players who have played at this location about availability."""
-        user_ids = AvailabilityService.get_players_who_played_at_location(
-            location, exclude_user_id=user_id
-        )
-
-        from flask_babel import gettext as _, lazy_gettext as _l
-
-        requesting_user = db.session.get(User, user_id)
-        requester_name = requesting_user.username if requesting_user else None
-
-        def messaggio_predefinito() -> str:
-            # Composto nella lingua di ciascun giocatore avvisato (ADR-062).
-            return _(
-                "%(nome)s è disponibile a giocare presso %(luogo)s",
-                nome=requester_name or _("Un giocatore"),
-                luogo=location,
-            )
-
-        notifications = NotificationFactory.create_bulk_notification(
-            user_ids=user_ids,
-            notification_type=NotificationType.MATCH_PROPOSAL,
-            title=_l("Giocatore Disponibile"),
-            # Un messaggio scritto dal giocatore passa com'è: non si traduce.
-            message=message or messaggio_predefinito,
-            priority=NotificationPriority.NORMAL,
-            continue_on_error=True,
-        )
-
-        stats = NotificationFactory.get_notification_stats(notifications)
-        return int(stats["successful"])
 
     @staticmethod
     def get_user_availability_preferences(user_id: int) -> Dict[str, Any]:

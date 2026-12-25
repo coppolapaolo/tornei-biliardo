@@ -151,16 +151,16 @@ class EventBus:
 
     Usage:
         # Register a handler
-        @EventBus.subscribe(UserRegisteredEvent)
-        def handle_user_registered(event):
-            # Create welcome notification
+        @EventBus.subscribe(MatchReopenedEvent)
+        def handle_match_reopened(event):
+            # Revert the rating deltas
             pass
 
         # Or register manually
-        EventBus.register_handler(UserRegisteredEvent, handle_user_registered)
+        EventBus.register_handler(MatchReopenedEvent, handle_match_reopened)
 
         # Publish an event
-        event = UserRegisteredEvent(user_id=123, email="user@example.com")
+        event = MatchReopenedEvent(match_id=123)
         EventBus.publish(event)
     """
 
@@ -205,8 +205,8 @@ class EventBus:
             priority: Handler priority (higher = earlier execution)
 
         Usage:
-            @EventBus.subscribe(UserRegisteredEvent)
-            def handle_user_registered(event):
+            @EventBus.subscribe(MatchReopenedEvent)
+            def handle_match_reopened(event):
                 pass
         """
 

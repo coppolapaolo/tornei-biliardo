@@ -17,8 +17,6 @@ import logging
 
 from flask_babel import gettext as _, lazy_gettext as _l
 
-from utils.lingua import data_ora_per
-
 from ..notification.services import NotificationService
 from ..notification.models import NotificationType, NotificationPriority
 from .base import EventBus
@@ -28,47 +26,13 @@ from .user_events import (
     VenueManagerRequestCreatedEvent,
     VenueManagerRequestProcessedEvent,
 )
-from .match_events import (
-    MatchProposalCreatedEvent,
-    MatchAcceptedEvent,
-)
 from .competition_events import (
     CompetitionCompletedEvent,
-    CompetitionRegistrationOpenedEvent,
     DirectorAssignmentAddedEvent,
     DirectorAssignmentRemovedEvent,
 )
-from .availability_events import (
-    AvailabilityNotificationEvent,
-)
 
 logger = logging.getLogger(__name__)
-
-
-def _iscrizioni_aperte(event: CompetitionRegistrationOpenedEvent, user_id: int) -> str:
-    """Il messaggio delle iscrizioni aperte, per un destinatario preciso."""
-    dove = (
-        " " + _("presso %(luogo)s", luogo=event.location_name)
-        if event.location_name
-        else ""
-    )
-    quando = (
-        " " + _("il %(quando)s", quando=data_ora_per(user_id, event.scheduled_time))
-        if event.scheduled_time
-        else ""
-    )
-    testo = _(
-        "Le iscrizioni per '%(nome)s'%(dove)s%(quando)s sono ora aperte!",
-        nome=event.name,
-        dove=dove,
-        quando=quando,
-    )
-    if event.registration_deadline:
-        testo += " " + _(
-            "Scadenza iscrizioni: %(scadenza)s.",
-            scadenza=data_ora_per(user_id, event.registration_deadline),
-        )
-    return testo
 
 
 class NotificationEventHandlers:
@@ -104,24 +68,7 @@ class NotificationEventHandlers:
             priority=10,
         )
 
-        # Match domain handlers
-        EventBus.register_handler(
-            MatchProposalCreatedEvent,
-            NotificationEventHandlers.handle_match_proposal_created,
-            priority=10,
-        )
-        EventBus.register_handler(
-            MatchAcceptedEvent,
-            NotificationEventHandlers.handle_match_accepted,
-            priority=10,
-        )
-
         # Competition domain handlers
-        EventBus.register_handler(
-            CompetitionRegistrationOpenedEvent,
-            NotificationEventHandlers.handle_competition_registration_opened,
-            priority=10,
-        )
         EventBus.register_handler(
             DirectorAssignmentAddedEvent,
             NotificationEventHandlers.handle_director_assignment_added,
@@ -138,13 +85,6 @@ class NotificationEventHandlers:
         EventBus.register_handler(
             CompetitionCompletedEvent,
             NotificationEventHandlers.handle_competition_completed_giudizio,
-            priority=10,
-        )
-
-        # Availability domain handlers
-        EventBus.register_handler(
-            AvailabilityNotificationEvent,
-            NotificationEventHandlers.handle_availability_notification,
             priority=10,
         )
 
@@ -370,153 +310,7 @@ class NotificationEventHandlers:
                 exc_info=True,
             )
 
-    # Match domain notification handlers
-
-    @staticmethod
-    def handle_match_proposal_created(event: MatchProposalCreatedEvent) -> None:
-        """Handle match proposal created by notifying the target user."""
-        if not event.target_user_id:
-            # Public proposal, no specific target to notify
-            return
-
-        destinatario = event.target_user_id
-
-        def message() -> str:
-            dove = (
-                " " + _("presso %(luogo)s", luogo=event.location_name)
-                if event.location_name
-                else ""
-            )
-            quando = (
-                " "
-                + _(
-                    "il %(quando)s",
-                    quando=data_ora_per(destinatario, event.scheduled_time),
-                )
-                if event.scheduled_time
-                else ""
-            )
-            testo = _(
-                "%(proposer)s ti ha proposto una partita%(dove)s%(quando)s.",
-                proposer=event.proposer_name,
-                dove=dove,
-                quando=quando,
-            )
-            if event.notes:
-                testo += " " + _("Note: %(note)s", note=event.notes)
-            return testo
-
-        try:
-            NotificationService.create_notification(
-                user_id=destinatario,
-                notification_type=NotificationType.MATCH_PROPOSAL,
-                title=_l("Nuova Proposta di Partita"),
-                message=message,
-                priority=NotificationPriority.NORMAL,
-                related_entities={
-                    "proposal_id": event.proposal_id,
-                    "proposer_id": event.proposer_id,
-                    "proposer_name": event.proposer_name,
-                    "location_id": event.location_id,
-                    "location_name": event.location_name,
-                },
-                action_url=f"/player/proposals/{event.proposal_id}",
-                action_text=_l("Visualizza Proposta"),
-            )
-            logger.info(f"Sent match proposal notification to user {destinatario}")
-        except Exception as e:
-            logger.error(
-                f"Error handling match proposal created event: {e}", exc_info=True
-            )
-
-    @staticmethod
-    def handle_match_accepted(event: MatchAcceptedEvent) -> None:
-        """Handle match accepted by notifying the proposer."""
-        destinatario = event.proposer_id
-
-        def message() -> str:
-            dove = (
-                " " + _("presso %(luogo)s", luogo=event.location_name)
-                if event.location_name
-                else ""
-            )
-            quando = (
-                " "
-                + _(
-                    "per il %(quando)s",
-                    quando=data_ora_per(destinatario, event.scheduled_time),
-                )
-                if event.scheduled_time
-                else ""
-            )
-            return _(
-                "%(accepter)s ha accettato la tua proposta di partita"
-                "%(dove)s%(quando)s.",
-                accepter=event.accepter_name,
-                dove=dove,
-                quando=quando,
-            )
-
-        try:
-            NotificationService.create_notification(
-                user_id=destinatario,
-                notification_type=NotificationType.MATCH_ACCEPTED,
-                title=_l("Proposta di Partita Accettata!"),
-                message=message,
-                priority=NotificationPriority.NORMAL,
-                related_entities={
-                    "proposal_id": event.proposal_id,
-                    "match_id": event.match_id,
-                    "accepter_id": event.accepter_id,
-                    "accepter_name": event.accepter_name,
-                    "location_id": event.location_id,
-                    "location_name": event.location_name,
-                },
-                action_url=f"/player/matches/{event.match_id}",
-                action_text=_l("Visualizza Partita"),
-            )
-            logger.info(f"Sent match accepted notification to user {destinatario}")
-        except Exception as e:
-            logger.error(f"Error handling match accepted event: {e}", exc_info=True)
-
     # Competition domain notification handlers
-
-    @staticmethod
-    def handle_competition_registration_opened(
-        event: CompetitionRegistrationOpenedEvent,
-    ) -> None:
-        """Handle competition registration opened by notifying eligible users."""
-        if not event.eligible_user_ids:
-            # No specific users to notify
-            return
-
-        try:
-            # Notify eligible users: un messaggio per ciascuno, nella sua lingua
-            # e con gli orari nel suo fuso.
-            for user_id in event.eligible_user_ids:
-                NotificationService.create_notification(
-                    user_id=user_id,
-                    notification_type=NotificationType.TOURNAMENT_REGISTRATION,
-                    title=_l("Iscrizioni Aperte"),
-                    message=lambda uid=user_id: _iscrizioni_aperte(event, uid),
-                    priority=NotificationPriority.NORMAL,
-                    related_entities={
-                        "gara_id": event.gara_id,
-                        "name": event.name,
-                        "location_id": event.location_id,
-                        "location_name": event.location_name,
-                    },
-                    action_url=f"/gara/{event.gara_id}",
-                    action_text=_l("Iscriviti Ora"),
-                )
-            logger.info(
-                f"Sent competition registration notifications for gara {event.gara_id}"
-            )
-        except Exception as e:
-            logger.error(
-                f"Error handling competition registration opened event: {e}",
-                exc_info=True,
-            )
 
     # Competition domain notification handlers (continued)
 
@@ -634,32 +428,6 @@ class NotificationEventHandlers:
             logger.error(
                 f"Error handling competition completed event for giudizio: {e}",
                 exc_info=True,
-            )
-
-    # Availability domain notification handlers
-
-    @staticmethod
-    def handle_availability_notification(event: AvailabilityNotificationEvent) -> None:
-        """Handle availability notification by notifying relevant users."""
-        try:
-            # Send notifications to all specified users
-            for user_id in event.notification_user_ids:
-                NotificationService.create_notification(
-                    user_id=user_id,
-                    notification_type=NotificationType.MATCH_PROPOSAL,
-                    title=_l("Giocatore Disponibile"),
-                    message=event.notification_message,
-                    priority=NotificationPriority.NORMAL,
-                    related_entities=event.notification_context,
-                    action_url=f"/player/availability/{event.location_id}",
-                    action_text=_l("Visualizza Disponibilità"),
-                )
-            logger.info(
-                f"Sent availability notifications for location {event.location_id}"
-            )
-        except Exception as e:
-            logger.error(
-                f"Error handling availability notification event: {e}", exc_info=True
             )
 
 
