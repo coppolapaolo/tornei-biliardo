@@ -15,14 +15,14 @@ ed esercizi sono fissati.
 
 from flask import abort, render_template, url_for
 from flask_babel import lazy_gettext as _l
-from flask_login import login_required
+from flask_login import current_user, login_required
 
 from models import db, Gara
+from models.pagina_gara import Direzione, Lettore
 from models.status_enum import Discipline, GaraStatus
 from utils import gara_manager_required
 
 from . import competition_bp
-from .detail import contesto_direzione
 
 #: I passi nell'ordine della preparazione: chiave, etichetta, endpoint.
 PASSI = [
@@ -81,7 +81,7 @@ def gara_preparazione(gara_id, passo):
         abort(404)
     if gara.status not in (GaraStatus.SETUP.value, GaraStatus.INSCRIPTION.value):
         abort(404)
-    contesto = contesto_direzione(gara)
+    lettore = Lettore.di(current_user, gara)
     return render_template(
         "direttore/preparazione.html",
         gara=gara,
@@ -92,5 +92,5 @@ def gara_preparazione(gara_id, passo):
         # (ADR-075): prima si chiudevano all'apertura delle iscrizioni.
         in_preparazione=not gara.is_avviata,
         discipline_choices=Discipline.get_choices(),
-        **contesto,
+        **Direzione.della(gara, lettore).contesto(),
     )

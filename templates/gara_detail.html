@@ -28,7 +28,7 @@
 {% block page_actions %}{{ gara_head.actions(gara) }}{% endblock %}
 
 {% block content %}
-{# Phase flags are pre-computed in the route handler (detail.py):
+{# Phase flags are pre-computed in `models/pagina_gara/`:
    is_ssr_phase, show_ssr_section, is_gara_ending, has_scores. #}
 
 {# Il guscio 7c cambia impaginazione a 992px (compaiono la barra laterale e
@@ -45,7 +45,7 @@
    non serve: la pagina resta la pila di prima. #}
 {% set gara_views = [] %}
 {% if all_matches %}{% set _void = gara_views.append(('turni', _('Turni'))) %}{% endif %}
-{% if has_scores or challenge_classification %}
+{% if has_scores %}
 {% set _void = gara_views.append(('classifica', _('Classifica'))) %}
 {% endif %}
 {# Iscritti c'e' sempre: contiene anche le informazioni della gara. #}
@@ -181,7 +181,7 @@
     {# Partite: card su mobile, tabella su desktop. Senza partite l'involucro
        non si emette: dichiarerebbe la vista Turni, che in quel caso non ha
        una linguetta. #}
-    {% if all_matches or matches %}
+    {% if all_matches %}
     <div class="d-lg-none" data-c7-tab="turni">
       {% include "components/_match_cards_mobile.html" %}
     </div>

@@ -2,9 +2,9 @@
 
    La gara di chi non è ancora garante (ADR-093): in cima alla pagina, per
    chiunque la apra — giocatore, ospite, direttore. Riceve `garanzia_gara`
-   (dict con `stato` «attesa» o «contestata», `fino_al`, `contesta`,
+   (`AvvisoGaranzia`: `stato` «attesa» o «contestata», `fino_al`, `contesta`,
    `giudizi` e `giorni` dalle regole) o None:
-   lo decide la route, e una gara garantita o definitiva non mostra niente.
+   lo decide `models/pagina_gara/giudizio.py`, e una gara garantita o definitiva non mostra niente.
 
    La forma è quella del richiamo del giudizio (`c7-giudizio-richiamo`), sui
    toni di stato del tema: avviso per l'attesa, errore tenue per la gara

@@ -605,6 +605,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [096](docs/adr/ADR-096-un-solo-lettore-per-le-partite-di-un-giocatore.md) | le partite di **una persona** le legge `models/partite/`: `voce.py` traduce una riga, `lettura.py` sceglie quali contano, `conteggio.py` conta; triangoli (`racks_*`) distinti dal risultato mostrato; i conti su molti giocatori restano SQL con le condizioni di `certificazione.py` |
 | [097](docs/adr/ADR-097-la-classifica-di-turno-la-scrive-chi-cambia-il-risultato.md) | le righe di un turno esistono **se e solo se il turno è chiuso**: le scrive chi cambia un risultato, con `aggiorna_classifiche` nella stessa transazione (non un evento: il bus ingoia gli errori); pagine e schermo in sala leggono `classifica_corrente` |
 | [098](docs/adr/ADR-098-utenti-ed-esercizi-non-conoscono-le-gare.md) | `models/user` e `models/challenge` **non importano** torneo e sfide (`test_confini_dei_moduli.py`, l'elenco delle eccezioni si accorcia soltanto); unione degli account e riscatto stanno in `models/identita/`, sopra tutti i domini |
+| [099](docs/adr/ADR-099-la-pagina-della-gara-la-compone-un-pacchetto-di-sola-lettura.md) | la pagina della gara la compone `models/pagina_gara/`, che legge soltanto: due pagine fatte di **sezioni** (dataclass i cui campi sono i nomi dei template), chi legge è un `Lettore`; una variabile nuova è un campo di una sezione, e un campo che nessun template legge fa fallire un test |
 
 ---
 

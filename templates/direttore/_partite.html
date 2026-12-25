@@ -13,7 +13,6 @@
 {% import "components/_tabellone_macros.html" as t with context %}
 {% set _turno = conteggi.turno if conteggi else (gara.display_round or 1) %}
 {% set _concluso = turno_concluso %}
-{% set _tutte = all_matches if all_matches else matches %}
 
 {% macro riga_partita(match, correggibile) -%}
 {% set _stato = stati_partite.get(match.id, 'conclusa') %}
@@ -79,7 +78,7 @@
 {%- endmacro %}
 
 {% macro testata_turno(n, stato_turno, con_menu=False) -%}
-{% set _prime = _tutte | selectattr('round_number', 'equalto', n) | list %}
+{% set _prime = all_matches | selectattr('round_number', 'equalto', n) | list %}
 <div class="c7-sechead">
   {# Nei tabelloni il turno ha un nome («Quarti», «Recupero 2»): il numero
      passa nella nota. #}
@@ -136,7 +135,7 @@
   {# Fuori dal gioco (spareggio, conclusa) non c'e' un turno in card: tutti i
      turni sono righe, a partire dall'ultimo. #}
   {% for n in range((_turno - 1) if partite_turno else _turno, 0, -1) %}
-  {% set _del_turno = _tutte | selectattr('round_number', 'equalto', n) | list %}
+  {% set _del_turno = all_matches | selectattr('round_number', 'equalto', n) | list %}
   {% if _del_turno %}
   <div class="c7-stack" style="gap:10px">
     {{ testata_turno(n, 'concluso') }}
@@ -149,7 +148,7 @@
 
   {# ---- I turni dopo, pre-generati (formula casuale): da giocare ---- #}
   {% for n in range(_turno + 1, (gara.rounds_count or _turno) + 1) %}
-  {% set _del_turno = _tutte | selectattr('round_number', 'equalto', n) | list %}
+  {% set _del_turno = all_matches | selectattr('round_number', 'equalto', n) | list %}
   {% if _del_turno %}
   <div class="c7-stack" style="gap:10px">
     {{ testata_turno(n, 'da_giocare') }}

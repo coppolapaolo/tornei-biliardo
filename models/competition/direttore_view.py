@@ -279,7 +279,8 @@ _ORDINE_CARD = {
 }
 
 
-def _gioca(match, user_id: Optional[int]) -> bool:
+def gioca(match, user_id: Optional[int]) -> bool:
+    """Se è uno dei giocatori della partita, trio compreso."""
     if user_id is None:
         return False
     if match.player1_id == user_id or match.player2_id == user_id:
@@ -304,7 +305,7 @@ def partite_del_turno(
 
     def chiave(m):
         stato = stato_partita(m)
-        mia = _gioca(m, user_id) and stato != StatoPartita.CONCLUSA
+        mia = gioca(m, user_id) and stato != StatoPartita.CONCLUSA
         # Tempo scaduto (ADR-077): la partita chiede al direttore se
         # interromperla, quindi sta con quelle da validare. Solo visivo: lo
         # stato della partita non cambia.

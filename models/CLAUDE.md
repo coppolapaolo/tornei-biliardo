@@ -150,6 +150,7 @@ Vedi `docs/adr/ADR-027-round-level-configuration-enforcement.md`.
 |--------|---------|------------|
 | `user/` | Users, roles, permissions | User, DirectorAssignment, VenueManagement |
 | `identita/` | Unione degli account e riscatto, sopra tutti i domini (ADR-098) | UserMergeService, ClaimService |
+| `pagina_gara/` | La pagina di una gara, composta per chi la apre; legge soltanto, la usano solo le route (ADR-099) | Lettore, pagina_del_direttore, pagina_di_chi_guarda |
 | `competition/` | Gara, inscriptions | Gara, Inscription |
 | `match/` | Match execution, scoring | Match, Set, Rack, TrioMatch, TrioRack |
 | `matchmaking/` | Pairing strategies | AmalfiStrategy, RoundRobinStrategy, etc. |

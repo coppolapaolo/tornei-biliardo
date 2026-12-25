@@ -3,8 +3,9 @@
    «Organizza»: chi ha creato la gara singola, quante partite ha giocato e,
    se è alla prima gara, la pastiglia «PRIMA GARA» (ADR-089, tavola
    `accoglienza/Gara2`); il voto dei giocatori quando si vede (ADR-091), con
-   la stessa bilia del profilo. Riceve `organizza` (dict con `user`,
-   `partite`, `prima_gara`, `voto`) o None: quando compare lo decide la route. Nessun `id` né script: si include su mobile e
+   la stessa bilia del profilo. Riceve `organizza` (`CardOrganizza`: `user`,
+   `partite`, `prima_gara`, `voto`) o None: quando compare lo decide
+   `models/pagina_gara/organizzatore.py`. Nessun `id` né script: si include su mobile e
    desktop. #}
 {% if organizza %}
 <section class="c7-stack" style="gap:10px" data-gara-organizza>

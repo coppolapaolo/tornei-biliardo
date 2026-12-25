@@ -54,16 +54,27 @@ def _torna_alla_vetrina(gara_id: int) -> str:
     )
 
 
+def _indirizzo(gara: Gara) -> str | None:
+    """Lo slug scelto dal direttore, altrimenti il token (issue #235).
+
+    Lo slug e' quello che vuole vedere sulla locandina; il token continua
+    comunque a funzionare.
+    """
+    from models.competition.services import GaraService
+
+    return gara.slug or gara.public_token or GaraService.ensure_public_token(gara.id)
+
+
+def url_pubblica(gara: Gara) -> str:
+    """Il link della gara da condividere."""
+    return url_for("main.gara_invite", token=_indirizzo(gara), _external=True)
+
+
 def contesto_vetrina(gara: Gara) -> dict:
     """Locandina, indirizzo e anteprima: quello che il modulo della vetrina
     mostra. Lo usano la pagina della vetrina e la preparazione della gara
     sul desktop, che porta lo stesso modulo in linea (canvas 1.9).
     """
-    from models.competition.services import GaraService
-
-    token = gara.public_token or GaraService.ensure_public_token(gara.id)
-    indirizzo = gara.slug or token
-
     banner_proprio = (
         ImagePathManager.url_from_db_path(gara.banner_path)
         if gara.banner_path
@@ -81,8 +92,10 @@ def contesto_vetrina(gara: Gara) -> dict:
         # deve sapere se sta guardando la grafica del campionato o una scelta
         # sua, altrimenti «Rimuovi» sembra non funzionare.
         "banner_ereditato": banner_effettivo is not None and banner_proprio is None,
-        "url_pubblica": url_for("main.gara_invite", token=indirizzo, _external=True),
-        "url_anteprima": url_for("main.gara_invite", token=indirizzo, anteprima=1),
+        "url_pubblica": url_pubblica(gara),
+        "url_anteprima": url_for(
+            "main.gara_invite", token=_indirizzo(gara), anteprima=1
+        ),
     }
 
 

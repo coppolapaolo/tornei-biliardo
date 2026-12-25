@@ -1,12 +1,10 @@
 {# templates/components/_gara_matches.html — 7c #}
-{# Use all_matches when available (for player/guest view), otherwise matches (for admin view) #}
-{% set display_matches = all_matches if all_matches else matches %}
 {# Il turno delle finali per piazzamento ha un nome (ADR-081): «Finali per
    piazzamento», e ogni partita il suo, «Finale 3°/4° posto». #}
 {% import "components/_tabellone_macros.html" as _tb with context %}
 {% set _nomi_finali = nomi_turno_finali if nomi_turno_finali is defined and nomi_turno_finali else {} %}
 {% set _finali_per_id = nomi_partite_finali if nomi_partite_finali is defined and nomi_partite_finali else {} %}
-{% if display_matches %}
+{% if all_matches %}
 <section class="c7-stack">
     <div class="c7-kicker">{{ _('Partite') }}</div>
 
@@ -15,7 +13,7 @@
     {% set completed_rounds = [] %}
 
     {% for round_num in range(1, gara.rounds_count + 1) %}
-    {% set round_matches = display_matches | selectattr("round_number", "equalto", round_num) | list %}
+    {% set round_matches = all_matches | selectattr("round_number", "equalto", round_num) | list %}
     {% if round_matches %}
     {% set has_playing = round_matches | selectattr("status", "equalto", MatchStatus.PLAYING.value) | list | length > 0 %}
     {% set has_pending = round_matches | selectattr("status", "equalto", MatchStatus.PENDING.value) | list | length > 0 %}
@@ -42,7 +40,7 @@
 
     {# Turni in corso #}
     {% for round_num in ordered_active %}
-    {% set round_matches = display_matches | selectattr("round_number", "equalto", round_num) | list %}
+    {% set round_matches = all_matches | selectattr("round_number", "equalto", round_num) | list %}
     {% set first_match = round_matches[0] %}
     <div>
         <div class="d-flex align-items-baseline" style="gap: 10px; margin-bottom: 10px;">
@@ -84,7 +82,7 @@
 
     {# Turni conclusi #}
     {% for round_num in ordered_completed %}
-    {% set round_matches = display_matches | selectattr("round_number", "equalto", round_num) | list %}
+    {% set round_matches = all_matches | selectattr("round_number", "equalto", round_num) | list %}
     {% set first_match = round_matches[0] %}
     <div>
         <div class="d-flex align-items-baseline" style="gap: 10px; margin-bottom: 10px;">
