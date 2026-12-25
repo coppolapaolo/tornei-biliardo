@@ -80,6 +80,9 @@ blocks:
       questa settimana», «vinci una partita»). Si completano giocando
       normalmente e danno punti esperienza in più.
 
+      Contano le partite di gara e le sfide confermate da entrambi, le stesse
+      del tuo storico. La X non conta.
+
   - type: shot
     shot: obiettivi
     caption: "Gli obiettivi in corso, con la barra che mostra a che punto sei."

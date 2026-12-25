@@ -49,9 +49,9 @@ class UserStatsService:
             ValueError: If user not found
 
         Statistics Included:
-            - total_matches: Count of completed matches
+            - total_matches: Gara matches and confirmed sfide (ADR-096)
             - won_matches: Count of matches won
-            - lost_matches: Count of matches lost
+            - lost_matches: Count of matches lost (a tie is not a loss)
             - win_percentage: Win rate as percentage (0-100)
             - inscription_count: Number of tournament registrations
         """
@@ -62,57 +62,19 @@ class UserStatsService:
         if not user:
             raise ValueError("User not found")
 
-        # Import models needed for statistics
-        from models.match.models import Match, TrioMatch
         from models.competition.models import Inscription
-        from models.status_enum import MatchStatus
+        from models.partite.lettura import esiti_di
 
-        # Calculate completed match statistics (includes trio matches)
-        # Regular matches: check player1_id or player2_id
-        # Trio matches: also check TrioMatch.player3_id
-        total_matches = (
-            Match.query.outerjoin(TrioMatch, Match.id == TrioMatch.match_id)
-            .filter(
-                db.or_(
-                    # Regular matches (not trio)
-                    db.and_(
-                        Match.is_trio == False,  # noqa: E712
-                        db.or_(
-                            Match.player1_id == user_id,
-                            Match.player2_id == user_id,
-                        ),
-                    ),
-                    # Trio matches - check all 3 player positions
-                    db.and_(
-                        Match.is_trio == True,  # noqa: E712
-                        db.or_(
-                            TrioMatch.player1_id == user_id,
-                            TrioMatch.player2_id == user_id,
-                            TrioMatch.player3_id == user_id,
-                        ),
-                    ),
-                ),
-                Match.status.in_(MatchStatus.finished_values()),
-            )
-            .count()
-        )
-
-        won_matches = Match.query.filter(
-            Match.winner_id == user_id,
-            Match.status.in_(MatchStatus.finished_values()),
-        ).count()
-
-        lost_matches = total_matches - won_matches
-        win_percentage = (won_matches / total_matches * 100) if total_matches > 0 else 0
+        esiti = esiti_di(user_id)
 
         # Tournament participation statistics
         inscription_count = Inscription.query.filter_by(user_id=user_id).count()
 
         return {
-            "total_matches": total_matches,
-            "won_matches": won_matches,
-            "lost_matches": lost_matches,
-            "win_percentage": round(win_percentage, 1),
+            "total_matches": esiti.giocate,
+            "won_matches": esiti.vinte,
+            "lost_matches": esiti.perse,
+            "win_percentage": esiti.percentuale_vittorie,
             "inscription_count": inscription_count,
         }
 

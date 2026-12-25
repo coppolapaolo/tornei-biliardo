@@ -23,13 +23,8 @@ from __future__ import annotations
 from typing import Optional, Dict, Any
 
 from models.base import db
-from models.status_enum import MatchStatus
-
-# Stati che indicano una partita effettivamente giocata (non solo programmata):
-# chiusa dal direttore o confermata dai due giocatori. Derivato dall'enum e non
-# scritto a mano, perche' una metrica che filtra sulla stringa sbagliata non
-# solleva — conta zero, e l'achievement non si sblocca mai.
-_PLAYED_MATCH_STATUSES = MatchStatus.finished_values()
+from models.partite.conteggio import serie_di_vittorie
+from models.partite.lettura import avversari_di, partite_di
 
 
 class AchievementMetrics:
@@ -130,65 +125,8 @@ class AchievementMetrics:
 
     @staticmethod
     def _unique_opponents(user_id: int) -> int:
-        """Avversari distinti affrontati in partite giocate (gara + casual)."""
-        from models.match.models import Match, TrioMatch
-        from models.individual_match.match_models import IndividualMatch
-        from models.status_enum import MatchStatus
-
-        opponents: set[int] = set()
-
-        # Partite di gara 1v1
-        regular = (
-            db.session.query(Match.player1_id, Match.player2_id)
-            .filter(
-                Match.is_trio.is_(False),
-                Match.status.in_(_PLAYED_MATCH_STATUSES),
-                db.or_(Match.player1_id == user_id, Match.player2_id == user_id),
-            )
-            .all()
-        )
-        for p1, p2 in regular:
-            opponents.add(p1 if p2 == user_id else p2)
-
-        # Partite trio: gli altri due giocatori sono avversari
-        trios = (
-            db.session.query(
-                TrioMatch.player1_id, TrioMatch.player2_id, TrioMatch.player3_id
-            )
-            .join(Match, Match.id == TrioMatch.match_id)
-            .filter(
-                Match.status.in_(_PLAYED_MATCH_STATUSES),
-                db.or_(
-                    TrioMatch.player1_id == user_id,
-                    TrioMatch.player2_id == user_id,
-                    TrioMatch.player3_id == user_id,
-                ),
-            )
-            .all()
-        )
-        for trio in trios:
-            opponents.update(trio)
-
-        # Partite casual (individual match)
-        casual = (
-            db.session.query(IndividualMatch.player1_id, IndividualMatch.player2_id)
-            .filter(
-                IndividualMatch.status.in_(
-                    [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
-                ),
-                db.or_(
-                    IndividualMatch.player1_id == user_id,
-                    IndividualMatch.player2_id == user_id,
-                ),
-            )
-            .all()
-        )
-        for p1, p2 in casual:
-            opponents.add(p1 if p2 == user_id else p2)
-
-        opponents.discard(user_id)
-        opponents.discard(None)  # type: ignore[arg-type]
-        return len(opponents)
+        """Avversari distinti affrontati in gara o in una sfida confermata."""
+        return len(avversari_di(user_id))
 
     @staticmethod
     def _proposals_created(user_id: int) -> int:
@@ -214,39 +152,8 @@ class AchievementMetrics:
 
     @staticmethod
     def _win_streak(user_id: int) -> int:
-        """Massima serie di vittorie consecutive in partite di gara (esclusi i bye).
-
-        Seleziona solo `winner_id` (niente caricamento oggetti → niente N+1) in
-        ordine cronologico e calcola la run massima di vittorie.
-        """
-        from models.match.models import Match, TrioMatch
-
-        rows = (
-            db.session.query(Match.winner_id)
-            .outerjoin(TrioMatch, TrioMatch.match_id == Match.id)
-            .filter(
-                Match.status.in_(_PLAYED_MATCH_STATUSES),
-                Match.is_bye.is_(False),
-                db.or_(
-                    Match.player1_id == user_id,
-                    Match.player2_id == user_id,
-                    TrioMatch.player1_id == user_id,
-                    TrioMatch.player2_id == user_id,
-                    TrioMatch.player3_id == user_id,
-                ),
-            )
-            .order_by(Match.created_at.asc(), Match.id.asc())
-            .all()
-        )
-
-        longest = current = 0
-        for (winner_id,) in rows:
-            if winner_id == user_id:
-                current += 1
-                longest = max(longest, current)
-            else:
-                current = 0
-        return longest
+        """Massima serie di vittorie consecutive, in gara e nelle sfide."""
+        return serie_di_vittorie(partite_di(user_id))
 
     @staticmethod
     def _strategies_tried(user_id: int) -> int:

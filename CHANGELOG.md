@@ -68,6 +68,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   nella pagina delle sfide, senza saperlo. Ora arriva a entrambi, una volta
   sola. Conta chi vi ha finito una sfida individuale, non chi l'ha annullata
   (emendamento ad ADR-033).
+- **Badge, obiettivi e funzioni da sbloccare contano le partite dello
+  storico.** Ognuno le contava a modo suo: per sbloccare una funzione valeva
+  la X ma non una partita confermata dai due giocatori, e la serie di vittorie
+  ignorava le sfide. Ora contano le partite di gara e le sfide confermate, mai
+  la X. I badge già presi restano. Anche la scheda del giocatore vista
+  dall'admin mostra lo stesso totale, e un pareggio non è più una sconfitta.
 - **Lo storico e i due export contano le stesse partite.** Nello storico i
   triangoli erano sbagliati per le partite a set, che contavano i set, e per
   quelle a tre, che contavano zero triangoli persi. Fra i filtri mancavano gli
