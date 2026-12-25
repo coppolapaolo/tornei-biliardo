@@ -27,6 +27,7 @@ from models.matchmaking.configuration import MatchmakingStrategy
 from models.classification.classifica_di_turno import classifica_corrente
 from models.competition.spareggio_service import SpareggioService
 from models.giudizio.service import da_giudicare
+from models.match.turni import turni_chiusi
 
 from . import competition_bp
 
@@ -112,36 +113,7 @@ def contesto_direzione(gara: Gara, inscriptions=None) -> dict:
         richiedente_id=current_user.id,
     )
 
-    is_gara_director = (
-        db.session.query(DirectorAssignment)
-        .filter(
-            DirectorAssignment.entity_type == "gara",
-            DirectorAssignment.entity_id == gara.id,
-            DirectorAssignment.user_id == current_user.id,
-        )
-        .first()
-        is not None
-    )
-    is_campionato_director = False
-    if not gara.is_standalone and gara.campionato_id:
-        is_campionato_director = (
-            db.session.query(DirectorAssignment)
-            .filter(
-                DirectorAssignment.entity_type == "campionato",
-                DirectorAssignment.entity_id == gara.campionato_id,
-                DirectorAssignment.user_id == current_user.id,
-            )
-            .first()
-            is not None
-        )
-    can_manage_directors = current_user.is_admin or (
-        current_user.is_director
-        and (
-            is_gara_director
-            or is_campionato_director
-            or (gara.is_standalone and gara.director_id == current_user.id)
-        )
-    )
+    can_manage_directors = current_user.can_manage_competition(gara.id)
 
     # Squadre (US-2/3/8/9) e categorie (ADR-049): esistono solo dove servono.
     from models.squadra.service import SquadraService
@@ -213,10 +185,7 @@ def _esercizi_turni(gara: Gara, all_matches) -> list:
     """
     if gara.status != GaraStatus.PLAYING.value or not gara.ammette_esercizi_fra_i_turni:
         return []
-    from models.competition.direttore_view import (
-        esercizi_fra_i_turni,
-        turni_conclusi,
-    )
+    from models.competition.direttore_view import esercizi_fra_i_turni
     from models.competition.gara_challenge import GaraChallengeAttempt
     from models.competition.gara_challenge_service import GaraChallengeService
 
@@ -246,7 +215,7 @@ def _esercizi_turni(gara: Gara, all_matches) -> list:
         )
     return esercizi_fra_i_turni(
         esercizi,
-        turni_chiusi=turni_conclusi(all_matches),
+        turni_chiusi=turni_chiusi(all_matches),
         giocatori=giocatori,
         tentativi=tentativi,
         turno_avviato=max((m.round_number for m in all_matches or []), default=0),
@@ -304,9 +273,7 @@ def _vista_direttore(
         # Il turno che si vede e' concluso quando ogni sua partita lo e' (la X
         # compresa): con i turni pre-generati `comando` parla del turno di
         # `current_round`, che puo' essere quello prima.
-        turno_concluso = bool(partite_turno) and all(
-            stati_partite[m.id] in ("conclusa", "x") for m in partite_turno
-        )
+        turno_concluso = turno in turni_chiusi(partite_turno)
         prossima_in_attesa = prima_in_attesa(all_matches or [], turno)
         tavoli_turno = tavoli_del_turno(all_matches or [], available_tables)
         conteggi = conteggi_turno(
@@ -851,78 +818,18 @@ def gara_detail(gara_id):
         and squadre_editable
     )
 
-    # SSR (Spot Shot Rally) data for tiebreaker display
-    ssr_groups = []
-    has_ssr_data = False
-    can_edit_ssr = False
-    has_unresolved_tiebreakers = False
-
-    # Only load SSR data if competition is in final stages or has SSR data
-    if gara.status in [
-        GaraStatus.PLAYING.value,
-        GaraStatus.AWAITING_SSR.value,
-        GaraStatus.COMPLETED.value,
-    ]:
-        # Get all SSR groups (resolved and unresolved)
-        ssr_groups = SpareggioService.get_all_ssr_groups(gara_id)
-
-        # Check if there's any SSR data to display (0 is a valid score)
-        has_ssr_data = any(
-            any(p["current_ssr_score"] is not None for p in group["players"])
-            for group in ssr_groups
-        )
-
-        # Check for unresolved tiebreakers
-        has_unresolved_tiebreakers = SpareggioService.has_unresolved_tiebreakers(
-            gara_id
-        )
-
-        # Can edit SSR if user can manage and gara is in appropriate state
-        can_edit_ssr = user_can_manage and gara.status in [
-            GaraStatus.PLAYING.value,
-            GaraStatus.AWAITING_SSR.value,
-        ]
-
-    # Build SSR scores map for classification display (0 is a valid score)
-    ssr_scores_map = {}
-    for group in ssr_groups:
-        for player in group["players"]:
-            if player["current_ssr_score"] is not None:
-                ssr_scores_map[player["user_id"]] = player["current_ssr_score"]
-
-    # Pre-compute template flags that were previously {% set %} in the template
-    is_ssr_phase = gara.status == GaraStatus.AWAITING_SSR.value
-    show_ssr_section = is_ssr_phase or (ssr_groups and has_ssr_data)
-    is_gara_ending = (
-        gara.get_real_status() == ProvaDerivedStatus.TOURNAMENT_COMPLETED.value
-        and not has_unresolved_tiebreakers
-    ) or (has_ssr_data and not has_unresolved_tiebreakers)
+    spareggio = SpareggioService.stato(gara)
+    ssr_scores_map = spareggio.punteggi
+    has_ssr_data = bool(ssr_scores_map)
+    is_gara_ending = not spareggio.da_sciogliere and (
+        has_ssr_data
+        or gara.get_real_status() == ProvaDerivedStatus.TOURNAMENT_COMPLETED.value
+    )
     has_scores = bool(
         current_round_classification
         and (
             any(c.rack_difference != 0 for c in current_round_classification)
             or any(c.matches_won > 0 for c in current_round_classification)
-        )
-    )
-    ssr_needs_input = is_ssr_phase and has_unresolved_tiebreakers
-    ssr_ready_to_terminate = is_ssr_phase and not has_unresolved_tiebreakers
-
-    # "L'azionabile va prima" (UI_CONVENTIONS): con le strategie sequenziali
-    # (Amalfi & co., non Random) a turno finito l'azione probabile e' avviare il
-    # turno successivo / lo spareggio SSR / terminare la gara — tutti pulsanti
-    # che vivono in Gestione. Su mobile Gestione risale quindi in cima e gia'
-    # aperta, invece di restare collassata sotto le partite.
-    # `is_gara_ending` e' escluso perche' in quel caso Gestione e' gia' in cima
-    # e aperta nella sidebar (che su mobile e' order-1).
-    round_action_ready = (
-        user_can_manage
-        and gara.status == GaraStatus.PLAYING.value
-        and gara.matchmaking_strategy != MatchmakingStrategy.RANDOM.value
-        and not is_gara_ending
-        and gara.get_real_status()
-        in (
-            ProvaDerivedStatus.ROUND_COMPLETED.value,
-            ProvaDerivedStatus.TOURNAMENT_COMPLETED.value,
         )
     )
 
@@ -1036,7 +943,7 @@ def gara_detail(gara_id):
                 available_tables,
                 occupied_tables,
                 has_ssr_data=has_ssr_data,
-                has_unresolved_tiebreakers=has_unresolved_tiebreakers,
+                has_unresolved_tiebreakers=spareggio.da_sciogliere,
                 user_id=current_user.id if current_user.is_authenticated else None,
             )
         )
@@ -1094,19 +1001,15 @@ def gara_detail(gara_id):
         categoria_owner_is_campionato=bool(gara.campionato_id),
         available_users=available_users,
         # SSR (Spot Shot Rally) data
-        ssr_groups=ssr_groups,
+        ssr_groups=spareggio.gruppi,
         has_ssr_data=has_ssr_data,
-        can_edit_ssr=can_edit_ssr,
-        has_unresolved_tiebreakers=has_unresolved_tiebreakers,
+        can_edit_ssr=user_can_manage and spareggio.modificabile,
+        has_unresolved_tiebreakers=spareggio.da_sciogliere,
         ssr_scores_map=ssr_scores_map,
-        # Pre-computed template flags (moved from template {% set %})
-        is_ssr_phase=is_ssr_phase,
-        show_ssr_section=show_ssr_section,
+        is_ssr_phase=spareggio.in_corso,
+        show_ssr_section=spareggio.in_corso or has_ssr_data,
         is_gara_ending=is_gara_ending,
         has_scores=has_scores,
-        ssr_needs_input=ssr_needs_input,
-        ssr_ready_to_terminate=ssr_ready_to_terminate,
-        round_action_ready=round_action_ready,
         nomi_turno_finali=nomi_turno_finali,
         nomi_partite_finali=nomi_partite_finali,
         giudizio_in_sospeso=giudizio_in_sospeso,

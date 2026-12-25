@@ -536,6 +536,7 @@ Errori capitati davvero in questo dominio, con la strada giusta e il presidio ch
 
 | Errore | Strada giusta |
 |--------|---------------|
+| Riscrivere «il turno è chiuso?» con un `all(...)` sulle partite | `turni_chiusi(partite)` (`turni.py`): fino al 25/12/2026 la domanda era scritta in dieci punti, chi contava la X e chi no. Cosa manca ancora per avviare il turno dopo lo dice `competition/pendenze_turno.py` |
 | `match.validated_by_admin` | Non esiste su `Match` (vive su `Rack` e `Set`). La validazione del direttore *è* lo stato; per chiudere una partita mai iniziata si passa `to_completed(..., closed_by_director=True)` |
 | Dedurre chi ha aperto un triangolo a ogni lettura invece di scriverlo sul rack | `break_player_id` si **persiste** alla creazione (ADR-056). Se domani il direttore cambia la regola di apertura della gara, i triangoli già giocati devono continuare a dire chi li ha aperti: dedurli a valle cambierebbe anche quali risultano *break and run*, cioè un numero nel profilo dei giocatori. Stesso schema dell'ADR-027 |
 | Aggiungere un secondo flag `is_break_and_run` accanto a `is_run_out` | Il break and run **si deduce**: è un runout in cui `break_player_id == winner_id` (`Rack.is_break_and_run`). Due flag da tenere allineati a mano sono due flag che prima o poi si contraddicono |

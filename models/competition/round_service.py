@@ -284,35 +284,17 @@ class RoundService:
         (`classifica_di_turno`, ADR-097).
         """
         from models.match.models import Match
-        from models.status_enum import MatchStatus
+        from models.match.turni import turni_chiusi
 
         gara = db.session.get(Gara, gara_id)
         if not gara:
             return
 
-        for round_num in range(1, gara.rounds_count + 1):
-            round_matches = Match.query.filter_by(
-                gara_id=gara_id, round_number=round_num
-            ).all()
-
-            if not round_matches:
-                break
-
-            all_completed = all(
-                m.status
-                in [
-                    MatchStatus.CLOSED_UNILATERALLY.value,
-                    MatchStatus.CONFIRMED_BY_BOTH.value,
-                ]
-                for m in round_matches
-            )
-
-            if all_completed:
-                if gara.current_round < round_num:
-                    gara.current_round = round_num
-
-            else:
-                break
+        chiusi = turni_chiusi(Match.query.filter_by(gara_id=gara_id))
+        ultimo = 0
+        while ultimo < gara.rounds_count and ultimo + 1 in chiusi:
+            ultimo += 1
+        gara.current_round = max(gara.current_round, ultimo)
 
 
 __all__ = ["RoundService"]

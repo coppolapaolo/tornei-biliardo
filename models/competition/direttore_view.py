@@ -702,21 +702,6 @@ def contesto_campionato(gara, gare: Optional[Iterable] = None):
 # finche' quel turno non e' partito.
 
 
-def turni_conclusi(matches: Iterable) -> set:
-    """I turni con partite, tutte concluse (la X compresa).
-
-    E' la stessa domanda che la pagina fa per il turno che si vede
-    (`turno_concluso` nella route), posta a ogni turno: con i turni
-    pre-generati della formula casuale un turno puo' essere chiuso mentre
-    `current_round` e' ancora quello prima.
-    """
-    per_turno: dict = {}
-    for m in matches:
-        chiusa = stato_partita(m) in (StatoPartita.CONCLUSA, StatoPartita.X)
-        per_turno[m.round_number] = per_turno.get(m.round_number, True) and chiusa
-    return {turno for turno, chiuso in per_turno.items() if chiuso}
-
-
 @dataclass(frozen=True)
 class TentativoRegistrato:
     """Un tentativo gia' registrato, per poterlo togliere dal foglio."""
@@ -862,7 +847,6 @@ __all__ = [
     "TentativoRegistrato",
     "TentativiGiocatore",
     "EsercizioFraITurni",
-    "turni_conclusi",
     "esercizi_fra_i_turni",
     "FaseGara",
     "StatoTacca",

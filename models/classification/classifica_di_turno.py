@@ -16,11 +16,11 @@ queste righe.
 
 from __future__ import annotations
 
-from collections import defaultdict
-from typing import TYPE_CHECKING, Dict, List, Set
+from typing import TYPE_CHECKING, List, Set
 
 from models.base import db
 from models.caching import cache_invalidate
+from models.match.turni import turni_chiusi
 from models.status_enum import GaraStatus, MatchStatus
 
 if TYPE_CHECKING:
@@ -66,12 +66,18 @@ def turni_con_classifica(gara: "Gara") -> Set[int]:
     La complessiva sta sul turno più alto e si aggiorna a ogni partita, perché
     lì i turni nascono tutti all'avvio e si giocano intrecciati.
     """
-    stati = _stati_per_turno(gara.id)
-    turni = {t for t, s in stati.items() if all(map(MatchStatus.is_finished, s))}
+    from models.match.models import Match
+
+    partite = (
+        db.session.query(Match.round_number, Match.status)
+        .filter(Match.gara_id == gara.id, Match.round_number.isnot(None))
+        .all()
+    )
+    turni = turni_chiusi(partite)
     if gara.should_update_classification_on_match_complete() and any(
-        MatchStatus.is_finished(stato) for s in stati.values() for stato in s
+        MatchStatus.is_finished(p.status) for p in partite
     ):
-        turni.add(max(stati))
+        turni.add(max(p.round_number for p in partite))
     return turni
 
 
@@ -94,17 +100,6 @@ def classifica_corrente(gara_id: int) -> List["RoundClassification"]:
     if turno is None:
         return []
     return RoundClassification.ordered_for_display(gara_id, turno)
-
-
-def _stati_per_turno(gara_id: int) -> Dict[int, List[str]]:
-    from models.match.models import Match
-
-    stati: Dict[int, List[str]] = defaultdict(list)
-    for turno, stato in db.session.query(Match.round_number, Match.status).filter(
-        Match.gara_id == gara_id, Match.round_number.isnot(None)
-    ):
-        stati[turno].append(stato)
-    return stati
 
 
 __all__ = ["aggiorna_classifiche", "classifica_corrente", "turni_con_classifica"]
