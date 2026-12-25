@@ -545,6 +545,16 @@ Nella sfida di un terzo il livello è **per giocatore** finché nessuno la rifiu
 
 _Regola nuova del 2026-10-17, decisa dall'utente (ADR-083). Prima i numeri mescolavano i livelli senza dirlo, e TPA e runout contavano anche partite annullate o mai firmate. Casi d'uso in `docs/usecases/sfide-e-certificazione.md`._
 
+### Quali partite contano per badge, missioni e sblocchi
+
+_Regola del 2026-12-24, ADR-096._ Badge, missioni e funzioni che si sbloccano con l'uso contano le **stesse partite dello storico** nella vista predefinita: le partite di gara giocate e le sfide **confermate**, a due o a tre. La **X non conta mai**, e non è un avversario.
+
+- Una partita **pari** è giocata: conta nel numero di partite, non è né vinta né persa e **interrompe la serie di vittorie**. Per serie settimanali e missioni non registra attività.
+- La serie di vittorie segue l'ordine in cui le partite sono **finite**, gara e sfide insieme.
+- Un badge già preso **resta** anche se con questa regola il conto scende sotto la soglia. Gli sblocchi invece si valutano al momento, quindi possono richiudersi.
+
+> **Nota (2026-12-24).** Fino a questa data ogni conto aveva la sua regola: gli sblocchi contavano la X e non le partite confermate dai due giocatori, le missioni ricalcolate non vedevano le sfide, la serie di vittorie solo le gare.
+
 ## Rack
 
 Un **rack** è relativo ad una disciplina come, ad esempio, "palla 8", "palla 9", "palla 10", "pool continuo", "one pocket". Il valore di default della disciplina viene dal set, che a sua volta prende il valore di default del match, che lo prende da turno, che lo prende come valore di default da gara.

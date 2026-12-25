@@ -31,7 +31,7 @@ Known limitations (documented):
 - ``WEEKLY_DRILL`` **is** rebuilt (since 2026-08-18) from drill attempts —
   catalogue, gara, exam and (since 2026-11-10) closed training-sheet sessions —
   because those are the sources the live handlers record from. Match streaks
-  read both ``match`` and ``individual_match`` (since 2026-11-10).
+  and quests read ``partite_di`` (ADR-096): gara matches and confirmed sfide.
 - **A rebuild treats every empty week as a break**: weeks the live service had
   bridged with a freeze are not reconstructible either. ``_rebuild_streaks``
   (user merge) can therefore return a shorter streak than the live one.
@@ -44,7 +44,7 @@ import logging
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import func, or_
+from sqlalchemy import func
 
 from models.base import db, utc_now
 from models.transaction.manager import transactional
@@ -62,6 +62,8 @@ from models.gamification.xp_config import (
     get_xp_for_level,
 )
 from models.gamification.achievement_service import AchievementService
+from models.partite.lettura import partite_di
+from models.partite.voce import MatchEntry
 
 logger = logging.getLogger(__name__)
 
@@ -453,53 +455,21 @@ class GamificationRecalcService:
     # --------------------------------------------------------------- factual data
 
     @staticmethod
-    def _finished_matches(user_id: int):
-        from models.match.models import Match
-        from models.status_enum import MatchStatus
+    def _partite_con_vincitore(user_id: int) -> List[MatchEntry]:
+        """Le partite che contano per serie e missioni.
 
-        return Match.query.filter(
-            Match.status.in_(MatchStatus.finished_values()),
-            or_(Match.player1_id == user_id, Match.player2_id == user_id),
-        ).all()
+        Come dal vivo: una partita pari non registra attività, perché gli
+        handler si fermano se manca il vincitore.
+        """
+        return [voce for voce in partite_di(user_id) if voce.outcome != "tie"]
 
     @staticmethod
     def _match_activity_dates(user_id: int) -> List:
-        """I giorni in cui l'utente ha chiuso una partita.
-
-        Due tabelle, come sempre quando si parla di partite: quelle di gara
-        (``match``) e le sfide individuali (``individual_match``). Le seconde
-        mancavano fino al 2026-11-10, mentre l'handler le conta.
-        """
-        di_gara = [
-            m.ended_at.date()
-            for m in GamificationRecalcService._finished_matches(user_id)
-            if m.ended_at is not None
+        """I giorni in cui l'utente ha finito una partita, di gara o sfida."""
+        return [
+            voce.ended_at.date()
+            for voce in GamificationRecalcService._partite_con_vincitore(user_id)
         ]
-        return di_gara + GamificationRecalcService._individual_match_activity_dates(
-            user_id
-        )
-
-    @staticmethod
-    def _individual_match_activity_dates(user_id: int) -> List:
-        """I giorni delle sfide individuali che hanno fatto scattare la serie.
-
-        Rispecchia ``handle_individual_match_completed_for_xp``: l'evento parte
-        solo alla conferma dei due giocatori, e senza vincitore (pareggio)
-        l'handler non registra niente.
-        """
-        from models.individual_match.models import IndividualMatch
-        from models.status_enum import MatchStatus
-
-        rows = IndividualMatch.query.filter(
-            IndividualMatch.status == MatchStatus.CONFIRMED_BY_BOTH,
-            IndividualMatch.winner_id.isnot(None),
-            IndividualMatch.ended_at.isnot(None),
-            or_(
-                IndividualMatch.player1_id == user_id,
-                IndividualMatch.player2_id == user_id,
-            ),
-        ).all()
-        return [m.ended_at.date() for m in rows]
 
     @staticmethod
     def _inscription_activity_dates(user_id: int) -> List:
@@ -586,21 +556,16 @@ class GamificationRecalcService:
         its completion time (best-effort; there is no dedicated completion
         timestamp).
         """
-        from models.match.models import Match
         from models.competition.models import Inscription, Gara
-        from models.status_enum import MatchStatus, GaraStatus
+        from models.status_enum import GaraStatus
 
         if activity_type in ("matches_played", "matches_won"):
-            q = Match.query.filter(
-                Match.status.in_(MatchStatus.finished_values()),
-                Match.ended_at.isnot(None),
-                Match.ended_at >= start,
-                Match.ended_at <= end,
-                or_(Match.player1_id == user_id, Match.player2_id == user_id),
+            return sum(
+                1
+                for voce in GamificationRecalcService._partite_con_vincitore(user_id)
+                if start <= voce.ended_at <= end
+                and (activity_type == "matches_played" or voce.outcome == "won")
             )
-            if activity_type == "matches_won":
-                q = q.filter(Match.winner_id == user_id)
-            return q.count()
 
         if activity_type == "tournaments_registered":
             return Inscription.query.filter(
