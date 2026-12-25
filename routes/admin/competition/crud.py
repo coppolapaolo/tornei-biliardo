@@ -612,7 +612,7 @@ def edit_gara(gara_id):
         .all()
     )
 
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
     from models.storia.service import StoriaModificheService
 
     return render_template(
@@ -622,7 +622,7 @@ def edit_gara(gara_id):
         storia=StoriaModificheService.voci_della_gara(gara.id),
         avviso_in_attesa=_avviso_in_attesa(gara.id),
         # Gli esercizi offribili per la X (issue #267).
-        x_challenges=ChallengeService.get_challenges_for_x_choice(
+        x_challenges=ProvaDellaXService.esercizi_offribili(
             includi_id=gara.x_challenge_id
         ),
         WithdrawPolicy=WithdrawPolicy,
@@ -666,7 +666,7 @@ def _stato_iniziale_dal_modulo() -> dict:
 
 def _edit_gara_avviata(gara: Gara):
     """Modifica di una gara avviata: logistica, regole dal turno dopo, spareggio."""
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
     from models.competition.campi_modificabili import (
         LOGISTICA,
         PESO,
@@ -762,7 +762,7 @@ def _edit_gara_avviata(gara: Gara):
         bloccati=bloccati,
         ammessi=ammessi,
         dal_turno=dal_turno(gara),
-        x_challenges=ChallengeService.get_challenges_for_x_choice(
+        x_challenges=ProvaDellaXService.esercizi_offribili(
             includi_id=gara.x_challenge_id
         ),
         WithdrawPolicy=WithdrawPolicy,

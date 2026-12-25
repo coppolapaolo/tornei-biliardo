@@ -29,7 +29,7 @@ import pytest
 
 from models.base import db, utc_now
 from models.challenge.models import Challenge
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.competition.gara_challenge_service import GaraChallengeService
 from models.competition.inscription_service import InscriptionService
 from models.competition.models import Gara, Inscription
@@ -165,7 +165,7 @@ class TestLaProvaDellaX:
         _chiudi_turno(gara.id)
         x = Match.query.filter_by(gara_id=gara.id, round_number=1, is_bye=True).one()
 
-        ChallengeService.validate_x_replacement(
+        ProvaDellaXService.convalida(
             gara_id=gara.id,
             round_number=1,
             user_id=x.player1_id,
@@ -311,7 +311,7 @@ class TestLaFasciaDelDirettore:
         assert "validate_x_replacement" in html or "/prova-x/" in html
 
         x = Match.query.filter_by(gara_id=gara.id, round_number=1, is_bye=True).one()
-        ChallengeService.validate_x_replacement(
+        ProvaDellaXService.convalida(
             gara_id=gara.id,
             round_number=1,
             user_id=x.player1_id,
@@ -460,7 +460,7 @@ class TestLaChiusuraDellaGara:
 
 def _convalida_x(gara_id, turno, direttore):
     x = Match.query.filter_by(gara_id=gara_id, round_number=turno, is_bye=True).one()
-    ChallengeService.validate_x_replacement(
+    ProvaDellaXService.convalida(
         gara_id=gara_id,
         round_number=turno,
         user_id=x.player1_id,

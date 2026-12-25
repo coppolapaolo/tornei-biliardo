@@ -1,7 +1,7 @@
 """Regression sicurezza (review 2026-06-09): authz/IDOR/XSS.
 
 Bug coperti:
-- models/challenge/services.py:303 — create_x_replacement_attempt non
+- ProvaDellaXService.inizia non
   verificava che l'utente avesse davvero un bye → bye fabbricabile.
 - models/shared/email_service.py:88 — username raw in HTML email → XSS.
 
@@ -22,7 +22,7 @@ from models.user.models import User
 from models.competition.models import Gara
 from models.match.models import Match
 from models.challenge.models import Challenge
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.exceptions import PermissionDeniedError
 from models.status_enum import GaraStatus, MatchStatus
 
@@ -63,9 +63,7 @@ def test_x_replacement_without_bye_is_denied(db_session):
 
     # L'attaccante NON ha alcun bye in (gara, round 1): deve essere respinto.
     with pytest.raises(PermissionDeniedError):
-        ChallengeService.create_x_replacement_attempt(
-            user_id=attacker.id, gara_id=gara.id, round_number=1
-        )
+        ProvaDellaXService.inizia(user_id=attacker.id, gara_id=gara.id, round_number=1)
 
 
 @pytest.mark.unit
@@ -100,7 +98,7 @@ def test_x_replacement_with_real_bye_is_allowed(db_session):
     )
     db.session.flush()
 
-    attempt = ChallengeService.create_x_replacement_attempt(
+    attempt = ProvaDellaXService.inizia(
         user_id=player.id, gara_id=gara.id, round_number=1, challenge_id=ch.id
     )
     assert attempt.user_id == player.id

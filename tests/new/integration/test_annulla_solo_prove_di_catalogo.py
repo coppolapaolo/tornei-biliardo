@@ -24,6 +24,7 @@ import pytest
 from models.base import db, utc_now
 from models.challenge.models import Challenge, ChallengeAttempt
 from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.challenge.training_service import TrainingHistoryService
 from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.inscription_service import InscriptionService
@@ -142,10 +143,10 @@ def prova_della_x(db_session):
     db_session.commit()
     match_x = Match.query.filter_by(gara_id=gara.id, round_number=1, is_bye=True).one()
     di_turno = db.session.get(User, match_x.player1_id)
-    prova = ChallengeService.create_x_replacement_attempt(
+    prova = ProvaDellaXService.inizia(
         user_id=di_turno.id, gara_id=gara.id, round_number=1
     )
-    ChallengeService.complete_x_replacement_attempt(prova.id, score=4)
+    ProvaDellaXService.dichiara(prova.id, score=4)
     db_session.commit()
     return {
         "gara": gara,

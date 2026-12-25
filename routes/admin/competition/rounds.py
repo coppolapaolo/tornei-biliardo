@@ -1263,7 +1263,7 @@ def validate_x_replacement(gara_id, round_number, user_id):
     quindi in classifica: la prova si gioca da soli, e la validazione è il
     controllo che una partita ha nell'avversario.
     """
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
     from models.exceptions import ValidationError, http_status_for_exception
 
     in_json = _vuole_json()
@@ -1278,7 +1278,7 @@ def validate_x_replacement(gara_id, round_number, user_id):
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
     try:
-        attempt = ChallengeService.validate_x_replacement(
+        attempt = ProvaDellaXService.convalida(
             gara_id=gara_id,
             round_number=round_number,
             user_id=user_id,
@@ -1328,11 +1328,11 @@ def _annuncia_prova_x(gara_id: int, round_number: int, user_id: int) -> None:
 @gara_manager_required
 def reset_x_replacement(gara_id, round_number, user_id):
     """Azzera la prova: il match torna a zero e l'esercizio torna da giocare."""
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
 
     in_json = _vuole_json()
     try:
-        ChallengeService.reset_x_replacement(
+        ProvaDellaXService.azzera(
             gara_id=gara_id, round_number=round_number, user_id=user_id
         )
     except ValueError as e:

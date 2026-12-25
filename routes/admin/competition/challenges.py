@@ -440,7 +440,7 @@ def x_challenges_json():
     non qui: è lo stesso del motore che sceglie la prova, e viverne due copie
     sarebbe il modo classico di farle divergere.
     """
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
     from models.user.permissions import PermissionChecker
 
     # Chi apre il modulo di creazione: dal 2026-12 anche un giocatore, che
@@ -456,7 +456,7 @@ def x_challenges_json():
             "success": True,
             "challenges": [
                 {"id": c.id, "name": c.get_display_name()}
-                for c in ChallengeService.get_challenges_for_x_choice()
+                for c in ProvaDellaXService.esercizi_offribili()
             ],
         }
     )

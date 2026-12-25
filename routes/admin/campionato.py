@@ -43,7 +43,7 @@ from utils import (
     director_or_admin_required,
 )
 from models.campionato.services import TournamentService
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from .campionato_form_parser import CampionatoFormParser
 
 # Initialize the TournamentService
@@ -618,7 +618,7 @@ def campionato_detail(campionato_id):
         campionato=campionato,
         # Gli esercizi offribili per la X (issue #267): il modale di creazione
         # gara li mostra solo con `odd_number_policy = bye_with_challenge`.
-        x_challenges=ChallengeService.get_challenges_for_x_choice(),
+        x_challenges=ProvaDellaXService.esercizi_offribili(),
         gare=gare,
         users=candidate_directors,
         can_manage_directors=can_manage_directors,

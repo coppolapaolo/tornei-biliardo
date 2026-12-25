@@ -231,7 +231,7 @@ class SimulationService:
         fra i turni. Passa dagli stessi servizi del direttore, con i punteggi
         sorteggiati nella scala di ognuno.
         """
-        from models.challenge.services import ChallengeService
+        from models.competition.prova_della_x import ProvaDellaXService
         from models.competition.gara_challenge import GaraChallenge
         from models.competition.gara_challenge_service import GaraChallengeService
         from models.competition.models import Inscription
@@ -253,7 +253,7 @@ class SimulationService:
                     continue
                 if ponte is not None and ponte.is_validated:
                     continue
-                ChallengeService.validate_x_replacement(
+                ProvaDellaXService.convalida(
                     gara_id=gara.id,
                     round_number=turno,
                     user_id=x.player1_id,

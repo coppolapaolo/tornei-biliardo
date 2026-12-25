@@ -34,6 +34,7 @@ from utils import (
     challenge_attempt_player_required,
 )
 from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from utils.feature_flags import is_endpoint_visible
 from utils.permissions import feature_required
 from utils.route_helpers import (
@@ -1769,7 +1770,7 @@ def create_x_replacement(gara_id, round_number):
     try:
         data = request.get_json() if request.is_json else request.form
 
-        attempt = ChallengeService.create_x_replacement_attempt(
+        attempt = ProvaDellaXService.inizia(
             user_id=current_user.id,
             gara_id=gara_id,
             round_number=round_number,
@@ -1820,7 +1821,7 @@ def complete_x_replacement(attempt_id):
 
         data = request.get_json() if request.is_json else request.form
 
-        completed_attempt = ChallengeService.complete_x_replacement_attempt(
+        completed_attempt = ProvaDellaXService.dichiara(
             attempt_id=attempt_id,
             score=_payload_int(data, "score", required=True),
             notes=data.get("notes"),

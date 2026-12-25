@@ -28,6 +28,7 @@ import pytest
 
 from models.challenge.models import Challenge
 from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.competition.models import Gara
 from models.status_enum import GaraStatus
 
@@ -80,7 +81,7 @@ def test_la_scelta_del_direttore_vince(app, db_session):
     gara = _gara(db_session, x_challenge_id=scelto.id)
     db_session.commit()
 
-    trovato = ChallengeService.get_challenge_for_x_replacement(gara.id)
+    trovato = ProvaDellaXService.esercizio_della_gara(gara.id)
     assert trovato.id == scelto.id
     assert trovato.id != primo_del_catalogo.id
 
@@ -97,8 +98,8 @@ def test_la_scelta_vale_per_tutti_i_turni(app, db_session):
     gara = _gara(db_session, x_challenge_id=scelto.id)
     db_session.commit()
 
-    primo = ChallengeService.get_challenge_for_x_replacement(gara.id)
-    secondo = ChallengeService.get_challenge_for_x_replacement(gara.id)
+    primo = ProvaDellaXService.esercizio_della_gara(gara.id)
+    secondo = ProvaDellaXService.esercizio_della_gara(gara.id)
 
     assert primo.id == secondo.id == scelto.id
 
@@ -115,7 +116,7 @@ def test_senza_scelta_non_c_e_esercizio(app, db_session):
     gara = _gara(db_session)  # x_challenge_id resta None
     db_session.commit()
 
-    assert ChallengeService.get_challenge_for_x_replacement(gara.id) is None
+    assert ProvaDellaXService.esercizio_della_gara(gara.id) is None
 
 
 @pytest.mark.unit
@@ -135,7 +136,7 @@ def test_un_esercizio_disattivato_resta_giocabile(app, db_session):
     ChallengeService.update_challenge(scelto.id, is_active=False)
     db_session.commit()
 
-    trovato = ChallengeService.get_challenge_for_x_replacement(gara.id)
+    trovato = ProvaDellaXService.esercizio_della_gara(gara.id)
     assert trovato is not None
     assert trovato.id != altro.id
     assert trovato.description == scelto.description
@@ -154,7 +155,7 @@ def test_un_esercizio_riuscita_o_no_non_e_utilizzabile(app, db_session):
     gara = _gara(db_session, x_challenge_id=booleano.id)
     db_session.commit()
 
-    assert ChallengeService.get_challenge_for_x_replacement(gara.id) is None
+    assert ProvaDellaXService.esercizio_della_gara(gara.id) is None
 
 
 # Manca di proposito un test sull'id orfano (`x_challenge_id` che punta a un

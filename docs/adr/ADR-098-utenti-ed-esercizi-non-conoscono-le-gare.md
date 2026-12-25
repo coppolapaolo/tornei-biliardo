@@ -40,6 +40,12 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
    esterna verso `challenge` conta, tranne quelle delle tabelle che lo
    descrivono (categorie, preferiti, voti, varianti). Una tabella nuova è
    protetta senza che nessuno se ne ricordi.
+6. **La prova al posto della X è della gara.** Chi può giocarla, quanto può
+   valere e quando arriva in classifica sono regole del torneo:
+   `ProvaDellaXService`, in `models/competition/prova_della_x.py`, che per
+   aprire la prova chiama `ChallengeService`. `ChallengeAttempt.gara_id` e
+   `round_number` restano deprecati e li scrive solo quel servizio, finché le
+   statistiche d'uso li leggono.
 
 ## Alternative Considerate
 

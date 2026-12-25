@@ -409,7 +409,7 @@ Per **disfare** invece la chiama direttamente: il ricalcolo dopo una prova
 cancellata (sopra) non è un fatto da annunciare, è una correzione.
 
 Lo pubblicano `ChallengeService.complete_challenge_attempt` (catalogo),
-`ChallengeService.complete_x_replacement_attempt` (drill al posto del bye) e
+`ProvaDellaXService.dichiara` (drill al posto del bye) e
 `GaraChallengeService.record_challenge_attempt` (drill di turno). L'evento porta
 `origin` e `attempt_number` perché in gara la stessa prova si ripete fino a
 `max_attempts`: chi ascolta deve distinguere un allenamento nuovo da un secondo
@@ -436,16 +436,17 @@ ogni chiave esterna verso `challenge` conta come uso. Una tabella che
 ## Gara Challenge Integration
 
 For X-substitution in tournaments with odd players (the drill played instead
-of the bye) the entry points are on `ChallengeService`:
+of the bye) the entry points are on `ProvaDellaXService`, on the competition
+side: an exercise does not know what it is worth in the standings (ADR-098).
 
 ```python
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 
-attempt = ChallengeService.create_x_replacement_attempt(
+attempt = ProvaDellaXService.inizia(
     user_id=bye_player.id, gara_id=gara.id, round_number=2
 )
-ChallengeService.complete_x_replacement_attempt(attempt.id, score=12)
-# Il direttore registra/convalida: ChallengeService.validate_x_replacement(...)
+ProvaDellaXService.dichiara(attempt.id, score=12)
+# Il direttore registra/convalida: ProvaDellaXService.convalida(...)
 ```
 
 The between-rounds drill («drill di turno») is a different thing:

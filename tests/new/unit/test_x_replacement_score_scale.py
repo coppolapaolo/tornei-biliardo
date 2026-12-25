@@ -16,7 +16,7 @@ breve, perché spiega la forma di questo file:
   ogni prova sullo stesso valore rende la variante con challenge
   indistinguibile dalla X secca, cioè cancella la riga 65;
 * dal 2026-08-23 il controllo sta dove il dato entra —
-  `complete_x_replacement_attempt` rifiuta i punteggi fuori da [0, distanza del
+  `ProvaDellaXService.dichiara` rifiuta i punteggi fuori da [0, distanza del
   turno] — e il punteggio accettato arriva in classifica così com'è.
 
 La differenza pratica: due giocatori che giocano la stessa prova con esiti
@@ -39,7 +39,7 @@ from models.match.models import Match
 from models.user.models import User
 from models.user.role_enum import UserRole
 from models.status_enum import GaraStatus
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 
 
 def _user(db_session) -> User:
@@ -125,7 +125,7 @@ def test_il_punteggio_della_prova_diventa_la_differenza_triangoli(db_session):
     _bye(db_session, gara, player)
     attempt = _attempt(db_session, gara, player, score=3)
 
-    ChallengeService._create_x_replacement_match_result(attempt)
+    ProvaDellaXService._scrivi_sul_match(attempt)
 
     match = Match.query.filter_by(
         gara_id=gara.id, round_number=1, player1_id=player.id, is_bye=True
@@ -147,7 +147,7 @@ def test_due_prove_diverse_danno_classifiche_diverse(db_session):
     bravo, meno_bravo = _user(db_session), _user(db_session)
     for giocatore, punteggio in ((bravo, 4), (meno_bravo, 1)):
         _bye(db_session, gara, giocatore)
-        ChallengeService._create_x_replacement_match_result(
+        ProvaDellaXService._scrivi_sul_match(
             _attempt(db_session, gara, giocatore, score=punteggio)
         )
 
@@ -174,7 +174,7 @@ def test_un_punteggio_oltre_la_distanza_viene_rifiutato(db_session):
     attempt = _attempt(db_session, gara, player, score=None)
 
     with pytest.raises(ValidationError):
-        ChallengeService.complete_x_replacement_attempt(attempt.id, score=12)
+        ProvaDellaXService.dichiara(attempt.id, score=12)
 
 
 @pytest.mark.unit
@@ -186,7 +186,7 @@ def test_un_punteggio_negativo_viene_rifiutato(db_session):
     attempt = _attempt(db_session, gara, player, score=None)
 
     with pytest.raises(ValidationError):
-        ChallengeService.complete_x_replacement_attempt(attempt.id, score=-1)
+        ProvaDellaXService.dichiara(attempt.id, score=-1)
 
 
 @pytest.mark.unit
@@ -207,4 +207,4 @@ def test_il_limite_segue_la_distanza_del_turno_non_quella_della_gara(db_session)
     attempt = _attempt(db_session, gara, player, score=None)
 
     with pytest.raises(ValidationError):
-        ChallengeService.complete_x_replacement_attempt(attempt.id, score=5)
+        ProvaDellaXService.dichiara(attempt.id, score=5)
