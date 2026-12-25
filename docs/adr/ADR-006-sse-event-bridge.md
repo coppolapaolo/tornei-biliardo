@@ -83,12 +83,14 @@ Sottoscrive ai seguenti eventi domain:
 | Evento Domain | SSE Scope | SSE Event |
 |---------------|-----------|-----------|
 | MatchCompletedEvent | gara, user | match_completed, my_match_completed |
-| CompetitionStartedEvent | gara | round_started |
 | CompetitionCompletedEvent | gara | gara_completed |
 | InscriptionCreatedEvent | gara | inscription_added |
 | XPGainedEvent | user | xp_gained |
 | LevelUpEvent | user | level_up |
 | AchievementUnlockedEvent | user | achievement |
+
+> **Nota (2026-12-25).** `CompetitionStartedEvent` è stato tolto: nessuno lo
+> pubblicava, e `round_started` nasce dove nasce il turno (ADR-057).
 
 ### Trio Events: Pattern Ibrido
 
