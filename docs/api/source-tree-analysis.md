@@ -175,7 +175,6 @@ tornei-biliardo/
 │   │   ├── competition_events.py  # Eventi gara/turno/iscrizione (37 sym)
 │   │   ├── match_events.py        # Eventi match (21 sym)
 │   │   ├── user_events.py         # Eventi utente (24 sym)
-│   │   ├── availability_events.py # Eventi disponibilità
 │   │   └── notification_handlers.py # Handler → notifiche
 │   │
 │   ├── notification/               # Sistema notifiche
