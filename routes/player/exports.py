@@ -28,6 +28,7 @@ from models.certificazione import Vista
 from models.partite.lettura import partite_di, righe_di_gara, righe_di_sfida
 from models.partite.voce import MatchEntry, voce_da_match, voce_da_sfida
 from models.status_enum import MatchStatus
+from models.live_event import emit_user_event
 from utils import player_only
 
 from . import player_bp
@@ -492,7 +493,6 @@ def _generate_gdpr_export(
             )
 
             # Emit SSE event for real-time notification
-            from routes.sse import emit_user_event
 
             emit_user_event(
                 user_id,

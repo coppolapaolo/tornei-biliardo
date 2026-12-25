@@ -18,6 +18,7 @@ from models.status_enum import GaraStatus
 from models.competition.services import GaraService
 from models.competition.inscription_service import InscriptionService
 from models.competition.state_service import StateService
+from models.live_event import emit_gara_event
 from utils import gara_manager_required
 from utils.local_time import format_local_input, parse_local_datetime
 from utils.route_helpers import handle_service_action
@@ -379,7 +380,6 @@ def ritira_iscritto(gara_id, user_id):
     """
     from models.competition.withdraw_policy_service import WithdrawPolicyService
     from models.user.models import User
-    from routes.sse import emit_gara_event
 
     destinazione = url_for("admin.competition.gara_detail", gara_id=gara_id)
     try:

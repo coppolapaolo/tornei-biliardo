@@ -17,6 +17,7 @@ from flask import jsonify
 from flask_babel import gettext as _
 
 from models.status_enum import MatchStatus
+from models.live_event import emit_gara_event
 
 
 def rifiuto_punteggio_card(match, messaggio_chiusa: Optional[str] = None):
@@ -55,7 +56,6 @@ def annuncia_punteggio(match, autore_id: int, **extra) -> None:
     l'evento e' `match_completed`, e li' la pagina si ricarica comunque: il
     tavolo passa a un'altra partita.
     """
-    from routes.sse import emit_gara_event
 
     if not match.gara_id:
         return

@@ -28,6 +28,7 @@ from .gara_challenge import (
 )
 from ..exceptions import ConflictError, NotFoundError, ValidationError
 from ..transaction.manager import transactional
+from models.live_event import emit_gara_event
 
 logger = logging.getLogger(__name__)
 
@@ -353,8 +354,6 @@ class GaraChallengeService:
                     user_id,
                     exc_info=True,
                 )
-
-        from routes.sse import emit_gara_event
 
         emit_gara_event(
             gara.id,

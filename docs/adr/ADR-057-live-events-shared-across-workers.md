@@ -142,7 +142,8 @@ processi condividono. Ne discendono le altre scelte:
 
 - Modello: `models/live_event.py`. Migration: `migrations/20260902_live_event.py`
   (con `created_at`/`updated_at`, come pretende `BaseModel`).
-- Server: `routes/sse.py` — `emit_event`, `_get_events_since`,
+- Server (nomi e file di allora, vedi l'emendamento in fondo):
+  `routes/sse.py` — `emit_event`, `_get_events_since`,
   `_current_cursor`, `_poll_response`. Il bridge `routes/sse_bridge.py` non
   cambia.
 - Client: `static/js/polling.js` — cursore, `retention`, `onGap`.
@@ -151,3 +152,19 @@ processi condividono. Ne discendono le altre scelte:
   pulizia; protocollo del poll), `tests/new/integration/test_live_event_turno_nuovo.py`
   (`round_started`), `tests/frontend/test_polling_cursore.cjs` (jsdom).
 - Supera ADR-006 per l'archivio; ADR-021 resta valido per il trasporto.
+
+## Emendamento (2026-12-25): l'archivio sta nel dominio
+
+`emit_event`, gli `emit_*_event`, la pulizia e le letture stavano in
+`routes/sse.py`, accanto agli endpoint. Ma a emettere sono soprattutto i
+servizi, e sei moduli di `models/`, più uno di `utils/`, importavano dalle
+route, dentro le funzioni per non chiudere un ciclo.
+
+Ora sono in `models/live_event.py`, accanto alla tabella che scrivono. Le
+letture sono pubbliche: `current_cursor`, `events_since`, `events_after_ts`.
+In `routes/sse.py` restano gli endpoint di poll e chi li può leggere.
+`routes/sse_bridge.py` resta dov'è: traduce gli eventi di dominio in ciò che
+una pagina aperta mostra. Protocollo, tabella e transazioni non cambiano.
+
+`tests/new/unit/test_confini_dei_moduli.py` chiede che `models/` e `utils/`
+non importino mai da `routes/`, nemmeno dentro una funzione.

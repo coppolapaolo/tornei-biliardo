@@ -2,7 +2,7 @@
 
 In produzione la web app gira su tre worker uWSGI, cioè tre **processi** con
 tre memorie separate (server log del 2026-09-02: worker 1 pid 29, worker 2 pid
-32, worker 3 pid 35). L'archivio degli eventi di `routes/sse.py` era un
+32, worker 3 pid 35). L'archivio degli eventi, allora in `routes/sse.py`, era un
 dizionario Python a livello di modulo: un rack segnato sul worker 29 lo vedeva
 solo un poll servito dal worker 29. E siccome il cursore del client avanza a
 ogni poll, anche vuoto, un evento mancato una volta era perso per sempre. In
@@ -38,13 +38,13 @@ from unittest.mock import patch
 
 import pytest
 
-from routes import sse
-from routes.sse import (
+from models import live_event
+from models.live_event import (
     MAX_EVENT_AGE,
     EventScope,
-    _current_cursor,
-    _get_events_since,
+    current_cursor,
     emit_event,
+    events_since,
 )
 
 RADICE = Path(__file__).resolve().parents[3]
@@ -82,9 +82,9 @@ def _archivio_pulito(db_session):
 
     LiveEvent.query.delete()
     db_session.commit()
-    sse._last_sweep = 0.0
+    live_event._last_sweep = 0.0
     yield
-    sse._last_sweep = 0.0
+    live_event._last_sweep = 0.0
 
 
 @pytest.fixture
@@ -110,7 +110,7 @@ def test_un_evento_emesso_da_un_altro_processo_arriva_al_poll(app_su_file_tmp):
     figlio = APP_SU_FILE + textwrap.dedent(f"""
         app = app_su_file({percorso!r})
         with app.app_context():
-            from routes.sse import EventScope, emit_event
+            from models.live_event import EventScope, emit_event
 
             emit_event(EventScope.GARA, 42, "match_updated", {{"match_id": 7}})
         print("emesso")
@@ -127,7 +127,7 @@ def test_un_evento_emesso_da_un_altro_processo_arriva_al_poll(app_su_file_tmp):
     assert "emesso" in esito.stdout
 
     with app.app_context():
-        eventi = _get_events_since(EventScope.GARA, 42, 0)
+        eventi = events_since(EventScope.GARA, 42, 0)
 
     assert [(e["type"], e["data"]) for e in eventi] == [
         ("match_updated", {"match_id": 7})
@@ -182,34 +182,34 @@ def test_il_cursore_e_l_id_e_non_salta_niente():
     emit_event(EventScope.GARA, 42, "match_updated", {"n": 2})
     emit_event(EventScope.GARA, 99, "match_updated", {"n": 3})  # altra gara
 
-    primi = _get_events_since(EventScope.GARA, 42, 0)
+    primi = events_since(EventScope.GARA, 42, 0)
     assert [e["data"]["n"] for e in primi] == [1, 2]
 
     emit_event(EventScope.GARA, 42, "match_completed", {"n": 4})
-    dopo = _get_events_since(EventScope.GARA, 42, primi[-1]["id"])
+    dopo = events_since(EventScope.GARA, 42, primi[-1]["id"])
     assert [e["data"]["n"] for e in dopo] == [4]
     assert dopo[0]["id"] > primi[-1]["id"]
 
 
 def test_il_cursore_iniziale_e_l_ultimo_id_scritto():
-    assert _current_cursor() == 0
+    assert current_cursor() == 0
     emit_event(EventScope.USER, 1, "xp_gained", {"xp": 10})
     emit_event(EventScope.USER, 2, "xp_gained", {"xp": 20})
-    assert _current_cursor() == _get_events_since(EventScope.USER, 2, 0)[0]["id"]
+    assert current_cursor() == events_since(EventScope.USER, 2, 0)[0]["id"]
 
 
 def test_gli_id_non_si_riusano_dopo_la_pulizia():
     """Rowid semplice: cancellata la riga più alta, la prossima ne prende il
     numero, e il client col cursore fermo lì non vede più nulla."""
-    with patch("routes.sse.time.time", return_value=1000.0):
+    with patch("models.live_event.time.time", return_value=1000.0):
         emit_event(EventScope.GARA, 42, "match_updated", {"n": 1})
-    primo = _get_events_since(EventScope.GARA, 42, 0)[0]["id"]
+    primo = events_since(EventScope.GARA, 42, 0)[0]["id"]
 
-    sse._last_sweep = 0.0
-    with patch("routes.sse.time.time", return_value=1000.0 + MAX_EVENT_AGE + 1):
+    live_event._last_sweep = 0.0
+    with patch("models.live_event.time.time", return_value=1000.0 + MAX_EVENT_AGE + 1):
         emit_event(EventScope.GARA, 42, "match_updated", {"n": 2})
 
-    eventi = _get_events_since(EventScope.GARA, 42, primo)
+    eventi = events_since(EventScope.GARA, 42, primo)
     assert [e["data"]["n"] for e in eventi] == [2]
     assert eventi[0]["id"] > primo
 
@@ -222,12 +222,12 @@ def test_gli_id_non_si_riusano_dopo_la_pulizia():
 def test_gli_eventi_piu_vecchi_di_un_minuto_spariscono():
     from models.live_event import LiveEvent
 
-    with patch("routes.sse.time.time", return_value=1000.0):
+    with patch("models.live_event.time.time", return_value=1000.0):
         emit_event(EventScope.GARA, 42, "match_completed", {"n": 1})
         emit_event(EventScope.USER, 7, "xp_gained", {"n": 2})
 
-    sse._last_sweep = 0.0
-    with patch("routes.sse.time.time", return_value=1000.0 + MAX_EVENT_AGE + 1):
+    live_event._last_sweep = 0.0
+    with patch("models.live_event.time.time", return_value=1000.0 + MAX_EVENT_AGE + 1):
         emit_event(EventScope.TRIO, 3, "rack_added", {"n": 3})
 
     assert [(r.scope, r.scope_id) for r in LiveEvent.query.order_by(LiveEvent.id)] == [
@@ -239,17 +239,20 @@ def test_la_pulizia_non_gira_a_ogni_emit():
     """È ammortizzata: una DELETE per ogni SWEEP_INTERVAL, non per ogni rack."""
     from models.live_event import LiveEvent
 
-    with patch("routes.sse.time.time", return_value=1000.0):
+    with patch("models.live_event.time.time", return_value=1000.0):
         emit_event(EventScope.GARA, 42, "match_completed", {"n": 1})
 
     # Prima pulizia: la riga è ancora fresca.
-    sse._last_sweep = 0.0
-    with patch("routes.sse.time.time", return_value=1001.0):
+    live_event._last_sweep = 0.0
+    with patch("models.live_event.time.time", return_value=1001.0):
         emit_event(EventScope.GARA, 42, "match_completed", {"n": 2})
 
     # Un minuto e un secondo dopo, ma dentro l'intervallo di pulizia:
     # la vecchia resta, la DELETE non è partita.
-    with patch("routes.sse.time.time", return_value=1001.0 + sse.SWEEP_INTERVAL - 1):
+    with patch(
+        "models.live_event.time.time",
+        return_value=1001.0 + live_event.SWEEP_INTERVAL - 1,
+    ):
         emit_event(EventScope.GARA, 42, "match_completed", {"n": 3})
     assert LiveEvent.query.count() == 3
 
@@ -286,7 +289,7 @@ def test_il_primo_poll_senza_cursore_non_consegna_il_passato(client_loggato):
 
     primo = client.get("/sse/poll/gara/42").get_json()
     assert primo["events"] == []
-    assert primo["cursor"] == _current_cursor()
+    assert primo["cursor"] == current_cursor()
     assert primo["retention"] == MAX_EVENT_AGE
 
     emit_event(EventScope.GARA, 42, "match_updated", {"n": "nuovo"})
@@ -306,7 +309,7 @@ def test_una_pagina_col_vecchio_client_riceve_ancora_gli_eventi(client_loggato):
     dalla risposta: nella finestra del deploy deve continuare a funzionare col
     criterio di prima, altrimenti resta muta finché qualcuno non ricarica."""
     client, _ = client_loggato
-    with patch("routes.sse.time.time", return_value=1000.0):
+    with patch("models.live_event.time.time", return_value=1000.0):
         emit_event(EventScope.GARA, 42, "match_updated", {"n": 1})
 
     prima = client.get("/sse/poll/gara/42?since=999.5").get_json()
@@ -322,7 +325,7 @@ def test_un_cursore_non_numerico_vale_come_primo_poll(client_loggato):
     emit_event(EventScope.GARA, 42, "match_updated", {"n": 1})
     risposta = client.get("/sse/poll/gara/42?since=boh").get_json()
     assert risposta["events"] == []
-    assert risposta["cursor"] == _current_cursor()
+    assert risposta["cursor"] == current_cursor()
 
 
 def test_il_poll_utente_resta_solo_del_proprietario(client_loggato):

@@ -28,6 +28,7 @@ from datetime import datetime, timedelta
 from typing import Any, Optional
 
 from models.status_enum import MatchStatus
+from models.live_event import emit_gara_event, emit_match_event
 
 
 def forma_esclusa(match: Any) -> bool:
@@ -212,7 +213,6 @@ def evento_live(match: Any, autore_id: Optional[int] = None) -> None:
     Dentro la transazione del servizio: l'evento si salva col fatto, o non si
     salva affatto.
     """
-    from routes.sse import emit_gara_event, emit_match_event
 
     dati = {
         "match_id": match.id,

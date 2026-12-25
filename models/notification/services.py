@@ -20,6 +20,7 @@ from .models import (
     NotificationPriority,
     NotificationStatus,
 )
+from models.live_event import emit_user_event
 
 
 def _annuncia_non_letti(user_id: int, unread_count: int) -> None:
@@ -33,7 +34,6 @@ def _annuncia_non_letti(user_id: int, unread_count: int) -> None:
     non serve più — e non sarebbe nemmeno possibile: dentro `after_commit`
     SQLAlchemy non ammette altre query.
     """
-    from routes.sse import emit_user_event
 
     emit_user_event(user_id, "notification", {"unread_count": unread_count})
 

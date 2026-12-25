@@ -553,7 +553,7 @@ class TestNotificationService:
         assert "Test Competition" in result.title
         assert result.notification_type == NotificationType.TOURNAMENT_REGISTRATION
 
-    @patch("routes.sse.emit_user_event")
+    @patch("models.notification.services.emit_user_event")
     def test_create_notification_emits_sse_event(self, mock_emit, db_session):
         """Test that creating a notification emits an SSE event for badge update."""
         unique_id = str(uuid.uuid4())[:8]
@@ -585,7 +585,7 @@ class TestNotificationService:
         assert "unread_count" in call_args[0][2]  # data dict
         assert call_args[0][2]["unread_count"] >= 1  # At least 1 unread
 
-    @patch("routes.sse.emit_user_event")
+    @patch("models.notification.services.emit_user_event")
     def test_create_notification_sse_event_includes_correct_count(
         self, mock_emit, db_session
     ):

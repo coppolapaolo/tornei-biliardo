@@ -5,7 +5,8 @@ This module subscribes to EventBus domain events and routes them to the
 appropriate SSE scopes (gara, user, trio).
 
 Architecture:
-    Domain Events (EventBus) → SSE Bridge (this module) → SSE Store (sse.py)
+    Domain Events (EventBus) → SSE Bridge (this module) → live_event store
+        (models/live_event.py)
 
 Usage:
     Import this module in app.py to register handlers:
@@ -36,8 +37,7 @@ from models.gamification.events import (
     LevelUpEvent,
     AchievementUnlockedEvent,
 )
-
-from .sse import emit_gara_event, emit_user_event
+from models.live_event import emit_gara_event, emit_user_event
 
 logger = logging.getLogger(__name__)
 
