@@ -3,8 +3,8 @@
 Cosa difendono questi test:
 
 * il preset di campionato contiene **solo la configurazione** — nome e sede
-  restano fuori — e la whitelist è derivata dai campi del modulo del
-  campionato (`CampionatoFormParser.CAMPI_DEL_MODULO`), in un posto solo;
+  restano fuori — e la whitelist è ciò che il modulo del campionato legge,
+  ricavata dal registro delle impostazioni (ADR-094);
 * modulo del campionato → preset → modulo è un'andata e ritorno **senza
   perdite**, catene e punti per posizione compresi;
 * condividere crea **una copia per destinatario**, indipendente
@@ -126,20 +126,28 @@ class TestLaWhitelistDelCampionato:
         ):
             assert campo in ammessi
 
-    def test_e_derivata_dai_campi_del_modulo_del_campionato(self):
-        attesi = tuple(
-            c
-            for c in CampionatoFormParser.CAMPI_DEL_MODULO
-            if c not in formato.ESCLUSI_DAL_CAMPIONATO
-        )
-        assert formato.campi_ammessi(CAMPIONATO) == attesi
-
-    def test_i_campi_del_modulo_sono_quelli_che_il_parser_legge(self, app):
-        """La lista e il parser non possono divergere: un campo nuovo del
-        modulo del campionato, letto dal parser, deve stare nella lista."""
+    def test_sono_i_campi_che_il_parser_legge(self, app):
+        """La whitelist e il parser non possono divergere: un campo nuovo del
+        modulo del campionato, letto dal parser, deve stare nel preset."""
         with app.test_request_context():
             letti = set(_parse(LUNEDI))
-        assert letti | {"name"} == set(CampionatoFormParser.CAMPI_DEL_MODULO)
+        ammessi = formato.campi_ammessi(CAMPIONATO)
+        assert len(ammessi) == len(set(ammessi))
+        assert set(ammessi) == letti - formato.ESCLUSI_DAL_CAMPIONATO
+
+    def test_chi_apre_una_sezione_viene_prima_di_chi_ci_sta_dentro(self):
+        posto = {c: n for n, c in enumerate(formato.campi_ammessi(CAMPIONATO))}
+        for apre, dentro in (
+            ("campionato_type", "default_classification_system"),
+            ("default_classification_system", "position_points"),
+            ("default_classification_system", "catena_generale"),
+            ("default_gara_classification_system", "default_points_win"),
+            ("default_gara_classification_system", "default_catena_turno"),
+            ("campionato_type", "default_max_groups"),
+            ("default_max_groups", "default_final_phase_mode"),
+            ("default_final_phase_mode", "default_final_distance"),
+        ):
+            assert posto[apre] < posto[dentro], (apre, dentro)
 
     def test_il_payload_contiene_solo_i_campi_ammessi(self, app):
         with app.test_request_context():

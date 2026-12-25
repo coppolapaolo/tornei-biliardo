@@ -62,6 +62,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Le proposte di sfida aperte avvisano anche chi in quella sala ha già
+  giocato.** Se la sala era fra quelle registrate, l'avviso arrivava solo a chi
+  vi aveva dichiarato la propria disponibilità; gli altri trovavano la proposta
+  nella pagina delle sfide, senza saperlo. Ora arriva a entrambi, una volta
+  sola. Conta chi vi ha finito una sfida individuale, non chi l'ha annullata
+  (emendamento ad ADR-033).
 - **Badge, obiettivi e funzioni da sbloccare contano le partite dello
   storico.** Ognuno le contava a modo suo: per sbloccare una funzione valeva
   la X ma non una partita confermata dai due giocatori, e la serie di vittorie

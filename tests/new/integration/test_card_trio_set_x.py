@@ -27,7 +27,7 @@ from models.base import utc_now
 from models.match.models import TrioMatch
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
-from routes.sse import EventScope, _get_events_since
+from models.live_event import EventScope, events_since
 
 pytestmark = pytest.mark.integration
 
@@ -87,7 +87,7 @@ def _blocca_il_turno_1(db_session, gara, giocatori):
 
 
 def _eventi(gara_id):
-    return _get_events_since(EventScope.GARA, gara_id, 0)
+    return events_since(EventScope.GARA, gara_id, 0)
 
 
 def _card(html, match_id):

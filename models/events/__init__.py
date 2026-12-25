@@ -8,41 +8,31 @@ Usage:
     from models.events import EventBus, DomainEvent
 
     # Publish an event
-    EventBus.publish(UserRegisteredEvent(user_id=123))
+    EventBus.publish(MatchReopenedEvent(match_id=123))
 
     # Subscribe to events
-    @EventBus.subscribe(UserRegisteredEvent)
-    def handle_user_registered(event):
+    @EventBus.subscribe(MatchReopenedEvent)
+    def handle_match_reopened(event):
         # Handle the event
         pass
 """
 
 from .base import DomainEvent, EventBus
 from .user_events import (
-    UserRegisteredEvent,
     DirectorRequestCreatedEvent,
     DirectorRequestProcessedEvent,
     VenueManagerRequestCreatedEvent,
     VenueManagerRequestProcessedEvent,
 )
 from .match_events import (
-    MatchProposalCreatedEvent,
-    MatchAcceptedEvent,
     MatchCompletedEvent,
     MatchReopenedEvent,
-    IndividualMatchCreatedEvent,
     IndividualMatchCompletedEvent,
 )
 from .competition_events import (
     CompetitionCreatedEvent,
-    CompetitionRegistrationOpenedEvent,
-    CompetitionStartedEvent,
     CompetitionCompletedEvent,
     InscriptionCreatedEvent,
-)
-from .availability_events import (
-    PlayerAvailabilityCreatedEvent,
-    AvailabilityNotificationEvent,
 )
 
 # Import notification handlers to auto-register them
@@ -53,25 +43,16 @@ __all__ = [
     "DomainEvent",
     "EventBus",
     # User domain events
-    "UserRegisteredEvent",
     "DirectorRequestCreatedEvent",
     "DirectorRequestProcessedEvent",
     "VenueManagerRequestCreatedEvent",
     "VenueManagerRequestProcessedEvent",
     # Match domain events
-    "MatchProposalCreatedEvent",
-    "MatchAcceptedEvent",
     "MatchCompletedEvent",
     "MatchReopenedEvent",
-    "IndividualMatchCreatedEvent",
     "IndividualMatchCompletedEvent",
     # Competition domain events
     "CompetitionCreatedEvent",
-    "CompetitionRegistrationOpenedEvent",
-    "CompetitionStartedEvent",
     "CompetitionCompletedEvent",
     "InscriptionCreatedEvent",
-    # Availability domain events
-    "PlayerAvailabilityCreatedEvent",
-    "AvailabilityNotificationEvent",
 ]

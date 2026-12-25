@@ -1444,9 +1444,9 @@ class TestIlRefertoSiVedeCambiare:
 
     @staticmethod
     def _eventi(match_id: int):
-        from routes.sse import EventScope, _get_events_since
+        from models.live_event import EventScope, events_since
 
-        return _get_events_since(EventScope.INDIVIDUAL_MATCH, match_id, 0)
+        return events_since(EventScope.INDIVIDUAL_MATCH, match_id, 0)
 
     def test_ogni_tocco_si_annuncia(self, app, players):
         with app.app_context():

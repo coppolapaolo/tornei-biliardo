@@ -34,6 +34,7 @@ from models.base import db
 from models.exceptions import DomainError, http_status_for_exception
 from models.tpa.services import FEATURE_CODE, TpaRefertoService
 from models.user.permissions import RoleRequirement
+from models.live_event import emit_individual_match_event
 from utils.permissions import feature_required
 
 from . import individual_match_bp
@@ -99,7 +100,6 @@ def _announce(match_id: int, referto, score_before=None) -> None:
     ``score_before`` a ``None`` significa "questo gesto il punteggio non lo
     tocca" — la chiusura del referto — e allora il secondo evento non parte.
     """
-    from routes.sse import emit_individual_match_event
 
     emit_individual_match_event(
         match_id,

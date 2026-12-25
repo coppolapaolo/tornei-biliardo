@@ -20,6 +20,7 @@ from models.individual_match.services import IndividualMatchService
 from models.match.break_rules import DEFAULT_BREAK_RULE, DEFAULT_START_RULE
 from models.status_enum import Discipline, MatchStatus
 from models.user.permissions import RoleRequirement
+from models.live_event import emit_individual_match_event
 from utils.local_time import parse_local_datetime
 from utils.safe_redirect import safe_next_url
 from utils.status_ui import match_scoring_state
@@ -122,7 +123,6 @@ def start_match(match_id):
         IndividualMatchService.start_match(match_id, current_user.id)
 
         # Emit SSE event for real-time sync
-        from routes.sse import emit_individual_match_event
 
         emit_individual_match_event(
             match_id, "match_started", {"started_by": current_user.id}
@@ -184,8 +184,6 @@ def start_next_set(match_id):
     try:
         nuovo_set = IndividualMatchService.start_next_set(match_id, current_user.id)
 
-        from routes.sse import emit_individual_match_event
-
         emit_individual_match_event(
             match_id,
             "set_started",
@@ -224,7 +222,6 @@ def add_rack(match_id):
         )
 
         # Emit SSE event for real-time sync
-        from routes.sse import emit_individual_match_event
         from models.base import db
 
         match = db.session.get(IndividualMatch, match_id)
@@ -369,7 +366,6 @@ def remove_rack(match_id):
         )
 
         # Emit SSE event for real-time sync
-        from routes.sse import emit_individual_match_event
         from models.base import db
 
         match = db.session.get(IndividualMatch, match_id)
@@ -420,7 +416,6 @@ def confirm_result(match_id):
 
         # Emit SSE event for real-time sync
         from models.status_enum import MatchStatus
-        from routes.sse import emit_individual_match_event
 
         # La conferma bilaterale porta il match a VALIDATED (flusso nuovo) o a
         # COMPLETED (legacy): entrambi sono lo stato "concluso". Prima si
@@ -505,7 +500,6 @@ def reject_result(match_id):
         )
 
         # Emit SSE event for real-time sync
-        from routes.sse import emit_individual_match_event
 
         emit_individual_match_event(
             match_id,
@@ -850,7 +844,6 @@ def forfeit_match(match_id):
         )
 
         # Emit SSE event for real-time sync
-        from routes.sse import emit_individual_match_event
 
         emit_individual_match_event(
             match_id,

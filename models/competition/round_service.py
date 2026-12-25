@@ -18,6 +18,7 @@ from flask_babel import gettext as _
 from models.base import db, transactional
 from models.matchmaking.configuration import MatchmakingStrategy
 from .models import Gara
+from models.live_event import emit_gara_event
 from .round_creation import RoundCreationService
 from .round_cancellation import RoundCancellationService
 
@@ -267,7 +268,6 @@ class RoundService:
         # L'evento viaggia con questa transazione (ADR-057). Con la strategia
         # casuale i turni nascono tutti insieme, ma per chi guarda è un
         # avvio solo.
-        from routes.sse import emit_gara_event
 
         emit_gara_event(
             gara_id, "round_started", {"gara_id": gara_id, "round_number": 1}

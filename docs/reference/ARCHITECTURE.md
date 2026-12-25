@@ -151,7 +151,6 @@ DomainEvent.emit()
 - `competition_events.py` — 37 simboli (gara, turno, iscrizione)
 - `match_events.py` — 21 simboli (match, rack, risultato)
 - `user_events.py` — 24 simboli (registrazione, login, profilo)
-- `availability_events.py` — 13 simboli (disponibilità giocatori)
 - `gamification/events.py` — 33 simboli (XP, level up, achievement)
 
 ### 6. Soft Delete (User)

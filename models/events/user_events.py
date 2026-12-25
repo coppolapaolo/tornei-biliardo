@@ -14,31 +14,6 @@ from .base import DomainEvent
 
 
 @dataclass
-class UserRegisteredEvent(DomainEvent):
-    """Event published when a new user registers on the platform."""
-
-    user_id: int
-    username: str
-    email: str
-    role: str = "player"
-
-    def __post_init__(self):
-        super().__post_init__()
-        self.domain = "user"
-
-    def get_event_type(self) -> str:
-        return "user.registered"
-
-    def _get_event_data(self) -> Dict[str, Any]:
-        return {
-            "user_id": self.user_id,
-            "username": self.username,
-            "email": self.email,
-            "role": self.role,
-        }
-
-
-@dataclass
 class DirectorRequestCreatedEvent(DomainEvent):
     """Event published when a player requests director promotion."""
 

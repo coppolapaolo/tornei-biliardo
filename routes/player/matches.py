@@ -9,6 +9,7 @@ from models import db, Match
 from models.match.services import MatchService
 from models.competition.trio_service import TrioMatchService
 from models.exceptions import http_status_for_exception
+from models.live_event import emit_gara_event, emit_match_event
 from utils import match_player_required, trio_player_required
 from utils.route_helpers import safe_json_error
 
@@ -185,7 +186,6 @@ def add_rack_simplified(match_id):
         match = db.session.get(Match, match_id)
 
         # Emit event AFTER transaction committed (for real-time updates)
-        from routes.sse import emit_match_event, emit_gara_event
 
         emit_match_event(
             match_id,
@@ -247,7 +247,6 @@ def remove_rack_simplified(match_id):
         match = db.session.get(Match, match_id)
 
         # Emit event AFTER transaction committed (for real-time updates)
-        from routes.sse import emit_match_event, emit_gara_event
 
         emit_match_event(
             match_id,
@@ -388,7 +387,6 @@ def confirm_match_result(match_id):
         )
 
         # Emit event AFTER transaction committed (for real-time updates)
-        from routes.sse import emit_match_event, emit_gara_event
 
         emit_match_event(
             match_id,
@@ -444,7 +442,6 @@ def reject_match_result(match_id):
         )
 
         # Emit event AFTER transaction committed (for real-time updates)
-        from routes.sse import emit_match_event, emit_gara_event
 
         emit_match_event(
             match_id,
@@ -495,7 +492,6 @@ def forfeit_match(match_id):
         match = MatchService.forfeit_match(match_id=match_id, user_id=current_user.id)
 
         # Emit event AFTER transaction committed (for real-time updates)
-        from routes.sse import emit_match_event, emit_gara_event
 
         emit_match_event(
             match_id,

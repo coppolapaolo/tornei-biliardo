@@ -411,12 +411,12 @@ emit_match_event(match_id, "rack_added", data)    ─► MATCH scope
 emit_gara_event(gara_id, "match_updated", data)   ─► GARA scope
     │
     ▼
-Event Store (_events dict in routes/sse.py)
+Tabella live_event (models/live_event.py)
     │
     ▼
 Browser polling ogni 3 secondi
-    GET /sse/poll/gara/<id>?since=<timestamp>
-    GET /sse/poll/match/<id>?since=<timestamp>
+    GET /sse/poll/gara/<id>?since=<cursore>
+    GET /sse/poll/match/<id>?since=<cursore>
     │
     ▼
 Se evento in reloadOn → location.reload()
@@ -546,7 +546,8 @@ reloadOn: [
 | `models/match/scoring_service.py` | ScoringService per rack |
 | `models/match/base_match.py` | BaseMatchMixin con confirm_result() |
 | `models/match/score.py` | RackScore.is_complete() |
-| `routes/sse.py` | Event store e polling endpoints |
+| `models/live_event.py` | Eventi live: scrittura e rilettura |
+| `routes/sse.py` | Endpoint di polling |
 
 ### Frontend
 

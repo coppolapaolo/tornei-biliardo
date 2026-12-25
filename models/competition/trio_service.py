@@ -14,6 +14,7 @@ from flask_babel import gettext as _
 
 from models.base import db
 from models.transaction.manager import transactional
+from models.live_event import emit_gara_event, emit_trio_event
 
 
 class TrioMatchService:
@@ -104,7 +105,6 @@ class TrioMatchService:
         }
 
         # Emit SSE event for real-time updates
-        from routes.sse import emit_trio_event, emit_gara_event
 
         emit_trio_event(trio_id, "rack_added", result)
 
@@ -206,7 +206,6 @@ class TrioMatchService:
         }
 
         # Emit SSE event for real-time updates
-        from routes.sse import emit_trio_event, emit_gara_event
 
         emit_trio_event(trio_id, "rack_removed", result)
 
@@ -244,7 +243,6 @@ class TrioMatchService:
         result = trio.confirm_result_by_admin()
 
         # Emit SSE for real-time updates
-        from routes.sse import emit_trio_event, emit_gara_event
 
         emit_trio_event(
             trio_id,
@@ -295,7 +293,6 @@ class TrioMatchService:
         result = trio.confirm_result_by_player(user_id)
 
         # Emit SSE for real-time updates
-        from routes.sse import emit_trio_event, emit_gara_event
 
         emit_trio_event(
             trio_id,
@@ -387,7 +384,6 @@ class TrioMatchService:
         }
 
         # Emit SSE event for real-time updates
-        from routes.sse import emit_trio_event
 
         emit_trio_event(trio_id, "forfeit", result)
 

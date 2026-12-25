@@ -24,7 +24,7 @@ from utils import (
 from models.match.services import RackService
 from models.status_enum import MatchStatus
 from models.kpi import track_match_played
-from routes.sse import emit_gara_event
+from models.live_event import emit_gara_event, emit_match_event
 from utils.route_helpers import handle_service_action, safe_json_error
 from utils.safe_redirect import safe_next_url
 
@@ -237,8 +237,6 @@ def interrompi_partita(match_id):
     except Exception as e:
         return safe_json_error(e, "admin match stop on time")
 
-    from routes.sse import emit_match_event
-
     dati = {
         "match_id": match_id,
         "winner_id": result["winner_id"],
@@ -276,7 +274,6 @@ def ritiro_partita(match_id):
     (`/admin/gara/trio/<id>/forfeit`).
     """
     from models.competition.withdraw_policy_service import WithdrawPolicyService
-    from routes.sse import emit_match_event
     from utils.card_partita import rifiuto_del_dominio, rifiuto_punteggio_card
 
     match = db.session.get(Match, match_id)

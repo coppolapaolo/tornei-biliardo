@@ -16,6 +16,7 @@ from models.match.distance import Distance
 from models.matchmaking.fase_finale import la_finale_del_turno
 from models.status_enum import GaraStatus
 from .models import Gara
+from models.live_event import emit_gara_event
 
 
 def resolve_round_overrides(gara: Gara, round_number: int) -> dict:
@@ -458,7 +459,6 @@ class RoundCreationService:
 
         # Chi ha la pagina della gara aperta deve vedere il turno comparire:
         # l'evento viaggia con questa transazione (ADR-057).
-        from routes.sse import emit_gara_event
 
         emit_gara_event(
             gara_id, "round_started", {"gara_id": gara_id, "round_number": round_number}

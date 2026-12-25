@@ -77,47 +77,6 @@ def parse_position_points(form: MultiDict) -> Optional[str]:
 class CampionatoFormParser:
     """Extract and normalise the shared 'default gare settings' form block."""
 
-    #: Le colonne del campionato che i suoi moduli scrivono (wizard e
-    #: modifica), nell'ordine in cui il modulo le presenta: prima tipo e
-    #: sistema, poi i valori proposti alle gare. È la base della whitelist dei
-    #: preset di campionato (`models.preset.payload`), accanto a quella della
-    #: gara: un campo nuovo letto da `parse_configurazione` va aggiunto qui, e
-    #: il presidio `test_preset_campionato_e_condivisione` lo pretende.
-    CAMPI_DEL_MODULO = (
-        "name",
-        "campionato_type",
-        "planned_gare_count",
-        "challenge_mode",
-        "default_classification_system",
-        "default_gara_classification_system",
-        "default_venue_id",
-        "default_entry_fee",
-        "default_rounds_count",
-        "default_odd_policy",
-        "default_first_round_policy",
-        "default_anti_rematch",
-        "default_start_rule",
-        "default_break_rule",
-        "has_handicap",
-        "default_time_limit_minutes",
-        "position_points",
-        "default_points_win",
-        "default_points_draw",
-        "default_points_loss",
-        "default_max_groups",
-        "default_group_seeding",
-        "default_final_phase_mode",
-        "default_qualifiers_per_group",
-        "default_third_place_match",
-        "default_final_phase_time_limit_minutes",
-        "default_final_phase_distance",
-        "default_final_time_limit_minutes",
-        "default_final_distance",
-        "default_catena_turno",
-        "default_catena_gara",
-        "catena_generale",
-    )
-
     @staticmethod
     def parse_configurazione(form: MultiDict, tipo_di_ripiego: str) -> Dict[str, Any]:
         """Tutto ciò che il modulo di modifica del campionato configura.

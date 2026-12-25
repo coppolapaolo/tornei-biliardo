@@ -5,7 +5,8 @@ This module subscribes to EventBus domain events and routes them to the
 appropriate SSE scopes (gara, user, trio).
 
 Architecture:
-    Domain Events (EventBus) → SSE Bridge (this module) → SSE Store (sse.py)
+    Domain Events (EventBus) → SSE Bridge (this module) → live_event store
+        (models/live_event.py)
 
 Usage:
     Import this module in app.py to register handlers:
@@ -14,7 +15,6 @@ Usage:
 Events Routed:
     - MatchCompletedEvent → gara scope (match_completed), user scope
         (my_match_completed)
-    - CompetitionStartedEvent → gara scope (round_started)
     - CompetitionCompletedEvent → gara scope (gara_completed)
     - InscriptionCreatedEvent → gara scope (inscription_added)
     - XPGainedEvent → user scope (xp_gained)
@@ -27,7 +27,6 @@ import logging
 from models.events.base import EventBus
 from models.events.match_events import MatchCompletedEvent
 from models.events.competition_events import (
-    CompetitionStartedEvent,
     CompetitionCompletedEvent,
     InscriptionCreatedEvent,
 )
@@ -36,8 +35,7 @@ from models.gamification.events import (
     LevelUpEvent,
     AchievementUnlockedEvent,
 )
-
-from .sse import emit_gara_event, emit_user_event
+from models.live_event import emit_gara_event, emit_user_event
 
 logger = logging.getLogger(__name__)
 
@@ -89,25 +87,6 @@ def on_match_completed(event: MatchCompletedEvent) -> None:
 # ═══════════════════════════════════════════════════════════════════════════
 # Competition Events → Gara SSE
 # ═══════════════════════════════════════════════════════════════════════════
-
-
-@EventBus.subscribe(CompetitionStartedEvent)
-def on_competition_started(event: CompetitionStartedEvent) -> None:
-    """Route competition started event to SSE.
-
-    This is emitted when the first round is created.
-    """
-    logger.debug(f"SSE Bridge: CompetitionStartedEvent gara_id={event.gara_id}")
-
-    emit_gara_event(
-        event.gara_id,
-        "round_started",
-        {
-            "gara_id": event.gara_id,
-            "round_number": event.round_number,
-            "participant_count": event.participant_count,
-        },
-    )
 
 
 @EventBus.subscribe(CompetitionCompletedEvent)
@@ -200,23 +179,3 @@ def on_achievement_unlocked(event: AchievementUnlockedEvent) -> None:
             "xp_awarded": event.xp_awarded,
         },
     )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Helper Functions
-# ═══════════════════════════════════════════════════════════════════════════
-
-
-def get_registered_handlers() -> dict:
-    """Get list of registered SSE bridge handlers for debugging."""
-    return {
-        "match_completed": (
-            "MatchCompletedEvent → gara:match_completed, user:my_match_completed"
-        ),
-        "competition_started": "CompetitionStartedEvent → gara:round_started",
-        "competition_completed": "CompetitionCompletedEvent → gara:gara_completed",
-        "inscription_created": "InscriptionCreatedEvent → gara:inscription_added",
-        "xp_gained": "XPGainedEvent → user:xp_gained",
-        "level_up": "LevelUpEvent → user:level_up",
-        "achievement_unlocked": "AchievementUnlockedEvent → user:achievement",
-    }
