@@ -51,8 +51,9 @@ blocks:
   - type: text
     text: >-
       Dalla sezione **Sfide**, alla voce disponibilità, indichi in quali sale
-      giochi di solito e in che giorni e orari. È del tutto facoltativo e si
-      toglie in qualsiasi momento.
+      giochi di solito e in che giorni e orari. Quando qualcuno propone una
+      sfida aperta in una di quelle sale, ricevi un avviso. È del tutto
+      facoltativo e si toglie in qualsiasi momento.
 
   - type: note
     tone: info

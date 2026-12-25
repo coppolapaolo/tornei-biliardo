@@ -249,7 +249,7 @@ Vedi `docs/adr/ADR-051-quick-start-moves-the-acceptance-to-the-end.md`.
 | Event | Type | Recipients |
 |-------|------|------------|
 | Proposal expired | MATCH_DECLINED | Proposer |
-| Open proposal created | MATCH_PROPOSAL | Eligible players in location |
+| Open proposal created | MATCH_PROPOSAL | Chi vi ha finito una sfida e chi vi è disponibile (`AvailabilityService.get_open_proposal_recipients`, ADR-033) |
 | Match imminente (2-3 ore prima) | MATCH_REMINDER | Both players |
 | Direct invitation | MATCH_PROPOSAL | Invited player |
 | Proposal accepted | MATCH_ACCEPTED | Proposer |

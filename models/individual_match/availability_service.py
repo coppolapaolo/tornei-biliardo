@@ -20,7 +20,7 @@ from models.base import db, transactional, utc_now
 from models.exceptions import ValidationError
 from models.individual_match.models import MatchProposal
 from models.location.models import BilliardHall, UserLocationAvailability
-from models.status_enum import Discipline
+from models.status_enum import Discipline, MatchStatus
 from models.user.models import User
 from models.notification.factory import NotificationFactory
 from models.notification.models import NotificationType, NotificationPriority
@@ -224,20 +224,55 @@ class AvailabilityService:
         return city_centroid(rows)
 
     @staticmethod
-    def get_players_who_played_at_location(
-        location: str, exclude_user_id: Optional[int] = None
+    def get_open_proposal_recipients(
+        proposer_id: int, location: Optional[str], billiard_hall_id: Optional[int]
     ) -> List[int]:
-        """Return ids of users who have played an individual match at a location.
+        """Chi avvisare di una proposta aperta, ciascuno una volta sola.
 
-        Used to pick eligible recipients for open proposals / availability
-        notifications when the proposal carries a free-text ``location`` rather
-        than a venue FK (ADR-033: there is no more location-based availability).
+        SPECIFICHE.md, «Proposta aperta di match individuale»: chi ha già
+        giocato in quel luogo e chi vi si è reso disponibile.
+        """
+        recipients = set(
+            AvailabilityService.get_players_who_played_at_location(
+                location, billiard_hall_id, exclude_user_id=proposer_id
+            )
+        )
+        if billiard_hall_id:
+            recipients.update(
+                player["user_id"]
+                for player in AvailabilityService.get_available_players_at_venue(
+                    billiard_hall_id, exclude_user_id=proposer_id
+                )
+            )
+        return sorted(recipients)
+
+    @staticmethod
+    def get_players_who_played_at_location(
+        location: Optional[str],
+        billiard_hall_id: Optional[int] = None,
+        exclude_user_id: Optional[int] = None,
+    ) -> List[int]:
+        """Return ids of users who have finished an individual match at a place.
+
+        The place is a registered venue, a free-text name, or both: matches
+        older than ``billiard_hall_id`` carry only the venue's name.
         """
         from models.individual_match.models import IndividualMatch
 
+        same_place = []
+        if billiard_hall_id:
+            same_place.append(IndividualMatch.billiard_hall_id == billiard_hall_id)
+        if location:
+            same_place.append(IndividualMatch.location == location)
+        if not same_place:
+            return []
+
         rows = (
             db.session.query(IndividualMatch.player1_id, IndividualMatch.player2_id)
-            .filter(IndividualMatch.location == location)
+            .filter(
+                db.or_(*same_place),
+                IndividualMatch.status.in_(MatchStatus.finished_values()),
+            )
             .all()
         )
 

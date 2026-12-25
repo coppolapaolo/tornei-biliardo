@@ -62,6 +62,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Le proposte di sfida aperte avvisano anche chi in quella sala ha già
+  giocato.** Se la sala era fra quelle registrate, l'avviso arrivava solo a chi
+  vi aveva dichiarato la propria disponibilità; gli altri trovavano la proposta
+  nella pagina delle sfide, senza saperlo. Ora arriva a entrambi, una volta
+  sola. Conta chi vi ha finito una sfida individuale, non chi l'ha annullata
+  (emendamento ad ADR-033).
 - **Lo storico e i due export contano le stesse partite.** Nello storico i
   triangoli erano sbagliati per le partite a set, che contavano i set, e per
   quelle a tre, che contavano zero triangoli persi. Fra i filtri mancavano gli
