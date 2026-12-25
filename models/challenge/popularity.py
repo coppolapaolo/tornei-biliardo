@@ -6,8 +6,8 @@ gli esercizi di una pagina in un colpo: tre query qualunque sia la lunghezza del
 catalogo, non tre per card.
 
 **Chi ha provato.** Chi ha almeno una prova *completata* dell'esercizio, dal
-catalogo (``ChallengeAttempt``) o in gara (``GaraChallengeAttempt``): le stesse
-due fonti dello storico d'allenamento (``TrainingHistoryService``). È anche la
+catalogo (``ChallengeAttempt``) o in gara (gli usi con ``e_allenamento``): le
+stesse fonti dello storico d'allenamento (``TrainingHistoryService``). È anche la
 regola di chi può votare (D6), e sta qui una volta sola perché le due cose non
 possano divergere: un contatore che dice «14 giocatori» e un voto rifiutato a uno
 di quei quattordici sarebbe un difetto che nessun test di un solo lato vede.
@@ -26,6 +26,7 @@ from sqlalchemy import func
 
 from ..base import db
 from .models import ChallengeAttempt, ChallengeRating
+from .usi import giocatori_in_allenamento
 
 
 @dataclass(frozen=True)
@@ -47,8 +48,6 @@ def _players_by_challenge(challenge_ids: Set[int]) -> Dict[int, Set[int]]:
     Si uniscono **insiemi di giocatori**, non conteggi: chi l'ha provato sia dal
     catalogo sia in gara è una persona, non due.
     """
-    from ..competition.gara_challenge import GaraChallenge, GaraChallengeAttempt
-
     giocatori: Dict[int, Set[int]] = {cid: set() for cid in challenge_ids}
     if not challenge_ids:
         return giocatori
@@ -62,21 +61,10 @@ def _players_by_challenge(challenge_ids: Set[int]) -> Dict[int, Set[int]]:
         .distinct()
         .all()
     )
-    in_gara = (
-        db.session.query(GaraChallenge.challenge_id, GaraChallengeAttempt.user_id)
-        .join(
-            GaraChallengeAttempt,
-            GaraChallengeAttempt.gara_challenge_id == GaraChallenge.id,
-        )
-        .filter(
-            GaraChallenge.challenge_id.in_(challenge_ids),
-            GaraChallengeAttempt.completed.is_(True),
-        )
-        .distinct()
-        .all()
-    )
-    for challenge_id, user_id in [*dal_catalogo, *in_gara]:
+    for challenge_id, user_id in dal_catalogo:
         giocatori[challenge_id].add(user_id)
+    for prove in giocatori_in_allenamento(challenge_ids):
+        giocatori[prove.challenge_id].add(prove.user_id)
     return giocatori
 
 

@@ -38,6 +38,7 @@ from .draw_spec import parse_draw_spec
 from .models import Challenge, ChallengeAttempt, ChallengeShot
 from .recording import RecordingMode
 from .target import on_cloth, target_from_scene
+from .usi import prove_vincolate
 
 
 @dataclass(frozen=True)
@@ -94,13 +95,13 @@ class ShotRunService:
 
     @staticmethod
     def _open_attempt(user_id: int, challenge_id: int) -> Optional[ChallengeAttempt]:
-        # `gara_id IS NULL`: la prova giocata al posto della X nasce aperta
-        # anche lei, ma ha la sua gara e il suo percorso — non è allenamento.
+        # La prova giocata al posto della X nasce aperta anche lei, ma ha la sua
+        # gara e il suo percorso: non è allenamento.
         return (
             ChallengeAttempt.query.filter_by(
                 user_id=user_id, challenge_id=challenge_id, completed=False
             )
-            .filter(ChallengeAttempt.gara_id.is_(None))
+            .filter(ChallengeAttempt.id.notin_(prove_vincolate(user_id)))
             .order_by(ChallengeAttempt.id.desc())
             .first()
         )

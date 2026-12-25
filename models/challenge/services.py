@@ -18,6 +18,7 @@ from ..transaction.manager import transactional
 from .events import DrillOrigin
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
 from .recording import RecordingMode
+from .usi import e_usato, prove_vincolate, ritira
 
 logger = logging.getLogger(__name__)
 
@@ -158,68 +159,9 @@ class ChallengeService:
             challenge.max_score = None
 
         if disattivato_ora:
-            ChallengeService._copia_per_le_gare_che_lo_usano(challenge)
+            ritira(challenge)
 
         return challenge
-
-    @staticmethod
-    def _copia_per_le_gare_che_lo_usano(originale: Challenge) -> None:
-        """Alla disattivazione, le gare non concluse passano a **una** copia attiva.
-
-        Disattivare un esercizio dice «non proponetelo piu'»: e' una decisione
-        sul **catalogo**, non sulle gare che l'hanno gia' scelto. Una gara
-        ancora da giocare pero' resterebbe con una prova che nessuno mantiene, e
-        il direttore non se ne accorgerebbe finche' qualcuno non riposa.
-
-        Una copia sola, condivisa da tutte le gare interessate: e' la stessa
-        prova, e moltiplicarla riempirebbe il catalogo di voci identiche e
-        indistinguibili. Il creatore e' il direttore della prima gara
-        interessata (in ordine di id, cosi' l'esito e' riproducibile): serve un
-        proprietario perche' la voce sia manutenibile da qualcuno, e quando le
-        gare sono di direttori diversi la scelta e' arbitraria per forza — ma
-        dichiarata, e non e' un permesso esclusivo.
-
-        **Solo le gare non concluse**: una gara finita non deve proporre piu'
-        niente a nessuno, e ripuntarla altrove riscriverebbe la configurazione
-        con cui e' stata giocata, cioe' un pezzo della sua storia.
-        """
-        from models.competition.models import Gara
-        from models.status_enum import GaraStatus
-
-        da_spostare = (
-            db.session.query(Gara)
-            .filter(
-                Gara.x_challenge_id == originale.id,
-                Gara.status.notin_(
-                    [GaraStatus.COMPLETED.value, GaraStatus.CANCELLED.value]
-                ),
-            )
-            .order_by(Gara.id)
-            .all()
-        )
-        if not da_spostare:
-            return
-
-        copia = Challenge(
-            title=originale.title,
-            description=originale.description,
-            image_path=originale.image_path,
-            pass_fail_only=originale.pass_fail_only,
-            diagram_scene=originale.diagram_scene,
-            max_score=originale.max_score,
-            created_by_id=da_spostare[0].director_id,
-            is_active=True,
-        )
-        # Import locale: `profile_service` importa i modelli di questo dominio,
-        # e a livello di modulo i due si rincorrerebbero.
-        from .profile_service import copy_profile
-
-        copy_profile(originale, copia)
-        db.session.add(copia)
-        db.session.flush()
-
-        for gara in da_spostare:
-            gara.x_challenge_id = copia.id
 
     @staticmethod
     def _validate_score_against_max(challenge: Challenge, score: int) -> None:
@@ -460,21 +402,8 @@ class ChallengeService:
 
     @staticmethod
     def is_gara_attempt(attempt: ChallengeAttempt) -> bool:
-        """La prova è legata a una gara: è quella giocata al posto della X.
-
-        Il legame sta nel ponte `GaraByeChallenge`; `gara_id` sulla prova è la
-        colonna di prima, che i dati vecchi portano ancora.
-        """
-        from models.competition.gara_bye_challenge import GaraByeChallenge
-
-        if attempt.gara_id is not None:
-            return True
-        return (
-            db.session.query(GaraByeChallenge.id)
-            .filter_by(challenge_attempt_id=attempt.id)
-            .first()
-            is not None
-        )
+        """La prova appartiene a una gara: è quella giocata al posto della X."""
+        return attempt.id in prove_vincolate(attempt.user_id)
 
     @staticmethod
     def catalog_attempts_query(user_id: int, challenge_id: int):
@@ -484,18 +413,12 @@ class ChallengeService:
         della X: sono le sole che «Annulla l'ultima» può togliere, quindi è da
         qui che la schermata di allenamento sceglie quale.
         """
-        from models.competition.gara_bye_challenge import GaraByeChallenge
-
-        di_gara = db.session.query(GaraByeChallenge.challenge_attempt_id).filter(
-            GaraByeChallenge.challenge_attempt_id.isnot(None)
-        )
         return ChallengeAttempt.query.filter(
             ChallengeAttempt.user_id == user_id,
             ChallengeAttempt.challenge_id == challenge_id,
             ChallengeAttempt.completed.is_(True),
             ChallengeAttempt.training_entry_id.is_(None),
-            ChallengeAttempt.gara_id.is_(None),
-            ChallengeAttempt.id.notin_(di_gara),
+            ChallengeAttempt.id.notin_(prove_vincolate(user_id)),
         )
 
     @staticmethod
@@ -1227,7 +1150,7 @@ class ChallengeService:
         """Elimina una sfida con logica intelligente per preservare integrità dati.
 
         Strategia di eliminazione:
-        - Hard delete: se mai utilizzata (no tentativi, no selezioni gara)
+        - Hard delete: se mai utilizzata (nessuna prova, gara, esame, scheda...)
         - Soft delete: se utilizzata, marca is_active=False per nascondere
 
         Args:
@@ -1244,63 +1167,7 @@ class ChallengeService:
         if not challenge:
             raise ValueError("Challenge non trovata")
 
-        # Verifica se la sfida ha tentativi registrati (cronologia)
-        has_attempts = (
-            db.session.query(ChallengeAttempt)
-            .filter_by(challenge_id=challenge_id)
-            .first()
-            is not None
-        )
-
-        # Verifica se la sfida è stata selezionata in qualche gara.
-        # **Due** modi, e dimenticarne uno è il difetto che questo blocco ha
-        # avuto: `GaraChallenge` (gli esercizi configurati per i turni) e
-        # `Gara.x_challenge_id` (l'esercizio della X, issue #267). Il secondo è
-        # nato dopo, e senza questa riga un esercizio scelto per la X ma non
-        # ancora giocato risultava inutilizzato: veniva cancellato davvero, e la
-        # chiave esterna `ondelete="SET NULL"` azzerava in silenzio la scelta
-        # della gara.
-        from models.competition.models import Gara
-
-        has_gara_usage = (
-            db.session.query(Gara).filter_by(x_challenge_id=challenge_id).first()
-            is not None
-        )
-        if not has_gara_usage:
-            try:
-                from models.competition.gara_challenge import GaraChallenge
-
-                has_gara_usage = (
-                    db.session.query(GaraChallenge)
-                    .filter_by(challenge_id=challenge_id)
-                    .first()
-                    is not None
-                )
-            except ImportError:
-                # Se non esiste relazione gara-challenge, salta questo controllo
-                pass
-
-        # E dove altro vive un esercizio: in un **esame** e in una **scheda di
-        # allenamento**. Erano fuori da questo conto, e la cancellazione fisica
-        # se le porta via — le due chiavi esterne sono `ON DELETE CASCADE`.
-        # Per l'esame il danno non era la voce persa ma i **risultati**: le
-        # prove d'esame stanno in `exam_challenge_result`, non fra i tentativi
-        # qui sopra, quindi un esercizio già sostenuto da qualcuno risultava
-        # «mai utilizzato». Stessa forma del difetto dell'esercizio della X
-        # (#267): ogni posto nuovo in cui un esercizio compare va aggiunto qui.
-        from models.exam.models import ExamChallenge
-        from models.training_sheet.models import TrainingSheetItem
-
-        in_uso_altrove = (
-            db.session.query(ExamChallenge).filter_by(challenge_id=challenge_id).first()
-            is not None
-            or db.session.query(TrainingSheetItem)
-            .filter_by(challenge_id=challenge_id)
-            .first()
-            is not None
-        )
-
-        if not has_attempts and not has_gara_usage and not in_uso_altrove:
+        if not e_usato(challenge_id):
             # Hard delete: rimozione completa dal database (mai utilizzata)
             db.session.delete(challenge)
         else:
@@ -1310,7 +1177,7 @@ class ChallengeService:
             # passano a una copia attiva della stessa prova, così chi riposa
             # trova comunque qualcosa da giocare. Senza, la gara resterebbe su
             # un esercizio che il catalogo non mostra più a nessuno.
-            ChallengeService._copia_per_le_gare_che_lo_usano(challenge)
+            ritira(challenge)
 
     @staticmethod
     def record_attempt(

@@ -31,6 +31,15 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
    l'attivazione dall'email, che usa token e password e non sposta partite. Gli
    avvisi del riscatto, che servono a entrambi, sono in
    `models/user/avvisi_riscatto.py`.
+4. **Chi usa un esercizio lo dichiara.** `models/challenge/usi.py` definisce
+   `UsoDegliEsercizi`: quali prove concluse ha, quali voci porta allo storico,
+   quali prove del catalogo sono sue, che cosa fa quando l'esercizio si ritira.
+   Lo realizzano gli esercizi fra i turni, quello della X e gli esami;
+   `models/__init__.py` li registra in un punto solo.
+5. **Se un esercizio è usato lo dice lo schema**, non un elenco: ogni chiave
+   esterna verso `challenge` conta, tranne quelle delle tabelle che lo
+   descrivono (categorie, preferiti, voti, varianti). Una tabella nuova è
+   protetta senza che nessuno se ne ricordi.
 
 ## Alternative Considerate
 
@@ -55,6 +64,12 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
 - **Contro**: il riscatto **è** un'unione autorizzata da un altro. Separati, si
   importerebbero comunque.
 
+### Alternativa 4: eventi per chiedere chi usa un esercizio
+
+- **Contro**: qui servono risposte, e il bus non ne dà. Anche per il ritiro di
+  un esercizio, dove basterebbe un avviso, un errore di chi ascolta verrebbe
+  ingoiato e la gara resterebbe senza la sua copia.
+
 ## Conseguenze
 
 ### Positive
@@ -62,7 +77,14 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
 - `user` si legge senza conoscere gare e classifiche.
 - Una dipendenza nuova nella direzione sbagliata fa fallire la CI.
 
+- Cancellare un esercizio non toglie più gli obiettivi di chi si allena, né
+  l'esercizio scelto per lo spareggio di una gara: erano altri due posti che
+  l'elenco scritto a mano non guardava.
+
 ### Negative
+
+- Lo storico e il conto dei giocatori passano da un livello indiretto: per
+  sapere chi risponde si guarda la registrazione in `models/__init__.py`.
 
 - Chi cerca l'unione degli account in `models/user` non la trova più:
   `UserService.merge_users` non c'è, e si chiama
@@ -73,4 +95,6 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
 - [ADR-004](ADR-004-challenge-gara-decoupling.md): la direzione per gli esercizi
 - [ADR-086](ADR-086-riscatto-dei-giocatori-non-registrati.md): il riscatto
 - File: `models/identita/`, `models/user/avvisi_riscatto.py`,
+  `models/challenge/usi.py`, `models/competition/usi_esercizi.py`,
+  `models/exam/usi_esercizi.py`,
   `tests/new/unit/test_confini_dei_moduli.py`

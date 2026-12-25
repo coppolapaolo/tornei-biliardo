@@ -44,10 +44,7 @@ IDENTITA = {"identita"}
 #: Le dipendenze ancora da togliere, per file. L'elenco può solo accorciarsi:
 #: il test fallisce anche quando una voce non serve più.
 DA_TOGLIERE = {
-    "models/challenge/authoring.py",
-    "models/challenge/popularity.py",
     "models/challenge/services.py",
-    "models/challenge/training_service.py",
     "models/user/models.py",
     "models/user/permission_service.py",
     "models/user/permissions.py",

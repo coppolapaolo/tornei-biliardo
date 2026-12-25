@@ -26,8 +26,10 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.orm import joinedload
 
+from .usi import prove_vincolate, usi_registrati
 
-def _entry(
+
+def voce_di_storico(
     *,
     challenge,
     score: Optional[int],
@@ -80,13 +82,12 @@ class TrainingHistoryService:
     def get_drill_attempts(user_id: int) -> List[Dict[str, Any]]:
         """Tutti i tentativi di drill completati, dal più recente.
 
-        Unisce le due sorgenti: il catalogo (``ChallengeAttempt``) e le gare
-        (``GaraChallengeAttempt``). Fra le prove del catalogo stanno anche
+        Unisce il catalogo (``ChallengeAttempt``) e gli altri usi degli
+        esercizi, cioè le gare (``usi.py``). Fra le prove del catalogo stanno anche
         quelle nate in una **scheda** (ADR-072), con ``source="sheet"`` e il
         nome della scheda: non si cancellano da qui — si correggono dalla
         seduta, che è dove il numero della casella le rilegge.
         """
-        from ..competition.gara_challenge import GaraChallenge, GaraChallengeAttempt
         from ..training_sheet.models import TrainingEntry, TrainingSession
         from .models import ChallengeAttempt
 
@@ -105,7 +106,7 @@ class TrainingHistoryService:
             )
             .all()
         )
-        gare_della_x = TrainingHistoryService._gare_delle_prove_della_x(user_id)
+        gare_della_x = prove_vincolate(user_id)
         for attempt in catalog:
             if attempt.challenge is None:
                 continue
@@ -114,7 +115,7 @@ class TrainingHistoryService:
             # La prova giocata al posto della X sta in questa tabella, ma non
             # è una prova del catalogo: vale per la classifica di una gara, e
             # come le altre prove di gara non si cancella dal profilo.
-            della_x = attempt.id in gare_della_x or attempt.gara_id is not None
+            della_x = attempt.id in gare_della_x
             if casella is not None:
                 source = "sheet"
             elif della_x:
@@ -122,7 +123,7 @@ class TrainingHistoryService:
             else:
                 source = "catalog"
             entries.append(
-                _entry(
+                voce_di_storico(
                     challenge=attempt.challenge,
                     score=attempt.score,
                     passed=attempt.passed,
@@ -130,65 +131,18 @@ class TrainingHistoryService:
                     source=source,
                     attempt_id=attempt.id if source == "catalog" else None,
                     sheet_name=scheda.name if scheda is not None else None,
-                    gara_name=gare_della_x.get(attempt.id) if della_x else None,
+                    gara_name=gare_della_x.get(attempt.id),
                 )
             )
 
-        in_gara = (
-            GaraChallengeAttempt.query.options(
-                joinedload(GaraChallengeAttempt.gara_challenge).joinedload(
-                    GaraChallenge.challenge
-                ),
-                joinedload(GaraChallengeAttempt.gara_challenge).joinedload(
-                    GaraChallenge.gara
-                ),
-            )
-            .filter(
-                GaraChallengeAttempt.user_id == user_id,
-                GaraChallengeAttempt.completed.is_(True),
-            )
-            .all()
-        )
-        for attempt in in_gara:
-            gara_challenge = attempt.gara_challenge
-            challenge = getattr(gara_challenge, "challenge", None)
-            if challenge is None:
-                continue
-            gara = getattr(gara_challenge, "gara", None)
-            entries.append(
-                _entry(
-                    challenge=challenge,
-                    score=attempt.score,
-                    passed=attempt.passed,
-                    attempted_at=attempt.attempted_at,
-                    source="gara",
-                    gara_name=getattr(gara, "name", None),
-                )
-            )
+        for uso in usi_registrati():
+            entries.extend(uso.voci_di_storico(user_id))
 
         # Un tentativo senza data finirebbe in fondo invece di far esplodere
         # l'ordinamento con un confronto fra ``None`` e ``datetime``.
         entries.sort(key=lambda e: (e["attempted_at"] is not None, e["attempted_at"]))
         entries.reverse()
         return entries
-
-    @staticmethod
-    def _gare_delle_prove_della_x(user_id: int) -> Dict[int, Optional[str]]:
-        """Per ogni prova giocata al posto della X, il nome della sua gara."""
-        from ..competition.gara_bye_challenge import GaraByeChallenge
-
-        ponti = (
-            GaraByeChallenge.query.options(joinedload(GaraByeChallenge.gara))
-            .filter(
-                GaraByeChallenge.user_id == user_id,
-                GaraByeChallenge.challenge_attempt_id.isnot(None),
-            )
-            .all()
-        )
-        return {
-            ponte.challenge_attempt_id: getattr(ponte.gara, "name", None)
-            for ponte in ponti
-        }
 
     @staticmethod
     def get_drill_summary(user_id: int) -> List[Dict[str, Any]]:
@@ -350,4 +304,4 @@ class TrainingHistoryService:
         }
 
 
-__all__ = ["TrainingHistoryService"]
+__all__ = ["TrainingHistoryService", "voce_di_storico"]

@@ -175,6 +175,13 @@ from .gamification.feature_models import (
 from .shared.operation_result import OperationResult, OperationType
 
 # Export all available models for backward compatibility
+# Chi usa gli esercizi lo dichiara: `models/challenge` non lo sa (ADR-098).
+from .challenge.usi import registra_usi
+from .competition.usi_esercizi import EserciziFraITurni, EsercizioDellaX
+from .exam.usi_esercizi import EserciziDEsame
+
+registra_usi(EserciziFraITurni(), EsercizioDellaX(), EserciziDEsame())
+
 __all__ = [
     # Database and utilities
     "db",
