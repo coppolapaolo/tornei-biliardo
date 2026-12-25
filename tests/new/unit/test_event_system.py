@@ -15,7 +15,7 @@ from models.events.user_events import (
     VenueManagerRequestCreatedEvent,
     VenueManagerRequestProcessedEvent,
 )
-from models.events.match_events import MatchProposalCreatedEvent, MatchAcceptedEvent
+from models.events.match_events import MatchReopenedEvent
 from models.events.notification_handlers import NotificationEventHandlers
 from models.notification.models import NotificationType, NotificationPriority
 from utils.lingua import componi
@@ -59,23 +59,6 @@ class TestDomainEvent:
         assert event_dict["source"] == "test_service"
         assert event_dict["data"]["user_id"] == 123
         assert event_dict["data"]["username"] == "testuser"
-
-    def test_match_event_creation(self):
-        """Test match domain event creation."""
-        event = MatchProposalCreatedEvent(
-            proposal_id=456,
-            proposer_id=123,
-            proposer_name="Player1",
-            target_user_id=789,
-            target_username="Player2",
-            location_name="Pool Hall",
-            is_public=False,
-        )
-
-        assert event.proposal_id == 456
-        assert event.domain == "match"
-        assert event.get_event_type() == "match.proposal_created"
-        assert not event.is_public
 
 
 class TestEventBus:
@@ -348,16 +331,16 @@ class TestEventBus:
             pass
 
         EventBus.register_handler(DirectorRequestCreatedEvent, test_handler)
-        EventBus.register_handler(MatchProposalCreatedEvent, test_handler)
+        EventBus.register_handler(MatchReopenedEvent, test_handler)
 
         # Clear specific event type
         EventBus.clear_handlers(DirectorRequestCreatedEvent)
         assert len(EventBus.get_handlers(DirectorRequestCreatedEvent)) == 0
-        assert len(EventBus.get_handlers(MatchProposalCreatedEvent)) == 1
+        assert len(EventBus.get_handlers(MatchReopenedEvent)) == 1
 
         # Clear all handlers
         EventBus.clear_handlers()
-        assert len(EventBus.get_handlers(MatchProposalCreatedEvent)) == 0
+        assert len(EventBus.get_handlers(MatchReopenedEvent)) == 0
 
     def test_event_bus_stats(self):
         """Test EventBus statistics."""
@@ -366,7 +349,7 @@ class TestEventBus:
             pass
 
         EventBus.register_handler(DirectorRequestCreatedEvent, test_handler)
-        EventBus.register_handler(MatchProposalCreatedEvent, test_handler)
+        EventBus.register_handler(MatchReopenedEvent, test_handler)
 
         stats = EventBus.get_stats()
 
@@ -374,7 +357,7 @@ class TestEventBus:
         assert stats["event_types"] == 2
         assert stats["total_handlers"] == 2
         assert "DirectorRequestCreatedEvent" in stats["handlers_by_type"]
-        assert "MatchProposalCreatedEvent" in stats["handlers_by_type"]
+        assert "MatchReopenedEvent" in stats["handlers_by_type"]
 
 
 class TestNotificationEventHandlers:
@@ -532,76 +515,3 @@ class TestNotificationEventHandlers:
         assert call_kwargs["priority"] == NotificationPriority.HIGH
         assert "(CONTESA)" in _testo(call_kwargs["title"])
         assert "ATTENZIONE" in _testo(call_kwargs["message"])
-
-    @patch(
-        "models.events.notification_handlers.NotificationService.create_notification"
-    )
-    def test_match_proposal_created_handler(self, mock_create_notification):
-        """Test match proposal created event handler."""
-        event = MatchProposalCreatedEvent(
-            proposal_id=456,
-            proposer_id=123,
-            proposer_name="Player1",
-            target_user_id=789,
-            target_username="Player2",
-            location_name="Pool Hall",
-            scheduled_time=datetime(2025, 10, 15, 20, 0),
-            notes="Let's play!",
-        )
-
-        EventBus.publish(event)
-
-        mock_create_notification.assert_called_once()
-        call_kwargs = mock_create_notification.call_args[1]
-
-        assert call_kwargs["user_id"] == 789
-        assert call_kwargs["notification_type"] == NotificationType.MATCH_PROPOSAL
-        assert _testo(call_kwargs["title"]) == "Nuova Proposta di Partita"
-        assert "Player1" in _testo(call_kwargs["message"])
-        assert "Pool Hall" in _testo(call_kwargs["message"])
-        assert "Let's play!" in _testo(call_kwargs["message"])
-
-    @patch(
-        "models.events.notification_handlers.NotificationService.create_notification"
-    )
-    def test_match_proposal_public_no_notification(self, mock_create_notification):
-        """Test that public match proposals don't create notifications."""
-        event = MatchProposalCreatedEvent(
-            proposal_id=456,
-            proposer_id=123,
-            proposer_name="Player1",
-            target_user_id=None,  # No specific target
-            is_public=True,
-        )
-
-        EventBus.publish(event)
-
-        # Should not create any notifications for public proposals
-        mock_create_notification.assert_not_called()
-
-    @patch(
-        "models.events.notification_handlers.NotificationService.create_notification"
-    )
-    def test_match_accepted_handler(self, mock_create_notification):
-        """Test match accepted event handler."""
-        event = MatchAcceptedEvent(
-            proposal_id=456,
-            match_id=789,
-            proposer_id=123,
-            proposer_name="Player1",
-            accepter_id=456,
-            accepter_name="Player2",
-            location_name="Pool Hall",
-            scheduled_time=datetime(2025, 10, 15, 20, 0),
-        )
-
-        EventBus.publish(event)
-
-        mock_create_notification.assert_called_once()
-        call_kwargs = mock_create_notification.call_args[1]
-
-        assert call_kwargs["user_id"] == 123  # Notify proposer
-        assert call_kwargs["notification_type"] == NotificationType.MATCH_ACCEPTED
-        assert _testo(call_kwargs["title"]) == "Proposta di Partita Accettata!"
-        assert "Player2" in _testo(call_kwargs["message"])
-        assert "accettato" in _testo(call_kwargs["message"])

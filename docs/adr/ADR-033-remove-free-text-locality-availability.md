@@ -57,6 +57,8 @@ ambigue (match per stringa vs match per FK).
    played-at-location è estratta in
    `AvailabilityService.get_players_who_played_at_location`, riusata anche da
    `notify_players_of_availability` (che resta, è `PlayerAvailability`-free).
+   **Nota (2026-12-25)**: `notify_players_of_availability` è stata tolta, non
+   la chiamava nessuno.
 
 5. **UI**: rimossi dalla pagina `availability.html` il form "Aggiungi una
    località" e la lista delle località; `discover_players.html` perde il filtro

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 13:58+0000\n"
+"POT-Creation-Date: 2026-12-25 08:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2930,230 +2930,152 @@ msgid ""
 "se ti interessa ancora."
 msgstr ""
 
-#: models/events/notification_handlers.py:51
-#: models/events/notification_handlers.py:386
-#: models/events/notification_handlers.py:439
-#: models/notification/factory.py:269
-#, python-format
-msgid "presso %(luogo)s"
-msgstr ""
-
-#: models/events/notification_handlers.py:56
-#: models/events/notification_handlers.py:393
-#: models/notification/factory.py:272
-#, python-format
-msgid "il %(quando)s"
-msgstr ""
-
-#: models/events/notification_handlers.py:61
-#, python-format
-msgid "Le iscrizioni per '%(nome)s'%(dove)s%(quando)s sono ora aperte!"
-msgstr ""
-
-#: models/events/notification_handlers.py:68
-#, python-format
-msgid "Scadenza iscrizioni: %(scadenza)s."
-msgstr ""
-
-#: models/events/notification_handlers.py:164
+#: models/events/notification_handlers.py:104
 msgid "Nuova Richiesta Direttore"
 msgstr ""
 
-#: models/events/notification_handlers.py:166
+#: models/events/notification_handlers.py:106
 #, python-format
 msgid "L'utente %(username)s ha richiesto di diventare direttore."
 msgstr ""
 
-#: models/events/notification_handlers.py:176
-#: models/events/notification_handlers.py:290
+#: models/events/notification_handlers.py:116
+#: models/events/notification_handlers.py:230
 msgid "Gestisci Richiesta"
 msgstr ""
 
-#: models/events/notification_handlers.py:194
+#: models/events/notification_handlers.py:134
 msgid "Richiesta Direttore Approvata"
 msgstr ""
 
-#: models/events/notification_handlers.py:197
+#: models/events/notification_handlers.py:137
 msgid "Richiesta Direttore Rifiutata"
 msgstr ""
 
-#: models/events/notification_handlers.py:203
+#: models/events/notification_handlers.py:143
 msgid ""
 "Congratulazioni! La tua richiesta di diventare direttore è stata "
 "approvata."
 msgstr ""
 
-#: models/events/notification_handlers.py:207
-#: models/events/notification_handlers.py:332
-#: models/events/notification_handlers.py:406
+#: models/events/notification_handlers.py:147
+#: models/events/notification_handlers.py:272
 #, python-format
 msgid "Note: %(note)s"
 msgstr ""
 
-#: models/events/notification_handlers.py:209
+#: models/events/notification_handlers.py:149
 msgid "La tua richiesta di diventare direttore è stata rifiutata."
 msgstr ""
 
-#: models/events/notification_handlers.py:211
-#: models/events/notification_handlers.py:346
+#: models/events/notification_handlers.py:151
+#: models/events/notification_handlers.py:286
 #, python-format
 msgid "Motivo: %(motivo)s"
 msgstr ""
 
-#: models/events/notification_handlers.py:215
-#: models/events/notification_handlers.py:324
+#: models/events/notification_handlers.py:155
+#: models/events/notification_handlers.py:264
 msgid "Per maggiori informazioni, contatta l'amministratore."
 msgstr ""
 
-#: models/events/notification_handlers.py:251
+#: models/events/notification_handlers.py:191
 msgid "Nuova Richiesta Gestore (CONTESA)"
 msgstr ""
 
-#: models/events/notification_handlers.py:253
+#: models/events/notification_handlers.py:193
 msgid "Nuova Richiesta Gestore"
 msgstr ""
 
-#: models/events/notification_handlers.py:258
+#: models/events/notification_handlers.py:198
 #, python-format
 msgid "L'utente %(username)s ha richiesto di gestire la sede '%(sede)s'."
 msgstr ""
 
-#: models/events/notification_handlers.py:264
+#: models/events/notification_handlers.py:204
 #, python-format
 msgid "Motivazione: %(motivazione)s"
 msgstr ""
 
-#: models/events/notification_handlers.py:268
+#: models/events/notification_handlers.py:208
 msgid "ATTENZIONE: Questa richiesta è contesa da altri gestori esistenti."
 msgstr ""
 
-#: models/events/notification_handlers.py:310
+#: models/events/notification_handlers.py:250
 #, python-format
 msgid "Richiesta Gestore '%(sede)s' Approvata"
 msgstr ""
 
-#: models/events/notification_handlers.py:317
+#: models/events/notification_handlers.py:257
 #, python-format
 msgid "Gestione Sede '%(sede)s' Revocata"
 msgstr ""
 
-#: models/events/notification_handlers.py:320
+#: models/events/notification_handlers.py:260
 #, python-format
 msgid "Richiesta Gestore '%(sede)s' Rifiutata"
 msgstr ""
 
-#: models/events/notification_handlers.py:327
+#: models/events/notification_handlers.py:267
 #, python-format
 msgid ""
 "Congratulazioni! La tua richiesta di gestire la sede '%(sede)s' è stata "
 "approvata."
 msgstr ""
 
-#: models/events/notification_handlers.py:336
+#: models/events/notification_handlers.py:276
 #, python-format
 msgid "La gestione della sede '%(sede)s' ti è stata revocata."
 msgstr ""
 
-#: models/events/notification_handlers.py:341
+#: models/events/notification_handlers.py:281
 #, python-format
 msgid "La tua richiesta di gestire la sede '%(sede)s' è stata rifiutata."
 msgstr ""
 
-#: models/events/notification_handlers.py:400
-#, python-format
-msgid "%(proposer)s ti ha proposto una partita%(dove)s%(quando)s."
-msgstr ""
-
-#: models/events/notification_handlers.py:413
-#: models/notification/factory.py:254
-msgid "Nuova Proposta di Partita"
-msgstr ""
-
-#: models/events/notification_handlers.py:424
-#: models/notification/factory.py:285
-msgid "Visualizza Proposta"
-msgstr ""
-
-#: models/events/notification_handlers.py:446
-#, python-format
-msgid "per il %(quando)s"
-msgstr ""
-
-#: models/events/notification_handlers.py:453
-#, python-format
-msgid "%(accepter)s ha accettato la tua proposta di partita%(dove)s%(quando)s."
-msgstr ""
-
-#: models/events/notification_handlers.py:464
-msgid "Proposta di Partita Accettata!"
-msgstr ""
-
-#: models/events/notification_handlers.py:476
-#: models/notification/factory.py:282
-msgid "Visualizza Partita"
-msgstr ""
-
-#: models/events/notification_handlers.py:500 utils/status_ui.py:99
-#: utils/status_ui.py:146
-msgid "Iscrizioni Aperte"
-msgstr ""
-
-#: models/events/notification_handlers.py:510
-msgid "Iscriviti Ora"
-msgstr ""
-
-#: models/events/notification_handlers.py:531
+#: models/events/notification_handlers.py:325
 #, python-format
 msgid "Sei stato nominato co-direttore della gara '%(nome)s'"
 msgstr ""
 
-#: models/events/notification_handlers.py:536
+#: models/events/notification_handlers.py:330
 msgid "Gestisci Gara"
 msgstr ""
 
-#: models/events/notification_handlers.py:539
+#: models/events/notification_handlers.py:333
 #, python-format
 msgid "Sei stato nominato co-direttore del campionato '%(nome)s'"
 msgstr ""
 
-#: models/events/notification_handlers.py:543
+#: models/events/notification_handlers.py:337
 msgid "Gestisci Campionato"
 msgstr ""
 
-#: models/events/notification_handlers.py:548
+#: models/events/notification_handlers.py:342
 msgid "Nominato co-direttore"
 msgstr ""
 
-#: models/events/notification_handlers.py:577
+#: models/events/notification_handlers.py:371
 #, python-format
 msgid "Sei stato rimosso dal ruolo di co-direttore della gara '%(nome)s'"
 msgstr ""
 
-#: models/events/notification_handlers.py:582
+#: models/events/notification_handlers.py:376
 #: models/notification/factory.py:213
 msgid "Visualizza Gara"
 msgstr ""
 
-#: models/events/notification_handlers.py:585
+#: models/events/notification_handlers.py:379
 #, python-format
 msgid "Sei stato rimosso dal ruolo di co-direttore del campionato '%(nome)s'"
 msgstr ""
 
-#: models/events/notification_handlers.py:590
+#: models/events/notification_handlers.py:384
 msgid "Visualizza Campionato"
 msgstr ""
 
-#: models/events/notification_handlers.py:595
+#: models/events/notification_handlers.py:389
 msgid "Rimosso da co-direttore"
-msgstr ""
-
-#: models/events/notification_handlers.py:650
-#: models/individual_match/availability_service.py:295
-msgid "Giocatore Disponibile"
-msgstr ""
-
-#: models/events/notification_handlers.py:655
-msgid "Visualizza Disponibilità"
 msgstr ""
 
 #: models/exam/request_service.py:437
@@ -3558,23 +3480,9 @@ msgstr ""
 msgid "Dai il tuo giudizio"
 msgstr ""
 
-#: models/individual_match/availability_service.py:62
+#: models/individual_match/availability_service.py:60
 #, python-format
 msgid "Non ho capito la fascia oraria «%(testo)s». Scrivila come 18:00-22:00."
-msgstr ""
-
-#: models/individual_match/availability_service.py:287
-#, python-format
-msgid "%(nome)s è disponibile a giocare presso %(luogo)s"
-msgstr ""
-
-#: models/individual_match/availability_service.py:288
-#: models/individual_match/proposal_service.py:253
-#: models/individual_match/proposal_service.py:579
-#: models/individual_match/quick_match_service.py:522
-#: models/individual_match/services.py:194 models/notification/factory.py:264
-#: models/notification/factory.py:265
-msgid "Un giocatore"
 msgstr ""
 
 #: models/individual_match/individual_rack_service.py:42
@@ -3759,6 +3667,14 @@ msgstr ""
 msgid ""
 "%(nome)s non è ancora registrato: non può ricevere proposte di sfida. Se "
 "state giocando adesso, apri la partita con l'avvio rapido."
+msgstr ""
+
+#: models/individual_match/proposal_service.py:253
+#: models/individual_match/proposal_service.py:579
+#: models/individual_match/quick_match_service.py:522
+#: models/individual_match/services.py:194 models/notification/factory.py:264
+#: models/notification/factory.py:265
+msgid "Un giocatore"
 msgstr ""
 
 #: models/individual_match/proposal_service.py:284
@@ -4740,6 +4656,10 @@ msgstr ""
 msgid "Aggiornamento Gara"
 msgstr ""
 
+#: models/notification/factory.py:254
+msgid "Nuova Proposta di Partita"
+msgstr ""
+
 #: models/notification/factory.py:255
 msgid "Proposta Accettata!"
 msgstr ""
@@ -4750,6 +4670,24 @@ msgstr ""
 
 #: models/notification/factory.py:260
 msgid "Aggiornamento Partita"
+msgstr ""
+
+#: models/notification/factory.py:269
+#, python-format
+msgid "presso %(luogo)s"
+msgstr ""
+
+#: models/notification/factory.py:272
+#, python-format
+msgid "il %(quando)s"
+msgstr ""
+
+#: models/notification/factory.py:282
+msgid "Visualizza Partita"
+msgstr ""
+
+#: models/notification/factory.py:285
+msgid "Visualizza Proposta"
 msgstr ""
 
 #: models/notification/factory.py:410
@@ -6297,7 +6235,7 @@ msgstr ""
 msgid "La scheda è già tua"
 msgstr ""
 
-#: models/training_sheet/services.py:318 routes/player/profile.py:289
+#: models/training_sheet/services.py:318 routes/player/profile.py:278
 msgid "Utente non trovato"
 msgstr ""
 
@@ -9376,56 +9314,31 @@ msgstr ""
 msgid "Grazie: la tua iscrizione è confermata."
 msgstr ""
 
-#: routes/player/exports.py:82 templates/components/_bracket_view.html:42
-#: templates/components/_bracket_view.html:61
-#: templates/components/_match_bye.html:16
-#: templates/components/_match_card.html:22
-#: templates/components/_match_card.html:53
-#: templates/components/_match_card.html:126
-#: templates/components/_match_header.html:60
-#: templates/components/_match_result_row.html:63
-#: templates/components/_match_result_row.html:144
-#: templates/components/_match_scoreboard.html:156
-#: templates/components/_multi_set_score_display.html:14
-#: templates/components/_unified_match_score.html:23
-#: templates/components/_unified_rack_input.html:27
-#: templates/components/_user_recent_matches_table.html:32
-#: templates/components/_user_recent_matches_table.html:73
-#: templates/direttore/_card_partita.html:77
-#: templates/direttore/_card_partita.html:100
-#: templates/direttore/_card_partita.html:110
-#: templates/direttore/_partite.html:45 templates/direttore/_tabellino.html:38
-#: templates/match_detail.html:14 templates/match_detail.html:51
-#: templates/match_detail.html:124 templates/public/schermo_sala.html:120
-#: utils/jinja.py:482
-msgid "X a tavolino"
-msgstr ""
-
-#: routes/player/exports.py:559
+#: routes/player/exports.py:565
 msgid "Export GDPR Pronto"
 msgstr ""
 
-#: routes/player/exports.py:561
+#: routes/player/exports.py:567
 msgid "Il tuo archivio dati è pronto per il download. Il link scadrà tra 24 ore."
 msgstr ""
 
-#: routes/player/exports.py:563
+#: routes/player/exports.py:569
 msgid "Scarica"
 msgstr ""
 
-#: routes/player/exports.py:564
+#: routes/player/exports.py:570
 msgid "Errore Export GDPR"
 msgstr ""
 
-#: routes/player/exports.py:583
+#: routes/player/exports.py:589
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
 msgstr ""
 
-#: routes/player/exports.py:608
+#: routes/player/exports.py:614
 msgid "Il file di export non esiste o è scaduto."
 msgstr ""
 
-#: routes/player/exports.py:615
+#: routes/player/exports.py:621
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr ""
 
@@ -9511,50 +9424,50 @@ msgstr ""
 msgid "Campionato non era nascosto"
 msgstr ""
 
-#: routes/player/profile.py:327
+#: routes/player/profile.py:316
 msgid "Salvato."
 msgstr ""
 
-#: routes/player/profile.py:498
+#: routes/player/profile.py:487
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
 msgstr ""
 
-#: routes/player/profile.py:504
+#: routes/player/profile.py:493
 msgid "Informazioni aggiornate correttamente."
 msgstr ""
 
-#: routes/player/profile.py:509
+#: routes/player/profile.py:498
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr ""
 
-#: routes/player/profile.py:534
+#: routes/player/profile.py:523
 msgid "La tua email è già verificata."
 msgstr ""
 
-#: routes/player/profile.py:543
+#: routes/player/profile.py:532
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr ""
 
-#: routes/player/profile.py:547
+#: routes/player/profile.py:536
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr ""
 
-#: routes/player/profile.py:549
+#: routes/player/profile.py:538
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr ""
 
-#: routes/player/profile.py:564
+#: routes/player/profile.py:553
 msgid "La nuova password e la conferma non coincidono."
 msgstr ""
 
-#: routes/player/profile.py:577
+#: routes/player/profile.py:566
 msgid "Password aggiornata correttamente."
 msgstr ""
 
-#: routes/player/profile.py:579
+#: routes/player/profile.py:568
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
@@ -10235,6 +10148,31 @@ msgstr ""
 #: templates/individual_match/proposal_detail.html:70
 #: templates/match_detail.html:7
 msgid "Partita"
+msgstr ""
+
+#: templates/components/_bracket_view.html:42
+#: templates/components/_bracket_view.html:61
+#: templates/components/_match_bye.html:16
+#: templates/components/_match_card.html:22
+#: templates/components/_match_card.html:53
+#: templates/components/_match_card.html:126
+#: templates/components/_match_header.html:60
+#: templates/components/_match_result_row.html:63
+#: templates/components/_match_result_row.html:144
+#: templates/components/_match_scoreboard.html:156
+#: templates/components/_multi_set_score_display.html:14
+#: templates/components/_unified_match_score.html:23
+#: templates/components/_unified_rack_input.html:27
+#: templates/components/_user_recent_matches_table.html:32
+#: templates/components/_user_recent_matches_table.html:73
+#: templates/direttore/_card_partita.html:77
+#: templates/direttore/_card_partita.html:100
+#: templates/direttore/_card_partita.html:110
+#: templates/direttore/_partite.html:45 templates/direttore/_tabellino.html:38
+#: templates/match_detail.html:14 templates/match_detail.html:51
+#: templates/match_detail.html:124 templates/public/schermo_sala.html:120
+#: utils/jinja.py:482
+msgid "X a tavolino"
 msgstr ""
 
 #: templates/direttore/_card_partita.html:338 templates/match_detail.html:61
@@ -32007,6 +31945,10 @@ msgstr ""
 
 #: utils/status_ui.py:98 utils/status_ui.py:143
 msgid "Setup"
+msgstr ""
+
+#: utils/status_ui.py:99 utils/status_ui.py:146
+msgid "Iscrizioni Aperte"
 msgstr ""
 
 #: utils/status_ui.py:100 utils/status_ui.py:148 utils/status_ui.py:185

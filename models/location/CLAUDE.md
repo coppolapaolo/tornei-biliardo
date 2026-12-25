@@ -82,7 +82,7 @@ Player availability at a specific venue.
 - `find_available_players(billiard_hall_id, proposed_datetime)` - Find opponents
 - `get_user_locations(user_id)` - All venues for user
 
-`get_available_players_at_venue` and `notify_players_of_availability` live on
+`get_available_players_at_venue` lives on
 `AvailabilityService` (`models/individual_match/availability_service.py`).
 
 ---

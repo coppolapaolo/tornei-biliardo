@@ -100,7 +100,6 @@ class TestUseCasePlayerAvailability:
         From SPECIFICHE.md:
         1. Player sets availability at venue for specific day/time
         2. Other player sees availability and sends match request
-        3. Notification system works for availability alerts
         """
         player1, player2, player3 = players_5[:3]
         downtown_hall = billiard_halls[0]
@@ -159,13 +158,6 @@ class TestUseCasePlayerAvailability:
         db_session.add(invitation)
         db_session.commit()
 
-        # Step 3: Player1 should receive notification (via availability service)
-        AvailabilityService.notify_players_of_availability(
-            user_id=player2.id,
-            location=downtown_hall.name,
-            message=f"Match request for {next_monday} at 20:00",
-        )
-
         # Refresh the proposal to ensure it sees the new invitation
         db_session.refresh(proposal)
 
@@ -211,7 +203,7 @@ class TestUseCasePlayerAvailability:
         print("✅ Simple venue availability and match request completed successfully")
         print(f"   - Player1 set availability at {downtown_hall.name} for Mondays")
         print("   - Player2 found availability and sent match proposal")
-        print("   - Player1 received notification and accepted match")
+        print("   - Player1 accepted match")
         print("   - Individual match created successfully")
 
     def test_venue_based_player_discovery(
@@ -226,7 +218,6 @@ class TestUseCasePlayerAvailability:
         Workflow:
         1. Multiple players set availability at different venues
         2. Players can discover available opponents at specific venues
-        3. Notification system alerts players when others become available
         """
         player1, player2, player3, player4 = players_5[:4]
         downtown_hall, northside_hall, eastside_hall = billiard_halls
@@ -285,21 +276,9 @@ class TestUseCasePlayerAvailability:
         assert len(eastside_players) >= 1
         assert any(p["user_id"] == player3.id for p in eastside_players)
 
-        # Step 3: Test notification system
-        # Simulate Player4 posting availability and notifying others
-        notifications_sent = AvailabilityService.notify_players_of_availability(
-            user_id=player4.id,
-            location=downtown_hall.name,
-            message="Looking for a game at Downtown this week!",
-        )
-
-        # Should send notifications (though may be 0 if no previous matches played)
-        assert notifications_sent >= 0
-
         print("✅ Venue-based player discovery completed successfully")
         print("   - 3 players set availability at different venues")
         print("   - Player discovery working at all venues")
-        print("   - Notification system functional")
 
     def test_availability_preferences_and_notifications(
         self,
