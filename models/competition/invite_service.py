@@ -19,6 +19,8 @@ from typing import Optional
 from models.base import utc_now
 from models.status_enum import GaraStatus
 
+from .direzione import puo_gestire_gara
+
 
 class InviteOutcome(str, Enum):
     """Esito della visita a un link pubblico di iscrizione."""
@@ -130,10 +132,7 @@ class GaraInviteService:
             return False
         if gara.is_playoff:
             return False
-        can_manage = getattr(user, "can_manage_competition", None)
-        if callable(can_manage) and can_manage(gara.id):
-            return False
-        return True
+        return not puo_gestire_gara(user, gara.id)
 
     @staticmethod
     def inscription_open(gara) -> bool:

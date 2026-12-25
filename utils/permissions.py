@@ -24,7 +24,7 @@ from flask import abort, flash, redirect, url_for, request
 from flask_login import current_user
 
 from models.base import db
-from models.user.permissions import PermissionChecker, RoleRequirement
+from models.user.permissions import RoleRequirement
 
 # --------------------------------------------------------------------------
 # Role-based decorators (delegate to RoleRequirement)
@@ -59,16 +59,18 @@ def campionato_manager_required(campionato_id_getter):
 def gara_manager_required(fn):
     """Permette l'accesso solo a chi può gestire la gara specificata.
 
-    Delegates to PermissionChecker.can_manage_competition() which handles
+    Delegates to puo_gestire_gara(), which handles
     both standalone garas and campionato garas.
     """
 
     @wraps(fn)
     def wrapper(*args, **kwargs):
+        from models.competition.direzione import puo_gestire_gara
+
         gara_id = kwargs.get("gara_id") or (
             request.view_args.get("gara_id") if request.view_args else None
         )
-        if not PermissionChecker.can_manage_competition(current_user, gara_id):
+        if not puo_gestire_gara(current_user, gara_id):
             abort(403)
         return fn(*args, **kwargs)
 
@@ -83,7 +85,9 @@ def match_manager_required(f):
         match_id = kwargs.get("match_id")
         if match_id is None:
             abort(400)  # Bad request if match_id is missing
-        if not PermissionChecker.can_insert_match_results(current_user, match_id):
+        from models.match.permessi import puo_gestire_punteggio
+
+        if not puo_gestire_punteggio(current_user, match_id):
             abort(403)
         return f(*args, **kwargs)
 
@@ -176,19 +180,20 @@ def feature_required(feature_code: str):
 def rack_manager_required(f):
     """Richiede che l'utente possa gestire la gara collegata al rack.
 
-    Delegates to PermissionChecker.can_manage_competition() which handles
+    Delegates to puo_gestire_gara(), which handles
     both standalone garas and campionato garas.
     """
 
     @wraps(f)
     def decorated_function(*args, **kwargs):
         from models import Rack  # Local import to avoid circular dependency
+        from models.competition.direzione import puo_gestire_gara
 
         rack_id = kwargs.get("rack_id")
         rack = db.get_or_404(Rack, rack_id)
         gara_id = rack.match.gara_id
 
-        if not PermissionChecker.can_manage_competition(current_user, gara_id):
+        if not puo_gestire_gara(current_user, gara_id):
             abort(403)
         return f(*args, **kwargs)
 
@@ -199,13 +204,13 @@ def trio_manager_required(f):
     """Accesso a admin / direttore per trio.
 
     Supports both standalone garas and campionato garas by using
-    PermissionChecker.can_manage_competition which handles both cases.
+    puo_gestire_gara, which handles both cases.
     """
-    from models.user.permissions import PermissionChecker
 
     @wraps(f)
     def decorated_function(*args, **kwargs):
         from models import TrioMatch  # Local import to avoid circular dependency
+        from models.competition.direzione import puo_gestire_gara
 
         trio_id = kwargs.get("trio_id")
         trio = db.get_or_404(TrioMatch, trio_id)
@@ -213,7 +218,7 @@ def trio_manager_required(f):
 
         # Use gara-level permission check which handles both standalone and
         # campionato garas
-        if not PermissionChecker.can_manage_competition(current_user, gara_id):
+        if not puo_gestire_gara(current_user, gara_id):
             abort(403)
 
         return f(*args, **kwargs)

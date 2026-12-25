@@ -5,7 +5,7 @@ This service extracts user profile management responsibilities from UserService
 following Task 1.3 decomposition patterns.
 """
 
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Any
 from models.base import db
 from models.exceptions import PermissionDeniedError, ValidationError
 from models.user.models import PASSWORD_DA_RISCATTARE, User
@@ -452,44 +452,6 @@ class UserProfileService:
 
     @staticmethod
     @transactional(domain="user")
-    def anonymize_user(user_id: int, performed_by_id: Optional[int] = None) -> None:
-        """Anonymize a user (GDPR soft delete with PII scrub).
-
-        Unlike :meth:`soft_delete_user` (which only sets ``deleted_at``), this
-        scrubs PII via :meth:`User.anonymize` (username → technical, email/phone
-        → NULL, password invalidated).
-
-        Args:
-            user_id: ID of user to anonymize
-            performed_by_id: ID of the admin performing the action (to block
-                self-anonymization)
-
-        Raises:
-            ValueError: If user not found, admin target, or self-target
-        """
-        user = db.session.get(User, user_id)
-        if not user:
-            raise ValueError("Utente non trovato")
-        if user.role == UserRole.ADMIN.value:
-            raise ValueError("Impossibile eliminare un utente amministratore")
-        if performed_by_id is not None and performed_by_id == user_id:
-            raise ValueError("Non puoi eliminare il tuo stesso account")
-        if user.is_fittizio:
-            # Non è una persona: se ne va con la sua prova, fisicamente.
-            raise ValueError(
-                "Un giocatore fittizio non si anonimizza: elimina la sua prova"
-            )
-
-        # Le prove di un direttore se ne vanno con lui (ADR-058), prima che
-        # l'account perda il ruolo: dopo nessuno potrebbe più eliminarle.
-        from models.prova.service import ProvaService
-
-        ProvaService.elimina_prove_del_direttore(user_id)
-
-        user.anonymize()
-
-    @staticmethod
-    @transactional(domain="user")
     def set_email_verified(user_id: int) -> User:
         """Mark a user's email as verified (manual admin action).
 
@@ -615,30 +577,6 @@ class UserProfileService:
             - Used for role-based user management and statistics
         """
         return User.query.filter_by(role=role).filter(User.deleted_at.is_(None)).all()
-
-    @staticmethod
-    @read_only(domain="user")
-    def get_user_detail_data(user_id: int) -> Dict[str, Any]:
-        """L'utente e le sue iscrizioni, dal campionato più recente.
-
-        Raises:
-            ValueError: If user not found
-        """
-        user = db.session.get(User, user_id)
-        if not user:
-            raise ValueError("User not found")
-
-        from models.campionato.models import Campionato
-        from models.competition.models import Gara, Inscription
-
-        inscriptions = (
-            Inscription.query.filter_by(user_id=user_id)
-            .join(Gara)
-            .join(Campionato)
-            .order_by(Campionato.created_at.desc(), Gara.number.desc())
-            .all()
-        )
-        return {"user": user, "inscriptions": inscriptions}
 
     @staticmethod
     @transactional(domain="user")

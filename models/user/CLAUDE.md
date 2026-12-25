@@ -37,8 +37,8 @@ elif user.is_director: ...
 elif user.is_player: ...
 
 # Check permissions
-if user.can_manage_competition(gara_id): ...
 if user.can_manage_campionato(campionato_id): ...
+if puo_gestire_gara(user, gara_id): ...  # models/competition/direzione.py
 
 # Director promotion workflow
 request = UserPermissionService.create_director_request(user.id)
@@ -62,13 +62,10 @@ user.anonymize()
 
 **Permission Methods:**
 - `can_manage_campionato(campionato_id)` - Admin or assigned director
-- `can_manage_competition(competition_id)` - Admin or assigned director
-- `can_inscribe_to_competition(competition_id)` - Player, not manager
 
 **Key Methods:**
 - `set_password(password)`, `check_password(password)`
 - `anonymize()` - Soft delete with PII removal
-- `get_statistics()` - Dashboard stats
 
 ### DirectorAssignment
 Generic director assignment to campionato or gara.
@@ -104,7 +101,11 @@ Venue manager assignment.
 - `create_venue_manager_request(...)`, `process_venue_manager_request(...)`
 
 ### PermissionChecker
-Static methods for permission checks (`can_manage_campionato`, `can_manage_competition`, ...).
+Permissions that need only the role and the assignments: `can_manage_campionato`,
+`can_create_campionato`, `can_create_standalone_gara`. Whoever manages a gara or
+the score of a match is asked to those domains: `puo_gestire_gara`
+(`models/competition/direzione.py`), `puo_gestire_punteggio`
+(`models/match/permessi.py`).
 
 Route decorators live in `models/user/role_decorators.py` (`RoleRequirement`) and are
 re-exported by `utils` (`utils/permissions.py`):
@@ -138,11 +139,17 @@ from utils import admin_required, gara_manager_required
 
 ## Che cosa non sta qui
 
-`models/user` non importa gare, partite, classifiche né sfide (ADR-098):
-l'unione di due account e il riscatto di un non registrato stanno in
-`models/identita/` (`UserMergeService`, `ClaimService`). Qui restano le
-richieste (`ClaimRequest`), i loro avvisi (`avvisi_riscatto.py`) e
-l'attivazione dall'email.
+`models/user` non importa gare, partite, classifiche né sfide (ADR-098, presidio
+`test_confini_dei_moduli.py`):
+
+- l'unione di due account, il riscatto di un non registrato e l'eliminazione di
+  un account stanno in `models/identita/` (`UserMergeService`, `ClaimService`,
+  `EliminazioneService`). Qui restano le richieste (`ClaimRequest`), i loro
+  avvisi (`avvisi_riscatto.py`) e l'attivazione dall'email;
+- le statistiche, i runout e le voci nascoste del profilo stanno in
+  `models/player/` (`PlayerStatsService`, `PlayerVisibilityService`);
+- chi vuole sapere che qualcuno è diventato direttore ascolta
+  `DirectorPromotedEvent`.
 
 ---
 

@@ -383,9 +383,9 @@ class AchievementService:
 
         # 2) Requisiti booleani / a soglia con logica dedicata.
         if requirement_type == "win_rate":
-            from models.user.services import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
-            stats = UserStatsService.get_user_stats(user_id)
+            stats = PlayerStatsService.get_user_stats(user_id)
             total_matches = stats.get("total_matches", 0)
             win_percentage = stats.get("win_percentage", 0)
             return (

@@ -523,16 +523,13 @@ class MatchService:
             ValidationError,
         )
         from models.match import tempo
-        from models.user.permissions import PermissionChecker
+        from models.competition.direzione import puo_gestire_gara
 
         match = db.session.get(Match, match_id)
         if match is None:
             raise NotFoundError(_("Partita non trovata."))
         user_id = getattr(user, "id", None)
-        dirige = bool(
-            match.gara_id
-            and PermissionChecker.can_manage_competition(user, match.gara_id)
-        )
+        dirige = bool(match.gara_id and puo_gestire_gara(user, match.gara_id))
         if not match.is_player(user_id) and not dirige:
             raise PermissionDeniedError(
                 _("Possono avviarla i due giocatori o chi dirige la gara.")
@@ -572,17 +569,14 @@ class MatchService:
             ValidationError,
         )
         from models.match import chiusura
-        from models.user.permissions import PermissionChecker
+        from models.competition.direzione import puo_gestire_gara
 
         from .validation_service import MatchValidationService
 
         match = db.session.get(Match, match_id)
         if match is None:
             raise NotFoundError(_("Partita non trovata."))
-        if not (
-            match.gara_id
-            and PermissionChecker.can_manage_competition(user, match.gara_id)
-        ):
+        if not (match.gara_id and puo_gestire_gara(user, match.gara_id)):
             raise PermissionDeniedError(
                 _("Interrompe la partita solo chi dirige la gara.")
             )

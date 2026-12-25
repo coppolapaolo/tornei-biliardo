@@ -417,7 +417,7 @@ def test_le_query_non_crescono_con_le_partite(db_session):
 def test_l_elenco_dell_admin_conta_come_il_lettore(scenario):
     """Una query per tutti, gli stessi numeri: anche nei casi per giocatore."""
     from models.giudizio.models import GiudizioGara
-    from models.user.stats_service import UserStatsService
+    from models.player.stats_service import PlayerStatsService
 
     _client, io_, altri = scenario
     anna, bruno, _carla = altri
@@ -441,7 +441,7 @@ def test_l_elenco_dell_admin_conta_come_il_lettore(scenario):
 
     elenco = {
         riga[0].id: (riga.total_matches, riga.won_matches)
-        for riga in UserStatsService.get_users_with_stats()
+        for riga in PlayerStatsService.get_users_with_stats()
     }
 
     for giocatore in (io_, *altri):

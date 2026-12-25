@@ -638,7 +638,7 @@ class TestUserProfileServiceTDD:
 
     def test_get_user_detail_data_functionality(self, app, db_session):
         """
-        RED: Test UserProfileService.get_user_detail_data() comprehensive data
+        RED: Test PlayerStatsService.get_user_detail_data() comprehensive data
             retrieval.
 
         Expected behavior:
@@ -647,6 +647,7 @@ class TestUserProfileServiceTDD:
         - Optimizes queries for user detail page
         """
         with app.app_context():
+            from models.player.stats_service import PlayerStatsService
             from models.user.services import UserProfileService
 
             # Create test user
@@ -658,7 +659,7 @@ class TestUserProfileServiceTDD:
             )
 
             # Act: get user detail data
-            detail_data = UserProfileService.get_user_detail_data(user_id=user.id)
+            detail_data = PlayerStatsService.get_user_detail_data(user_id=user.id)
 
             # Assert: returns proper structure
             assert isinstance(detail_data, dict)
@@ -674,17 +675,17 @@ class TestUserProfileServiceTDD:
 
     def test_get_user_detail_data_not_found_error(self, app, db_session):
         """
-        RED: Test UserProfileService.get_user_detail_data() error handling.
+        RED: Test PlayerStatsService.get_user_detail_data() error handling.
 
         Expected behavior:
         - Raises ValueError for non-existent user ID
         """
         with app.app_context():
-            from models.user.services import UserProfileService
+            from models.player.stats_service import PlayerStatsService
 
             # Attempt to get detail data for non-existent user
             with pytest.raises(ValueError, match="User not found"):
-                UserProfileService.get_user_detail_data(user_id=99999)
+                PlayerStatsService.get_user_detail_data(user_id=99999)
 
     def test_transaction_decorator_usage(self, app, db_session):
         """

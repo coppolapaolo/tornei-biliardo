@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from models.competition.direzione import puo_gestire_gara
 from models.competition.models import Gara, Inscription
 from models.user.models import User
 
@@ -32,7 +33,7 @@ class Lettore:
             ).first()
         return cls(
             utente=utente,
-            gestisce=utente.can_manage_competition(gara.id),
+            gestisce=puo_gestire_gara(utente, gara.id),
             iscrizione=iscrizione,
         )
 

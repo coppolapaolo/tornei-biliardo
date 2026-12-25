@@ -63,16 +63,13 @@ def _inscription(db_session, gara, user):
 
 
 class FakeActor:
-    """Un attore con permessi dichiarati, per non tirarsi dietro l'ABAC."""
+    """Chi agisce: l'amministratore, che gestisce tutto, o uno qualunque."""
 
     is_authenticated = True
 
     def __init__(self, user_id, manages=True):
         self.id = user_id
-        self._manages = manages
-
-    def can_manage_competition(self, gara_id):
-        return self._manages
+        self.is_admin = manages
 
 
 class TestProprietarioDellElenco:

@@ -457,7 +457,7 @@ class TestRunoutPerVista:
         db.session.commit()
 
     def test_seguono_la_firma(self, app, db_session, isolated_players):
-        from models.user.runout_stats import runout_summary
+        from models.player.runout_stats import runout_summary
 
         paolo, pietro = isolated_players[:2]
         senza_firme = _pronta(paolo, pietro)

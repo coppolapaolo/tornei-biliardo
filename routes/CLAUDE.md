@@ -151,7 +151,7 @@ def start_round(gara_id):
         abort(404)
 
     # Permission check
-    if not current_user.can_manage_competition(gara_id):
+    if not puo_gestire_gara(current_user, gara_id):
         abort(403)
 
     # Service handles @transactional; domain errors are raised, not returned
@@ -178,7 +178,7 @@ def edit_gara(gara_id):
         abort(404)
 
     # Check user can manage this specific entity
-    if not current_user.can_manage_competition(gara_id):
+    if not puo_gestire_gara(current_user, gara_id):
         flash(_("Non hai i permessi"), "danger")
         return redirect(url_for("dashboard.dashboard"))
 

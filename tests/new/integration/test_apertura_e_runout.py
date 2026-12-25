@@ -364,7 +364,7 @@ class TestRunoutNelProfilo:
     """«Runout: 26, di cui 9 break and run»: insieme e sottoinsieme."""
 
     def test_somma_le_due_fonti_senza_arbitrarle(self, db_session):
-        from models.user.runout_stats import runout_summary
+        from models.player.runout_stats import runout_summary
 
         gioc = _giocatori(db_session)
         _, _, match = _match_di_gara(db_session, gioc, break_rule=BreakRule.ALTERNATE)
@@ -400,7 +400,7 @@ class TestRunoutNelProfilo:
         Nel motore TPA `is_run_out = not is_break_and_run and …`: chi leggesse
         `tally.run_outs` come «runout totali» mostrerebbe 17 invece di 26.
         """
-        from models.user.runout_stats import runout_summary
+        from models.player.runout_stats import runout_summary
 
         gioc = _giocatori(db_session)
         somma = runout_summary(gioc[0].id, {"run_outs": 17, "break_and_runs": 9})
@@ -408,7 +408,7 @@ class TestRunoutNelProfilo:
         assert somma["break_and_runs"] == 9
 
     def test_chi_non_ha_marcato_niente_non_ha_runout(self, db_session):
-        from models.user.runout_stats import runout_summary
+        from models.player.runout_stats import runout_summary
 
         gioc = _giocatori(db_session)
         assert runout_summary(gioc[0].id) == {"total": 0, "break_and_runs": 0}

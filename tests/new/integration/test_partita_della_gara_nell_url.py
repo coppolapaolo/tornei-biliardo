@@ -15,6 +15,7 @@ from datetime import date, timedelta
 
 import pytest
 
+from models.competition.direzione import puo_gestire_gara
 from models import Gara, Match, User
 from models.campionato.models import Campionato
 from models.competition.round_manager import AdvancedRoundManager
@@ -109,7 +110,7 @@ def test_reset_avanzato_rifiuta_la_partita_di_un_altra_gara(
     match = _partita_con_tre_rack(db_session, altrui)
     mia = _gara_in_corso(db_session)
     client, direttore = _direttore_di(db_session, logged_in_client, mia)
-    assert not direttore.can_manage_competition(altrui.id)
+    assert not puo_gestire_gara(direttore, altrui.id)
 
     risposta = client.post(f"/admin/gara/{mia.id}/match/{match.id}/reset_advanced")
 

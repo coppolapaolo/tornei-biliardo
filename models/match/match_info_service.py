@@ -9,7 +9,7 @@ non toccano punteggio, classifiche né ELO.
   scrive lo decide `IndividualMatch.can_edit_info`, il punto unico del
   permesso.
 * **Partita di gara** (`Match`): solo il video. Lo scrivono i due giocatori
-  (i tre, in un trio) e chi dirige la gara (`can_manage_competition`, che
+  (i tre, in un trio) e chi dirige la gara (`puo_gestire_gara`, che
   comprende l'admin).
 
 Il link si valida e si normalizza in `utils/video_link.py`; la descrizione
@@ -68,11 +68,13 @@ class MatchInfoService:
     @staticmethod
     def can_edit_gara_match_video(match: Any, user: Any) -> bool:
         """I giocatori della partita e i direttori della sua gara."""
+        from models.competition.direzione import puo_gestire_gara
+
         if user is None or not getattr(user, "is_authenticated", False):
             return False
         if _is_player_of_gara_match(match, user.id):
             return True
-        return bool(match.gara_id and user.can_manage_competition(match.gara_id))
+        return bool(match.gara_id and puo_gestire_gara(user, match.gara_id))
 
     @staticmethod
     @transactional(domain="individual_match")

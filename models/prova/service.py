@@ -452,7 +452,7 @@ class ProvaService:
         """Cancella **fisicamente** una prova con tutto ciò che le appartiene.
 
         Senza decoratore: lavora nella transazione di chi chiama, così chi è
-        già dentro una (`anonymize_user`) non annida un savepoint.
+        già dentro una (`EliminazioneService`) non annida un savepoint.
 
         La cancellazione segue le chiavi esterne dichiarate nei metadati,
         figli prima dei padri, con `PRAGMA foreign_keys=ON` rispettato: nessun
@@ -542,7 +542,7 @@ class ProvaService:
     def elimina_prove_del_direttore(user_id: int) -> int:
         """Prima di anonimizzare un direttore: le sue prove se ne vanno con lui.
 
-        Lavora nella transazione del chiamante (`anonymize_user` è già
+        Lavora nella transazione del chiamante (`EliminazioneService.anonimizza` è già
         `@transactional`).
         """
         radici = ProvaService.prove_attive(user_id)

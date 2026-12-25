@@ -165,7 +165,7 @@ perdere gare legittime.
   (`rendi_definitive_le_gare_in_attesa`).
 - Livello: `models/certificazione.py` (`livello_di_partita_per`,
   `partite_della_vista`), `models/player/history_service.py`,
-  `models/user/runout_stats.py`.
+  `models/player/runout_stats.py`.
 - Interfaccia: `templates/components/_gara_garanzia.html` (pagina della gara,
   anche quella del direttore), `templates/components/_garanzia_pastiglia.html`
   (storico e partite recenti), `templates/player/giudizio_gara.html`.

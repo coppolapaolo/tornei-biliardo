@@ -29,6 +29,7 @@ from typing import Dict, List, Optional, Tuple
 
 from flask_babel import gettext as _, ngettext
 
+from models.competition.direzione import puo_gestire_gara
 from models.base import db
 from models.exceptions import (
     ConflictError,
@@ -133,7 +134,7 @@ class CategoriaService:
         """Le categorie le governa chi dirige quella competizione."""
         if actor is None or not getattr(actor, "is_authenticated", False):
             raise PermissionDeniedError(_("Accesso richiesto"))
-        if not actor.can_manage_competition(gara.id):
+        if not puo_gestire_gara(actor, gara.id):
             raise PermissionDeniedError(_("Non gestisci questa competizione"))
 
     @staticmethod
@@ -147,7 +148,7 @@ class CategoriaService:
             return False
         if actor is None or not getattr(actor, "is_authenticated", False):
             return False
-        return bool(actor.can_manage_competition(gara.id))
+        return bool(puo_gestire_gara(actor, gara.id))
 
     # ── Elenco: creazione, rinomina, disattivazione, eliminazione ────────
 

@@ -8,6 +8,7 @@ from flask import (
 )
 from flask_login import login_required
 
+from models.competition.direzione import puo_gestire_gara
 from models import (
     Match,
     Rack,
@@ -44,7 +45,7 @@ def match_detail(match_id):
 
     if current_user.is_authenticated:
         # Check se può gestire la gara di questo match
-        user_can_manage = current_user.can_manage_competition(match.gara_id)
+        user_can_manage = puo_gestire_gara(current_user, match.gara_id)
 
         # Check se è player nel match (trio has 3 players, normal match has 2)
         if match.is_trio and match.trio_match:

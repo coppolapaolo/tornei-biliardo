@@ -51,9 +51,9 @@ def _forbidden_unless_gara_manager(gara_id):
     @match_manager_required leggeva match_id dai kwargs e abortiva SEMPRE
     con 400.
     """
-    from models.user.permissions import PermissionChecker
+    from models.competition.direzione import puo_gestire_gara
 
-    if not PermissionChecker.can_manage_competition(current_user, gara_id):
+    if not puo_gestire_gara(current_user, gara_id):
         return (
             jsonify({"success": False, "error": "Permesso negato per questa gara"}),
             403,

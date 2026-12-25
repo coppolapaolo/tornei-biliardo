@@ -24,7 +24,8 @@ from models.campionato.models import Campionato
 from models.user.models import User
 from models.user.services import UserService
 from models.user.permission_service import UserPermissionService
-from models.user.runout_stats import runout_summary
+from models.player.runout_stats import runout_summary
+from models.player.visibility_service import PlayerVisibilityService
 from models.certificazione import Vista
 from utils import feature_required, player_only
 from utils.route_helpers import handle_service_action
@@ -364,7 +365,7 @@ def view_profile(user_id):
     )
 
     # Completed tournaments count
-    visible_inscriptions = PrivacyService.filter_visible_inscriptions(
+    visible_inscriptions = PlayerVisibilityService.filter_visible_inscriptions(
         user_id=user_id,
         viewer_id=viewer_id,
         inscriptions=inscriptions,

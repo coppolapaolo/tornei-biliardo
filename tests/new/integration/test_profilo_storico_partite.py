@@ -232,13 +232,13 @@ class TestProfiloDiUnAltro:
         assert _link_sfida(sfida) in body
 
     def test_una_partita_nascosta_resta_nascosta(self, app):
-        from models.user.privacy_service import PrivacyService
+        from models.player.visibility_service import PlayerVisibilityService
 
         owner, altro = _player(), _player()
         visitatore = _player()
         partita = _partita_di_gara(owner, altro)
         self._apri_le_partite(owner)
-        PrivacyService.hide_match(owner.id, partita.id)
+        PlayerVisibilityService.hide_match(owner.id, partita.id)
 
         body = _get(
             _client_for(app, visitatore), f"/player/profile/{owner.id}"
@@ -256,7 +256,7 @@ class TestProfiloDiUnAltro:
         id nasconderebbe la sfida di un altro giocatore, senza che nessuno
         l'abbia chiesto.
         """
-        from models.user.privacy_service import PrivacyService
+        from models.player.visibility_service import PlayerVisibilityService
 
         owner, altro = _player(), _player()
         avversario = _player()
@@ -269,7 +269,7 @@ class TestProfiloDiUnAltro:
 
         # Si nasconde **la partita di gara**: è l'unica cosa che si può
         # nascondere, e il numero è quello.
-        PrivacyService.hide_match(owner.id, partita.id)
+        PlayerVisibilityService.hide_match(owner.id, partita.id)
 
         body = _get(
             _client_for(app, visitatore), f"/player/profile/{owner.id}"

@@ -75,9 +75,9 @@ def conta_per_la_prima_gara(user: Optional[User]) -> bool:
 def _gare_dirette_da(user_ids: Iterable[int]):
     """Condizione SQL: la gara è diretta da uno di questi utenti.
 
-    Le tre strade per dirigere una gara (`PermissionChecker.
-    can_manage_competition`): il direttore della gara singola, l'assegnazione
-    sulla gara, l'assegnazione sul campionato a cui la gara appartiene.
+    Le tre strade per dirigere una gara (`puo_gestire_gara`): il direttore
+    della gara singola, l'assegnazione sulla gara, l'assegnazione sul
+    campionato a cui la gara appartiene.
     """
     ids = list(user_ids)
     sulla_gara = select(DirectorAssignment.entity_id).where(

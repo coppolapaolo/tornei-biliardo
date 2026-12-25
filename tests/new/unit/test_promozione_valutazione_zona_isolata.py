@@ -1,20 +1,20 @@
-"""La promozione a direttore regge un guasto della valutazione della zona.
+"""La promozione a direttore avvisa il segnale-domanda, e regge un suo guasto.
 
-`UserPermissionService._evaluate_demand_zone` avvolge la valutazione del
-segnale-domanda (ADR-036) in un `try/except`: «la promozione non deve fallire
-per la valutazione». Fino al 2026-09-13 chiamava la variante non decorata,
-nella transazione della promozione. Un errore di **flush** catturato lì lascia
-però la sessione da annullare: il `except` lo nascondeva, e al salvataggio la
-promozione falliva comunque. Con la variante decorata il guasto annulla solo il
-proprio savepoint (ADR-061).
+`UserPermissionService` pubblica `DirectorPromotedEvent`, e `models/demand`
+valuta la zona del nuovo direttore (ADR-036, ADR-098). La valutazione è in un
+savepoint suo: un errore di flush annulla solo quello, non la promozione
+(ADR-061). Fino al 2026-09-13 la promozione falliva al salvataggio.
 """
 
 from __future__ import annotations
 
 import uuid
 
+import pytest
+
 from models.base import db
 from models.demand.service import DemandSignalService
+from models.user.models import DirectorRequest
 from models.user.permission_service import UserPermissionService
 from models.user.privacy_models import UserPrivacySetting
 from models.user.role_enum import UserRole
@@ -60,3 +60,27 @@ def test_un_errore_di_flush_nella_valutazione_non_annulla_la_promozione(
     from models import User
 
     assert db.session.get(User, candidato_id).role == UserRole.DIRECTOR.value
+
+
+@pytest.mark.parametrize("strada", ["promozione diretta", "richiesta approvata"])
+def test_chi_diventa_direttore_fa_valutare_la_sua_zona(db_session, monkeypatch, strada):
+    admin = _utente(UserRole.ADMIN)
+    candidato = _utente(UserRole.PLAYER)
+    valutati = []
+    monkeypatch.setattr(
+        DemandSignalService,
+        "evaluate_zone_for_new_director",
+        staticmethod(valutati.append),
+    )
+
+    if strada == "promozione diretta":
+        UserPermissionService.promote_to_director(candidato.id, admin.id)
+    else:
+        richiesta = DirectorRequest(user_id=candidato.id)
+        db.session.add(richiesta)
+        db.session.commit()
+        UserPermissionService.process_director_request(
+            richiesta.id, admin, approve=True
+        )
+
+    assert valutati == [candidato.id]

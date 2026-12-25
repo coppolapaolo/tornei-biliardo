@@ -81,7 +81,7 @@ class TestAchievementWorkflowMatchBased:
         )
         # Metrica match-win = won_matches (nessun Match reale nel test).
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 1},
         ):
             EventBus.publish(event)
@@ -138,7 +138,7 @@ class TestAchievementWorkflowMatchBased:
 
         # Sotto soglia: l'evento innesca la rivalutazione, progresso = reale.
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 49},
         ):
             publish_win()
@@ -151,7 +151,7 @@ class TestAchievementWorkflowMatchBased:
 
         # Raggiunta la soglia: si sblocca.
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 50},
         ):
             publish_win()
@@ -322,7 +322,7 @@ class TestAchievementWorkflowXPBonus:
             score="5-2",
         )
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 1},
         ):
             EventBus.publish(event)
@@ -380,7 +380,7 @@ class TestAchievementWorkflowMultipleAchievements:
         )
         # 50ª vittoria reale: patch della metrica won_matches.
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 50},
         ):
             EventBus.publish(event)

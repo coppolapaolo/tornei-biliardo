@@ -455,11 +455,11 @@ class TestProfiloAltrui:
     def test_la_partita_nascosta_resta_fuori_da_tutte_le_viste(
         self, app, paolo_e_pietro
     ):
-        from models.user.privacy_service import PrivacyService
+        from models.player.visibility_service import PlayerVisibilityService
 
         paolo, torneo = paolo_e_pietro["paolo"], paolo_e_pietro["torneo"]
         self._apri(paolo)
-        PrivacyService.hide_match(paolo.id, torneo.id)
+        PlayerVisibilityService.hide_match(paolo.id, torneo.id)
 
         body = _get(
             _client_for(app, paolo_e_pietro["gianni"]), f"/player/profile/{paolo.id}"

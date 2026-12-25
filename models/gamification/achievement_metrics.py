@@ -71,9 +71,9 @@ class AchievementMetrics:
 
     @staticmethod
     def _match_wins(user_id: int) -> int:
-        from models.user.services import UserStatsService
+        from models.player.stats_service import PlayerStatsService
 
-        return int(UserStatsService.get_user_stats(user_id).get("won_matches", 0))
+        return int(PlayerStatsService.get_user_stats(user_id).get("won_matches", 0))
 
     @staticmethod
     def _tournament_participation(user_id: int) -> int:

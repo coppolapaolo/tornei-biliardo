@@ -19,6 +19,7 @@ unico, non c'e' nessun tabellone e la pagina non esiste.
 from flask import abort, render_template
 from flask_login import current_user
 
+from models.competition.direzione import puo_gestire_gara
 from models import db, Gara, Inscription, Match
 from models.competition.tabellone_della_gara import (
     albero_della_gara,
@@ -47,8 +48,8 @@ def gara_bracket(gara_id):
     if not quale.da_mostrare:
         abort(404)
 
-    user_can_manage = (
-        current_user.is_authenticated and current_user.can_manage_competition(gara_id)
+    user_can_manage = current_user.is_authenticated and puo_gestire_gara(
+        current_user, gara_id
     )
 
     # I ritirati restano nel tabellone — non lo si tocca dopo il sorteggio
