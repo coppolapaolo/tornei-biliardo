@@ -301,7 +301,7 @@ class TestFuoriDallAllenamento:
 
     def test_la_x_non_lo_offre(self, db_session):
         """Il punteggio della X è una differenza triangoli in classifica."""
-        from models.challenge.services import ChallengeService
+        from models.competition.prova_della_x import ProvaDellaXService
 
         con_estrazione = _esercizio(db_session)
         normale = Challenge(
@@ -315,7 +315,7 @@ class TestFuoriDallAllenamento:
         db_session.add(normale)
         db_session.flush()
 
-        offribili = {c.id for c in ChallengeService.get_challenges_for_x_choice()}
+        offribili = {c.id for c in ProvaDellaXService.esercizi_offribili()}
 
         assert normale.id in offribili
         assert con_estrazione.id not in offribili

@@ -20,7 +20,7 @@ from models.classification.classifica_di_turno import (
     classifica_corrente,
 )
 from models.classification.models import RoundClassification
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.competition.models import Gara
 from models.competition.round_service import RoundService
 from models.competition.state_service import StateService
@@ -187,7 +187,7 @@ class TestProvaAlPostoDellaX:
         _convalida_x(gara.id, 1, direttore)
         assert _in_pari(gara.id)[con_x.player1_id][1:] == (1, 2)
 
-        ChallengeService.reset_x_replacement(
+        ProvaDellaXService.azzera(
             gara_id=gara.id,
             round_number=1,
             user_id=con_x.player1_id,

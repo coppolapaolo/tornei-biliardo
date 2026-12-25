@@ -1,8 +1,8 @@
 """La prova della X si salva anche se l'XP non parte (2026-11-10).
 
 Il difetto, trovato da una revisione il 2026-11-10:
-`ChallengeService.complete_x_replacement_attempt` e
-`create_x_replacement_attempt` non avevano `@transactional`. Il punteggio
+`ProvaDellaXService.dichiara` e
+`ProvaDellaXService.inizia` non avevano `@transactional`. Il punteggio
 dichiarato dal giocatore finiva su disco solo perché, subito dopo, l'handler
 dell'XP chiamava `LevelService.award_xp`: fuori da ogni transazione quello è
 «il più esterno» (ADR-061) e salvava l'intera sessione, prova compresa.
@@ -26,7 +26,7 @@ import pytest
 
 from models.base import db, utc_now
 from models.challenge.models import Challenge, ChallengeAttempt
-from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.inscription_service import InscriptionService
 from models.competition.round_service import RoundService
@@ -118,7 +118,7 @@ def _login(client, utente):
 
 def test_il_punteggio_resta_anche_se_l_xp_fallisce(client, db_session, gara_con_x):
     gara_id, giocatore_id = gara_con_x["gara_id"], gara_con_x["giocatore_id"]
-    prova_id = ChallengeService.create_x_replacement_attempt(
+    prova_id = ProvaDellaXService.inizia(
         user_id=giocatore_id, gara_id=gara_id, round_number=1
     ).id
     db_session.commit()
@@ -148,7 +148,7 @@ def test_il_punteggio_resta_anche_se_l_xp_fallisce(client, db_session, gara_con_
 def test_la_prova_aperta_resta_anche_senza_altro_che_salvi(db_session, gara_con_x):
     gara_id, giocatore_id = gara_con_x["gara_id"], gara_con_x["giocatore_id"]
 
-    prova_id = ChallengeService.create_x_replacement_attempt(
+    prova_id = ProvaDellaXService.inizia(
         user_id=giocatore_id, gara_id=gara_id, round_number=1
     ).id
     db.session.rollback()

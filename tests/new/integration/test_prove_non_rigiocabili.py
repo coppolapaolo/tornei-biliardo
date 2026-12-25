@@ -15,7 +15,7 @@ non guardava in che stato fosse la prova né di che genere fosse.
   abbinamento»).
 * `challenge.start_attempt` prendeva gara e turno dal modulo: il legame fra una
   prova e una gara nasceva senza il controllo «ha davvero la X in quel turno»,
-  che vive in `create_x_replacement_attempt`.
+  che vive in `ProvaDellaXService.inizia`.
 
 Qui si percorrono le strade via HTTP, come le percorre un giocatore, e si
 verifica anche che quelle legittime continuino a funzionare.
@@ -32,6 +32,7 @@ from models.base import db, utc_now
 from models.challenge.models import Challenge, ChallengeAttempt
 from models.challenge.recording import RecordingMode
 from models.challenge.services import ChallengeService
+from models.competition.prova_della_x import ProvaDellaXService
 from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.inscription_service import InscriptionService
 from models.competition.models import Gara
@@ -336,12 +337,12 @@ class TestLaProvaDellaX:
     ):
         """La correzione del direttore non è una seconda chiusura del giocatore."""
         gara, di_turno = gara_con_x["gara"], gara_con_x["giocatore"]
-        prova = ChallengeService.create_x_replacement_attempt(
+        prova = ProvaDellaXService.inizia(
             user_id=di_turno.id, gara_id=gara.id, round_number=1
         )
-        ChallengeService.complete_x_replacement_attempt(prova.id, score=4)
+        ProvaDellaXService.dichiara(prova.id, score=4)
 
-        ChallengeService.validate_x_replacement(
+        ProvaDellaXService.convalida(
             gara_id=gara.id,
             round_number=1,
             user_id=di_turno.id,

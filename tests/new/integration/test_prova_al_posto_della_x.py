@@ -5,8 +5,8 @@
 stare fermo e ottiene «il match vinto e una differenza rack **pari al punteggio
 nella challenge**».
 
-La macchina per farlo c'era tutta e funzionava — `create_x_replacement_attempt`
-verifica che il bye sia davvero suo, `complete_x_replacement_attempt` valida il
+La macchina per farlo c'era tutta e funzionava — `ProvaDellaXService.inizia`
+verifica che il bye sia davvero suo, `ProvaDellaXService.dichiara` valida il
 punteggio contro la distanza del turno e lo scrive sul match — ma **nessuno la
 raggiungeva**. Il collegamento che il giocatore vedeva partiva da
 `challenge.start_attempt`, e la chiusura passava da `complete_attempt`, che
@@ -15,7 +15,7 @@ zero, esattamente come chi era rimasto fermo.
 
 Perché nessun test lo vedeva, ed è il motivo per cui questo file esiste: tutti i
 test della X con prova chiamavano i servizi **direttamente**
-(`_create_x_replacement_match_result`, `update_bye_match_from_challenge`);
+(`_scrivi_sul_match`, `update_bye_match_from_challenge`);
 nessuno percorreva la strada di un giocatore. È il caso che `tests/CLAUDE.md`
 assegna al livello e2e — «può rompersi nel passaggio interfaccia↔server» — e per
 questa funzione un e2e non esisteva.
@@ -413,7 +413,7 @@ class TestNessunoPuoFabbricarsiUnaX:
     def test_chi_non_ha_la_x_non_puo_avviare_la_prova(
         self, client, db_session, gara_con_x
     ):
-        """`create_x_replacement_attempt` verifica che il bye sia davvero suo."""
+        """`ProvaDellaXService.inizia` verifica che il bye sia davvero suo."""
         gara = gara_con_x["gara"]
         _login(client, gara_con_x["altri"][0])
 

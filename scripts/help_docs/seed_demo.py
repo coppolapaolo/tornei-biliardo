@@ -1953,7 +1953,7 @@ def _create_prove_forme(db, venue, challenges):
       «Prima di avviare il turno 2».
     """
     from models.base import utc_now
-    from models.challenge.services import ChallengeService
+    from models.competition.prova_della_x import ProvaDellaXService
     from models.competition.inscription_service import InscriptionService
     from models.competition.round_service import RoundService
     from models.competition.services import GaraService
@@ -2080,11 +2080,11 @@ def _create_prove_forme(db, venue, challenges):
         )
         for match in partite(gara):
             if match.is_bye:
-                tentativo = ChallengeService.create_x_replacement_attempt(
+                tentativo = ProvaDellaXService.inizia(
                     user_id=match.player1_id, gara_id=gara.id, round_number=1
                 )
                 db.session.commit()
-                ChallengeService.complete_x_replacement_attempt(tentativo.id, 3)
+                ProvaDellaXService.dichiara(tentativo.id, 3)
             else:
                 _score_match(db, match)
         db.session.commit()

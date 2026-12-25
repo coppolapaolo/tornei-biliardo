@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 08:58+0000\n"
+"POT-Creation-Date: 2026-12-25 11:35+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -314,7 +314,7 @@ msgstr ""
 
 #: models/campionato/tournament_service.py:453
 #: models/competition/services.py:687
-#: routes/admin/competition/form_parser.py:129
+#: routes/admin/competition/form_parser.py:130
 msgid ""
 "Le finali per piazzamento si giocano fra due gironi: scegli «Gironi: fino"
 " a 2», oppure un'altra fase finale."
@@ -432,33 +432,33 @@ msgstr "Without a category: %(nomi)s."
 msgid "Categorie senza livello: %(nomi)s."
 msgstr "Categories without a level: %(nomi)s."
 
-#: models/challenge/authoring.py:98
+#: models/challenge/authoring.py:99
 msgid "Questo esercizio ha già delle prove registrate"
 msgstr "This drill already has recorded attempts"
 
-#: models/challenge/authoring.py:290 models/challenge/profile_service.py:94
-#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:87
-#: models/competition/gara_challenge_service.py:84
+#: models/challenge/authoring.py:270 models/challenge/profile_service.py:94
+#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:88
+#: models/competition/gara_challenge_service.py:85
 #: models/training_sheet/services.py:247
 #: routes/admin/competition/challenges.py:178
 #: routes/admin/competition/challenges.py:188
 msgid "Esercizio non trovato"
 msgstr "Drill not found"
 
-#: models/challenge/authoring.py:307
+#: models/challenge/authoring.py:287
 msgid "Alla copia manca l'immagine"
 msgstr "The copy has no image"
 
-#: models/challenge/authoring.py:357
+#: models/challenge/authoring.py:337
 msgid "Colpo per colpo l'esercizio è a punteggio, non riuscito o no."
 msgstr "Shot by shot the exercise is scored, not passed or failed."
 
-#: models/challenge/authoring.py:363
+#: models/challenge/authoring.py:343
 #, python-format
 msgid "Di' quanti colpi ha una prova: da %(min)s a %(max)s."
 msgstr "Say how many shots an attempt has: from %(min)s to %(max)s."
 
-#: models/challenge/authoring.py:381
+#: models/challenge/authoring.py:361
 msgid ""
 "Colpo per colpo serve un bersaglio: l'esercizio va disegnato, e nel "
 "disegno va messo il bersaglio."
@@ -466,7 +466,7 @@ msgstr ""
 "Shot by shot needs a target: the exercise has to be drawn, and the "
 "drawing has to have the target in it."
 
-#: models/challenge/authoring.py:429
+#: models/challenge/authoring.py:409
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr "The drill needs instructions for whoever plays it"
 
@@ -851,100 +851,79 @@ msgstr[1] "At this pace you finish at %(proj)s: %(num)s points below your usual.
 msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
 msgstr "At this pace you finish at %(proj)s: your usual."
 
-#: models/challenge/services.py:423 models/challenge/services.py:926
+#: models/challenge/services.py:343 models/competition/prova_della_x.py:195
 msgid "Questa prova è già stata registrata."
 msgstr "This attempt has already been recorded."
 
-#: models/challenge/services.py:516
+#: models/challenge/services.py:417
 msgid "Questa prova appartiene a una scheda: si segna dalla seduta."
 msgstr "This attempt belongs to a training sheet: score it from the session."
 
-#: models/challenge/services.py:520
+#: models/challenge/services.py:421
 msgid "Questa prova appartiene a una gara: si registra da lì."
 msgstr "This attempt belongs to a competition: record it from there."
 
-#: models/challenge/services.py:524 models/challenge/services.py:1370
+#: models/challenge/services.py:425 models/challenge/services.py:769
 msgid "Questo esercizio si registra colpo per colpo, non col totale."
 msgstr "This exercise is recorded shot by shot, not with the total."
 
-#: models/challenge/services.py:541 models/prova/service.py:249
+#: models/challenge/services.py:442 models/prova/service.py:249
 #: models/prova/service.py:481 models/prova/service.py:492
 #: models/training_sheet/session_service.py:386
 msgid "Prova non trovata"
 msgstr "Attempt not found"
 
-#: models/challenge/services.py:543
+#: models/challenge/services.py:444
 msgid "Questa prova non è tua"
 msgstr "This attempt is not yours"
 
-#: models/challenge/services.py:599
+#: models/challenge/services.py:500
 msgid "Questa prova appartiene a una scheda: si corregge dalla seduta."
 msgstr "This attempt belongs to a training sheet: correct it from the session."
 
-#: models/challenge/services.py:603
+#: models/challenge/services.py:504
 msgid "Questa prova appartiene a una gara: non si cancella da qui."
 msgstr "This attempt belongs to a competition: it can't be deleted from here."
 
-#: models/challenge/services.py:890
-msgid ""
-"Il direttore non ha ancora scelto l'esercizio da giocare al posto della X"
-" in questa gara."
-msgstr ""
-"The director has not yet chosen the drill to play in place of the X in "
-"this competition."
-
-#: models/challenge/services.py:946 models/challenge/services.py:1080
-#, python-format
-msgid ""
-"Il punteggio della prova deve essere compreso fra 0 e %(massimo)s, la "
-"differenza più ampia ottenibile in questo turno."
-msgstr ""
-"The challenge score must be between 0 and %(massimo)s, the widest rack "
-"difference achievable in this round."
-
-#: models/challenge/services.py:1071
-msgid "Serve un punteggio: la prova non ne ha ancora uno registrato."
-msgstr "A score is needed: none has been recorded for this drill yet."
-
-#: models/challenge/services.py:1388 models/challenge/shot_service.py:162
+#: models/challenge/services.py:787 models/challenge/shot_service.py:163
 #: models/training_sheet/session_service.py:580
 msgid "Questa variante non è di questo esercizio"
 msgstr "This variant does not belong to this drill"
 
-#: models/challenge/shot_service.py:90
+#: models/challenge/shot_service.py:91
 msgid "Questo esercizio non si registra colpo per colpo"
 msgstr "This exercise is not recorded shot by shot"
 
-#: models/challenge/shot_service.py:92
+#: models/challenge/shot_service.py:93
 msgid "Non è così che si registra questo esercizio"
 msgstr "This is not how this exercise is recorded"
 
-#: models/challenge/shot_service.py:139 models/challenge/shot_service.py:203
-#: models/challenge/shot_service.py:233
+#: models/challenge/shot_service.py:140 models/challenge/shot_service.py:204
+#: models/challenge/shot_service.py:234
 msgid "Hai già tirato tutti i colpi: chiudi la prova o annulla l'ultimo."
 msgstr "You have taken all the shots: close the attempt or undo the last one."
 
-#: models/challenge/shot_service.py:146
+#: models/challenge/shot_service.py:147
 msgid "Questo esercizio non ha un bersaglio."
 msgstr "This exercise has no target."
 
-#: models/challenge/shot_service.py:149
+#: models/challenge/shot_service.py:150
 msgid "Tocca il panno nel punto in cui si è fermata la bianca."
 msgstr "Tap the cloth where the cue ball stopped."
 
-#: models/challenge/shot_service.py:198 models/challenge/shot_service.py:228
+#: models/challenge/shot_service.py:199 models/challenge/shot_service.py:229
 msgid "Questo esercizio non ha niente da estrarre."
 msgstr "This exercise has nothing to draw."
 
-#: models/challenge/shot_service.py:237
+#: models/challenge/shot_service.py:238
 msgid "Estrai la consegna prima di registrare il colpo."
 msgstr "Draw the task before recording the shot."
 
-#: models/challenge/shot_service.py:266
+#: models/challenge/shot_service.py:267
 msgid "Non c'è nessun colpo da annullare."
 msgstr "There is no shot to undo."
 
-#: models/challenge/shot_service.py:313
+#: models/challenge/shot_service.py:314
 msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr "The attempt closes after the last shot: there are still some to go."
 
@@ -1347,41 +1326,41 @@ msgstr ""
 "with."
 
 #: models/competition/gara_challenge.py:177
-#: models/competition/gara_challenge_service.py:212
+#: models/competition/gara_challenge_service.py:213
 msgid "Esercizio della gara non trovato"
 msgstr "Competition drill not found"
 
-#: models/competition/gara_challenge_service.py:79
+#: models/competition/gara_challenge_service.py:80
 msgid "Esercizio già presente per questo turno della gara"
 msgstr "This drill is already set for this round of the competition"
 
-#: models/competition/gara_challenge_service.py:218
+#: models/competition/gara_challenge_service.py:219
 #, python-format
 msgid "Raggiunto il numero massimo di tentativi (%(max)s)"
 msgstr "Maximum number of attempts reached (%(max)s)"
 
-#: models/competition/gara_challenge_service.py:230
+#: models/competition/gara_challenge_service.py:231
 msgid "Specificare se l'esercizio è riuscito"
 msgstr "Specify whether the drill was successful"
 
-#: models/competition/gara_challenge_service.py:232
+#: models/competition/gara_challenge_service.py:233
 msgid "Specificare il punteggio"
 msgstr "Specify the score"
 
-#: models/competition/gara_challenge_service.py:237
+#: models/competition/gara_challenge_service.py:238
 msgid "Il punteggio non può essere negativo"
 msgstr "The score cannot be negative"
 
-#: models/competition/gara_challenge_service.py:305
-#: routes/admin/match/challenges.py:162
+#: models/competition/gara_challenge_service.py:306
+#: models/competition/prova_della_x.py:190 routes/admin/match/challenges.py:162
 msgid "Tentativo non trovato"
 msgstr "Attempt not found"
 
-#: models/competition/gara_challenge_service.py:311
+#: models/competition/gara_challenge_service.py:312
 msgid "La gara non è in corso: i tentativi non si tolgono più."
 msgstr "The competition is not in progress: attempts can no longer be removed."
 
-#: models/competition/gara_challenge_service.py:316
+#: models/competition/gara_challenge_service.py:317
 #, python-format
 msgid ""
 "Il turno %(n)s è già partito: i tentativi dell'esercizio dopo il turno "
@@ -1529,7 +1508,7 @@ msgstr ""
 "needs at least %(minimo)s."
 
 #: models/competition/gironi_service.py:337
-#: routes/admin/competition/rounds.py:120
+#: routes/admin/competition/rounds.py:119
 msgid "Il numero di gironi non è valido."
 msgstr "Invalid number of groups."
 
@@ -1553,18 +1532,18 @@ msgid "Il numero di qualificati non è valido."
 msgstr "Invalid number of qualifiers."
 
 #: models/competition/inscription_service.py:72
-#: routes/admin/competition/inscriptions.py:170
-#: routes/admin/competition/inscriptions.py:335
+#: routes/admin/competition/inscriptions.py:171
+#: routes/admin/competition/inscriptions.py:336
 msgid "Gara non trovata."
 msgstr "Competition not found."
 
 #: models/competition/inscription_service.py:77
-#: routes/admin/competition/inscriptions.py:203
+#: routes/admin/competition/inscriptions.py:204
 msgid "In una competizione di prova si iscrivono solo i giocatori fittizi."
 msgstr "Only dummy players can enter a trial competition."
 
 #: models/competition/inscription_service.py:84
-#: routes/admin/competition/inscriptions.py:177
+#: routes/admin/competition/inscriptions.py:178
 msgid ""
 "Non è possibile iscrivere utenti quando la gara non è in fase di "
 "iscrizione."
@@ -1655,20 +1634,20 @@ msgstr "The start date must be before the end date!"
 
 #: models/competition/inscription_service.py:984
 #: models/competition/inscription_service.py:1028
-#: models/competition/participant_reassign_service.py:373
+#: models/competition/participant_reassign_service.py:374
 #: models/competition/round_cancellation.py:33
 #: models/competition/round_cancellation.py:154
-#: models/competition/round_creation.py:429
-#: models/competition/round_creation.py:469
-#: models/competition/round_manager.py:51
-#: models/competition/round_service.py:70 models/competition/services.py:363
+#: models/competition/round_creation.py:439
+#: models/competition/round_creation.py:478
+#: models/competition/round_manager.py:50
+#: models/competition/round_service.py:71 models/competition/services.py:363
 #: models/competition/services.py:901 models/competition/services.py:936
 #: models/competition/services.py:952 models/competition/services.py:1193
 #: models/competition/services.py:1215 models/competition/services.py:1222
 #: models/competition/services.py:1229 models/competition/services.py:1461
-#: models/competition/showcase_service.py:188
-#: models/competition/showcase_service.py:221
-#: models/competition/withdraw_policy_service.py:262
+#: models/competition/showcase_service.py:158
+#: models/competition/showcase_service.py:191
+#: models/competition/withdraw_policy_service.py:263
 #, python-format
 msgid "Gara %(id)s non trovata"
 msgstr "Competition %(id)s not found"
@@ -1716,46 +1695,46 @@ msgstr "Unknown form: %(v)s"
 msgid "%(disciplina)s del %(data)s"
 msgstr "%(disciplina)s, %(data)s"
 
-#: models/competition/participant_reassign_service.py:380
+#: models/competition/participant_reassign_service.py:381
 #, python-format
 msgid "Utente sorgente %(id)s non trovato"
 msgstr "Source user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:383
+#: models/competition/participant_reassign_service.py:384
 #, python-format
 msgid "Utente destinazione %(id)s non trovato"
 msgstr "Target user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:386
+#: models/competition/participant_reassign_service.py:387
 msgid "Sorgente e destinazione coincidono"
 msgstr "Source and target are the same"
 
-#: models/competition/participant_reassign_service.py:389
+#: models/competition/participant_reassign_service.py:390
 msgid "Impossibile spostare la partecipazione di un amministratore"
 msgstr "An administrator's participation cannot be moved"
 
-#: models/competition/participant_reassign_service.py:395
+#: models/competition/participant_reassign_service.py:396
 msgid "Solo un amministratore può spostare una partecipazione"
 msgstr "Only an administrator can move a participation"
 
-#: models/competition/participant_reassign_service.py:401
+#: models/competition/participant_reassign_service.py:402
 #, python-format
 msgid "L'utente %(utente)s non risulta iscritto alla gara %(gara)s"
 msgstr "User %(utente)s is not registered for competition %(gara)s"
 
-#: models/competition/participant_reassign_service.py:412
+#: models/competition/participant_reassign_service.py:413
 msgid "iscrizione"
 msgstr "registration"
 
-#: models/competition/participant_reassign_service.py:417
+#: models/competition/participant_reassign_service.py:418
 msgid "partita"
 msgstr "match"
 
-#: models/competition/participant_reassign_service.py:425
+#: models/competition/participant_reassign_service.py:426
 msgid "spareggio"
 msgstr "tiebreaker"
 
-#: models/competition/participant_reassign_service.py:429
+#: models/competition/participant_reassign_service.py:430
 #, python-format
 msgid ""
 "L'utente %(utente)s compare già nella gara %(gara)s (%(dove)s): "
@@ -1764,7 +1743,7 @@ msgstr ""
 "User %(utente)s already appears in competition %(gara)s (%(dove)s): move "
 "cancelled. The two participations must be merged by hand."
 
-#: models/competition/participant_reassign_service.py:536
+#: models/competition/participant_reassign_service.py:537
 #, python-format
 msgid ""
 "Conflitto su %(colonna)s: il destinatario ha già una riga equivalente. "
@@ -1806,6 +1785,32 @@ msgstr "Before starting round %(n)s: %(cosa)s."
 msgid "Prima di chiudere la gara: %(cosa)s."
 msgstr "Before closing the competition: %(cosa)s."
 
+#: models/competition/prova_della_x.py:140
+msgid "Nessuna X da sostituire in questo turno."
+msgstr "There is no bye to replace in this round."
+
+#: models/competition/prova_della_x.py:153
+msgid ""
+"Il direttore non ha ancora scelto l'esercizio da giocare al posto della X"
+" in questa gara."
+msgstr ""
+"The director has not yet chosen the drill to play in place of the X in "
+"this competition."
+
+#: models/competition/prova_della_x.py:214
+#: models/competition/prova_della_x.py:342
+#, python-format
+msgid ""
+"Il punteggio della prova deve essere compreso fra 0 e %(massimo)s, la "
+"differenza più ampia ottenibile in questo turno."
+msgstr ""
+"The challenge score must be between 0 and %(massimo)s, the widest rack "
+"difference achievable in this round."
+
+#: models/competition/prova_della_x.py:333
+msgid "Serve un punteggio: la prova non ne ha ancora uno registrato."
+msgstr "A score is needed: none has been recorded for this drill yet."
+
 #: models/competition/riconferma.py:163
 msgid "Iscrizione non trovata"
 msgstr "Registration not found"
@@ -1846,20 +1851,20 @@ msgstr ""
 "The start cannot be cancelled: results (even partial ones) have already "
 "been entered"
 
-#: models/competition/round_creation.py:483
+#: models/competition/round_creation.py:492
 #, python-format
 msgid "Turno %(turno)s non valido"
 msgstr "Round %(turno)s is not valid"
 
-#: models/competition/round_creation.py:512
-#: models/competition/round_service.py:158
-#: models/competition/round_service.py:167
-#: models/competition/round_service.py:232
+#: models/competition/round_creation.py:521
+#: models/competition/round_service.py:159
+#: models/competition/round_service.py:168
+#: models/competition/round_service.py:233
 #, python-format
 msgid "Strategia di abbinamento «%(nome)s» non trovata"
 msgstr "Pairing strategy “%(nome)s” not found"
 
-#: models/competition/round_creation.py:534
+#: models/competition/round_creation.py:543
 #, python-format
 msgid ""
 "Il turno %(turno)s della gara %(gara)s non produce accoppiamenti: non c'è"
@@ -1868,7 +1873,7 @@ msgstr ""
 "Round %(turno)s of competition %(gara)s produces no pairings: there is no"
 " round to start"
 
-#: models/competition/round_manager.py:94
+#: models/competition/round_manager.py:93
 msgid ""
 "Il turno è bloccato perché un turno successivo è già iniziato: quel turno"
 " si è formato su questa classifica. Per intervenire qui, annulla prima il"
@@ -1878,29 +1883,29 @@ msgstr ""
 "round was drawn from these standings. To change something here, cancel "
 "the later round first."
 
-#: models/competition/round_manager.py:131
-#: models/competition/round_manager.py:266
+#: models/competition/round_manager.py:130
+#: models/competition/round_manager.py:265
 #: models/individual_match/scored_match_service.py:221
 #: models/match/correction_service.py:81
-#: models/match/trio_scoring_service.py:377 models/tpa/services.py:210
+#: models/match/trio_scoring_service.py:380 models/tpa/services.py:210
 #: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:125
-#: routes/admin/match/scoring.py:153 routes/admin/match/scoring.py:284
+#: routes/admin/match/scoring.py:153 routes/admin/match/scoring.py:281
 msgid "Partita non trovata"
 msgstr "Match not found"
 
-#: models/competition/round_manager.py:139
-#: models/competition/round_manager.py:307
-#: models/competition/round_manager.py:435
+#: models/competition/round_manager.py:138
+#: models/competition/round_manager.py:301
+#: models/competition/round_manager.py:429
 #: models/competition/spareggio_service.py:692
 #: models/competition/spareggio_service.py:760
 #: models/competition/spareggio_service.py:964
-#: models/competition/withdraw_policy_service.py:95
+#: models/competition/withdraw_policy_service.py:96
 #: models/giudizio/service.py:351 models/giudizio/service.py:421
 #: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr "Competition not found"
 
-#: models/competition/round_manager.py:162
+#: models/competition/round_manager.py:161
 msgid ""
 "Gara certificata da spareggio: annulla prima lo spareggio per modificare "
 "le partite"
@@ -1908,7 +1913,7 @@ msgstr ""
 "Competition certified by tiebreaker: cancel the tiebreaker first to "
 "modify the matches"
 
-#: models/competition/round_manager.py:190
+#: models/competition/round_manager.py:189
 msgid ""
 "Gara in fase di spareggio (SSR): concludi lo spareggio prima di "
 "modificare i risultati"
@@ -1916,28 +1921,28 @@ msgstr ""
 "Competition in tiebreaker phase (SSR): finish the tiebreaker before "
 "modifying results"
 
-#: models/competition/round_manager.py:195
+#: models/competition/round_manager.py:194
 msgid "La gara è già completata"
 msgstr "The competition is already completed"
 
-#: models/competition/round_manager.py:197
+#: models/competition/round_manager.py:196
 msgid "La gara è ancora in fase di iscrizione"
 msgstr "The competition is still in the registration phase"
 
-#: models/competition/round_manager.py:198
+#: models/competition/round_manager.py:197
 #, python-format
 msgid "La gara non è in corso (stato: %(status)s)"
 msgstr "The competition is not in progress (status: %(status)s)"
 
-#: models/competition/round_manager.py:268
+#: models/competition/round_manager.py:267
 msgid "Partita non trovata in questa gara"
 msgstr "Match not found in this competition"
 
-#: models/competition/round_manager.py:289
+#: models/competition/round_manager.py:283
 msgid "Partita azzerata"
 msgstr "Match reset"
 
-#: models/competition/round_manager.py:325
+#: models/competition/round_manager.py:319
 msgid ""
 "Gara certificata da spareggio: annulla prima lo spareggio per cancellare "
 "il turno"
@@ -1945,16 +1950,16 @@ msgstr ""
 "Competition certified by tiebreaker: cancel the tiebreaker first to "
 "cancel the round"
 
-#: models/competition/round_manager.py:334
+#: models/competition/round_manager.py:328
 msgid "Non puoi cancellare un turno precedente a quello corrente"
 msgstr "You cannot cancel a round before the current one"
 
-#: models/competition/round_manager.py:344
+#: models/competition/round_manager.py:338
 #, python-format
 msgid "Nessuna partita nel turno %(turno)s"
 msgstr "No matches in round %(turno)s"
 
-#: models/competition/round_manager.py:377
+#: models/competition/round_manager.py:371
 msgid ""
 "Alcune partite hanno già risultati parziali: azzerale prima di cancellare"
 " il turno."
@@ -1962,35 +1967,35 @@ msgstr ""
 "Some matches already have partial results: reset them before cancelling "
 "the round."
 
-#: models/competition/round_manager.py:425
+#: models/competition/round_manager.py:419
 #, python-format
 msgid "Turno %(turno)s cancellato"
 msgstr "Round %(turno)s cancelled"
 
-#: models/competition/round_manager.py:460
+#: models/competition/round_manager.py:454
 #, python-format
 msgid "Nessuna partita conclusa nel turno %(turno)s"
 msgstr "No finished matches in round %(turno)s"
 
-#: models/competition/round_manager.py:504
+#: models/competition/round_manager.py:498
 #, python-format
 msgid "%(num)d partita azzerata."
 msgid_plural "Tutte le %(num)d partite azzerate."
 msgstr[0] "%(num)d match reset."
 msgstr[1] "All %(num)d matches reset."
 
-#: models/competition/round_manager.py:510
+#: models/competition/round_manager.py:504
 #, python-format
 msgid "%(num)d partita azzerata, errori: %(errori)d."
 msgid_plural "%(num)d partite azzerate, errori: %(errori)d."
 msgstr[0] "%(num)d match reset, errors: %(errori)d."
 msgstr[1] "%(num)d matches reset, errors: %(errori)d."
 
-#: models/competition/round_service.py:73
+#: models/competition/round_service.py:74
 msgid "La gara è già iniziata!"
 msgstr "The competition has already started!"
 
-#: models/competition/round_service.py:90
+#: models/competition/round_service.py:91
 #, python-format
 msgid "Servono almeno %(num)s iscritti per avviare la gara!"
 msgstr "At least %(num)s players are needed to start the competition!"
@@ -2147,20 +2152,20 @@ msgstr ""
 msgid "Il link non sembra un indirizzo valido."
 msgstr "The link does not look like a valid address."
 
-#: models/competition/showcase_service.py:194
+#: models/competition/showcase_service.py:164
 #, python-format
 msgid "L'indirizzo «%(slug)s» è già usato da un'altra gara. Scegline un altro."
 msgstr ""
 "The address “%(slug)s” is already used by another competition. Choose a "
 "different one."
 
+#: models/competition/showcase_service.py:256
 #: models/competition/showcase_service.py:286
-#: models/competition/showcase_service.py:316
 #, python-format
 msgid "Campionato %(id)s non trovato"
 msgstr "Championship %(id)s not found"
 
-#: models/competition/showcase_service.py:292
+#: models/competition/showcase_service.py:262
 #, python-format
 msgid ""
 "L'indirizzo «%(slug)s» è già usato da un altro campionato. Scegline un "
@@ -2325,7 +2330,7 @@ msgid "Il giocatore %(id)s non appartiene a questo gruppo"
 msgstr "Player %(id)s does not belong to this group"
 
 #: models/competition/spareggio_service.py:838
-#: routes/admin/competition/rounds.py:482
+#: routes/admin/competition/rounds.py:481
 #, python-format
 msgid "Punteggi SSR per posizione %(posizione)s salvati"
 msgstr "SSR scores for position %(posizione)s saved"
@@ -2379,11 +2384,11 @@ msgstr ""
 "registered: %(iscritti)s)"
 
 #: models/competition/state_service.py:194
-#: models/competition/state_service.py:268
+#: models/competition/state_service.py:274
 msgid "Partite ancora in corso"
 msgstr "Matches still in progress"
 
-#: models/competition/state_service.py:238
+#: models/competition/state_service.py:244
 #, python-format
 msgid ""
 "Transizione non ammessa: la gara è «%(attuale)s», serve uno fra "
@@ -2392,18 +2397,18 @@ msgstr ""
 "Transition not allowed: the competition is “%(attuale)s”, it must be one "
 "of %(ammessi)s."
 
-#: models/competition/trio_service.py:51 models/competition/trio_service.py:139
+#: models/competition/trio_service.py:52 models/competition/trio_service.py:139
 #: models/competition/trio_service.py:158
-#: models/competition/trio_service.py:242
-#: models/competition/trio_service.py:293
-#: models/competition/trio_service.py:354
-#: models/competition/trio_service.py:423 routes/player/matches.py:31
-#: routes/player/matches.py:68 routes/player/matches.py:95
-#: routes/player/matches.py:120
+#: models/competition/trio_service.py:241
+#: models/competition/trio_service.py:291
+#: models/competition/trio_service.py:351
+#: models/competition/trio_service.py:419 routes/player/matches.py:32
+#: routes/player/matches.py:69 routes/player/matches.py:96
+#: routes/player/matches.py:121
 msgid "Partita a tre non trovata"
 msgstr "Three-player match not found"
 
-#: models/competition/trio_service.py:55
+#: models/competition/trio_service.py:56
 msgid "Vincitore non valido per questa partita a tre"
 msgstr "Invalid winner for this three-player match"
 
@@ -2411,38 +2416,38 @@ msgstr "Invalid winner for this three-player match"
 msgid "Nessun triangolo da rimuovere"
 msgstr "No rack to remove"
 
-#: models/competition/trio_service.py:363
+#: models/competition/trio_service.py:360
 msgid "Impossibile registrare il forfait"
 msgstr "Unable to record the forfeit"
 
-#: models/competition/trio_service.py:435
+#: models/competition/trio_service.py:431
 msgid "I punteggi non possono essere negativi"
 msgstr "Scores cannot be negative"
 
-#: models/competition/trio_service.py:439
+#: models/competition/trio_service.py:435
 #, python-format
 msgid "Punteggio massimo per giocatore: %(massimo)s (distanza %(distanza)s)"
 msgstr "Maximum score per player: %(massimo)s (distance %(distanza)s)"
 
-#: models/competition/withdraw_policy_service.py:103
+#: models/competition/withdraw_policy_service.py:104
 #, python-format
 msgid "La gara non è ancora partita: %(nome)s si toglie dagli iscritti."
 msgstr ""
 "The competition has not started yet: remove %(nome)s from the registered "
 "players."
 
-#: models/competition/withdraw_policy_service.py:109
+#: models/competition/withdraw_policy_service.py:110
 msgid "A gara conclusa o in spareggio il ritiro non si registra più."
 msgstr ""
 "Once the competition is over or in the tiebreak, a withdrawal can no "
 "longer be recorded."
 
-#: models/competition/withdraw_policy_service.py:118
+#: models/competition/withdraw_policy_service.py:119
 #, python-format
 msgid "%(nome)s non è iscritto a questa gara."
 msgstr "%(nome)s is not registered for this competition."
 
-#: models/competition/withdraw_policy_service.py:122
+#: models/competition/withdraw_policy_service.py:123
 #, python-format
 msgid ""
 "%(nome)s è in lista d'attesa: non gioca, e non c'è un ritiro da "
@@ -2451,12 +2456,12 @@ msgstr ""
 "%(nome)s is on the waiting list: they are not playing, so there is no "
 "withdrawal to record."
 
-#: models/competition/withdraw_policy_service.py:129
+#: models/competition/withdraw_policy_service.py:130
 #, python-format
 msgid "%(nome)s si è già ritirato da questa gara."
 msgstr "%(nome)s has already withdrawn from this competition."
 
-#: models/competition/withdraw_policy_service.py:216
+#: models/competition/withdraw_policy_service.py:217
 #, python-format
 msgid ""
 "%(direttore)s ti ha ritirato dalla gara %(gara)s. Le tue partite aperte "
@@ -2467,7 +2472,7 @@ msgstr ""
 "matches close by walkover and your registration has been removed: from "
 "the next round you are no longer in the pairings."
 
-#: models/competition/withdraw_policy_service.py:223
+#: models/competition/withdraw_policy_service.py:224
 #, python-format
 msgid ""
 "%(direttore)s ti ha ritirato dalla gara %(gara)s. Le tue partite aperte "
@@ -2478,7 +2483,7 @@ msgstr ""
 "matches close by walkover and the bracket stays as it is: whoever would "
 "have played you goes through by walkover."
 
-#: models/competition/withdraw_policy_service.py:230
+#: models/competition/withdraw_policy_service.py:231
 #, python-format
 msgid ""
 "%(direttore)s ti ha ritirato dalla gara %(gara)s. Le tue partite aperte "
@@ -2489,14 +2494,14 @@ msgstr ""
 "matches close by walkover: you stay in the standings, and in the "
 "following rounds you lose every match by walkover."
 
-#: models/competition/withdraw_policy_service.py:272
+#: models/competition/withdraw_policy_service.py:273
 #, python-format
 msgid "L'utente %(utente)s non è iscritto alla gara %(gara)s, o si è già ritirato"
 msgstr ""
 "User %(utente)s is not registered for competition %(gara)s, or has "
 "already withdrawn"
 
-#: models/competition/withdraw_policy_service.py:376
+#: models/competition/withdraw_policy_service.py:379
 #, python-format
 msgid "Regola di ritiro sconosciuta: %(regola)s"
 msgstr "Unknown withdrawal rule: %(regola)s"
@@ -2532,10 +2537,8 @@ msgstr "#%(pos)s"
 #: templates/components/_history_matches_tab.html:70
 #: templates/components/_match_info.html:16
 #: templates/components/_player_recent_matches.html:40
-#: templates/components/_unified_cards.html:12
-#: templates/components/_user_recent_matches_table.html:14
-#: templates/match_detail.html:16 templates/public/garas_list.html:9
-#: templates/public/garas_list.html:21
+#: templates/components/_unified_cards.html:12 templates/match_detail.html:16
+#: templates/public/garas_list.html:9 templates/public/garas_list.html:21
 msgid "Gara"
 msgstr "Competition"
 
@@ -3006,19 +3009,19 @@ msgid_plural "%(num)s da riempire"
 msgstr[0] "%(num)s to fill"
 msgstr[1] "%(num)s to fill"
 
-#: models/dashboard/dashboard_service.py:124
+#: models/dashboard/dashboard_service.py:123
 msgid "Dashboard Amministratore"
 msgstr "Admin Dashboard"
 
-#: models/dashboard/dashboard_service.py:305
+#: models/dashboard/dashboard_service.py:303
 msgid "Dashboard Direttore"
 msgstr "Director Dashboard"
 
-#: models/dashboard/dashboard_service.py:474
+#: models/dashboard/dashboard_service.py:471
 msgid "Dashboard Giocatore"
 msgstr "Player Dashboard"
 
-#: models/dashboard/dashboard_service.py:559
+#: models/dashboard/dashboard_service.py:555
 msgid "Vista Pubblica"
 msgstr "Public View"
 
@@ -3263,8 +3266,8 @@ msgstr "%(user)s asks to sit «%(exam)s»: %(slot)s."
 msgid "Richiesta d'esame"
 msgstr "Exam request"
 
-#: models/exam/request_service.py:659 models/user/attivazione.py:379
-#: models/user/claim_service.py:681 models/user/claim_service.py:764
+#: models/exam/request_service.py:659 models/user/avvisi_riscatto.py:95
+#: models/user/avvisi_riscatto.py:121 models/user/avvisi_riscatto.py:139
 #: templates/exam/detail.html:153 templates/riscatto/giocatore.html:43
 msgid "Vedi la richiesta"
 msgstr "View the request"
@@ -3656,6 +3659,126 @@ msgstr "The competition is finished: rate how it was organised. It takes one tap
 msgid "Dai il tuo giudizio"
 msgstr "Give your review"
 
+#: models/identita/claim_service.py:157
+msgid "l'amministratore"
+msgstr "the administrator"
+
+#: models/identita/claim_service.py:177
+#: models/individual_match/quick_match_service.py:250
+#: models/individual_match/scored_match_service.py:96
+msgid "Giocatore non trovato."
+msgstr "Player not found."
+
+#: models/identita/claim_service.py:179
+msgid "Questo giocatore è già stato riscattato."
+msgstr "This player has already been claimed."
+
+#: models/identita/claim_service.py:186
+msgid "Accedi per riscattare un giocatore."
+msgstr "Log in to claim a player."
+
+#: models/identita/claim_service.py:188
+msgid "Questo giocatore sei tu."
+msgstr "This player is you."
+
+#: models/identita/claim_service.py:190
+msgid "Questo account non può riscattare."
+msgstr "This account cannot claim players."
+
+#: models/identita/claim_service.py:193
+msgid "L'amministratore non gioca: non riscatta giocatori."
+msgstr "The administrator doesn't play, so it doesn't claim players."
+
+#: models/identita/claim_service.py:197
+msgid "L'hai creato tu: un giocatore non si riscatta da chi l'ha creato."
+msgstr "You created this player: a player can't be claimed by whoever created it."
+
+#: models/identita/claim_service.py:204 templates/riscatto/omonimi.html:22
+msgid "Hai già chiesto di riscattarlo: la richiesta aspetta una risposta."
+msgstr ""
+"You've already asked to claim this player: the request is awaiting an "
+"answer."
+
+#: models/identita/claim_service.py:210 models/identita/claim_service.py:349
+msgid ""
+"Qualcun altro ha già chiesto di riscattare questo giocatore: la sua "
+"richiesta aspetta una risposta."
+msgstr ""
+"Someone else has already asked to claim this player: their request is "
+"awaiting an answer."
+
+#: models/identita/claim_service.py:332
+msgid "Non c'è nessuno che possa confermare il riscatto, per ora."
+msgstr "There's nobody who can confirm the claim right now."
+
+#: models/identita/claim_service.py:367 models/identita/claim_service.py:509
+msgid "Richiesta non trovata."
+msgstr "Request not found."
+
+#: models/identita/claim_service.py:369
+msgid "Questa richiesta l'ha ritirata chi l'aveva fatta."
+msgstr "This request was withdrawn by the person who made it."
+
+#: models/identita/claim_service.py:371
+msgid "Questa richiesta ha già avuto una risposta."
+msgstr "This request has already been answered."
+
+#: models/identita/claim_service.py:375
+msgid "Questa richiesta la decide chi ha creato il giocatore, o l'amministratore."
+msgstr ""
+"This request is decided by whoever created the player, or by the "
+"administrator."
+
+#: models/identita/claim_service.py:412
+msgid ""
+"Chi chiede ha giocato contro questo giocatore: le partite fra i due non "
+"si possono unire. Rifiuta la richiesta, o chiedi all'amministratore di "
+"sistemarle prima."
+msgstr ""
+"The claimant has played against this player: matches between the two "
+"can't be merged. Reject the request, or ask the administrator to sort "
+"them out first."
+
+#: models/identita/claim_service.py:516
+msgid "Una richiesta di riscatto la ritira solo chi l'ha fatta."
+msgstr "Only the person who made a claim request can withdraw it."
+
+#: models/identita/claim_service.py:519
+msgid "Hai già ritirato questa richiesta."
+msgstr "You have already withdrawn this request."
+
+#: models/identita/claim_service.py:522
+msgid "Questa richiesta ha già avuto una risposta: non si ritira più."
+msgstr "This request has already been answered: it can no longer be withdrawn."
+
+#: models/identita/claim_service.py:629
+#, python-format
+msgid ""
+"Una partita di %(giocatore)s registrata da un altro giocatore ora è tua: "
+"riconoscila, o contestala se non torna. Finché non lo fai conta solo fra "
+"«Tutte»."
+msgid_plural ""
+"%(num)d partite di %(giocatore)s registrate da altri giocatori ora sono "
+"tue: riconoscile tutte, o contesta quelle che non tornano. Finché non lo "
+"fai contano solo fra «Tutte»."
+msgstr[0] ""
+"A match of %(giocatore)s recorded by another player is now yours: "
+"recognise it, or dispute it if it is wrong. Until you do, it counts only "
+"in «All»."
+msgstr[1] ""
+"%(num)d matches of %(giocatore)s recorded by other players are now yours:"
+" recognise them all, or dispute the wrong ones. Until you do, they count "
+"only in «All»."
+
+#: models/identita/claim_service.py:642
+#, python-format
+msgid "Rivedi le partite di %(giocatore)s"
+msgstr "Review the matches of %(giocatore)s"
+
+#: models/identita/claim_service.py:646
+msgid "Rivedi le partite"
+msgstr "Review the matches"
+
 #: models/individual_match/availability_service.py:60
 #, python-format
 msgid "Non ho capito la fascia oraria «%(testo)s». Scrivila come 18:00-22:00."
@@ -3673,15 +3796,15 @@ msgstr "The match has reached the distance: no more racks can be scored."
 
 #: models/individual_match/individual_rack_service.py:229
 #: models/individual_match/individual_rack_service.py:241
-#: models/match/match_info_service.py:119 models/match/match_service.py:529
-#: models/match/match_service.py:580 models/match/scoring_service.py:183
-#: models/match/scoring_service.py:201
+#: models/match/match_info_service.py:119 models/match/match_service.py:530
+#: models/match/match_service.py:581 models/match/scoring_service.py:184
+#: models/match/scoring_service.py:202
 msgid "Partita non trovata."
 msgstr "Match not found."
 
 #: models/individual_match/individual_rack_service.py:260
-#: routes/individual_match/matches.py:68 routes/individual_match/matches.py:721
-#: routes/individual_match/matches.py:898 routes/individual_match/tpa.py:141
+#: routes/individual_match/matches.py:69 routes/individual_match/matches.py:715
+#: routes/individual_match/matches.py:891 routes/individual_match/tpa.py:141
 msgid "Accesso negato a questa sfida."
 msgstr "Access denied to this match."
 
@@ -3700,9 +3823,9 @@ msgid "La tua sfida è programmata per il %(when)s%(location)s"
 msgstr "Your match is scheduled for %(when)s%(location)s"
 
 #: models/individual_match/match_lifecycle_service.py:335
-#: models/individual_match/proposal_service.py:302
-#: models/individual_match/proposal_service.py:733
-#: models/individual_match/proposal_service.py:778
+#: models/individual_match/proposal_service.py:288
+#: models/individual_match/proposal_service.py:719
+#: models/individual_match/proposal_service.py:764
 msgid "Visualizza"
 msgstr "View"
 
@@ -3868,94 +3991,94 @@ msgstr ""
 "you are playing now, open the match with the quick start."
 
 #: models/individual_match/proposal_service.py:253
-#: models/individual_match/proposal_service.py:579
+#: models/individual_match/proposal_service.py:565
 #: models/individual_match/quick_match_service.py:522
 #: models/individual_match/services.py:194 models/notification/factory.py:264
 #: models/notification/factory.py:265
 msgid "Un giocatore"
 msgstr "One player"
 
-#: models/individual_match/proposal_service.py:284
-#: models/individual_match/proposal_service.py:566
+#: models/individual_match/proposal_service.py:270
+#: models/individual_match/proposal_service.py:552
 #: models/individual_match/quick_match_service.py:517
 #: models/individual_match/services.py:191
 #, python-format
 msgid "a %(loc)s"
 msgstr "at %(loc)s"
 
-#: models/individual_match/proposal_service.py:287
+#: models/individual_match/proposal_service.py:273
 #, python-format
 msgid "%(username)s propone una sfida aperta%(location)s il %(date)s"
 msgstr "%(username)s proposes an open match%(location)s on %(date)s"
 
-#: models/individual_match/proposal_service.py:298
+#: models/individual_match/proposal_service.py:284
 msgid "Nuova proposta di sfida"
 msgstr "New match proposal"
 
-#: models/individual_match/proposal_service.py:379
+#: models/individual_match/proposal_service.py:365
 msgid "Giocatore già invitato a questa proposta"
 msgstr "Player already invited to this proposal"
 
-#: models/individual_match/proposal_service.py:558
+#: models/individual_match/proposal_service.py:544
 msgid "Proposta già accettata"
 msgstr "Proposal already accepted"
 
-#: models/individual_match/proposal_service.py:576
+#: models/individual_match/proposal_service.py:562
 msgid "Proposta accettata!"
 msgstr "Proposal accepted!"
 
-#: models/individual_match/proposal_service.py:578
+#: models/individual_match/proposal_service.py:564
 #, python-format
 msgid "%(player)s ha accettato la tua proposta di sfida%(location)s"
 msgstr "%(player)s accepted your match proposal%(location)s"
 
-#: models/individual_match/proposal_service.py:584
+#: models/individual_match/proposal_service.py:570
 msgid "Vai alla sfida"
 msgstr "Go to match"
 
-#: models/individual_match/proposal_service.py:599
+#: models/individual_match/proposal_service.py:585
 msgid "Proposta di sfida chiusa"
 msgstr "Match proposal closed"
 
-#: models/individual_match/proposal_service.py:601
+#: models/individual_match/proposal_service.py:587
 #, python-format
 msgid "La proposta di sfida%(location)s è stata accettata da un altro giocatore."
 msgstr "The match proposal%(location)s has been accepted by another player."
 
-#: models/individual_match/proposal_service.py:667
+#: models/individual_match/proposal_service.py:653
 msgid "Proposta non trovata"
 msgstr "Proposal not found"
 
-#: models/individual_match/proposal_service.py:670
+#: models/individual_match/proposal_service.py:656
 msgid "La proposta la cancella chi l'ha fatta."
 msgstr "Only whoever made the proposal can delete it."
 
-#: models/individual_match/proposal_service.py:680
+#: models/individual_match/proposal_service.py:666
 msgid ""
 "Da questa proposta è nata una partita: per farla sparire annulla prima "
 "quella."
 msgstr "This proposal produced a match: cancel that one first to make it go away."
 
-#: models/individual_match/proposal_service.py:724
-#: models/individual_match/proposal_service.py:769
+#: models/individual_match/proposal_service.py:710
+#: models/individual_match/proposal_service.py:755
 msgid "Proposta scaduta"
 msgstr "Proposal expired"
 
-#: models/individual_match/proposal_service.py:727
-#: models/individual_match/proposal_service.py:772
+#: models/individual_match/proposal_service.py:713
+#: models/individual_match/proposal_service.py:758
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr "Your match proposal%(location)s expired without acceptances."
 
-#: models/individual_match/proposal_service.py:855
+#: models/individual_match/proposal_service.py:841
 msgid "Proposta di sfida aperta"
 msgstr "Open match proposal"
 
-#: models/individual_match/proposal_service.py:863
+#: models/individual_match/proposal_service.py:849
 msgid "Proposta di sfida conclusa"
 msgstr "Match proposal concluded"
 
-#: models/individual_match/proposal_service.py:865
+#: models/individual_match/proposal_service.py:851
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr "The match proposal '%(title)s' has been accepted by another player."
@@ -3971,12 +4094,6 @@ msgstr ""
 #: models/individual_match/quick_match_service.py:247
 msgid "Non puoi giocare contro te stesso."
 msgstr "You can't play against yourself."
-
-#: models/individual_match/quick_match_service.py:250
-#: models/individual_match/scored_match_service.py:96
-#: models/user/claim_service.py:185
-msgid "Giocatore non trovato."
-msgstr "Player not found."
 
 #: models/individual_match/quick_match_service.py:256
 #, python-format
@@ -4436,7 +4553,7 @@ msgstr "Two racks each, then it switches."
 msgid "Apre chi ha perso il triangolo prima."
 msgstr "The loser of the previous rack breaks."
 
-#: models/match/chiusura.py:68 models/match/match_service.py:540
+#: models/match/chiusura.py:68 models/match/match_service.py:541
 msgid "La partita è già chiusa."
 msgstr "The match is already closed."
 
@@ -4444,11 +4561,11 @@ msgstr "The match is already closed."
 msgid "Le partite a set, a tre e la X non si interrompono a tempo."
 msgstr "Set matches, three-player matches and the X are not stopped on time."
 
-#: models/match/chiusura.py:72 models/match/match_service.py:542
+#: models/match/chiusura.py:72 models/match/match_service.py:543
 msgid "Questa partita non ha un limite di tempo."
 msgstr "This match has no time limit."
 
-#: models/match/chiusura.py:74 models/match/match_service.py:545
+#: models/match/chiusura.py:74 models/match/match_service.py:546
 msgid "La partita non è ancora cominciata: aspetta il tavolo."
 msgstr "The match has not started yet: wait for the table."
 
@@ -4460,40 +4577,40 @@ msgstr "A walkover has no result to correct"
 msgid "Questa partita non appartiene a una gara"
 msgstr "This match does not belong to a competition"
 
-#: models/match/correction_service.py:192
+#: models/match/correction_service.py:191
 msgid "È pari: nel tabellone qualcuno deve passare."
 msgstr "It is a tie: in the bracket someone has to go through."
 
-#: models/match/correction_service.py:237
+#: models/match/correction_service.py:231
 msgid "Nel trio servono i triangoli di tutti e tre i giocatori"
 msgstr "A trio needs the racks of all three players"
 
-#: models/match/correction_service.py:332
+#: models/match/correction_service.py:321
 msgid "Nella partita a set servono i punteggi dei set"
 msgstr "A match played in sets needs the score of each set"
 
-#: models/match/correction_service.py:425
+#: models/match/correction_service.py:410
 msgid "Serve almeno un set"
 msgstr "At least one set is needed"
 
-#: models/match/correction_service.py:431
-#: models/match/correction_service.py:494
-#: models/match/correction_service.py:533
+#: models/match/correction_service.py:416
+#: models/match/correction_service.py:479
+#: models/match/correction_service.py:518
 msgid "I triangoli non possono essere negativi"
 msgstr "Racks cannot be negative"
 
-#: models/match/correction_service.py:436
+#: models/match/correction_service.py:421
 #: templates/direttore/_scripts.html:1677
 #, python-format
 msgid "La partita è decisa al set %(num)s: i set dopo non si giocano"
 msgstr "The match is decided at set %(num)s: the sets after it are not played"
 
-#: models/match/correction_service.py:447
+#: models/match/correction_service.py:432
 #, python-format
 msgid "Il set %(num)s non è finito: si gioca al %(n)s"
 msgstr "Set %(num)s is not finished: it is a race to %(n)s"
 
-#: models/match/correction_service.py:457
+#: models/match/correction_service.py:442
 #, python-format
 msgid ""
 "Il set %(num)s non è finito: si giocano esattamente %(n)s triangoli, e "
@@ -4502,20 +4619,20 @@ msgstr ""
 "Set %(num)s is not finished: exactly %(n)s racks are played, and one "
 "player must win more"
 
-#: models/match/correction_service.py:473
+#: models/match/correction_service.py:458
 #: templates/direttore/_scripts.html:1690
 #, python-format
 msgid "Nessuno arriva a %(n)s set: la partita non è finita"
 msgstr "Nobody reaches %(n)s sets: the match is not finished"
 
-#: models/match/correction_service.py:479
+#: models/match/correction_service.py:464
 #: templates/direttore/_scripts.html:1574
 #: templates/direttore/_scripts.html:1693
 #, python-format
 msgid "Si giocano esattamente %(n)s set"
 msgstr "Exactly %(n)s sets are played"
 
-#: models/match/correction_service.py:500
+#: models/match/correction_service.py:485
 #: templates/direttore/_scripts.html:1556
 #, python-format
 msgid ""
@@ -4523,38 +4640,38 @@ msgid ""
 "%(n)s"
 msgstr "A trio plays %(n)s racks: the three scores must add up to %(n)s"
 
-#: models/match/correction_service.py:511
-#: models/match/trio_scoring_service.py:391
+#: models/match/correction_service.py:496
+#: models/match/trio_scoring_service.py:394
 #, python-format
 msgid "Nel trio ognuno gioca %(n)s triangoli: non se ne vincono di più."
 msgstr "In a trio each player plays %(n)s racks: nobody can win more."
 
-#: models/match/correction_service.py:520
+#: models/match/correction_service.py:505
 msgid "Questo punteggio non torna con l'ordine delle sfide."
 msgstr "This score does not fit the order of the contests."
 
-#: models/match/correction_service.py:547
+#: models/match/correction_service.py:532
 #, python-format
 msgid ""
 "Interrotta a tempo: nessuno può superare %(n)s triangoli, e uno solo può "
 "arrivarci"
 msgstr "Stopped on time: nobody can go past %(n)s racks, and only one can reach it"
 
-#: models/match/correction_service.py:557
+#: models/match/correction_service.py:542
 #, python-format
 msgid "Interrotta a tempo: si giocano al massimo %(n)s triangoli"
 msgstr "Stopped on time: at most %(n)s racks are played"
 
-#: models/match/correction_service.py:571
+#: models/match/correction_service.py:556
 #, python-format
 msgid "In una partita al %(n)s la vince chi arriva a %(n)s triangoli"
 msgstr "In a race to %(n)s, it is won by whoever reaches %(n)s racks"
 
-#: models/match/correction_service.py:579
+#: models/match/correction_service.py:564
 msgid "Non possono arrivarci tutti e due: uno solo vince"
 msgstr "They cannot both get there: only one wins"
 
-#: models/match/correction_service.py:589
+#: models/match/correction_service.py:574
 #, python-format
 msgid ""
 "Si giocano esattamente %(n)s triangoli: la somma dei due punteggi deve "
@@ -4645,33 +4762,33 @@ msgstr "Only the two players of the challenge can set the video and description.
 msgid "Il video lo scrivono i giocatori della partita e i direttori della gara."
 msgstr "Only the match players and the competition directors can set the video."
 
-#: models/match/match_service.py:537
+#: models/match/match_service.py:538
 msgid "Possono avviarla i due giocatori o chi dirige la gara."
 msgstr "It can be started by the two players or by whoever runs the competition."
 
-#: models/match/match_service.py:586
+#: models/match/match_service.py:587
 msgid "Interrompe la partita solo chi dirige la gara."
 msgstr "Only whoever runs the competition can stop the match."
 
-#: models/match/match_service.py:601
+#: models/match/match_service.py:602
 msgid "È pari: scegli chi passa il turno."
 msgstr "It is a tie: choose who goes through."
 
-#: models/match/match_service.py:826 routes/admin/match/multi_set.py:204
+#: models/match/match_service.py:827 routes/admin/match/multi_set.py:204
 msgid "Questa non è una partita a set."
 msgstr "This is not a set match."
 
-#: models/match/match_service.py:829
+#: models/match/match_service.py:830
 msgid "Il set non è in corso: inizia il prossimo."
 msgstr "The set is not in progress: start the next one."
 
-#: models/match/match_service.py:833 routes/admin/competition/matches.py:207
+#: models/match/match_service.py:834 routes/admin/competition/matches.py:207
 #: routes/admin/match/multi_set.py:211 routes/admin/match/scoring.py:117
-#: routes/admin/match/scoring.py:477
+#: routes/admin/match/scoring.py:474
 msgid "Punteggio non valido."
 msgstr "Invalid score."
 
-#: models/match/match_service.py:841
+#: models/match/match_service.py:842
 #, python-format
 msgid "Il set si gioca al %(n)s: il punteggio va oltre."
 msgstr "The set is a race to %(n)s: this score goes beyond it."
@@ -4680,8 +4797,8 @@ msgstr "The set is a race to %(n)s: this score goes beyond it."
 msgid "Questa partita non si decide con l'acchito: apre il primo giocatore."
 msgstr "This match is not decided by a lag: the first player breaks."
 
-#: models/match/opening_service.py:52 routes/individual_match/matches.py:298
-#: routes/player/matches.py:319
+#: models/match/opening_service.py:52 routes/individual_match/matches.py:295
+#: routes/player/matches.py:318
 msgid "Scegli uno dei due giocatori."
 msgstr "Choose one of the two players."
 
@@ -4744,11 +4861,11 @@ msgstr ""
 msgid "Tavolo da sistemare · %(gara)s"
 msgstr "Table to sort out · %(gara)s"
 
-#: models/match/scoring_service.py:78 models/match/scoring_service.py:382
+#: models/match/scoring_service.py:79 models/match/scoring_service.py:385
 msgid "La partita è già finita, non è possibile aggiungere altri punti"
 msgstr "The match is already over, no more points can be added"
 
-#: models/match/scoring_service.py:235 models/match/trio_scoring_service.py:148
+#: models/match/scoring_service.py:236 models/match/trio_scoring_service.py:149
 msgid ""
 "Il risultato è già stato validato: per correggerlo serve il direttore di "
 "gara"
@@ -4756,48 +4873,48 @@ msgstr ""
 "This result has already been validated: correcting it requires the "
 "tournament director"
 
-#: models/match/scoring_service.py:374
+#: models/match/scoring_service.py:377
 msgid "La partita a tre si segna dal suo tabellino, non dai triangoli a due"
 msgstr ""
 "A three-player match is scored from its own score sheet, not from two-"
 "player racks"
 
-#: models/match/scoring_service.py:613
+#: models/match/scoring_service.py:616
 #, python-format
 msgid "Partita già completata - limite raggiunto per '%(distanza)s'"
 msgstr "Match already complete - limit reached for '%(distanza)s'"
 
-#: models/match/scoring_service.py:622 models/match/scoring_service.py:700
+#: models/match/scoring_service.py:625 models/match/scoring_service.py:705
 #, python-format
 msgid ""
 "Non è possibile superare il limite di %(n)s triangoli totali per questa "
 "partita"
 msgstr "The limit of %(n)s total racks for this match cannot be exceeded"
 
-#: models/match/scoring_service.py:688
+#: models/match/scoring_service.py:693
 #, python-format
 msgid ""
 "In una partita 'al %(n)s', entrambi i giocatori non possono avere %(n)s o"
 " più punti!"
 msgstr "In a 'race to %(n)s' match, both players cannot have %(n)s or more points!"
 
-#: models/match/scoring_service.py:708
+#: models/match/scoring_service.py:713
 #, python-format
 msgid ""
 "In modalità 'esatto numero', il totale dei triangoli (%(totale)s) deve "
 "essere esattamente %(n)s!"
 msgstr "In 'exact number' mode, the rack total (%(totale)s) must be exactly %(n)s!"
 
-#: models/match/state_service.py:165
+#: models/match/state_service.py:169
 msgid "Non è possibile completare una partita che non è ancora iniziata"
 msgstr "A match that has not started yet cannot be completed"
 
-#: models/match/trio_scoring_service.py:233
+#: models/match/trio_scoring_service.py:236
 #, python-format
 msgid "Partita a tre %(id)s non trovata"
 msgstr "Three-player match %(id)s not found"
 
-#: models/match/trio_scoring_service.py:242
+#: models/match/trio_scoring_service.py:245
 #, python-format
 msgid ""
 "Il totale dei triangoli (%(totale)s) deve essere %(attesi)s per un trio "
@@ -4806,7 +4923,7 @@ msgstr ""
 "The rack total (%(totale)s) must be %(attesi)s for a trio with distance "
 "%(distanza)s"
 
-#: models/match/trio_scoring_service.py:260
+#: models/match/trio_scoring_service.py:263
 #, python-format
 msgid ""
 "%(giocatore)s non può vincere più di %(massimo)s triangoli (ne gioca "
@@ -4815,11 +4932,11 @@ msgstr ""
 "%(giocatore)s cannot win more than %(massimo)s racks (they play "
 "%(massimo)s of %(totale)s)"
 
-#: models/match/trio_scoring_service.py:380
+#: models/match/trio_scoring_service.py:383
 msgid "La partita è chiusa: si cambia azzerandola dal segnapunti."
 msgstr "The match is closed: to change it, reset it from the scoreboard."
 
-#: models/match/trio_scoring_service.py:398
+#: models/match/trio_scoring_service.py:401
 msgid ""
 "Questo punteggio non torna con l'ordine delle sfide: il primo triangolo è"
 " fra il primo e il secondo giocatore, il secondo fra il primo e il terzo."
@@ -5275,12 +5392,12 @@ msgstr ""
 "The play-off competition has already started: the list can no longer be "
 "changed."
 
-#: models/preset/payload.py:441
+#: models/preset/payload.py:472
 #: templates/admin/campionato_wizard_step1.html:171
 msgid "Playoff Elite"
 msgstr "Playoff Elite"
 
-#: models/preset/payload.py:441
+#: models/preset/payload.py:472
 #: templates/admin/campionato_wizard_step1.html:190
 msgid "Playoff Academy"
 msgstr "Playoff Academy"
@@ -6092,7 +6209,6 @@ msgstr "X with drill"
 
 #: models/storia/etichette.py:179 templates/components/_match_card.html:32
 #: templates/components/_match_result_row.html:21
-#: templates/components/_user_recent_matches_table.html:47
 msgid "Trio"
 msgstr "Trio"
 
@@ -6848,123 +6964,24 @@ msgstr "The username “%(nome)s” is already taken."
 msgid "La password deve avere almeno 6 caratteri."
 msgstr "The password must be at least 6 characters long."
 
-#: models/user/attivazione.py:370 models/user/claim_service.py:760
-msgid "Esito del riscatto"
-msgstr "Claim outcome"
-
-#: models/user/attivazione.py:372
-#, python-format
-msgid ""
-"%(giocatore)s ha attivato il suo account dall'indirizzo email con cui era"
-" stato registrato: la tua richiesta di riscatto è chiusa."
-msgstr ""
-"%(giocatore)s activated their account from the email address they had "
-"been registered with: your claim request is closed."
-
-#: models/user/claim_service.py:165
-msgid "l'amministratore"
-msgstr "the administrator"
-
-#: models/user/claim_service.py:187
-msgid "Questo giocatore è già stato riscattato."
-msgstr "This player has already been claimed."
-
-#: models/user/claim_service.py:194
-msgid "Accedi per riscattare un giocatore."
-msgstr "Log in to claim a player."
-
-#: models/user/claim_service.py:196
-msgid "Questo giocatore sei tu."
-msgstr "This player is you."
-
-#: models/user/claim_service.py:198
-msgid "Questo account non può riscattare."
-msgstr "This account cannot claim players."
-
-#: models/user/claim_service.py:201
-msgid "L'amministratore non gioca: non riscatta giocatori."
-msgstr "The administrator doesn't play, so it doesn't claim players."
-
-#: models/user/claim_service.py:205
-msgid "L'hai creato tu: un giocatore non si riscatta da chi l'ha creato."
-msgstr "You created this player: a player can't be claimed by whoever created it."
-
-#: models/user/claim_service.py:212 templates/riscatto/omonimi.html:22
-msgid "Hai già chiesto di riscattarlo: la richiesta aspetta una risposta."
-msgstr ""
-"You've already asked to claim this player: the request is awaiting an "
-"answer."
-
-#: models/user/claim_service.py:218 models/user/claim_service.py:357
-msgid ""
-"Qualcun altro ha già chiesto di riscattare questo giocatore: la sua "
-"richiesta aspetta una risposta."
-msgstr ""
-"Someone else has already asked to claim this player: their request is "
-"awaiting an answer."
-
-#: models/user/claim_service.py:340
-msgid "Non c'è nessuno che possa confermare il riscatto, per ora."
-msgstr "There's nobody who can confirm the claim right now."
-
-#: models/user/claim_service.py:375 models/user/claim_service.py:517
-msgid "Richiesta non trovata."
-msgstr "Request not found."
-
-#: models/user/claim_service.py:377
-msgid "Questa richiesta l'ha ritirata chi l'aveva fatta."
-msgstr "This request was withdrawn by the person who made it."
-
-#: models/user/claim_service.py:379
-msgid "Questa richiesta ha già avuto una risposta."
-msgstr "This request has already been answered."
-
-#: models/user/claim_service.py:383
-msgid "Questa richiesta la decide chi ha creato il giocatore, o l'amministratore."
-msgstr ""
-"This request is decided by whoever created the player, or by the "
-"administrator."
-
-#: models/user/claim_service.py:420
-msgid ""
-"Chi chiede ha giocato contro questo giocatore: le partite fra i due non "
-"si possono unire. Rifiuta la richiesta, o chiedi all'amministratore di "
-"sistemarle prima."
-msgstr ""
-"The claimant has played against this player: matches between the two "
-"can't be merged. Reject the request, or ask the administrator to sort "
-"them out first."
-
-#: models/user/claim_service.py:524
-msgid "Una richiesta di riscatto la ritira solo chi l'ha fatta."
-msgstr "Only the person who made a claim request can withdraw it."
-
-#: models/user/claim_service.py:527
-msgid "Hai già ritirato questa richiesta."
-msgstr "You have already withdrawn this request."
-
-#: models/user/claim_service.py:530
-msgid "Questa richiesta ha già avuto una risposta: non si ritira più."
-msgstr "This request has already been answered: it can no longer be withdrawn."
-
-#: models/user/claim_service.py:630
+#: models/user/avvisi_riscatto.py:49
 msgid "Richiesta di riscatto"
 msgstr "Claim request"
 
-#: models/user/claim_service.py:632
+#: models/user/avvisi_riscatto.py:51
 #, python-format
 msgid "%(chi)s dice di essere %(giocatore)s e chiede le sue partite."
 msgstr "%(chi)s says they are %(giocatore)s and asks for their matches."
 
-#: models/user/claim_service.py:638
+#: models/user/avvisi_riscatto.py:57
 msgid "Decidi"
 msgstr "Decide"
 
-#: models/user/claim_service.py:672
+#: models/user/avvisi_riscatto.py:86
 msgid "Riscatto ritirato"
 msgstr "Claim withdrawn"
 
-#: models/user/claim_service.py:674
+#: models/user/avvisi_riscatto.py:88
 #, python-format
 msgid ""
 "%(chi)s ha ritirato la richiesta di riscatto di %(giocatore)s: non c'è "
@@ -6973,43 +6990,28 @@ msgstr ""
 "%(chi)s withdrew the claim request for %(giocatore)s: there is nothing "
 "left to decide."
 
-#: models/user/claim_service.py:716
-#, python-format
-msgid ""
-"Una partita di %(giocatore)s registrata da un altro giocatore ora è tua: "
-"riconoscila, o contestala se non torna. Finché non lo fai conta solo fra "
-"«Tutte»."
-msgid_plural ""
-"%(num)d partite di %(giocatore)s registrate da altri giocatori ora sono "
-"tue: riconoscile tutte, o contesta quelle che non tornano. Finché non lo "
-"fai contano solo fra «Tutte»."
-msgstr[0] ""
-"A match of %(giocatore)s recorded by another player is now yours: "
-"recognise it, or dispute it if it is wrong. Until you do, it counts only "
-"in «All»."
-msgstr[1] ""
-"%(num)d matches of %(giocatore)s recorded by other players are now yours:"
-" recognise them all, or dispute the wrong ones. Until you do, they count "
-"only in «All»."
-
-#: models/user/claim_service.py:729
-#, python-format
-msgid "Rivedi le partite di %(giocatore)s"
-msgstr "Review the matches of %(giocatore)s"
-
-#: models/user/claim_service.py:733
-msgid "Rivedi le partite"
-msgstr "Review the matches"
-
-#: models/user/claim_service.py:749
+#: models/user/avvisi_riscatto.py:106
 #, python-format
 msgid "Riscatto confermato: le partite di %(giocatore)s ora sono tue."
 msgstr "Claim confirmed: %(giocatore)s's matches are now yours."
 
-#: models/user/claim_service.py:754
+#: models/user/avvisi_riscatto.py:111
 #, python-format
 msgid "Il riscatto di %(giocatore)s non è stato confermato."
 msgstr "Your claim of %(giocatore)s was not confirmed."
+
+#: models/user/avvisi_riscatto.py:117 models/user/avvisi_riscatto.py:130
+msgid "Esito del riscatto"
+msgstr "Claim outcome"
+
+#: models/user/avvisi_riscatto.py:132
+#, python-format
+msgid ""
+"%(giocatore)s ha attivato il suo account dall'indirizzo email con cui era"
+" stato registrato: la tua richiesta di riscatto è chiusa."
+msgstr ""
+"%(giocatore)s activated their account from the email address they had "
+"been registered with: your claim request is closed."
 
 #: models/user/profile_service.py:84
 msgid "I giocatori non registrati li creano direttori e istruttori."
@@ -7024,8 +7026,8 @@ msgid "Nome e cognome sono troppo lunghi."
 msgstr "First and last name are too long."
 
 #: models/user/profile_service.py:276
-#: routes/admin/competition/inscriptions.py:195
-#: routes/admin/competition/inscriptions.py:329
+#: routes/admin/competition/inscriptions.py:196
+#: routes/admin/competition/inscriptions.py:330
 msgid "Utente non trovato."
 msgstr "User not found."
 
@@ -7335,64 +7337,64 @@ msgstr ""
 "Account activated! Log in with the username and password you chose: your "
 "matches are waiting for you."
 
-#: routes/challenge.py:97 routes/challenge.py:162
+#: routes/challenge.py:98 routes/challenge.py:163
 #: templates/direttore/preparazione/_esercizi.html:117
 msgid "Non è stato possibile caricare gli esercizi."
 msgstr "The drills could not be loaded."
 
-#: routes/challenge.py:198
+#: routes/challenge.py:199
 msgid "Non è stato possibile caricare l'andamento."
 msgstr "Your training trends could not be loaded."
 
-#: routes/challenge.py:261
+#: routes/challenge.py:262
 msgid "Obiettivo salvato."
 msgstr "Goal saved."
 
-#: routes/challenge.py:268
+#: routes/challenge.py:269
 msgid "Non è stato possibile salvare l'obiettivo."
 msgstr "The goal could not be saved."
 
-#: routes/challenge.py:347
+#: routes/challenge.py:348
 msgid "Obiettivo lasciato."
 msgstr "Goal left."
 
-#: routes/challenge.py:430
+#: routes/challenge.py:431
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr "The photo is not a readable image"
 
-#: routes/challenge.py:462
+#: routes/challenge.py:463
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr "I created a copy with your changes: the original is untouched."
 
-#: routes/challenge.py:466
+#: routes/challenge.py:467
 msgid "Esercizio aggiornato."
 msgstr "Drill updated."
 
-#: routes/challenge.py:481
+#: routes/challenge.py:482
 msgid "Serve la foto della disposizione"
 msgstr "A photo of the layout is required"
 
-#: routes/challenge.py:489
+#: routes/challenge.py:490
 msgid "Copia creata."
 msgstr "Copy created."
 
-#: routes/challenge.py:489 routes/challenge.py:862
+#: routes/challenge.py:490 routes/challenge.py:863
 msgid "Esercizio creato."
 msgstr "Drill created."
 
-#: routes/challenge.py:646 routes/challenge.py:930
+#: routes/challenge.py:647 routes/challenge.py:931
 msgid "Questo esercizio non è più disponibile."
 msgstr "This drill is no longer available."
 
-#: routes/challenge.py:651
+#: routes/challenge.py:652
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr "Administrators cannot attempt drills."
 
-#: routes/challenge.py:677
+#: routes/challenge.py:678
 msgid "Tentativo iniziato."
 msgstr "Attempt started."
 
-#: routes/challenge.py:791
+#: routes/challenge.py:792
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
@@ -7400,7 +7402,7 @@ msgstr ""
 "This exercise is recorded shot by shot: the target is needed. To remove "
 "it, change «How it is recorded» first."
 
-#: routes/challenge.py:826
+#: routes/challenge.py:827
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
@@ -7408,68 +7410,68 @@ msgstr ""
 "This drill already has attempts: change instructions and scoring from "
 "“Edit drill”; here, save the diagram only."
 
-#: routes/challenge.py:887
+#: routes/challenge.py:888
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr "This drill comes from a photo: there is no drawing to edit."
 
-#: routes/challenge.py:906
+#: routes/challenge.py:907
 msgid "Disegno aggiornato."
 msgstr "Drawing updated."
 
-#: routes/challenge.py:934
+#: routes/challenge.py:935
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:991 routes/challenge.py:1383
+#: routes/challenge.py:992 routes/challenge.py:1384
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1022
+#: routes/challenge.py:1023
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1044 routes/challenge.py:1315
+#: routes/challenge.py:1045 routes/challenge.py:1316
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1190
+#: routes/challenge.py:1191
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1348
+#: routes/challenge.py:1349
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1440 routes/sheet/run.py:274
+#: routes/challenge.py:1441 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1645
+#: routes/challenge.py:1646
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1689 templates/challenge/catalog.html:140
+#: routes/challenge.py:1690 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1726
+#: routes/challenge.py:1727
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1789
+#: routes/challenge.py:1790
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1842
+#: routes/challenge.py:1843
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1878
+#: routes/challenge.py:1879
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1888
+#: routes/challenge.py:1889
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -7801,22 +7803,22 @@ msgstr ""
 msgid "Tutto pronto! Buon divertimento."
 msgstr "All set! Have fun."
 
-#: routes/riscatto.py:76
+#: routes/riscatto.py:77
 #, python-format
 msgid ""
 "Richiesta inviata a %(chi)s: quando la conferma, le partite passano al "
 "tuo account."
 msgstr "Request sent to %(chi)s: once confirmed, the matches move to your account."
 
-#: routes/riscatto.py:226
+#: routes/riscatto.py:227
 msgid "Riscatto confermato: le partite sono passate al suo account."
 msgstr "Claim confirmed: the matches have moved to their account."
 
-#: routes/riscatto.py:231
+#: routes/riscatto.py:232
 msgid "Riscatto rifiutato."
 msgstr "Claim rejected."
 
-#: routes/riscatto.py:249
+#: routes/riscatto.py:250
 msgid ""
 "Richiesta ritirata: il giocatore torna libero, e puoi chiederlo di nuovo "
 "quando vuoi."
@@ -8099,8 +8101,8 @@ msgstr "The image could not be uploaded: %(errore)s"
 msgid "Locandina rimossa."
 msgstr "Poster removed."
 
-#: routes/admin/campionato_form_parser.py:198
-#: routes/admin/competition/form_parser.py:780
+#: routes/admin/campionato_form_parser.py:157
+#: routes/admin/competition/form_parser.py:729
 #, python-format
 msgid ""
 "Il limite di tempo si scrive in minuti, da 1 a %(max)s; lascia vuoto per "
@@ -8177,22 +8179,22 @@ msgid_plural "Preset mandato a %(num)d direttori: ognuno ne riceve una copia sua
 msgstr[0] "Preset sent to %(num)d director: they get their own copy."
 msgstr[1] "Preset sent to %(num)d directors: each gets their own copy."
 
-#: routes/admin/user.py:202
+#: routes/admin/user.py:203
 #, python-format
 msgid "%(username)s non è più direttore di gara: torna giocatore."
 msgstr "%(username)s is no longer a competition director: back to player."
 
-#: routes/admin/user.py:224
+#: routes/admin/user.py:225
 #, python-format
 msgid "%(username)s è ora direttore di gara."
 msgstr "%(username)s is now a competition director."
 
-#: routes/admin/user.py:240
+#: routes/admin/user.py:241
 #, python-format
 msgid "Override della gamification aggiornato per %(username)s."
 msgstr "Gamification override updated for %(username)s."
 
-#: routes/admin/user.py:261
+#: routes/admin/user.py:262
 #, python-format
 msgid ""
 "%(username)s eliminato: i dati personali sono stati tolti, le sue partite"
@@ -8201,11 +8203,11 @@ msgstr ""
 "%(username)s deleted: personal data removed, their matches remain without"
 " their name."
 
-#: routes/admin/user.py:280
+#: routes/admin/user.py:281
 msgid "Seleziona sia l'account sorgente sia quello destinazione."
 msgstr "Select both the source and the target account."
 
-#: routes/admin/user.py:289
+#: routes/admin/user.py:292
 #, python-format
 msgid ""
 "%(source)s unito in %(target)s: partite, iscrizioni e statistiche ora "
@@ -8214,29 +8216,29 @@ msgstr ""
 "%(source)s merged into %(target)s: matches, registrations and statistics "
 "now belong to %(target)s."
 
-#: routes/admin/user.py:308
+#: routes/admin/user.py:311
 #, python-format
 msgid "Email di %(username)s segnata come verificata."
 msgstr "Email of %(username)s marked as verified."
 
-#: routes/admin/user.py:325
+#: routes/admin/user.py:328
 msgid "Impossibile reinviare: utente già verificato o invio fallito."
 msgstr "Cannot resend: user already verified or sending failed."
 
-#: routes/admin/user.py:332
+#: routes/admin/user.py:335
 #, python-format
 msgid "Email di verifica reinviata a %(username)s."
 msgstr "Verification email resent to %(username)s."
 
-#: routes/admin/user.py:351
+#: routes/admin/user.py:354
 msgid "Le password non corrispondono"
 msgstr "Passwords do not match"
 
-#: routes/admin/user.py:361
+#: routes/admin/user.py:364
 msgid "Password impostata con successo"
 msgstr "Password set successfully"
 
-#: routes/admin/user.py:391
+#: routes/admin/user.py:394
 msgid "Anagrafica aggiornata."
 msgstr "Name updated."
 
@@ -8478,32 +8480,32 @@ msgstr "The competition was not cancelled because of an unexpected error."
 msgid "«%(nome)s» annullata: gli iscritti ricevono la notifica."
 msgstr "«%(nome)s» cancelled: registered players will be notified."
 
-#: routes/admin/competition/form_parser.py:82
+#: routes/admin/competition/form_parser.py:83
 #, python-format
 msgid "I gironi vanno da 1 (girone unico) a %(max)s."
 msgstr "Groups go from 1 (single group) to %(max)s."
 
-#: routes/admin/competition/form_parser.py:95
+#: routes/admin/competition/form_parser.py:96
 #, python-format
 msgid "Tipo di handicap sconosciuto: %(v)s"
 msgstr "Unknown type of handicap: %(v)s"
 
-#: routes/admin/competition/form_parser.py:105
+#: routes/admin/competition/form_parser.py:106
 #, python-format
 msgid "Composizione dei gironi sconosciuta: %(v)s"
 msgstr "Unknown group composition: %(v)s"
 
-#: routes/admin/competition/form_parser.py:119
+#: routes/admin/competition/form_parser.py:120
 #, python-format
 msgid "Fase finale sconosciuta: %(v)s"
 msgstr "Unknown final phase: %(v)s"
 
-#: routes/admin/competition/form_parser.py:145
+#: routes/admin/competition/form_parser.py:146
 #, python-format
 msgid "Al tabellone passano da 1 a %(max)s giocatori per girone."
 msgstr "From 1 to %(max)s players per group go to the bracket."
 
-#: routes/admin/competition/inscriptions.py:90
+#: routes/admin/competition/inscriptions.py:91
 #, python-format
 msgid ""
 "Le iscrizioni non possono restare aperte oltre l'inizio della gara: la "
@@ -8512,67 +8514,67 @@ msgstr ""
 "Entries cannot stay open past the start of the competition: the closing "
 "time was moved up to %(quando)s."
 
-#: routes/admin/competition/inscriptions.py:187
+#: routes/admin/competition/inscriptions.py:188
 msgid "Nessun utente selezionato."
 msgstr "No user selected."
 
-#: routes/admin/competition/inscriptions.py:211
+#: routes/admin/competition/inscriptions.py:212
 msgid "Un giocatore fittizio gioca solo nella sua prova."
 msgstr "A dummy player only plays in their own trial."
 
-#: routes/admin/competition/inscriptions.py:229
+#: routes/admin/competition/inscriptions.py:230
 msgid "data da definire"
 msgstr "date to be determined"
 
-#: routes/admin/competition/inscriptions.py:245
+#: routes/admin/competition/inscriptions.py:246
 #, python-format
 msgid "Utente %(utente)s aggiunto alla lista d'attesa (posizione %(posizione)s)."
 msgstr "User %(utente)s added to the waiting list (position %(posizione)s)."
 
-#: routes/admin/competition/inscriptions.py:254
+#: routes/admin/competition/inscriptions.py:255
 #, python-format
 msgid "Utente %(utente)s iscritto con successo."
 msgstr "User %(utente)s registered successfully."
 
-#: routes/admin/competition/inscriptions.py:260
+#: routes/admin/competition/inscriptions.py:261
 #, python-format
 msgid "Utente %(utente)s già iscritto a questa gara."
 msgstr "User %(utente)s is already registered for this competition."
 
-#: routes/admin/competition/inscriptions.py:267
+#: routes/admin/competition/inscriptions.py:268
 #, python-format
 msgid "Errore: %(errore)s"
 msgstr "Error: %(errore)s"
 
-#: routes/admin/competition/inscriptions.py:269
+#: routes/admin/competition/inscriptions.py:270
 #, python-format
 msgid "Errore durante l'iscrizione: %(errore)s"
 msgstr "Error during registration: %(errore)s"
 
-#: routes/admin/competition/inscriptions.py:302
+#: routes/admin/competition/inscriptions.py:303
 #, python-format
 msgid "%(utente)s aggiunto alla lista d'attesa (posizione %(posizione)s)."
 msgstr "%(utente)s added to the waiting list (position %(posizione)s)."
 
-#: routes/admin/competition/inscriptions.py:310
+#: routes/admin/competition/inscriptions.py:311
 #, python-format
 msgid "%(utente)s iscritto: non è ancora registrato."
 msgstr "%(utente)s enrolled: not registered yet."
 
-#: routes/admin/competition/inscriptions.py:343
+#: routes/admin/competition/inscriptions.py:344
 msgid "Non è possibile disiscrivere utenti quando il primo turno è già iniziato."
 msgstr "Players cannot be removed once the first round has started."
 
-#: routes/admin/competition/inscriptions.py:357
+#: routes/admin/competition/inscriptions.py:358
 #, python-format
 msgid "%(username)s non è più iscritto."
 msgstr "%(username)s is no longer registered."
 
-#: routes/admin/competition/inscriptions.py:361
+#: routes/admin/competition/inscriptions.py:362
 msgid "Errore: utente non iscritto a questa gara."
 msgstr "Error: this user is not registered for this competition."
 
-#: routes/admin/competition/inscriptions.py:364
+#: routes/admin/competition/inscriptions.py:365
 #, python-format
 msgid "Errore durante la disiscrizione: %(errore)s"
 msgstr "Error while removing the registration: %(errore)s"
@@ -8710,21 +8712,21 @@ msgstr[1] ""
 "confirmation are closed; the others are waiting for you to validate them "
 "from the scoreboard."
 
-#: routes/admin/competition/rounds.py:82
+#: routes/admin/competition/rounds.py:81
 msgid "Gara avviata! Tutti i turni sono stati creati."
 msgstr "Competition started! All rounds have been created."
 
-#: routes/admin/competition/rounds.py:84
+#: routes/admin/competition/rounds.py:83
 msgid "Primo turno avviato!"
 msgstr "First round started!"
 
-#: routes/admin/competition/rounds.py:90 routes/admin/competition/rounds.py:268
-#: routes/admin/competition/rounds.py:359
-#: routes/admin/competition/rounds.py:409
-#: routes/admin/competition/rounds.py:957
-#: routes/admin/competition/rounds.py:986
-#: routes/admin/competition/rounds.py:1009
-#: routes/individual_match/matches.py:53 routes/individual_match/matches.py:113
+#: routes/admin/competition/rounds.py:89 routes/admin/competition/rounds.py:267
+#: routes/admin/competition/rounds.py:358
+#: routes/admin/competition/rounds.py:408
+#: routes/admin/competition/rounds.py:948
+#: routes/admin/competition/rounds.py:977
+#: routes/admin/competition/rounds.py:1000
+#: routes/individual_match/matches.py:54 routes/individual_match/matches.py:114
 #: routes/individual_match/proposals.py:43
 #: routes/individual_match/proposals.py:71
 #: routes/individual_match/proposals.py:452 routes/individual_match/tpa.py:182
@@ -8736,25 +8738,25 @@ msgstr "First round started!"
 msgid "Errore interno del server"
 msgstr "Internal server error"
 
-#: routes/admin/competition/rounds.py:192
-#: routes/admin/competition/rounds.py:195
-#: routes/admin/competition/rounds.py:292
-#: routes/admin/competition/rounds.py:295
-#: routes/admin/competition/rounds.py:429
-#: routes/admin/competition/rounds.py:508
+#: routes/admin/competition/rounds.py:191
+#: routes/admin/competition/rounds.py:194
+#: routes/admin/competition/rounds.py:291
+#: routes/admin/competition/rounds.py:294
+#: routes/admin/competition/rounds.py:428
+#: routes/admin/competition/rounds.py:507
 msgid "La gara non è in corso!"
 msgstr "The competition is not in progress!"
 
-#: routes/admin/competition/rounds.py:207
-#: routes/admin/competition/rounds.py:212
-#: routes/admin/competition/rounds.py:306
-#: routes/admin/competition/rounds.py:311
-#: routes/admin/competition/rounds.py:518
+#: routes/admin/competition/rounds.py:206
+#: routes/admin/competition/rounds.py:211
+#: routes/admin/competition/rounds.py:305
+#: routes/admin/competition/rounds.py:310
+#: routes/admin/competition/rounds.py:517
 msgid "Non tutti i turni sono ancora completati!"
 msgstr "Not all rounds are completed yet!"
 
-#: routes/admin/competition/rounds.py:232
-#: routes/admin/competition/rounds.py:240
+#: routes/admin/competition/rounds.py:231
+#: routes/admin/competition/rounds.py:239
 #, python-format
 msgid ""
 "Ci sono parimerito nelle prime %(n)s posizioni. Usa «Avvia SSR» per "
@@ -8763,30 +8765,30 @@ msgstr ""
 "There are ties in the top %(n)s places. Use «Start SSR» to enter the "
 "scores."
 
-#: routes/admin/competition/rounds.py:254
-#: routes/admin/competition/rounds.py:568
+#: routes/admin/competition/rounds.py:253
+#: routes/admin/competition/rounds.py:567
 msgid "Gara terminata con successo!"
 msgstr "Competition ended successfully!"
 
-#: routes/admin/competition/rounds.py:261
+#: routes/admin/competition/rounds.py:260
 msgid "Gara terminata con successo! I risultati sono ora definitivi."
 msgstr "Competition ended successfully! The results are now final."
 
-#: routes/admin/competition/rounds.py:326
-#: routes/admin/competition/rounds.py:331
+#: routes/admin/competition/rounds.py:325
+#: routes/admin/competition/rounds.py:330
 msgid "Non ci sono parimerito da risolvere!"
 msgstr "There are no ties to resolve!"
 
-#: routes/admin/competition/rounds.py:346
-#: routes/admin/competition/rounds.py:354
+#: routes/admin/competition/rounds.py:345
+#: routes/admin/competition/rounds.py:353
 msgid "Fase SSR avviata. Inserire i punteggi per i parimerito."
 msgstr "SSR phase started. Enter the scores for the tied players."
 
-#: routes/admin/competition/rounds.py:382
+#: routes/admin/competition/rounds.py:381
 msgid "La gara non è in fase di spareggio!"
 msgstr "The competition is not in the tiebreaker phase!"
 
-#: routes/admin/competition/rounds.py:391
+#: routes/admin/competition/rounds.py:390
 msgid ""
 "Spareggio annullato: i punteggi SSR sono stati azzerati e puoi modificare"
 " di nuovo i risultati."
@@ -8794,116 +8796,116 @@ msgstr ""
 "Tiebreaker cancelled: SSR scores have been cleared and you can edit the "
 "results again."
 
-#: routes/admin/competition/rounds.py:434
-#: routes/admin/competition/rounds.py:527
+#: routes/admin/competition/rounds.py:433
+#: routes/admin/competition/rounds.py:526
 msgid "Dati non validi"
 msgstr "Invalid data"
 
-#: routes/admin/competition/rounds.py:442
+#: routes/admin/competition/rounds.py:441
 msgid "Posizione gruppo e punteggi richiesti"
 msgstr "Group position and scores are required"
 
-#: routes/admin/competition/rounds.py:454
-#: routes/admin/competition/rounds.py:535
+#: routes/admin/competition/rounds.py:453
+#: routes/admin/competition/rounds.py:534
 msgid "I punteggi devono essere numeri interi"
 msgstr "Scores must be whole numbers"
 
-#: routes/admin/competition/rounds.py:558
+#: routes/admin/competition/rounds.py:557
 msgid "Alcuni spareggi non sono ancora risolti."
 msgstr "Some tiebreakers are not resolved yet."
 
-#: routes/admin/competition/rounds.py:589
+#: routes/admin/competition/rounds.py:588
 #, python-format
 msgid "Turno %(turno)s non valido per questa gara!"
 msgstr "Round %(turno)s is not valid for this competition!"
 
-#: routes/admin/competition/rounds.py:601
+#: routes/admin/competition/rounds.py:600
 #, python-format
 msgid "Il turno %(turno)s non è ancora iniziato!"
 msgstr "Round %(turno)s has not started yet!"
 
-#: routes/admin/competition/rounds.py:622
+#: routes/admin/competition/rounds.py:621
 #, python-format
 msgid "Il turno %(turno)s non è ancora completato! Manca %(num)d partita."
 msgid_plural "Il turno %(turno)s non è ancora completato! Mancano %(num)d partite."
 msgstr[0] "Round %(turno)s is not completed yet! %(num)d match is missing."
 msgstr[1] "Round %(turno)s is not completed yet! %(num)d matches are missing."
 
-#: routes/admin/competition/rounds.py:679
-#: routes/admin/competition/rounds.py:789
+#: routes/admin/competition/rounds.py:670
+#: routes/admin/competition/rounds.py:780
 #, python-format
 msgid "Turno %(turno)s non valido!"
 msgstr "Invalid round %(turno)s!"
 
-#: routes/admin/competition/rounds.py:692
-#: routes/admin/competition/rounds.py:802
+#: routes/admin/competition/rounds.py:683
+#: routes/admin/competition/rounds.py:793
 #, python-format
 msgid "Il turno %(turno)s è già stato avviato!"
 msgstr "Round %(turno)s has already been started!"
 
-#: routes/admin/competition/rounds.py:702
-#: routes/admin/competition/rounds.py:812
+#: routes/admin/competition/rounds.py:693
+#: routes/admin/competition/rounds.py:803
 #, python-format
 msgid "Devi avviare prima il turno %(turno)s!"
 msgstr "You must start round %(turno)s first!"
 
-#: routes/admin/competition/rounds.py:716
+#: routes/admin/competition/rounds.py:707
 #, python-format
 msgid "Errore Amalfi: %(errori)s"
 msgstr "Amalfi error: %(errori)s"
 
-#: routes/admin/competition/rounds.py:735
-#: routes/admin/competition/rounds.py:847
+#: routes/admin/competition/rounds.py:726
+#: routes/admin/competition/rounds.py:838
 #, python-format
 msgid "Completa prima tutte le partite del turno %(turno)s!"
 msgstr "First complete all matches of round %(turno)s!"
 
-#: routes/admin/competition/rounds.py:827
+#: routes/admin/competition/rounds.py:818
 #, python-format
 msgid "Errore configurazione: %(errori)s"
 msgstr "Configuration error: %(errori)s"
 
-#: routes/admin/competition/rounds.py:870
+#: routes/admin/competition/rounds.py:861
 #, python-format
 msgid "Turno %(n)s avviato con la formula %(formula)s!"
 msgstr "Round %(n)s started with the %(formula)s format!"
 
-#: routes/admin/competition/rounds.py:874
+#: routes/admin/competition/rounds.py:865
 #, python-format
 msgid "Partite totali: %(n)s"
 msgstr "Total matches: %(n)s"
 
-#: routes/admin/competition/rounds.py:879
+#: routes/admin/competition/rounds.py:870
 #, python-format
 msgid "Disciplina: %(d)s"
 msgstr "Discipline: %(d)s"
 
-#: routes/admin/competition/rounds.py:884
+#: routes/admin/competition/rounds.py:875
 #, python-format
 msgid "Disciplina: %(d)s (quella della gara)"
 msgstr "Discipline: %(d)s (the event's own)"
 
-#: routes/admin/competition/rounds.py:890
+#: routes/admin/competition/rounds.py:881
 #, python-format
 msgid "Partite normali: %(n)s"
 msgstr "Regular matches: %(n)s"
 
-#: routes/admin/competition/rounds.py:892
+#: routes/admin/competition/rounds.py:883
 #, python-format
 msgid "Partite contro la X: %(n)s"
 msgstr "Matches against the X: %(n)s"
 
-#: routes/admin/competition/rounds.py:894
+#: routes/admin/competition/rounds.py:885
 #, python-format
 msgid "Partite a tre: %(n)s"
 msgstr "Three-player matches: %(n)s"
 
-#: routes/admin/competition/rounds.py:896
+#: routes/admin/competition/rounds.py:887
 #, python-format
 msgid "Tavoli assegnati: %(n)s"
 msgstr "Tables assigned: %(n)s"
 
-#: routes/admin/competition/rounds.py:1151
+#: routes/admin/competition/rounds.py:1142
 #, python-format
 msgid ""
 "Il limite di tempo del turno è un numero intero di minuti, da 0 a "
@@ -8912,12 +8914,12 @@ msgstr ""
 "The round time limit is a whole number of minutes, from 0 to %(max)s: 0 "
 "means no limit, empty means as the competition."
 
-#: routes/admin/competition/rounds.py:1217
+#: routes/admin/competition/rounds.py:1208
 #, python-format
 msgid "Turno %(turno)s non valido per questa gara."
 msgstr "Round %(turno)s is not valid for this competition."
 
-#: routes/admin/competition/rounds.py:1244
+#: routes/admin/competition/rounds.py:1235
 msgid ""
 "Sul tabellone si gioca sempre a chi arriva prima: il numero esatto di "
 "triangoli non è ammesso, nemmeno per un singolo turno."
@@ -8925,15 +8927,15 @@ msgstr ""
 "Bracket matches are always race-to: an exact number of racks is not "
 "allowed, not even for a single round."
 
-#: routes/admin/competition/rounds.py:1336
+#: routes/admin/competition/rounds.py:1327
 msgid "Il punteggio deve essere un numero."
 msgstr "The score must be a number."
 
-#: routes/admin/competition/rounds.py:1362
+#: routes/admin/competition/rounds.py:1353
 msgid "Prova convalidata: il punteggio è in classifica."
 msgstr "Drill validated: the score is in the standings."
 
-#: routes/admin/competition/rounds.py:1409
+#: routes/admin/competition/rounds.py:1400
 msgid "Prova azzerata: il turno torna a valere zero."
 msgstr "Drill cleared: the round goes back to counting zero."
 
@@ -9025,27 +9027,27 @@ msgstr "The match is closed: change it from the scoreboard."
 msgid "Questa partita si segna dal suo segnapunti."
 msgstr "This match is scored from its own scoreboard."
 
-#: routes/admin/match/scoring.py:135 utils/card_partita.py:28
+#: routes/admin/match/scoring.py:135 utils/card_partita.py:29
 msgid "La partita è chiusa: si cambia con «Correggi il risultato»."
 msgstr "The match is closed: change it with «Correct the result»."
 
-#: routes/admin/match/scoring.py:287
+#: routes/admin/match/scoring.py:284
 msgid "La X a tavolino non ha un avversario: non c'è ritiro da registrare."
 msgstr "An X by walkover has no opponent: there is no withdrawal to record."
 
-#: routes/admin/match/scoring.py:291
+#: routes/admin/match/scoring.py:288
 msgid "Il ritiro nella partita a tre si registra dal trio."
 msgstr "A withdrawal in a three-player match is recorded from the trio."
 
-#: routes/admin/match/scoring.py:295
+#: routes/admin/match/scoring.py:292
 msgid "Scegli uno dei due giocatori della partita."
 msgstr "Choose one of the two players in the match."
 
-#: routes/admin/match/scoring.py:298
+#: routes/admin/match/scoring.py:295
 msgid "La partita è chiusa: il ritiro non si registra più."
 msgstr "The match is closed: the withdrawal can no longer be recorded."
 
-#: routes/admin/match/scoring.py:506
+#: routes/admin/match/scoring.py:503
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr "Result corrected. The correction stays visible on the match."
 
@@ -9480,11 +9482,11 @@ msgstr "Availability not found"
 msgid "Disponibilità rimossa"
 msgstr "Availability removed"
 
-#: routes/individual_match/matches.py:77
+#: routes/individual_match/matches.py:78
 msgid "Hai contestato questa sfida: non è più fra le tue."
 msgstr "You disputed this match: it is no longer among yours."
 
-#: routes/individual_match/matches.py:80
+#: routes/individual_match/matches.py:81
 msgid "Questa partita è stata rifiutata: non conta per nessuno dei due."
 msgstr "This match was rejected: it does not count for either of you."
 
@@ -9496,20 +9498,20 @@ msgstr "Match started: the scoresheet is yours."
 msgid "Sfida avviata con successo!"
 msgstr "Match started successfully!"
 
-#: routes/individual_match/matches.py:198
+#: routes/individual_match/matches.py:196
 #, python-format
 msgid "Set %(n)s iniziato."
 msgstr "Set %(n)s started."
 
-#: routes/individual_match/matches.py:272
+#: routes/individual_match/matches.py:269
 msgid "Triangolo aggiunto!"
 msgstr "Rack added!"
 
-#: routes/individual_match/matches.py:400
+#: routes/individual_match/matches.py:396
 msgid "Triangolo rimosso!"
 msgstr "Rack removed!"
 
-#: routes/individual_match/matches.py:463
+#: routes/individual_match/matches.py:458
 msgid ""
 "Sfida registrata: il tuo avversario non è registrato, quindi è chiusa con"
 " la tua firma."
@@ -9517,21 +9519,21 @@ msgstr ""
 "Match recorded: your opponent is not registered, so it is closed with "
 "your signature."
 
-#: routes/individual_match/matches.py:469
-#: routes/individual_match/matches.py:585
+#: routes/individual_match/matches.py:464
+#: routes/individual_match/matches.py:579
 msgid "Sfida completata con successo!"
 msgstr "Match completed successfully!"
 
-#: routes/individual_match/matches.py:471
+#: routes/individual_match/matches.py:466
 msgid "Hai confermato la partita: per te conta."
 msgstr "You confirmed the match: it counts for you."
 
-#: routes/individual_match/matches.py:474
+#: routes/individual_match/matches.py:469
 #: templates/individual_match/match_detail.html:672
 msgid "Risultato confermato! In attesa dell'altro giocatore."
 msgstr "Result confirmed! Waiting for the other player."
 
-#: routes/individual_match/matches.py:536
+#: routes/individual_match/matches.py:530
 msgid ""
 "Hai rifiutato la partita: non conta per nessuno dei due. L'altro "
 "giocatore e chi l'ha segnata ricevono un avviso."
@@ -9539,31 +9541,31 @@ msgstr ""
 "You rejected the match: it does not count for either of you. The other "
 "player and the scorer get a notice."
 
-#: routes/individual_match/matches.py:546
+#: routes/individual_match/matches.py:540
 msgid "Risultato rifiutato. Ultimo triangolo rimosso."
 msgstr "Result rejected. Last rack removed."
 
-#: routes/individual_match/matches.py:628
+#: routes/individual_match/matches.py:622
 msgid "Informazioni sulla partita salvate."
 msgstr "Match information saved."
 
-#: routes/individual_match/matches.py:653
+#: routes/individual_match/matches.py:647
 msgid "Partita cancellata."
 msgstr "Match deleted."
 
-#: routes/individual_match/matches.py:655
+#: routes/individual_match/matches.py:649
 msgid "Partita annullata: i due giocatori ricevono un avviso."
 msgstr "Match cancelled: both players will be notified."
 
-#: routes/individual_match/matches.py:661
+#: routes/individual_match/matches.py:655
 msgid "Sfida annullata con successo!"
 msgstr "Match cancelled successfully!"
 
-#: routes/individual_match/matches.py:688
+#: routes/individual_match/matches.py:682
 msgid "La sfida la ritira solo chi l'ha firmata."
 msgstr "Only the player who signed the match can withdraw it."
 
-#: routes/individual_match/matches.py:693
+#: routes/individual_match/matches.py:687
 msgid ""
 "Questa sfida non si può ritirare: si ritira solo quando l'hai firmata tu "
 "e l'avversario non ancora."
@@ -9571,35 +9573,35 @@ msgstr ""
 "This match can't be withdrawn: you can only withdraw it when you have "
 "signed it and your opponent hasn't yet."
 
-#: routes/individual_match/matches.py:700
+#: routes/individual_match/matches.py:694
 msgid "Sfida ritirata: non conta più per nessuno dei due."
 msgstr "Match withdrawn: it no longer counts for either of you."
 
-#: routes/individual_match/matches.py:726
+#: routes/individual_match/matches.py:720
 msgid "La sfida è cominciata: come si gioca non si cambia più."
 msgstr "The match has started: how it is played can no longer be changed."
 
-#: routes/individual_match/matches.py:787
+#: routes/individual_match/matches.py:781
 msgid "Sfida aggiornata."
 msgstr "Match updated."
 
-#: routes/individual_match/matches.py:830
+#: routes/individual_match/matches.py:824
 msgid "Orari aggiornati con successo!"
 msgstr "Times updated successfully!"
 
-#: routes/individual_match/matches.py:871 templates/match_detail.html:511
+#: routes/individual_match/matches.py:864 templates/match_detail.html:511
 msgid "Forfait dichiarato"
 msgstr "Forfeit declared"
 
-#: routes/individual_match/matches.py:875
+#: routes/individual_match/matches.py:868
 msgid "Forfait dichiarato. Sfida terminata."
 msgstr "Forfeit declared. Match ended."
 
-#: routes/individual_match/matches.py:907
+#: routes/individual_match/matches.py:900
 msgid "Solo le sfide completate permettono di giocarne un'altra."
 msgstr "Only completed matches allow playing another."
 
-#: routes/individual_match/matches.py:920
+#: routes/individual_match/matches.py:913
 msgid ""
 "Il tuo avversario non è ancora registrato: non può ricevere proposte. "
 "Puoi aprire la partita adesso, con l'avvio rapido."
@@ -9800,11 +9802,11 @@ msgstr ""
 msgid "Segnalazione registrata."
 msgstr "Report recorded."
 
-#: routes/player/matches.py:131
+#: routes/player/matches.py:132
 msgid "Puoi ritirare solo te stesso da questo trio"
 msgstr "You can only forfeit yourself from this trio"
 
-#: routes/player/matches.py:160
+#: routes/player/matches.py:161
 msgid "Manca il vincitore"
 msgstr "The winner is missing"
 
@@ -10613,8 +10615,6 @@ msgstr "Match"
 #: templates/components/_multi_set_score_display.html:14
 #: templates/components/_unified_match_score.html:23
 #: templates/components/_unified_rack_input.html:27
-#: templates/components/_user_recent_matches_table.html:32
-#: templates/components/_user_recent_matches_table.html:73
 #: templates/direttore/_card_partita.html:77
 #: templates/direttore/_card_partita.html:100
 #: templates/direttore/_card_partita.html:110
@@ -14173,7 +14173,6 @@ msgstr ""
 #: templates/components/_player_recent_matches.html:39
 #: templates/components/_playoff_invitations.html:20
 #: templates/components/_unified_cards.html:12
-#: templates/components/_user_recent_matches_table.html:13
 #: templates/public/vetrina_campionato.html:92
 msgid "Campionato"
 msgstr "Championship"
@@ -17388,7 +17387,6 @@ msgstr "You have a drill to play"
 #: templates/components/_round_navigation.html:34
 #: templates/components/_tessera_gara.html:186
 #: templates/components/_tessera_gara.html:202
-#: templates/components/_user_recent_matches_table.html:15
 #: templates/public/garas_list.html:14 templates/public/garas_list.html:45
 #: templates/public/schermo_sala.html:49
 msgid "Turno"
@@ -18192,19 +18190,14 @@ msgstr ""
 "robin or random competitions the first round is always drawn."
 
 #: templates/components/_campo_punti.html:30
-#: templates/components/_user_recent_matches_table.html:77
-#: templates/components/_user_recent_matches_table.html:84
 msgid "Vittoria"
 msgstr "Win"
 
 #: templates/components/_campo_punti.html:31
-#: templates/components/_user_recent_matches_table.html:79
 msgid "Pareggio"
 msgstr "Draw"
 
 #: templates/components/_campo_punti.html:32
-#: templates/components/_user_recent_matches_table.html:81
-#: templates/components/_user_recent_matches_table.html:86
 msgid "Sconfitta"
 msgstr "Loss"
 
@@ -19353,7 +19346,6 @@ msgstr "Round menu"
 #: templates/components/_gara_matches.html:69
 #: templates/components/_gara_matches.html:103
 #: templates/components/_history_filters.html:91
-#: templates/components/_user_recent_matches_table.html:17
 #: templates/player/challenge_attempt_detail.html:136
 msgid "Risultato"
 msgstr "Result"
@@ -19738,7 +19730,6 @@ msgid "Provenienza"
 msgstr "Where from"
 
 #: templates/components/_history_filters.html:77
-#: templates/components/_user_recent_matches_table.html:16
 #: templates/individual_match/dashboard.html:39
 #: templates/individual_match/dashboard.html:303
 #: templates/individual_match/match_detail.html:153
@@ -20100,8 +20091,6 @@ msgstr "Error updating timing"
 #: templates/components/_match_card.html:126
 #: templates/components/_match_result_row.html:63
 #: templates/components/_match_result_row.html:105
-#: templates/components/_user_recent_matches_table.html:32
-#: templates/components/_user_recent_matches_table.html:73
 #: templates/direttore/_card_partita.html:77
 #: templates/direttore/_partite.html:45
 msgid "Riposo"
@@ -21113,7 +21102,6 @@ msgid "Storico Partite Recenti"
 msgstr "Recent Match History"
 
 #: templates/components/_player_recent_matches.html:25
-#: templates/components/_user_recent_matches_table.html:5
 msgid "Partite Recenti"
 msgstr "Recent Matches"
 
@@ -23141,15 +23129,6 @@ msgstr "Level and achievements"
 #: templates/components/_user_menu.html:54
 msgid "Logout"
 msgstr "Logout"
-
-#: templates/components/_user_recent_matches_table.html:18
-#: templates/player/my_venue_requests.html:24
-msgid "Esito"
-msgstr "Outcome"
-
-#: templates/components/_user_recent_matches_table.html:95
-msgid "Nessuna partita giocata"
-msgstr "No matches played"
 
 #: templates/components/_vantaggio.html:8
 #, python-format
@@ -31340,6 +31319,10 @@ msgstr "%(n)s requests sent"
 #: templates/player/my_venue_requests.html:22
 msgid "Inviata"
 msgstr "Sent"
+
+#: templates/player/my_venue_requests.html:24
+msgid "Esito"
+msgstr "Outcome"
 
 #: templates/player/my_venue_requests.html:35
 msgid "Contesa"
