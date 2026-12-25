@@ -208,9 +208,9 @@
     </div>
     <div class="c7-card">
       <div class="d-flex flex-wrap gap-1">
-        {% for match in statistics.recent_matches[-10:] %}
+        {% for esito in statistics.recent_matches %}
         {% set stile = {'won': ['ok', _('V')], 'lost': ['err', _('P')],
-                        'tie': ['muted', _('X')]}[match.outcome] %}
+                        'tie': ['muted', _('X')]}[esito] %}
         <span class="c7-state c7-state--{{ stile[0] }}" style="width:34px;padding:0">
           {{ stile[1] }}
         </span>

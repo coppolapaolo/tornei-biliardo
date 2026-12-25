@@ -16,6 +16,7 @@ storico di un giocatore è nell'ordine delle centinaia di righe.
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, List, Optional, Set
 
 from sqlalchemy import and_, case, func, or_
@@ -36,6 +37,10 @@ from models.match.models import Match, TrioMatch
 from models.partite.conteggio import Esiti
 from models.partite.filtri import HistoryFilters
 from models.partite.voce import MatchEntry, voce_da_match, voce_da_sfida
+
+#: Quando una riga è finita, come `MatchEntry.ended_at`.
+_FINE_PARTITA = func.coalesce(Match.ended_at, Match.created_at)
+_FINE_SFIDA = func.coalesce(IndividualMatch.ended_at, IndividualMatch.scheduled_at)
 
 
 def partite_di(
@@ -60,15 +65,50 @@ def partite_di(
     )
 
 
-def esiti_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Esiti:
+def ultime_partite_di(
+    user_id: int, quante: int, vista: Vista = VISTA_PREDEFINITA
+) -> List[MatchEntry]:
+    """Le ultime ``quante`` partite finite, dalla più recente.
+
+    Come `partite_di`, ma il taglio lo fa il database: la home non carica
+    tutto lo storico per mostrarne dieci.
+    """
+    di_gara = _partite_di_gara(user_id, vista).order_by(
+        _FINE_PARTITA.desc(), Match.id.desc()
+    )
+    di_sfida = _sfide(user_id, vista).order_by(
+        _FINE_SFIDA.desc(), IndividualMatch.id.desc()
+    )
+    voci = _traduci_partite(di_gara.limit(quante), user_id) + _traduci_sfide(
+        di_sfida.limit(quante), user_id
+    )
+    return sorted(voci, key=lambda v: v.ended_at, reverse=True)[:quante]
+
+
+def sfide_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> List[MatchEntry]:
+    """Le sole sfide individuali, dall'ultima finita."""
+    voci = _traduci_sfide(_sfide(user_id, vista), user_id)
+    return sorted(voci, key=lambda v: (v.ended_at, v.match_id), reverse=True)
+
+
+def esiti_di(
+    user_id: int,
+    vista: Vista = VISTA_PREDEFINITA,
+    dal: Optional[datetime] = None,
+) -> Esiti:
     """Quante partite ha vinto, perso e pareggiato ``user_id``.
 
     Le stesse partite di `partite_di`, contate dal database: serve dove il
     conto si chiede per molti giocatori uno dopo l'altro, come gli sblocchi.
+    Con ``dal`` contano solo quelle finite da quel momento in poi.
     """
-    return _conta_esiti(
-        _partite_di_gara(user_id, vista), Match.winner_id, user_id
-    ) + esiti_delle_sfide_di(user_id, vista)
+    di_gara, di_sfida = _partite_di_gara(user_id, vista), _sfide(user_id, vista)
+    if dal is not None:
+        di_gara = di_gara.filter(_FINE_PARTITA >= dal)
+        di_sfida = di_sfida.filter(_FINE_SFIDA >= dal)
+    return _conta_esiti(di_gara, Match.winner_id, user_id) + _conta_esiti(
+        di_sfida, vincitore_dichiarato(), user_id
+    )
 
 
 def esiti_delle_sfide_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Esiti:
@@ -159,20 +199,22 @@ def _conta_esiti(query: Any, vincitore: Any, user_id: int) -> Esiti:
 def _voci_di_gara(
     user_id: int, filtri: HistoryFilters, vista: Vista
 ) -> List[MatchEntry]:
+    query = _filtra_partite(_partite_di_gara(user_id, vista), user_id, filtri)
+    return _traduci_partite(
+        query.order_by(Gara.date.desc().nullslast(), Match.created_at.desc()), user_id
+    )
+
+
+def _traduci_partite(query: Any, user_id: int) -> List[MatchEntry]:
     from models.organizzatore.garanzia import IndiceGaranzia
 
-    query = _filtra_partite(_partite_di_gara(user_id, vista), user_id, filtri)
-    partite = (
-        query.options(
-            joinedload(Match.player1),
-            joinedload(Match.player2),
-            joinedload(Match.gara).joinedload(Gara.campionato),
-            joinedload(Match.trio_match),
-            selectinload(Match.sets),
-        )
-        .order_by(Gara.date.desc().nullslast(), Match.created_at.desc())
-        .all()
-    )
+    partite = query.options(
+        joinedload(Match.player1),
+        joinedload(Match.player2),
+        joinedload(Match.gara).joinedload(Gara.campionato),
+        joinedload(Match.trio_match),
+        selectinload(Match.sets),
+    ).all()
     garanzia = IndiceGaranzia.per_le_partite(partite)
     adesso = utc_now()
     return [voce_da_match(m, user_id, garanzia, adesso) for m in partite]
@@ -184,17 +226,23 @@ def _voci_di_sfida(
     # Una sfida non appartiene mai a una gara o a un campionato.
     if filtri.campionato_id or filtri.gara_id:
         return []
-    query = _filtra_sfide(_sfide(user_id, vista), user_id, filtri).options(
-        joinedload(IndividualMatch.player1),
-        joinedload(IndividualMatch.player2),
-        selectinload(IndividualMatch.sets),
+    voci = _traduci_sfide(
+        _filtra_sfide(_sfide(user_id, vista), user_id, filtri), user_id
     )
-    voci = [voce_da_sfida(sfida, user_id) for sfida in query]
     # L'esito si filtra sulla voce: in SQL leggerebbe `winner_id`, che una
     # sfida in attesa non ha ancora.
     if filtri.result in ("won", "lost"):
         voci = [v for v in voci if v.outcome == filtri.result]
     return voci
+
+
+def _traduci_sfide(query: Any, user_id: int) -> List[MatchEntry]:
+    sfide = query.options(
+        joinedload(IndividualMatch.player1),
+        joinedload(IndividualMatch.player2),
+        selectinload(IndividualMatch.sets),
+    )
+    return [voce_da_sfida(sfida, user_id) for sfida in sfide]
 
 
 def _filtra_partite(query: Any, user_id: int, filters: HistoryFilters) -> Any:
@@ -307,9 +355,7 @@ def _filtra_sfide(query: Any, user_id: int, filters: HistoryFilters) -> Any:
                 ),
             )
         )
-    giorno = func.date(
-        func.coalesce(IndividualMatch.ended_at, IndividualMatch.scheduled_at)
-    )
+    giorno = func.date(_FINE_SFIDA)
     if filters.date_from:
         query = query.filter(giorno >= filters.date_from)
     if filters.date_to:

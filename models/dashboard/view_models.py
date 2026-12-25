@@ -104,16 +104,12 @@ class DashboardVM:
     standalone_garas: Optional[List[Gara]] = None  # standalone che GESTISCO
 
     # sezioni player-like
-    available_garas: Optional[List[Gara]] = (
-        None  # gare del campionato selezionato con iscrizioni aperte
-    )
     standalone_available: Optional[List[Gara]] = (
         None  # standalone aperte (come giocatore)
     )
     my_inscriptions: Optional[List[Inscription]] = None
     my_standalone_inscriptions: Optional[List[Inscription]] = None
     current_matches: Optional[List[TournamentMatch]] = None
-    recent_matches: Optional[List[TournamentMatch]] = None
     can_inscribe: bool = False
 
     # extra

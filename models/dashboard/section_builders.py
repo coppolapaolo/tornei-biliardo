@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_
 from sqlalchemy.orm import joinedload
 
 from models.base import db
@@ -18,94 +18,9 @@ from models.competition.models import Gara, Inscription
 from models.match.models import Match as TournamentMatch
 from models.status_enum import GaraStatus, MatchStatus
 
-from .view_models import _user_is_match_participant
-
 
 class DashboardSectionBuilder:
     """Builds dashboard sections for player-like views."""
-
-    @staticmethod
-    def build_player_sections(user_id: int, selected: Optional[Campionato]) -> dict:
-        """Costruisce available_garas, my_inscriptions, current_matches,
-        recent_matches per il campionato selezionato."""
-        available_garas: List[Gara] = []
-        my_regs: List[Inscription] = []
-        my_upcoming: List[TournamentMatch] = []
-        my_recent: List[TournamentMatch] = []
-
-        if not selected:
-            return {
-                "available_garas": available_garas,
-                "my_inscriptions": my_regs,
-                "current_matches": my_upcoming,
-                "recent_matches": my_recent,
-            }
-
-        subq_my_gara_ids = (
-            select(Inscription.gara_id)
-            .where(Inscription.user_id == user_id)
-            .scalar_subquery()
-        )
-
-        available_garas = (
-            db.session.query(Gara)
-            .filter(
-                Gara.campionato_id == selected.id,
-                Gara.status == GaraStatus.INSCRIPTION.value,
-                ~Gara.id.in_(subq_my_gara_ids),
-            )
-            .order_by(Gara.date.asc().nullslast(), Gara.number.asc())
-            .all()
-        )
-
-        my_regs = (
-            db.session.query(Inscription)
-            .join(Gara, Gara.id == Inscription.gara_id)
-            .filter(Inscription.user_id == user_id, Gara.campionato_id == selected.id)
-            .options(joinedload(Inscription.gara))
-            .order_by(Gara.date.desc().nullslast(), Gara.number.desc())
-            .all()
-        )
-
-        # Partite attive (solo in attesa e in corso, NO completate - quelle
-        # vanno nello storico)
-        my_upcoming = (
-            db.session.query(TournamentMatch)
-            .join(Gara, Gara.id == TournamentMatch.gara_id)
-            .filter(
-                TournamentMatch.status.in_(  # type: ignore[attr-defined]
-                    [MatchStatus.PENDING.value, MatchStatus.PLAYING.value]
-                ),
-                _user_is_match_participant(user_id),
-            )
-            .order_by(
-                TournamentMatch.created_at.desc().nullslast(), TournamentMatch.id.desc()
-            )
-            .limit(10)
-            .all()
-        )
-
-        my_recent = (
-            db.session.query(TournamentMatch)
-            .join(Gara, Gara.id == TournamentMatch.gara_id)
-            .filter(
-                Gara.campionato_id == selected.id,
-                TournamentMatch.status == MatchStatus.CLOSED_UNILATERALLY.value,
-                _user_is_match_participant(user_id),
-            )
-            .order_by(
-                TournamentMatch.created_at.desc().nullslast(), TournamentMatch.id.desc()
-            )
-            .limit(10)
-            .all()
-        )
-
-        return {
-            "available_garas": available_garas,
-            "my_inscriptions": my_regs,
-            "current_matches": my_upcoming,
-            "recent_matches": my_recent,
-        }
 
     @staticmethod
     def build_individual_match_sections(user_id: int) -> dict:

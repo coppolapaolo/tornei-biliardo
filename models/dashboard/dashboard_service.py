@@ -132,12 +132,10 @@ class DashboardService:
                 selected_gara_id=None,
             ),
             standalone_garas=standalone,
-            available_garas=None,
             standalone_available=None,
             my_inscriptions=None,
             my_standalone_inscriptions=None,
             current_matches=None,
-            recent_matches=None,
             can_inscribe=False,
             managed_campionatos=None,
             can_manage_directors=True,
@@ -182,10 +180,6 @@ class DashboardService:
         )
         if selected_gara and selected_gara.campionato_id is not None:
             selected_gara = None
-
-        player_sections = DashboardSectionBuilder.build_player_sections(
-            user_id, selected
-        )
 
         all_current_matches = (
             db.session.query(TournamentMatch)
@@ -323,12 +317,10 @@ class DashboardService:
                 selected_gara_id=selected_gara.id if selected_gara else None,
             ),
             standalone_garas=standalone_owned,
-            available_garas=player_sections["available_garas"],
             standalone_available=sa_available,
             my_inscriptions=all_my_inscriptions,
             my_standalone_inscriptions=my_standalone_regs,
             current_matches=all_current_matches,
-            recent_matches=player_sections["recent_matches"],
             can_inscribe=not _role_truthy(user, "is_admin"),
             managed_campionatos=managed,
             can_manage_directors=can_manage_directors,
@@ -375,10 +367,6 @@ class DashboardService:
         )
         if selected_gara and selected_gara.campionato_id is not None:
             selected_gara = None
-
-        player_sections = DashboardSectionBuilder.build_player_sections(
-            user_id, selected
-        )
 
         all_current_matches = (
             db.session.query(TournamentMatch)
@@ -495,12 +483,10 @@ class DashboardService:
                 selected_gara_id=selected_gara.id if selected_gara else None,
             ),
             standalone_garas=None,
-            available_garas=player_sections["available_garas"],
             standalone_available=sa_available,
             my_inscriptions=all_my_inscriptions,
             my_standalone_inscriptions=my_standalone_regs,
             current_matches=all_current_matches,
-            recent_matches=player_sections["recent_matches"],
             can_inscribe=True,
             managed_campionatos=None,
             can_manage_directors=False,
@@ -561,12 +547,10 @@ class DashboardService:
             selected_gara=None,
             selector_items=[],
             standalone_garas=standalone_garas,
-            available_garas=[],
             standalone_available=[],
             my_inscriptions=[],
             my_standalone_inscriptions=[],
             current_matches=[],
-            recent_matches=[],
             can_inscribe=False,
             managed_campionatos=None,
             can_manage_directors=False,

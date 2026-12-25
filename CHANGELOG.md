@@ -62,6 +62,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **La home e le statistiche delle sfide contano come lo storico.** La home
+  non vedeva le partite a tre: chi aveva giocato solo quelle risultava appena
+  iscritto. La pagina delle sfide sommava i set al posto dei triangoli, e
+  contava anche le sfide registrate da uno solo, che sono in attesa. Fra gli
+  avversari proponibili c'è ora anche il terzo di una partita a tre.
 - **L'admin vede tutte le partite di un giocatore, e le sale contano solo
   quelle giocate.** La scheda e l'elenco utenti contavano la X e saltavano le
   sfide; la scheda scriveva «Sconfitta» su una partita finita pari. Ora danno
