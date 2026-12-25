@@ -9,8 +9,8 @@ from flask_login import current_user, login_required
 
 from models import Match, db
 from models.status_enum import MatchStatus
+from models.live_event import emit_gara_event
 from utils import match_manager_required
-from routes.sse import emit_gara_event
 from utils.card_partita import (
     annuncia_punteggio,
     rifiuto_del_dominio,

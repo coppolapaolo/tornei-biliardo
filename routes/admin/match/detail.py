@@ -16,7 +16,7 @@ from models import (
 from utils import match_manager_required
 from models.match.services import MatchService
 from models.status_enum import GaraStatus, MatchStatus
-from routes.sse import emit_gara_event
+from models.live_event import emit_gara_event, emit_match_event, emit_user_event
 from utils.route_helpers import safe_json_error
 
 from . import match_bp
@@ -319,7 +319,6 @@ def assign_table(match_id):
                     )
 
                 # Emit to match scope (for match_detail page)
-                from routes.sse import emit_match_event, emit_user_event
 
                 emit_match_event(
                     match_id,

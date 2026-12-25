@@ -23,7 +23,7 @@ from models.match.break_rules import StartRule
 from models.prova.visibility import prova_visibili
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
-from routes.sse import emit_gara_event, emit_individual_match_event
+from models.live_event import emit_gara_event, emit_individual_match_event
 
 
 def _utente(db_session, prefisso):

@@ -22,7 +22,7 @@ from models.competition.services import GaraService
 from models.matchmaking.configuration import MatchmakingStrategy
 from models.status_enum import Discipline
 from models.user.role_enum import UserRole
-from routes.sse import EventScope, _get_events_since
+from models.live_event import EventScope, events_since
 
 
 def _utente(db_session, ruolo: str) -> User:
@@ -71,7 +71,7 @@ def _gara_con_iscritti(db_session, strategia: str, giocatori: int, turni: int):
 def _turni_annunciati(gara_id: int) -> list[int]:
     return [
         e["data"]["round_number"]
-        for e in _get_events_since(EventScope.GARA, gara_id, 0)
+        for e in events_since(EventScope.GARA, gara_id, 0)
         if e["type"] == "round_started"
     ]
 

@@ -337,16 +337,15 @@ def test_il_ritiro_con_la_regola_di_esclusione_toglie_l_iscrizione(
 
 def test_il_ritiro_annuncia_la_partita_chiusa(admin_client, db_session, monkeypatch):
     import routes.admin.match.scoring as scoring
-    import routes.sse as sse
 
     eventi = []
-    # `scoring` lega `emit_gara_event` all'import: si sostituisce li'.
+    # `scoring` lega gli `emit_*` all'import: si sostituisce li'.
     monkeypatch.setattr(
         scoring,
         "emit_gara_event",
         lambda gid, tipo, dati: eventi.append((gid, tipo, dati)),
     )
-    monkeypatch.setattr(sse, "emit_match_event", lambda mid, tipo, dati: None)
+    monkeypatch.setattr(scoring, "emit_match_event", lambda mid, tipo, dati: None)
     gara, match, p1, _p2 = _gara_in_gioco(db_session)
     admin_client.post(
         f"/admin/match/{match.id}/forfeit", data={"player_id": str(p1.id)}
