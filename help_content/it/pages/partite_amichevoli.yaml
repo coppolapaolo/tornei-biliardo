@@ -150,8 +150,9 @@ blocks:
       - title: "Scegli l'avversario"
         text: >-
           Cerca il giocatore per nome. Puoi anche lasciare la proposta
-          **aperta**: la vedranno più giocatori e la prende chi risponde per
-          primo.
+          **aperta**: ricevono un avviso i giocatori che in quella sala hanno
+          già giocato un'amichevole o si sono detti disponibili, e la prende
+          chi risponde per primo.
         shot: proposta-nuova
       - title: "Indica dove e quando"
         text: >-
