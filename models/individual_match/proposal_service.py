@@ -253,23 +253,9 @@ class ProposalService:
             proposer_name = proposer.username if proposer else _("Un giocatore")
             location_text = location or ""
 
-            # Find eligible players based on venue or location
-            eligible_user_ids: List[int] = []
-
-            if billiard_hall_id:
-                # Venue-based: find players available at this venue
-                venue_players = AvailabilityService.get_available_players_at_venue(
-                    billiard_hall_id=billiard_hall_id, exclude_user_id=proposer_id
-                )
-                eligible_user_ids = [p["user_id"] for p in venue_players]
-            elif location:
-                # Free-text location (no venue FK): notify players who have
-                # already played there (ADR-033 — no more location availability).
-                eligible_user_ids = (
-                    AvailabilityService.get_players_who_played_at_location(
-                        location=location, exclude_user_id=proposer_id
-                    )
-                )
+            eligible_user_ids = AvailabilityService.get_open_proposal_recipients(
+                proposer_id, location, billiard_hall_id
+            )
 
             if eligible_user_ids:
                 from flask_babel import lazy_gettext as _l
