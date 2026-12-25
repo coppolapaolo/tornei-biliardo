@@ -378,8 +378,8 @@ class TestUserStatsServiceTDD:
 
             # Verify all matches involve the user
             for match in matches:
-                assert user.id in [match.player1_id, match.player2_id]
-                assert match.status == MatchStatus.CLOSED_UNILATERALLY.value
+                assert user.id not in match.opponent_ids
+                assert match.outcome in ("won", "lost", "tie")
 
             # Test with custom limit
             limited_matches = UserStatsService.get_user_matches(
@@ -484,7 +484,6 @@ class TestUserStatsServiceTDD:
         RED: Test UserStatsService maintains compatibility with legacy get_user_stats.
 
         Expected behavior:
-        - UserStatsService.get_user_stats() should delegate to User.get_statistics()
         - Maintains backward compatibility with existing interface
         - Returns same format as current implementation
         """
@@ -495,19 +494,6 @@ class TestUserStatsServiceTDD:
 
             # Act: get stats through service
             service_stats = UserStatsService.get_user_stats(user_id=user.id)
-
-            # Act: get stats through model method (if available)
-            try:
-                model_stats = user.get_statistics()
-                # If both methods exist, they should return equivalent data
-                # This ensures service extraction maintains compatibility
-                assert service_stats["total_matches"] == model_stats.get(
-                    "total_matches", service_stats["total_matches"]
-                )
-            except AttributeError:
-                # If model method doesn't exist, service should provide the
-                # functionality
-                pass
 
             # Verify service provides expected interface
             assert isinstance(service_stats, dict)

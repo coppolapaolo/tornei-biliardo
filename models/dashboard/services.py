@@ -12,7 +12,6 @@ from .view_models import (
     CapabilityVM,
     DashboardVM,
     UnifiedDashboardItem,
-    _compute_user_stats,
     _role_truthy,
 )
 
@@ -21,6 +20,5 @@ __all__ = [
     "CapabilityVM",
     "DashboardVM",
     "UnifiedDashboardItem",
-    "_compute_user_stats",
     "_role_truthy",
 ]

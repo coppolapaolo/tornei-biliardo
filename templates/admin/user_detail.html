@@ -14,7 +14,9 @@
 <div class="c7-cols">
     <div>
         {% include "components/_user_general_stats.html" %}
-        {% include "components/_user_recent_matches_table.html" %}
+        {% with matches = [{"valore": "confermate", "voci": matches}], is_own_profile = false %}
+        {% include "components/_player_recent_matches.html" %}
+        {% endwith %}
         {% include "components/_user_campionato_classifications_table.html" %}
     </div>
 

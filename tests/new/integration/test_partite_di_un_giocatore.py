@@ -68,11 +68,19 @@ def _di_gara(gara, uno, due, punti, vincitore, status=CHIUSA, **campi) -> Match:
     return match
 
 
-def _sfida(uno, due, punti, vincitore, status=CONFERMATA, **campi) -> IndividualMatch:
+def _sfida(
+    uno,
+    due,
+    punti,
+    vincitore,
+    status=CONFERMATA,
+    location="Sala delle sfide",
+    **campi,
+) -> IndividualMatch:
     sfida = IndividualMatch(
         player1_id=uno.id,
         player2_id=due.id,
-        location="Sala delle sfide",
+        location=location,
         scheduled_at=utc_now(),
         ended_at=utc_now() if MatchStatus.is_finished(status.value) else None,
         distance=5,
@@ -403,3 +411,76 @@ def test_le_query_non_crescono_con_le_partite(db_session):
         _sfida(uno, due, (5, 2), uno)
 
     assert _query_per_leggere() == con_due
+
+
+def test_l_elenco_dell_admin_conta_come_il_lettore(scenario):
+    """Una query per tutti, gli stessi numeri: anche nei casi per giocatore."""
+    from models.giudizio.models import GiudizioGara
+    from models.user.stats_service import UserStatsService
+
+    _client, io_, altri = scenario
+    anna, bruno, _carla = altri
+    # Anna dice «non ho giocato» su una gara che attende la garanzia: la
+    # partita sparisce dai suoi conti e resta in quelli di Bruno (ADR-093).
+    contestata = Gara(
+        name="Contestata",
+        number=1,
+        date=date(2026, 4, 1),
+        discipline=Discipline.EIGHT_BALL.value,
+        distance=5,
+        attende_garanzia=True,
+    )
+    db.session.add(contestata)
+    db.session.flush()
+    _di_gara(contestata, anna, bruno, (5, 1), anna)
+    db.session.add(
+        GiudizioGara(gara_id=contestata.id, user_id=anna.id, non_giocata=True)
+    )
+    db.session.commit()
+
+    elenco = {
+        riga[0].id: (riga.total_matches, riga.won_matches)
+        for riga in UserStatsService.get_users_with_stats()
+    }
+
+    for giocatore in (io_, *altri):
+        esiti = esiti_di(giocatore.id)
+        assert elenco[giocatore.id] == (esiti.giocate, esiti.vinte)
+    assert elenco[io_.id] == (8, 4)
+
+
+def test_la_scheda_dell_admin_mostra_sfide_e_pareggi(scenario, logged_in_client):
+    _client, io_, (_anna, _bruno, carla) = scenario
+    client, _admin = logged_in_client(role="admin", username_prefix="capo")
+
+    risposta = client.get(f"/admin/user/{io_.id}")
+
+    assert risposta.status_code == 200
+    pagina = risposta.get_data(as_text=True)
+    assert carla.username in pagina
+    assert pagina.count("fa-equals") == 2
+    assert "X a tavolino" not in pagina
+
+
+def test_la_sala_conta_solo_le_sfide_confermate(db_session):
+    """Trovate dal collegamento o, se manca, dal nome: mai due volte."""
+    from models.location.models import BilliardHall
+    from models.location.services import LocationService
+
+    uno, due = _utente("uno"), _utente("due")
+    sala, altra = (
+        BilliardHall(name=nome, address="Via 1", city="Udine")
+        for nome in ("Sala Uno", "Sala Due")
+    )
+    db_session.add_all([sala, altra])
+    db_session.flush()
+    _sfida(uno, due, (5, 1), uno, location="Sala Uno")
+    _sfida(uno, due, (5, 1), uno, location="Sala Uno", billiard_hall_id=sala.id)
+    _sfida(uno, due, (5, 1), uno, location="Sala Uno", billiard_hall_id=altra.id)
+    _sfida(uno, due, (0, 0), None, MatchStatus.CANCELLED, location="Sala Uno")
+    db_session.commit()
+
+    conti = LocationService.get_location_statistics([sala, altra])
+
+    assert conti[sala.id]["total_matches_played"] == 2
+    assert conti[altra.id]["total_matches_played"] == 1

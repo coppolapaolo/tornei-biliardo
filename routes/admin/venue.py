@@ -56,16 +56,10 @@ def venues_list():
 
     if current_user.is_admin:
         # Vista completa admin con statistiche, manager e richieste
+        statistiche = LocationService.get_location_statistics(venues)
         venues_with_stats = []
         for venue in venues:
-            try:
-                stats = LocationService.get_location_statistics(venue.id)
-            except Exception:
-                # Fallback if stats fail
-                stats = {
-                    "active_users_count": 0,
-                    "total_matches_played": 0,
-                }
+            stats = statistiche[venue.id]
 
             # Get venue manager
             manager = VenueManagementService.get_venue_manager(venue.id)
@@ -159,15 +153,7 @@ def venue_detail(venue_id):
         abort(404)
 
     # Get venue statistics
-    try:
-        stats = LocationService.get_location_statistics(venue_id)
-    except Exception:
-        stats = {
-            "active_users_count": 0,
-            "total_matches_played": 0,
-            "table_types": [],
-            "amenities": [],
-        }
+    stats = LocationService.get_location_statistics([venue])[venue.id]
 
     # Get venue manager
     manager = VenueManagementService.get_venue_manager(venue_id)

@@ -27,7 +27,6 @@ if TYPE_CHECKING:
 from .role_enum import UserRole
 
 if TYPE_CHECKING:  # Avoid runtime circular imports
-    from ..match.models import Match
     from ..campionato.models import Campionato
 
 from models.base import SoftDeleteMixin, utc_now
@@ -580,76 +579,6 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
                 if assoc.entity_type == "campionato" and assoc.campionato
             ]
         return []
-
-    def get_statistics(self) -> Dict[str, Any]:
-        """Statistiche complete usate da dashboard & analytics."""
-        # import locale, evita circolari
-        from ..competition.models import (
-            Inscription,
-            Gara,
-        )
-        from ..match.models import Match
-        from ..status_enum import GaraStatus, MatchStatus
-
-        total_inscriptions = Inscription.query.filter_by(user_id=self.id).count()
-
-        matches: List["Match"] = Match.query.filter(
-            db.or_(Match.player1_id == self.id, Match.player2_id == self.id),
-            Match.status == MatchStatus.CLOSED_UNILATERALLY.value,
-        ).all()
-
-        total_matches = len(matches)
-        won_matches = sum(m.winner_id == self.id for m in matches)
-        lost_matches = total_matches - won_matches
-        win_percentage = (won_matches / total_matches * 100) if total_matches else 0
-
-        # Conta solo i campionati con almeno una gara completata dove
-        # l'utente ha partecipato
-        tournaments_played = (
-            Inscription.query.filter_by(user_id=self.id)
-            .join(Gara)
-            # Solo gare completate
-            .filter(Gara.status == GaraStatus.COMPLETED.value)
-            .with_entities(Gara.campionato_id)
-            .distinct()
-            .count()
-        )
-
-        # Conta le gare completate dove l'utente ha partecipato
-        gare_played = (
-            Inscription.query.filter_by(user_id=self.id)
-            .join(Gara)
-            # Solo gare completate
-            .filter(Gara.status == GaraStatus.COMPLETED.value)
-            .count()
-        )
-
-        total_racks_won = sum(self._racks_won(m) for m in matches)
-        total_racks_played = sum(sum(m.racks_won) for m in matches)
-        rack_win_percentage = (
-            (total_racks_won / total_racks_played * 100) if total_racks_played else 0
-        )
-
-        return {
-            "total_inscriptions": total_inscriptions,
-            "total_matches": total_matches,
-            "won_matches": won_matches,
-            "lost_matches": lost_matches,
-            "win_percentage": round(win_percentage, 1),
-            "tournaments_played": tournaments_played,
-            "gare_played": gare_played,
-            "total_racks_won": total_racks_won,
-            "total_racks_played": total_racks_played,
-            "rack_win_percentage": round(rack_win_percentage, 1),
-        }
-
-    # helper ────────────────────────────────────────────────────────────────────
-    def _racks_won(self, match: "Match") -> int:
-        if match.player1_id == self.id:
-            return match.racks_won[0]
-        if match.player2_id == self.id:
-            return match.racks_won[1]
-        return 0
 
     # ───────────────────
     # Gamification helpers

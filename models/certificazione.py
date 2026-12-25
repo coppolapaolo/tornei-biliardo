@@ -149,13 +149,16 @@ def livello_di_partita_per(
     return livello
 
 
-def partite_della_vista(vista: Vista, user_id: int) -> Any:
+def partite_della_vista(vista: Vista, user_id: Any) -> Any:
     """La regola di `livello_di_partita_per`, come condizione SQL su `Match`.
 
     Per le query che contano o sommano sulle partite di torneo di un
     giocatore, come i runout: le concluse, nelle viste che comprendono il
     livello *Torneo* — tutte e tre —, tranne quelle di una gara in attesa di
     garanzia su cui lui ha detto «non ho giocato» (ADR-093).
+
+    ``user_id`` può essere anche la colonna del giocatore, per contare molti
+    giocatori in una query. Vale pure per `sfide_della_vista`.
     """
     from models.base import db
     from models.competition.models import Gara
@@ -298,7 +301,7 @@ def sfida_conta_per_elo(sfida: "IndividualMatch") -> bool:
     return livello_di_sfida(sfida) is not None and esito_dichiarato(sfida) is not None
 
 
-def sfide_della_vista(vista: Vista, user_id: Optional[int] = None) -> Any:
+def sfide_della_vista(vista: Vista, user_id: Any = None) -> Any:
     """La stessa regola di `livello_di_sfida`, come condizione SQL.
 
     Per le query che contano o sommano sulle sfide individuali. Nella vista

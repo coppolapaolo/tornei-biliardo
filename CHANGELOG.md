@@ -62,6 +62,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **L'admin vede tutte le partite di un giocatore, e le sale contano solo
+  quelle giocate.** La scheda e l'elenco utenti contavano la X e saltavano le
+  sfide; la scheda scriveva «Sconfitta» su una partita finita pari. Ora danno
+  gli stessi numeri dello storico. Il conto delle partite di una sala
+  comprendeva le sfide annullate o mai giocate, e non trovava quelle legate
+  alla sala con un altro nome.
 - **Le proposte di sfida aperte avvisano anche chi in quella sala ha già
   giocato.** Se la sala era fra quelle registrate, l'avviso arrivava solo a chi
   vi aveva dichiarato la propria disponibilità; gli altri trovavano la proposta
