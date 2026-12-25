@@ -764,7 +764,7 @@ def create_app(config_name=None, *, da_script: bool = False):
     # pagine, e calcolare per ogni pagina sarebbe una query per niente.
     from flask_login import current_user as _utente_corrente
 
-    from models.user.claim_service import ClaimService
+    from models.identita.claim_service import ClaimService
 
     def puo_riscattare(giocatore) -> bool:
         # Le macro importate non vedono i context processor: l'allowlist

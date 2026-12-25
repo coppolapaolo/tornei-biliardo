@@ -26,7 +26,7 @@ from models.notification.models import (
 )
 from models.status_enum import ClaimRequestStatus, Discipline, GaraStatus, MatchStatus
 from models.user.claim_request import ClaimRequest
-from models.user.claim_service import ClaimService
+from models.identita.claim_service import ClaimService
 from models.user.role_enum import UserRole
 from models.user.services import UserService
 from routes.riscatto import CHIAVE_IN_SOSPESO
@@ -597,7 +597,7 @@ class TestApprovazione:
         assert storia and chi_id in {s.user_id for s in storia}
         assert giocatore_id not in {s.user_id for s in storia}
 
-        from models.user.claim_service import utente_anche_cancellato
+        from models.user.cancellati import utente_anche_cancellato
 
         riscattato = utente_anche_cancellato(giocatore_id)
         assert riscattato is not None and riscattato.is_deleted
@@ -825,7 +825,7 @@ class TestRitiro:
 
 class TestUnioneDaAdminInvariata:
     def test_senza_il_riscatto_un_non_admin_non_unisce(self):
-        from models.user.merge_service import UserMergeService
+        from models.identita.merge_service import UserMergeService
 
         direttore = _user(UserRole.DIRECTOR.value)
         giocatore = _placeholder(direttore)
@@ -833,7 +833,7 @@ class TestUnioneDaAdminInvariata:
             UserMergeService.merge_users(giocatore.id, _user().id, direttore.id)
 
     def test_il_riscatto_non_unisce_un_utente_vero(self):
-        from models.user.merge_service import UserMergeService
+        from models.identita.merge_service import UserMergeService
 
         direttore = _user(UserRole.DIRECTOR.value)
         with pytest.raises(ValidationError):
@@ -879,7 +879,7 @@ class TestOnboarding:
 
 class TestStorici:
     def test_i_criteri_dello_script(self):
-        from models.user.placeholder_storici import candidati_storici, segna
+        from models.identita.placeholder_storici import candidati_storici, segna
         from models.user.session_models import UserSession
 
         direttore = _user(UserRole.DIRECTOR.value)

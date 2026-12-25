@@ -9,7 +9,7 @@ istruttore (ADR-085) **chiede** di prenderne le partite. Sullo schema di
 ``RoleRequest`` (ADR-041): una richiesta, N destinatari, la prima decisione la
 chiude. I destinatari sono chi ha creato il giocatore oppure, per i giocatori
 storici senza creatore o col creatore cancellato, l'amministratore. Le regole
-stanno in ``models/user/claim_service.py``.
+stanno in ``models/identita/claim_service.py``.
 """
 
 from __future__ import annotations
@@ -84,7 +84,7 @@ class ClaimRequest(BaseModel):
         lo nasconde e lo username è diventato tecnico. Si legge includendo i
         cancellati, e ``previous_username`` ha il nome.
         """
-        from .claim_service import utente_anche_cancellato
+        from .cancellati import utente_anche_cancellato
 
         giocatore = utente_anche_cancellato(self.placeholder_id)
         if giocatore is None:

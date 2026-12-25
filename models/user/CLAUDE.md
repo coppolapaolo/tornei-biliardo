@@ -136,6 +136,16 @@ from utils import admin_required, gara_manager_required
 
 ---
 
+## Che cosa non sta qui
+
+`models/user` non importa gare, partite, classifiche né sfide (ADR-098):
+l'unione di due account e il riscatto di un non registrato stanno in
+`models/identita/` (`UserMergeService`, `ClaimService`). Qui restano le
+richieste (`ClaimRequest`), i loro avvisi (`avvisi_riscatto.py`) e
+l'attivazione dall'email.
+
+---
+
 ## Cross-References
 
 - **Competition Domain**: Inscription, director assignments

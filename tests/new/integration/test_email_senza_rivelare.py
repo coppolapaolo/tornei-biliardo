@@ -30,7 +30,7 @@ from models.shared.email_service import EmailService
 from models.status_enum import ClaimRequestStatus, Discipline, GaraStatus, MatchStatus
 from models.user.attivazione import TOKEN_ATTIVAZIONE
 from models.user.claim_request import ClaimRequest
-from models.user.claim_service import ClaimService
+from models.identita.claim_service import ClaimService
 from models.user.role_enum import UserRole
 from models.user.services import UserService
 from models.user.tokens import UserToken

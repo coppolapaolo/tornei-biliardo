@@ -89,7 +89,7 @@ perché i campi sono cifrati con Fernet — dopo l'onboarding si apre
 default, `--commit` per scrivere) segna `is_placeholder` chi ha almeno
 un'iscrizione, nessuna riga `user_session`, `last_active_at` NULL,
 `onboarding_completed` falso, e non è admin, fittizio, già non registrato o
-cancellato (`models/user/placeholder_storici.py`). L'iscrizione deve essere a
+cancellato (`models/identita/placeholder_storici.py`). L'iscrizione deve essere a
 una gara **viva**: vedi l'emendamento del 2026-10-25. Senza creatore, li
 riscatta solo l'admin.
 
@@ -171,7 +171,7 @@ giusta poteva chiederlo.
   una ritirata → `ConflictError` con un messaggio suo («l'ha ritirata chi
   l'aveva fatta»). La route `riscatto.decidi` lo mostra come flash.
 - **Notifiche**: l'avviso `CLAIM_REQUEST_RECEIVED` di ogni destinatario si
-  **segna letto** (`_risolvi_avvisi_ai_destinatari`). Il meccanismo non
+  **segna letto** (`risolvi_avvisi_ai_destinatari`). Il meccanismo non
   esisteva: lo stesso aiuto vale ora anche per conferma e rifiuto, perché con
   più admin uno decide e gli altri restavano con un «Decidi» acceso. In più
   ai destinatari arriva un avviso a priorità bassa,
@@ -334,7 +334,7 @@ quella del giocatore stesso, non di chi chiede.
   giocatore stesso, dice esattamente cos'è successo — la persona vera ha detto
   no — e la pagina della richiesta lo mostra così senza toccare i template.
   Gli avvisi «Decidi» dei destinatari si spengono
-  (`ClaimService._risolvi_avvisi_ai_destinatari`) e chi aveva chiesto riceve
+  (`risolvi_avvisi_ai_destinatari`) e chi aveva chiesto riceve
   `CLAIM_REQUEST_PROCESSED` nella sua lingua.
 - **Default scelto: da collegato, il cambio email nel profilo rifiuta un
   indirizzo già di un altro account**, con un messaggio che non dice di chi
@@ -392,7 +392,7 @@ Le ultime due le unisce già `direzione_della_gara`
 (`models/competition/direzione.py`). La data di `DirectorAssignment` non
 aiuta: dice quando qualcuno è diventato direttore, non chi ha creato chi.
 
-**La regola** (`models/user/placeholder_storici.py`, `ricostruisci_creatore`).
+**La regola** (`models/identita/placeholder_storici.py`, `ricostruisci_creatore`).
 La **prima gara** è quella con data e ora più vecchie fra le iscrizioni non
 ritirate (tutte, se sono tutte ritirate).
 
@@ -449,7 +449,7 @@ della richiesta glielo dice e gli mostra i pulsanti.
   (`conta_da_decidere`) conta solo quelle. Le altre le trova andando in
   «Riscatti»: con tutti i direttori in copia, ogni riscatto lo avviserebbe.
 - Quando decide, gli avvisi dei destinatari si segnano letti come per
-  qualunque decisione (`_risolvi_avvisi_ai_destinatari`, che guarda i
+  qualunque decisione (`risolvi_avvisi_ai_destinatari`, che guarda i
   destinatari della richiesta e non chi decide).
 
 **Interfaccia.** «Sei tu?» dice «Lo conferma uno dei direttori della sua prima
@@ -497,7 +497,7 @@ prova)», distinto da «non è iscritto a nessuna gara».
 
 - ADR-035 (onboarding), ADR-041 (richieste con destinatari), ADR-062
   (notifiche), ADR-074 (conferme), ADR-085 (giocatori non registrati).
-- File: `models/user/claim_request.py`, `models/user/claim_service.py`,
-  `models/user/merge_service.py`, `models/user/attivazione.py`,
+- File: `models/user/claim_request.py`, `models/identita/claim_service.py`,
+  `models/identita/merge_service.py`, `models/user/attivazione.py`,
   `routes/riscatto.py`, `routes/auth.py`, `templates/auth/attiva_account.html`,
   `templates/riscatto/`, `templates/components/_nome_giocatore.html`.

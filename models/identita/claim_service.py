@@ -1,5 +1,5 @@
 """
-Module: models/user/claim_service.py
+Module: models/identita/claim_service.py
 Purpose: Riscatto di un giocatore non ancora registrato (ADR-086).
 
 Chi si registra e si riconosce in un giocatore creato da un direttore o da un
@@ -24,7 +24,6 @@ import unicodedata
 from typing import Any, List, Optional
 
 from flask_babel import gettext as _
-from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from models.base import db, utc_now
@@ -36,26 +35,19 @@ from models.exceptions import (
 )
 from models.status_enum import ClaimRequestStatus
 from models.transaction.manager import savepoint, transactional
-
-from .claim_request import ClaimRequest, ClaimRequestRecipient
-from .models import User
-from .role_enum import UserRole
+from models.user.avvisi_riscatto import (
+    avvisa_chi_ha_chiesto,
+    avvisa_del_ritiro,
+    avvisa_destinatari,
+    notifica,
+    risolvi_avvisi_ai_destinatari,
+)
+from models.user.cancellati import utente_anche_cancellato
+from models.user.claim_request import ClaimRequest, ClaimRequestRecipient
+from models.user.models import User
+from models.user.role_enum import UserRole
 
 logger = logging.getLogger(__name__)
-
-
-def utente_anche_cancellato(user_id: Optional[int]) -> Optional[User]:
-    """L'utente con questo id, anche se anonimizzato.
-
-    Un giocatore riscattato è la sorgente di un'unione, quindi anonimizzato: il
-    filtro della soft delete lo nasconde anche a ``db.session.get`` appena non
-    è più nella sessione. Le richieste devono però continuare a dire chi era.
-    """
-    if user_id is None:
-        return None
-    return db.session.execute(
-        select(User).where(User.id == user_id).execution_options(include_deleted=True)
-    ).scalar_one_or_none()
 
 
 def _normalizza(testo: Optional[str]) -> str:
@@ -363,7 +355,7 @@ class ClaimService:
             richiesta.recipients.append(ClaimRequestRecipient(recipient_id=persona.id))
         db.session.flush()
 
-        ClaimService._avvisa_destinatari(richiesta, claimant, placeholder)
+        avvisa_destinatari(richiesta, claimant, placeholder)
         return richiesta
 
     # ---------------------------------------------------------------- decidere
@@ -432,8 +424,8 @@ class ClaimService:
         richiesta = db.session.get(ClaimRequest, request_id) or richiesta
         db.session.flush()
 
-        ClaimService._risolvi_avvisi_ai_destinatari(richiesta)
-        ClaimService._avvisa_chi_ha_chiesto(richiesta, approvata=True)
+        risolvi_avvisi_ai_destinatari(richiesta)
+        avvisa_chi_ha_chiesto(richiesta, approvata=True)
         ClaimService._invita_a_rivedere(claimant_id, richiesta)
         logger.info(
             "Riscatto %s: giocatore %s → account %s, confermato da %s",
@@ -457,7 +449,7 @@ class ClaimService:
 
         from models.individual_match.models import IndividualMatch
 
-        from .claim_request import ClaimRequestMatch
+        from models.user.claim_request import ClaimRequestMatch
 
         placeholder_id = richiesta.placeholder_id
         partite = (
@@ -490,8 +482,8 @@ class ClaimService:
         richiesta.decided_by_id = decider.id
         richiesta.decided_at = utc_now()
         db.session.flush()
-        ClaimService._risolvi_avvisi_ai_destinatari(richiesta)
-        ClaimService._avvisa_chi_ha_chiesto(richiesta, approvata=False)
+        risolvi_avvisi_ai_destinatari(richiesta)
+        avvisa_chi_ha_chiesto(richiesta, approvata=False)
         return richiesta
 
     # ---------------------------------------------------------------- ritirare
@@ -535,8 +527,8 @@ class ClaimService:
         richiesta.decided_at = utc_now()
         db.session.flush()
 
-        ClaimService._risolvi_avvisi_ai_destinatari(richiesta)
-        ClaimService._avvisa_del_ritiro(richiesta)
+        risolvi_avvisi_ai_destinatari(richiesta)
+        avvisa_del_ritiro(richiesta)
         return richiesta
 
     # ------------------------------------------------------------------- code
@@ -602,85 +594,6 @@ class ClaimService:
             .all()
         )
 
-    # --------------------------------------------------------------- notifiche
-
-    @staticmethod
-    def _notifica(user_ids: List[int], **kwargs: Any) -> None:
-        if not user_ids:
-            return
-        try:
-            from models.notification.factory import NotificationFactory
-
-            NotificationFactory.create_bulk_notification(
-                user_ids=list(user_ids), continue_on_error=True, **kwargs
-            )
-        except Exception:  # pragma: no cover - le notifiche non bloccano mai
-            logger.warning("Notifica del riscatto non inviata", exc_info=True)
-
-    @staticmethod
-    def _avvisa_destinatari(
-        richiesta: ClaimRequest, claimant: Any, placeholder: User
-    ) -> None:
-        from flask_babel import lazy_gettext as _l
-        from models.notification.models import NotificationPriority, NotificationType
-
-        ClaimService._notifica(
-            [r.recipient_id for r in richiesta.recipients],
-            notification_type=NotificationType.CLAIM_REQUEST_RECEIVED,
-            title=_l("Richiesta di riscatto"),
-            message=_l(
-                "%(chi)s dice di essere %(giocatore)s e chiede le sue partite.",
-                chi=claimant.username,
-                giocatore=placeholder.username,
-            ),
-            priority=NotificationPriority.NORMAL,
-            action_url=f"/riscatti/{richiesta.id}",
-            action_text=_l("Decidi"),
-        )
-
-    @staticmethod
-    def _risolvi_avvisi_ai_destinatari(richiesta: ClaimRequest) -> None:
-        """L'avviso «Decidi» ai destinatari non chiede più niente: si segna letto.
-
-        Vale per ogni chiusura — conferma, rifiuto, ritiro — e per **tutti** i
-        destinatari, anche quelli che non hanno deciso: con più admin, uno
-        decide e gli altri non devono trovarsi un «Decidi» ancora acceso.
-        """
-        from models.notification.models import Notification, NotificationType
-
-        avvisi = Notification.query.filter(
-            Notification.user_id.in_(  # type: ignore[attr-defined]
-                [r.recipient_id for r in richiesta.recipients]
-            ),
-            Notification.notification_type == NotificationType.CLAIM_REQUEST_RECEIVED,
-            Notification.action_url == f"/riscatti/{richiesta.id}",
-        ).all()
-        for avviso in avvisi:
-            avviso.mark_as_read()
-        db.session.flush()
-
-    @staticmethod
-    def _avvisa_del_ritiro(richiesta: ClaimRequest) -> None:
-        """Un avviso leggero a chi doveva decidere: non c'è più niente da fare."""
-        from flask_babel import lazy_gettext as _l
-        from models.notification.models import NotificationPriority, NotificationType
-
-        claimant = db.session.get(User, richiesta.claimant_id)
-        ClaimService._notifica(
-            [r.recipient_id for r in richiesta.recipients],
-            notification_type=NotificationType.CLAIM_REQUEST_WITHDRAWN,
-            title=_l("Riscatto ritirato"),
-            message=_l(
-                "%(chi)s ha ritirato la richiesta di riscatto di %(giocatore)s: "
-                "non c'è più niente da decidere.",
-                chi=claimant.username if claimant else "",
-                giocatore=richiesta.nome_giocatore,
-            ),
-            priority=NotificationPriority.LOW,
-            action_url=f"/riscatti/{richiesta.id}",
-            action_text=_l("Vedi la richiesta"),
-        )
-
     @staticmethod
     def _invita_a_rivedere(claimant_id: int, richiesta: ClaimRequest) -> None:
         """L'invito a rivedere le partite del giocatore appena riscattato.
@@ -723,7 +636,7 @@ class ClaimService:
                 giocatore=giocatore,
             )
 
-        ClaimService._notifica(
+        notifica(
             [claimant_id],
             notification_type=NotificationType.MATCH_RESULT_TO_CONFIRM,
             title=_l("Rivedi le partite di %(giocatore)s", giocatore=giocatore),
@@ -731,35 +644,4 @@ class ClaimService:
             priority=NotificationPriority.NORMAL,
             action_url="/match/revisione",
             action_text=_l("Rivedi le partite"),
-        )
-
-    @staticmethod
-    def _avvisa_chi_ha_chiesto(richiesta: ClaimRequest, approvata: bool) -> None:
-        from flask_babel import lazy_gettext as _l
-        from models.notification.models import NotificationPriority, NotificationType
-
-        placeholder = utente_anche_cancellato(richiesta.placeholder_id)
-        nome = (
-            (placeholder.previous_username or placeholder.username)
-            if placeholder
-            else ""
-        )
-        if approvata:
-            messaggio = _l(
-                "Riscatto confermato: le partite di %(giocatore)s ora sono tue.",
-                giocatore=nome,
-            )
-        else:
-            messaggio = _l(
-                "Il riscatto di %(giocatore)s non è stato confermato.",
-                giocatore=nome,
-            )
-        ClaimService._notifica(
-            [richiesta.claimant_id],
-            notification_type=NotificationType.CLAIM_REQUEST_PROCESSED,
-            title=_l("Esito del riscatto"),
-            message=messaggio,
-            priority=NotificationPriority.HIGH,
-            action_url=f"/riscatti/{richiesta.id}",
-            action_text=_l("Vedi la richiesta"),
         )

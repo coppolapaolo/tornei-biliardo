@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Optional
 
 from flask_babel import gettext as _
 from markupsafe import escape
@@ -340,8 +340,11 @@ class AttivazioneService:
         l'aveva fatta, che non è vero. Gli avvisi «Decidi» di chi doveva
         decidere si spengono, e chi aveva chiesto riceve l'esito.
         """
+        from .avvisi_riscatto import (
+            avvisa_dell_attivazione,
+            risolvi_avvisi_ai_destinatari,
+        )
         from .claim_request import ClaimRequest
-        from .claim_service import ClaimService
 
         richiesta = ClaimRequest.query.filter(
             ClaimRequest.placeholder_id == user.id,
@@ -353,28 +356,5 @@ class AttivazioneService:
         richiesta.decided_by_id = user.id
         richiesta.decided_at = utc_now()
         db.session.flush()
-        ClaimService._risolvi_avvisi_ai_destinatari(richiesta)
-        AttivazioneService._avvisa_chi_aveva_chiesto(richiesta, user)
-
-    @staticmethod
-    def _avvisa_chi_aveva_chiesto(richiesta: Any, user: User) -> None:
-        from flask_babel import lazy_gettext as _l
-
-        from models.notification.models import NotificationPriority, NotificationType
-
-        from .claim_service import ClaimService
-
-        ClaimService._notifica(
-            [richiesta.claimant_id],
-            notification_type=NotificationType.CLAIM_REQUEST_PROCESSED,
-            title=_l("Esito del riscatto"),
-            message=_l(
-                "%(giocatore)s ha attivato il suo account dall'indirizzo email "
-                "con cui era stato registrato: la tua richiesta di riscatto è "
-                "chiusa.",
-                giocatore=user.username,
-            ),
-            priority=NotificationPriority.HIGH,
-            action_url=f"/riscatti/{richiesta.id}",
-            action_text=_l("Vedi la richiesta"),
-        )
+        risolvi_avvisi_ai_destinatari(richiesta)
+        avvisa_dell_attivazione(richiesta, user)

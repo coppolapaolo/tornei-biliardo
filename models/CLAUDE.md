@@ -149,6 +149,7 @@ Vedi `docs/adr/ADR-027-round-level-configuration-enforcement.md`.
 | Domain | Purpose | Key Models |
 |--------|---------|------------|
 | `user/` | Users, roles, permissions | User, DirectorAssignment, VenueManagement |
+| `identita/` | Unione degli account e riscatto, sopra tutti i domini (ADR-098) | UserMergeService, ClaimService |
 | `competition/` | Gara, inscriptions | Gara, Inscription |
 | `match/` | Match execution, scoring | Match, Set, Rack, TrioMatch, TrioRack |
 | `matchmaking/` | Pairing strategies | AmalfiStrategy, RoundRobinStrategy, etc. |

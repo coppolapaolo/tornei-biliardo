@@ -4349,7 +4349,7 @@ class TestRiscattoDeiNonRegistrati:
 
     def test_decide_chi_l_ha_creato(self, db_session):
         """«Decide chi ha creato il giocatore»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         direttore = self._utente(db_session, UserRole.DIRECTOR.value)
         giocatore = self._giocatore(db_session, direttore)
@@ -4358,7 +4358,7 @@ class TestRiscattoDeiNonRegistrati:
     def test_senza_creatore_e_senza_gare_decide_l_admin(self, db_session):
         """«Senza nessuno di questi, o col creatore cancellato, decide
         l'amministratore» (emendamento del 2026-10-19)."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         admin = User.query.filter_by(role=UserRole.ADMIN.value).first() or (
             self._utente(db_session, UserRole.ADMIN.value)
@@ -4414,7 +4414,7 @@ class TestRiscattoDeiNonRegistrati:
 
     def test_storico_decide_chi_l_ha_iscritto_alla_prima_gara(self, db_session):
         """«è chi ce l'ha iscritto, se è un direttore o l'amministratore»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         titolare = self._utente(db_session, UserRole.DIRECTOR.value)
         chi_iscrive = self._utente(db_session, UserRole.DIRECTOR.value)
@@ -4423,7 +4423,7 @@ class TestRiscattoDeiNonRegistrati:
 
     def test_storico_decide_l_unico_direttore(self, db_session):
         """«altrimenti l'unico direttore di quella gara»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         titolare = self._utente(db_session, UserRole.DIRECTOR.value)
         storico = self._storico_in_gara(db_session, titolare)
@@ -4431,7 +4431,7 @@ class TestRiscattoDeiNonRegistrati:
 
     def test_storico_con_piu_direttori_decide_uno_qualsiasi(self, db_session):
         """«Se quella gara aveva più direttori, decide uno qualsiasi di loro»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         titolare = self._utente(db_session, UserRole.DIRECTOR.value)
         altro = self._utente(db_session, UserRole.DIRECTOR.value)
@@ -4446,7 +4446,7 @@ class TestRiscattoDeiNonRegistrati:
     ):
         """«L'amministratore può decidere ogni richiesta in attesa […]. La
         notifica però gli arriva solo quando non c'è nessun altro»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         admin = User.query.filter_by(role=UserRole.ADMIN.value).first() or (
             self._utente(db_session, UserRole.ADMIN.value)
@@ -4460,7 +4460,7 @@ class TestRiscattoDeiNonRegistrati:
     def test_una_sola_richiesta_in_attesa(self, db_session):
         """«C'è una sola richiesta in attesa per giocatore»."""
         from models.exceptions import ConflictError
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         giocatore = self._giocatore(db_session)
         ClaimService.richiedi(giocatore.id, self._utente(db_session))
@@ -4472,7 +4472,7 @@ class TestRiscattoDeiNonRegistrati:
         altro la ritira […]. Dopo il ritiro se ne può fare un'altra, anche
         dalla stessa persona», emendamento del 2026-10-18."""
         from models.exceptions import PermissionDeniedError
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         direttore = self._utente(db_session, UserRole.DIRECTOR.value)
         giocatore = self._giocatore(db_session, direttore)
@@ -4486,7 +4486,7 @@ class TestRiscattoDeiNonRegistrati:
     def test_non_lo_riscatta_chi_l_ha_creato_ne_l_admin(self, db_session):
         """«Non lo riscatta chi l'ha creato, né l'amministratore»."""
         from models.exceptions import ValidationError
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         direttore = self._utente(db_session, UserRole.DIRECTOR.value)
         giocatore = self._giocatore(db_session, direttore)
@@ -4497,7 +4497,7 @@ class TestRiscattoDeiNonRegistrati:
 
     def test_non_serve_l_email_verificata(self, db_session):
         """«Non serve l'email verificata»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         chi = self._utente(db_session)
         assert chi.is_verified is False
@@ -4507,7 +4507,7 @@ class TestRiscattoDeiNonRegistrati:
     def test_il_pulsante_non_lo_vede_il_creatore(self, db_session):
         """«Lo vede chiunque, anche senza account, tranne il giocatore stesso e
         chi l'ha creato; sparisce quando una richiesta è già in attesa»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         direttore = self._utente(db_session, UserRole.DIRECTOR.value)
         giocatore = self._giocatore(db_session, direttore)
@@ -4523,7 +4523,7 @@ class TestRiscattoDeiNonRegistrati:
     def test_nell_onboarding_omonimi_senza_accenti_e_maiuscole(self, db_session):
         """«chi scrive nome e cognome vede i giocatori non registrati che si
         chiamano come lui, accenti e maiuscole a parte»."""
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
         from models.user.services import UserService
 
         cognome = f"Nicolò{uuid.uuid4().hex[:4]}"
@@ -4780,7 +4780,7 @@ class TestAttivazioneDallEmail:
         chiude rifiutata, decisa dal giocatore stesso»."""
         from models.status_enum import ClaimRequestStatus
         from models.user.attivazione import AttivazioneService
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         giocatore = self._giocatore_con_email(db_session)
         richiesta = ClaimService.richiedi(giocatore.id, _utente(db_session))

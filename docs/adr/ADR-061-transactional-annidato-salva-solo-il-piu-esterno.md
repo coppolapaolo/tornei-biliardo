@@ -155,7 +155,7 @@ transazione esterna.
   i savepoint scritti a mano.
 - Usi passati a `savepoint()`: `models/base.py` (`get_or_create`),
   `models/kpi/models.py` (due), `models/user/privacy_models.py`,
-  `models/user/merge_service.py`, `models/user/role_grant_service.py` (due),
+  `models/identita/merge_service.py`, `models/user/role_grant_service.py` (due),
   `models/exam/services.py`, `models/exam/request_service.py`,
   `models/competition/participant_reassign_service.py`,
   `models/individual_match/proposal_service.py` (due).

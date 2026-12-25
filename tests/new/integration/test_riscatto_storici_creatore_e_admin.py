@@ -34,8 +34,8 @@ from models.notification.models import (
 )
 from models.status_enum import ClaimRequestStatus, Discipline, GaraStatus
 from models.user.claim_request import ClaimRequest
-from models.user.claim_service import ClaimService
-from models.user.placeholder_storici import (
+from models.identita.claim_service import ClaimService
+from models.identita.placeholder_storici import (
     ModoRicostruzione,
     criteri_mancanti,
     candidati_storici,

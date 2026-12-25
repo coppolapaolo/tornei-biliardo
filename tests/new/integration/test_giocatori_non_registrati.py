@@ -24,6 +24,7 @@ from models.notification.models import Notification, NotificationType
 from models.notification.services import NotificationService
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.models import PASSWORD_DA_RISCATTARE
+from models.identita.merge_service import UserMergeService
 from models.user.profile_service import UserProfileService
 from models.user.role_enum import GrantableRole, UserRole
 from models.user.role_grant_service import RoleGrantService
@@ -517,7 +518,7 @@ class TestUnione:
         db.session.commit()
         partita_id, sorgente_id = partita.id, giocatore.id
 
-        UserService.merge_users(sorgente_id, vero.id, admin.id)
+        UserMergeService.merge_users(sorgente_id, vero.id, admin.id)
 
         assert db.session.get(Match, partita_id).player1_id == vero.id
 
@@ -530,6 +531,6 @@ class TestUnione:
         nuovo_account = _user(UserRole.DIRECTOR.value)
         giocatore_id = giocatore.id
 
-        UserService.merge_users(direttore.id, nuovo_account.id, admin.id)
+        UserMergeService.merge_users(direttore.id, nuovo_account.id, admin.id)
 
         assert db.session.get(User, giocatore_id).created_by_id == nuovo_account.id

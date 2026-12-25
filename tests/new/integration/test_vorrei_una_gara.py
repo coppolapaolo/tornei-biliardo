@@ -409,14 +409,14 @@ def test_unire_due_account_che_hanno_chiesto_la_stessa_citta_lascia_una_richiest
     """L'unicità sta nello schema: l'unione degli account la vede e tiene una
     riga sola invece di violarla con l'UPDATE di massa."""
     from models.demand.service import DemandSignalService
-    from models.user.services import UserService
+    from models.identita.merge_service import UserMergeService
 
     admin = _utente(role=UserRole.ADMIN.value)
     vecchio, nuovo = _utente(), _utente()
     DemandSignalService.richiedi_in_citta(vecchio.id, CITTA_ID)
     DemandSignalService.richiedi_in_citta(nuovo.id, CITTA_ID)
 
-    UserService.merge_users(vecchio.id, nuovo.id, admin.id)
+    UserMergeService.merge_users(vecchio.id, nuovo.id, admin.id)
 
     righe = _richieste()
     assert [r.user_id for r in righe] == [nuovo.id]
