@@ -602,18 +602,8 @@ def amalfi_classification(gara_id, round_number):
         )
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
-    # Controlla se tutti i match del turno sono completati.
-    # VALIDATED è uno stato post-COMPLETED (admin ha confermato): conta
-    # comunque come "match finito" ai fini della progressione del turno.
-    # Bye matches are considered completed automatically.
-    finished_statuses = (
-        MatchStatus.CLOSED_UNILATERALLY.value,
-        MatchStatus.CONFIRMED_BY_BOTH.value,
-    )
     incomplete_matches = [
-        m
-        for m in matches_in_round
-        if m.status not in finished_statuses and not m.is_bye
+        m for m in matches_in_round if not MatchStatus.is_finished(m.status)
     ]
     if incomplete_matches:
         flash(
@@ -708,27 +698,6 @@ def amalfi_start_round(gara_id, round_number):
                 }
             )
 
-        if round_number > 1:
-            prev_matches = Match.query.filter_by(
-                gara_id=gara_id, round_number=round_number - 1
-            ).all()
-            # VALIDATED conta come "match finito" (post-COMPLETED, admin-confirmed).
-            finished = (
-                MatchStatus.CLOSED_UNILATERALLY.value,
-                MatchStatus.CONFIRMED_BY_BOTH.value,
-            )
-            incomplete_prev = [m for m in prev_matches if m.status not in finished]
-            if incomplete_prev:
-                return jsonify(
-                    {
-                        "success": False,
-                        "error": _(
-                            "Completa prima tutte le partite del turno %(turno)s!",
-                            turno=round_number - 1,
-                        ),
-                    }
-                )
-
         # Create round + advance gara state in one transaction
         total, n_normal, n_bye, n_trio, _tables = RoundService.start_next_round(
             gara_id, round_number
@@ -816,28 +785,6 @@ def start_round_generic(gara_id, round_number):
                     {
                         "success": False,
                         "error": _("Errore configurazione: %(errori)s", errori=errors),
-                    }
-                )
-
-        # Controlla turni precedenti completati
-        if round_number > 1:
-            prev_matches = Match.query.filter_by(
-                gara_id=gara_id, round_number=round_number - 1
-            ).all()
-            # VALIDATED conta come "match finito" (post-COMPLETED, admin-confirmed).
-            finished = (
-                MatchStatus.CLOSED_UNILATERALLY.value,
-                MatchStatus.CONFIRMED_BY_BOTH.value,
-            )
-            incomplete_prev = [m for m in prev_matches if m.status not in finished]
-            if incomplete_prev:
-                return jsonify(
-                    {
-                        "success": False,
-                        "error": _(
-                            "Completa prima tutte le partite del turno %(turno)s!",
-                            turno=round_number - 1,
-                        ),
                     }
                 )
 

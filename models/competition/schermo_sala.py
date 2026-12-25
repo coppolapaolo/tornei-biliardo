@@ -73,6 +73,7 @@ from models.classification.gironi_in_pagina import (
 )
 from models.classification.models import posizione_mostrata
 from models.matchmaking.configuration import MatchmakingStrategy
+from models.match.turni import turni_chiusi
 from models.status_enum import GaraStatus, MatchStatus
 
 
@@ -451,20 +452,7 @@ def _gironi_sala(
 
 
 def _ultimo_turno_chiuso(matches: List, prima_di: int) -> Optional[int]:
-    turni = sorted(
-        {
-            m.round_number
-            for m in matches
-            if m.round_number and m.round_number < prima_di
-        },
-        reverse=True,
-    )
-    for n in turni:
-        if all(
-            MatchStatus.is_finished(m.status) for m in matches if m.round_number == n
-        ):
-            return n
-    return None
+    return max((n for n in turni_chiusi(matches) if n < prima_di), default=None)
 
 
 def _partita_chiusa(m) -> PartitaChiusa:
@@ -681,10 +669,7 @@ def schermo_sala(
     albero: Optional[Tabellone] = albero_della_gara(gara, partite)
     nomi_finali = tuple(nomi_del_turno_delle_finali(gara, partite).get(turno, []))
 
-    del_turno = [m for m in partite if m.round_number == turno]
-    concluso = bool(del_turno) and all(
-        MatchStatus.is_finished(m.status) for m in del_turno
-    )
+    concluso = turno in turni_chiusi(partite)
 
     caselle: List[TavoloSala] = []
     turno_prima: List[PartitaChiusa] = []

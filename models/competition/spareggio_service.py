@@ -6,6 +6,7 @@ Purpose: Handle spot shot rally (SSR) tiebreakers for top 3 positions
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Dict, List, Optional, Tuple, TypedDict
 from flask_babel import gettext as _
 from sqlalchemy import func
@@ -14,6 +15,7 @@ from models.classification.bracket_standings import bracket_positions
 from models.classification.models import RoundClassification, GaraClassification
 from models.classification.strategies.position_strategies import NO_BRACKET_POSITION
 from models.match.models import Match
+from models.status_enum import GaraStatus
 from models.transaction.manager import transactional
 
 if TYPE_CHECKING:
@@ -35,6 +37,30 @@ class TiebreakerGroup(TypedDict):
     # tiebreaker_until_position (vedi posti_in_palio). Serve a dire al
     # direttore *che* spareggio è — per il 2° e il 3°, o solo per il 3°.
     posti_in_palio: List[int]
+
+
+@dataclass(frozen=True)
+class StatoSpareggio:
+    """A che punto è lo spareggio di una gara, letto una volta sola."""
+
+    #: I pari merito che lo spareggio scioglie, sciolti o no.
+    gruppi: List[TiebreakerGroup] = field(default_factory=list)
+    #: Restano pari merito da sciogliere.
+    da_sciogliere: bool = False
+    #: La gara è nella fase di spareggio.
+    in_corso: bool = False
+    #: I punteggi si possono ancora scrivere: la gara non è conclusa.
+    modificabile: bool = False
+
+    @property
+    def punteggi(self) -> Dict[int, int]:
+        """Il punteggio di chi ha già tirato. Zero è un punteggio."""
+        return {
+            p["user_id"]: p["current_ssr_score"]
+            for gruppo in self.gruppi
+            for p in gruppo["players"]
+            if p["current_ssr_score"] is not None
+        }
 
 
 class SpareggioService:
@@ -390,80 +416,11 @@ class SpareggioService:
         Returns:
             List of TiebreakerGroup dictionaries, empty if no tiebreakers needed
         """
-        from models.competition.models import Gara
-
-        gara = db.session.get(Gara, gara_id)
-        if not gara:
-            return []
-
-        # Spareggio spento per la gara, o sistema POSITION (dove i pari
-        # merito sono l'esito voluto): vedi `tiebreakers_apply_to`.
-        if not SpareggioService.tiebreakers_apply_to(gara):
-            return []
-
-        tiebreaker_limit = SpareggioService.ssr_fino_al(gara)
-
-        tiebreaker_groups: List[TiebreakerGroup] = []
-        # `rack_totali` è il valore su cui il gruppo è pari: la differenza
-        # nel sistema a vittorie, il totale nel sistema a rack.
-        for current_position, group in SpareggioService._fasce(
-            gara, fino_allo_ssr=True
-        ):
-            # Oltre il posto dello spareggio i pari merito restano tali.
-            if current_position > tiebreaker_limit:
-                break
-            if len(group) < 2:
-                continue
-            rack_count = (
-                group[0].ranking_rack_value
-                if (gara.classification_system or "WINS").upper() == "RACK"
-                else group[0].rack_difference or 0
-            )
-            existing_gara_class = (
-                db.session.query(GaraClassification)
-                .filter(
-                    GaraClassification.gara_id == gara_id,
-                    GaraClassification.user_id.in_([c.user_id for c in group]),
-                )
-                .all()
-            )
-            ssr_scores = {gc.user_id: gc.spot_shot_wins for gc in existing_gara_class}
-
-            players = []
-            for c in group:
-                user = c.user
-                players.append(
-                    {
-                        "user_id": c.user_id,
-                        "username": user.username if user else f"User {c.user_id}",
-                        "current_ssr_score": ssr_scores.get(
-                            c.user_id
-                        ),  # None if not entered
-                    }
-                )
-
-            # Il gruppo è risolto quando tutti hanno un punteggio (0 è
-            # valido, None = non inserito) e i punteggi separano le sole
-            # posizioni contese. I pari merito oltre il posto dello
-            # spareggio sono legittimi (issue #63).
-            needed = SpareggioService.positions_to_discriminate(
-                len(group), current_position, tiebreaker_limit
-            )
-            scores = [p["current_ssr_score"] for p in players]
-            if not SpareggioService.scores_resolve_group(scores, needed):
-                tiebreaker_groups.append(
-                    {
-                        "position": current_position,
-                        "rack_totali": rack_count,
-                        "players": players,
-                        "needs_distinct_top": needed,
-                        "posti_in_palio": SpareggioService.posti_in_palio(
-                            len(group), current_position, tiebreaker_limit
-                        ),
-                    }
-                )
-
-        return tiebreaker_groups
+        return [
+            gruppo
+            for gruppo in SpareggioService.get_all_ssr_groups(gara_id)
+            if not SpareggioService.is_group_resolved(gruppo)
+        ]
 
     @staticmethod
     def has_unresolved_tiebreakers(gara_id: int) -> bool:
@@ -561,6 +518,24 @@ class SpareggioService:
             )
 
         return all_groups
+
+    @staticmethod
+    def stato(gara: Gara) -> StatoSpareggio:
+        """Lo stato dello spareggio, per le pagine della gara.
+
+        Prima dell'avvio non c'è una classifica, quindi nemmeno pari merito.
+        """
+        in_corso = gara.status == GaraStatus.AWAITING_SSR.value
+        modificabile = in_corso or gara.status == GaraStatus.PLAYING.value
+        if not modificabile and gara.status != GaraStatus.COMPLETED.value:
+            return StatoSpareggio()
+        gruppi = SpareggioService.get_all_ssr_groups(gara.id)
+        return StatoSpareggio(
+            gruppi=gruppi,
+            da_sciogliere=not all(map(SpareggioService.is_group_resolved, gruppi)),
+            in_corso=in_corso,
+            modificabile=modificabile,
+        )
 
     @staticmethod
     def is_group_resolved(group: TiebreakerGroup) -> bool:

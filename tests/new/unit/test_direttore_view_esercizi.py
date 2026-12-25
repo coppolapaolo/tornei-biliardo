@@ -12,11 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from models.competition.direttore_view import (
-    esercizi_fra_i_turni,
-    turni_conclusi,
-)
-from models.status_enum import MatchStatus
+from models.competition.direttore_view import esercizi_fra_i_turni
 
 pytestmark = pytest.mark.unit
 
@@ -47,22 +43,6 @@ def _esercizio(gc_id, turno, *, a_esito=False, massimo=None, tentativi=2):
 
 
 GIOCATORI = [(1, "Anna"), (2, "Bruno"), (3, "Carla")]
-
-
-def test_un_turno_e_concluso_quando_ogni_sua_partita_lo_e():
-    chiusa = MatchStatus.CLOSED_UNILATERALLY.value
-    partite = [
-        _partita(1, chiusa),
-        _partita(1, MatchStatus.CONFIRMED_BY_BOTH.value),
-        _partita(1, MatchStatus.PLAYING.value, is_bye=True),
-        _partita(2, chiusa),
-        _partita(2, MatchStatus.PLAYING.value),
-    ]
-    assert turni_conclusi(partite) == {1}
-
-
-def test_un_turno_senza_partite_non_e_concluso():
-    assert turni_conclusi([]) == set()
 
 
 def test_l_esercizio_si_registra_solo_dopo_il_suo_turno():

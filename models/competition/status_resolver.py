@@ -10,7 +10,8 @@ The Gara model delegates to this module via proxy methods for backward compatibi
 from typing import Any
 
 from models.base import utc_now
-from models.status_enum import GaraStatus, MatchStatus, ProvaDerivedStatus
+from models.match.turni import turni_chiusi
+from models.status_enum import GaraStatus, ProvaDerivedStatus
 
 
 def _ha_un_altro_turno(gara: Any, current_round: int) -> bool:
@@ -62,50 +63,21 @@ class GaraStatusResolver:
         if not matches_list:
             return GaraStatus.PLAYING.value
 
-        finished_statuses = [
-            MatchStatus.CLOSED_UNILATERALLY.value,
-            MatchStatus.CONFIRMED_BY_BOTH.value,
-        ]
-
-        # Check if ALL matches across ALL rounds are completed
-        all_matches_completed = all(m.status in finished_statuses for m in matches_list)
-        rounds_with_matches = set(
-            m.round_number for m in matches_list if hasattr(m, "round_number")
-        )
+        chiusi = turni_chiusi(matches_list)
+        turni = {m.round_number for m in matches_list}
         rounds_count = getattr(gara, "rounds_count", 0) or 0
-        all_rounds_have_matches = (
-            (
-                len(rounds_with_matches) == rounds_count
-                and max(rounds_with_matches) == rounds_count
-            )
-            if rounds_with_matches
-            else False
-        )
 
-        if all_matches_completed and all_rounds_have_matches:
+        # Tutti i turni previsti hanno partite, e sono tutti chiusi.
+        if turni == chiusi and len(turni) == rounds_count == max(turni):
             if _ha_un_altro_turno(gara, rounds_count):
                 return ProvaDerivedStatus.ROUND_COMPLETED.value
             return ProvaDerivedStatus.TOURNAMENT_COMPLETED.value
 
-        # Fallback: check current round status
         current_round = getattr(gara, "current_round", 0) or 0
-        current_round_matches = [
-            m
-            for m in matches_list
-            if hasattr(m, "round_number") and m.round_number == current_round
-        ]
-
-        if current_round_matches:
-            all_finished = all(
-                m.status in finished_statuses for m in current_round_matches
-            )
-            if all_finished:
-                if current_round < rounds_count or _ha_un_altro_turno(
-                    gara, current_round
-                ):
-                    return ProvaDerivedStatus.ROUND_COMPLETED.value
-                else:
-                    return ProvaDerivedStatus.TOURNAMENT_COMPLETED.value
+        if current_round in chiusi:
+            if current_round < rounds_count or _ha_un_altro_turno(gara, current_round):
+                return ProvaDerivedStatus.ROUND_COMPLETED.value
+            return ProvaDerivedStatus.TOURNAMENT_COMPLETED.value
 
         return GaraStatus.PLAYING.value
 

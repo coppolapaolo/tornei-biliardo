@@ -143,7 +143,7 @@ class TestSequenzaDeiTurni:
         esito = driver.avvia_turno(gara_id, 2)
 
         assert esito["success"] is False
-        assert "completa prima" in esito["error"].lower()
+        assert "ancora apert" in esito["error"].lower()
         assert driver.turni_creati(gara_id) == {1}
 
     def test_il_turno_successivo_parte_senza_aprire_la_pagina(
