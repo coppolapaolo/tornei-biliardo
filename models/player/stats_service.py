@@ -1,8 +1,7 @@
-# models/user/stats_service.py
-"""UserStatsService - User statistics and analytics management.
+"""I numeri di un giocatore: partite, tornei, classifiche e iscrizioni.
 
-This service extracts user statistics responsibilities from UserService
-following Task 1.3 decomposition patterns.
+Legge gare e sfide, quindi sta qui e non in `models/user`, che non le conosce
+(ADR-098).
 """
 
 from __future__ import annotations
@@ -20,25 +19,8 @@ if TYPE_CHECKING:
     from models.partite.voce import MatchEntry
 
 
-class UserStatsService:
-    """Service for user statistics and analytics.
-
-    **Responsibilities:**
-    - User match statistics and performance metrics
-    - Tournament participation tracking
-    - Win/loss records and percentages
-    - User analytics and reporting
-
-    **Transaction Management:**
-    - Uses @read_only(domain="user") for query operations
-    - Statistics are read-only operations
-    - No state changes in this service
-
-    **Integration:**
-    - Aggregates data from match, competition, and classification domains
-    - Provides analytics for user dashboard and profiles
-    - Supports reporting and administrative overview
-    """
+class PlayerStatsService:
+    """Sola lettura: profilo, amministrazione e gamification chiedono da qui."""
 
     @staticmethod
     @read_only(domain="user")
@@ -102,7 +84,7 @@ class UserStatsService:
             Dict[str, Any]: Complete user statistics for profile display
         """
         # Get base stats
-        base_stats = UserStatsService.get_user_stats(user_id)
+        base_stats = PlayerStatsService.get_user_stats(user_id)
 
         # Import additional models for extended stats
         from models.competition.models import Inscription, Gara
@@ -169,7 +151,7 @@ class UserStatsService:
             .subquery()
         )
 
-        partite = UserStatsService._partite_per_giocatore().subquery()
+        partite = PlayerStatsService._partite_per_giocatore().subquery()
 
         return (
             db.session.query(
@@ -270,3 +252,27 @@ class UserStatsService:
             .order_by(Campionato.created_at.desc())
             .all()
         )
+
+    @staticmethod
+    @read_only(domain="user")
+    def get_user_detail_data(user_id: int) -> Dict[str, Any]:
+        """L'utente e le sue iscrizioni, dal campionato più recente.
+
+        Raises:
+            ValueError: If user not found
+        """
+        user = db.session.get(User, user_id)
+        if not user:
+            raise ValueError("User not found")
+
+        from models.campionato.models import Campionato
+        from models.competition.models import Gara, Inscription
+
+        inscriptions = (
+            Inscription.query.filter_by(user_id=user_id)
+            .join(Gara)
+            .join(Campionato)
+            .order_by(Campionato.created_at.desc(), Gara.number.desc())
+            .all()
+        )
+        return {"user": user, "inscriptions": inscriptions}

@@ -48,9 +48,9 @@ class TestAchievementUnlock:
         db_session.add(achievement)
         db_session.flush()
 
-        # Mock UserStatsService to return 1 win
+        # Mock PlayerStatsService to return 1 win
         with patch(
-            "models.user.services.UserStatsService.get_user_stats"
+            "models.player.stats_service.PlayerStatsService.get_user_stats"
         ) as mock_stats:
             mock_stats.return_value = {"won_matches": 1}
 
@@ -91,7 +91,7 @@ class TestAchievementUnlock:
         db_session.flush()
 
         with patch(
-            "models.user.services.UserStatsService.get_user_stats"
+            "models.player.stats_service.PlayerStatsService.get_user_stats"
         ) as mock_stats:
             # Sotto soglia: progresso allineato al reale, non sbloccato.
             mock_stats.return_value = {"won_matches": 49}
@@ -139,7 +139,7 @@ class TestAchievementUnlock:
 
         # Mock requirements check
         with patch(
-            "models.user.services.UserStatsService.get_user_stats"
+            "models.player.stats_service.PlayerStatsService.get_user_stats"
         ) as mock_stats:
             mock_stats.return_value = {"won_matches": 1}
 
@@ -258,7 +258,7 @@ class TestAchievementProgress:
         # Act — il progresso è metric-driven: con 25 vittorie reali il secondo
         # achievement (match_wins 50) è al 50%.
         with patch(
-            "models.user.services.UserStatsService.get_user_stats"
+            "models.player.stats_service.PlayerStatsService.get_user_stats"
         ) as mock_stats:
             mock_stats.return_value = {"won_matches": 25}
             achievements = AchievementService.get_user_achievements(user_id=player.id)

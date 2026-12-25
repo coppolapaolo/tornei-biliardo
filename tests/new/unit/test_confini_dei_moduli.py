@@ -38,21 +38,11 @@ TORNEO = {
 }
 SFIDE = {"demand", "individual_match", "tpa"}
 
+#: Leggono gare e sfide insieme: chi le importa ne dipende di rimbalzo.
+LETTURE = {"certificazione", "pagina_gara", "partite", "player"}
+
 #: Sopra tutti i domini: li attraversa (ADR-098).
 IDENTITA = {"identita"}
-
-#: Le dipendenze ancora da togliere, per file. L'elenco può solo accorciarsi:
-#: il test fallisce anche quando una voce non serve più.
-DA_TOGLIERE = {
-    "models/user/models.py",
-    "models/user/permission_service.py",
-    "models/user/permissions.py",
-    "models/user/privacy_service.py",
-    "models/user/profile_service.py",
-    "models/user/runout_stats.py",
-    "models/user/services.py",
-    "models/user/stats_service.py",
-}
 
 
 def _moduli_importati(file: Path) -> Iterator[str]:
@@ -97,9 +87,8 @@ def test_models_e_utils_non_importano_le_route(cartella):
 @pytest.mark.unit
 @pytest.mark.parametrize("pacchetto", ["user", "challenge"])
 def test_utenti_ed_esercizi_non_conoscono_torneo_e_sfide(pacchetto):
-    vietati = {f"models.{nome}" for nome in TORNEO | SFIDE | IDENTITA}
-    attesi = {f for f in DA_TOGLIERE if f.startswith(f"models/{pacchetto}/")}
-    assert _file_che_importano(f"models/{pacchetto}", vietati) == attesi
+    vietati = {f"models.{nome}" for nome in TORNEO | SFIDE | LETTURE | IDENTITA}
+    assert _file_che_importano(f"models/{pacchetto}", vietati) == set()
 
 
 @pytest.mark.unit

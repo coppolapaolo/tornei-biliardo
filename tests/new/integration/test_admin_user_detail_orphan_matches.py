@@ -18,7 +18,7 @@ from models.campionato.models import Campionato
 from models.competition.models import Gara
 from models.match.models import Match
 from models.status_enum import GaraStatus, MatchStatus
-from models.user.stats_service import UserStatsService
+from models.player.stats_service import PlayerStatsService
 
 
 def _make_gara(db_session, director_id, campionato_id=None, number=1):
@@ -76,7 +76,7 @@ def test_la_partita_senza_gara_resta_nella_scheda(
         match.gara_id = None
     db_session.commit()
 
-    (voce,) = UserStatsService.get_user_matches(p1.id)
+    (voce,) = PlayerStatsService.get_user_matches(p1.id)
     assert voce.competition is None
     pagina = _pagina(client, p1)
     assert "fa-trophy" in pagina

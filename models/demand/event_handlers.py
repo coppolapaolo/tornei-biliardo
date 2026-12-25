@@ -1,8 +1,9 @@
 """Event handler del segnale-domanda (ADR-036).
 
-Chiude il loop domanda→offerta: quando un director apre una gara con una sala
-dotata di coordinate, consuma i segnali di domanda attivi nella zona e notifica
-i giocatori. Decoupled via EventBus (errori isolati per-handler).
+Chiude il loop domanda→offerta: quando qualcuno diventa director gli dice se la
+sua zona chiede gare; quando un director apre una gara con una sala dotata di
+coordinate, consuma i segnali di domanda attivi nella zona e notifica i
+giocatori. Decoupled via EventBus (errori isolati per-handler).
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import logging
 
 from models.events.base import EventBus
 from models.events.competition_events import CompetitionCreatedEvent
+from models.events.user_events import DirectorPromotedEvent
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +26,21 @@ class DemandSignalEventHandlers:
             CompetitionCreatedEvent,
             DemandSignalEventHandlers.handle_gara_created_consume_signals,
         )
+        EventBus.register_handler(
+            DirectorPromotedEvent,
+            DemandSignalEventHandlers.handle_director_promoted,
+        )
+
+    @staticmethod
+    def handle_director_promoted(event: DirectorPromotedEvent) -> None:
+        """Al direttore nuovo si dice subito se la sua zona chiede gare.
+
+        Un guasto annulla solo il savepoint della valutazione, non la
+        promozione che ha pubblicato l'evento (ADR-061).
+        """
+        from models.demand.service import DemandSignalService
+
+        DemandSignalService.evaluate_zone_for_new_director(event.user_id)
 
     @staticmethod
     def handle_gara_created_consume_signals(event: CompetitionCreatedEvent) -> None:

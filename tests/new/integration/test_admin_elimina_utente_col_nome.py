@@ -174,7 +174,7 @@ def test_il_foglio_conta_anche_le_partite_chiuse_dai_giocatori(
 ):
     """«N partite» conta entrambe le chiusure, non solo quella del direttore.
 
-    `UserStatsService` filtrava il solo `CLOSED_UNILATERALLY`: una partita
+    `PlayerStatsService` filtrava il solo `CLOSED_UNILATERALLY`: una partita
     confermata dai due giocatori (`CONFIRMED_BY_BOTH`) non contava, ed è
     giocata quanto l'altra (CLAUDE.md, «Match.status == CLOSED_UNILATERALLY
     per partita giocata»). Nel foglio il numero serve a riconoscere l'account:

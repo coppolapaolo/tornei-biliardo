@@ -51,7 +51,7 @@ class TestCountableMetrics:
     def test_match_wins_from_stats(self, db_session, isolated_players):
         uid = isolated_players[0].id
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 7, "inscription_count": 3},
         ):
             assert (

@@ -12,7 +12,7 @@
    `confirmSubmit`: il foglio condiviso ha una riga di testo, e qui le cose
    da leggere prima di premere sono quattro.
 
-   Contesto: `user`, `stats` (da `UserStatsService.get_user_statistics`). #}
+   Contesto: `user`, `stats` (da `PlayerStatsService.get_user_statistics`). #}
 {% import "direttore/_macros.html" as d with context %}
 {% set _ruolo = _("Amministratore") if user.is_admin
                 else (_("Direttore di gara") if user.is_director

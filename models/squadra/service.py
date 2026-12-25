@@ -25,6 +25,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 
+from models.competition.direzione import puo_gestire_gara
 from models.base import db
 from models.exceptions import (
     ConflictError,
@@ -146,7 +147,7 @@ class SquadraService:
         """L'elenco lo governa chi dirige quella competizione (US-3)."""
         if actor is None or not getattr(actor, "is_authenticated", False):
             raise PermissionDeniedError(_("Accesso richiesto"))
-        if not actor.can_manage_competition(gara.id):
+        if not puo_gestire_gara(actor, gara.id):
             raise PermissionDeniedError(_("Non gestisci questa competizione"))
 
     # ── Elenco: creazione, rinomina, unione, disattivazione ──────────────
@@ -284,7 +285,7 @@ class SquadraService:
             return False
         if actor is None or not getattr(actor, "is_authenticated", False):
             return False
-        return actor.id == inscription.user_id or actor.can_manage_competition(gara.id)
+        return actor.id == inscription.user_id or puo_gestire_gara(actor, gara.id)
 
     @staticmethod
     def assert_can_edit_inscription(gara, inscription, actor=None) -> None:
@@ -307,7 +308,7 @@ class SquadraService:
 
         if actor is not None:
             if not (
-                actor.id == inscription.user_id or actor.can_manage_competition(gara.id)
+                actor.id == inscription.user_id or puo_gestire_gara(actor, gara.id)
             ):
                 raise PermissionDeniedError(
                     _("Puoi cambiare solo la squadra della tua iscrizione")

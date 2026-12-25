@@ -417,7 +417,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # adatta automaticamente al ruolo (admin/director con permessi → vista
     # gestionale; player iscritto → vista semplificata). Quindi è esposta
     # anche al player. La pagina stessa decide cosa mostrare in base a
-    # current_user.can_manage_competition(...) e is_player_in_match.
+    # puo_gestire_gara(...) e is_player_in_match.
     "admin.match.match_detail": {"player", "director"},
     # Video della partita: giocatori e direttori della gara; il permesso
     # sulla singola partita lo decide `MatchInfoService`.

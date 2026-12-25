@@ -149,7 +149,8 @@ Vedi `docs/adr/ADR-027-round-level-configuration-enforcement.md`.
 | Domain | Purpose | Key Models |
 |--------|---------|------------|
 | `user/` | Users, roles, permissions | User, DirectorAssignment, VenueManagement |
-| `identita/` | Unione degli account e riscatto, sopra tutti i domini (ADR-098) | UserMergeService, ClaimService |
+| `identita/` | Unione, riscatto ed eliminazione degli account, sopra tutti i domini (ADR-098) | UserMergeService, ClaimService, EliminazioneService |
+| `player/` | Cosa si legge di un giocatore: storico, statistiche, voci nascoste | PlayerHistoryService, PlayerStatsService, PlayerVisibilityService |
 | `pagina_gara/` | La pagina di una gara, composta per chi la apre; legge soltanto, la usano solo le route (ADR-099) | Lettore, pagina_del_direttore, pagina_di_chi_guarda |
 | `competition/` | Gara, inscriptions | Gara, Inscription |
 | `match/` | Match execution, scoring | Match, Set, Rack, TrioMatch, TrioRack |

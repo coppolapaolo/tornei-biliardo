@@ -1,7 +1,7 @@
 """
-TDD Tests for UserStatsService Decomposition (Task 1.3 - Phase 3)
+TDD Tests for PlayerStatsService Decomposition (Task 1.3 - Phase 3)
 
-UserStatsService focuses on user statistics and analytics:
+PlayerStatsService focuses on user statistics and analytics:
 - get_user_stats(), get_user_statistics()
 - get_users_with_stats()
 - get_user_matches(), get_user_classifications()
@@ -23,8 +23,8 @@ from models.campionato.models import Campionato
 from models.status_enum import MatchStatus, GaraStatus
 
 
-class TestUserStatsServiceTDD:
-    """TDD tests for UserStatsService statistics and analytics operations."""
+class TestPlayerStatsServiceTDD:
+    """TDD tests for PlayerStatsService statistics and analytics operations."""
 
     @pytest.fixture
     def test_user_with_stats_data(self, app, db_session):
@@ -136,7 +136,7 @@ class TestUserStatsServiceTDD:
 
     def test_get_user_stats_functionality(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService.get_user_stats() basic statistics calculation.
+        RED: Test PlayerStatsService.get_user_stats() basic statistics calculation.
 
         Expected behavior:
         - Returns dictionary with comprehensive user statistics
@@ -145,12 +145,12 @@ class TestUserStatsServiceTDD:
         - Uses @read_only decorator for read operations
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Act: get user statistics
-            stats = UserStatsService.get_user_stats(user_id=user.id)
+            stats = PlayerStatsService.get_user_stats(user_id=user.id)
 
             # Assert: returns proper statistics structure
             assert isinstance(stats, dict)
@@ -169,7 +169,7 @@ class TestUserStatsServiceTDD:
 
     def test_get_user_stats_empty_data(self, app, db_session):
         """
-        RED: Test UserStatsService.get_user_stats() with user having no data.
+        RED: Test PlayerStatsService.get_user_stats() with user having no data.
 
         Expected behavior:
         - Returns statistics with zero values
@@ -177,7 +177,7 @@ class TestUserStatsServiceTDD:
         - Win percentage should be 0 when no matches played
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Create user with no matches or inscriptions
             user = User(
@@ -190,7 +190,7 @@ class TestUserStatsServiceTDD:
             db.session.commit()
 
             # Act: get statistics for user with no data
-            stats = UserStatsService.get_user_stats(user_id=user.id)
+            stats = PlayerStatsService.get_user_stats(user_id=user.id)
 
             # Assert: returns zero statistics
             assert stats["total_matches"] == 0
@@ -205,21 +205,21 @@ class TestUserStatsServiceTDD:
 
     def test_get_user_stats_not_found_error(self, app, db_session):
         """
-        RED: Test UserStatsService.get_user_stats() error handling.
+        RED: Test PlayerStatsService.get_user_stats() error handling.
 
         Expected behavior:
         - Raises ValueError for non-existent user ID
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Attempt to get stats for non-existent user
             with pytest.raises(ValueError, match="User not found"):
-                UserStatsService.get_user_stats(user_id=99999)
+                PlayerStatsService.get_user_stats(user_id=99999)
 
     def test_get_users_with_stats_functionality(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService.get_users_with_stats() comprehensive user list.
+        RED: Test PlayerStatsService.get_users_with_stats() comprehensive user list.
 
         Expected behavior:
         - Returns list of tuples with (User, inscription_count, total_matches,
@@ -229,10 +229,10 @@ class TestUserStatsServiceTDD:
         - Uses optimized query for users list page
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Act: get users with statistics
-            users_with_stats = UserStatsService.get_users_with_stats()
+            users_with_stats = PlayerStatsService.get_users_with_stats()
 
             # Assert: returns proper structure
             assert isinstance(users_with_stats, list)
@@ -270,7 +270,7 @@ class TestUserStatsServiceTDD:
         - Only players and directors are shown in user management
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Create explicit admin user
             admin = User(
@@ -291,7 +291,7 @@ class TestUserStatsServiceTDD:
             db.session.commit()
 
             # Act: get users with statistics
-            users_with_stats = UserStatsService.get_users_with_stats()
+            users_with_stats = PlayerStatsService.get_users_with_stats()
 
             # Assert: admin is not in results
             user_ids = [row[0].id for row in users_with_stats]
@@ -318,7 +318,7 @@ class TestUserStatsServiceTDD:
         self, app, test_user_with_stats_data
     ):
         """
-        RED: Test UserStatsService.get_user_statistics() detailed statistics
+        RED: Test PlayerStatsService.get_user_statistics() detailed statistics
             calculation.
 
         Expected behavior:
@@ -328,12 +328,12 @@ class TestUserStatsServiceTDD:
         - Counts only completed tournaments and matches
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Act: get detailed user statistics
-            stats = UserStatsService.get_user_statistics(user_id=user.id)
+            stats = PlayerStatsService.get_user_statistics(user_id=user.id)
 
             # Assert: returns comprehensive statistics structure
             assert isinstance(stats, dict)
@@ -356,7 +356,7 @@ class TestUserStatsServiceTDD:
 
     def test_get_user_matches_functionality(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService.get_user_matches() recent matches retrieval.
+        RED: Test PlayerStatsService.get_user_matches() recent matches retrieval.
 
         Expected behavior:
         - Returns list of recent completed matches for user
@@ -365,12 +365,12 @@ class TestUserStatsServiceTDD:
         - Only includes completed matches
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Act: get user matches (default limit)
-            matches = UserStatsService.get_user_matches(user_id=user.id)
+            matches = PlayerStatsService.get_user_matches(user_id=user.id)
 
             # Assert: returns proper match list
             assert isinstance(matches, list)
@@ -382,21 +382,21 @@ class TestUserStatsServiceTDD:
                 assert match.outcome in ("won", "lost", "tie")
 
             # Test with custom limit
-            limited_matches = UserStatsService.get_user_matches(
+            limited_matches = PlayerStatsService.get_user_matches(
                 user_id=user.id, limit=2
             )
             assert len(limited_matches) == 2
 
     def test_get_user_matches_empty_data(self, app, db_session):
         """
-        RED: Test UserStatsService.get_user_matches() with no matches.
+        RED: Test PlayerStatsService.get_user_matches() with no matches.
 
         Expected behavior:
         - Returns empty list when user has no completed matches
         - Handles empty datasets gracefully
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Create user with no matches
             user = User(
@@ -409,7 +409,7 @@ class TestUserStatsServiceTDD:
             db.session.commit()
 
             # Act: get matches for user with no data
-            matches = UserStatsService.get_user_matches(user_id=user.id)
+            matches = PlayerStatsService.get_user_matches(user_id=user.id)
 
             # Assert: returns empty list
             assert isinstance(matches, list)
@@ -423,7 +423,7 @@ class TestUserStatsServiceTDD:
         self, app, test_user_with_stats_data
     ):
         """
-        RED: Test UserStatsService.get_user_classifications() classification retrieval.
+        RED: Test PlayerStatsService.get_user_classifications() classification.
 
         Expected behavior:
         - Returns list of user classifications ordered by date
@@ -431,12 +431,14 @@ class TestUserStatsServiceTDD:
         - Orders properly by creation date
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Act: get user classifications
-            classifications = UserStatsService.get_user_classifications(user_id=user.id)
+            classifications = PlayerStatsService.get_user_classifications(
+                user_id=user.id
+            )
 
             # Assert: returns proper classification list
             assert isinstance(classifications, list)
@@ -449,14 +451,14 @@ class TestUserStatsServiceTDD:
 
     def test_get_user_classifications_empty_data(self, app, db_session):
         """
-        RED: Test UserStatsService.get_user_classifications() with no classifications.
+        RED: Test PlayerStatsService.get_user_classifications() with no classifications.
 
         Expected behavior:
         - Returns empty list when user has no classifications
         - Handles empty datasets gracefully
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Create user with no classifications
             user = User(
@@ -469,7 +471,9 @@ class TestUserStatsServiceTDD:
             db.session.commit()
 
             # Act: get classifications for user with no data
-            classifications = UserStatsService.get_user_classifications(user_id=user.id)
+            classifications = PlayerStatsService.get_user_classifications(
+                user_id=user.id
+            )
 
             # Assert: returns empty list
             assert isinstance(classifications, list)
@@ -481,19 +485,19 @@ class TestUserStatsServiceTDD:
 
     def test_legacy_get_user_stats_compatibility(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService maintains compatibility with legacy get_user_stats.
+        RED: Test PlayerStatsService maintains compatibility with legacy get_user_stats.
 
         Expected behavior:
         - Maintains backward compatibility with existing interface
         - Returns same format as current implementation
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Act: get stats through service
-            service_stats = UserStatsService.get_user_stats(user_id=user.id)
+            service_stats = PlayerStatsService.get_user_stats(user_id=user.id)
 
             # Verify service provides expected interface
             assert isinstance(service_stats, dict)
@@ -510,7 +514,7 @@ class TestUserStatsServiceTDD:
 
     def test_statistics_calculation_accuracy(self, app, db_session):
         """
-        RED: Test UserStatsService statistics calculation accuracy.
+        RED: Test PlayerStatsService statistics calculation accuracy.
 
         Expected behavior:
         - Win percentage calculation should be accurate
@@ -518,7 +522,7 @@ class TestUserStatsServiceTDD:
         - Rounding behavior consistent
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Create test user
             user = User(
@@ -582,7 +586,7 @@ class TestUserStatsServiceTDD:
             db.session.commit()
 
             # Act: get statistics
-            stats = UserStatsService.get_user_stats(user_id=user.id)
+            stats = PlayerStatsService.get_user_stats(user_id=user.id)
 
             # Assert: calculations are accurate
             assert stats["total_matches"] == 3
@@ -600,7 +604,7 @@ class TestUserStatsServiceTDD:
 
     def test_performance_optimization_patterns(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService performance optimization patterns.
+        RED: Test PlayerStatsService performance optimization patterns.
 
         Expected behavior:
         - get_users_with_stats() should use efficient single query
@@ -609,11 +613,11 @@ class TestUserStatsServiceTDD:
         - Minimal database round trips
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Test that get_users_with_stats uses efficient query pattern
             # This documents expected optimization for implementation
-            users_with_stats = UserStatsService.get_users_with_stats()
+            users_with_stats = PlayerStatsService.get_users_with_stats()
 
             # Verify it returns data in expected tuple format for efficiency
             assert isinstance(users_with_stats, list)
@@ -630,7 +634,7 @@ class TestUserStatsServiceTDD:
 
     def test_data_consistency_validation(self, app, test_user_with_stats_data):
         """
-        RED: Test UserStatsService data consistency validation.
+        RED: Test PlayerStatsService data consistency validation.
 
         Expected behavior:
         - Statistics should be consistent across different methods
@@ -638,13 +642,13 @@ class TestUserStatsServiceTDD:
         - Match counts should align between methods
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # Get statistics from both methods
-            basic_stats = UserStatsService.get_user_stats(user_id=user.id)
-            detailed_stats = UserStatsService.get_user_statistics(user_id=user.id)
+            basic_stats = PlayerStatsService.get_user_stats(user_id=user.id)
+            detailed_stats = PlayerStatsService.get_user_statistics(user_id=user.id)
 
             # Verify consistency between methods
             assert basic_stats["total_matches"] == detailed_stats["total_matches"]
@@ -658,10 +662,10 @@ class TestUserStatsServiceTDD:
 
     def test_read_only_decorator_usage(self, app, test_user_with_stats_data):
         """
-        RED: Test that UserStatsService methods use @read_only decorator properly.
+        RED: Test that PlayerStatsService methods use @read_only decorator properly.
 
         Expected behavior:
-        - All UserStatsService methods should use @read_only decorator
+        - All PlayerStatsService methods should use @read_only decorator
         - No write operations should be performed by statistics methods
         - Read-only transaction boundaries respected
         """
@@ -674,16 +678,18 @@ class TestUserStatsServiceTDD:
             # - get_user_matches()
             # - get_user_classifications()
 
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             user = test_user_with_stats_data["user"]
 
             # All these operations should be read-only
-            stats = UserStatsService.get_user_stats(user_id=user.id)
-            users_with_stats = UserStatsService.get_users_with_stats()
-            detailed_stats = UserStatsService.get_user_statistics(user_id=user.id)
-            matches = UserStatsService.get_user_matches(user_id=user.id)
-            classifications = UserStatsService.get_user_classifications(user_id=user.id)
+            stats = PlayerStatsService.get_user_stats(user_id=user.id)
+            users_with_stats = PlayerStatsService.get_users_with_stats()
+            detailed_stats = PlayerStatsService.get_user_statistics(user_id=user.id)
+            matches = PlayerStatsService.get_user_matches(user_id=user.id)
+            classifications = PlayerStatsService.get_user_classifications(
+                user_id=user.id
+            )
 
             # Verify all operations completed successfully (no transaction errors)
             assert stats is not None
@@ -694,7 +700,7 @@ class TestUserStatsServiceTDD:
 
     def test_error_handling_robustness(self, app, db_session):
         """
-        RED: Test UserStatsService error handling robustness.
+        RED: Test PlayerStatsService error handling robustness.
 
         Expected behavior:
         - Graceful handling of invalid user IDs
@@ -702,7 +708,7 @@ class TestUserStatsServiceTDD:
         - No data corruption on errors
         """
         with app.app_context():
-            from models.user.stats_service import UserStatsService
+            from models.player.stats_service import PlayerStatsService
 
             # Test various error scenarios
             test_cases = [
@@ -713,19 +719,19 @@ class TestUserStatsServiceTDD:
 
             for user_id, expected_message in test_cases:
                 with pytest.raises(ValueError, match=expected_message):
-                    UserStatsService.get_user_stats(user_id=user_id)
+                    PlayerStatsService.get_user_stats(user_id=user_id)
 
                 with pytest.raises(ValueError, match=expected_message):
-                    UserStatsService.get_user_statistics(user_id=user_id)
+                    PlayerStatsService.get_user_statistics(user_id=user_id)
 
                 # get_user_matches returns empty list for non-existent users, doesn't
                 # raise
-                matches = UserStatsService.get_user_matches(user_id=user_id)
+                matches = PlayerStatsService.get_user_matches(user_id=user_id)
                 assert matches == []
 
                 # get_user_classifications returns empty list for non-existent users,
                 # doesn't raise
-                classifications = UserStatsService.get_user_classifications(
+                classifications = PlayerStatsService.get_user_classifications(
                     user_id=user_id
                 )
                 assert classifications == []

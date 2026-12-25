@@ -31,13 +31,13 @@ def _make_player(verified=False):
 
 
 def test_anonymize_user_scrubs_pii(app, db_session):
-    from models.user.services import UserService
+    from models.identita.eliminazione_service import EliminazioneService
     from models.user.models import User
 
     user = _make_player()
     user_id = user.id
 
-    UserService.anonymize_user(user_id, performed_by_id=None)
+    EliminazioneService.anonimizza(user_id, performed_by_id=None)
 
     reloaded = db_session.execute(
         select(User).where(User.id == user_id).execution_options(include_deleted=True)
@@ -49,7 +49,7 @@ def test_anonymize_user_scrubs_pii(app, db_session):
 
 
 def test_anonymize_user_rejects_admin(app, db_session):
-    from models.user.services import UserService
+    from models.identita.eliminazione_service import EliminazioneService
     from models.user.models import User
     from utils.reset_data import reset_database_enhanced
 
@@ -60,18 +60,18 @@ def test_anonymize_user_rejects_admin(app, db_session):
     ).scalar_one()
 
     with pytest.raises(ValueError):
-        UserService.anonymize_user(admin.id, performed_by_id=None)
+        EliminazioneService.anonimizza(admin.id, performed_by_id=None)
 
     reloaded = db_session.execute(select(User).where(User.id == admin.id)).scalar_one()
     assert reloaded.deleted_at is None
 
 
 def test_anonymize_user_rejects_self(app, db_session):
-    from models.user.services import UserService
+    from models.identita.eliminazione_service import EliminazioneService
 
     user = _make_player()
     with pytest.raises(ValueError):
-        UserService.anonymize_user(user.id, performed_by_id=user.id)
+        EliminazioneService.anonimizza(user.id, performed_by_id=user.id)
 
 
 def test_set_email_verified(app, db_session):

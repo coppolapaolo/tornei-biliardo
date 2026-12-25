@@ -503,9 +503,9 @@ def puo_contestare(gara: Any, user: Any) -> bool:
     )
     if not iscritto:
         return False
-    from models.user.permissions import PermissionChecker
+    from models.competition.direzione import puo_gestire_gara
 
-    return not PermissionChecker.can_manage_competition(user, gara.id)
+    return not puo_gestire_gara(user, gara.id)
 
 
 __all__ = [

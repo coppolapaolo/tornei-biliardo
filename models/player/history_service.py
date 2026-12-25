@@ -130,7 +130,7 @@ class PlayerHistoryService:
     ) -> List["MatchEntry"]:
         """Le voci che il visitatore può vedere sul profilo di qualcun altro.
 
-        Calco di ``PrivacyService.filter_visible_matches``, ma sulle voci
+        Calco di ``PlayerVisibilityService.filter_visible_inscriptions``, ma sulle voci
         unificate. **Gli id nascosti riguardano le partite di gara**: una sfida
         individuale non si può ancora nascondere, e gli id delle due tabelle si
         sovrappongono — filtrare senza guardare la provenienza nasconderebbe una
@@ -139,9 +139,9 @@ class PlayerHistoryService:
         if is_admin or (viewer_id is not None and viewer_id == user_id):
             return list(entries)
 
-        from models.user.privacy_service import PrivacyService
+        from models.player.visibility_service import PlayerVisibilityService
 
-        nascosti = PrivacyService.get_hidden_ids(user_id)
+        nascosti = PlayerVisibilityService.get_hidden_ids(user_id)
         partite_nascoste = nascosti["matches"]
         campionati_nascosti = nascosti["campionati"]
 

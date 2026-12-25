@@ -258,9 +258,9 @@ def _gara_giudicabile(gara: Any) -> bool:
 
 
 def _dirige(user: Any, gara: Any) -> bool:
-    from models.user.permissions import PermissionChecker
+    from models.competition.direzione import puo_gestire_gara
 
-    return PermissionChecker.can_manage_competition(user, gara.id)
+    return puo_gestire_gara(user, gara.id)
 
 
 def puo_giudicare(gara: Any, user: Any, giocatori: Optional[set] = None) -> bool:

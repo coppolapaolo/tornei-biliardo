@@ -48,10 +48,10 @@ def privacy_settings():
 @player_only
 def hide_match(match_id):
     """Hide a match from public profile (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
     try:
-        PrivacyService.hide_match(current_user.id, match_id)
+        PlayerVisibilityService.hide_match(current_user.id, match_id)
         return jsonify({"success": True, "message": _("Partita nascosta")})
     except ValueError as e:
         return jsonify({"success": False, "error": str(e)}), 400
@@ -62,9 +62,9 @@ def hide_match(match_id):
 @player_only
 def show_match(match_id):
     """Show a previously hidden match (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
-    if PrivacyService.show_match(current_user.id, match_id):
+    if PlayerVisibilityService.show_match(current_user.id, match_id):
         return jsonify({"success": True, "message": _("Partita visibile")})
     return jsonify({"success": False, "error": _("La partita non era nascosta")}), 400
 
@@ -74,10 +74,10 @@ def show_match(match_id):
 @player_only
 def hide_inscription(inscription_id):
     """Hide an inscription from public profile (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
     try:
-        PrivacyService.hide_inscription(current_user.id, inscription_id)
+        PlayerVisibilityService.hide_inscription(current_user.id, inscription_id)
         return jsonify({"success": True, "message": _("Gara nascosta")})
     except ValueError as e:
         return jsonify({"success": False, "error": str(e)}), 400
@@ -88,9 +88,9 @@ def hide_inscription(inscription_id):
 @player_only
 def show_inscription(inscription_id):
     """Show a previously hidden inscription (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
-    if PrivacyService.show_inscription(current_user.id, inscription_id):
+    if PlayerVisibilityService.show_inscription(current_user.id, inscription_id):
         return jsonify({"success": True, "message": _("Gara visibile")})
     return jsonify({"success": False, "error": _("Gara non era nascosta")}), 400
 
@@ -100,10 +100,10 @@ def show_inscription(inscription_id):
 @player_only
 def hide_campionato(campionato_id):
     """Hide a campionato from public profile (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
     try:
-        PrivacyService.hide_campionato(current_user.id, campionato_id)
+        PlayerVisibilityService.hide_campionato(current_user.id, campionato_id)
         return jsonify({"success": True, "message": _("Campionato nascosto")})
     except ValueError as e:
         return jsonify({"success": False, "error": str(e)}), 400
@@ -114,8 +114,8 @@ def hide_campionato(campionato_id):
 @player_only
 def show_campionato(campionato_id):
     """Show a previously hidden campionato (AJAX)."""
-    from models.user.privacy_service import PrivacyService
+    from models.player.visibility_service import PlayerVisibilityService
 
-    if PrivacyService.show_campionato(current_user.id, campionato_id):
+    if PlayerVisibilityService.show_campionato(current_user.id, campionato_id):
         return jsonify({"success": True, "message": _("Campionato visibile")})
     return jsonify({"success": False, "error": _("Campionato non era nascosto")}), 400

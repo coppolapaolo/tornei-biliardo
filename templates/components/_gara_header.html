@@ -26,7 +26,7 @@
    dirige va alla vista gestionale, gli altri a quella pubblica. #}
 {% macro campionato_url(gara) -%}
 {%- if gara.campionato_id -%}
-{%- if current_user.is_authenticated and current_user.can_manage_competition(gara.id) -%}
+{%- if current_user.is_authenticated and puo_gestire_gara(current_user, gara.id) -%}
 {{ url_for('admin.campionato.campionato_detail', campionato_id=gara.campionato_id) }}
 {%- else -%}
 {{ url_for('main.campionato_detail_public', campionato_id=gara.campionato_id) }}
@@ -92,7 +92,7 @@
 {# Modifica gara: e' l'unico ingresso alla pagina di modifica, quindi
    resta raggiungibile anche su mobile — dove pero' la testata ospita gia'
    freccia e avatar, e l'etichetta non ci sta. #}
-{%- if current_user.is_authenticated and gara.can_be_modified() and current_user.can_manage_competition(gara.id) -%}
+{%- if current_user.is_authenticated and gara.can_be_modified() and puo_gestire_gara(current_user, gara.id) -%}
 <a href="{{ url_for('admin.competition.edit_gara', gara_id=gara.id) }}" class="btn btn-secondary btn-sm" aria-label="{{ _('Modifica') }}">
     <i class="fas fa-pen"></i><span class="d-none d-lg-inline">&nbsp;{{ _('Modifica') }}</span>
 </a>

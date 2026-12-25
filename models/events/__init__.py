@@ -19,6 +19,7 @@ Usage:
 
 from .base import DomainEvent, EventBus
 from .user_events import (
+    DirectorPromotedEvent,
     DirectorRequestCreatedEvent,
     DirectorRequestProcessedEvent,
     VenueManagerRequestCreatedEvent,
@@ -43,6 +44,7 @@ __all__ = [
     "DomainEvent",
     "EventBus",
     # User domain events
+    "DirectorPromotedEvent",
     "DirectorRequestCreatedEvent",
     "DirectorRequestProcessedEvent",
     "VenueManagerRequestCreatedEvent",

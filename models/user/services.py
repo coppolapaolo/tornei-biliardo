@@ -8,7 +8,6 @@ and providing a clean API for user-related operations.
 Services:
 - UserService: Core user management operations
 - DirectorRequestService: Director promotion request workflow
-- UserStatsService: User statistics and analytics
 
 Author: Refactoring Phase 1 - Task 1.4
 Enhanced: Phase 3.3 - Transaction Management
@@ -17,8 +16,7 @@ Created: 2025-08-01
 
 from __future__ import annotations
 
-from typing import List, Optional, Dict, Any
-from sqlalchemy.engine.row import Row
+from typing import List, Optional, Any
 
 from ..base import db, utc_now
 from .models import User, DirectorRequest
@@ -27,15 +25,12 @@ from ..transaction.manager import (
     read_only,
 )
 
-from models.partite.voce import MatchEntry
 from models.user.role_enum import UserRole
-from models.classification.models import Classification
 
 # Import decomposed services from Task 1.3
 # These imports are used for service composition and delegation
 from .profile_service import UserProfileService  # noqa: F401
 from .permission_service import UserPermissionService  # noqa: F401
-from .stats_service import UserStatsService  # noqa: F401
 from .venue_manager_service import VenueManagerService  # noqa: F401
 
 
@@ -56,7 +51,6 @@ class UserService:
     This class now delegates to specialized services while keeping back-compat:
     - UserProfileService: User CRUD and authentication
     - UserPermissionService: Roles and director requests
-    - UserStatsService: Statistics and analytics
     - VenueManagerService: Venue management workflow
 
     All methods delegate to the appropriate specialized service.
@@ -141,11 +135,6 @@ class UserService:
         # Transaction will be committed by decorator
 
     @staticmethod
-    def anonymize_user(user_id: int, performed_by_id: Optional[int] = None) -> None:
-        """Delegate to UserProfileService for GDPR anonymization (PII scrub)."""
-        return UserProfileService.anonymize_user(user_id, performed_by_id)
-
-    @staticmethod
     def set_email_verified(user_id: int) -> User:
         """Delegate to UserProfileService to mark a user's email as verified."""
         return UserProfileService.set_email_verified(user_id)
@@ -163,11 +152,6 @@ class UserService:
         if not user:
             raise ValueError("Utente non trovato")
         return UserProfileService.request_verification_email(user)
-
-    @staticmethod
-    def get_user_stats(user_id: int) -> Dict[str, Any]:
-        """Delegate to UserStatsService for user statistics."""
-        return UserStatsService.get_user_stats(user_id)
 
     @staticmethod
     @read_only(domain="user")
@@ -191,31 +175,6 @@ class UserService:
         return (
             user.role == UserRole.ADMIN.value
         )  # Changed to only allow admins, not directors
-
-    @staticmethod
-    def get_users_with_stats() -> List[Row[User, int, int, Any]]:
-        """Delegate to UserStatsService for users with statistics."""
-        return UserStatsService.get_users_with_stats()
-
-    @staticmethod
-    def get_user_detail_data(user_id: int) -> Dict[str, Any]:
-        """Delegate to UserProfileService for user detail data."""
-        return UserProfileService.get_user_detail_data(user_id)
-
-    @staticmethod
-    def get_user_statistics(user_id: int) -> Dict[str, Any]:
-        """Delegate to UserStatsService for detailed user statistics."""
-        return UserStatsService.get_user_statistics(user_id)
-
-    @staticmethod
-    def get_user_matches(user_id: int, limit: int = 10) -> List[MatchEntry]:
-        """Delegate to UserStatsService for user matches."""
-        return UserStatsService.get_user_matches(user_id, limit)
-
-    @staticmethod
-    def get_user_classifications(user_id: int) -> List[Classification]:
-        """Delegate to UserStatsService for the user's standings."""
-        return UserStatsService.get_user_classifications(user_id)
 
     @staticmethod
     def authenticate_user(username: str, password: str) -> Optional[User]:

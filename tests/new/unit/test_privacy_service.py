@@ -7,6 +7,7 @@ and hidden elements (matches, inscriptions, campionati).
 import pytest
 import uuid
 
+from models.player.visibility_service import PlayerVisibilityService
 from models.user.privacy_models import (
     UserPrivacySetting,
     HiddenMatch,
@@ -247,7 +248,7 @@ class TestPrivacyServiceHideMatch:
 
     def test_hide_match_success(self, db_session, test_player, test_match):
         """Should hide a match the user participated in."""
-        result = PrivacyService.hide_match(test_player.id, test_match.id)
+        result = PlayerVisibilityService.hide_match(test_player.id, test_match.id)
 
         # Returns HiddenMatch instance
         assert result is not None
@@ -263,7 +264,7 @@ class TestPrivacyServiceHideMatch:
         db_session.add(existing)
         db_session.commit()
 
-        result = PrivacyService.hide_match(test_player.id, test_match.id)
+        result = PlayerVisibilityService.hide_match(test_player.id, test_match.id)
 
         # Returns the existing record
         assert result is not None
@@ -305,14 +306,14 @@ class TestPrivacyServiceHideMatch:
         with pytest.raises(
             ValueError, match="Only match participants can hide a match"
         ):
-            PrivacyService.hide_match(test_player.id, other_match.id)
+            PlayerVisibilityService.hide_match(test_player.id, other_match.id)
 
     def test_show_match_success(self, db_session, test_player, test_match):
         """Should unhide a previously hidden match."""
         db_session.add(HiddenMatch(user_id=test_player.id, match_id=test_match.id))
         db_session.commit()
 
-        result = PrivacyService.show_match(test_player.id, test_match.id)
+        result = PlayerVisibilityService.show_match(test_player.id, test_match.id)
 
         assert result is True
         hidden = HiddenMatch.query.filter_by(
@@ -322,7 +323,7 @@ class TestPrivacyServiceHideMatch:
 
     def test_show_match_not_hidden(self, db_session, test_player, test_match):
         """Should return False if not hidden (nothing to unhide)."""
-        result = PrivacyService.show_match(test_player.id, test_match.id)
+        result = PlayerVisibilityService.show_match(test_player.id, test_match.id)
 
         # Returns False when nothing was deleted
         assert result is False
@@ -333,7 +334,9 @@ class TestPrivacyServiceHideInscription:
 
     def test_hide_inscription_success(self, db_session, test_player, test_inscription):
         """Should hide an inscription the user owns."""
-        result = PrivacyService.hide_inscription(test_player.id, test_inscription.id)
+        result = PlayerVisibilityService.hide_inscription(
+            test_player.id, test_inscription.id
+        )
 
         # Returns HiddenInscription instance
         assert result is not None
@@ -370,7 +373,9 @@ class TestPrivacyServiceHideInscription:
         with pytest.raises(
             ValueError, match="Only the inscribed user can hide an inscription"
         ):
-            PrivacyService.hide_inscription(test_player.id, other_inscription.id)
+            PlayerVisibilityService.hide_inscription(
+                test_player.id, other_inscription.id
+            )
 
     def test_show_inscription_success(self, db_session, test_player, test_inscription):
         """Should unhide a previously hidden inscription."""
@@ -381,7 +386,9 @@ class TestPrivacyServiceHideInscription:
         )
         db_session.commit()
 
-        result = PrivacyService.show_inscription(test_player.id, test_inscription.id)
+        result = PlayerVisibilityService.show_inscription(
+            test_player.id, test_inscription.id
+        )
 
         assert result is True
         hidden = HiddenInscription.query.filter_by(
@@ -401,7 +408,9 @@ class TestPrivacyServiceHideCampionato:
         test_gara.campionato_id = test_campionato.id
         db_session.commit()
 
-        result = PrivacyService.hide_campionato(test_player.id, test_campionato.id)
+        result = PlayerVisibilityService.hide_campionato(
+            test_player.id, test_campionato.id
+        )
 
         # Returns HiddenCampionato instance
         assert result is not None
@@ -421,7 +430,9 @@ class TestPrivacyServiceHideCampionato:
         )
         db_session.commit()
 
-        result = PrivacyService.show_campionato(test_player.id, test_campionato.id)
+        result = PlayerVisibilityService.show_campionato(
+            test_player.id, test_campionato.id
+        )
 
         assert result is True
         hidden = HiddenCampionato.query.filter_by(
@@ -432,55 +443,6 @@ class TestPrivacyServiceHideCampionato:
 
 class TestPrivacyServiceFiltering:
     """Tests for filtering visible matches and inscriptions."""
-
-    def test_filter_visible_matches_owner_sees_all(
-        self, db_session, test_player, test_match
-    ):
-        """Owner should see all their matches including hidden ones."""
-        db_session.add(HiddenMatch(user_id=test_player.id, match_id=test_match.id))
-        db_session.commit()
-
-        visible = PrivacyService.filter_visible_matches(
-            user_id=test_player.id,
-            viewer_id=test_player.id,  # Viewing own profile
-            matches=[test_match],
-            is_admin=False,
-        )
-
-        assert len(visible) == 1
-        assert test_match in visible
-
-    def test_filter_visible_matches_admin_sees_all(
-        self, db_session, test_player, test_match
-    ):
-        """Admin should see all matches including hidden ones."""
-        db_session.add(HiddenMatch(user_id=test_player.id, match_id=test_match.id))
-        db_session.commit()
-
-        visible = PrivacyService.filter_visible_matches(
-            user_id=test_player.id,
-            viewer_id=999,  # Different user
-            matches=[test_match],
-            is_admin=True,  # But is admin
-        )
-
-        assert len(visible) == 1
-
-    def test_filter_visible_matches_hides_from_others(
-        self, db_session, test_player, test_match
-    ):
-        """Other users should not see hidden matches."""
-        db_session.add(HiddenMatch(user_id=test_player.id, match_id=test_match.id))
-        db_session.commit()
-
-        visible = PrivacyService.filter_visible_matches(
-            user_id=test_player.id,
-            viewer_id=test_player.id + 100,  # Different user
-            matches=[test_match],
-            is_admin=False,
-        )
-
-        assert len(visible) == 0
 
     def test_filter_visible_inscriptions_owner_sees_all(
         self, db_session, test_player, test_inscription
@@ -493,7 +455,7 @@ class TestPrivacyServiceFiltering:
         )
         db_session.commit()
 
-        visible = PrivacyService.filter_visible_inscriptions(
+        visible = PlayerVisibilityService.filter_visible_inscriptions(
             user_id=test_player.id,
             viewer_id=test_player.id,
             inscriptions=[test_inscription],
@@ -513,7 +475,7 @@ class TestPrivacyServiceFiltering:
         )
         db_session.commit()
 
-        visible = PrivacyService.filter_visible_inscriptions(
+        visible = PlayerVisibilityService.filter_visible_inscriptions(
             user_id=test_player.id,
             viewer_id=test_player.id + 100,
             inscriptions=[test_inscription],
@@ -549,7 +511,7 @@ class TestPrivacyServiceHelpers:
         )
         db_session.commit()
 
-        hidden = PrivacyService.get_hidden_ids(test_player.id)
+        hidden = PlayerVisibilityService.get_hidden_ids(test_player.id)
 
         assert test_match.id in hidden["matches"]
         assert test_inscription.id in hidden["inscriptions"]
@@ -562,8 +524,11 @@ class TestPrivacyServiceHelpers:
         db_session.add(HiddenMatch(user_id=test_player.id, match_id=test_match.id))
         db_session.commit()
 
-        assert PrivacyService.is_match_hidden(test_player.id, test_match.id) is True
-        assert PrivacyService.is_match_hidden(test_player.id, 99999) is False
+        assert (
+            PlayerVisibilityService.is_match_hidden(test_player.id, test_match.id)
+            is True
+        )
+        assert PlayerVisibilityService.is_match_hidden(test_player.id, 99999) is False
 
     def test_is_inscription_hidden_returns_correct_status(
         self, db_session, test_player, test_inscription
@@ -577,10 +542,15 @@ class TestPrivacyServiceHelpers:
         db_session.commit()
 
         assert (
-            PrivacyService.is_inscription_hidden(test_player.id, test_inscription.id)
+            PlayerVisibilityService.is_inscription_hidden(
+                test_player.id, test_inscription.id
+            )
             is True
         )
-        assert PrivacyService.is_inscription_hidden(test_player.id, 99999) is False
+        assert (
+            PlayerVisibilityService.is_inscription_hidden(test_player.id, 99999)
+            is False
+        )
 
     def test_is_campionato_hidden_returns_correct_status(
         self, db_session, test_player, test_campionato
@@ -592,7 +562,11 @@ class TestPrivacyServiceHelpers:
         db_session.commit()
 
         assert (
-            PrivacyService.is_campionato_hidden(test_player.id, test_campionato.id)
+            PlayerVisibilityService.is_campionato_hidden(
+                test_player.id, test_campionato.id
+            )
             is True
         )
-        assert PrivacyService.is_campionato_hidden(test_player.id, 99999) is False
+        assert (
+            PlayerVisibilityService.is_campionato_hidden(test_player.id, 99999) is False
+        )

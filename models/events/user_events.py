@@ -68,6 +68,23 @@ class DirectorRequestProcessedEvent(DomainEvent):
 
 
 @dataclass
+class DirectorPromotedEvent(DomainEvent):
+    """Un utente è diventato direttore per mano dell'amministratore."""
+
+    user_id: int
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.domain = "user"
+
+    def get_event_type(self) -> str:
+        return "user.director_promoted"
+
+    def _get_event_data(self) -> Dict[str, Any]:
+        return {"user_id": self.user_id}
+
+
+@dataclass
 class VenueManagerRequestCreatedEvent(DomainEvent):
     """Event published when a user requests to manage a venue."""
 

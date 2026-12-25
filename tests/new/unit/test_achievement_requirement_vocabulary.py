@@ -40,7 +40,7 @@ def utente_senza_storia(db_session):
     """Un utente reale che non ha ancora fatto nulla.
 
     Serve un utente *esistente*: alcuni resolver passano da
-    `UserStatsService.get_user_stats`, che solleva su un id inventato. Ogni
+    `PlayerStatsService.get_user_stats`, che solleva su un id inventato. Ogni
     metrica vale quindi 0 — il che e' il punto: 0 e' un valore, `None` no.
     """
     from models.user.models import User

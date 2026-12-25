@@ -123,7 +123,7 @@ Nel caso reale il campionato 4 non ci era ancora arrivato: zero righe. Popolarle
 durante la riparazione non sarebbe stato inerte, per due motivi di peso diverso.
 
 Il primo è **certo**: da quelle righe leggono il profilo giocatore
-(`profile_service`, `UserStatsService`), l'export GDPR, la dashboard
+(`profile_service`, `PlayerStatsService`), l'export GDPR, la dashboard
 (`activity_feedback`) e le qualificazioni playoff. Il campionato sarebbe comparso
 nelle classifiche di tutti i suoi giocatori perché qualcuno ha corretto un errore
 di iscrizione.

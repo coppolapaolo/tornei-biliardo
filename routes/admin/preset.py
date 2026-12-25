@@ -68,6 +68,7 @@ def _contesto():
     Servono a leggere il modulo come lo leggerebbe la route di quel modulo:
     dentro un campionato i valori ereditati diventano espliciti.
     """
+    from models.competition.direzione import puo_gestire_gara
     from models.user.permissions import PermissionChecker
 
     gara = campionato = None
@@ -75,9 +76,7 @@ def _contesto():
     campionato_id = request.form.get("preset_campionato_id", type=int)
     if gara_id:
         gara = db.session.get(Gara, gara_id)
-        if gara is None or not PermissionChecker.can_manage_competition(
-            current_user, gara_id
-        ):
+        if gara is None or not puo_gestire_gara(current_user, gara_id):
             raise NotFoundError(_("Questa gara non esiste."))
         campionato = gara.campionato
     elif campionato_id:
@@ -147,12 +146,10 @@ def salva_dal_modulo_gara():
 @director_or_admin_required
 def salva_dalla_gara(gara_id: int):
     """«Salva come preset» dalla pagina di una gara che esiste già."""
-    from models.user.permissions import PermissionChecker
+    from models.competition.direzione import puo_gestire_gara
 
     gara = db.session.get(Gara, gara_id)
-    if gara is None or not PermissionChecker.can_manage_competition(
-        current_user, gara_id
-    ):
+    if gara is None or not puo_gestire_gara(current_user, gara_id):
         return ajax_error(_("Questa gara non esiste."), 404)
     try:
         preset = ConfigPresetService.salva_dalla_gara(

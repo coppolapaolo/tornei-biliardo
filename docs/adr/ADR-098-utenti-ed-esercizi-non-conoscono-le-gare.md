@@ -20,12 +20,14 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
 ## Decisione
 
 1. **La direzione.** `models/user` e `models/challenge` non importano il torneo
-   né le sfide individuali. Lo controlla `test_confini_dei_moduli.py`, che
-   legge anche gli import locali. Le dipendenze ancora da togliere sono
-   elencate lì per file, e l'elenco può solo accorciarsi.
+   né le sfide individuali, nemmeno attraverso chi le legge insieme
+   (`partite`, `player`, `certificazione`). Lo controlla
+   `test_confini_dei_moduli.py`, che legge anche gli import locali e non
+   ammette eccezioni.
 2. **I processi che attraversano tutto stanno sopra.** L'unione di due account
    e il riscatto di un non registrato spostano iscrizioni, partite, classifiche
-   ed ELO: vanno in `models/identita/`, che nessun dominio importa.
+   ed ELO; l'eliminazione di un account porta via le sue gare di prova: vanno in
+   `models/identita/`, che nessun dominio importa.
 3. **Le righe restano dove si leggono.** `ClaimRequest` resta in `models/user`:
    parla di utenti e la legge anche la revisione delle sfide. Resta lì anche
    l'attivazione dall'email, che usa token e password e non sposta partite. Gli
@@ -46,6 +48,15 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
    aprire la prova chiama `ChallengeService`. `ChallengeAttempt.gara_id` e
    `round_number` restano deprecati e li scrive solo quel servizio, finché le
    statistiche d'uso li leggono.
+7. **Ciò che si legge di un giocatore non è l'utente.** Statistiche, runout e
+   voci nascoste del profilo stanno in `models/player/`, accanto allo storico.
+8. **Il permesso lo dà chi conosce l'oggetto.** `PermissionChecker` risponde
+   per ruolo e assegnazioni. Chi gestisce una gara lo dice
+   `puo_gestire_gara`, chi ne gestisce i punteggi `puo_gestire_punteggio`, nei
+   pacchetti di gara e partita. `User` non ha più quei metodi.
+9. **Un avviso è un evento.** Chi diventa direttore pubblica
+   `DirectorPromotedEvent`, e il segnale di domanda (ADR-036) lo ascolta: qui
+   non serve una risposta, e un guasto non deve fermare la promozione.
 
 ## Alternative Considerate
 
@@ -96,11 +107,15 @@ guardava l'esercizio della X, e poi non guardava esami e schede.
   `UserService.merge_users` non c'è, e si chiama
   `UserMergeService.merge_users`.
 
+- Chi ha un utente in mano non gli chiede più se gestisce una gara: importa
+  `puo_gestire_gara`. Nei template è una funzione globale.
+
 ## Riferimenti
 
 - [ADR-004](ADR-004-challenge-gara-decoupling.md): la direzione per gli esercizi
 - [ADR-086](ADR-086-riscatto-dei-giocatori-non-registrati.md): il riscatto
-- File: `models/identita/`, `models/user/avvisi_riscatto.py`,
+- File: `models/identita/`, `models/player/`, `models/competition/direzione.py`,
+  `models/match/permessi.py`, `models/user/avvisi_riscatto.py`,
   `models/challenge/usi.py`, `models/competition/usi_esercizi.py`,
   `models/exam/usi_esercizi.py`,
   `tests/new/unit/test_confini_dei_moduli.py`

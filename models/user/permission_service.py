@@ -156,7 +156,7 @@ class UserPermissionService:
                 # (ADR-089): chi si era preso il ruolo da sé mentre la
                 # richiesta era in attesa esce dai limiti della prima gara.
                 user.self_promoted_director_at = None
-                UserPermissionService._evaluate_demand_zone(user.id)
+                UserPermissionService._annuncia_promozione(user.id)
         else:
             director_request.status = DirectorRequestStatus.REJECTED.value
             director_request.processed_by_id = admin_user.id
@@ -392,33 +392,20 @@ class UserPermissionService:
 
         user.role = UserRole.DIRECTOR.value
         user.self_promoted_director_at = None
-        UserPermissionService._evaluate_demand_zone(user.id)
+        UserPermissionService._annuncia_promozione(user.id)
 
         # Direct promotion without formal request process
         # Maintains backward compatibility with existing User model
         return True
 
     @staticmethod
-    def _evaluate_demand_zone(director_id: int) -> None:
-        """Re-eval del segnale-domanda alla promozione (ADR-036 open item 1).
+    def _annuncia_promozione(user_id: int) -> None:
+        """Lo dice a chi aspetta un direttore: il segnale di domanda della sua
+        zona (ADR-036). Un ascoltatore che fallisce non ferma la promozione."""
+        from models.events.base import EventBus
+        from models.events.user_events import DirectorPromotedEvent
 
-        Errori isolati: la promozione non deve fallire per la valutazione.
-        """
-        try:
-            from models.demand.service import DemandSignalService
-
-            # Variante decorata: dentro la promozione diventa un savepoint, e
-            # un suo guasto annulla solo quello. Fino al 2026-09-13 qui c'era la
-            # variante non decorata, per paura dell'annidamento: ma un errore di
-            # flush catturato da questo `except` lasciava la sessione da
-            # annullare, e la promozione falliva al salvataggio (ADR-061).
-            DemandSignalService.evaluate_zone_for_new_director(director_id)
-        except Exception:
-            import logging
-
-            logging.getLogger(__name__).warning(
-                "Re-eval zona domanda fallita per il neo-director %s", director_id
-            )
+        EventBus.publish(DirectorPromotedEvent(user_id=user_id))
 
     @staticmethod
     @transactional(domain="user")

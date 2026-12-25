@@ -35,11 +35,10 @@ def add_trio_rack(match_id):
 
         # Come nel segnapunti a due (`add_rack_for_player`): il permesso si
         # guarda **su questa gara**, non sul ruolo globale.
-        from models.user.permissions import PermissionChecker
+        from models.competition.direzione import puo_gestire_gara
 
         dirige_la_gara = bool(
-            match.gara_id
-            and PermissionChecker.can_manage_competition(current_user, match.gara_id)
+            match.gara_id and puo_gestire_gara(current_user, match.gara_id)
         )
 
         # Use the service layer (same as admin)
@@ -165,13 +164,13 @@ def add_rack_simplified(match_id):
     # l'issue #66. Ma il suo punteggio non ha bisogno della firma di nessuno:
     # è già quello ufficiale. Il permesso si guarda **su questa gara**, non
     # sul ruolo globale, che è esattamente la distinzione persa in #66.
-    from models.user.permissions import PermissionChecker
+    from models.competition.direzione import puo_gestire_gara
 
     match_prima = db.session.get(Match, match_id)
     dirige_la_gara = bool(
         match_prima
         and match_prima.gara_id
-        and PermissionChecker.can_manage_competition(current_user, match_prima.gara_id)
+        and puo_gestire_gara(current_user, match_prima.gara_id)
     )
 
     try:

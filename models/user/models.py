@@ -26,9 +26,6 @@ if TYPE_CHECKING:
     from ..location.models import BilliardHall
 from .role_enum import UserRole
 
-if TYPE_CHECKING:  # Avoid runtime circular imports
-    from ..campionato.models import Campionato
-
 from models.base import SoftDeleteMixin, utc_now
 
 #: La password di un giocatore non ancora registrato (ADR-085). Non è un hash
@@ -509,20 +506,8 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
 
         return PermissionChecker.can_manage_campionato(self, campionato_id)
 
-    def can_manage_competition(self, competition_id: int) -> bool:
-        from .permissions import PermissionChecker
-
-        return PermissionChecker.can_manage_competition(self, competition_id)
-
     def can_view_admin_panel(self) -> bool:
         return self.is_admin
-
-    def can_inscribe_to_competition(self, competition_id: int) -> bool:
-        if self.is_admin:
-            return False
-        from .permissions import PermissionChecker
-
-        return not PermissionChecker.can_manage_competition(self, competition_id)
 
     def can_manage_venue(self, venue_id: int) -> bool:
         """Check if user can manage a specific venue."""
@@ -562,23 +547,6 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         return BilliardHall.query.filter(
             BilliardHall.id.in_(venue_ids), BilliardHall.is_active.is_(True)
         ).all()
-
-    # ───────────────────
-    # Task 1.4 – implementations
-    # ───────────────────
-    def get_managed_campionatos(self) -> List["Campionato"]:
-        """Campionati che l’utente può gestire."""
-        if self.is_admin:
-            from ..campionato.models import Campionato
-
-            return Campionato.query.all()
-        if self.is_director:
-            return [
-                assoc.campionato
-                for assoc in self.director_assignments
-                if assoc.entity_type == "campionato" and assoc.campionato
-            ]
-        return []
 
     # ───────────────────
     # Gamification helpers
@@ -662,24 +630,6 @@ class DirectorAssignment(BaseModel):
         "User", foreign_keys=[user_id], backref="director_assignments"
     )
     assigned_by = db.relationship("User", foreign_keys=[assigned_by_id])
-
-    @property
-    def campionato(self):
-        """Get campionato if this is a campionato assignment."""
-        if self.entity_type == "campionato":
-            from models.campionato.models import Campionato
-
-            return db.session.get(Campionato, self.entity_id)
-        return None
-
-    @property
-    def gara(self):
-        """Get gara if this is a gara assignment."""
-        if self.entity_type == "gara":
-            from models.competition.models import Gara
-
-            return db.session.get(Gara, self.entity_id)
-        return None
 
     def __repr__(self):
         return (

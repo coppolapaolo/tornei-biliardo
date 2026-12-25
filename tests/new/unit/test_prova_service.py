@@ -359,18 +359,18 @@ class TestEliminazioneFisica:
             ProvaService.elimina_prova()
 
     def test_anonimizzare_il_direttore_elimina_le_sue_prove(self, db_session):
-        from models.user.profile_service import UserProfileService
+        from models.identita.eliminazione_service import EliminazioneService
 
         direttore, gara, fittizi_ids, _ = self._prova_giocata(db_session)
         gara_id = gara.id
-        UserProfileService.anonymize_user(direttore.id)
+        EliminazioneService.anonimizza(direttore.id)
         with prova_visibili():
             assert db.session.get(Gara, gara_id) is None
             assert all(db.session.get(User, uid) is None for uid in fittizi_ids)
 
     def test_un_fittizio_non_si_anonimizza_ne_si_unisce(self, db_session):
         from models.identita.merge_service import UserMergeService
-        from models.user.profile_service import UserProfileService
+        from models.identita.eliminazione_service import EliminazioneService
 
         direttore = _direttore(db_session)
         gara = _prova(db_session, direttore)
@@ -385,7 +385,7 @@ class TestEliminazioneFisica:
         db_session.commit()
 
         with pytest.raises(ValueError):
-            UserProfileService.anonymize_user(fittizio.id)
+            EliminazioneService.anonimizza(fittizio.id)
         with pytest.raises(ValidationError):
             UserMergeService.merge_users(fittizio.id, direttore.id, admin.id)
 

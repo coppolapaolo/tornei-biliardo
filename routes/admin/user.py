@@ -10,7 +10,9 @@ from models import (
 )
 from utils import admin_required
 from utils.route_helpers import handle_service_action
+from models.player.stats_service import PlayerStatsService
 from models.status_enum import DirectorRequestStatus
+from models.identita.eliminazione_service import EliminazioneService
 from models.identita.merge_service import UserMergeService
 from models.user.services import UserService
 
@@ -41,7 +43,7 @@ def users_list():
     from models.user.roles_view import titolari_per_ruolo
 
     # Use the service layer instead of direct database access
-    users = user_service.get_users_with_stats()
+    users = PlayerStatsService.get_users_with_stats()
 
     # Una query sola per tutta la colonna «Esaminatore»: `user.is_examiner`
     # nel template ne farebbe una per riga.
@@ -77,7 +79,7 @@ def user_detail(user_id):
     """Scheda dettagliata utente"""
     try:
         # Use the service layer instead of direct database access
-        user_data = user_service.get_user_detail_data(user_id)
+        user_data = PlayerStatsService.get_user_detail_data(user_id)
         user = user_data["user"]
 
         # se l'utente è admin, ritorna alla lista utenti
@@ -86,9 +88,9 @@ def user_detail(user_id):
 
         # Get additional data through service methods
         inscriptions = user_data["inscriptions"]
-        matches = user_service.get_user_matches(user_id)
-        classifications = user_service.get_user_classifications(user_id)
-        stats = user_service.get_user_statistics(user_id)
+        matches = PlayerStatsService.get_user_matches(user_id)
+        classifications = PlayerStatsService.get_user_classifications(user_id)
+        stats = PlayerStatsService.get_user_statistics(user_id)
 
     except ValueError:
         from flask import abort
@@ -98,7 +100,7 @@ def user_detail(user_id):
     from flask_login import current_user
     from models.user.session_queries import UserSessionQueryService
 
-    # Gli stessi due rifiuti di `UserProfileService.anonymize_user`, letti
+    # Gli stessi due rifiuti di `EliminazioneService.anonimizza`, letti
     # prima: un comando che il servizio respingerebbe non si offre.
     eliminabile = not user.is_fittizio and user.id != current_user.id
 
@@ -256,7 +258,7 @@ def anonymize_user(user_id: int):
     # dire quale non permette di accorgersi di aver premuto sulla riga
     # sbagliata (segnalazione dell'admin, 25/10/2026).
     return handle_service_action(
-        action=lambda: UserService.anonymize_user(user_id, current_user.id),
+        action=lambda: EliminazioneService.anonimizza(user_id, current_user.id),
         redirect_url=url_for("admin.user.users_list"),
         success_message=_(
             "%(username)s eliminato: i dati personali sono stati tolti, "

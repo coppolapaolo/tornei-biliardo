@@ -128,7 +128,7 @@ class TestGamificationE2EWorkflows:
 
         # 5 vittorie reali → progresso 5, non sbloccato (serve 50).
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 5},
         ):
             AchievementService.check_and_award_achievement(
@@ -186,7 +186,7 @@ class TestGamificationE2EWorkflows:
         from unittest.mock import patch
 
         with patch(
-            "models.user.services.UserStatsService.get_user_stats",
+            "models.player.stats_service.PlayerStatsService.get_user_stats",
             return_value={"won_matches": 10},
         ):
             AchievementService.check_and_award_achievement(
