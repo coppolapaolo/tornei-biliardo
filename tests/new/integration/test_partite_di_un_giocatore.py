@@ -458,7 +458,7 @@ def test_la_scheda_dell_admin_mostra_sfide_e_pareggi(scenario, logged_in_client)
     assert risposta.status_code == 200
     pagina = risposta.get_data(as_text=True)
     assert carla.username in pagina
-    assert pagina.count("Pareggio") == 2
+    assert pagina.count("fa-equals") == 2
     assert "X a tavolino" not in pagina
 
 

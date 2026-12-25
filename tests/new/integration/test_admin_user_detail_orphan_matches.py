@@ -79,7 +79,7 @@ def test_la_partita_senza_gara_resta_nella_scheda(
     (voce,) = UserStatsService.get_user_matches(p1.id)
     assert voce.competition is None
     pagina = _pagina(client, p1)
-    assert "Vittoria" in pagina
+    assert "fa-trophy" in pagina
     assert p2.username in pagina
 
 
