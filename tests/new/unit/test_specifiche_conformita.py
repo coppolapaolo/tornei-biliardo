@@ -5226,3 +5226,56 @@ class TestHandicapInTriangoli:
         """
         partita = self._partita(2, 4, 3)
         assert partita.racks_won == (2, 3)
+
+
+class TestPartiteCheContano:
+    """SPECIFICHE.md, «Quali partite contano per badge, missioni e sblocchi».
+
+    La X e i conti sulle righe vere stanno in
+    `tests/new/integration/test_partite_di_un_giocatore.py`.
+    """
+
+    @staticmethod
+    def _voci(*esiti):
+        from datetime import datetime, timedelta
+        from types import SimpleNamespace
+
+        inizio = datetime(2026, 12, 1)
+        return [
+            SimpleNamespace(
+                outcome=esito,
+                ended_at=inizio + timedelta(hours=ora),
+                source="gara",
+                match_id=100 - ora,
+            )
+            for ora, esito in enumerate(esiti)
+        ]
+
+    def test_il_pareggio_e_giocato_e_non_e_ne_vinto_ne_perso(self):
+        """
+        > Una partita **pari** è giocata: conta nel numero di partite, non è né
+        > vinta né persa
+        """
+        from models.partite.conteggio import Esiti
+
+        esiti = Esiti(vinte=1, perse=1, pari=2)
+
+        assert esiti.giocate == 4
+        assert esiti.percentuale_vittorie == 25.0
+
+    @pytest.mark.parametrize(
+        "esiti, attesa",
+        [
+            (("won", "won", "tie", "won"), 2),
+            (("won", "lost", "won", "won", "won"), 3),
+            ((), 0),
+        ],
+    )
+    def test_il_pareggio_interrompe_la_serie_di_vittorie(self, esiti, attesa):
+        """
+        > **interrompe la serie di vittorie** […] segue l'ordine in cui le
+        > partite sono **finite**
+        """
+        from models.partite.conteggio import serie_di_vittorie
+
+        assert serie_di_vittorie(self._voci(*esiti)) == attesa

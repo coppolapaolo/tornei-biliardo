@@ -49,7 +49,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import TYPE_CHECKING, Any, FrozenSet, Optional
 
-from sqlalchemy import and_, exists, false, not_, or_
+from sqlalchemy import and_, case, exists, false, func, not_, or_
 from sqlalchemy.orm import aliased
 
 from models.status_enum import MatchStatus
@@ -262,6 +262,25 @@ def esito_dichiarato(sfida: "IndividualMatch") -> Optional[int]:
     if uno == due:
         return None
     return sfida.player1_id if uno > due else sfida.player2_id
+
+
+def vincitore_dichiarato() -> Any:
+    """La stessa regola di `esito_dichiarato`, come espressione SQL.
+
+    L'id del vincitore, o ``NULL`` per un pareggio.
+    """
+    from models.individual_match.match_models import IndividualMatch
+
+    uno = func.coalesce(IndividualMatch.player1_score, 0)
+    due = func.coalesce(IndividualMatch.player2_score, 0)
+    conclusa = IndividualMatch.status.in_(
+        [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
+    )
+    return case(
+        (conclusa, IndividualMatch.winner_id),
+        (uno > due, IndividualMatch.player1_id),
+        (due > uno, IndividualMatch.player2_id),
+    )
 
 
 def sfida_conta_per_elo(sfida: "IndividualMatch") -> bool:
