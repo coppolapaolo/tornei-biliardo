@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.90.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.89.1...v1.90.0) (2026-12-25)
+
+
+### Funzioni nuove
+
+* handicap in triangoli per categoria ([#807](https://github.com/coppolapaolo/tornei-biliardo/issues/807)) ([a55469c](https://github.com/coppolapaolo/tornei-biliardo/commit/a55469c467ed987699e3137a64ebb9a0cda9e724))
+* il Regolamento di gara dice compagni, gironi FISBB ed esercizio della X ([#805](https://github.com/coppolapaolo/tornei-biliardo/issues/805)) ([d595451](https://github.com/coppolapaolo/tornei-biliardo/commit/d59545147511c3d499dea38137af723db10248c2))
+* il Regolamento di gara dice primo turno e finalina ([#804](https://github.com/coppolapaolo/tornei-biliardo/issues/804)) ([429bb2d](https://github.com/coppolapaolo/tornei-biliardo/commit/429bb2dd39267f1728cf7fd62eb3815d0d388781))
+
+
+### Correzioni
+
+* badge, missioni e sblocchi contano le partite dello storico ([#809](https://github.com/coppolapaolo/tornei-biliardo/issues/809)) ([5b42594](https://github.com/coppolapaolo/tornei-biliardo/commit/5b42594c8e81f8c551c94afdc1eaee8eea32aa5d))
+* eliminare un esercizio non cancella più gli obiettivi di chi si allena ([#818](https://github.com/coppolapaolo/tornei-biliardo/issues/818)) ([df55757](https://github.com/coppolapaolo/tornei-biliardo/commit/df55757a22badd405da48f12a3ee356c37fb56b1))
+* home e statistiche delle sfide contano le partite dello storico ([#817](https://github.com/coppolapaolo/tornei-biliardo/issues/817)) ([0864514](https://github.com/coppolapaolo/tornei-biliardo/commit/0864514906ec57d292c4021887ff857b850bc0b9))
+* il campionato propone alle gare solo ciò che possono tenere ([#802](https://github.com/coppolapaolo/tornei-biliardo/issues/802)) ([136697e](https://github.com/coppolapaolo/tornei-biliardo/commit/136697e9704bb037cb11c0691f264103233c54d6))
+* il Regolamento di gara dice che si gioca a set ([#799](https://github.com/coppolapaolo/tornei-biliardo/issues/799)) ([df07428](https://github.com/coppolapaolo/tornei-biliardo/commit/df0742881420048f807e3abd70161c919a128bbd))
+* la classifica di turno la scrive chi cambia il risultato ([#814](https://github.com/coppolapaolo/tornei-biliardo/issues/814)) ([70598cb](https://github.com/coppolapaolo/tornei-biliardo/commit/70598cbd8f8bd5c3e8dd0471cafc8eff5c904148))
+* le proposte di sfida aperte avvisano anche chi ha già giocato in quella sala ([#808](https://github.com/coppolapaolo/tornei-biliardo/issues/808)) ([e653505](https://github.com/coppolapaolo/tornei-biliardo/commit/e653505e32b5bddfe29f14b98e89fe68d788f382))
+* scheda admin e sale contano solo le partite giocate ([#813](https://github.com/coppolapaolo/tornei-biliardo/issues/813)) ([2b381e3](https://github.com/coppolapaolo/tornei-biliardo/commit/2b381e387d72c4ae3d176736d8cfa0c08baa3faf))
+* storico ed export contano tutte le partite giocate ([#806](https://github.com/coppolapaolo/tornei-biliardo/issues/806)) ([915dd50](https://github.com/coppolapaolo/tornei-biliardo/commit/915dd503c8bc70fceeaacb1b190e9cb08efaaf04))
+
 ## [1.89.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.89.0...v1.89.1) (2026-12-21)
 
 
