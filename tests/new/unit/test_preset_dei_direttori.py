@@ -27,6 +27,7 @@ from models.exceptions import (
     PermissionDeniedError,
     ValidationError,
 )
+from models.competition.impostazioni import IMPOSTAZIONI
 from models.preset import payload as formato
 from models.preset.models import ConfigPreset, TipoPreset
 from models.preset.service import ConfigPresetService
@@ -129,16 +130,14 @@ class TestLaWhitelist:
         ):
             assert escluso not in ammessi
 
-    def test_e_derivata_dai_campi_del_modulo(self):
-        """Un campo nuovo del modulo entra nel preset senza toccare questa
-        lista: la whitelist è il modulo meno gli esclusi."""
+    def test_sono_le_impostazioni_del_registro(self):
+        """Un'impostazione nuova entra nel preset senza toccare questa lista:
+        la whitelist è il registro (ADR-094) meno gli esclusi."""
         ammessi = formato.campi_ammessi(GARA)
-        attesi = tuple(
-            c
-            for c in GaraFormParser.CAMPI_DEL_MODULO
-            if c not in formato.ESCLUSI_DALLA_GARA
-        )
-        assert ammessi == attesi
+        registro = {i.campo for i in IMPOSTAZIONI}
+        assert len(ammessi) == len(set(ammessi))
+        assert set(ammessi) == registro - formato.ESCLUSI_DALLA_GARA
+        assert formato.ESCLUSI_DALLA_GARA <= registro
         for campo in (
             "distance",
             "max_groups",
@@ -155,6 +154,23 @@ class TestLaWhitelist:
         assert "name" not in dati["campi"]
         assert "date" not in dati["campi"]
         assert "location" not in dati["campi"]
+
+    def test_chi_apre_una_sezione_viene_prima_di_chi_ci_sta_dentro(self):
+        """`preset_modulo.js` scrive i campi in quest'ordine: i minuti della
+        finale, scritti prima che i gironi la accendano, andrebbero persi."""
+        posto = {c: n for n, c in enumerate(formato.campi_ammessi(GARA))}
+        for apre, dentro in (
+            ("matchmaking_strategy", "max_groups"),
+            ("max_groups", "final_phase_mode"),
+            ("final_phase_mode", "final_phase_distance"),
+            ("final_phase_mode", "final_time_limit_minutes"),
+            ("classification_system", "points_win"),
+            ("classification_system", "catena_turno"),
+            ("has_handicap", "handicap_type"),
+            ("is_multi_set", "match_distance"),
+            ("odd_number_policy", "x_challenge_id"),
+        ):
+            assert posto[apre] < posto[dentro], (apre, dentro)
 
     def test_componi_scarta_anche_le_chiavi_inventate(self):
         dati = formato.componi(GARA, {"distance": 3, "token": "x", "iscritti": [1]})
