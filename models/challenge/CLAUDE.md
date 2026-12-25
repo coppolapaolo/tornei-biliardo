@@ -207,7 +207,7 @@ numeri = popularity_for([c.id for c in esercizi])   # tre query, non tre per car
 * Il profilo **non** passa da `update_challenge`: quello cambia il senso dei
   punteggi già registrati (e il modulo chiede se farne una copia), questo no.
 * «Quanti l'hanno provato» **si conta**, non si salva: prove *completate* dal
-  catalogo ∪ in gara, le stesse fonti dello storico. `has_tried` è anche la
+  catalogo ∪ in gara, le stesse fonti dello storico (`usi.py`). `has_tried` è anche la
   regola di chi può votare — una funzione sola perché non divergano.
 * `copy_profile(originale, copia)` porta il profilo, non prove né voti.
 
@@ -415,6 +415,21 @@ Lo pubblicano `ChallengeService.complete_challenge_attempt` (catalogo),
 `max_attempts`: chi ascolta deve distinguere un allenamento nuovo da un secondo
 tiro. Le conseguenze (XP, streak `WEEKLY_DRILL`) stanno in
 `models/gamification/CLAUDE.md`.
+
+---
+
+## Gli usi fuori dal catalogo (ADR-098)
+
+`models/challenge` non importa gare né esami. Chi usa gli esercizi estende
+`UsoDegliEsercizi` (`usi.py`) e si registra in `models/__init__.py`: gare in
+`models/competition/usi_esercizi.py`, esami in `models/exam/usi_esercizi.py`.
+Da lì passano chi ha provato un esercizio, lo storico, le prove che il catalogo
+non può toccare (`prove_vincolate`) e la copia per le gare quando si disattiva.
+
+Per la cancellazione non c'è niente da registrare: `e_usato` legge lo schema, e
+ogni chiave esterna verso `challenge` conta come uso. Una tabella che
+**descrive** l'esercizio, e deve sparire con lui, va in
+`_TABELLE_DELL_ESERCIZIO`.
 
 ---
 

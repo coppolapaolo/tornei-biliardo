@@ -67,6 +67,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   iscritto. La pagina delle sfide sommava i set al posto dei triangoli, e
   contava anche le sfide registrate da uno solo, che sono in attesa. Fra gli
   avversari proponibili c'è ora anche il terzo di una partita a tre.
+- **Eliminare un esercizio non cancella più gli obiettivi di chi si allena.**
+  Se un esercizio era l'obiettivo di qualcuno, o quello scelto per lo
+  spareggio di una gara, ma nessuno l'aveva ancora provato, eliminarlo toglieva
+  l'obiettivo o la scelta. Ora esce solo dal catalogo, come già succedeva per
+  esami e schede.
 - **L'admin vede tutte le partite di un giocatore, e le sale contano solo
   quelle giocate.** La scheda e l'elenco utenti contavano la X e saltavano le
   sfide; la scheda scriveva «Sconfitta» su una partita finita pari. Ora danno

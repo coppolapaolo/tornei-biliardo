@@ -45,6 +45,7 @@ from .profile_service import ChallengeProfileService
 from .recording import MAX_SHOTS, MIN_SHOTS, RecordingMode
 from .services import ChallengeService
 from .target import target_from_scene
+from .usi import usi_registrati
 
 
 class OnEvidence(_StrEnum):
@@ -145,9 +146,6 @@ class ChallengeAuthoringService:
         agli allenamenti: qui contano anche le prove d'esame, perché il
         punteggio di una sessione certificata si legge sulla stessa scala.
         """
-        from ..competition.gara_challenge import GaraChallenge, GaraChallengeAttempt
-        from ..exam.models import ExamAttempt, ExamChallenge, ExamChallengeResult
-
         dal_catalogo = (
             db.session.query(ChallengeAttempt.user_id)
             .filter(
@@ -156,36 +154,18 @@ class ChallengeAuthoringService:
             )
             .all()
         )
-        in_gara = (
-            db.session.query(GaraChallengeAttempt.user_id)
-            .join(
-                GaraChallenge,
-                GaraChallengeAttempt.gara_challenge_id == GaraChallenge.id,
-            )
-            .filter(
-                GaraChallenge.challenge_id == challenge_id,
-                GaraChallengeAttempt.completed.is_(True),
-            )
-            .all()
+        altrove = [
+            prove
+            for uso in usi_registrati()
+            for prove in uso.prove_concluse([challenge_id])
+        ]
+        return Evidence(
+            attempts=len(dal_catalogo) + sum(prove.quante for prove in altrove),
+            players=len(
+                {riga.user_id for riga in dal_catalogo}
+                | {prove.user_id for prove in altrove}
+            ),
         )
-        in_esame = (
-            db.session.query(ExamAttempt.user_id)
-            .join(
-                ExamChallengeResult,
-                ExamChallengeResult.exam_attempt_id == ExamAttempt.id,
-            )
-            .join(
-                ExamChallenge,
-                ExamChallengeResult.exam_challenge_id == ExamChallenge.id,
-            )
-            .filter(
-                ExamChallenge.challenge_id == challenge_id,
-                ExamChallengeResult.attempted_at.isnot(None),
-            )
-            .all()
-        )
-        righe = [*dal_catalogo, *in_gara, *in_esame]
-        return Evidence(attempts=len(righe), players=len({r[0] for r in righe}))
 
     @staticmethod
     def meaning_changes(

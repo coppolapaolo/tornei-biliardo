@@ -1,28 +1,27 @@
 """Un esercizio usato da qualcuno non si cancella davvero: si disattiva.
 
 `ChallengeService.delete_challenge` sceglie fra cancellazione fisica e
-disattivazione guardando **dove l'esercizio compare**. L'elenco è cresciuto una
-volta per volta, e due posti mancavano:
+disattivazione guardando **dove l'esercizio compare**. L'elenco era scritto a
+mano e ha dimenticato, uno dopo l'altro, l'esercizio della X (#267), gli esami
+e le schede. Per gli esami il danno erano i **risultati**, che la cancellazione
+a cascata si portava via.
 
-* l'**esame**. Il danno non era la voce persa: le prove d'esame stanno in
-  `exam_challenge_result`, non fra i `ChallengeAttempt` che quel controllo
-  contava, quindi un esercizio già sostenuto da dei candidati risultava «mai
-  utilizzato» — e `exam_challenge.challenge_id` è `ON DELETE CASCADE`, così la
-  cancellazione si portava via la voce e con lei i risultati;
-* la **scheda di allenamento** (ADR-067), che nasce oggi e sarebbe entrata
-  nello stesso buco.
-
-È la stessa forma del difetto dell'esercizio della X (#267), già raccontato nel
-codice: ogni posto nuovo in cui un esercizio compare va aggiunto a quel conto.
+Dal 2026-12-25 l'elenco lo dà lo schema (`models/challenge/usi.py`, ADR-098), e
+sono venuti fuori altri due posti dimenticati: gli obiettivi di allenamento,
+cancellati a cascata, e l'esercizio dello spareggio di una gara, azzerato.
 """
 
 from __future__ import annotations
 
 import uuid
+from datetime import date
 
 from models.challenge.models import Challenge
 from models.challenge.services import ChallengeService
+from models.competition.models import Gara
 from models.exam.models import Exam, ExamChallenge
+from models.obiettivo.models import TrainingGoal
+from models.status_enum import Discipline
 from models.training_sheet import SheetItemSpec, SheetMeasure, TrainingSheetService
 from models.user.models import User
 from models.user.role_enum import UserRole
@@ -99,3 +98,42 @@ def test_un_esercizio_dentro_una_scheda_si_disattiva(db_session):
     assert db_session.get(Challenge, challenge.id) is not None
     assert challenge.is_active is False
     assert len(sheet.active_items) == 1, "la scheda di qualcuno resta intera"
+
+
+def test_un_esercizio_di_un_obiettivo_si_disattiva(db_session):
+    """L'obiettivo è di chi si allena: non sparisce perché cambia il catalogo."""
+    giocatore = _user(db_session)
+    challenge = _challenge(db_session)
+    obiettivo = TrainingGoal(
+        user_id=giocatore.id, kind="esercizio", challenge_id=challenge.id, target=10
+    )
+    db_session.add(obiettivo)
+    db_session.flush()
+
+    ChallengeService.delete_challenge(challenge.id)
+
+    assert challenge.is_active is False
+    assert TrainingGoal.query.filter_by(challenge_id=challenge.id).count() == 1
+
+
+def test_un_esercizio_dello_spareggio_di_una_gara_si_disattiva(db_session):
+    """Cancellarlo toglierebbe alla gara l'esercizio scelto per lo spareggio."""
+    direttore = _user(db_session, UserRole.DIRECTOR.value)
+    challenge = _challenge(db_session)
+    gara = Gara(
+        name=f"Gara {uuid.uuid4().hex[:6]}",
+        number=1,
+        date=date(2027, 1, 10),
+        discipline=Discipline.NINE_BALL.value,
+        distance=5,
+        rounds_count=3,
+        director_id=direttore.id,
+        tiebreaker_challenge_id=challenge.id,
+    )
+    db_session.add(gara)
+    db_session.flush()
+
+    ChallengeService.delete_challenge(challenge.id)
+
+    assert challenge.is_active is False
+    assert gara.tiebreaker_challenge_id == challenge.id
