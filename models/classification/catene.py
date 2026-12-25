@@ -180,6 +180,17 @@ def catena_di_gara(gara: Any) -> Catena:
     )
 
 
+def testo_in_vigore(gara: Any, colonna: str) -> str:
+    """La catena che vale per la gara, anche quando ``colonna`` è vuota.
+
+    È ciò che il modulo di modifica mostra e che un preset salva: il testo
+    della catena propria, o di quella del campionato, o del default.
+    """
+    if colonna == COLONNA_DELLA_GARA[Livello.TURNO]:
+        return testo_della_catena(catena_di_turno(gara))
+    return testo_della_catena(catena_di_gara(gara))
+
+
 def ssr_fino_al_della_gara(gara: Any) -> Optional[int]:
     """Fin dove la gara scioglie i pari merito con lo spareggio, o None."""
     voce = ssr_della_catena(catena_di_gara(gara))

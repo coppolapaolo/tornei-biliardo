@@ -73,8 +73,7 @@ solo i triangoli (PR #799).
 
 - Un posto in più da tenere allineato alle colonne: è il prezzo del registro
   separato, e lo paga il test.
-- Etichette e modulo restano elenchi propri: del modulo un test controlla che
-  dica le stesse impostazioni.
+- Le etichette restano un elenco proprio.
 
 ### Rischi
 
@@ -113,6 +112,10 @@ Il Regolamento pubblico dichiara accanto alla pagina, in
 fuori con un motivo (`FUORI_DAL_REGOLAMENTO`). Non sta nel registro perché è
 presentazione, come le etichette. Un test fallisce se una impostazione del
 registro non compare in nessuno dei tre.
+
+**Preset e modulo** (2026-12-25). Dal registro vengono anche i campi di un
+preset (ADR-082) e i campi del modulo di modifica
+(`GaraFormParser.CAMPI_DEL_MODULO`), che erano un terzo elenco scritto a mano.
 
 Le etichette restano in `models/storia/etichette.py`: sono già una tabella
 sola, e nel registro mescolerebbero dominio e testi.

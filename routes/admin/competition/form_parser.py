@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 from flask import request
 from flask_babel import gettext as _
 
+from models.competition.impostazioni import IMPOSTAZIONI
 from models.competition.models import Gara
 from models.competition.constants import (
     DEFAULT_MIN_PARTICIPANTS,
@@ -489,55 +490,11 @@ class GaraFormParser:
 
         return data
 
-    #: I campi che il modulo di modifica può cambiare, oltre a quelli letti da
-    #: `parse`: nome e sala li legge la route.
-    CAMPI_DEL_MODULO = (
-        "name",
-        "location",
-        "date",
-        "time",
-        "available_tables",
-        "description",
-        "rounds_count",
-        "min_participants",
-        "max_participants",
-        "entry_fee",
-        "discipline",
-        "distance",
-        "is_race_to",
-        "withdraw_policy",
-        "is_multi_set",
-        "match_distance",
-        "is_race_to_sets",
-        "has_handicap",
-        "handicap_type",
-        "time_limit_minutes",
-        "start_rule",
-        "break_rule",
-        "matchmaking_strategy",
-        "anti_rematch_enabled",
-        "odd_number_policy",
-        "first_round_policy",
-        "classification_system",
-        "separate_teammates",
-        "third_place_match",
-        "seeding_rating",
-        "double_ko_rounds",
-        "max_groups",
-        "group_seeding",
-        "final_phase_mode",
-        "qualifiers_per_group",
-        "final_phase_time_limit_minutes",
-        "final_phase_distance",
-        "final_time_limit_minutes",
-        "final_distance",
-        "weight",
-        "x_challenge_id",
-        "catena_turno",
-        "catena_gara",
-        "points_win",
-        "points_draw",
-        "points_loss",
+    #: I campi che il modulo di modifica può cambiare: tutte le impostazioni
+    #: del registro (ADR-094). La sala il modulo la chiama per nome,
+    #: `location`, e l'id viene da sé.
+    CAMPI_DEL_MODULO = tuple(
+        i.campo for i in IMPOSTAZIONI if i.campo != "billiard_hall_id"
     )
 
     @staticmethod
@@ -548,6 +505,7 @@ class GaraFormParser:
         campi il direttore ha cambiato davvero, e se qualcun altro li ha
         cambiati nel frattempo (ADR-075).
         """
+        from models.classification import catene
         from models.storia.service import serializza
 
         valori: Dict[str, str] = {}
@@ -558,19 +516,10 @@ class GaraFormParser:
                 # L'editor mostra la catena che vale, anche quando la gara non
                 # ne ha una sua: confrontata con quella, salvare senza toccarla
                 # non è un cambio (ADR-078).
-                valori[campo] = GaraFormParser._catena_mostrata(gara, campo)
+                valori[campo] = catene.testo_in_vigore(gara, campo)
             else:
                 valori[campo] = serializza(getattr(gara, campo, None))
         return valori
-
-    @staticmethod
-    def _catena_mostrata(gara: Any, campo: str) -> str:
-        from models.classification import catene
-        from models.classification.ordinamento import testo_della_catena
-
-        if campo == "catena_turno":
-            return testo_della_catena(catene.catena_di_turno(gara))
-        return testo_della_catena(catene.catena_di_gara(gara))
 
     @staticmethod
     def campi_cambiati(
