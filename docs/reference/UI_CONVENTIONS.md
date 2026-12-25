@@ -624,10 +624,9 @@ dipende dalla **fase** e dal **ruolo**:
    `round_action_ready` che esclude `is_gara_ending`, dove la Gestione è già
    in cima nella sidebar `order-1`).
 
-**Flag lato route** (pre-calcolati in `routes/`, non `{% set %}` nel template):
-`playing_admin`, `ssr_needs_input`, `ssr_ready_to_terminate`,
-`round_action_ready` (`admin/competition/detail.py`), `score_is_final`
-(`admin/match/detail.py`).
+**Flag calcolati in Python**, non con `{% set %}` nel template: per la pagina
+della gara sono i campi delle sezioni di `models/pagina_gara/` (ADR-099), per
+la partita `score_is_final` (`admin/match/detail.py`).
 
 ---
 

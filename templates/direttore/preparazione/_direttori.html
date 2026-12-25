@@ -10,7 +10,7 @@
    Endpoint invariati: `add_director` e `remove_director`. Lo includono la
    preparazione (passo «Direttori» sul telefono, in linea sul desktop) e
    «Impostazioni gara»: una sola copia per pagina, contiene uno script.
-   Attende il contesto della direzione (`contesto_direzione`). #}
+   Attende il contesto della direzione (`Direzione` in `models/pagina_gara/`). #}
 
 {% set _titolare = gara.director if gara.is_standalone else none %}
 {% set _puo = can_manage_directors %}

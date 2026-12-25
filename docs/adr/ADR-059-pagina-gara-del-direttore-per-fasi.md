@@ -27,7 +27,8 @@ della gara, visto che la dashboard del direttore ne aveva già una
 1. **Due pagine, non una con i rami.** Chi dirige vede
    `templates/direttore/gara.html`; chi guarda — iscritto, ospite — resta su
    `gara_detail.html`, che ha perso i rami di gestione e il JavaScript del
-   direttore. La scelta la fa la route (`routes/admin/competition/detail.py`).
+   direttore. La scelta la fa la route (`routes/admin/competition/detail.py`); che cosa
+   mostrano le due pagine, `models/pagina_gara/` (ADR-099).
 2. **Una striscia di fase al posto delle linguette**: preparazione →
    iscrizioni → in gioco → [spareggio] → chiusura. La tacca dello spareggio
    compare solo nelle gare che ce l'hanno (`spareggio_nella_striscia`), e il

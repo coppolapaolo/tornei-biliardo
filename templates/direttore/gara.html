@@ -14,8 +14,8 @@
    Chi non dirige (iscritto, ospite) continua a vedere `gara_detail.html`:
    la route `gara_detail` sceglie il template dal permesso.
 
-   Variabili: quelle di `gara_detail` (detail.py) piu' `fase`, `striscia`,
-   `comando`, `conteggi`, `menu_turno`. #}
+   Variabili: i campi di `PaginaDelDirettore` (`models/pagina_gara/`), fra cui
+   `fase`, `striscia`, `comando`, `conteggi`, `menu_turno`. #}
 
 {% block title %}{{ _('Gestione Gara %(id)s - Admin', id=gara.number) }}{% endblock %}
 
