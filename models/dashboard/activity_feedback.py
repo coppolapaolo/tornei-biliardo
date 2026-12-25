@@ -28,10 +28,11 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 from flask_babel import ngettext
-from sqlalchemy import or_
 
 from models.base import db, utc_now
-from models.status_enum import GaraStatus, MatchStatus
+from models.partite.lettura import esiti_di, ultime_partite_di
+from models.partite.voce import MatchEntry
+from models.status_enum import GaraStatus
 
 # Quante attivita' compongono la finestra di calcolo.
 WINDOW = 10
@@ -84,90 +85,28 @@ class Activity:
 # ──────────────────────────────────────────────────────────────────────────────
 # Raccolta dei fatti
 # ──────────────────────────────────────────────────────────────────────────────
-def _tournament_match_activities(user_id: int) -> List[Activity]:
-    """Le ultime partite di gara concluse, dal punto di vista del giocatore.
+def _match_activities(user_id: int) -> List[Activity]:
+    """Le ultime partite giocate, di gara e sfide (ADR-096).
 
-    Fuori dalla finestra restano i bye (non c'e' un avversario) e i trio: il
-    punteggio del trio non vive su `Match.player1_score`/`player2_score` ma
-    nel giro a tre, e una tessera senza punteggio violerebbe la regola per cui
-    ogni tessera porta anche il dato.
+    Di una partita a tre si scrivono i triangoli vinti da lui: non c'è un
+    avversario solo con cui fare il punteggio.
     """
-    from models.match.models import Match
-
-    rows = (
-        db.session.query(Match)
-        .filter(
-            or_(Match.player1_id == user_id, Match.player2_id == user_id),
-            Match.status.in_(MatchStatus.finished_values()),
-            Match.is_bye.isnot(True),
-            Match.is_trio.isnot(True),
-        )
-        .order_by(Match.ended_at.desc().nullslast(), Match.id.desc())
-        .limit(WINDOW)
-        .all()
-    )
-    return [
-        _match_activity(row, user_id, row.ended_at or row.created_at) for row in rows
-    ]
+    return [_match_activity(voce) for voce in ultime_partite_di(user_id, WINDOW)]
 
 
-def _individual_match_activities(user_id: int) -> List[Activity]:
-    """Le ultime partite casual concluse."""
-    from models.individual_match.match_models import IndividualMatch
-
-    rows = (
-        db.session.query(IndividualMatch)
-        .filter(
-            or_(
-                IndividualMatch.player1_id == user_id,
-                IndividualMatch.player2_id == user_id,
-            ),
-            IndividualMatch.status.in_(
-                [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
-            ),
-            # La sfida contestata non è più sua (2026-10-18, ADR-086).
-            IndividualMatch.non_contestate_da(user_id),
-        )
-        .order_by(
-            IndividualMatch.ended_at.desc().nullslast(), IndividualMatch.id.desc()
-        )
-        .limit(WINDOW)
-        .all()
-    )
-    return [
-        _match_activity(
-            row, user_id, row.ended_at or row.scheduled_at or row.created_at
-        )
-        for row in rows
-    ]
-
-
-def _match_activity(match: Any, user_id: int, at: Optional[datetime]) -> Activity:
-    """Riduce una partita (di gara o casual) a una tessera."""
-    mine, theirs = (
-        (match.player1_score, match.player2_score)
-        if match.player1_id == user_id
-        else (match.player2_score, match.player1_score)
-    )
-    mine = mine or 0
-    theirs = theirs or 0
-
-    if mine > theirs:
-        outcome = "win"
-    elif mine < theirs:
-        outcome = "loss"
-    else:
-        outcome = "draw"
-
-    text = f"{mine}–{theirs}"
-    label = {
-        "win": _("vinta"),
-        "loss": _("persa"),
-        "draw": _("pari"),
-    }[outcome]
+def _match_activity(voce: MatchEntry) -> Activity:
+    """Riduce una partita a una tessera."""
+    outcome, label = {
+        "won": ("win", _("vinta")),
+        "lost": ("loss", _("persa")),
+        "tie": ("draw", _("pari")),
+    }[voce.outcome]
+    text = str(voce.my_score or 0)
+    if voce.opponent_score is not None:
+        text = f"{text}–{voce.opponent_score}"
     return Activity(
         kind="match",
-        at=at or utc_now(),
+        at=voce.ended_at,
         outcome=outcome,
         text=text,
         title=_("Partita %(score)s, %(outcome)s", score=text, outcome=label),
@@ -953,25 +892,11 @@ def has_any_activity(user_id: int, user: Any = None) -> bool:
     from models.challenge.models import ChallengeAttempt
     from models.classification.models import GaraClassification
     from models.competition.models import Gara
-    from models.individual_match.match_models import IndividualMatch
-    from models.match.models import Match
+
+    if esiti_di(user_id).giocate:
+        return True
 
     checks = (
-        db.session.query(Match.id).filter(
-            or_(Match.player1_id == user_id, Match.player2_id == user_id),
-            Match.status.in_(MatchStatus.finished_values()),
-            Match.is_bye.isnot(True),
-            Match.is_trio.isnot(True),
-        ),
-        db.session.query(IndividualMatch.id).filter(
-            or_(
-                IndividualMatch.player1_id == user_id,
-                IndividualMatch.player2_id == user_id,
-            ),
-            IndividualMatch.status.in_(
-                [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
-            ),
-        ),
         db.session.query(GaraClassification.id).filter(
             GaraClassification.user_id == user_id
         ),
@@ -1003,37 +928,8 @@ def activities_since(user_id: int, since: datetime) -> int:
     """
     from models.challenge.models import ChallengeAttempt
     from models.classification.models import GaraClassification
-    from models.individual_match.match_models import IndividualMatch
-    from models.match.models import Match
 
-    tournament = (
-        db.session.query(db.func.count(Match.id))
-        .filter(
-            or_(Match.player1_id == user_id, Match.player2_id == user_id),
-            Match.status.in_(MatchStatus.finished_values()),
-            Match.is_bye.isnot(True),
-            Match.is_trio.isnot(True),
-            Match.ended_at >= since,
-        )
-        .scalar()
-        or 0
-    )
-    casual = (
-        db.session.query(db.func.count(IndividualMatch.id))
-        .filter(
-            or_(
-                IndividualMatch.player1_id == user_id,
-                IndividualMatch.player2_id == user_id,
-            ),
-            IndividualMatch.status.in_(
-                [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
-            ),
-            IndividualMatch.ended_at >= since,
-            IndividualMatch.non_contestate_da(user_id),
-        )
-        .scalar()
-        or 0
-    )
+    partite = esiti_di(user_id, dal=since).giocate
     garas = (
         db.session.query(db.func.count(GaraClassification.id))
         .filter(
@@ -1053,7 +949,7 @@ def activities_since(user_id: int, since: datetime) -> int:
         .scalar()
         or 0
     )
-    return tournament + casual + garas + drills
+    return partite + garas + drills
 
 
 def _classify(
@@ -1180,8 +1076,7 @@ class ActivityFeedbackService:
         director_last = _director_last_event(user_id) if director_garas else None
 
         pool = (
-            _tournament_match_activities(user_id)
-            + _individual_match_activities(user_id)
+            _match_activities(user_id)
             + _gara_activities(user_id)
             + _drill_activities(user_id)
         )
@@ -1244,10 +1139,7 @@ class ActivityFeedbackService:
         # nell'onboarding e' l'unico ancoraggio geografico che il profilo ha.
         home_city = getattr(user, "home_city", None) if user else None
 
-        played = bool(
-            _tournament_match_activities(user_id)
-            or _individual_match_activities(user_id)
-        )
+        played = bool(esiti_di(user_id).giocate)
         drilled = (
             db.session.query(ChallengeAttempt.id)
             .filter(

@@ -6,23 +6,75 @@ Sprint 13: IndividualMatchService decomposition
 
 from __future__ import annotations
 
-from typing import List, Optional, Dict, Any
+from collections import Counter
+from itertools import takewhile
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Hashable,
+    Iterable,
+    List,
+    Optional,
+    Sequence,
+    Tuple,
+)
 
-from sqlalchemy import func, case
 from ..base import db
 from .models import (
     MatchProposal,
     IndividualMatch,
     ProposalStatus,
 )
+from ..certificazione import Vista
 from ..location.models import BilliardHall, UserLocationAvailability
+from ..partite.conteggio import statistiche
+from ..partite.lettura import avversari_di, sfide_di
+from ..partite.voce import MatchEntry
 from ..status_enum import Discipline, MatchStatus
 from ..user.models import User
 
-#: Dall'esito di una partita alla voce del conteggio. Esiste per non
-#: riscrivere `if vinto / elif pari / else` in ogni riepilogo: gli esiti sono
-#: tre, e li nomina `IndividualMatch.outcome_for`.
-_VOCE_ESITO = {"won": "wins", "lost": "losses", "tie": "ties"}
+#: Quante sfide mostra «Andamento recente».
+_ULTIME = 10
+
+
+def _gruppi(
+    voci: Sequence[MatchEntry], chiave: Callable[[MatchEntry], Hashable]
+) -> Dict[Any, List[MatchEntry]]:
+    """Le voci divise per ``chiave``, nell'ordine in cui le chiavi compaiono."""
+    gruppi: Dict[Any, List[MatchEntry]] = {}
+    for voce in voci:
+        gruppi.setdefault(chiave(voce), []).append(voce)
+    return gruppi
+
+
+def _riga(voci: Sequence[MatchEntry]) -> Dict[str, Any]:
+    """I conti di un gruppo, per una riga dei riquadri."""
+    conti = statistiche(voci)
+    return {
+        "total_matches": conti.total_matches,
+        "wins": conti.won_matches,
+        "losses": conti.lost_matches,
+        "ties": conti.tied_matches,
+        "win_percentage": conti.win_percentage,
+    }
+
+
+def _dalla_piu_giocata(righe: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    return sorted(righe, key=lambda riga: riga["total_matches"], reverse=True)
+
+
+def _striscia_attuale(voci: Sequence[MatchEntry]) -> Tuple[int, Optional[str]]:
+    """Quante vittorie, o sconfitte, di fila dall'ultima sfida.
+
+    Un pareggio non è né l'una né l'altra: interrompe la striscia. ``voci`` va
+    dalla più recente.
+    """
+    esito = voci[0].outcome if voci else "tie"
+    if esito == "tie":
+        return 0, None
+    lunghezza = len(list(takewhile(lambda v: v.outcome == esito, voci)))
+    return lunghezza, "win" if esito == "won" else "loss"
 
 
 class IndividualMatchStatisticsService:
@@ -68,165 +120,52 @@ class IndividualMatchStatisticsService:
 
     @staticmethod
     def get_user_statistics(user_id: int) -> Dict[str, Any]:
-        """Get individual match statistics for a user."""
-        # Conta i match conclusi: COMPLETED (forfait/legacy) E VALIDATED
-        # (conferma bilaterale, il flusso normale). Contare solo COMPLETED
-        # escludeva la maggioranza dei match finiti dalle statistiche.
-        matches = IndividualMatchStatisticsService.get_user_matches(
-            user_id, [MatchStatus.CLOSED_UNILATERALLY, MatchStatus.CONFIRMED_BY_BOTH]
+        """Le statistiche delle sfide confermate di un giocatore.
+
+        Si calcolano sulle voci del lettore unico (ADR-096), quindi i
+        triangoli sono triangoli anche nelle partite a set.
+        """
+        voci = sfide_di(user_id)  # dall'ultima finita
+        conti = statistiche(voci)
+        ultime = [voce.outcome for voce in reversed(voci[:_ULTIME])]
+        giocati = conti.total_racks_won + conti.total_racks_lost
+        per_disciplina = _gruppi(
+            voci, lambda v: v.discipline or Discipline.EIGHT_BALL.value
         )
-
-        # Gli esiti li dice la partita (`outcome_for`), e sono tre: il
-        # pareggio esiste — su «esattamente N» triangoli si finisce pari — e
-        # dedurre le sconfitte per differenza lo contava fra quelle.
-        esiti = [m.outcome_for(user_id) for m in matches]
-        total_matches = len(matches)
-        won_matches = esiti.count("won")
-        lost_matches = esiti.count("lost")
-        tied_matches = esiti.count("tie")
-
-        total_racks_won = sum(m.get_user_score(user_id) for m in matches)
-        total_racks_played = sum(m.player1_score + m.player2_score for m in matches)
-
-        locations_played = {}
-        for match in matches:
-            # Use location_display property to prefer FK over legacy string
-            loc = match.location_display
-            if not loc:
-                continue  # Skip matches without location
-            if loc not in locations_played:
-                locations_played[loc] = {"matches": 0, "wins": 0}
-            locations_played[loc]["matches"] += 1
-            if match.winner_id == user_id:
-                locations_played[loc]["wins"] += 1
-
-        # Breakdown per disciplina (pannello "Performance per Disciplina")
-        by_discipline_map: Dict[str, Dict[str, Any]] = {}
-        for m in matches:
-            disc = m.discipline or Discipline.EIGHT_BALL.value
-            entry = by_discipline_map.setdefault(
-                disc,
-                {
-                    "discipline": disc,
-                    "total_matches": 0,
-                    "wins": 0,
-                    "losses": 0,
-                    "ties": 0,
-                },
-            )
-            entry["total_matches"] += 1
-            entry[_VOCE_ESITO[m.outcome_for(user_id)]] += 1
-        for entry in by_discipline_map.values():
-            entry["win_percentage"] = (
-                entry["wins"] / entry["total_matches"] * 100
-                if entry["total_matches"]
-                else 0
-            )
-        by_discipline = sorted(
-            by_discipline_map.values(),
-            key=lambda e: e["total_matches"],
-            reverse=True,
+        per_avversario = _gruppi(
+            [v for v in voci if v.opponents], lambda v: v.opponent_ids
         )
-
-        # Record testa a testa per avversario (pannello "Head-to-Head")
-        h2h_map: Dict[int, Dict[str, Any]] = {}
-        for m in matches:
-            opp_id = m.player2_id if m.player1_id == user_id else m.player1_id
-            entry = h2h_map.get(opp_id)
-            if entry is None:
-                opp = db.session.get(User, opp_id)
-                entry = h2h_map[opp_id] = {
-                    "opponent_username": opp.username if opp else "?",
-                    "total_matches": 0,
-                    "wins": 0,
-                    "losses": 0,
-                    "ties": 0,
-                }
-            entry["total_matches"] += 1
-            entry[_VOCE_ESITO[m.outcome_for(user_id)]] += 1
-        head_to_head = sorted(
-            h2h_map.values(), key=lambda e: e["total_matches"], reverse=True
-        )
-
-        # Trend recente: matches è ordinato DESC (più recente prima).
-        # recent_matches in ordine cronologico ASC, così [-10:] nel template
-        # sono i 10 più recenti.
-        chrono = list(reversed(matches))
-        recent_matches = [
-            {"won": m.outcome_for(user_id) == "won", "outcome": m.outcome_for(user_id)}
-            for m in chrono
-        ]
-        last10 = recent_matches[-10:]
-        recent_wins = sum(1 for r in last10 if r["outcome"] == "won")
-        recent_losses = sum(1 for r in last10 if r["outcome"] == "lost")
-        recent_ties = sum(1 for r in last10 if r["outcome"] == "tie")
-
-        # Striscia attuale (dai match più recenti). Un pareggio non è né una
-        # vittoria né una sconfitta: interrompe la striscia, non la prosegue.
-        current_streak = 0
-        current_streak_type = None
-        for m in matches:  # DESC
-            esito = m.outcome_for(user_id)
-            if esito == "tie":
-                break
-            t = "win" if esito == "won" else "loss"
-            if current_streak_type is None:
-                current_streak_type, current_streak = t, 1
-            elif t == current_streak_type:
-                current_streak += 1
-            else:
-                break
-
-        # Attività mensile (pannello "Attività Mensile")
-        monthly_map: Dict[str, Dict[str, Any]] = {}
-        for m in chrono:  # ASC
-            dt = m.scheduled_at or m.created_at
-            if not dt:
-                continue
-            key = dt.strftime("%Y-%m")
-            entry = monthly_map.get(key)
-            if entry is None:
-                entry = monthly_map[key] = {
-                    "month_name": dt.strftime("%b %Y"),
-                    "total_matches": 0,
-                    "wins": 0,
-                }
-            entry["total_matches"] += 1
-            if m.winner_id == user_id:
-                entry["wins"] += 1
-        for entry in monthly_map.values():
-            entry["win_percentage"] = (
-                entry["wins"] / entry["total_matches"] * 100
-                if entry["total_matches"]
-                else 0
-            )
-        monthly_activity = list(monthly_map.values())
+        per_mese = _gruppi(voci[::-1], lambda v: v.ended_at.strftime("%b %Y"))
+        striscia, tipo = _striscia_attuale(voci)
 
         return {
-            "total_matches": total_matches,
-            "won_matches": won_matches,
-            "lost_matches": lost_matches,
-            "tied_matches": tied_matches,
-            "win_percentage": (
-                (won_matches / total_matches * 100) if total_matches > 0 else 0
-            ),
-            "total_racks_won": total_racks_won,
-            "total_racks_played": total_racks_played,
+            "total_matches": conti.total_matches,
+            "won_matches": conti.won_matches,
+            "lost_matches": conti.lost_matches,
+            "tied_matches": conti.tied_matches,
+            "win_percentage": conti.win_percentage,
+            "total_racks_won": conti.total_racks_won,
             "rack_win_percentage": (
-                (total_racks_won / total_racks_played * 100)
-                if total_racks_played > 0
-                else 0
+                conti.total_racks_won / giocati * 100 if giocati else 0
             ),
-            "locations_played": locations_played,
-            "by_discipline": by_discipline,
-            "head_to_head": head_to_head,
-            "recent_matches": recent_matches,
-            "recent_wins": recent_wins,
-            "recent_losses": recent_losses,
-            "recent_ties": recent_ties,
-            "current_streak": current_streak,
-            "current_streak_type": current_streak_type,
-            "monthly_activity": monthly_activity,
+            "by_discipline": _dalla_piu_giocata(
+                {"discipline": disciplina, **_riga(gruppo)}
+                for disciplina, gruppo in per_disciplina.items()
+            ),
+            "head_to_head": _dalla_piu_giocata(
+                {"opponent_username": gruppo[0].opponents[0], **_riga(gruppo)}
+                for gruppo in per_avversario.values()
+            ),
+            "recent_matches": ultime,
+            "recent_wins": ultime.count("won"),
+            "recent_losses": ultime.count("lost"),
+            "recent_ties": ultime.count("tie"),
+            "current_streak": striscia,
+            "current_streak_type": tipo,
+            "monthly_activity": [
+                {"month_name": mese, **_riga(gruppo)}
+                for mese, gruppo in per_mese.items()
+            ],
         }
 
     @staticmethod
@@ -379,133 +318,24 @@ class IndividualMatchStatisticsService:
 
     @staticmethod
     def get_frequent_opponents(user_id: int, limit: int = 5) -> List[User]:
-        """Get users this player has played most individual matches against.
+        """Gli avversari con cui si gioca più spesso una sfida.
 
-        Returns users ordered by number of completed matches (most frequent first).
-        Useful for suggesting opponents when creating new match proposals.
-
-        Args:
-            user_id: The user to find opponents for
-            limit: Maximum number of opponents to return (default 5)
-
-        Returns:
-            List of User objects, ordered by match frequency (descending)
+        Sono suggerimenti, non un conto di prestazioni: valgono anche le sfide
+        in attesa di una firma, come quelle contro un non registrato.
         """
-        # Build a CASE expression to get the opponent's ID regardless of player position
-        opponent_id_expr = case(
-            (IndividualMatch.player1_id == user_id, IndividualMatch.player2_id),
-            else_=IndividualMatch.player1_id,
+        volte = Counter(
+            avversario
+            for voce in sfide_di(user_id, vista=Vista.TUTTE)
+            for avversario in voce.opponent_ids
         )
-
-        # Query to count matches per opponent
-        opponent_counts = (
-            db.session.query(
-                opponent_id_expr.label("opponent_id"),
-                func.count().label("match_count"),
+        ordinati = [avversario for avversario, _volte in volte.most_common(limit)]
+        attivi = {
+            user.id: user
+            for user in User.query.filter(
+                User.id.in_(ordinati), User.deleted_at.is_(None)
             )
-            .filter(
-                db.or_(
-                    IndividualMatch.player1_id == user_id,
-                    IndividualMatch.player2_id == user_id,
-                ),
-                IndividualMatch.status.in_(MatchStatus.finished_values()),
-            )
-            .group_by(opponent_id_expr)
-            .order_by(func.count().desc())
-            .limit(limit)
-            .all()
-        )
-
-        if not opponent_counts:
-            return []
-
-        # Get the opponent IDs in order
-        opponent_ids = [oc.opponent_id for oc in opponent_counts]
-
-        # Fetch users and maintain the order
-        users_by_id = {
-            u.id: u
-            for u in User.query.filter(
-                User.id.in_(opponent_ids), User.deleted_at.is_(None)
-            ).all()
         }
-
-        # Return in frequency order
-        return [users_by_id[oid] for oid in opponent_ids if oid in users_by_id]
-
-    @staticmethod
-    def _get_all_opponent_ids(user_id: int) -> set[int]:
-        """Get IDs of all players user has played against.
-
-        Includes opponents from:
-        - Individual matches (completed/validated)
-        - Tournament/gara matches (completed/validated)
-
-        Args:
-            user_id: The user to find opponents for
-
-        Returns:
-            Set of opponent user IDs
-        """
-        from ..match.models import Match
-
-        opponent_ids_set: set[int] = set()
-
-        # 1. Individual matches - opponent ID expression
-        individual_opponent_expr = case(
-            (IndividualMatch.player1_id == user_id, IndividualMatch.player2_id),
-            else_=IndividualMatch.player1_id,
-        )
-
-        individual_opponents = (
-            db.session.query(individual_opponent_expr.label("opponent_id"))
-            .filter(
-                db.or_(
-                    IndividualMatch.player1_id == user_id,
-                    IndividualMatch.player2_id == user_id,
-                ),
-                IndividualMatch.status.in_(
-                    [
-                        MatchStatus.CLOSED_UNILATERALLY.value,
-                        MatchStatus.CONFIRMED_BY_BOTH.value,
-                    ]
-                ),
-            )
-            .distinct()
-            .all()
-        )
-        opponent_ids_set.update(
-            oc.opponent_id for oc in individual_opponents if oc.opponent_id
-        )
-
-        # 2. Tournament/gara matches - opponent ID expression
-        tournament_opponent_expr = case(
-            (Match.player1_id == user_id, Match.player2_id),
-            else_=Match.player1_id,
-        )
-
-        tournament_opponents = (
-            db.session.query(tournament_opponent_expr.label("opponent_id"))
-            .filter(
-                db.or_(
-                    Match.player1_id == user_id,
-                    Match.player2_id == user_id,
-                ),
-                Match.status.in_(
-                    [
-                        MatchStatus.CLOSED_UNILATERALLY.value,
-                        MatchStatus.CONFIRMED_BY_BOTH.value,
-                    ]
-                ),
-            )
-            .distinct()
-            .all()
-        )
-        opponent_ids_set.update(
-            oc.opponent_id for oc in tournament_opponents if oc.opponent_id
-        )
-
-        return opponent_ids_set
+        return [attivi[id_] for id_ in ordinati if id_ in attivi]
 
     @staticmethod
     def get_eligible_opponents(user_id: int) -> List[User]:
@@ -528,7 +358,7 @@ class IndividualMatchStatisticsService:
             List of User objects who have unlocked individual matches,
             ordered alphabetically by username
         """
-        opponent_ids = IndividualMatchStatisticsService._get_all_opponent_ids(user_id)
+        opponent_ids = avversari_di(user_id)
 
         if not opponent_ids:
             return []

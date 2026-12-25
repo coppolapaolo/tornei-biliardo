@@ -30,6 +30,7 @@ from models.partite.lettura import (
     esiti_delle_sfide_di,
     esiti_di,
     partite_di,
+    ultime_partite_di,
 )
 from models.player.history_service import PlayerHistoryService
 from models.status_enum import Discipline, MatchStatus
@@ -484,3 +485,115 @@ def test_la_sala_conta_solo_le_sfide_confermate(db_session):
 
     assert conti[sala.id]["total_matches_played"] == 2
     assert conti[altra.id]["total_matches_played"] == 1
+
+
+def test_la_home_conta_ogni_partita_anche_a_tre(scenario):
+    from models.dashboard.activity_feedback import _match_activities, activities_since
+
+    _client, io_, _altri = scenario
+    tessere = _match_activities(io_.id)
+
+    assert len(tessere) == 8
+    esiti = [t.outcome for t in tessere]
+    assert (esiti.count("win"), esiti.count("loss"), esiti.count("draw")) == (4, 2, 2)
+    # Nella partita a tre non c'è un avversario solo: si scrivono i suoi
+    # triangoli, che sono uno.
+    assert [t.text for t in tessere if "–" not in t.text] == ["1"]
+    assert activities_since(io_.id, utc_now() - timedelta(days=1)) == 8
+    assert activities_since(io_.id, utc_now() + timedelta(days=1)) == 0
+
+
+def test_chi_ha_giocato_solo_a_tre_non_e_appena_iscritto(scenario):
+    from models.dashboard.activity_feedback import has_any_activity
+
+    _client, _io, (anna, bruno, _carla) = scenario
+    terzo = _utente("terzo")
+    db.session.commit()
+    assert not has_any_activity(terzo.id)
+
+    _trio_perso_dal_terzo(Gara.query.filter_by(name="Tappa").one(), anna, bruno, terzo)
+    db.session.commit()
+
+    assert has_any_activity(terzo.id)
+
+
+def test_le_ultime_partite_sono_le_prime_dello_storico_per_ora_di_fine(scenario):
+    _client, io_, _altri = scenario
+    tutte = sorted(partite_di(io_.id), key=lambda v: v.ended_at, reverse=True)
+
+    ultime = ultime_partite_di(io_.id, 3)
+
+    assert [v.ended_at for v in ultime] == [v.ended_at for v in tutte[:3]]
+    assert len(ultime_partite_di(io_.id, 50)) == 8
+
+
+def test_le_ultime_partite_non_costano_di_piu_a_chi_ha_giocato_molto(scenario):
+    _client, io_, (anna, *_resto) = scenario
+
+    def _query():
+        db.session.expire_all()
+        utente = io_.id
+        quante = []
+        evento = (db.engine, "before_cursor_execute", lambda *a: quante.append(1))
+        event.listen(*evento)
+        try:
+            ultime_partite_di(utente, 5)
+        finally:
+            event.remove(*evento)
+        return len(quante)
+
+    prima = _query()
+    for _ in range(12):
+        _sfida(io_, anna, (5, 2), io_)
+    db.session.commit()
+
+    assert _query() <= prima
+
+
+def test_le_statistiche_delle_sfide_contano_triangoli_e_non_set(db_session):
+    from models.individual_match.statistics_service import (
+        IndividualMatchStatisticsService as Servizio,
+    )
+
+    uno, due = _utente("uno"), _utente("due")
+    inizio = utc_now() - timedelta(hours=5)
+    sfide = [
+        _sfida(uno, due, (3, 3), None),
+        _sfida(uno, due, (5, 1), uno),
+        _sfida(uno, due, (1, 0), uno, is_multi_set=True, match_distance=1),
+    ]
+    for ora, sfida in enumerate(sfide):
+        sfida.ended_at = inizio + timedelta(hours=ora)
+    db_session.add(
+        IndividualSet(
+            match_id=sfide[-1].id,
+            set_number=1,
+            distance=5,
+            player1_racks=5,
+            player2_racks=4,
+        )
+    )
+    db_session.commit()
+
+    stats = Servizio.get_user_statistics(uno.id)
+
+    assert (stats["won_matches"], stats["tied_matches"]) == (2, 1)
+    assert stats["total_racks_won"] == 13
+    assert stats["rack_win_percentage"] == pytest.approx(13 / 21 * 100)
+    assert stats["recent_matches"] == ["tie", "won", "won"]
+    assert (stats["current_streak"], stats["current_streak_type"]) == (2, "win")
+    assert Servizio.get_frequent_opponents(uno.id) == [due]
+
+
+def test_l_avversario_non_registrato_resta_fra_i_suggeriti(db_session):
+    """La sfida registrata da uno solo è in attesa, ma si rigioca con lui."""
+    from models.individual_match.statistics_service import (
+        IndividualMatchStatisticsService as Servizio,
+    )
+
+    uno, ospite = _utente("uno"), _utente("ospite")
+    _sfida(uno, ospite, (5, 1), uno, CHIUSA, recorded_by_id=uno.id)
+    db_session.commit()
+
+    assert Servizio.get_user_statistics(uno.id)["total_matches"] == 0
+    assert Servizio.get_frequent_opponents(uno.id) == [ospite]

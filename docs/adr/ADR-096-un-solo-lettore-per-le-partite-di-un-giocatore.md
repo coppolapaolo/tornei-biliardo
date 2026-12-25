@@ -43,10 +43,11 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
    e archivio dei dati personali. Dal 2026-12-25 anche badge, missioni
    ricalcolate e sblocchi, con la regola scritta in SPECIFICHE.md («Quali
    partite contano per badge, missioni e sblocchi»), e la scheda e l'elenco
-   utenti dell'admin.
+   utenti dell'admin, la home e le statistiche delle sfide.
 6. **Quando serve solo il numero, conta il database.** `esiti_di` dà vinte,
    perse e pari con le stesse condizioni di `partite_di`, senza caricare le
    partite: gli sblocchi si valutano per molti giocatori nella stessa pagina.
+   Quando servono solo le ultime, `ultime_partite_di` le taglia nel database.
 
 ## Alternative Considerate
 
@@ -91,8 +92,8 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
 
 ### Rischi
 
-- La home e la pagina delle statistiche delle sfide leggono ancora per conto
-  loro.
+- I KPI di comunità (`models/kpi/`) hanno ancora la loro regola: restano fuori
+  finché non si rifanno insieme alla gamification.
 - Gli sblocchi si valutano al momento: con la regola unica chi superava una
   soglia grazie alla X può perdere una funzione. Accettato il 2026-12-25 senza
   misurarlo sui dati di produzione: nessun dato si perde e l'accesso torna
