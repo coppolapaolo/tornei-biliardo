@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional, Set
 
-from sqlalchemy import and_, func, or_
+from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import joinedload, selectinload
 
 from models.base import db, utc_now
@@ -28,10 +28,12 @@ from models.certificazione import (
     Vista,
     partite_della_vista,
     sfide_della_vista,
+    vincitore_dichiarato,
 )
 from models.competition.models import Gara
 from models.individual_match.match_models import IndividualMatch
 from models.match.models import Match, TrioMatch
+from models.partite.conteggio import Esiti
 from models.partite.filtri import HistoryFilters
 from models.partite.voce import MatchEntry, voce_da_match, voce_da_sfida
 
@@ -56,6 +58,22 @@ def partite_di(
     return sorted(
         voci, key=lambda v: (v.played_on is not None, v.played_on), reverse=True
     )
+
+
+def esiti_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Esiti:
+    """Quante partite ha vinto, perso e pareggiato ``user_id``.
+
+    Le stesse partite di `partite_di`, contate dal database: serve dove il
+    conto si chiede per molti giocatori uno dopo l'altro, come gli sblocchi.
+    """
+    return _conta_esiti(
+        _partite_di_gara(user_id, vista), Match.winner_id, user_id
+    ) + esiti_delle_sfide_di(user_id, vista)
+
+
+def esiti_delle_sfide_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Esiti:
+    """Come `esiti_di`, per le sole sfide individuali."""
+    return _conta_esiti(_sfide(user_id, vista), vincitore_dichiarato(), user_id)
 
 
 def avversari_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Set[int]:
@@ -127,6 +145,15 @@ def _partite_di_gara(user_id: int, vista: Vista) -> Any:
 def _sfide(user_id: int, vista: Vista) -> Any:
     # Con la persona: nella partita di altri due il livello è suo (ADR-084).
     return righe_di_sfida(user_id).filter(sfide_della_vista(vista, user_id=user_id))
+
+
+def _conta_esiti(query: Any, vincitore: Any, user_id: int) -> Esiti:
+    vinte, pari, giocate = query.with_entities(
+        func.count(case((vincitore == user_id, 1))),
+        func.count(case((vincitore.is_(None), 1))),
+        func.count(),
+    ).one()
+    return Esiti(vinte=vinte, perse=giocate - vinte - pari, pari=pari)
 
 
 def _voci_di_gara(

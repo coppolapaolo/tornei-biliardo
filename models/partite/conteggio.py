@@ -13,6 +13,28 @@ from models.certificazione import Vista
 from models.partite.voce import MatchEntry
 
 
+@dataclass(frozen=True)
+class Esiti:
+    """Quante partite vinte, perse e pari: il conto senza le partite."""
+
+    vinte: int = 0
+    perse: int = 0
+    pari: int = 0
+
+    @property
+    def giocate(self) -> int:
+        return self.vinte + self.perse + self.pari
+
+    @property
+    def percentuale_vittorie(self) -> float:
+        return round(self.vinte / self.giocate * 100, 1) if self.giocate else 0.0
+
+    def __add__(self, altri: "Esiti") -> "Esiti":
+        return Esiti(
+            self.vinte + altri.vinte, self.perse + altri.perse, self.pari + altri.pari
+        )
+
+
 @dataclass
 class MatchStats:
     """Aggregated statistics for filtered match history."""
@@ -69,3 +91,12 @@ def statistiche_per_vista(voci: Sequence[MatchEntry]) -> Dict[Vista, MatchStats]
         vista: statistiche([v for v in voci if vista.comprende(v.livello)])
         for vista in Vista
     }
+
+
+def serie_di_vittorie(voci: Sequence[MatchEntry]) -> int:
+    """La serie più lunga di vittorie di fila. Un pareggio la interrompe."""
+    lunga = corrente = 0
+    for voce in sorted(voci, key=lambda v: (v.ended_at, v.source, v.match_id)):
+        corrente = corrente + 1 if voce.outcome == "won" else 0
+        lunga = max(lunga, corrente)
+    return lunga

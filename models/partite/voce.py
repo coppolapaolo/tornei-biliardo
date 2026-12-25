@@ -46,6 +46,9 @@ class MatchEntry:
     match_id: int
     context: str  # 'campionato' | 'gara' | 'individuale'
     played_on: Optional[date]
+    #: Quando è finita; se non è scritto, la data più vicina che la riga ha.
+    #: `played_on` è il giorno da mostrare, questo serve a mettere in ordine.
+    ended_at: datetime
     opponents: List[str]
     my_score: Optional[int]
     opponent_score: Optional[int]
@@ -141,6 +144,7 @@ def voce_da_match(
         context=context,
         played_on=(gara.date if gara and gara.date else None)
         or (match.created_at.date() if match.created_at else None),
+        ended_at=match.ended_at or match.created_at,
         opponents=[g.username for g in avversari],
         opponent_ids=tuple(g.id for g in avversari),
         my_score=mio,
@@ -178,6 +182,7 @@ def voce_da_sfida(sfida: "IndividualMatch", user_id: int) -> MatchEntry:
         match_id=sfida.id,
         context="individuale",
         played_on=quando.date() if quando else None,
+        ended_at=quando,
         opponents=[avversario.username] if avversario else [],
         opponent_ids=(avversario.id,) if avversario else (),
         my_score=mio,

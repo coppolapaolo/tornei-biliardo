@@ -150,7 +150,9 @@ blocks:
       - title: "Choose your opponent"
         text: >-
           Search for the player by name. You can also leave the proposal
-          **open**: more players will see it and whoever answers first takes it.
+          **open**: players who have already played a friendly match at that
+          venue, or said they are available there, get a notification, and
+          whoever answers first takes it.
         shot: proposta-nuova
       - title: "Say where and when"
         text: >-

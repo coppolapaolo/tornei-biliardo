@@ -4,6 +4,7 @@
 - **Data**: 2026-06-06
 - **Decisore**: Paolo Coppola
 - **Segue**: ADR-032 (consolidamento superficie disponibilità)
+- **Emendato**: 2026-12-25 (destinatari delle proposte aperte, in fondo)
 
 ## Contesto
 
@@ -51,7 +52,8 @@ ambigue (match per stringa vs match per FK).
 
 4. **Notifiche proposte aperte**: per sala → giocatori disponibili in sala;
    per località a testo libero (le proposte mantengono il campo `location`) →
-   giocatori che hanno **giocato** in quella località. La logica
+   giocatori che hanno **giocato** in quella località _(superato
+   dall'emendamento del 2026-12-25: gli uni e gli altri)_. La logica
    played-at-location è estratta in
    `AvailabilityService.get_players_who_played_at_location`, riusata anche da
    `notify_players_of_availability` (che resta, è `PlayerAvailability`-free).
@@ -91,3 +93,26 @@ ambigue (match per stringa vs match per FK).
 - Test: `tests/new/integration/test_individual_match_availability_routes.py`
   (riscritti su sala), `test_gare_usecase_7_player_availability.py` (già su
   sala — rimosso solo l'import inutilizzato).
+
+## Emendamento 2026-12-25 — destinatari delle proposte aperte
+
+Il punto 4 divideva i destinatari secondo il tipo di luogo: nella sala
+registrata chi vi è disponibile, nel luogo a testo libero chi vi ha giocato.
+SPECIFICHE.md, «Proposta aperta di match individuale», chiede **entrambi** i
+gruppi, e la stessa pagina delle proposte (punto 3) li unisce già: chi aveva
+giocato in una sala registrata vedeva la proposta ma non riceveva l'avviso.
+
+Decisione di PaCo: vale la specifica. I destinatari li dà
+`AvailabilityService.get_open_proposal_recipients`:
+
+- chi vi ha **giocato** una sfida individuale, riconosciuta dalla sala o, per
+  quelle più vecchie della chiave esterna, dal nome;
+- chi vi si è reso **disponibile**, se la sala è registrata;
+- ciascuno riceve un avviso solo, e il proponente nessuno.
+
+«Giocato» vuol dire sfida **finita**: quelle annullate o ancora in programma
+non contano. Le partite di gara restano fuori, come nella pagina delle
+proposte. Contarle avviserebbe di ogni sfida aperta tutti gli iscritti a una
+gara passata da quella sala.
+
+Test: `tests/new/unit/test_destinatari_proposta_aperta.py`.
