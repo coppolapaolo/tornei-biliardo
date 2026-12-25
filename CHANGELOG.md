@@ -62,6 +62,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **L'admin vede tutte le partite di un giocatore, e le sale contano solo
+  quelle giocate.** La scheda e l'elenco utenti contavano la X e saltavano le
+  sfide; la scheda scriveva «Sconfitta» su una partita finita pari. Ora danno
+  gli stessi numeri dello storico. Il conto delle partite di una sala
+  comprendeva le sfide annullate o mai giocate, e non trovava quelle legate
+  alla sala con un altro nome.
 - **Badge, obiettivi e funzioni da sbloccare contano le partite dello
   storico.** Ognuno le contava a modo suo: per sbloccare una funzione valeva
   la X ma non una partita confermata dai due giocatori, e la serie di vittorie

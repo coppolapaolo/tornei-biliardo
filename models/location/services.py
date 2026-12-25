@@ -291,154 +291,49 @@ class LocationService:
         return available_players
 
     @staticmethod
-    def _batch_location_statistics(halls: List[BilliardHall]) -> Dict[int, Dict]:
-        """Statistiche per un set di sale in 2 query (evita N+1).
+    def get_location_statistics(halls: List[BilliardHall]) -> Dict[int, Dict[str, Any]]:
+        """Giocatori disponibili e sfide giocate di ogni sala, per id.
 
-        Restituisce {hall_id -> stats dict} con la stessa forma di
-        get_location_statistics, ma calcolata in blocco invece di una
-        coppia di count per sala.
+        Due query per tutte le sale. Contano le sole sfide confermate
+        (ADR-083); quelle senza il collegamento alla sala, che sono le più
+        vecchie, si riconoscono dal nome.
         """
-        from ..individual_match.models import IndividualMatch
         from sqlalchemy import func
 
-        if not halls:
-            return {}
+        from ..certificazione import VISTA_PREDEFINITA, sfide_della_vista
+        from ..individual_match.models import IndividualMatch
 
-        hall_ids = [h.id for h in halls]
-        hall_names = [h.name for h in halls]
-        active_counts = dict(
+        attivi: Dict[int, int] = dict(
             db.session.query(UserLocationAvailability.billiard_hall_id, func.count())
-            .filter(
-                UserLocationAvailability.billiard_hall_id.in_(hall_ids),
-                UserLocationAvailability.is_available.is_(True),
-            )
+            .filter(UserLocationAvailability.is_available.is_(True))
             .group_by(UserLocationAvailability.billiard_hall_id)
             .all()
         )
-        match_counts = dict(
-            db.session.query(IndividualMatch.location, func.count())
-            .filter(IndividualMatch.location.in_(hall_names))
-            .group_by(IndividualMatch.location)
-            .all()
+        per_id: Dict[int, int] = {}
+        per_nome: Dict[str, int] = {}
+        sfide = (
+            db.session.query(
+                IndividualMatch.billiard_hall_id,
+                IndividualMatch.location,
+                func.count(),
+            )
+            .filter(sfide_della_vista(VISTA_PREDEFINITA))
+            .group_by(IndividualMatch.billiard_hall_id, IndividualMatch.location)
         )
+        for hall_id, nome, quante in sfide:
+            if hall_id is not None:
+                per_id[hall_id] = per_id.get(hall_id, 0) + quante
+            elif nome:
+                per_nome[nome] = per_nome.get(nome, 0) + quante
+
         return {
-            h.id: {
-                "billiard_hall": h,
-                "active_users_count": active_counts.get(h.id, 0),
-                "total_matches_played": match_counts.get(h.name, 0),
-                "table_types": h.get_table_types(),
-                "amenities": h.get_amenities(),
+            hall.id: {
+                "active_users_count": attivi.get(hall.id, 0),
+                "total_matches_played": per_id.get(hall.id, 0)
+                + per_nome.get(hall.name, 0),
             }
-            for h in halls
+            for hall in halls
         }
-
-    @staticmethod
-    def get_location_statistics(billiard_hall_id: int) -> Dict[str, Any]:
-        """Get statistics for a billiard hall."""
-
-        hall = db.session.get(BilliardHall, billiard_hall_id)
-        if hall is None:
-            raise ValueError("Sala biliardo non trovata")
-
-        # Count active users
-        active_users_count = UserLocationAvailability.query.filter_by(
-            billiard_hall_id=billiard_hall_id, is_available=True
-        ).count()
-
-        # Count total matches played (from individual matches)
-        from ..individual_match.models import IndividualMatch
-
-        total_matches = IndividualMatch.query.filter_by(location=hall.name).count()
-
-        return {
-            "billiard_hall": hall,
-            "active_users_count": active_users_count,
-            "total_matches_played": total_matches,
-            "table_types": hall.get_table_types(),
-            "amenities": hall.get_amenities(),
-        }
-
-    @staticmethod
-    def suggest_locations_for_match(
-        user_id: int,
-        opponent_id: Optional[int] = None,
-        preferred_city: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
-        """Suggest billiard halls for a match between users."""
-
-        suggestions = []
-
-        # Get user's available locations
-        user_locations = LocationService.get_user_locations(user_id)
-        user_hall_ids = {loc["billiard_hall"].id for loc in user_locations}
-
-        # Get opponent's available locations if specified
-        opponent_hall_ids = set()
-        if opponent_id:
-            opponent_locations = LocationService.get_user_locations(opponent_id)
-            opponent_hall_ids = {loc["billiard_hall"].id for loc in opponent_locations}
-
-        # Find common locations
-        common_hall_ids = (
-            user_hall_ids.intersection(opponent_hall_ids)
-            if opponent_id
-            else user_hall_ids
-        )
-
-        # Statistiche di tutte le sale in 2 query (era get_location_statistics
-        # per sala dentro il loop → N+1).
-        stats_by_hall = LocationService._batch_location_statistics(
-            [loc["billiard_hall"] for loc in user_locations]
-        )
-
-        for location_data in user_locations:
-            hall = location_data["billiard_hall"]
-
-            # Calculate suitability score
-            score = 0
-
-            # Bonus for common locations
-            if hall.id in common_hall_ids:
-                score += 10
-
-            # Bonus for preferred city
-            if (
-                preferred_city
-                and hall.city
-                and preferred_city.lower() in hall.city.lower()
-            ):
-                score += 5
-
-            # Bonus for user experience at location
-            user_availability = next(
-                (
-                    loc["availability"]
-                    for loc in user_locations
-                    if loc["billiard_hall"].id == hall.id
-                ),
-                {},
-            )
-            matches_played = user_availability.get("matches_played_here", 0)
-            score += min(matches_played, 5)  # Max 5 bonus points
-
-            # Bonus for verified halls
-            if hall.verified:
-                score += 2
-
-            suggestions.append(
-                {
-                    "billiard_hall": hall,
-                    "suitability_score": score,
-                    "is_common_location": hall.id in common_hall_ids,
-                    "user_matches_played": matches_played,
-                    "statistics": stats_by_hall.get(hall.id),
-                }
-            )
-
-        # Sort by suitability score
-        suggestions.sort(key=lambda x: x["suitability_score"], reverse=True)
-
-        return suggestions
 
     @staticmethod
     @transactional(domain="location")

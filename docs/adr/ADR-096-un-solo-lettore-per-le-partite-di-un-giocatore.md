@@ -36,12 +36,14 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
    stesse traduzioni, senza la selezione.
 4. **Il confine.** Di qui passa chi chiede le partite di **una persona**. I
    conti su molti giocatori insieme restano query aggregate, con le condizioni
-   di `certificazione.py`. ELO, TPA, runout e le operazioni sulla gara non
-   cambiano.
+   di `certificazione.py`, che accettano la **colonna** del giocatore al posto
+   del suo id: così l'elenco utenti dà gli stessi numeri della scheda. ELO,
+   TPA, runout e le operazioni sulla gara non cambiano.
 5. **Si comincia** da storico, profilo, conteggio nella pagina della gara, CSV
    e archivio dei dati personali. Dal 2026-12-25 anche badge, missioni
    ricalcolate e sblocchi, con la regola scritta in SPECIFICHE.md («Quali
-   partite contano per badge, missioni e sblocchi»).
+   partite contano per badge, missioni e sblocchi»), e la scheda e l'elenco
+   utenti dell'admin.
 6. **Quando serve solo il numero, conta il database.** `esiti_di` dà vinte,
    perse e pari con le stesse condizioni di `partite_di`, senza caricare le
    partite: gli sblocchi si valutano per molti giocatori nella stessa pagina.
@@ -89,11 +91,12 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
 
 ### Rischi
 
-- La home, l'elenco utenti dell'admin e i conti delle sale leggono ancora per
-  conto loro.
+- La home e la pagina delle statistiche delle sfide leggono ancora per conto
+  loro.
 - Gli sblocchi si valutano al momento: con la regola unica chi superava una
-  soglia grazie alla X può perdere una funzione. Prima di unire la modifica si
-  misura sui dati di produzione. I badge già presi restano.
+  soglia grazie alla X può perdere una funzione. Accettato il 2026-12-25 senza
+  misurarlo sui dati di produzione: nessun dato si perde e l'accesso torna
+  appena si raggiunge di nuovo la soglia. I badge già presi restano.
 
 ## Riferimenti
 

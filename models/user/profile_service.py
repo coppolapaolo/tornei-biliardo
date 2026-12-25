@@ -619,35 +619,18 @@ class UserProfileService:
     @staticmethod
     @read_only(domain="user")
     def get_user_detail_data(user_id: int) -> Dict[str, Any]:
-        """Get comprehensive user data for profile display and analytics.
-
-        Args:
-            user_id: ID of user to retrieve data for
-
-        Returns:
-            Dict[str, Any]: Dictionary containing user, inscriptions, matches,
-                and classifications
+        """L'utente e le sue iscrizioni, dal campionato più recente.
 
         Raises:
             ValueError: If user not found
-
-        Data Structure:
-            - user: User instance
-            - inscriptions: Tournament registrations ordered by date
-            - matches: User's matches ordered by recency
-            - classifications: Tournament rankings ordered by date
         """
         user = db.session.get(User, user_id)
         if not user:
             raise ValueError("User not found")
 
-        # Import models needed for complex queries
-        from models.competition.models import Gara, Inscription
-        from models.match.models import Match
-        from models.classification.models import Classification
         from models.campionato.models import Campionato
+        from models.competition.models import Gara, Inscription
 
-        # User's tournament inscriptions (chronologically ordered)
         inscriptions = (
             Inscription.query.filter_by(user_id=user_id)
             .join(Gara)
@@ -655,36 +638,7 @@ class UserProfileService:
             .order_by(Campionato.created_at.desc(), Gara.number.desc())
             .all()
         )
-
-        # User's completed matches (chronologically ordered)
-        matches = (
-            Match.query.filter(
-                db.or_(Match.player1_id == user_id, Match.player2_id == user_id)
-            )
-            .join(Gara)
-            .join(Campionato)
-            .order_by(
-                Campionato.created_at.desc(),
-                Gara.number.desc(),
-                Match.round_number.desc(),
-            )
-            .all()
-        )
-
-        # User's tournament classifications (chronologically ordered)
-        classifications = (
-            Classification.query.filter_by(user_id=user_id)
-            .join(Campionato)
-            .order_by(Campionato.created_at.desc())
-            .all()
-        )
-
-        return {
-            "user": user,
-            "inscriptions": inscriptions,
-            "matches": matches,
-            "classifications": classifications,
-        }
+        return {"user": user, "inscriptions": inscriptions}
 
     @staticmethod
     @transactional(domain="user")

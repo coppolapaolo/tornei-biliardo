@@ -16,7 +16,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 from sqlalchemy import or_, and_
 
-from models.base import db
 from models.match.models import Match as TournamentMatch, TrioMatch
 from models.user.models import User
 from models.competition.models import Gara, Inscription
@@ -57,30 +56,6 @@ def _user_is_match_participant(user_id: int):
             TournamentMatch.trio_match.has(TrioMatch.player3_id == user_id),
         ),
     )
-
-
-def _compute_user_stats(user_id: int) -> dict[str, Any]:
-    total_matches = (
-        db.session.query(TournamentMatch)
-        .filter(_user_is_match_participant(user_id))
-        .count()
-    )
-    won_matches = (
-        db.session.query(TournamentMatch)
-        .filter(
-            _user_is_match_participant(user_id),
-            TournamentMatch.winner_id == user_id,
-        )
-        .count()
-    )
-    win_percentage = (
-        round((won_matches / total_matches) * 100, 2) if total_matches else 0.0
-    )
-    return {
-        "total_matches": total_matches,
-        "won_matches": won_matches,
-        "win_percentage": win_percentage,
-    }
 
 
 # -----------------------
@@ -142,7 +117,6 @@ class DashboardVM:
     can_inscribe: bool = False
 
     # extra
-    user_stats: Optional[dict[str, Any]] = None
     managed_campionatos: Optional[List[Campionato]] = None
     can_manage_directors: bool = False
     debug_mode: bool = False
