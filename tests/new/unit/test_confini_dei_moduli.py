@@ -13,9 +13,6 @@ import pytest
 
 RADICE = Path(__file__).resolve().parents[3]
 
-#: Chi importa ancora dalle route. Si può solo accorciare.
-DA_SCIOGLIERE = {"models/preset/payload.py"}
-
 
 def _importa_dalle_route(file: Path) -> bool:
     for nodo in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
@@ -38,4 +35,4 @@ def test_models_e_utils_non_importano_le_route():
         for file in (RADICE / cartella).rglob("*.py")
         if _importa_dalle_route(file)
     }
-    assert colpevoli == DA_SCIOGLIERE
+    assert colpevoli == set()

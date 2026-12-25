@@ -12,7 +12,7 @@ from __future__ import annotations
 import csv
 import io
 import uuid
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import event
@@ -23,9 +23,14 @@ from models.certificazione import Vista
 from models.individual_match.match_models import IndividualMatch, IndividualSet
 from models.match.models import TrioMatch, TrioRack
 from models.match.set_models import Set
-from models.partite.conteggio import statistiche
+from models.partite.conteggio import Esiti, serie_di_vittorie, statistiche
 from models.partite.filtri import HistoryFilters
-from models.partite.lettura import avversari_di, partite_di
+from models.partite.lettura import (
+    avversari_di,
+    esiti_delle_sfide_di,
+    esiti_di,
+    partite_di,
+)
 from models.player.history_service import PlayerHistoryService
 from models.status_enum import Discipline, MatchStatus
 from models.user.models import User
@@ -275,6 +280,98 @@ def test_gli_avversari_offerti_sono_quelli_delle_partite(scenario):
             i for v in partite_di(io_.id, vista=vista) for i in v.opponent_ids
         }
         assert avversari_di(io_.id, vista) == dalle_voci
+
+
+def test_il_conto_del_database_e_quello_delle_voci(scenario):
+    """`esiti_di` conta senza leggere le partite: la regola resta una sola."""
+    _client, io_, (_anna, _bruno, carla) = scenario
+
+    for giocatore in (io_, carla):
+        for vista in Vista:
+            stats = statistiche(partite_di(giocatore.id, vista=vista))
+            assert esiti_di(giocatore.id, vista) == Esiti(
+                stats.won_matches, stats.lost_matches, stats.tied_matches
+            )
+    assert esiti_delle_sfide_di(io_.id) == Esiti(vinte=1, perse=1, pari=1)
+
+
+def test_sblocchi_e_badge_contano_le_partite_dello_storico(scenario):
+    """Partite di gara e sfide confermate, mai la X (SPECIFICHE.md)."""
+    from models.gamification.achievement_metrics import AchievementMetrics
+    from models.kpi.user_metrics import UserMetricService
+
+    _client, io_, _altri = scenario
+
+    def _sblocco(metrica):
+        return UserMetricService.get_metric(io_.id, metrica)
+
+    assert _sblocco("total_matches") == 8
+    assert _sblocco("individual_matches_played") == 3
+    assert _sblocco("distinct_opponents") == 3
+    assert AchievementMetrics.current_value(io_.id, "match_wins", {}) == 4
+    assert AchievementMetrics.current_value(io_.id, "unique_opponents", {}) == 3
+
+
+def test_missioni_ricalcolate_come_dal_vivo(scenario):
+    """Sei partite con un vincitore: le due pari non registrano attività."""
+    from models.gamification.recalc_service import (
+        GamificationRecalcService as Ricalcolo,
+    )
+
+    _client, io_, _altri = scenario
+    ieri, domani = utc_now() - timedelta(days=1), utc_now() + timedelta(days=1)
+
+    def _conta(attivita, inizio, fine):
+        return Ricalcolo._count_activity(io_.id, attivita, inizio, fine)
+
+    assert _conta("matches_played", ieri, domani) == 6
+    assert _conta("matches_won", ieri, domani) == 4
+    assert _conta("matches_played", domani, domani + timedelta(days=7)) == 0
+    assert len(Ricalcolo._match_activity_dates(io_.id)) == 6
+
+
+def test_la_serie_di_vittorie_segue_l_ordine_di_fine(db_session):
+    """Tre vittorie di fila fra gara e sfide; il pareggio interrompe."""
+    uno, due = _utente("uno"), _utente("due")
+    inizio = utc_now()
+    esiti = [("gara", uno), ("sfida", uno), ("gara", None), ("sfida", uno)]
+    esiti += [("gara", uno), ("sfida", uno), ("gara", due)]
+    # Scritte al contrario: a contare è quando sono finite, non l'id.
+    for minuti, (dove, vincitore) in reversed(list(enumerate(esiti))):
+        punti = {uno: (5, 2), due: (2, 5), None: (3, 3)}[vincitore]
+        crea = _di_gara if dove == "gara" else _sfida
+        partita = crea(*((None,) if dove == "gara" else ()), uno, due, punti, vincitore)
+        partita.ended_at = inizio + timedelta(minutes=minuti)
+    db_session.commit()
+
+    assert serie_di_vittorie(partite_di(uno.id)) == 3
+
+
+def test_il_ricalcolo_non_toglie_un_badge_gia_preso(scenario):
+    """Con la regola nuova chi aveva un badge lo tiene, anche sotto soglia."""
+    from models.gamification.achievement_seeds import seed_achievements
+    from models.gamification.models import Achievement, UserAchievement
+    from models.gamification.recalc_service import GamificationRecalcService
+
+    _client, io_, _altri = scenario
+    seed_achievements(db.session)
+    veterano = Achievement.query.filter_by(slug="veteran_player").one()
+    db.session.add(
+        UserAchievement(
+            user_id=io_.id,
+            achievement_id=veterano.id,
+            is_unlocked=True,
+            unlocked_at=utc_now(),
+        )
+    )
+    db.session.commit()
+
+    GamificationRecalcService.rebuild_for_user(io_.id)
+
+    preso = UserAchievement.query.filter_by(
+        user_id=io_.id, achievement_id=veterano.id
+    ).one()
+    assert preso.is_unlocked
 
 
 def test_le_query_non_crescono_con_le_partite(db_session):

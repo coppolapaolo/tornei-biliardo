@@ -1,12 +1,12 @@
 """Cosa entra in un preset, e come se ne esce (ADR-082).
 
 Il preset contiene **solo la configurazione**: la whitelist è positiva e sta
-qui, in un posto solo. Per la gara è derivata dai campi del suo modulo
-(`GaraFormParser.CAMPI_DEL_MODULO`), meno quelli che dicono *quale* gara e
-non *come* si gioca: nome, date, sala, tavoli, note, peso nel campionato. Per
-il campionato da `CampionatoFormParser.CAMPI_DEL_MODULO`, meno nome e sala.
-Iscritti, token e link pubblici non sono campi del modulo, quindi non ci
-arrivano nemmeno.
+qui, in un posto solo. Per la gara viene dal registro delle impostazioni
+(ADR-094), meno quelle che dicono *quale* gara e non *come* si gioca: nome,
+date, sala, tavoli, note, peso nel campionato. Per il campionato viene dai
+valori che propone alle gare, sempre dal registro e meno la sala, più le
+impostazioni che riguardano solo lui. Iscritti, token e link pubblici non sono
+impostazioni, quindi non ci arrivano nemmeno.
 
 Il payload si scrive con i nomi delle colonne della gara, non con quelli dei
 campi HTML: i primi cambiano molto più di rado. Chi applica il preset traduce
@@ -32,7 +32,12 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
-from models.competition.impostazioni import PROPOSTE_DAL_CAMPIONATO, Vuoto
+from models.classification import catene
+from models.competition.impostazioni import (
+    IMPOSTAZIONI,
+    PROPOSTE_DAL_CAMPIONATO,
+    Vuoto,
+)
 from models.preset.models import TipoPreset
 
 #: La forma del payload scritta oggi. Si alza quando un campo cambia
@@ -45,12 +50,13 @@ from models.preset.models import TipoPreset
 #: (l'elenco vuoto di un preset della versione 2).
 SCHEMA_VERSION = 2
 
-#: I campi del modulo della gara che non entrano mai in un preset: dicono
+#: Le impostazioni della gara che non entrano mai in un preset: dicono
 #: quale serata è, non come si gioca. Il peso vale dentro *quel* campionato.
 ESCLUSI_DALLA_GARA = frozenset(
     {
         "name",
         "location",
+        "billiard_hall_id",
         "date",
         "time",
         "available_tables",
@@ -59,9 +65,40 @@ ESCLUSI_DALLA_GARA = frozenset(
     }
 )
 
-#: I campi del modulo del campionato che non entrano mai in un preset: il
-#: nome, e la sede, che dice dove si gioca e non come.
-ESCLUSI_DAL_CAMPIONATO = frozenset({"name", "default_venue_id"})
+#: Dei valori che il campionato propone, la sede resta fuori: dice dove si
+#: gioca e non come.
+ESCLUSI_DAL_CAMPIONATO = frozenset({"default_venue_id"})
+
+#: Ciò che il campionato configura per sé e non propone alle gare.
+SOLO_DEL_CAMPIONATO = (
+    "campionato_type",
+    "planned_gare_count",
+    "challenge_mode",
+    "default_classification_system",
+    "position_points",
+    "catena_generale",
+)
+
+#: I campi da cui altri dipendono, dal più generale. Chi applica un preset
+#: scrive nel modulo in quest'ordine, e ognuno di questi accende la sezione
+#: dei successivi (`preset_modulo.js`): la strategia apre i gironi, i gironi
+#: la fase finale, il sistema di classifica i punti e le catene.
+PRIMA_NELLA_GARA = (
+    "matchmaking_strategy",
+    "is_multi_set",
+    "has_handicap",
+    "classification_system",
+    "odd_number_policy",
+    "max_groups",
+    "final_phase_mode",
+)
+PRIMA_NEL_CAMPIONATO = (
+    "campionato_type",
+    "default_classification_system",
+    "default_gara_classification_system",
+    "default_max_groups",
+    "default_final_phase_mode",
+)
 
 #: Le tre catene del campionato: in colonna JSON, nell'editor separate da
 #: virgole (`_catena_per_l_editor`), come quelle della gara.
@@ -139,28 +176,24 @@ _EREDITATI_DAL_CAMPIONATO = {
 
 
 def campi_ammessi(kind: str) -> Tuple[str, ...]:
-    """La whitelist di un tipo di preset, nell'ordine del modulo.
-
-    L'ordine conta per chi la applica: la strategia prima dei gironi, il
-    sistema di classifica prima dei punti e delle catene.
-    """
+    """La whitelist di un tipo di preset, nell'ordine in cui si applica."""
     if kind == TipoPreset.GARA.value:
-        from routes.admin.competition.form_parser import GaraFormParser
-
-        return tuple(
-            campo
-            for campo in GaraFormParser.CAMPI_DEL_MODULO
-            if campo not in ESCLUSI_DALLA_GARA
-        )
+        campi = [i.campo for i in IMPOSTAZIONI if i.campo not in ESCLUSI_DALLA_GARA]
+        return _con_questi_prima(PRIMA_NELLA_GARA, campi)
     if kind == TipoPreset.CAMPIONATO.value:
-        from routes.admin.campionato_form_parser import CampionatoFormParser
-
-        return tuple(
-            campo
-            for campo in CampionatoFormParser.CAMPI_DEL_MODULO
-            if campo not in ESCLUSI_DAL_CAMPIONATO
+        proposti = [
+            i.dal_campionato
+            for i in PROPOSTE_DAL_CAMPIONATO
+            if i.dal_campionato not in ESCLUSI_DAL_CAMPIONATO
+        ]
+        return _con_questi_prima(
+            PRIMA_NEL_CAMPIONATO, [*SOLO_DEL_CAMPIONATO, *proposti]
         )
     return ()
+
+
+def _con_questi_prima(prima: Tuple[str, ...], campi: List[str]) -> Tuple[str, ...]:
+    return prima + tuple(c for c in campi if c not in prima)
 
 
 def _semplice(valore: Any) -> Any:
@@ -278,12 +311,10 @@ def dalla_gara(gara: Any) -> Dict[str, Any]:
     Le catene sono quelle che valgono (anche quando la gara non ne ha una
     sua), come le mostra il modulo di modifica.
     """
-    from routes.admin.competition.form_parser import GaraFormParser
-
     campi: Dict[str, Any] = {}
     for campo in campi_ammessi(TipoPreset.GARA.value):
         if campo in ("catena_turno", "catena_gara"):
-            campi[campo] = GaraFormParser._catena_mostrata(gara, campo)
+            campi[campo] = catene.testo_in_vigore(gara, campo)
         else:
             campi[campo] = _semplice(getattr(gara, campo, None))
     return esplicita(campi, getattr(gara, "campionato", None))

@@ -17,6 +17,7 @@ from sqlalchemy import func, or_
 from models.base import db
 from models.match.models import Match
 from models.competition.models import Inscription, Gara
+from models.partite.lettura import avversari_di, esiti_delle_sfide_di, esiti_di
 from models.status_enum import MatchStatus
 
 
@@ -73,12 +74,8 @@ class UserMetricService:
     def _get_total_matches(
         user_id: int, context: Optional[Dict[str, Any]] = None
     ) -> int:
-        """Count total completed matches."""
-        query = Match.query.filter(
-            or_(Match.player1_id == user_id, Match.player2_id == user_id),
-            Match.status == MatchStatus.CLOSED_UNILATERALLY.value,
-        )
-        return query.count()
+        """Le partite giocate: di gara e sfide confermate, mai la X (ADR-096)."""
+        return esiti_di(user_id).giocate
 
     @staticmethod
     def _get_scores_inserted(
@@ -183,26 +180,12 @@ class UserMetricService:
     def _get_individual_matches_played(
         user_id: int, context: Optional[Dict[str, Any]] = None
     ) -> int:
-        """Quanti match individuali l'utente ha portato a termine.
+        """Le sole sfide confermate, che ``total_matches`` conta con le altre.
 
-        Solo quelli conclusi e confermati da entrambi: una proposta accettata e
-        mai giocata non e' esperienza, e un match lasciato a meta' nemmeno.
-        Distinto da ``total_matches``, che conta i match di torneo.
+        Una proposta accettata e mai giocata non è esperienza, e una sfida
+        lasciata a metà o firmata da uno solo nemmeno.
         """
-        from models.individual_match.match_models import IndividualMatch
-
-        return IndividualMatch.query.filter(
-            or_(
-                IndividualMatch.player1_id == user_id,
-                IndividualMatch.player2_id == user_id,
-            ),
-            IndividualMatch.status.in_(
-                [
-                    MatchStatus.CLOSED_UNILATERALLY.value,
-                    MatchStatus.CONFIRMED_BY_BOTH.value,
-                ]
-            ),
-        ).count()
+        return esiti_delle_sfide_di(user_id).giocate
 
     @staticmethod
     def _get_matches_in_location(
@@ -276,17 +259,7 @@ class UserMetricService:
         user_id: int, context: Optional[Dict[str, Any]] = None
     ) -> int:
         """Count unique players played against."""
-        p1_query = db.session.query(Match.player2_id).filter(
-            Match.player1_id == user_id,
-            Match.status == MatchStatus.CLOSED_UNILATERALLY.value,
-        )
-        p2_query = db.session.query(Match.player1_id).filter(
-            Match.player2_id == user_id,
-            Match.status == MatchStatus.CLOSED_UNILATERALLY.value,
-        )
-
-        opponents = set([r[0] for r in p1_query.all()] + [r[0] for r in p2_query.all()])
-        return len(opponents)
+        return len(avversari_di(user_id))
 
     @staticmethod
     def _get_tournaments_in_location(

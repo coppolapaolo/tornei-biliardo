@@ -81,6 +81,9 @@ blocks:
       week», «win a match»). You complete them by playing normally and they
       give extra experience points.
 
+      Tournament matches and challenges confirmed by both players count, the
+      same ones as in your history. A bye (the X) does not.
+
   - type: shot
     shot: obiettivi
     caption: "The goals in progress, with the bar showing how far along you are."

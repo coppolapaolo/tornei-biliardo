@@ -40,7 +40,9 @@ gara resti appesa a qualcosa che il suo direttore può cambiare dopo.
    meno nome e sala; la lista e `parse_configurazione` (che legge il modulo
    per la modifica del campionato e per il preset) sono tenute allineate da
    un test. I playoff, configurati a parte, non entravano: vedi l'emendamento
-   del 2026-10-12, in fondo.
+   del 2026-10-12, in fondo. **Dal 2026-12-25** le due liste vengono dal
+   registro delle impostazioni e non più dai parser: vedi l'emendamento in
+   fondo.
 5. **Il payload usa i nomi delle colonne**, non quelli dei campi HTML, e
    porta uno `schema_version`. Si legge con tolleranza: un campo che l'app
    non conosce più si scarta e la pagina lo dice; un campo che manca resta al
@@ -181,3 +183,19 @@ lavoro della pagina del campionato, che lo fa già con storia e blocchi.
 
 - Piano: UC8 e «PR 7».
 - ADR-074 (conferme), ADR-075 (modifiche tracciate), ADR-028 (allowlist).
+
+## Emendamento (2026-12-25): la whitelist viene dal registro
+
+Il preset sta nel dominio e chiedeva i suoi campi ai parser dei moduli, che
+stanno nelle route: `models/` importava `routes/`. L'elenco delle impostazioni
+di gara esiste già nel registro (ADR-094), quindi:
+
+- per la gara, la whitelist è il registro meno `ESCLUSI_DALLA_GARA`;
+- per il campionato, le colonne che il campionato propone (dal registro, meno
+  la sede) più `SOLO_DEL_CAMPIONATO`, ciò che configura per sé. Un test chiede
+  che siano i campi letti da `parse_configurazione`;
+- l'ordine in cui il modulo si precompila prima era quello delle liste dei
+  parser. Ora è dichiarato: `PRIMA_NELLA_GARA` e `PRIMA_NEL_CAMPIONATO` dicono
+  quali campi aprono le sezioni degli altri, e quindi si scrivono per primi.
+
+I preset salvati non cambiano: stessi campi, stessi nomi, stessa versione.

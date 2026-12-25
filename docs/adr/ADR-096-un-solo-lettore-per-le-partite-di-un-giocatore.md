@@ -39,7 +39,12 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
    di `certificazione.py`. ELO, TPA, runout e le operazioni sulla gara non
    cambiano.
 5. **Si comincia** da storico, profilo, conteggio nella pagina della gara, CSV
-   e archivio dei dati personali.
+   e archivio dei dati personali. Dal 2026-12-25 anche badge, missioni
+   ricalcolate e sblocchi, con la regola scritta in SPECIFICHE.md («Quali
+   partite contano per badge, missioni e sblocchi»).
+6. **Quando serve solo il numero, conta il database.** `esiti_di` dà vinte,
+   perse e pari con le stesse condizioni di `partite_di`, senza caricare le
+   partite: gli sblocchi si valutano per molti giocatori nella stessa pagina.
 
 ## Alternative Considerate
 
@@ -84,8 +89,11 @@ ADR-083 ha già un posto solo per **quanto** una partita è certificata
 
 ### Rischi
 
-- Home, scheda dell'admin, badge, missioni e sblocchi leggono ancora per conto
-  loro. Per badge, missioni e sblocchi va prima deciso quali partite contano.
+- La home, l'elenco utenti dell'admin e i conti delle sale leggono ancora per
+  conto loro.
+- Gli sblocchi si valutano al momento: con la regola unica chi superava una
+  soglia grazie alla X può perdere una funzione. Prima di unire la modifica si
+  misura sui dati di produzione. I badge già presi restano.
 
 ## Riferimenti
 
