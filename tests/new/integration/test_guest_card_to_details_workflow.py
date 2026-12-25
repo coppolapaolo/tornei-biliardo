@@ -317,7 +317,6 @@ class TestGuestCardToDetailsWorkflow:
         # Check guest-specific data is None/empty
         assert vm.my_inscriptions == [], "Guests have no inscriptions"
         assert vm.current_matches == [], "Guests have no current matches"
-        assert vm.user_stats is None, "Guests have no user stats"
         assert vm.match_proposals is None, "Guests have no match proposals"
 
         # Check that unified_items is populated

@@ -18,6 +18,7 @@ from typing import Optional, TYPE_CHECKING
 from flask_babel import gettext as _
 
 from models.base import db
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
 from models.match.trio_punteggio import vincitore_del_trio
@@ -187,6 +188,8 @@ class TrioScoringService:
 
                 match_obj.status = MatchStatus.PLAYING.value
                 match_obj.winner_id = None
+                if match_obj.gara_id:
+                    aggiorna_classifiche(match_obj.gara_id, match_obj.round_number)
 
                 # La chiusura aveva liberato il tavolo, come nella partita a
                 # due: lo stesso rimedio (`models/match/riapertura.py`).
@@ -497,6 +500,8 @@ class TrioScoringService:
                 match_obj.status = MatchStatus.PLAYING.value
             else:
                 match_obj.status = MatchStatus.PENDING.value
+            if match_obj.gara_id:
+                aggiorna_classifiche(match_obj.gara_id, match_obj.round_number)
 
             # B32: if match has no table, try to auto-assign a free one.
             if match_obj.status == MatchStatus.PENDING.value:

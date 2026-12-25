@@ -3,8 +3,7 @@
 - NotificationService.auto_delete_by_user_preferences: SELECT .all() + delete
   per riga sostituiti da una bulk DELETE per preferenza. Verifica che il conteggio
   ritornato sia ancora corretto e che le righe vengano effettivamente eliminate.
-- CommunityService.get_director_performance e
-  LocationService.suggest_locations_for_match: batch-load invece di query per
+- CommunityService.get_director_performance: batch-load invece di query per
   iterazione (smoke su correttezza dei risultati).
 """
 

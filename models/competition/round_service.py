@@ -278,10 +278,13 @@ class RoundService:
     @staticmethod
     @transactional(domain="competition")
     def update_round_progression(gara_id: int) -> None:
-        """Aggiorna progressione dei turni e calcola classifiche se necessario."""
+        """Porta `current_round` all'ultimo turno chiuso.
+
+        La classifica non passa di qui: la scrive chi cambia il risultato
+        (`classifica_di_turno`, ADR-097).
+        """
         from models.match.models import Match
         from models.status_enum import MatchStatus
-        from models.classification.models import RoundClassification
 
         gara = db.session.get(Gara, gara_id)
         if not gara:
@@ -308,15 +311,6 @@ class RoundService:
                 if gara.current_round < round_num:
                     gara.current_round = round_num
 
-                existing_classification = RoundClassification.query.filter_by(
-                    gara_id=gara_id, round_number=round_num
-                ).first()
-
-                if not existing_classification:
-                    logger.debug("Calcolo la classifica del turno %s", round_num)
-                    RoundClassification.calculate_classification_after_round(
-                        gara_id, round_num
-                    )
             else:
                 break
 

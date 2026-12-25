@@ -110,6 +110,7 @@ Crea un ADR quando:
 | ADR-094 | [Le impostazioni di gara si descrivono una volta, in un registro](ADR-094-registro-delle-impostazioni-di-gara.md) | Accepted | 2026-12-24 |
 | ADR-095 | [L'handicap in triangoli: chi è di categoria inferiore parte in vantaggio](ADR-095-handicap-in-triangoli-per-categoria.md) | Accepted | 2026-12-24 |
 | ADR-096 | [Le partite di un giocatore le legge un posto solo](ADR-096-un-solo-lettore-per-le-partite-di-un-giocatore.md) | Accepted | 2026-12-24 |
+| ADR-097 | [La classifica di turno la scrive chi cambia il risultato](ADR-097-la-classifica-di-turno-la-scrive-chi-cambia-il-risultato.md) | Accepted | 2026-12-25 |
 | ADR-098 | [Utenti ed esercizi non conoscono le gare](ADR-098-utenti-ed-esercizi-non-conoscono-le-gare.md) | Accepted | 2026-12-25 |
 
 ## Come Creare un Nuovo ADR

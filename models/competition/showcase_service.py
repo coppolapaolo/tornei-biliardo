@@ -139,36 +139,6 @@ def resolve_public_identifier(identificatore: str) -> Optional[Gara]:
     return Gara.query.filter_by(public_token=identificatore).first()
 
 
-def classifica_gia_calcolata(gara_id: int) -> list:
-    """La classifica più recente **già scritta**, senza ricalcolare niente.
-
-    La pagina di gestione, per mostrare la classifica, la ricalcola e la
-    salva (`RoundClassification.calculate_classification_after_round`). Qui
-    non si può: la vetrina la aprono i crawler dei social e chiunque abbia il
-    link, e un ricalcolo per ogni passaggio significherebbe scritture sul
-    database innescate da richieste anonime.
-
-    Se nessun turno è ancora stato calcolato la lista è vuota, e la vetrina
-    semplicemente non mostra la classifica: è la risposta giusta per una gara
-    che non ha ancora prodotto un risultato.
-
-    Si legge `RoundClassification` e non `GaraClassification` perché è quella
-    che la pagina della gara mostra davvero — la seconda resta vuota su gare
-    che pure hanno una classifica completa, e un podio vuoto sulla vetrina
-    sarebbe un difetto senza sintomi.
-    """
-    from models.classification.models import RoundClassification
-
-    ultimo_turno = (
-        db.session.query(db.func.max(RoundClassification.round_number))
-        .filter(RoundClassification.gara_id == gara_id)
-        .scalar()
-    )
-    if ultimo_turno is None:
-        return []
-    return RoundClassification.ordered_for_display(gara_id, ultimo_turno)
-
-
 @transactional(domain="competition")
 def update_gara_showcase(
     gara_id: int,

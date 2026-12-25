@@ -102,20 +102,8 @@ class TestPercorsoCompletoAmalfi:
                 for p in driver.partite(gara_id, turno=turno)
             )
 
-            # La classifica di turno di Amalfi nasce **quando si apre la
-            # pagina**, non quando finisce l'ultima partita: la calcola
-            # `gara_detail`, e il percorso rack-per-rack non chiama mai
-            # `update_round_progression` (lo fanno solo `validate` e
-            # `set_result`). Nell'uso vero non si nota, perché il direttore la
-            # pagina la apre sempre; ma è una dipendenza implicita, e questo è
-            # il test che la tiene ferma.
-            assert (
-                RoundClassification.query.filter_by(
-                    gara_id=gara_id, round_number=turno
-                ).first()
-                is None
-            )
-            driver.pagina_gara(gara_id)
+            # La classifica del turno la scrive chi chiude l'ultima partita,
+            # non l'apertura della pagina (ADR-097).
             assert RoundClassification.query.filter_by(
                 gara_id=gara_id, round_number=turno
             ).first()
@@ -136,7 +124,6 @@ class TestSequenzaDeiTurni:
         gara_id, _direttore, _giocatori = gara_pronta
         driver.avvia_primo_turno(gara_id)
         driver.gioca_turno(gara_id, 1)
-        driver.pagina_gara(gara_id)
 
         esito = driver.avvia_turno(gara_id, 3)
 
@@ -159,32 +146,18 @@ class TestSequenzaDeiTurni:
         assert "completa prima" in esito["error"].lower()
         assert driver.turni_creati(gara_id) == {1}
 
-    def test_il_turno_successivo_pretende_che_la_pagina_sia_stata_aperta(
+    def test_il_turno_successivo_parte_senza_aprire_la_pagina(
         self, driver: GaraDriver, gara_pronta
     ):
-        """Rilievo: il turno 2 di Amalfi dipende da una *visita alla pagina*.
+        """Gli accoppiamenti del turno 2 leggono la classifica del turno 1.
 
-        Gli accoppiamenti del turno successivo si calcolano sulla classifica
-        del turno appena chiuso — ma a scrivere quella classifica è
-        `gara_detail`, cioè l'apertura della pagina. Segnato l'ultimo rack, il
-        pulsante «avvia turno 2» risponde «Classificazione del round 1 non
-        trovata» finché nessuno ricarica.
-
-        Nell'uso reale non si vede, perché dopo aver segnato si ricarica sempre.
-        Ma il turno dipende da un effetto collaterale di una GET, e questo test
-        fissa il fatto invece di lasciarlo alla fortuna: se un domani si toglie
-        il ricalcolo dalla pagina, o si aggiunge un pulsante che avvia il turno
-        senza ricaricare, qui si accende una luce rossa.
+        Fino al 2026-12-25 la scriveva l'apertura della pagina della gara, e
+        senza quella visita il turno 2 rispondeva «Classificazione del round 1
+        non trovata» (ADR-097).
         """
         gara_id, _direttore, _giocatori = gara_pronta
         driver.avvia_primo_turno(gara_id)
         driver.gioca_turno(gara_id, 1)
-
-        senza_visita = driver.avvia_turno(gara_id, 2)
-        assert senza_visita["success"] is False
-        assert "classificazione" in senza_visita["error"].lower()
-
-        driver.pagina_gara(gara_id)
 
         assert driver.avvia_turno(gara_id, 2)["success"] is True
 
@@ -194,7 +167,6 @@ class TestSequenzaDeiTurni:
         gara_id, _direttore, _giocatori = gara_pronta
         driver.avvia_primo_turno(gara_id)
         driver.gioca_turno(gara_id, 1)
-        driver.pagina_gara(gara_id)  # vedi il test qui sopra
         assert driver.avvia_turno(gara_id, 2)["success"] is True
 
         esito = driver.avvia_turno(gara_id, 2)

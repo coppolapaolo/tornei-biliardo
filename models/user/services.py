@@ -27,7 +27,7 @@ from ..transaction.manager import (
     read_only,
 )
 
-from models.match import Match
+from models.partite.voce import MatchEntry
 from models.user.role_enum import UserRole
 from models.classification.models import Classification
 
@@ -208,27 +208,14 @@ class UserService:
         return UserStatsService.get_user_statistics(user_id)
 
     @staticmethod
-    def get_user_matches(user_id: int, limit: int = 10) -> List[Match]:
+    def get_user_matches(user_id: int, limit: int = 10) -> List[MatchEntry]:
         """Delegate to UserStatsService for user matches."""
         return UserStatsService.get_user_matches(user_id, limit)
 
     @staticmethod
-    @read_only(domain="user")
     def get_user_classifications(user_id: int) -> List[Classification]:
-        """
-        Get user classifications ordered by date.
-
-        Args:
-            user_id: ID of the user to get classifications for
-
-        Returns:
-            List of user classifications
-
-        Raises:
-            ValueError: If user not found
-        """
-        user_data = UserService.get_user_detail_data(user_id)
-        return user_data["classifications"]
+        """Delegate to UserStatsService for the user's standings."""
+        return UserStatsService.get_user_classifications(user_id)
 
     @staticmethod
     def authenticate_user(username: str, password: str) -> Optional[User]:

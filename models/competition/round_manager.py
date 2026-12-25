@@ -16,7 +16,6 @@ from models.exceptions import NotFoundError
 from models.match.models import Match
 from models.status_enum import GaraStatus, MatchStatus
 from models.classification.models import RoundClassification
-from models.classification.services import RoundClassificationService
 from models.tiebreaker.models import Tiebreaker, TiebreakerStatus
 from models.transaction.manager import transactional
 
@@ -272,13 +271,8 @@ class AdvancedRoundManager:
         if not can_modify:
             return False, reason
 
-        # Reset the match
+        # Reset the match (e la classifica del suo turno, ADR-097)
         RackService.reset_match_complete(match_id)
-
-        # Recalculate classifications for affected rounds
-        AdvancedRoundManager._recalculate_affected_classifications(
-            match.gara_id, match.round_number
-        )
 
         # Update round progression if needed
         AdvancedRoundManager._update_round_progression_after_reset(
@@ -574,43 +568,6 @@ class AdvancedRoundManager:
             }
 
         return rounds_summary
-
-    @staticmethod
-    def _recalculate_affected_classifications(
-        gara_id: int, affected_round: int
-    ) -> None:
-        """Recalculate classifications for affected rounds after match modification."""
-
-        # Recalculate classification for the affected round and all subsequent rounds
-        max_round = (
-            db.session.query(db.func.max(Match.round_number))
-            .filter_by(gara_id=gara_id)
-            .scalar()
-            or 0
-        )
-
-        for round_num in range(affected_round, max_round + 1):
-            # Rimuovi la classifica esistente del round prima di ricalcolare: il
-            # recalc fa upsert dai Match ma NON elimina i giocatori che dopo il
-            # reset non hanno più match qualificati, quindi la delete preventiva
-            # pulisce le righe stale.
-            RoundClassification.query.filter_by(
-                gara_id=gara_id, round_number=round_num
-            ).delete()
-
-            # Ricalcola dai risultati dei match. NB: la vecchia implementazione
-            # chiamava get_round_standings (che riquery la RoundClassification
-            # appena SVUOTATA → sempre vuota) e trattava gli oggetti ORM come
-            # dict (player_data["user_id"]) → TypeError ingoiato dal bare except,
-            # lasciando la gara senza classifica. Il metodo canonico aggrega
-            # invece dai Match e fa create/update idempotente.
-            #
-            # Nessun try/except: un errore deve propagarsi al @transactional del
-            # chiamante (reset_match_with_validation) e fare rollback, invece di
-            # committare le delete e segnalare comunque "successo".
-            RoundClassificationService.calculate_and_save_round_classification(
-                gara_id, round_num
-            )
 
     @staticmethod
     def _update_round_progression_after_reset(

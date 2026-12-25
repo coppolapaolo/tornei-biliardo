@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from models.shared.operation_result import OperationResult
 
 from models.base import db, utc_now
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.status_enum import MatchStatus
 from .models import Match, Rack, TrioMatch
 from models.transaction.manager import transactional
@@ -944,6 +945,8 @@ class MatchService:
             if match.status == MatchStatus.CLOSED_UNILATERALLY.value:
                 match.status = MatchStatus.PLAYING.value
                 match.winner_id = None
+                if match.gara_id:
+                    aggiorna_classifiche(match.gara_id, match.round_number)
 
         # Delete the rack
         db.session.delete(last_rack)

@@ -182,9 +182,9 @@ differenza fra «garantito» e «finora è sempre riuscito» va conosciuta.
 
 **Quando**: a fine serata. **Chi**: il direttore.
 
-1. Giocato l'ultimo rack del terzo turno, il direttore **apre la pagina della
-   gara** — che non è un gesto decorativo: è l'apertura della pagina a scrivere
-   la classifica di turno, e senza di quella il turno successivo non parte.
+1. Giocato l'ultimo rack del terzo turno, la classifica del turno è già
+   scritta: la scrive chi chiude l'ultima partita, direttore o giocatori
+   (ADR-097).
 2. Preme **«termina»**. Se in cima alla classifica ci sono pari merito nelle
    prime tre posizioni, il pulsante **rifiuta** e rimanda allo spareggio.
 3. Il direttore **avvia lo spareggio**, inserisce i punteggi di ogni gruppo di

@@ -724,17 +724,15 @@ def schermo_sala(token):
     sessione — e gli id delle gare non si enumerano.
 
     Non scrive sul database: la classifica e' quella gia' calcolata
-    (`classifica_gia_calcolata`), perche' la pagina e' anonima e si ricarica
+    (`classifica_corrente`), perche' la pagina e' anonima e si ricarica
     a ogni evento live (`sse.poll_sala`). Nelle gare a tabellone (issue #352)
     la classifica finale viene dalle posizioni del tabellone, che si leggono
     e basta (`bracket_positions`).
     """
     from models.classification.bracket_standings import bracket_positions
+    from models.classification.classifica_di_turno import classifica_corrente
     from models.competition.schermo_sala import schermo_sala as costruisci_schermo
-    from models.competition.showcase_service import (
-        classifica_gia_calcolata,
-        resolve_public_identifier,
-    )
+    from models.competition.showcase_service import resolve_public_identifier
     from models.competition.showcase_view import costruisci_vetrina, descrizione_social
     from models.match.models import Match
     from models.competition.fase_finale_service import (
@@ -765,7 +763,7 @@ def schermo_sala(token):
     schermo = costruisci_schermo(
         gara,
         partite,
-        classifica_gia_calcolata(gara.id),
+        classifica_corrente(gara.id),
         gara.get_available_tables(),
         vetrina.iscritti,
         posizioni=posizioni,

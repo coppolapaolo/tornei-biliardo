@@ -1,32 +1,17 @@
-"""Regression: il dettaglio utente admin non deve andare in 500 sui match orfani.
+"""La scheda utente dell'admin regge le partite rimaste senza gara.
 
-Incidente GlitchTip TORNEI-BILIARDO-5G (2026-07-04, `GET /admin/user/46`):
-`UndefinedError: 'None' has no attribute 'campionato'` sollevato da
-`templates/components/_user_recent_matches_table.html:24`
-(`{{ match.gara.campionato.name }}`).
+Incidente GlitchTip TORNEI-BILIARDO-5G (2026-07-04, `GET /admin/user/46`): la
+tabella leggeva `match.gara.campionato.name`, e `match.gara` è `None` quando la
+gara è stata cancellata (soft delete, o `gara_id` a NULL per l'ON DELETE).
 
-`UserStatsService.get_user_matches` filtrava solo su player e status, senza
-toccare `gara`: restituiva quindi anche match la cui gara non è raggiungibile.
-`match.gara` risolve a None in due casi:
-
-1. gara soft-deleted — `register_soft_delete_filters` installa un
-   `with_loader_criteria(Gara, deleted_at IS NULL)` che smaterializza la
-   relazione pur lasciando la riga in `match`;
-2. `match.gara_id IS NULL` — lo schema ha ON DELETE SET NULL sul FK.
-
-Il caso gara **standalone** (`campionato_id = None`) invece NON rompe, ed è
-qui sotto a documentarlo: `{{ None.name }}` in Jinja produce `Undefined`, che
-stampato dà stringa vuota. A sollevare è solo l'accesso a un attributo *su*
-`Undefined`, cioè `match.gara` nullo → `.campionato` → `.name`.
-
-Difesa doppia: il service esclude i match senza gara raggiungibile, il
-template regge comunque gara/campionato nulli (il componente potrebbe essere
-incluso altrove con una lista non filtrata).
+Fino al 2026-12-25 quelle partite si nascondevano. Ora la tabella riceve le
+voci di `models/partite` (ADR-096), che una partita sciolta la sanno dire: resta
+giocata, e la scheda la mostra come lo storico.
 """
 
 from datetime import date
 
-from flask import render_template
+import pytest
 
 from models.base import utc_now
 from models.campionato.models import Campionato
@@ -71,74 +56,37 @@ def _make_completed_match(db_session, gara_id, p1, p2):
     return match
 
 
-def test_get_user_matches_esclude_match_con_gara_soft_deleted(
-    app, db_session, isolated_director_user, isolated_players
+def _pagina(client, user):
+    risposta = client.get(f"/admin/user/{user.id}")
+    assert risposta.status_code == 200
+    return risposta.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("come", ["cancellata", "staccata"])
+def test_la_partita_senza_gara_resta_nella_scheda(
+    logged_in_client, db_session, isolated_director_user, isolated_players, come
 ):
-    p1, p2 = isolated_players[:2]
-    gara = _make_gara(db_session, isolated_director_user.id)
-    _make_completed_match(db_session, gara.id, p1.id, p2.id)
-    db_session.commit()
-
-    assert len(UserStatsService.get_user_matches(p1.id)) == 1
-
-    gara.deleted_at = utc_now()
-    db_session.commit()
-
-    matches = UserStatsService.get_user_matches(p1.id)
-    assert matches == [], "un match con gara soft-deleted romperebbe il template"
-
-
-def test_get_user_matches_esclude_match_senza_gara(
-    app, db_session, isolated_director_user, isolated_players
-):
+    client, _admin = logged_in_client(role="admin", username_prefix="capo")
     p1, p2 = isolated_players[:2]
     gara = _make_gara(db_session, isolated_director_user.id)
     match = _make_completed_match(db_session, gara.id, p1.id, p2.id)
+    if come == "cancellata":
+        gara.deleted_at = utc_now()
+    else:
+        match.gara_id = None
     db_session.commit()
 
-    # ON DELETE SET NULL sul FK: il match sopravvive alla gara
-    match.gara_id = None
-    db_session.commit()
+    (voce,) = UserStatsService.get_user_matches(p1.id)
+    assert voce.competition is None
+    pagina = _pagina(client, p1)
+    assert "fa-trophy" in pagina
+    assert p2.username in pagina
 
-    matches = UserStatsService.get_user_matches(p1.id)
-    assert matches == [], "un match senza gara romperebbe il template"
 
-
-def test_componente_regge_match_con_gara_nulla(
-    app, db_session, isolated_director_user, isolated_players
+def test_la_scheda_nomina_il_campionato(
+    logged_in_client, db_session, isolated_director_user, isolated_players
 ):
-    p1, p2 = isolated_players[:2]
-    gara = _make_gara(db_session, isolated_director_user.id)
-    match = _make_completed_match(db_session, gara.id, p1.id, p2.id)
-    db_session.commit()
-    match.gara_id = None
-    db_session.commit()
-
-    html = render_template(
-        "components/_user_recent_matches_table.html", matches=[match], user=p1
-    )
-    assert "Partite Recenti" in html
-
-
-def test_componente_regge_gara_standalone_senza_campionato(
-    app, db_session, isolated_director_user, isolated_players
-):
-    p1, p2 = isolated_players[:2]
-    # Gara standalone: campionato_id resta None (caso di prima classe)
-    gara = _make_gara(db_session, isolated_director_user.id)
-    match = _make_completed_match(db_session, gara.id, p1.id, p2.id)
-    db_session.commit()
-
-    assert gara.campionato is None
-    html = render_template(
-        "components/_user_recent_matches_table.html", matches=[match], user=p1
-    )
-    assert "Partite Recenti" in html
-
-
-def test_componente_mostra_campionato_quando_presente(
-    app, db_session, isolated_director_user, isolated_players
-):
+    client, _admin = logged_in_client(role="admin", username_prefix="capo")
     p1, p2 = isolated_players[:2]
     campionato = Campionato(name="Campionato Regge", planned_gare_count=1)
     db_session.add(campionato)
@@ -146,11 +94,7 @@ def test_componente_mostra_campionato_quando_presente(
     gara = _make_gara(
         db_session, isolated_director_user.id, campionato_id=campionato.id
     )
-    match = _make_completed_match(db_session, gara.id, p1.id, p2.id)
+    _make_completed_match(db_session, gara.id, p1.id, p2.id)
     db_session.commit()
 
-    # Il guard non deve nascondere i dati nel caso normale
-    html = render_template(
-        "components/_user_recent_matches_table.html", matches=[match], user=p1
-    )
-    assert "Campionato Regge" in html
+    assert "Campionato Regge" in _pagina(client, p1)

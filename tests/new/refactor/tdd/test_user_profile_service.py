@@ -642,7 +642,7 @@ class TestUserProfileServiceTDD:
             retrieval.
 
         Expected behavior:
-        - Returns dictionary with user, inscriptions, matches, classifications
+        - Returns dictionary with user and inscriptions
         - Uses @read_only decorator for read operations
         - Optimizes queries for user detail page
         """
@@ -664,13 +664,9 @@ class TestUserProfileServiceTDD:
             assert isinstance(detail_data, dict)
             assert "user" in detail_data
             assert "inscriptions" in detail_data
-            assert "matches" in detail_data
-            assert "classifications" in detail_data
 
             assert detail_data["user"].id == user.id
             assert isinstance(detail_data["inscriptions"], list)
-            assert isinstance(detail_data["matches"], list)
-            assert isinstance(detail_data["classifications"], list)
 
             # Cleanup
             db.session.delete(user)

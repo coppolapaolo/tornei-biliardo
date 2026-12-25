@@ -8,6 +8,7 @@ the competition's withdraw_policy setting.
 from flask_babel import gettext as _
 
 from models.base import db, utc_now
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.transaction.manager import transactional
 from .models import Gara, Inscription, WithdrawPolicy
 from .inscription_service import InscriptionService
@@ -358,6 +359,8 @@ class WithdrawPolicyService:
             if trio and not trio.is_completed:
                 # Use TrioMatch's forfeit handler for proper round-robin completion
                 trio.handle_forfeit(user_id)
+
+        aggiorna_classifiche(gara_id)
 
         if gara.withdraw_policy == WithdrawPolicy.FORFEIT.value:
             # Policy FORFEIT: Mark as forfeit but keep in inscriptions

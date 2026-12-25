@@ -5,13 +5,19 @@ This service extracts user statistics responsibilities from UserService
 following Task 1.3 decomposition patterns.
 """
 
-from typing import List, Dict, Any
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Dict, List
 from sqlalchemy.engine.row import Row
-from sqlalchemy import func
+from sqlalchemy import func, literal
 from models.base import db
 from models.user.models import User
 from models.user.role_enum import UserRole
 from models.transaction.manager import read_only
+
+if TYPE_CHECKING:
+    from models.classification.models import Classification
+    from models.partite.voce import MatchEntry
 
 
 class UserStatsService:
@@ -143,7 +149,7 @@ class UserStatsService:
         Row Structure:
             - User: User model instance
             - total_inscriptions: Count of tournament registrations
-            - total_matches: Count of completed matches
+            - total_matches: Gara matches and confirmed sfide (ADR-096)
             - won_matches: Count of matches won
 
         Performance:
@@ -151,9 +157,7 @@ class UserStatsService:
             - More efficient than individual user stat queries
             - Useful for leaderboards and user listings
         """
-        from models.match.models import Match
         from models.competition.models import Inscription
-        from models.status_enum import MatchStatus
 
         # Subquery for inscription counts per user
         inscription_subq = (
@@ -165,229 +169,104 @@ class UserStatsService:
             .subquery()
         )
 
-        # Separate subquery for player2 matches
-        match_subq_p2 = (
-            db.session.query(
-                Match.player2_id.label("user_id"),
-                func.count(Match.id).label("total_matches"),
-                func.sum(
-                    db.case(
-                        (Match.winner_id == Match.player2_id, 1),
-                        else_=0,
-                    )
-                ).label("won_as_p2"),
-            )
-            .filter(
-                Match.status.in_(MatchStatus.finished_values()),
-                Match.player2_id.isnot(None),
-            )
-            .group_by(Match.player2_id)
-            .subquery()
-        )
+        partite = UserStatsService._partite_per_giocatore().subquery()
 
-        # Subquery for player1 matches
-        match_subq_p1 = (
-            db.session.query(
-                Match.player1_id.label("user_id"),
-                func.count(Match.id).label("total_matches"),
-                func.sum(
-                    db.case(
-                        (Match.winner_id == Match.player1_id, 1),
-                        else_=0,
-                    )
-                ).label("won_as_p1"),
-            )
-            .filter(
-                Match.status.in_(MatchStatus.finished_values()),
-                Match.player1_id.isnot(None),
-            )
-            .group_by(Match.player1_id)
-            .subquery()
-        )
-
-        # Subquery for trio player3 matches
-        from models.match.models import TrioMatch
-
-        match_subq_p3 = (
-            db.session.query(
-                TrioMatch.player3_id.label("user_id"),
-                func.count(TrioMatch.id).label("total_matches"),
-                func.sum(
-                    db.case(
-                        (Match.winner_id == TrioMatch.player3_id, 1),
-                        else_=0,
-                    )
-                ).label("won_as_p3"),
-            )
-            .join(Match, Match.id == TrioMatch.match_id)
-            .filter(
-                Match.status.in_(MatchStatus.finished_values()),
-                TrioMatch.player3_id.isnot(None),
-            )
-            .group_by(TrioMatch.player3_id)
-            .subquery()
-        )
-
-        # Main query joining user with subqueries
-        users_with_stats = (
+        return (
             db.session.query(
                 User,
                 func.coalesce(inscription_subq.c.total_inscriptions, 0).label(
                     "total_inscriptions"
                 ),
-                (
-                    func.coalesce(match_subq_p1.c.total_matches, 0)
-                    + func.coalesce(match_subq_p2.c.total_matches, 0)
-                    + func.coalesce(match_subq_p3.c.total_matches, 0)
-                ).label("total_matches"),
-                (
-                    func.coalesce(match_subq_p1.c.won_as_p1, 0)
-                    + func.coalesce(match_subq_p2.c.won_as_p2, 0)
-                    + func.coalesce(match_subq_p3.c.won_as_p3, 0)
-                ).label("won_matches"),
+                func.coalesce(partite.c.giocate, 0).label("total_matches"),
+                func.coalesce(partite.c.vinte, 0).label("won_matches"),
             )
             .filter(User.role != UserRole.ADMIN.value)  # Exclude special admin user
             .outerjoin(inscription_subq, inscription_subq.c.user_id == User.id)
-            .outerjoin(match_subq_p1, match_subq_p1.c.user_id == User.id)
-            .outerjoin(match_subq_p2, match_subq_p2.c.user_id == User.id)
-            .outerjoin(match_subq_p3, match_subq_p3.c.user_id == User.id)
+            .outerjoin(partite, partite.c.user_id == User.id)
             .all()
         )
 
-        return users_with_stats
-
     @staticmethod
-    @read_only(domain="user")
-    def get_user_matches(user_id: int, limit: int = 10) -> List:
-        """Get recent completed matches for a user.
+    def _partite_per_giocatore() -> Any:
+        """Giocate e vinte di **tutti** i giocatori, in una query.
 
-        Args:
-            user_id: ID of user to get matches for
-            limit: Maximum number of matches to return (default: 10)
-
-        Returns:
-            List[Match]: List of recent completed matches ordered by date
-
-        Query Details:
-            - Only includes completed matches
-            - Ordered by most recent first (updated_at desc)
-            - Includes matches where user was either player1 or player2
-            - Includes trio matches where user was any of the 3 players
+        Gli stessi numeri di `esiti_di`, un giocatore per riga (ADR-096): le
+        condizioni di `certificazione.py` ricevono la colonna del giocatore al
+        posto del suo id.
         """
-        from models.competition.models import Gara
+        from models.certificazione import (
+            VISTA_PREDEFINITA,
+            partite_della_vista,
+            sfide_della_vista,
+            vincitore_dichiarato,
+        )
+        from models.individual_match.match_models import IndividualMatch
         from models.match.models import Match, TrioMatch
-        from models.status_enum import MatchStatus
 
-        # Use outerjoin to include trio matches
-        # For regular matches: check player1_id or player2_id
-        # For trio matches: check TrioMatch.player1_id/player2_id/player3_id
-        #
-        # Il join (inner) su Gara scarta i match la cui gara non è
-        # raggiungibile: gara_id NULL (il FK è ON DELETE SET NULL) oppure gara
-        # soft-deleted, che `register_soft_delete_filters` aggiunge qui come
-        # `AND gara.deleted_at IS NULL` e che renderebbe `match.gara` None nei
-        # template (500 su /admin/user/<id>, incidente TORNEI-BILIARDO-5G).
-        matches = (
-            Match.query.join(Gara, Match.gara_id == Gara.id)
-            .outerjoin(TrioMatch, Match.id == TrioMatch.match_id)
-            .filter(
-                db.or_(
-                    # Regular matches (not trio)
-                    db.and_(
-                        Match.is_trio == False,  # noqa: E712
-                        db.or_(
-                            Match.player1_id == user_id,
-                            Match.player2_id == user_id,
-                        ),
-                    ),
-                    # Trio matches - check all 3 player positions
-                    db.and_(
-                        Match.is_trio == True,  # noqa: E712
-                        db.or_(
-                            TrioMatch.player1_id == user_id,
-                            TrioMatch.player2_id == user_id,
-                            TrioMatch.player3_id == user_id,
-                        ),
-                    ),
-                ),
-                Match.status.in_(MatchStatus.finished_values()),
+        def di_gara(giocatore: Any) -> Any:
+            return db.session.query(
+                literal("gara").label("tabella"),
+                Match.id.label("partita_id"),
+                giocatore.label("user_id"),
+                Match.winner_id.label("vincitore_id"),
+            ).filter(
+                giocatore.isnot(None),
+                Match.is_bye.is_(False),
+                partite_della_vista(VISTA_PREDEFINITA, giocatore),
             )
-            .order_by(Match.updated_at.desc())
-            .limit(limit)
-            .all()
-        )
 
-        return matches
+        def di_sfida(giocatore: Any) -> Any:
+            return db.session.query(
+                literal("sfida"),
+                IndividualMatch.id,
+                giocatore,
+                vincitore_dichiarato(),
+            ).filter(sfide_della_vista(VISTA_PREDEFINITA, giocatore))
+
+        # `union`, non `union_all`: due dei tre giocatori di una partita a tre
+        # stanno sia su `match` sia su `trio_match`.
+        giocate = (
+            di_gara(Match.player1_id)
+            .union(
+                di_gara(Match.player2_id),
+                *(
+                    di_gara(posto).join(TrioMatch, TrioMatch.match_id == Match.id)
+                    for posto in (
+                        TrioMatch.player1_id,
+                        TrioMatch.player2_id,
+                        TrioMatch.player3_id,
+                    )
+                ),
+                di_sfida(IndividualMatch.player1_id),
+                di_sfida(IndividualMatch.player2_id),
+            )
+            .subquery()
+        )
+        user_id, vincitore_id = giocate.c.user_id, giocate.c.vincitore_id
+        return db.session.query(
+            user_id.label("user_id"),
+            func.count().label("giocate"),
+            func.count(db.case((vincitore_id == user_id, 1))).label("vinte"),
+        ).group_by(user_id)
 
     @staticmethod
     @read_only(domain="user")
-    def get_user_classifications(user_id: int) -> List:
-        """Get user tournament classifications ordered by date.
+    def get_user_matches(user_id: int, limit: int = 10) -> List[MatchEntry]:
+        """Le ultime partite giocate, di gara e sfide, dalla più recente."""
+        from models.partite.lettura import partite_di
 
-        Args:
-            user_id: ID of user to get classifications for
+        return partite_di(user_id)[:limit]
 
-        Returns:
-            List[Classification]: List of user's tournament classifications
-
-        Query Details:
-            - Ordered by most recent first (created_at desc)
-            - Includes all classifications across different tournaments
-            - Shows user's performance and ranking history
-        """
+    @staticmethod
+    @read_only(domain="user")
+    def get_user_classifications(user_id: int) -> List[Classification]:
+        """Le classifiche di campionato, dal campionato più recente."""
+        from models.campionato.models import Campionato
         from models.classification.models import Classification
 
-        classifications = (
+        return (
             Classification.query.filter_by(user_id=user_id)
-            .order_by(Classification.created_at.desc())
+            .join(Campionato)
+            .order_by(Campionato.created_at.desc())
             .all()
         )
-
-        return classifications
-
-    @staticmethod
-    @read_only(domain="user")
-    def calculate_user_performance_metrics(user_id: int) -> Dict[str, Any]:
-        """Calculate advanced performance metrics and ratings for a user.
-
-        Args:
-            user_id: ID of user to calculate metrics for
-
-        Returns:
-            Dict[str, Any]: Extended statistics with performance ratings
-
-        Additional Metrics:
-            - performance_rating: Qualitative rating based on win percentage
-              - Excellent: >= 70% win rate
-              - Good: >= 50% win rate
-              - Average: >= 30% win rate
-              - Needs Improvement: < 30% win rate
-              - No Data: No completed matches
-            - matches_per_tournament: Average matches played per tournament
-        """
-        stats = UserStatsService.get_user_stats(user_id)
-
-        # Calculate derived performance metrics and qualitative ratings
-        # Determine performance rating based on win percentage thresholds
-        if stats["total_matches"] > 0:
-            win_pct = stats["win_percentage"]
-            if win_pct >= 70:
-                performance_rating = "Excellent"
-            elif win_pct >= 50:
-                performance_rating = "Good"
-            elif win_pct >= 30:
-                performance_rating = "Average"
-            else:
-                performance_rating = "Needs Improvement"
-        else:
-            performance_rating = "No Data"
-
-        return {
-            **stats,
-            "performance_rating": performance_rating,
-            "matches_per_tournament": (
-                stats["total_matches"] / stats["inscription_count"]
-                if stats["inscription_count"] > 0
-                else 0
-            ),
-        }

@@ -230,7 +230,7 @@ class TestPesoDellaProva:
         Il peso vive solo nell'aggregazione di classifica; la conta delle
         partite giocate e' un'altra domanda e non deve moltiplicarsi.
         """
-        from models.dashboard.view_models import _compute_user_stats
+        from models.partite.lettura import esiti_di
 
         camp = _make_campionato(db_session)
         a = _make_user(db_session, "a")
@@ -239,9 +239,8 @@ class TestPesoDellaProva:
         _make_match(db_session, g1, a, b, (5, 2))
         db_session.commit()
 
-        stats = _compute_user_stats(a.id)
-        assert stats["total_matches"] == 1
-        assert stats["won_matches"] == 1
+        esiti = esiti_di(a.id)
+        assert (esiti.giocate, esiti.vinte) == (1, 1)
 
 
 # ── Modalita' di classifica finale ──────────────────────────────────

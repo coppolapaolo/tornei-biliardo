@@ -12,6 +12,7 @@ from flask_babel import gettext as _
 from sqlalchemy import desc
 
 from ..base import db
+from ..classification.classifica_di_turno import aggiorna_classifiche
 from ..exceptions import ConflictError, NotFoundError, ValidationError
 from ..transaction.manager import transactional
 from .events import DrillOrigin
@@ -1128,6 +1129,7 @@ class ChallengeService:
         if match is not None:
             match.player1_score = 0
             match.player2_score = 0
+            aggiorna_classifiche(gara_id, round_number)
 
     @staticmethod
     @transactional(domain="challenge")
@@ -1197,6 +1199,9 @@ class ChallengeService:
         # controllo sta ora dove il dato entra.
         match.player1_score = attempt.score or 0
         match.player2_score = 0  # X gets 0
+        # La prova può arrivare a turno già chiuso, e il suo punteggio è la
+        # differenza di quel turno.
+        aggiorna_classifiche(gara_id, round_number)
 
     @staticmethod
     def get_admin_statistics() -> List[Dict[str, Any]]:

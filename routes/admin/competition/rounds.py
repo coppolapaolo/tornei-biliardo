@@ -29,7 +29,6 @@ from models.competition.services import GaraService
 from models.competition.round_service import RoundService
 from models.matchmaking.configuration import MatchmakingStrategy, etichetta_strategia
 from models.matchmaking.strategies.amalfi import AmalfiStrategy
-from models.classification.models import RoundClassification
 from models.classification.services import RoundClassificationService
 from utils import gara_manager_required
 from utils.route_helpers import handle_service_action, get_or_ajax_404, safe_json_error
@@ -629,17 +628,9 @@ def amalfi_classification(gara_id, round_number):
         )
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
-    # Ottieni o calcola classifica
     classification = RoundClassificationService.get_round_standings(
         gara_id, round_number
     )
-    if not classification:
-        # Calcola classifica se non esiste (questo metodo ritorna tuple, non oggetti)
-        RoundClassification.calculate_classification_after_round(gara_id, round_number)
-        # Ricarica la classifica dopo il calcolo (ora sono oggetti RoundClassification)
-        classification = RoundClassificationService.get_round_standings(
-            gara_id, round_number
-        )
 
     # Statistiche aggiuntive
     total_players = len(classification)

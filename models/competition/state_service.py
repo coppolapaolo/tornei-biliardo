@@ -225,6 +225,12 @@ class StateService:
 
         gara.status = GaraStatus.PLAYING.value
         db.session.add(gara)
+
+        # Le posizioni dell'ultimo turno possono già portare l'esito dello
+        # spareggio che si annulla (`apply_final_positions`).
+        from models.classification.classifica_di_turno import aggiorna_classifiche
+
+        aggiorna_classifiche(gara.id)
         return gara
 
     @staticmethod
