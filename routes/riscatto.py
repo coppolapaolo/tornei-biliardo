@@ -36,7 +36,8 @@ from flask_login import current_user, login_required
 from models.base import db
 from models.exceptions import DomainError
 from models.user.claim_request import ClaimRequest
-from models.user.claim_service import ClaimService, utente_anche_cancellato
+from models.identita.claim_service import ClaimService
+from models.user.cancellati import utente_anche_cancellato
 from models.user.models import User
 from routes.main import main_bp
 

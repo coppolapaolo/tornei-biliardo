@@ -369,7 +369,7 @@ class TestEliminazioneFisica:
             assert all(db.session.get(User, uid) is None for uid in fittizi_ids)
 
     def test_un_fittizio_non_si_anonimizza_ne_si_unisce(self, db_session):
-        from models.user.merge_service import UserMergeService
+        from models.identita.merge_service import UserMergeService
         from models.user.profile_service import UserProfileService
 
         direttore = _direttore(db_session)

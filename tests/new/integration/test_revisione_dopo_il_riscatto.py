@@ -46,7 +46,7 @@ from models.player.history_service import HistoryFilters, PlayerHistoryService
 from models.rating.models import MatchRatingHistory, RatingSystem
 from models.status_enum import Discipline, MatchStatus
 from models.tpa.services import TpaRefertoService
-from models.user.claim_service import ClaimService
+from models.identita.claim_service import ClaimService
 from models.user.role_enum import GrantableRole, UserRole
 from models.user.role_grant_service import RoleGrantService
 from models.user.services import UserService

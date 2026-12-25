@@ -8,7 +8,7 @@
 Prima dell'ADR-085 chi giocava una serata senza account se lo vedeva creare dal
 direttore, con email e password che nessuno ha mai usato. Questi utenti sono
 non registrati a tutti gli effetti: segnarli ``is_placeholder`` li rende
-riscattabili (ADR-086). I criteri stanno in ``models/user/placeholder_storici.py``.
+riscattabili (ADR-086). I criteri stanno in ``models/identita/placeholder_storici.py``.
 
 **Solo le gare vive** (emendamento del 2026-10-25). «Ha giocato» vuol dire
 almeno un'iscrizione a una gara non eliminata e non di prova, fuori da un
@@ -79,7 +79,7 @@ class Esito:
 
 
 def _descrivi_ricostruzione(ricostruzione: Any) -> str:
-    from models.user.placeholder_storici import ModoRicostruzione
+    from models.identita.placeholder_storici import ModoRicostruzione
 
     gara = ricostruzione.gara
     nome_gara = f"gara #{gara.id} «{gara.display_name}» del {gara.date}" if gara else ""
@@ -104,7 +104,7 @@ def _descrivi_ricostruzione(ricostruzione: Any) -> str:
 
 
 def _riga(utente: Any) -> str:
-    from models.user.placeholder_storici import iscrizioni_vive
+    from models.identita.placeholder_storici import iscrizioni_vive
 
     vive = iscrizioni_vive(utente)
     tutte = len(utente.inscriptions)
@@ -128,8 +128,8 @@ def elabora(commit: bool = False, user_ids: Optional[Sequence[int]] = None) -> E
     ``commit``, altrimenti annulla tutto alla fine.
     """
     from models import db
-    from models.user.claim_service import utente_anche_cancellato
-    from models.user.placeholder_storici import (
+    from models.user.cancellati import utente_anche_cancellato
+    from models.identita.placeholder_storici import (
         candidati_storici,
         completa_creatore,
         criteri_mancanti,

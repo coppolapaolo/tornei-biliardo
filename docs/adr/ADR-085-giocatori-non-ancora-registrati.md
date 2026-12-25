@@ -152,7 +152,7 @@ non registrati che aveva creato passano al destinatario, che sarà chi conferma.
 - ADR-058 (fittizi della prova), ADR-061 (transazioni annidate), ADR-062
   (notifiche nella lingua di chi riceve), ADR-084 (partita di altri due).
 - File correlati: `models/user/models.py`, `models/user/profile_service.py`,
-  `models/user/username_libero.py`, `models/user/merge_service.py`,
+  `models/user/username_libero.py`, `models/identita/merge_service.py`,
   `models/notification/services.py`,
   `models/individual_match/scored_match_service.py`,
   `models/competition/inscription_service.py`,

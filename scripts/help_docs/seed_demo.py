@@ -2426,7 +2426,7 @@ def _sfide_terzi_e_riscatti(db, players) -> dict:
     )
     from models.match.match_info_service import MatchInfoService
     from models.status_enum import Discipline, MatchStatus
-    from models.user.claim_service import ClaimService
+    from models.identita.claim_service import ClaimService
     from models.user.role_enum import UserRole
 
     andrea, paolo, davide, chiara = players[2], players[4], players[6], players[7]

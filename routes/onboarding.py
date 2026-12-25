@@ -56,7 +56,7 @@ def onboarding():
         # Chi ha già giocato in sala senza account può trovarsi fra i non
         # registrati con il suo nome (ADR-086): prima della dashboard, glieli
         # mostriamo. Nessuno con quel nome, nessun passo in più.
-        from models.user.claim_service import ClaimService
+        from models.identita.claim_service import ClaimService
 
         if ClaimService.omonimi(utente):
             return redirect(url_for("riscatto.omonimi"))

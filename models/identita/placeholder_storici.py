@@ -62,10 +62,9 @@ from typing import Any, Callable, List, Optional, Tuple, Union
 from sqlalchemy import and_, exists, or_, select
 
 from models.base import db
-
-from .models import User
-from .role_enum import UserRole
-from .session_models import UserSession
+from models.user.models import User
+from models.user.role_enum import UserRole
+from models.user.session_models import UserSession
 
 
 def _ha_sessioni(utente: User) -> bool:

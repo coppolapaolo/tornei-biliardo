@@ -11,6 +11,7 @@ from models import (
 from utils import admin_required
 from utils.route_helpers import handle_service_action
 from models.status_enum import DirectorRequestStatus
+from models.identita.merge_service import UserMergeService
 from models.user.services import UserService
 
 # Initialize the UserService
@@ -283,7 +284,9 @@ def merge_users():
     # Come per l'eliminazione: i nomi si leggono prima, perché dopo la
     # sorgente è anonimizzata.
     return handle_service_action(
-        action=lambda: UserService.merge_users(source_id, target_id, current_user.id),
+        action=lambda: UserMergeService.merge_users(
+            source_id, target_id, current_user.id
+        ),
         redirect_url=url_for("admin.user.users_list"),
         success_message=_(
             "%(source)s unito in %(target)s: partite, iscrizioni e statistiche "

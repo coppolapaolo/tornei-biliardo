@@ -17,7 +17,7 @@ from models import db
 from models.base import utc_now
 from models.user.models import User
 from models.user.role_enum import UserRole
-from models.user.services import UserService
+from models.identita.merge_service import UserMergeService
 from models.exceptions import ConflictError, ValidationError
 from models.competition.models import Gara
 from models.match.models import Match
@@ -96,7 +96,7 @@ def test_merge_reassigns_match_and_anonymizes_source(app, db_session):
 
     source_id = source.id
     match_id = match.id
-    UserService.merge_users(source_id, target.id, admin.id)
+    UserMergeService.merge_users(source_id, target.id, admin.id)
 
     reloaded_match = db_session.get(Match, match_id)
     assert reloaded_match.player1_id == target.id
@@ -130,7 +130,7 @@ def test_merge_dedup_user_level_no_integrity_error(app, db_session):
     db.session.commit()
 
     source_id = source.id
-    UserService.merge_users(source_id, target.id, admin.id)
+    UserMergeService.merge_users(source_id, target.id, admin.id)
 
     # Source UserLevel gone, target rebuilt from combined ledger (150).
     assert db_session.get(UserLevel, source_id) is None
@@ -159,7 +159,7 @@ def test_merge_head_to_head_aborts_and_rolls_back(app, db_session):
     source_id = source.id
 
     with pytest.raises(ConflictError):
-        UserService.merge_users(source_id, target.id, admin.id)
+        UserMergeService.merge_users(source_id, target.id, admin.id)
 
     # Source must be untouched (not anonymized).
     src = db_session.get(User, source_id)
@@ -231,7 +231,7 @@ def test_merge_no_sawarning_on_classification_recalc(app, db_session):
     source_id = source.id
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        UserService.merge_users(source_id, target.id, admin.id)
+        UserMergeService.merge_users(source_id, target.id, admin.id)
 
     identity_warnings = [
         w
@@ -260,7 +260,7 @@ def test_merge_rejects_self(app, db_session):
     admin = _user("admin")
     target = _user()
     with pytest.raises(ValidationError):
-        UserService.merge_users(target.id, target.id, admin.id)
+        UserMergeService.merge_users(target.id, target.id, admin.id)
 
 
 def test_merge_rejects_admin_account(app, db_session):
@@ -268,7 +268,7 @@ def test_merge_rejects_admin_account(app, db_session):
     other_admin = _user("admin")
     target = _user()
     with pytest.raises(ValidationError):
-        UserService.merge_users(other_admin.id, target.id, admin.id)
+        UserMergeService.merge_users(other_admin.id, target.id, admin.id)
 
 
 def test_merge_requires_admin_performer(app, db_session):
@@ -276,7 +276,7 @@ def test_merge_requires_admin_performer(app, db_session):
     target = _user()
     non_admin = _user()
     with pytest.raises(ValidationError):
-        UserService.merge_users(source.id, target.id, non_admin.id)
+        UserMergeService.merge_users(source.id, target.id, non_admin.id)
 
 
 def test_merge_fonde_le_iscrizioni_alla_stessa_gara(app, db_session):
@@ -318,7 +318,7 @@ def test_merge_fonde_le_iscrizioni_alla_stessa_gara(app, db_session):
     db.session.commit()
 
     vecchia_id, nuova_id = vecchia.id, nuova.id
-    UserService.merge_users(source.id, target.id, admin.id)
+    UserMergeService.merge_users(source.id, target.id, admin.id)
 
     rimaste = (
         db_session.query(Inscription)
@@ -363,7 +363,7 @@ def test_merge_iscrizione_attiva_batte_lista_attesa(app, db_session):
     )
     db.session.commit()
 
-    UserService.merge_users(source.id, target.id, admin.id)
+    UserMergeService.merge_users(source.id, target.id, admin.id)
 
     rimaste = (
         db_session.query(Inscription)
@@ -390,7 +390,7 @@ def test_merge_iscrizioni_a_gare_diverse_restano_due(app, db_session):
     db.session.add(Inscription(user_id=target.id, gara_id=gara_b.id))
     db.session.commit()
 
-    UserService.merge_users(source.id, target.id, admin.id)
+    UserMergeService.merge_users(source.id, target.id, admin.id)
 
     rimaste = db_session.query(Inscription).filter_by(user_id=target.id).all()
     assert {i.gara_id for i in rimaste} == {gara_a.id, gara_b.id}

@@ -31,7 +31,7 @@ from models.individual_match.scored_match_service import NuovoGiocatore
 from models.notification.models import Notification
 from models.exceptions import PermissionDeniedError
 from models.status_enum import MatchStatus
-from models.user.claim_service import ClaimService
+from models.identita.claim_service import ClaimService
 from models.user.role_enum import UserRole
 from models.user.services import UserService
 
