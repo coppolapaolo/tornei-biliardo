@@ -43,6 +43,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.schema import UniqueConstraint
 
 from models.base import db
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.exceptions import ConflictError, NotFoundError, ValidationError
 from models.user.models import User
 from models.user.role_enum import UserRole
@@ -438,6 +439,8 @@ class UserMergeService:
             )
             for round_number in rounds:
                 service.calculate_round_classification(gara_id, round_number)
+            # In una gara in corso i turni aperti non hanno classifica (ADR-097).
+            aggiorna_classifiche(gara_id)
             if rounds:
                 service.calculate_gara_classification(gara_id)
                 # Vedi `reapply_final_positions_if_resolved`: il ricalcolo dei

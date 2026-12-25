@@ -11,6 +11,7 @@ from __future__ import annotations
 from flask_babel import gettext as _
 
 from models.base import db, utc_now
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
 from models.exceptions import InvalidTransitionError
@@ -87,6 +88,8 @@ class MatchStateService:
             match.started_at = utc_now()
 
         db.session.add(match)
+        if was_completed and match.gara_id:
+            aggiorna_classifiche(match.gara_id, match.round_number)
         return match
 
     @staticmethod
@@ -100,6 +103,7 @@ class MatchStateService:
 
         Side effects:
         - Records PlayerEncounter for anti-rematch logic
+        - Updates the round classification (ADR-097)
         - Releases and reassigns table
         - Emits MatchCompletedEvent for gamification
 
@@ -188,9 +192,12 @@ class MatchStateService:
 
         # Post-completion side effects
         MatchStateService._record_encounter(match)
+        # Prima del tavolo: con i tavoli assegnati per classifica la partita
+        # in attesa si sceglie sulle posizioni aggiornate.
+        if match.gara_id:
+            aggiorna_classifiche(match.gara_id, match.round_number)
         MatchStateService._release_table(match)
         MatchStateService._emit_completion_event(match)
-        MatchStateService._update_classification_if_needed(match)
 
         return match
 
@@ -274,42 +281,6 @@ class MatchStateService:
         from models.events.base import EventBus
 
         EventBus.publish(MatchReopenedEvent(match_id=match.id))
-
-    @staticmethod
-    def _update_classification_if_needed(match: Match) -> None:
-        """Update classification if strategy requires it on match completion.
-
-        For strategies with ClassificationUpdateTiming.ON_MATCH_COMPLETE (e.g., Random),
-        this recalculates the overall classification after each match.
-
-        For strategies with ON_ROUND_COMPLETE (e.g., Amalfi), this does nothing -
-        classification is calculated by RoundService.update_round_progression().
-        """
-        if not match.gara_id:
-            return
-
-        gara = match.gara
-        if not gara:
-            return
-
-        # Use the new strategy behavior config to check timing
-        if not gara.should_update_classification_on_match_complete():
-            return
-
-        # For strategies that update on match complete, recalculate classification
-        # using the highest round number to aggregate ALL matches
-        from models.classification.models import RoundClassification
-
-        # Find the highest round with matches (for overall classification)
-        highest_round = (
-            db.session.query(db.func.max(Match.round_number))
-            .filter(Match.gara_id == gara.id)
-            .scalar()
-        ) or 1
-
-        # Recalculate overall classification
-        # For Random, this aggregates all rounds and sorts by racks_won
-        RoundClassification.calculate_classification_after_round(gara.id, highest_round)
 
 
 __all__ = ["MatchStateService"]

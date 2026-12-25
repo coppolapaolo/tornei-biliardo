@@ -14,6 +14,7 @@ from typing import Optional, Tuple
 from flask_babel import gettext as _
 
 from models.base import db, utc_now
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.exceptions import ConflictError, NotFoundError
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
@@ -273,6 +274,8 @@ class ScoringService:
 
             MatchStateService.emit_reopened_event(match)
             match.status = MatchStatus.PLAYING.value
+            if match.gara_id:
+                aggiorna_classifiche(match.gara_id, match.round_number)
 
             # La chiusura aveva liberato il tavolo, e magari l'aveva già dato
             # alla partita in attesa: la riaperta se lo riprende, o ne prende
@@ -641,6 +644,8 @@ class ScoringService:
                 match.status = MatchStatus.CLOSED_UNILATERALLY.value
                 db.session.add(match)
                 match.reset_confirmations()
+                if match.gara_id:
+                    aggiorna_classifiche(match.gara_id, match.round_number)
         else:
             # Convert player number to ID
             final_winner_id = (
@@ -824,6 +829,8 @@ class ScoringService:
         else:
             if match.status == MatchStatus.CLOSED_UNILATERALLY.value:
                 match.status = MatchStatus.PLAYING.value
+                if match.gara_id:
+                    aggiorna_classifiche(match.gara_id, match.round_number)
 
 
 __all__ = ["ScoringService"]

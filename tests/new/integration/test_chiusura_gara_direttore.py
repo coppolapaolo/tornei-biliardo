@@ -11,6 +11,7 @@ from datetime import date
 
 import pytest
 
+from models.classification.models import RoundClassification
 from models import Gara, Inscription, Match
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
@@ -75,6 +76,8 @@ def _gara_a_un_turno(db_session, status, *, spareggio):
                 status=MatchStatus.CLOSED_UNILATERALLY.value,
             )
         )
+    db_session.flush()
+    RoundClassification.calculate_classification_after_round(gara.id, 1)
     db_session.commit()
     return gara
 

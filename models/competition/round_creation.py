@@ -11,6 +11,7 @@ from typing import Optional, Set
 from flask_babel import gettext as _
 
 from models.base import db, transactional
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.match.distance import Distance
 from models.matchmaking.fase_finale import la_finale_del_turno
 from models.status_enum import GaraStatus
@@ -377,6 +378,10 @@ def create_matches_from_pairings(
                 trio_match.initialize_matchup()
                 MatchStateService.to_completed(match.id)
 
+    # Una X o un tavolino nascono conclusi, e possono nascere prima delle altre
+    # partite del turno: a turno creato la classifica si rimette in pari.
+    aggiorna_classifiche(gara.id, round_number)
+
 
 class RoundCreationService:
     """Round creation and match generation logic."""
@@ -419,6 +424,10 @@ class RoundCreationService:
         gara_da_verificare = db.session.get(Gara, gara_id)
         if gara_da_verificare is not None:
             verifica_turno_chiuso(gara_da_verificare, round_number)
+            # Il turno prima è chiuso e la sua classifica è l'ingresso
+            # dell'abbinamento. Le righe ci sono già; mancano solo in una gara
+            # cominciata prima che le scrivessero i risultati (ADR-097).
+            aggiorna_classifiche(gara_id, round_number - 1)
 
         total, n_normal, n_bye, n_trio = RoundCreationService._create_round_impl(
             gara_id, round_number, discipline_override

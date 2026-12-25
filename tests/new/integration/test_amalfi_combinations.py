@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from typing import List
 import uuid
 
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models import User, Gara, Match
 from models.user.role_enum import UserRole
 from models.status_enum import MatchStatus
@@ -110,7 +111,7 @@ def _complete_round_matches(gara_id: int, round_number: int):
 
         PlayerEncounterService.record_match_encounters(match)
 
-    db.session.flush()
+    aggiorna_classifiche(gara_id, round_number)
     RoundService.update_round_progression(gara_id)
 
 

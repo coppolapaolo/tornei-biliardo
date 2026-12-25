@@ -21,6 +21,7 @@ from datetime import date
 
 import pytest
 
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models import Gara, Match
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.role_enum import UserRole
@@ -219,10 +220,9 @@ def test_amalfi_gara_finita_termina_dalla_fascia(admin_client, db_session):
 def test_amalfi_parimerito_avvia_lo_spareggio_dalla_fascia(admin_client, db_session):
     """Turni finiti con parimerito nel podio: 'Avvia lo spareggio' in cima.
 
-    Il parimerito deve nascere dai risultati veri (la classifica viene
-    ricalcolata a ogni vista): due vincitori con lo stesso 5-3 finiscono
-    entrambi a (1 vittoria, +2 rack) e vanno spareggiati. La striscia
-    guadagna la tacca dello spareggio.
+    Il parimerito deve nascere dai risultati veri: due vincitori con lo
+    stesso 5-3 finiscono entrambi a (1 vittoria, +2 rack) e vanno spareggiati.
+    La striscia guadagna la tacca dello spareggio.
     """
     gara = _make_gara(db_session, strategy="amalfi", rounds_count=1, current_round=1)
     _make_match(
@@ -231,6 +231,8 @@ def test_amalfi_parimerito_avvia_lo_spareggio_dalla_fascia(admin_client, db_sess
     _make_match(
         db_session, gara, 5, 3, MatchStatus.CLOSED_UNILATERALLY.value, suffix="b"
     )
+    aggiorna_classifiche(gara.id)
+    db_session.commit()
 
     resp = admin_client.get(f"/admin/gara/{gara.id}")
     assert resp.status_code == 200

@@ -408,15 +408,11 @@ class TableAssignmentService:
 
     @staticmethod
     def _classification_positions(gara_id: int) -> dict[int, int]:
-        """Posizioni della classifica provvisoria AGGIORNATA della gara.
+        """Posizioni della classifica complessiva della gara (formula casuale).
 
-        Ricalcola la classifica prima di leggerla: al completamento dell'ultimo
-        match di un turno questo metodo viene raggiunto (via
-        release_and_reassign_table) PRIMA che MatchStateService aggiorni la
-        classifica, quindi senza ricalcolo l'ordinamento dell'ondata successiva
-        userebbe una classifica priva dell'ultimo risultato. Per la strategia
-        random la classifica al round piu' alto aggrega tutti i match conclusi
-        (classifica complessiva), come in detail.py / state_service.
+        È quella del turno più alto, che somma tutte le partite concluse. Chi
+        chiude una partita aggiorna la classifica prima di liberare il tavolo
+        (`classifica_di_turno`), quindi l'ultimo risultato c'è già.
         """
         from models.classification.models import RoundClassification
 
@@ -425,8 +421,6 @@ class TableAssignmentService:
             .filter(Match.gara_id == gara_id)
             .scalar()
         ) or 1
-
-        RoundClassification.calculate_classification_after_round(gara_id, highest_round)
 
         rows = (
             db.session.query(RoundClassification.user_id, RoundClassification.position)

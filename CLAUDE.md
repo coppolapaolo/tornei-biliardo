@@ -603,6 +603,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [094](docs/adr/ADR-094-registro-delle-impostazioni-di-gara.md) | le impostazioni di gara si **descrivono una volta** in `models/competition/impostazioni.py` (da quale colonna del campionato, cosa vuol dire il vuoto, per quali formati): un'impostazione nuova si aggiunge lì, e proposte, preset, nascita della gara e fasce la ricavano; un test chiede dove si legge nel Regolamento |
 | [095](docs/adr/ADR-095-handicap-in-triangoli-per-categoria.md) | l'handicap ha un **tipo** (`Gara.handicap_type`): al tavolo, o **in triangoli per categoria** — chi ha `Categoria.livello` più alto parte da +n, fissato su `Match.player*_handicap`; il punteggio **comprende** il vantaggio, quindi il limite è `Match.score_limit`, e «quanti ne ha vinti» è `racks_won`, mai `player*_score` |
 | [096](docs/adr/ADR-096-un-solo-lettore-per-le-partite-di-un-giocatore.md) | le partite di **una persona** le legge `models/partite/`: `voce.py` traduce una riga, `lettura.py` sceglie quali contano, `conteggio.py` conta; triangoli (`racks_*`) distinti dal risultato mostrato; i conti su molti giocatori restano SQL con le condizioni di `certificazione.py` |
+| [097](docs/adr/ADR-097-la-classifica-di-turno-la-scrive-chi-cambia-il-risultato.md) | le righe di un turno esistono **se e solo se il turno è chiuso**: le scrive chi cambia un risultato, con `aggiorna_classifiche` nella stessa transazione (non un evento: il bus ingoia gli errori); pagine e schermo in sala leggono `classifica_corrente` |
 
 ---
 

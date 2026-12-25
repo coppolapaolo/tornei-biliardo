@@ -15,6 +15,7 @@ from datetime import date
 
 import pytest
 
+from models.classification.classifica_di_turno import aggiorna_classifiche
 from models import Gara, Match, User
 from models.status_enum import GaraStatus, MatchStatus, Discipline
 from models.match.table_assignment_service import TableAssignmentService
@@ -103,6 +104,9 @@ class TestTableAssignmentByRanking:
         m4 = self._add_match(db_session, gara, 2, b, e)
         m5 = self._add_match(db_session, gara, 2, d, a)
         m6 = self._add_match(db_session, gara, 2, f, c)
+        # La complessiva sta sul turno più alto: si scrive a turni creati.
+        aggiorna_classifiche(gara.id)
+        db_session.commit()
         return m4, m5, m6
 
     def test_ranked_mode_waits_for_previous_round_completion(self, db_session, players):
