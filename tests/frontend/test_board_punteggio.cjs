@@ -2,14 +2,13 @@
  * Headless automation per static/js/board_punteggio.js — il tabellone
  * orizzontale che si aggiorna senza ricaricare la pagina.
  *
- * Fino al 26/12/2026 la pastiglia SPACCA spariva al primo triangolo e non
- * tornava finché il tabellone restava aperto (issue #300): con «spacca chi ha
- * vinto» nessun altro segno sul tabellone dice di chi è il tiro di apertura.
+ * Tre difetti delle sfide, tutti trovati il 26/12/2026 e tutti figli di un
+ * tabellone che riscriveva le cifre e lasciava indietro il resto:
  *
- * 1. la pastiglia sta su chi dice il server, e si sposta ogni volta;
- * 2. se il server non lo dice, o nessuno lo sa, tace su tutte e due le metà;
- * 3. cifre e trattini seguono il punteggio, anche quando scende;
- * 4. il trattino appena acceso è premibile solo se si sa quale triangolo è.
+ * - SPACCA spariva al primo triangolo (issue #300);
+ * - «Annulla» toglieva l'ultimo triangolo di chi aveva vinto **prima** della
+ *   ricarica, non l'ultimo segnato: con B appena segnato spariva quello di A;
+ * - il trattino acceso restava `disabled`, quindi il runout non si marcava.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -22,76 +21,121 @@ const SRC = fs.readFileSync(
   path.join(__dirname, "..", "..", "static", "js", "board_punteggio.js"),
   "utf8"
 );
+const A = 7;
+const B = 9;
 
-function tabellone() {
-  const meta = [7, 9].map(function (id) {
+// `spenti`: i trattini fino al traguardo; zero dove un traguardo non c'è.
+function tabellone(spenti) {
+  const meta = [A, B].map(function (id) {
     return '<div class="c7-board__half" data-player-id="' + id + '">' +
       '<span class="c7-board__break" hidden>spacca</span>' +
       '<span class="c7-board__name"></span><span class="c7-board__num">0</span>' +
-      '<button class="c7-board__pip is-off"></button>'.repeat(3) + "</div>";
+      '<span class="c7-board__pips" data-etichetta="Chiuso in un turno">' +
+      '<button class="c7-board__pip is-off" disabled aria-hidden="true"></button>'.repeat(spenti) +
+      "</span></div>";
   }).join("");
-  const w = new JSDOM('<!doctype html><body><div id="b">' + meta + "</div></body>",
+  const w = new JSDOM('<!doctype html><body><div id="b">' + meta +
+    '<button data-board-undo data-player-id="" disabled></button></div></body>',
     { runScripts: "outside-only" }).window;
   w.eval(SRC);
   const board = w.document.getElementById("b");
   const tutti = function (sel) { return Array.from(board.querySelectorAll(sel)); };
+  const triangoli = { [A]: 0, [B]: 0 };
+  let numero = 40;
   return {
     scrivi: function (stato) { return w.c7BoardPunteggio.scrivi(board, stato); },
+    // Un triangolo a `chi`, come lo racconta il server. `vantaggio`: l'handicap di A.
+    segna: function (chi, altro) {
+      const extra = Object.assign({ vantaggio: 0 }, altro);
+      triangoli[chi] += 1;
+      numero += 1;
+      const stato = {
+        winner_id: chi, rack_id: numero, next_break_player_id: extra.apre,
+        player1_score: triangoli[A] + extra.vantaggio, player2_score: triangoli[B],
+        player1_racks: triangoli[A], player2_racks: triangoli[B],
+      };
+      w.c7BoardPunteggio.scrivi(board, stato);
+      return stato;
+    },
     spacca: function () {
       return tutti(".c7-board__half")
         .filter(function (m) { return !m.querySelector(".c7-board__break").hidden; })
         .map(function (m) { return Number(m.dataset.playerId); });
     },
     cifre: function () { return tutti(".c7-board__num").map(function (n) { return n.textContent; }); },
-    accesi: function () { return tutti(".c7-board__pip.is-on").length; },
-    premibili: function () {
-      return tutti(".c7-board__pip[data-rack-id]").map(function (p) { return p.dataset.rackId; });
+    accesi: function () {
+      return tutti(".c7-board__half").map(function (m) {
+        return m.querySelectorAll(".c7-board__pip.is-on").length;
+      });
     },
+    premibili: function () {
+      return tutti(".c7-board__pip[data-rack-id]:not([disabled]):not([aria-hidden])")
+        .map(function (p) { return Number(p.dataset.rackId); });
+    },
+    annulla: board.querySelector("[data-board-undo]"),
   };
 }
 
-// 1. La pastiglia segue il server, triangolo dopo triangolo.
+// La pastiglia segue il server; se il dato manca, o nessuno lo sa, tace.
 (function () {
-  const t = tabellone();
-  t.scrivi({ player1_score: 1, player2_score: 0, next_break_player_id: 7 });
-  assert.deepStrictEqual(t.spacca(), [7]);
-  t.scrivi({ player1_score: 1, player2_score: 1, next_break_player_id: 9 });
-  assert.deepStrictEqual(t.spacca(), [9]);
-  t.scrivi({ player1_score: 2, player2_score: 1, next_break_player_id: 7 });
-  assert.deepStrictEqual(t.spacca(), [7]);
-})();
-
-// 2. Meglio muta che bugiarda.
-(function () {
-  const t = tabellone();
-  t.scrivi({ player1_score: 1, player2_score: 0, next_break_player_id: 7 });
-  t.scrivi({ player1_score: 2, player2_score: 0 });
+  const t = tabellone(3);
+  t.segna(A, { apre: A });
+  assert.deepStrictEqual(t.spacca(), [A]);
+  t.segna(B, { apre: B });
+  assert.deepStrictEqual(t.spacca(), [B]);
+  t.segna(B, { apre: null });
   assert.deepStrictEqual(t.spacca(), []);
-  t.scrivi({ player1_score: 2, player2_score: 1, next_break_player_id: null });
+  t.segna(A, { apre: A });
+  t.segna(A);
   assert.deepStrictEqual(t.spacca(), []);
 })();
 
-// 3. Cifre e trattini, anche all'indietro.
+// «Annulla» toglie sempre l'ultimo triangolo segnato, e si accende col primo.
 (function () {
-  const t = tabellone();
-  t.scrivi({ player1_score: 2, player2_score: 1 });
-  assert.deepStrictEqual(t.cifre(), ["2", "1"]);
-  assert.strictEqual(t.accesi(), 3);
-  t.scrivi({ player1_score: 1, player2_score: 1 });
+  const t = tabellone(3);
+  assert.strictEqual(t.annulla.disabled, true);
+  t.segna(A);
+  assert.strictEqual(t.annulla.disabled, false);
+  assert.strictEqual(t.annulla.dataset.playerId, String(A));
+  t.segna(B);
+  assert.strictEqual(t.annulla.dataset.playerId, String(B));
+})();
+
+// Il trattino appena acceso si può premere, e sa quale triangolo è.
+(function () {
+  const t = tabellone(3);
+  t.segna(A);
+  t.segna(B);
+  assert.deepStrictEqual(t.accesi(), [1, 1]);
+  assert.deepStrictEqual(t.premibili(), [41, 42]);
+})();
+
+// Senza un traguardo («esattamente N», formato libero) i trattini si aggiungono.
+(function () {
+  const t = tabellone(0);
+  t.segna(A);
+  t.segna(A);
+  assert.deepStrictEqual(t.accesi(), [2, 0]);
+  assert.deepStrictEqual(t.premibili(), [41, 42]);
+})();
+
+// Con l'handicap in triangoli (ADR-095) il punteggio comprende il vantaggio, i
+// trattini no.
+(function () {
+  const t = tabellone(0);
+  t.segna(A, { vantaggio: 2 });
+  assert.deepStrictEqual(t.cifre(), ["3", "0"]);
+  assert.deepStrictEqual(t.accesi(), [1, 0]);
+})();
+
+// Un evento partito prima dell'ultimo tocco non riporta indietro il punteggio.
+(function () {
+  const t = tabellone(3);
+  const vecchio = t.segna(A);
+  t.segna(B);
+  assert.strictEqual(t.scrivi(vecchio), false);
   assert.deepStrictEqual(t.cifre(), ["1", "1"]);
-  assert.strictEqual(t.accesi(), 2);
-})();
-
-// 4. Il trattino prende il numero del triangolo dalla risposta a chi segna; un
-//    evento che non lo porta non lo cancella, un triangolo tolto sì.
-(function () {
-  const t = tabellone();
-  t.scrivi({ player1_score: 0, player2_score: 1, winner_id: 9, rack_id: 42 });
-  assert.deepStrictEqual(t.premibili(), ["42"]);
-  t.scrivi({ player1_score: 0, player2_score: 1, winner_id: 9 });
-  assert.deepStrictEqual(t.premibili(), ["42"]);
-  t.scrivi({ player1_score: 0, player2_score: 0 });
-  assert.deepStrictEqual(t.premibili(), []);
+  assert.strictEqual(t.annulla.dataset.playerId, String(B));
 })();
 
 console.log("test_board_punteggio: ok");

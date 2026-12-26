@@ -23,7 +23,7 @@ from models.user.permissions import RoleRequirement
 from models.live_event import emit_individual_match_event
 from utils.local_time import parse_local_datetime
 from utils.safe_redirect import safe_next_url
-from utils.status_ui import match_scoring_state
+from utils.status_ui import aggiornamento_tabellone
 
 from . import individual_match_bp
 from .scored import player_director_or_scorer
@@ -226,47 +226,24 @@ def add_rack(match_id):
 
         match = db.session.get(IndividualMatch, match_id)
         db.session.refresh(match)  # Force fresh state after @transactional commit
+        aggiornamento = aggiornamento_tabellone(match, rack)
         emit_individual_match_event(
             match_id,
             "rack_updated",
             {
+                **aggiornamento,
                 "action": "added",
-                "rack_number": rack.rack_number,
-                "winner_id": winner_id,
-                "player1_score": match.player1_score,
-                "player2_score": match.player2_score,
                 "is_ready_for_validation": match.is_ready_for_validation(),
-                # `can_add` viaggia anche nell'evento: chi lo riceve ha il
-                # tabellone aperto e deve decidere se gli basta riscrivere le
-                # cifre. Non dipende da chi guarda (vedi `match_scoring_state`).
-                "can_add": match_scoring_state(match, current_user)["can_add"],
-                # Chi apre il prossimo triangolo lo sa il modello: il tabellone
-                # sposta la pastiglia SPACCA senza ricaricare (issue #300).
-                "next_break_player_id": match.next_break_player_id,
                 "added_by": current_user.id,
             },
         )
 
         if request.is_json:
-            # `can_add`: si può ancora segnare? Non è `is_ready_for_validation`,
-            # che nel **formato libero** è vera fin dal primo triangolo pur
-            # restando la partita apertissima. Serve al tabellone per sapere se
-            # gli basta riscrivere due cifre o se deve cambiare quel che offre
-            # — e quindi se la pagina va ricaricata.
             return jsonify(
                 {
+                    **aggiornamento,
                     "success": True,
-                    # `rack_id`: senza, il trattino che si accende sul
-                    # tabellone resta muto — non saprebbe **quale** triangolo
-                    # marcherebbe, e il tabellone non si ricarica (ADR-056).
-                    "rack_id": rack.id,
-                    "rack_number": rack.rack_number,
-                    "winner_id": winner_id,
-                    "player1_score": match.player1_score,
-                    "player2_score": match.player2_score,
                     "is_ready_for_validation": match.is_ready_for_validation(),
-                    "can_add": match_scoring_state(match, current_user)["can_add"],
-                    "next_break_player_id": match.next_break_player_id,
                 }
             )
         else:

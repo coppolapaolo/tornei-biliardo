@@ -231,6 +231,10 @@ allora nascondeva la pastiglia per non mostrarne una sbagliata: chi giocava col
 telefono sulla sponda non la rivedeva più. Ora la risposta di `racks/add` e
 l'evento `rack_updated` portano `next_break_player_id`, e
 `static/js/board_punteggio.js` la sposta. La regola resta solo nel modello.
+Con la pastiglia si riscrivono il bersaglio di «Annulla» e i trattini nuovi, che
+fino ad allora restavano quelli del caricamento: «Annulla» toglieva il triangolo
+del giocatore sbagliato e il runout non si marcava. I dati li prepara
+`aggiornamento_tabellone` (`utils/status_ui.py`), uguali per risposta ed evento.
 
 **Le due domande vivono sul mixin, non nelle due classi.** `active_racks()`,
 `next_break_player_id`, `needs_lag` e `breaker_of_first_rack` stanno in

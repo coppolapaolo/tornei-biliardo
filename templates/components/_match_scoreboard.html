@@ -75,8 +75,10 @@
    chrome permanente sul tabellone — che vanificherebbe il guadagno.
 #}
 {% macro board_pips(pips, behind, marcabile) %}
-{% if pips %}
-<span class="c7-board__pips">
+{# Anche vuota: dove non c'e' un traguardo i trattini li aggiunge
+   `board_punteggio.js`, uno per triangolo vinto. #}
+{% if pips or marcabile %}
+<span class="c7-board__pips" data-etichetta="{{ _('Chiuso in un turno') }}">
     {% for pip in pips %}
     {% if marcabile %}
     {# Anche i trattini **spenti** sono `<button>`, non `<span>`: il tabellone
@@ -403,8 +405,12 @@
         {% if not board.can_add %}
         <span class="c7-board__note">{{ _('Serve un tavolo assegnato prima di iniziare.') }}</span>
         {% endif %}
-        <button type="button" class="c7-board__undo c7-board__undo--wide"
-                onclick="{{ remove_rack }}({{ last_rack.winner_id if last_rack else 0 }}, this)"
+        {# Di chi e' l'ultimo triangolo sta in un attributo: cambia a ogni
+           triangolo segnato senza ricaricare, e un numero scritto
+           nell'`onclick` annullava quello del giocatore sbagliato. #}
+        <button type="button" class="c7-board__undo c7-board__undo--wide" data-board-undo
+                data-player-id="{{ last_rack.winner_id if last_rack }}"
+                onclick="{{ remove_rack }}(Number(this.dataset.playerId), this)"
                 {% if not puo_annullare %}disabled{% endif %}>
             <i class="fas fa-rotate-left"></i><span>{{ _('Annulla il triangolo') }}</span>
         </button>

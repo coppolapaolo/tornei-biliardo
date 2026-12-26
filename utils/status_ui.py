@@ -422,6 +422,33 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
     }
 
 
+def aggiornamento_tabellone(match: Any, rack: Any) -> Dict[str, Any]:
+    """Cosa serve al tabellone aperto quando si segna un triangolo.
+
+    Il tabellone non si ricarica (vedi ``_match_scoreboard.html``): riscrive
+    ciò che cambia con questi dati, che arrivano a chi segna nella risposta e
+    all'avversario nell'evento. Li legge ``static/js/board_punteggio.js``.
+
+    I triangoli si contano a parte dal punteggio, che con l'handicap in
+    triangoli comprende il vantaggio (ADR-095): i trattini sono triangoli
+    giocati.
+    """
+    vincitori = [r.winner_id for r in match.active_racks()]
+    return {
+        "rack_id": rack.id,
+        "rack_number": rack.rack_number,
+        "winner_id": rack.winner_id,
+        "player1_score": match.player1_score,
+        "player2_score": match.player2_score,
+        "player1_racks": vincitori.count(match.player1_id),
+        "player2_racks": vincitori.count(match.player2_id),
+        "next_break_player_id": match.next_break_player_id,
+        # Non dipende da chi guarda. E non è `is_ready_for_validation`, che nel
+        # formato libero è vera dal primo triangolo a partita apertissima.
+        "can_add": match_scoring_state(match, None)["can_add"],
+    }
+
+
 def register_status_filters(app) -> None:
     """Registra filtri **e** funzioni globali nel jinja_env dell'app Flask."""
     # Stato del segnapunti, condiviso fra vista verticale e tabellone (8b).
