@@ -78,6 +78,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 - **La guida mostra l'indirizzo vero della vetrina.** Nella schermata che
   spiega quale link condividere compariva l'indirizzo locale di chi l'aveva
   catturata (#454).
+- **Nella dashboard tornano le gare vicine.** Quando c'era almeno una gara con
+  le iscrizioni aperte nella provincia dove si gioca, la richiesta andava in
+  errore e la sezione restava nascosta, senza dirlo.
 - **La home e le statistiche delle sfide contano come lo storico.** La home
   non vedeva le partite a tre: chi aveva giocato solo quelle risultava appena
   iscritto. La pagina delle sfide sommava i set al posto dei triangoli, e
