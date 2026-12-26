@@ -355,7 +355,7 @@ quella del giocatore stesso, non di chi chiede.
   vittima un link verso il proprio dominio, e aprendolo lei gli consegnava il
   token. Ora l'origine è `PUBLIC_BASE_URL` (`Config.environment_settings`,
   in produzione `https://www.torneibiliardo.it` se la variabile manca),
-  letta da un solo punto, `utils/indirizzo_pubblico.indirizzo_per_le_email`.
+  letta da un solo punto, `utils/indirizzo_pubblico.indirizzo_del_sito`.
   In sviluppo e nei test, senza valore, si ripiega sulla richiesta.
 
 **Presidi.** `tests/new/integration/test_email_senza_rivelare.py` (risposta

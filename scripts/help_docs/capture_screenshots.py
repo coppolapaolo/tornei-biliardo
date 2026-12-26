@@ -40,6 +40,9 @@ sys.path.insert(0, str(REPO_ROOT))
 MANIFEST = REPO_ROOT / "help_content" / "screenshots.yaml"
 OUTPUT_DIR = REPO_ROOT / "static" / "img" / "help"
 
+# L'indirizzo che la guida mostra dove l'app scrive il link di una pagina pubblica.
+SITO_PUBBLICO = "https://www.torneibiliardo.it"
+
 # L'app e' tradotta, quindi le schermate lo sono anche loro: una guida inglese
 # con i pulsanti in italiano manderebbe il lettore a cercare comandi che nella
 # sua interfaccia non esistono. Le catture finiscono in
@@ -650,7 +653,14 @@ def serve_app(base_url: str) -> subprocess.Popen:
                 f"    PORT=5099 python scripts/help_docs/capture_screenshots.py "
                 f"--serve --base-url http://127.0.0.1:5099"
             )
-    env = dict(os.environ, DEBUG_MODE="true", FLASK_ENV="development")
+    # Dove la guida mostra il link da condividere deve comparire il sito vero, non
+    # la macchina di chi cattura con la sua porta (issue #454).
+    env = dict(
+        os.environ,
+        DEBUG_MODE="true",
+        FLASK_ENV="development",
+        PUBLIC_BASE_URL=SITO_PUBBLICO,
+    )
     return subprocess.Popen(
         [sys.executable, "app.py"],
         cwd=str(REPO_ROOT),
