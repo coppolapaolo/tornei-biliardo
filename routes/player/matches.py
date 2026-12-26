@@ -12,6 +12,7 @@ from models.exceptions import http_status_for_exception
 from models.live_event import emit_gara_event, emit_match_event
 from utils import match_player_required, trio_player_required
 from utils.route_helpers import safe_json_error
+from utils.status_ui import aggiornamento_tabellone
 
 from . import player_bp
 
@@ -186,16 +187,13 @@ def add_rack_simplified(match_id):
 
         # Emit event AFTER transaction committed (for real-time updates)
 
+        # `autore`: chi ha segnato ha già la risposta, la sua pagina non si
+        # ricarica per l'evento (issue #464).
+        aggiornamento = aggiornamento_tabellone(match, rack)
         emit_match_event(
             match_id,
             "rack_added",
-            {
-                "match_id": match_id,
-                "player1_score": match.player1_score,
-                "player2_score": match.player2_score,
-                "winner_id": winner_id,
-                "rack_number": rack.rack_number,
-            },
+            {**aggiornamento, "match_id": match_id, "autore": current_user.id},
         )
 
         # Also emit to gara scope for directors watching gara_detail
@@ -212,11 +210,8 @@ def add_rack_simplified(match_id):
 
         return jsonify(
             {
+                **aggiornamento,
                 "success": True,
-                "rack_id": rack.id,
-                "rack_number": rack.rack_number,
-                "player1_score": match.player1_score,
-                "player2_score": match.player2_score,
                 "is_ready_for_validation": match.is_ready_for_validation(),
             }
         )

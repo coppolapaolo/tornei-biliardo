@@ -133,6 +133,43 @@ async function reload_on_events_passa_da_qui() {
   assert.strictEqual(amb.ricariche.length, 1);
 }
 
+// Il segnapunti di gara scrive il triangolo sul posto (issue #464): se la pagina
+// dice di averlo già mostrato non si ricarica, per ogni altro evento sì.
+async function l_evento_gia_mostrato_non_ricarica() {
+  const amb = ambiente();
+  // Il primo giro legge solo il cursore, gli eventi arrivano dal secondo.
+  const giri = [[], [{ type: "rack_added" }], [{ type: "rack_removed" }]];
+  amb.finestra.fetch = function () {
+    const corpo = { cursor: 1, events: giri.shift() || [] };
+    return Promise.resolve({
+      status: 200,
+      ok: true,
+      redirected: false,
+      json: function () {
+        return Promise.resolve(corpo);
+      },
+    });
+  };
+  const visti = [];
+  const ricaricheAlMomento = [];
+  const poller = amb.finestra.Polling.reloadOnEvents({
+    url: "/sse/poll/match/1",
+    reloadOn: ["rack_added", "rack_removed"],
+    interval: 100,
+    ricarica: amb.ricarica,
+    senzaRicaricare: function (evento) {
+      visti.push(evento.type);
+      ricaricheAlMomento.push(amb.ricariche.length);
+      return evento.type === "rack_added";
+    },
+  });
+  await aspetta(1200);
+  poller.stop();
+  assert.deepStrictEqual(visti, ["rack_added", "rack_removed"]);
+  assert.deepStrictEqual(ricaricheAlMomento, [0, 0]);
+  assert.strictEqual(amb.ricariche.length, 1);
+}
+
 (async function () {
   const prove = [
     a_riposo_ricarica_subito,
@@ -140,6 +177,7 @@ async function reload_on_events_passa_da_qui() {
     aspetta_la_fine_dell_inerzia,
     una_volta_sola,
     reload_on_events_passa_da_qui,
+    l_evento_gia_mostrato_non_ricarica,
   ];
   for (const prova of prove) {
     await prova();

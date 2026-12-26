@@ -67,6 +67,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   triangolo poteva risultare break and run. Ora le due domande compaiono al
   posto dei «+1», «spacca» dice a chi tocca aprire, e nell'elenco dei triangoli
   un cerchio segna quelli chiusi in un solo turno (#241).
+- **In gara si segna senza aspettare.** Col telefono ruotato ogni triangolo
+  ricaricava tutta la pagina: lento, e intanto lo schermo poteva spegnersi. Ora
+  il tabellone si aggiorna sul posto, anche sul telefono dell'avversario, come
+  nelle sfide (#464).
 - **Nelle sfide «Annulla il triangolo» toglie quello giusto.** Sul tabellone a
   telefono ruotato poteva togliere l'ultimo triangolo dell'altro giocatore:
   ricordava chi aveva vinto quando la pagina si era caricata, non dopo.

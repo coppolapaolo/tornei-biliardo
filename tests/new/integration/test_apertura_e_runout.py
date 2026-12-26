@@ -632,6 +632,32 @@ class TestLeRouteDelTabellone:
         assert smarca.get_json()["is_run_out"] is False
         assert smarca.get_json()["letter"] == ""
 
+    def test_segnare_in_gara_porta_quello_che_serve_al_tabellone(self, app, db_session):
+        """Il tabellone della gara non si ricarica a ogni triangolo (issue
+        #464): risposta ed evento dicono la stessa cosa, e l'evento dice anche
+        chi ha segnato, perché la sua pagina non si ricarichi."""
+        gioc = _giocatori(db_session)
+        _, _, match = _match_di_gara(
+            db_session, gioc, break_rule=BreakRule.WINNER_BREAKS
+        )
+        match.table_assignment = "1"
+        db_session.commit()
+        match_id, ids = match.id, [g.id for g in gioc]
+        client = app.test_client()
+        self._login(client, gioc[0])
+
+        risposta = client.post(
+            f"/player/match/{match_id}/racks/add", data={"winner_id": ids[1]}
+        ).get_json()
+
+        evento = events_since(EventScope.MATCH, match_id, 0)[-1]
+        assert evento["type"] == "rack_added"
+        assert evento["data"]["autore"] == ids[0]
+        for dati in (risposta, evento["data"]):
+            assert dati["can_add"] is True
+            assert dati["winner_id"] == dati["next_break_player_id"] == ids[1]
+            assert (dati["player1_racks"], dati["player2_racks"]) == (0, 1)
+
     def test_un_triangolo_di_un_altra_partita_non_si_marca(self, app, db_session):
         """L'id del triangolo arriva dal client: non basta che esista."""
         gioc = _giocatori(db_session)
