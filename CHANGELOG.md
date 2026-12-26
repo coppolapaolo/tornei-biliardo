@@ -66,6 +66,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   telefono ruotato la pastiglia spariva al primo triangolo e tornava solo
   chiudendo il tabellone. Ora si sposta a ogni triangolo, anche sul telefono
   dell'avversario (#300).
+- **Nella vista sala la locandina si vede intera.** Su computer e TV era larga
+  quanto lo schermo e ne restava visibile circa un terzo. Ora sta a sinistra,
+  col nome della gara e il turno accanto, e i tavoli hanno più spazio (#769).
 - **La home e le statistiche delle sfide contano come lo storico.** La home
   non vedeva le partite a tre: chi aveva giocato solo quelle risultava appena
   iscritto. La pagina delle sfide sommava i set al posto dei triangoli, e

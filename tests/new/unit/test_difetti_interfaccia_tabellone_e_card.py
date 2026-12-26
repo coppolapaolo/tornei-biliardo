@@ -189,3 +189,16 @@ def test_i_miei_preset_non_sono_una_card_dentro_una_card():
     testo = (TEMPLATES / "admin" / "preset_miei.html").read_text(encoding="utf-8")
     assert '<section class="c7-card">' not in testo
     assert "c7-rows--sunk" not in testo
+
+
+def test_la_locandina_in_sala_non_si_ritaglia():
+    """Issue #769: larga quanto lo schermo, se ne vedeva un terzo.
+
+    La cornice tiene le proporzioni della locandina a ogni larghezza, e
+    un'immagine di altra forma ci sta dentro intera.
+    """
+    cornice = _dichiarazioni(".c7-sala__locandina")
+    assert _valore(cornice, "aspect-ratio") == "1200 / 630"
+    desktop = _dichiarazioni(".c7-sala__locandina", "min-width: 992px")
+    assert _valore(desktop, "aspect-ratio") is None
+    assert _valore(_dichiarazioni(".c7-sala__locandina img"), "object-fit") == "contain"
