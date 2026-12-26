@@ -46,7 +46,7 @@ def api_nearby_gare():
         gare_data.append(
             {
                 "id": gara.id,
-                "name": gara.nome or f"Gara #{gara.number}",
+                "name": gara.name or f"Gara #{gara.number}",
                 "date": gara.date.isoformat() if gara.date else None,
                 "time": gara.time.strftime("%H:%M") if gara.time else None,
                 "venue_name": venue.name if venue else gara.location_display,
@@ -60,7 +60,7 @@ def api_nearby_gare():
                 "inscription_end": (
                     gara.inscription_end.isoformat() if gara.inscription_end else None
                 ),
-                "current_inscriptions": gara.active_inscription_count,
+                "current_inscriptions": gara.get_active_inscriptions_count(),
                 "max_participants": gara.max_participants,
             }
         )
