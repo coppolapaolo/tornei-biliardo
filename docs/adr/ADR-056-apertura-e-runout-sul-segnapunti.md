@@ -225,6 +225,13 @@ triangoli già giocati non devono cambiare padrone, perché con loro
 cambierebbero le B/R nel profilo dei giocatori. È lo stesso schema
 dell'ADR-027 — `Distance` VO derivato, `match_distance` persistito.
 
+**La pastiglia si sposta senza ricaricare** (emendamento 2026-12-26, issue
+#300). Il tabellone delle sfide non si ricarica a ogni triangolo, e fino ad
+allora nascondeva la pastiglia per non mostrarne una sbagliata: chi giocava col
+telefono sulla sponda non la rivedeva più. Ora la risposta di `racks/add` e
+l'evento `rack_updated` portano `next_break_player_id`, e
+`static/js/board_punteggio.js` la sposta. La regola resta solo nel modello.
+
 **Le due domande vivono sul mixin, non nelle due classi.** `active_racks()`,
 `next_break_player_id`, `needs_lag` e `breaker_of_first_rack` stanno in
 `BaseMatchMixin`, condiviso da `Match` e `IndividualMatch`. Il primo servizio

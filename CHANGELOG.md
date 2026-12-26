@@ -62,6 +62,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Sul tabellone delle sfide «SPACCA» resta su chi deve spaccare.** Col
+  telefono ruotato la pastiglia spariva al primo triangolo e tornava solo
+  chiudendo il tabellone. Ora si sposta a ogni triangolo, anche sul telefono
+  dell'avversario (#300).
 - **La home e le statistiche delle sfide contano come lo storico.** La home
   non vedeva le partite a tre: chi aveva giocato solo quelle risultava appena
   iscritto. La pagina delle sfide sommava i set al posto dei triangoli, e

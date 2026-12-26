@@ -278,11 +278,11 @@ def test_lo_script_del_salto_e_incluso_dal_guscio():
 
 
 def test_il_tabellone_passa_dal_salto():
-    """`aggiorna` scrive la cifra con `segna`, che salta solo se è cambiata."""
-    scoreboard = (TEMPLATES / "components" / "_match_scoreboard.html").read_text(
-        encoding="utf-8"
-    )
-    assert "c7ScorePop.segna(cifra, mio)" in scoreboard, (
-        "c7Board.aggiorna non passa da c7ScorePop.segna: la cifra del tabellone "
+    """Il tabellone scrive la cifra con `segna`, che salta solo se è cambiata."""
+    script = (
+        Path(__file__).resolve().parents[3] / "static" / "js" / "board_punteggio.js"
+    ).read_text(encoding="utf-8")
+    assert "c7ScorePop.segna(cifra, mio)" in script, (
+        "board_punteggio.js non passa da c7ScorePop.segna: la cifra del tabellone "
         "cambierebbe senza muoversi"
     )

@@ -458,7 +458,7 @@
                 && event.type === 'rack_updated'
                 && data.can_add
                 && data.player1_score !== undefined) {
-                window.c7Board.aggiorna(data.player1_score, data.player2_score);
+                window.c7Board.aggiorna(data);
                 return;
             }
 
@@ -514,13 +514,7 @@
                         // dopo, cancellerebbe l'aggiornamento — e il tabellone
                         // resterebbe fermo mentre il punteggio va avanti.
                         restore();
-                        // `segnato`: da' un'identita' al trattino che si
-                        // accende adesso, cosi' resta premibile per marcare il
-                        // runout senza ricaricare (ADR-056).
-                        window.c7Board.aggiorna(data.player1_score, data.player2_score, {
-                            lato: (winnerId === {{ match.player1_id }}) ? 1 : 2,
-                            rackId: data.rack_id
-                        });
+                        window.c7Board.aggiorna(data);
                         return;
                     }
                     location.reload();

@@ -240,6 +240,9 @@ def add_rack(match_id):
                 # tabellone aperto e deve decidere se gli basta riscrivere le
                 # cifre. Non dipende da chi guarda (vedi `match_scoring_state`).
                 "can_add": match_scoring_state(match, current_user)["can_add"],
+                # Chi apre il prossimo triangolo lo sa il modello: il tabellone
+                # sposta la pastiglia SPACCA senza ricaricare (issue #300).
+                "next_break_player_id": match.next_break_player_id,
                 "added_by": current_user.id,
             },
         )
@@ -263,6 +266,7 @@ def add_rack(match_id):
                     "player2_score": match.player2_score,
                     "is_ready_for_validation": match.is_ready_for_validation(),
                     "can_add": match_scoring_state(match, current_user)["can_add"],
+                    "next_break_player_id": match.next_break_player_id,
                 }
             )
         else:

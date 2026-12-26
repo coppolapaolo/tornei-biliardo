@@ -26,6 +26,7 @@ from models.campionato.models import Campionato
 from models.exceptions import ConflictError, ValidationError
 from models.individual_match.match_models import IndividualMatch, IndividualRack
 from models.individual_match.individual_rack_service import IndividualRackService
+from models.live_event import EventScope, events_since
 from models.match.break_rules import BreakRule, StartRule
 from models.match.models import Rack
 from models.match.scoring_service import ScoringService
@@ -358,6 +359,31 @@ class TestSfideIndividuali:
         db_session.commit()
 
         assert match.breaker_of_first_rack == gioc[0].id
+
+    def test_segnare_dice_chi_apre_il_prossimo_triangolo(self, app, db_session):
+        """Il tabellone non si ricarica a ogni triangolo: per spostare la
+        pastiglia SPACCA gli serve la risposta del server, sia sul telefono di
+        chi segna sia, nell'evento, su quello dell'avversario (issue #300).
+
+        Con «spacca chi ha vinto» niente altro sul tabellone lo dice.
+        """
+        gioc = _giocatori(db_session)
+        match = self._sfida(db_session, gioc, break_rule=BreakRule.WINNER_BREAKS.value)
+        match_id = match.id
+        ids = [g.id for g in gioc]
+
+        client = app.test_client()
+        client.post(
+            "/auth/login",
+            data={"username": gioc[0].username, "password": "test123"},
+        )
+        for vincitore in (ids[1], ids[0]):
+            risposta = client.post(
+                f"/match/matches/{match_id}/racks/add", json={"winner_id": vincitore}
+            )
+            assert risposta.get_json()["next_break_player_id"] == vincitore
+            evento = events_since(EventScope.INDIVIDUAL_MATCH, match_id, 0)[-1]
+            assert evento["data"]["next_break_player_id"] == vincitore
 
 
 class TestRunoutNelProfilo:
