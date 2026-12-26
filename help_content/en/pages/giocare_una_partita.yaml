@@ -156,8 +156,15 @@ blocks:
       visit, that is without ever leaving the table to the opponent; a second
       tap unmarks it, if you got it wrong.
 
+  - type: text
+    text: >-
+      Without turning the phone it is the same: **breaking** sits on the **+1**
+      button of whoever breaks, and in the list of racks played every row has a
+      circle. Tap it if that rack was closed in one visit; tap it again to
+      remove the mark.
+
   - type: list
-    title: "What appears on the dash"
+    title: "What appears on the dash or in the circle"
     items:
       - "**B** if that rack was his to open: he broke and ran it."
       - "**R** if he closed it in reply, that is after the opponent had broken."
@@ -168,7 +175,7 @@ blocks:
     title: "The difference between B and R is not a choice"
     text: >-
       You are not asked: the app already knows who had the break shot in that
-      rack, and works it out by itself. All you do is press the dash.
+      rack, and works it out by itself. All you do is press.
 
   - type: text
     text: >-
@@ -181,8 +188,10 @@ blocks:
 
   - type: text
     text: >-
-      If the start rule is **Lag**, before the first rack the scoreboard asks
-      two questions instead of showing the score. In a competition the director
+      If the start rule is **Lag**, before the first rack the app asks two
+      questions, and you cannot score until you answer. You find them both on
+      the normal page, where the **+1** buttons will be, and on the scoreboard
+      with the phone turned: answering in one place is enough. In a competition the director
       picks it; in a [friendly match](/aiuto/giocare/partite_amichevoli) you
       pick it yourself, along with the rest of how you play.
 
@@ -190,12 +199,12 @@ blocks:
     items:
       - title: "Who won the lag?"
         text: "Tap the name of whoever won it."
-      - title: "Who takes the break shot?"
+      - title: "Who breaks?"
         text: >-
           The lag winner chooses, and it **need not be them**: they may send
           the opponent to the table. Tap the name of whoever breaks: the same
           one if they break themselves, the other if they send the opponent.
-      - title: "The scoreboard appears"
+      - title: "The match begins"
         text: >-
           After the second tap you score as usual. If the first tap was wrong,
           **Start over** takes you back to the first question.

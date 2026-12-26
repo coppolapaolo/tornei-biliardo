@@ -330,6 +330,8 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
     ``finished``               in uno dei due stati finali
     ``winner_id``              vincitore, se determinato dal punteggio
     ``is_player``              il lettore è uno dei due giocatori
+    ``asks_lag``               prima di segnare va detto l'esito dell'acchito
+    ``can_mark_run_out``       il lettore può marcare i triangoli chiusi in un turno
     """
     status_str = getattr(match.status, "value", match.status)
     in_progress = status_str in ("in_progress", "playing")
@@ -397,6 +399,17 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
     else:
         can_undo = bool(score_can_change)
 
+    is_player = is_p1 or is_p2
+
+    # L'acchito si chiede solo prima del primo triangolo: dopo, cambiare chi ha
+    # aperto riscriverebbe chi ha aperto tutti quelli venuti dopo (ADR-056).
+    asks_lag = (
+        is_player
+        and can_add
+        and bool(getattr(match, "needs_lag", False))
+        and not match.active_racks()
+    )
+
     return {
         "in_progress": in_progress,
         "at_distance": at_distance,
@@ -406,10 +419,7 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
         "opponent_confirmed": opponent_confirmed,
         # Solo a partita in corso: chiusa — un forfait, o la sfida registrata
         # da uno contro un non registrato — non c'è più niente da accettare.
-        "awaiting_you": (is_p1 or is_p2)
-        and in_progress
-        and at_distance
-        and not you_confirmed,
+        "awaiting_you": is_player and in_progress and at_distance and not you_confirmed,
         "closed_by_players": closed_by_players,
         # Giocata, aspetta una firma (anche nel formato libero, dove una
         # distanza non c'è): il tabellone non la chiama «in corso».
@@ -418,7 +428,11 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
         ),
         "finished": MatchStatus.is_finished(status_str),
         "winner_id": winner_id,
-        "is_player": is_p1 or is_p2,
+        "is_player": is_player,
+        "asks_lag": asks_lag,
+        # La stessa finestra di `opening_service.toggle_run_out`: finché si
+        # gioca, o finché la chiusura è quella dei due giocatori.
+        "can_mark_run_out": is_player and (in_progress or closed_by_players),
     }
 
 

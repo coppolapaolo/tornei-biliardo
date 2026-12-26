@@ -1343,7 +1343,7 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 /* Comandi del rack: due bersagli grossi, uno per giocatore. */
 .c7-rackpad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .c7-rackpad__btn {
-  height: 104px; border: 0; border-radius: var(--c7-r-card);
+  min-height: 104px; padding: 8px; border: 0; border-radius: var(--c7-r-card);
   background: var(--c7-card); color: var(--c7-ink);
   font-family: inherit;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -1358,6 +1358,27 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 .c7-rackpad__who { font-size: calc(12 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
 .c7-rackpad__btn--mine .c7-rackpad__who { color: var(--c7-accent-dim); }
 .c7-rackpad__btn:disabled .c7-rackpad__who { color: var(--c7-ink-faint); }
+
+/* Chi spacca, e nell'acchito chi l'ha vinto: la pastiglia del tabellone. */
+.c7-rackpad__pill {
+  display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 11px;
+  border-radius: var(--c7-r-pill);
+  background: var(--c7-accent-bright); color: #0D2A36;
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.c7-rackpad__pill[hidden] { display: none; }
+.c7-rackpad__pill i { font-size: calc(9 * var(--c7-tpx)); }
+
+/* Le due domande dell'acchito, al posto dei `+1` (ADR-056). «Ricomincia» c'e'
+   solo quando c'e' qualcosa da rifare; sta sotto i nomi, quindi comparendo non
+   sposta il bersaglio. */
+.c7-lagq__title { text-align: center; font-size: calc(20 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.01em; }
+.c7-lagq__note { margin: 0; text-align: center; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-lagq__who { font-size: calc(16 * var(--c7-tpx)); font-weight: 800; }
+.c7-lagq .c7-undo:disabled { display: none; }
+/* Sul telefono il `:hover` resta dopo il tocco, e il nome appena toccato si
+   confondeva col fondo mentre arriva la seconda domanda. */
+.c7-lagq .c7-rackpad__btn:hover { background: var(--c7-card); }
 
 /* Annulla: presente ma non invitante — bordo, non superficie. */
 .c7-undo {
@@ -1384,6 +1405,21 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
   flex-shrink: 0;
 }
 .c7-racklist__who { flex: 1; font-size: calc(14 * var(--c7-tpx)); font-weight: 700; min-width: 0; }
+.c7-racklist__sub { display: block; font-size: calc(11 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-racklist__sub[hidden] { display: none; }
+/* Il runout si marca qui: 48px di bersaglio, 30 di cerchio. I margini negativi
+   tengono la riga alta come le altre. Tratteggiato finche' e' vuoto. */
+.c7-racklist__run {
+  position: relative; isolation: isolate; flex-shrink: 0;
+  width: 48px; height: 48px; margin: -10px -9px -10px 0; padding: 0;
+  border: 0; background: none; color: var(--c7-accent-ink); cursor: pointer;
+  font-family: inherit; font-size: calc(13 * var(--c7-tpx)); font-weight: 800;
+}
+.c7-racklist__run::before {
+  content: ""; position: absolute; inset: 9px; z-index: -1; border-radius: 50%;
+  border: 2px dashed var(--c7-ink-faint);
+}
+.c7-racklist__run.is-runout::before { border: 0; background: var(--c7-accent); }
 /* Anche qui Manrope: nel prototipo la lista dei rack e' testo, non tabella. */
 .c7-racklist__score { font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); font-variant-numeric: tabular-nums; }
 .c7-racklist__row--deleted .c7-racklist__who { text-decoration: line-through; color: var(--c7-ink-faint); }

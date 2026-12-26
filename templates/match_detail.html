@@ -122,6 +122,7 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
         {% set player2 = match.player2 %}
         {% set player1_name = match.player1|player_name_with_forfeit(is_forfeit=player1_is_forfeit) %}
         {% set player2_name = match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.player2 else _('X a tavolino') %}
+        {% set runout_marcabile = user_is_player %}
         {% include "components/_unified_rack_history.html" %}
         {% endif %}
     </div>
@@ -737,7 +738,7 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
         {# Regular match: poll match endpoint #}
         window.Polling.reloadOnEvents({
             url: '/sse/poll/match/' + {{ match.id }},
-            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'timer_started']
+            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'timer_started', 'lag_registered']
         });
         {% endif %}
     {% endif %}

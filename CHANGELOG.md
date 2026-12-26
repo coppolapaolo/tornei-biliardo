@@ -62,6 +62,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Acchito e runout anche senza girare il telefono.** Chi segnava dalla pagina
+  della partita non incontrava le domande dell'acchito, quindi nessun suo
+  triangolo poteva risultare break and run. Ora le due domande compaiono al
+  posto dei «+1», «spacca» dice a chi tocca aprire, e nell'elenco dei triangoli
+  un cerchio segna quelli chiusi in un solo turno (#241).
 - **Nelle sfide «Annulla il triangolo» toglie quello giusto.** Sul tabellone a
   telefono ruotato poteva togliere l'ultimo triangolo dell'altro giocatore:
   ricordava chi aveva vinto quando la pagina si era caricata, non dopo.

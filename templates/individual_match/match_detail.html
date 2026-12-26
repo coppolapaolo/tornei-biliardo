@@ -255,6 +255,9 @@
       {% endif %}
     {% endif %}
 
+    {# Le stesse condizioni del segnapunti: col referto TPA aperto, o tenuto da
+       un terzo, i runout li dice il referto. #}
+    {% set runout_marcabile = user_is_player and not tpa_live and not di_un_terzo %}
     {% include "components/_unified_rack_history.html" with context %}
   </div>
 
@@ -472,6 +475,8 @@
                        data.rejected_by !== currentUserId) {
                 shouldReload = true;
             } else if (event.type === 'result_confirmed' && data.confirmed_by !== currentUserId) {
+                shouldReload = true;
+            } else if (event.type === 'lag_registered' && data.registered_by !== currentUserId) {
                 shouldReload = true;
             } else if (event.type === 'match_completed') {
                 shouldReload = true;

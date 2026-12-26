@@ -367,6 +367,7 @@ def _score_match(db, match, partial: bool = False, ordine=None) -> None:
     classifiche, altrimenti ogni ricattura cambierebbe tutte le immagini.
     """
     from models.match.rack_service import RackService
+    from models.match.scoring_service import ScoringService
 
     distance = match.distance_config
     target = (
@@ -399,6 +400,10 @@ def _score_match(db, match, partial: bool = False, ordine=None) -> None:
             sequence.append(winner_id)
         if i < loser_racks:
             sequence.append(loser_id)
+    if partial and match.needs_lag:
+        # La partita viva mostra chi spacca e un triangolo chiuso in un turno
+        # (ADR-056): senza l'acchito quelle due cose non comparirebbero.
+        ScoringService.register_lag(match.id, winner_id, winner_id)
     for rack_winner in sequence:
         RackService.add_rack_with_score_update(
             match_id=match.id,
@@ -406,6 +411,8 @@ def _score_match(db, match, partial: bool = False, ordine=None) -> None:
             reported_by_id=rack_winner,
             validated_by_admin=True,
         )
+    if partial:
+        ScoringService.toggle_run_out(match.id, match.active_racks()[-1].id)
 
 
 #: Il bersaglio dell'esercizio colpo per colpo, nelle coordinate del

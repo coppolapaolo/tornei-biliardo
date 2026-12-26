@@ -98,5 +98,22 @@
     return true;
   }
 
-  root.c7BoardPunteggio = { scrivi: scrivi };
+  // Marca o smarca un triangolo ovunque compaia: il trattino del tabellone, il
+  // cerchio dell'elenco verticale e la parola sotto il nome. Senza `lettera` —
+  // il server non ha ancora risposto — si mostra R, che la risposta corregge.
+  function scriviRunout(rackId, marcato, lettera) {
+    var sigla = marcato ? (lettera || 'R') : '';
+    var doc = root.document;
+    doc.querySelectorAll('button[data-rack-id="' + rackId + '"]').forEach(function (comando) {
+      comando.classList.toggle('is-runout', !!marcato);
+      comando.setAttribute('aria-pressed', marcato ? 'true' : 'false');
+      comando.textContent = sigla;
+    });
+    doc.querySelectorAll('[data-runout-di="' + rackId + '"]').forEach(function (parola) {
+      parola.hidden = !marcato;
+      parola.textContent = parola.getAttribute(sigla === 'B' ? 'data-et-b' : 'data-et-r');
+    });
+  }
+
+  root.c7BoardPunteggio = { scrivi: scrivi, scriviRunout: scriviRunout };
 })(window);

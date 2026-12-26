@@ -138,4 +138,34 @@ function tabellone(spenti) {
   assert.strictEqual(t.annulla.dataset.playerId, String(B));
 })();
 
+// Lo stesso triangolo sta sul tabellone e nell'elenco verticale (issue #241):
+// marcato da una parte, è marcato dappertutto. La sigla la dice il server.
+(function () {
+  const w = new JSDOM('<!doctype html><body>' +
+    '<button class="c7-board__pip" data-rack-id="4"></button>' +
+    '<span data-runout-di="4" data-et-b="break and run" data-et-r="runout" hidden></span>' +
+    '<button class="c7-racklist__run" data-rack-id="4"></button>' +
+    '<button class="c7-racklist__run" data-rack-id="5"></button></body>',
+    { runScripts: "outside-only" }).window;
+  w.eval(SRC);
+  const comandi = function () {
+    return Array.from(w.document.querySelectorAll("button")).map(function (b) {
+      return b.textContent + (b.classList.contains("is-runout") ? "!" : "");
+    });
+  };
+  const parola = w.document.querySelector("[data-runout-di]");
+
+  w.c7BoardPunteggio.scriviRunout(4, true, "B");
+  assert.deepStrictEqual(comandi(), ["B!", "B!", ""]);
+  assert.strictEqual(parola.hidden, false);
+  assert.strictEqual(parola.textContent, "break and run");
+
+  w.c7BoardPunteggio.scriviRunout(4, true, "R");
+  assert.strictEqual(parola.textContent, "runout");
+
+  w.c7BoardPunteggio.scriviRunout(4, false, "");
+  assert.deepStrictEqual(comandi(), ["", "", ""]);
+  assert.strictEqual(parola.hidden, true);
+})();
+
 console.log("test_board_punteggio: ok");
