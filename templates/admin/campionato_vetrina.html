@@ -70,7 +70,7 @@
         {{ _("Un nome leggibile al posto del codice, da dettare al telefono o stampare su una locandina. Il link con il codice continua a funzionare.") }}
       </p>
       <div class="input-group mt-2">
-        <span class="input-group-text">{{ request.host_url }}c/</span>
+        <span class="input-group-text">{{ sito }}/c/</span>
         <input type="text" class="form-control" name="slug" value="{{ campionato.slug or '' }}"
                maxlength="60" placeholder="{{ _('sociale-2026') }}">
       </div>

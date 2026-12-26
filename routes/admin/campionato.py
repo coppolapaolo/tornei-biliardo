@@ -36,6 +36,7 @@ from models.competition.constants import DEFAULT_DISTANCE
 from models.categoria.listino import ListinoService, leggi_dal_modulo
 from models.transaction.manager import transactional
 from models.status_enum import Discipline, GaraStatus
+from utils.indirizzo_pubblico import indirizzo_del_sito
 from utils.jinja import opzioni_dispari
 from utils import (
     campionato_manager_required,
@@ -1691,10 +1692,11 @@ def campionato_vetrina(campionato_id):
         campionato=campionato,
         banner=banner,
         gare_che_ereditano=len(gare_che_ereditano),
-        url_pubblica=url_for(
+        sito=indirizzo_del_sito(),
+        url_pubblica=indirizzo_del_sito()
+        + url_for(
             "main.campionato_invite",
             identificatore=campionato.public_slug_or_token,
-            _external=True,
         ),
         url_anteprima=url_for(
             "main.campionato_invite",

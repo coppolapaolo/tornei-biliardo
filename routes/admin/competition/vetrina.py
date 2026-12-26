@@ -35,6 +35,7 @@ from models.exceptions import DomainError
 from utils import gara_manager_required
 from utils.image_paths import ImagePathManager
 from utils.image_upload import estensione_ammessa, salva_immagine_ridimensionata
+from utils.indirizzo_pubblico import indirizzo_del_sito
 
 from . import competition_bp
 
@@ -67,7 +68,7 @@ def _indirizzo(gara: Gara) -> str | None:
 
 def url_pubblica(gara: Gara) -> str:
     """Il link della gara da condividere."""
-    return url_for("main.gara_invite", token=_indirizzo(gara), _external=True)
+    return indirizzo_del_sito() + url_for("main.gara_invite", token=_indirizzo(gara))
 
 
 def contesto_vetrina(gara: Gara) -> dict:
@@ -92,6 +93,7 @@ def contesto_vetrina(gara: Gara) -> dict:
         # deve sapere se sta guardando la grafica del campionato o una scelta
         # sua, altrimenti «Rimuovi» sembra non funzionare.
         "banner_ereditato": banner_effettivo is not None and banner_proprio is None,
+        "sito": indirizzo_del_sito(),
         "url_pubblica": url_pubblica(gara),
         "url_anteprima": url_for(
             "main.gara_invite", token=_indirizzo(gara), anteprima=1

@@ -65,9 +65,9 @@ ATTIVAZIONE = "attivazione"
 def _base_url() -> str:
     """L'indirizzo del sito da mettere nei link: quello configurato, mai
     quello che dice la richiesta (``utils/indirizzo_pubblico.py``)."""
-    from utils.indirizzo_pubblico import indirizzo_per_le_email
+    from utils.indirizzo_pubblico import indirizzo_del_sito
 
-    return indirizzo_per_le_email()
+    return indirizzo_del_sito()
 
 
 @dataclass(frozen=True)

@@ -15,7 +15,7 @@ from models.user.tokens import UserToken
 from models.shared.email_service import EmailService
 from flask import current_app
 
-from utils.indirizzo_pubblico import indirizzo_per_le_email
+from utils.indirizzo_pubblico import indirizzo_del_sito
 from flask_babel import gettext as _
 
 
@@ -213,7 +213,7 @@ class UserProfileService:
             # invoke send_pending_verification_email() after this returns.
             user._pending_verification_email = {
                 "token": token,
-                "base_url": indirizzo_per_le_email(),
+                "base_url": indirizzo_del_sito(),
             }
 
         return user
@@ -378,7 +378,7 @@ class UserProfileService:
             token = UserToken.create_token(user.id, "verification")
             user._pending_verification_email = {
                 "token": token,
-                "base_url": indirizzo_per_le_email(),
+                "base_url": indirizzo_del_sito(),
             }
 
         return user
@@ -596,7 +596,7 @@ class UserProfileService:
             token = UserToken.create_token(user.id, "verification")
             # L'origine del link viene dalla configurazione, non dalla
             # richiesta: vedi `utils/indirizzo_pubblico.py`.
-            EmailService.send_verification_email(user, token, indirizzo_per_le_email())
+            EmailService.send_verification_email(user, token, indirizzo_del_sito())
             return True
         except Exception:
             # Helper to log exception would be good here
@@ -674,7 +674,7 @@ class UserProfileService:
         ).update({"is_used": True}, synchronize_session=False)
 
         token = UserToken.create_token(user.id, "password_reset")
-        return user.id, token.token, indirizzo_per_le_email()
+        return user.id, token.token, indirizzo_del_sito()
 
     @staticmethod
     def request_password_reset(email: str) -> bool:

@@ -205,7 +205,9 @@ python scripts/help_docs/capture_screenshots.py --serve --base-url http://127.0.
 ```
 
 `--serve` passa l'ambiente all'app che avvia, quindi `DATABASE_URL` vale anche
-per lei, e si rifiuta di partire se la porta è occupata.
+per lei, e si rifiuta di partire se la porta è occupata. Aggiunge
+`PUBLIC_BASE_URL` col sito vero, così la vetrina non mostra l'indirizzo locale
+(#454): se avvii l'app a mano, impostala tu.
 
 Il seed **fissa il generatore casuale** (`SEED`) e **il seme del sorteggio** di
 ogni gara prima di avviarla (`_avvia_primo_turno`, perché l'app lo sceglie con
