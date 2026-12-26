@@ -384,6 +384,15 @@ class TestSfideIndividuali:
             assert risposta.get_json()["next_break_player_id"] == vincitore
             evento = events_since(EventScope.INDIVIDUAL_MATCH, match_id, 0)[-1]
             assert evento["data"]["next_break_player_id"] == vincitore
+            # Il bersaglio di «Annulla» e il numero del trattino da marcare.
+            for dati in (risposta.get_json(), evento["data"]):
+                assert dati["winner_id"] == vincitore
+                assert (
+                    dati["rack_id"]
+                    == db.session.query(db.func.max(IndividualRack.id))
+                    .filter_by(match_id=match_id)
+                    .scalar()
+                )
 
 
 class TestRunoutNelProfilo:

@@ -3,22 +3,18 @@
  *
  * Una ricarica rilascerebbe il blocco dello schermo, e il telefono appoggiato
  * alla sponda si spegnerebbe fra un triangolo e l'altro (vedi il commento in
- * `components/_match_scoreboard.html`). Quindi a ogni triangolo si riscrivono
- * qui le tre cose che cambiano: le cifre, i trattini e la pastiglia SPACCA.
+ * `components/_match_scoreboard.html`). Quindi a ogni triangolo segnato si
+ * riscrive qui tutto ciò che cambia: le cifre, i trattini, la pastiglia SPACCA
+ * e il triangolo che «Annulla» toglierebbe.
  *
- * `stato` è ciò che dice il server, nella risposta a un tocco o nell'evento
- * del polling:
+ * `stato` lo prepara il server (`utils.status_ui.aggiornamento_tabellone`), ed
+ * è lo stesso per chi segna, nella risposta, e per l'avversario, nell'evento.
+ * Qui non si ricalcola niente: chi apre il prossimo triangolo lo sa il modello.
+ * Se `next_break_player_id` manca la pastiglia tace: meglio muta che bugiarda.
  *
- * - `player1_score`, `player2_score`;
- * - `next_break_player_id`: chi apre il prossimo triangolo. Qui non si
- *   ricalcola: la regola di apertura sta nel modello e sarebbe una copia in
- *   più. Se manca, o se nessuno sa chi apre, la pastiglia tace: meglio muta
- *   che bugiarda;
- * - `rack_id` e `winner_id`, solo nella risposta a chi ha segnato: danno
- *   un'identità al trattino che si accende adesso, e quindi lo rendono
- *   premibile per marcare il runout. Senza, il trattino resta acceso e muto
- *   fino alla prima ricarica: accettabile, perché il runout lo marca chi ha
- *   segnato il triangolo.
+ * Vale solo per un triangolo **aggiunto**. Quando se ne toglie uno la pagina si
+ * ricarica, quindi i triangoli sul tabellone possono solo crescere: uno stato
+ * con meno triangoli è un evento arrivato in ritardo, e si scarta.
  */
 (function (root) {
   'use strict';
@@ -41,39 +37,64 @@
     }
   }
 
-  function scriviTrattini(meta, mio, altrui, rackId) {
-    meta.querySelectorAll('.c7-board__pip').forEach(function (pip, i) {
-      var acceso = i < mio;
-      pip.classList.toggle('is-on', acceso);
-      pip.classList.toggle('is-off', !acceso);
-      pip.classList.toggle('is-on--muted', acceso && mio < altrui);
-      if (!acceso) {
-        pip.textContent = '';
-        pip.classList.remove('is-runout');
-        pip.removeAttribute('data-rack-id');
-      }
-      if (rackId && i === mio - 1) {
-        pip.setAttribute('data-rack-id', rackId);
-      }
+  function trattinoNuovo(fila) {
+    var pip = root.document.createElement('button');
+    pip.type = 'button';
+    pip.className = 'c7-board__pip';
+    fila.appendChild(pip);
+    return pip;
+  }
+
+  // Accende i trattini fino a `triangoli`. L'ultimo triangolo vinto riceve il
+  // suo numero, che lo rende premibile per marcare il runout (ADR-056).
+  function scriviTrattini(meta, triangoli, indietro, rackId) {
+    var fila = meta.querySelector('.c7-board__pips');
+    if (!fila) { return; }
+    var trattini = Array.from(fila.querySelectorAll('.c7-board__pip'));
+    while (trattini.length < triangoli) {
+      trattini.push(trattinoNuovo(fila));
+    }
+    trattini.slice(0, triangoli).forEach(function (pip) {
+      pip.classList.add('is-on');
+      pip.classList.remove('is-off');
+      pip.classList.toggle('is-on--muted', indietro);
     });
+    if (rackId && triangoli > 0) {
+      var ultimo = trattini[triangoli - 1];
+      ultimo.setAttribute('data-rack-id', rackId);
+      ultimo.disabled = false;
+      ultimo.removeAttribute('aria-hidden');
+      ultimo.setAttribute('aria-label', fila.getAttribute('data-etichetta') || '');
+      if (!ultimo.hasAttribute('aria-pressed')) {
+        ultimo.setAttribute('aria-pressed', 'false');
+      }
+    }
   }
 
   function scrivi(board, stato) {
     var meta = board.querySelectorAll('.c7-board__half');
     if (meta.length < 2) { return false; }
     var punti = [stato.player1_score, stato.player2_score];
+    var triangoli = [stato.player1_racks, stato.player2_racks];
+    var giaSegnati = board.querySelectorAll('.c7-board__pip.is-on').length;
+    if (triangoli[0] + triangoli[1] < giaSegnati) { return false; }
+
     meta.forEach(function (mezzo, i) {
       var giocatore = Number(mezzo.getAttribute('data-player-id'));
-      var mio = punti[i];
-      var altrui = punti[1 - i];
-      scriviCifra(mezzo, mio, altrui);
-      scriviTrattini(
-        mezzo, mio, altrui, giocatore === stato.winner_id ? stato.rack_id : null);
+      scriviCifra(mezzo, punti[i], punti[1 - i]);
+      scriviTrattini(mezzo, triangoli[i], punti[i] < punti[1 - i],
+        giocatore === stato.winner_id ? stato.rack_id : null);
       var spacca = mezzo.querySelector('.c7-board__break');
       if (spacca) {
         spacca.hidden = giocatore !== stato.next_break_player_id;
       }
     });
+
+    var annulla = board.querySelector('[data-board-undo]');
+    if (annulla) {
+      annulla.setAttribute('data-player-id', stato.winner_id);
+      annulla.disabled = false;
+    }
     return true;
   }
 

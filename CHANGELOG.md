@@ -62,6 +62,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Nelle sfide «Annulla il triangolo» toglie quello giusto.** Sul tabellone a
+  telefono ruotato poteva togliere l'ultimo triangolo dell'altro giocatore:
+  ricordava chi aveva vinto quando la pagina si era caricata, non dopo.
+- **Il runout si marca subito, anche nelle sfide.** Il trattino del triangolo
+  appena segnato non rispondeva al tocco finché non si ricaricava la pagina. E
+  dove si gioca «esattamente N» o senza limite ora il trattino compare.
 - **Sul tabellone delle sfide «SPACCA» resta su chi deve spaccare.** Col
   telefono ruotato la pastiglia spariva al primo triangolo e tornava solo
   chiudendo il tabellone. Ora si sposta a ogni triangolo, anche sul telefono

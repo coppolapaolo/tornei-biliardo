@@ -153,7 +153,10 @@ class TestMetaToccabili:
         html = _render(app, _Match(p1_score=1, racks=[_Rack(1, 1)]))
 
         assert "c7-board__undo--wide" in html
-        assert "removeRack(1, this)" in html
+        # Il bersaglio sta in un attributo, che cambia a ogni triangolo segnato
+        # senza ricaricare: scritto nell'`onclick` restava quello di prima.
+        assert 'data-board-undo\n                data-player-id="1"' in html
+        assert "removeRack(Number(this.dataset.playerId), this)" in html
 
     def test_la_meta_di_chi_guarda_si_riconosce(self, app):
         html = _render(app, _Match(), user=_User(2, "Bianchi L."))
