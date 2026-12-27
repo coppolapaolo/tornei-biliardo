@@ -11,6 +11,7 @@ from models.kpi.calendario import giorno_locale, lunedi, settimane_complete
 from models.kpi.misure import (
     Quota,
     attivi_per_settimana,
+    chi_arriva_alla_tappa,
     chi_comincia,
     chi_torna,
     coppie_chiuse,
@@ -198,3 +199,22 @@ class TestCoppieChiuse:
     def test_contano_anche_le_partite_di_gara(self):
         gara = [Presenza(("gara", n), 1, LUNEDI, None) for n in range(3)]
         assert coppie_chiuse(self._sfide(1, 2, 10) + gara) == []
+
+
+class TestChiArrivaAllaTappa:
+    AL = date(2026, 12, 27)
+
+    def test_conta_chi_ci_arriva_entro_trenta_giorni(self):
+        persone = {n: date(2026, 11, 2) for n in (1, 2, 3)}
+        raggiunta = {1: date(2026, 12, 2), 2: date(2026, 12, 3)}
+        quote = chi_arriva_alla_tappa(persone, raggiunta, self.AL)
+        assert quote == {date(2026, 11, 1): Quota(1, 3)}
+
+    def test_chi_non_ha_avuto_i_suoi_giorni_non_conta(self):
+        persone = {1: date(2026, 11, 27)}
+        assert chi_arriva_alla_tappa(persone, {1: date(2026, 11, 28)}, self.AL) == {}
+
+    def test_la_tappa_fatta_da_non_registrato_vale(self):
+        persone = {1: date(2026, 11, 2)}
+        quote = chi_arriva_alla_tappa(persone, {1: date(2026, 9, 1)}, self.AL)
+        assert quote[date(2026, 11, 1)] == Quota(1, 1)

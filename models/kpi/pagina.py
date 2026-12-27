@@ -24,6 +24,7 @@ from models.kpi.misure import (
     Quota,
     UsoFunzione,
     attivi_per_settimana,
+    chi_arriva_alla_tappa,
     chi_comincia,
     chi_torna,
     coppie_chiuse,
@@ -32,6 +33,8 @@ from models.kpi.misure import (
 from models.kpi.presenze import presenze_in_gara, presenze_in_sfida
 from models.kpi.zone import SETTIMANE_GUARDATE, Zona, zone
 from models.location.vicino import luoghi_delle_sale
+from models.percorsi.fatti import prime_volte
+from models.percorsi.registro import PERCORSI, Percorso, Tappa
 from models.user.models import User
 from models.user.session_models import UserSession
 
@@ -55,6 +58,15 @@ class RigaZona:
 
 
 @dataclass(frozen=True)
+class RigaTappa:
+    """Una tappa dei percorsi, e quanti nuovi iscritti ci arrivano (ADR-107)."""
+
+    percorso: Percorso
+    tappa: Tappa
+    per_mese: Dict[date, Quota]
+
+
+@dataclass(frozen=True)
 class PaginaKpi:
     settimane: List[date]
     settimane_guardate: List[date]
@@ -67,6 +79,7 @@ class PaginaKpi:
     attivi: List[int]
     presenti: List[int]
     funzioni: List[UsoFunzione]
+    tappe: List[RigaTappa]
     interventi: Interventi
     disturbi: Disturbi
     coppie: List[Tuple[User, User]]
@@ -113,6 +126,7 @@ def pagina_kpi(oggi: Optional[date] = None) -> PaginaKpi:
         attivi=[attivi[s] for s in settimane],
         presenti=_presenti(settimane, persone, recenti, dal),
         funzioni=uso_delle_funzioni(recenti),
+        tappe=_tappe(arrivati, oggi),
         interventi=leggi_interventi(settimane),
         disturbi=disturbi(settimane, dal),
         coppie=_con_i_nomi(
@@ -148,6 +162,18 @@ def _righe(trovate: List[Zona], settimane: List[date]) -> List[RigaZona]:
     ]
     giocate = [r for r in righe if any(r.persone) or r.non_registrati]
     return sorted(giocate, key=lambda r: (-r.settimane_buone, -sum(r.persone), r.nome))
+
+
+def _tappe(arrivati: Mapping[int, date], oggi: date) -> List[RigaTappa]:
+    return [
+        RigaTappa(
+            percorso,
+            tappa,
+            chi_arriva_alla_tappa(arrivati, prime_volte(tappa.raggiunta), oggi),
+        )
+        for percorso in PERCORSI
+        for tappa in percorso.tappe
+    ]
 
 
 def _presenti(

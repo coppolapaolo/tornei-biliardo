@@ -7,6 +7,7 @@ This package contains all player-related routes decomposed into logical modules:
 - matches: Match operations, rack management
 - notifications: Notifications, venue manager requests
 - challenges: Challenge system integration
+- percorsi: I percorsi di scoperta (ADR-107)
 """
 
 from flask import Blueprint
@@ -26,6 +27,7 @@ from . import (  # noqa: F401,E402
     notifications,
     challenges,
     geo,
+    percorsi,
     playoff,
     giudizio,
 )

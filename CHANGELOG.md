@@ -24,6 +24,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca
   si prendono gli stessi punti dalle due parti. Nel riepilogo «a destra» e «a
   sinistra» sono quelle di chi ha tirato (#539).
+- **Il prossimo passo, in home.** Una scheda con una cosa sola da provare,
+  presa da cinque percorsi: Gioca, Sfida, Allenati, Organizza gare, Insegna. Tutti e
+  cinque stanno in Profilo, Percorsi. Prende il posto di «Il tuo profilo è
+  pronto». I KPI dicono quanti nuovi iscritti arrivano a ogni tappa (ADR-107).
 - **Tutto aperto dal primo giorno.** Chi si registra trova subito sfide,
   esercizi, schede, esami e referto TPA, può chiedere un ruolo e può creare e
   disegnare un esercizio suo. Prima ogni funzione compariva solo dopo un certo

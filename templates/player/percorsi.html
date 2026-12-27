@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{# templates/player/percorsi.html — 7c
+   «I tuoi percorsi» (ADR-107): tutti e cinque, con le tappe fatte e quelle da
+   fare. Ogni tappa da fare porta dove si fa. #}
+{% from "components/_tacche_percorso.html" import tacche %}
+
+{% block title %}{{ _("I tuoi percorsi") }}{% endblock %}
+{% block page_title %}{{ _("I tuoi percorsi") }}{% endblock %}
+{% block page_sub %}{{ _("Che cosa hai provato, e che cosa resta") }}{% endblock %}
+{% block page_back %}<a href="{{ url_for('player.profile') }}" class="c7-head__back d-lg-none"
+    aria-label="{{ _('Torna al profilo') }}"><i class="fas fa-chevron-left"></i></a>{% endblock %}
+
+{% block content %}
+<div class="c7-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+  {% for a in avanzamenti %}
+  {% set nascosto = a.percorso.codice in nascosti %}
+  <section class="c7-card" data-percorso="{{ a.percorso.codice }}">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <h2 style="margin: 0;">{{ a.percorso.nome }}</h2>
+      {{ tacche(a) }}
+    </div>
+    <div class="c7-rows c7-rows--sunk" style="margin-top: 14px;">
+      {% for tappa in a.tappe %}
+      {% if a.fatta(tappa) %}
+      <div class="c7-rows__row">
+        <i class="fas fa-check c7-tappa__segno c7-tappa__segno--fatta" role="img" aria-label="{{ _('Fatto') }}"></i>
+        <div class="c7-rows__main"><div class="c7-rows__title">{{ tappa.titolo }}</div></div>
+      </div>
+      {% else %}
+      <a class="c7-rows__row c7-rows__row--dim text-decoration-none" href="{{ url_for(tappa.endpoint) }}">
+        <i class="far fa-circle c7-tappa__segno" role="img" aria-label="{{ _('Da fare') }}"></i>
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ tappa.titolo }}</div>
+          <div class="c7-rows__sub">{{ tappa.perche }}</div>
+        </div>
+        <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% if nascosto and not a.finito %}
+    <form method="POST" action="{{ url_for('player.riprendi_percorso', codice=a.percorso.codice) }}" class="mt-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-secondary btn-sm">{{ _("Riproponilo nella home") }}</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

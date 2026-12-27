@@ -21,7 +21,7 @@ from models.match.models import Match as TournamentMatch
 from models.user.models import User
 from models.status_enum import MatchStatus
 
-from .activity_feedback import ActivityFeedbackService, has_any_activity
+from .activity_feedback import ActivityFeedbackService
 from .campionato_cards import build_campionato_cards, enrich_with_classifica
 from .playoff_cards import build_playoff_cards, unisci_schede_playoff
 from .gara_cards import (
@@ -50,13 +50,8 @@ from .item_builders import (
     build_selector_items,
     caps_for,
 )
+from models.percorsi.service import scheda_home
 from models.status_enum import TournamentStatus
-
-
-def _needs_setup_card(user_id: int, user) -> bool:
-    """La card dei tre passi va solo a chi non ha ancora fatto niente."""
-    return not has_any_activity(user_id, user)
-
 
 # How many completed campionati to show in player/director dashboards.
 # Older completed campionati are accessible via /campionatos archive page.
@@ -296,11 +291,7 @@ class DashboardService:
         return DashboardVM(
             title=_("Dashboard Direttore"),
             activity_feedback=director_feedback,
-            activity_setup=(
-                ActivityFeedbackService.setup_card(user_id, user=user)
-                if with_activity_feedback and _needs_setup_card(user_id, user)
-                else None
-            ),
+            percorsi=scheda_home(user) if user else None,
             campionati=campionati,
             campionati_active_items=active_items,
             campionati_completed_shown_items=completed_shown_items,
@@ -458,15 +449,7 @@ class DashboardService:
         return DashboardVM(
             title=_("Dashboard Giocatore"),
             activity_feedback=activity_feedback,
-            activity_setup=(
-                # Stesso turno del blocco: la card di setup ne e' la variante
-                # per chi non ha ancora fatto niente, occupa lo stesso posto e
-                # sparisce insieme a lui. Chi rientra in dashboard dieci volte
-                # non ha bisogno di rileggere dieci volte i tre passi.
-                ActivityFeedbackService.setup_card(user_id, user=user)
-                if with_activity_feedback and _needs_setup_card(user_id, user)
-                else None
-            ),
+            percorsi=scheda_home(user) if user else None,
             campionati=campionati,
             campionati_active_items=active_items,
             campionati_completed_shown_items=completed_shown_items,

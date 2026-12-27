@@ -118,7 +118,9 @@ Crea un ADR quando:
 | ADR-102 | [Le sale crescono senza l'amministratore](ADR-102-sale-senza-amministratore.md) | Accepted | 2026-12-27 |
 | ADR-103 | [La traccia di un risultato vale anche senza la sua partita](ADR-103-la-traccia-di-un-risultato-vale-senza-la-sua-partita.md) | Accepted | 2026-12-27 |
 | ADR-104 | [A gara conclusa si corregge guardando prima che cosa cambia](ADR-104-correggere-un-risultato-a-gara-conclusa.md) | Accepted | 2026-12-27 |
+| ADR-105 | [Le funzioni sono aperte a chi è registrato](ADR-105-funzioni-aperte-a-tutti.md) | Accepted | 2026-12-27 |
 | ADR-106 | [Il turno di scrittura si prende all'inizio, e poi si rilegge](ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | Accepted | 2026-12-27 |
+| ADR-107 | [I percorsi di scoperta: un passo alla volta, letto dai fatti](ADR-107-percorsi-di-scoperta.md) | Accepted | 2026-12-27 |
 
 ## Come Creare un Nuovo ADR
 

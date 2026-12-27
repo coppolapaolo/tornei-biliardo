@@ -614,6 +614,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [104](docs/adr/ADR-104-correggere-un-risultato-a-gara-conclusa.md) | a **gara conclusa** si corregge passando dall'**anteprima**, che è la correzione vera annullata: può cambiare chi ha vinto (motivo obbligatorio), i premi si spostano, i punteggi dello spareggio contano fra chi è ancora a pari; l'ELO si riavvolge e si rigioca da quella partita (`models/rating/rigioco.py`) |
 | [105](docs/adr/ADR-105-funzioni-aperte-a-tutti.md) | **niente si sblocca**: sfide, esercizi, schede, esami, TPA e richieste di ruolo sono di chi è registrato (`can_access` e `feature_required` non esistono più); un esercizio lo crea chiunque e lo cambia chi l'ha creato (`Challenge.modificabile_da`) |
 | [106](docs/adr/ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | il `@transactional` più esterno prende il **turno di scrittura all'inizio** (`BEGIN IMMEDIATE`) e poi fa rileggere gli oggetti già caricati; attesa scaduta = `DatabaseBusyError`, 503 «Riprova fra un momento» |
+| [107](docs/adr/ADR-107-percorsi-di-scoperta.md) | la home propone **un passo solo** da cinque percorsi di tre tappe: una tappa è una voce di `models/percorsi/registro.py`, raggiunta quando esiste il suo fatto (nessun contatore, evento o tabella); si salva solo `User.percorsi_nascosti` |
 
 ---
 

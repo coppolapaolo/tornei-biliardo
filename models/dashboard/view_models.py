@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING, Any, List, Optional
 from datetime import date as date_cls
 
 if TYPE_CHECKING:  # pragma: no cover
+    from models.percorsi.service import SchedaHome
+
     from .campionato_cards import ElenchiCampionati
     from .gara_cards import ElenchiGare
 
@@ -152,12 +154,12 @@ class DashboardVM:
     gamification_stats: Optional[dict[str, Any]] = None
 
     # Blocco «Come stai andando» in cima alla home: feedback sull'attivita'
-    # gia' svolta, calcolato da ActivityFeedbackService. Esattamente uno dei
-    # due e' valorizzato — `activity_setup` e' il caso «appena iscritto», dove
-    # non c'e' nessun numero vero da mostrare e si disegna la card dei tre
-    # passi invece di un blocco pieno di trattini.
+    # gia' svolta, calcolato da ActivityFeedbackService. None per chi non ha
+    # ancora fatto niente.
     activity_feedback: Optional[dict[str, Any]] = None
-    activity_setup: Optional[dict[str, Any]] = None
+
+    # Il prossimo passo di scoperta (ADR-107). None quando non ne restano.
+    percorsi: Optional[SchedaHome] = None
 
     # Partizione campionati per presentazione: liste di
     # UnifiedDashboardItem (non Campionato puri) per preservare i flag

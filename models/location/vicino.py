@@ -217,6 +217,27 @@ def gare_in_programma_per_citta() -> Dict[str, int]:
     return conti
 
 
+def iscrizioni_aperte_in_zona(zona: Zona) -> bool:
+    """Se in zona c'è una gara a cui ci si può iscrivere adesso."""
+    centro = zona.centro
+    if centro is None:
+        return False
+    luoghi = luoghi_delle_sale(solo_vicine=False)
+    for gara, sala_id in _gare_attive(_stati_in_programma(), oggi()):
+        if sala_id not in luoghi or not _iscrizioni_aperte(gara):
+            continue
+        distanza = _distanza(centro, luoghi[sala_id])
+        if distanza is not None and distanza <= zona.raggio_km:
+            return True
+    return False
+
+
+def _iscrizioni_aperte(gara) -> bool:
+    from models.status_enum import GaraStatus
+
+    return gara.get_real_status() == GaraStatus.INSCRIPTION.value
+
+
 # ── la vista ────────────────────────────────────────────────────────────────
 
 

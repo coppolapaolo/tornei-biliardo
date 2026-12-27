@@ -146,6 +146,9 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # Interessi dichiarati nell'onboarding: CSV di token da un set chiuso
     # ("drill", "match", "tornei"). Opt-in, usato per personalizzare landing.
     onboarding_interests = db.Column(db.String(100), nullable=True)
+    # I percorsi di scoperta a cui ha detto «Non mi interessa» (ADR-107): CSV
+    # dei codici di `models/percorsi/registro.py`. NULL = nessuno.
+    percorsi_nascosti = db.Column(db.String(100), nullable=True)
 
     # Segnale-domanda → director (ADR-036). Raggio (km) della zona del director
     # per il conteggio delle richieste di domanda; regolabile dal director.

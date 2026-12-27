@@ -127,3 +127,16 @@ class TestPagina:
     def test_solo_l_amministratore(self, app, db_session, indirizzo):
         risposta = self._apri(app, UserRole.DIRECTOR, indirizzo)
         assert risposta.status_code != 200
+
+
+def test_le_tappe_dei_percorsi_per_mese_di_iscrizione(db_session):
+    """ADR-107: i nuovi di ottobre, e chi ha giocato una sfida entro 30 giorni."""
+    presto, tardi = (_utente(iscritto=date(2026, 10, 5)) for _n in range(2))
+    amico = _utente()
+    _sfida(presto, amico, date(2026, 10, 20))
+    _sfida(tardi, amico, date(2026, 11, 20))
+
+    righe = {r.tappa.codice: r.per_mese for r in pagina_kpi(OGGI).tappe}
+
+    assert righe["sfida"] == {date(2026, 10, 1): Quota(1, 2)}
+    assert righe["esercizio"] == {date(2026, 10, 1): Quota(0, 2)}

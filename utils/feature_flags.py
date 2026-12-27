@@ -159,6 +159,10 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # istruttore o esaminatore, quindi la vede chi quei ruoli non ce li ha.
     "player.roles": {"player", "director"},
     "player.save_organization": {"player", "director"},
+    # I percorsi di scoperta: ognuno vede e regola i suoi (ADR-107).
+    "player.percorsi": {"player", "director"},
+    "player.nascondi_percorso": {"player", "director"},
+    "player.riprendi_percorso": {"player", "director"},
     "player.request_verification_email": {"player", "director"},
     # Solo i player possono richiedere la promozione a director (il form è
     # mostrato unicamente a current_user.role == 'player'). Senza questa

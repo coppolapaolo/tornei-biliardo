@@ -99,21 +99,6 @@ class TestNessunaAttivita:
         user = _user()
         assert ActivityFeedbackService.for_player(user.id, user=user) is None
 
-    def test_al_suo_posto_arriva_la_card_di_setup(self, app):
-        user = _user()
-        card = ActivityFeedbackService.setup_card(user.id, user=user)
-
-        assert card["done"] == 1  # l'account esiste, il resto no
-        assert card["total"] == 3
-        assert [step["done"] for step in card["steps"]] == [True, False, False]
-
-    def test_il_primo_match_spunta_il_secondo_passo(self, app):
-        user, other = _user(), _user()
-        _casual_match(user, other, 5, 3)
-
-        card = ActivityFeedbackService.setup_card(user.id, user=user)
-        assert [step["done"] for step in card["steps"]] == [True, True, False]
-
 
 class TestFinestraDelleUltimeDieci:
     def test_la_finestra_si_ferma_a_dieci_attivita(self, app):
@@ -449,11 +434,9 @@ def test_il_blocco_si_costruisce_anche_in_inglese(app):
 
     with force_locale("en"):
         block = ActivityFeedbackService.for_player(user.id, user=user)
-        setup = ActivityFeedbackService.setup_card(user.id, user=user)
 
     assert block is not None
     assert block["title"] == "How you are doing"
-    assert setup["title"] == "Your profile is ready"
 
 
 @pytest.mark.parametrize("role", ["player", "director"])

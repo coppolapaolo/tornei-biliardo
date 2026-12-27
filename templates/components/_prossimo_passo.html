@@ -1,0 +1,35 @@
+{# templates/components/_prossimo_passo.html — Design System 7c
+
+   Un solo passo da fare, scelto da `models/percorsi/` (ADR-107). Riceve
+   `vm.percorsi`, che è None quando non resta niente da proporre. #}
+{% from "components/_tacche_percorso.html" import tacche %}
+{% if vm.percorsi %}
+{% set passo = vm.percorsi.passo %}
+<section class="c7-card c7-stack mb-4" data-prossimo-passo>
+  {% if vm.percorsi.fatta %}
+  <div class="d-flex align-items-center gap-2" style="padding: 12px 14px; border-radius: var(--c7-r-card); background: var(--c7-sunken); font-size: calc(13 * var(--c7-tpx)); font-weight: 700;">
+    <i class="fas fa-check c7-tappa__segno c7-tappa__segno--fatta" aria-hidden="true"></i>
+    {{ _("Fatto: %(tappa)s", tappa=vm.percorsi.fatta.fatto) }}
+  </div>
+  {% endif %}
+  {% if passo %}
+  {% set percorso = passo.avanzamento.percorso %}
+  <div>
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <span class="c7-kicker">{{ _("Il prossimo passo") }} · {{ percorso.nome }}</span>
+      {{ tacche(passo.avanzamento) }}
+    </div>
+    <h2 style="margin: 8px 0 0;">{{ passo.tappa.titolo }}</h2>
+    <p class="text-muted" style="margin: 6px 0 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">{{ passo.tappa.perche }}</p>
+  </div>
+  {# Uno sotto l'altro sul telefono, affiancati da lg. #}
+  <div class="d-grid d-lg-flex gap-2 align-items-center">
+    <a class="btn btn-primary" href="{{ url_for(passo.tappa.endpoint) }}">{{ passo.tappa.comando }}</a>
+    <form method="POST" action="{{ url_for('player.nascondi_percorso', codice=percorso.codice) }}" class="d-grid">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-link text-muted">{{ _("Non mi interessa") }}</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

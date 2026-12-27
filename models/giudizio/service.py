@@ -51,9 +51,9 @@ from models.giudizio.regole import (
     gara_contesa,
 )
 from models.match.models import Match, TrioMatch
-from models.status_enum import EntityType, GaraStatus, MatchStatus
+from models.status_enum import GaraStatus, MatchStatus
 from models.transaction.manager import transactional
-from models.user.models import DirectorAssignment, User
+from models.user.models import User
 
 # ── Chi organizza ────────────────────────────────────────────────────────────
 
@@ -80,18 +80,13 @@ def _gare_organizzate(user_id: int):
 
     Fuori le prove e le gare contestate (ADR-093).
     """
-    campionati = db.select(DirectorAssignment.entity_id).where(
-        DirectorAssignment.user_id == user_id,
-        DirectorAssignment.entity_type == EntityType.CAMPIONATO.value,
-    )
+    from models.competition.direzione import titolarita
     from models.organizzatore.garanzia import condizione_non_contestata
 
+    chi = titolarita()
     return db.and_(
         Gara.is_prova.is_(False),
-        db.or_(
-            db.and_(Gara.campionato_id.is_(None), Gara.director_id == user_id),
-            Gara.campionato_id.in_(campionati),
-        ),
+        Gara.id.in_(db.select(chi.c.gara_id).where(chi.c.user_id == user_id)),
         # Una gara in attesa di garanzia e poi contestata non vale fra le gare
         # di chi organizza, e i suoi voti non lo fanno diventare garante
         # (ADR-093).
