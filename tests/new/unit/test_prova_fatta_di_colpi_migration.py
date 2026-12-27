@@ -30,6 +30,11 @@ def _colonne(conn: sqlite3.Connection, tabella: str) -> set[str]:
     return {riga[1] for riga in conn.execute(f"PRAGMA table_info({tabella})")}
 
 
+#: Restano nelle tabelle nate prima, fuori dal modello (ADR-004, nota del
+#: 2026-12-27): SQLite non toglie una colonna citata in una chiave esterna.
+COLONNE_INERTI = {"gara_id", "round_number"}
+
+
 @pytest.fixture
 def db_di_ieri(tmp_path):
     percorso = tmp_path / "ieri.db"
@@ -67,6 +72,8 @@ def test_lo_schema_coincide_con_i_modelli(db_di_ieri):
     conn = sqlite3.connect(db_di_ieri)
     for modello in (Challenge, ChallengeAttempt, ChallengeShot):
         attese = {c.name for c in modello.__table__.columns}
+        if modello is ChallengeAttempt:
+            attese |= COLONNE_INERTI
         assert _colonne(conn, modello.__tablename__) == attese, modello.__tablename__
     conn.close()
 

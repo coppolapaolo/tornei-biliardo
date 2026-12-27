@@ -1819,15 +1819,12 @@ def complete_x_replacement(attempt_id):
     try:
         attempt = db.get_or_404(ChallengeAttempt, attempt_id)
 
-        # Check if this is an X replacement via GaraByeChallenge (new pattern)
         bye_challenge = GaraByeChallenge.query.filter_by(
             challenge_attempt_id=attempt_id
         ).first()
 
         # Verify user owns this attempt and it's for X replacement
-        # Check both new pattern (GaraByeChallenge) and deprecated field (gara_id)
-        is_x_replacement = bye_challenge is not None or attempt.gara_id is not None
-        if attempt.user_id != current_user.id or not is_x_replacement:
+        if attempt.user_id != current_user.id or bye_challenge is None:
             return jsonify({"success": False, "error": "Access denied"}), 403
 
         data = request.get_json() if request.is_json else request.form
@@ -1837,10 +1834,6 @@ def complete_x_replacement(attempt_id):
             score=_payload_int(data, "score", required=True),
             notes=data.get("notes"),
         )
-
-        # Get gara_id for redirect (prefer GaraByeChallenge, fall back to
-        # deprecated field)
-        redirect_gara_id = bye_challenge.gara_id if bye_challenge else attempt.gara_id
 
         if request.is_json:
             return jsonify(
@@ -1853,7 +1846,7 @@ def complete_x_replacement(attempt_id):
         else:
             flash(_("Esercizio di gara registrato."), "success")
             return redirect(
-                url_for("admin.competition.gara_detail", gara_id=redirect_gara_id)
+                url_for("admin.competition.gara_detail", gara_id=bye_challenge.gara_id)
             )
 
     except ValueError as e:

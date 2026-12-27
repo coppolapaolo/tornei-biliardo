@@ -272,14 +272,18 @@ class UserMetricService:
     def _get_tournament_drills_completed(
         user_id: int, context: Optional[Dict[str, Any]] = None
     ) -> int:
-        """Count drills completed during a tournament context (with gara_id set)."""
+        """Count drills completed in a gara, played in place of the X."""
         from models.challenge.models import ChallengeAttempt
+        from models.competition.gara_bye_challenge import GaraByeChallenge
 
-        return ChallengeAttempt.query.filter(
-            ChallengeAttempt.user_id == user_id,
-            ChallengeAttempt.completed == True,  # noqa: E712
-            ChallengeAttempt.gara_id.isnot(None),  # Has tournament context
-        ).count()
+        return (
+            GaraByeChallenge.query.join(GaraByeChallenge.challenge_attempt)
+            .filter(
+                ChallengeAttempt.user_id == user_id,
+                ChallengeAttempt.completed.is_(True),
+            )
+            .count()
+        )
 
     @staticmethod
     def _get_gare_with_drill_played(
@@ -292,13 +296,14 @@ class UserMetricService:
         drills in a tournament context can unlock standalone drill features.
         """
         from models.challenge.models import ChallengeAttempt
+        from models.competition.gara_bye_challenge import GaraByeChallenge
 
         return (
-            db.session.query(func.count(func.distinct(ChallengeAttempt.gara_id)))
+            db.session.query(func.count(func.distinct(GaraByeChallenge.gara_id)))
+            .join(GaraByeChallenge.challenge_attempt)
             .filter(
                 ChallengeAttempt.user_id == user_id,
-                ChallengeAttempt.completed == True,  # noqa: E712
-                ChallengeAttempt.gara_id.isnot(None),
+                ChallengeAttempt.completed.is_(True),
             )
             .scalar()
             or 0

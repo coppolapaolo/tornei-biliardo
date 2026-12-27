@@ -420,9 +420,8 @@ class ChallengeAttempt(BaseModel):
     - Completato (pass/fail): completed=True, score=1/0, passed=True/False
 
     Integrazione Campionati:
-    - Può essere collegato a una gara specifica (gara_id)
-    - Utilizzato come sostituzione X per gestione numeri dispari
-    - Score convertito in differenza rack per classifiche
+    - Il tentativo non conosce le gare: quello giocato al posto della X lo
+      collega alla gara e al turno `GaraByeChallenge` (ADR-004)
 
     Business Rules Post-Refactor (Settembre 2025):
     - Rimossa logica automatica 70% pass threshold
@@ -481,19 +480,6 @@ class ChallengeAttempt(BaseModel):
         index=True,
     )
 
-    # DEPRECATED (Sprint 11, December 2025)
-    # These fields violate DDD: Challenge domain shouldn't know about Gara.
-    # Use GaraByeChallenge (models.competition.gara_bye_challenge) instead.
-    # These fields are kept for backward compatibility with existing data.
-    # New X replacement logic uses GaraByeChallenge as bridge entity.
-    # See ADR-004-challenge-gara-decoupling.md for rationale.
-    gara_id = db.Column(
-        db.Integer, db.ForeignKey("gara.id", ondelete="SET NULL"), nullable=True
-    )  # DEPRECATED: Use GaraByeChallenge.gara_id instead
-    round_number = db.Column(
-        db.Integer, nullable=True
-    )  # DEPRECATED: Use GaraByeChallenge.round_number instead
-
     # Relationships
     challenge = db.relationship("Challenge", back_populates="attempts")
     user = db.relationship("User")
@@ -506,7 +492,6 @@ class ChallengeAttempt(BaseModel):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
-    gara = db.relationship("Gara")  # DEPRECATED: Use GaraByeChallenge.gara instead
     variant = db.relationship("ChallengeVariant")
     training_entry = db.relationship("TrainingEntry", back_populates="attempts")
 

@@ -15,6 +15,7 @@ from models import Gara, Match, db
 from models.base import utc_now
 from models.certificazione import Vista
 from models.challenge.models import Challenge, ChallengeAttempt
+from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.models import Inscription
 from models.individual_match.match_models import IndividualMatch
 from models.kpi.attivita import (
@@ -24,6 +25,7 @@ from models.kpi.attivita import (
     persone_vere,
 )
 from models.kpi.presenze import presenze_in_gara, presenze_in_sfida
+from models.kpi.user_metrics import UserMetricService
 from models.location.models import BilliardHall
 from models.match.models import TrioMatch
 from models.status_enum import Discipline, GaraStatus, MatchStatus
@@ -191,6 +193,28 @@ class TestRegistro:
             )
         [attivita] = leggi_attivita()
         assert (attivita.user_id, attivita.funzione) == (a.id, Funzione.ALLENAMENTO)
+
+    def test_la_prova_al_posto_della_x_non_e_allenamento(self, db_session):
+        a = _utente()
+        gara = _gara()
+        esercizio = _salva(Challenge(description="x", image_path="/x.png"))
+        prova = _salva(
+            ChallengeAttempt(
+                user_id=a.id,
+                challenge_id=esercizio.id,
+                attempted_at=QUANDO,
+                completed=True,
+            )
+        )
+        assert self._funzioni_di(a) == {Funzione.ALLENAMENTO}
+
+        ponte = GaraByeChallenge.create_for_bye(gara.id, a.id, round_number=1)
+        ponte.challenge_attempt_id = prova.id
+        _salva(ponte)
+
+        assert self._funzioni_di(a) == set()
+        for metrica in ("tournament_drills_completed", "gare_with_drill_played"):
+            assert UserMetricService.get_metric(a.id, metrica) == 1
 
     def test_l_avversario_non_registrato_non_e_un_utente_attivo(self, db_session):
         a, ospite = _utente(), _utente(is_placeholder=True)

@@ -27,6 +27,8 @@ from models.classification.models import (
 from models.classification.gara_classification import (
     StrategyBasedClassificationService,
 )
+from models.challenge.models import Challenge, ChallengeAttempt
+from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.models import Gara, Inscription
 from models.competition.participant_reassign_service import (
     GaraParticipantReassignService,
@@ -206,6 +208,32 @@ def test_sposta_iscrizione_e_partita(scenario, db_session):
     match = db_session.get(Match, match2_id)
     assert match.player1_id == giusto_id
     assert match.winner_id == giusto_id
+
+
+def test_sposta_solo_la_prova_giocata_al_posto_della_x(scenario, db_session):
+    """L'allenamento di chi usava l'account sbagliato resta suo."""
+    sbagliato, giusto = scenario["sbagliato"], scenario["giusto"]
+    esercizio = Challenge(description="x", image_path="/x.png")
+    db_session.add(esercizio)
+    db_session.flush()
+    della_x, allenamento = (
+        ChallengeAttempt(challenge_id=esercizio.id, user_id=sbagliato.id)
+        for _ in range(2)
+    )
+    db_session.add_all([della_x, allenamento])
+    db_session.flush()
+    ponte = GaraByeChallenge.create_for_bye(
+        scenario["gara2"].id, sbagliato.id, round_number=1
+    )
+    ponte.challenge_attempt_id = della_x.id
+    db_session.add(ponte)
+    db_session.commit()
+
+    _run(scenario)
+
+    db_session.expire_all()
+    assert (della_x.user_id, ponte.user_id) == (giusto.id, giusto.id)
+    assert allenamento.user_id == sbagliato.id
 
 
 def test_classifica_campionato_torna_a_una_riga(scenario, db_session):

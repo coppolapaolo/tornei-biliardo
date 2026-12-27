@@ -99,6 +99,15 @@ Competition Domain ──────────────> Challenge Domain
 - FASE 5: Deprecate and remove `ChallengeAttempt.gara_id`
 - FASE 6: Create database migration script
 
+**Nota del 2026-12-27.** Le tre fasi sono concluse. `ChallengeAttempt.gara_id`
+e `round_number` non sono più nel modello: gara e turno di una prova li dice
+solo `GaraByeChallenge`, anche per i KPI, gli sblocchi e la riassegnazione di
+una partecipazione. La migration `20261228_ponte_per_le_prove_della_x.py` crea
+il ponte alle prove che ne fossero rimaste senza. Nel database di produzione le
+due colonne restano, inerti: SQLite non toglie una colonna citata in una chiave
+esterna, e ricostruire la tabella di tutti gli allenamenti per due interi vuoti
+non vale il rischio.
+
 ## Implementation Notes
 
 ### Migration Strategy

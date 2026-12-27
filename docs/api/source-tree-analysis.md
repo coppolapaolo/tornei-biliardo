@@ -201,12 +201,10 @@ tornei-biliardo/
 │   │   └── geo_service.py         # GeoMatchingService
 │   │
 │   ├── kpi/                        # KPI e metriche piattaforma
-│   │   ├── models.py              # KpiFeatureUsage, KpiDailySnapshot, KpiMilestone
-│   │   ├── services.py            # KpiService
-│   │   ├── metrics_service.py     # MetricsService
-│   │   ├── community_service.py   # CommunityService
-│   │   ├── milestone_service.py   # MilestoneService
-│   │   ├── tracker.py             # KPI tracker
+│   │   ├── attivita.py            # Registro delle attività (ADR-100)
+│   │   ├── presenze.py            # Partite giocate, di tutti
+│   │   ├── misure.py, zone.py     # Misure pure
+│   │   ├── interventi.py          # InterventoAdmin
 │   │   ├── user_metrics.py        # Metriche utente
 │   │   ├── notifications.py       # Notifiche KPI
 │   │   └── enums.py               # Enum KPI

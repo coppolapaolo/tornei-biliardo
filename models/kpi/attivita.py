@@ -13,11 +13,12 @@ from datetime import date, datetime
 from enum import Enum
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
-from sqlalchemy import or_, select
+from sqlalchemy import exists, or_, select
 
 from models.base import db
 from models.certificazione import Vista
 from models.challenge.models import ChallengeAttempt
+from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.models import Gara, Inscription
 from models.demand.models import DemandSignal
 from models.exam.models import ExamAttempt
@@ -139,7 +140,7 @@ _FATTI: Dict[Funzione, Callable[[Optional[datetime]], Fatti]] = {
         ChallengeAttempt.user_id,
         ChallengeAttempt.attempted_at,
         ChallengeAttempt.training_entry_id.is_(None),
-        ChallengeAttempt.gara_id.is_(None),
+        ~exists().where(GaraByeChallenge.challenge_attempt_id == ChallengeAttempt.id),
     ),
     Funzione.SCHEDA: _di_tabella(TrainingSession.user_id, TrainingSession.started_at),
     Funzione.ESAME: _di_tabella(ExamAttempt.user_id, ExamAttempt.started_at),

@@ -114,6 +114,14 @@ def _by_parent(
     return scope
 
 
+def _by_ponte_della_x(table: Table, gara_id: int):
+    """Le prove giocate al posto della X in questa gara."""
+    ponte = db.metadata.tables["gara_bye_challenge"]
+    return table.c.id.in_(
+        select(ponte.c.challenge_attempt_id).where(ponte.c.gara_id == gara_id)
+    )
+
+
 _GARA_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
     # --- ancorate direttamente alla gara ---
     "inscription": _by_gara("gara_id"),
@@ -123,7 +131,8 @@ _GARA_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
     "round_classification": _by_gara("gara_id"),
     "gara_challenge_classification": _by_gara("gara_id"),
     "gara_bye_challenge": _by_gara("gara_id"),
-    "challenge_attempt": _by_gara("gara_id"),
+    # La prova non conosce la gara: la collega il ponte della X (ADR-004).
+    "challenge_attempt": _by_ponte_della_x,
     "playoff_campionato": _by_gara("gara_id"),
     # --- figlie della partita ---
     "match_result": _by_parent("match_id", "match", "match"),

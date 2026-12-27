@@ -87,6 +87,13 @@ sono fatti:
 - Se poche partite hanno la sala, il numero guida è basso per mancanza di dati:
   per questo si contano anche le partite senza sala.
 
+## Emendamento del 2026-12-27: via le tabelle vecchie
+
+`kpi_feature_usage`, `kpi_daily_snapshot` e `kpi_milestone` escono dal database
+con `20261228_togli_tabelle_kpi.py`. I contatori non si ricostruiscono, quindi
+la migration copia prima le tabelle non vuote in `kpi_rimossi.db`, accanto al
+database: nessuna pagina lo legge, e si può cancellare quando si vuole.
+
 ## Riferimenti
 
 - ADR-083 (livelli di certificazione), ADR-085 (non registrati), ADR-096 (le
