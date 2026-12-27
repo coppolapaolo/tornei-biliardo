@@ -10,9 +10,7 @@ Due funzioni distinte che si incontrano nella stessa schermata:
   compensare a mano.
 
 Quello che questi test difendono soprattutto è la parte invisibile: che il
-punteggio impossibile venga rifiutato dal **server** e non solo dal tastierino,
-e che annullare restituisca l'XP — altrimenti registra-e-annulla sarebbe un
-modo banale di salire di livello.
+punteggio impossibile venga rifiutato dal **server** e non solo dal tastierino.
 """
 
 import pytest
@@ -294,44 +292,3 @@ class TestAnnullaLaProva:
                 ChallengeService.delete_attempt(
                     attempt_id=attempt.id, actor_id=autore.id
                 )
-
-    def test_annullare_restituisce_l_xp(self, app, giocatore, drill_riuscita_o_no):
-        """Senza restituzione, registra-e-annulla sarebbe un modo banale di
-        salire di livello.
-
-        La restituzione è una **transazione compensativa**: un movimento
-        negativo, non la cancellazione di quello originale. Il registro deve
-        raccontare cos'è successo, non far finta di niente — per questo si
-        contano due movimenti e non zero.
-        """
-        from models.gamification.models import XPTransaction, XPTransactionType
-
-        with app.app_context():
-            attempt = ChallengeService.record_attempt(
-                user_id=giocatore.id,
-                challenge_id=drill_riuscita_o_no.id,
-                passed=True,
-            )
-            db.session.commit()
-            attempt_id = attempt.id
-
-            movimenti = XPTransaction.query.filter_by(
-                user_id=giocatore.id,
-                transaction_type=XPTransactionType.CHALLENGE_COMPLETION,
-            ).all()
-            if not movimenti:
-                pytest.skip("La gamification non ha pagato XP in questo ambiente")
-            pagato = sum(m.xp_amount for m in movimenti)
-            assert pagato > 0
-
-            ChallengeService.delete_attempt(
-                attempt_id=attempt_id, actor_id=giocatore.id
-            )
-            db.session.commit()
-
-            dopo = XPTransaction.query.filter_by(
-                user_id=giocatore.id,
-                transaction_type=XPTransactionType.CHALLENGE_COMPLETION,
-            ).all()
-            assert sum(m.xp_amount for m in dopo) == 0
-            assert len(dopo) > len(movimenti)  # compensato, non cancellato

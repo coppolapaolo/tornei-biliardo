@@ -159,7 +159,7 @@ blocks:
       - "Si giudicano solo le gare concluse dopo l'arrivo di questa funzione: le gare chiuse prima non chiedono niente."
       - "Giudica solo chi ha giocato almeno una partita. Chi organizza o dirige la gara non la giudica, e le gare di prova non si giudicano."
       - "Il voto di chi organizza è la media dei voti delle sue gare, e si vede nel suo profilo solo da 5 giudizi in su."
-      - "Il giudizio non dà punti esperienza e non cambia l'Elo."
+      - "Il giudizio non cambia l'Elo."
 
   - type: note
     tone: warning

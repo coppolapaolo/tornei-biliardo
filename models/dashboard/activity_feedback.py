@@ -635,43 +635,30 @@ def _strip(activities: Sequence[Activity], *, label: str, note: str) -> Dict[str
 def _expanded_rows(user_id: int) -> List[Dict[str, Any]]:
     """Le righe del pannello: solo quelle che hanno un dato vero dietro."""
     rows: List[Dict[str, Any]] = []
-    rows.extend(_streak_row(user_id))
+    rows.extend(_settimane_row(user_id))
     rows.extend(_campionato_row(user_id))
     rows.extend(_drill_row(user_id))
-    rows.extend(_level_row(user_id))
     return rows[:MAX_EXPANDED_ROWS]
 
 
-def _streak_row(user_id: int) -> List[Dict[str, Any]]:
-    from models.gamification.models import StreakType
-    from models.gamification.streak_service import StreakService
+def _settimane_row(user_id: int) -> List[Dict[str, Any]]:
+    """Quante delle ultime settimane, e non una serie: vedi ADR-108."""
+    from models.percorsi.settimane import SETTIMANE_GUARDATE, settimane_attive
 
-    try:
-        info = StreakService.get_streak_info(
-            user_id=user_id, streak_type=StreakType.WEEKLY_ACTIVITY
-        )
-    except Exception:  # pragma: no cover - la home non cade per una streak
+    attive = settimane_attive(user_id)
+    if not attive:
         return []
-    current = info.get("current_streak") or 0
-    if current <= 0:
-        return []
-    longest = info.get("longest_streak") or current
-    subtitle = (
-        _("Il tuo record è %(n)s settimane", n=longest)
-        if longest > current
-        else _("È la tua serie più lunga finora")
-    )
     return [
         {
-            "icon": "fa-fire",
-            "color_role": "err",
-            "title": ngettext(
-                "%(num)s settimana di streak",
-                "%(num)s settimane di streak",
-                current,
+            "icon": "fa-calendar-check",
+            "color_role": "ok",
+            "title": _(
+                "%(attive)s delle ultime %(guardate)s settimane",
+                attive=attive,
+                guardate=SETTIMANE_GUARDATE,
             ),
-            "subtitle": subtitle,
-            "value": str(current),
+            "subtitle": _("In cui hai giocato o ti sei allenato"),
+            "value": None,
         }
     ]
 
@@ -755,36 +742,13 @@ def _drill_row(user_id: int) -> List[Dict[str, Any]]:
     ]
 
 
-def _level_row(user_id: int) -> List[Dict[str, Any]]:
-    from models.gamification.level_service import LevelService
-
-    try:
-        progress = LevelService.get_level_progress(user_id)
-    except Exception:  # pragma: no cover - vale quanto la streak
-        return []
-    if not progress:
-        return []
-    level = progress.get("current_level") or 1
-    pct = int(round(progress.get("progress_percentage") or 0))
-    return [
-        {
-            "icon": None,
-            "color_role": "accent",
-            "title": _("Livello %(level)s al %(pct)s%%", level=level + 1, pct=pct),
-            "subtitle": _("Continua a giocare per salire di livello"),
-            "value": None,
-            "ring_pct": pct,
-        }
-    ]
-
-
 def _toggle_label(profile: str, rows: Sequence[Dict[str, Any]]) -> str:
     """L'etichetta del bottone e' un'anteprima del contenuto, non «Espandi»."""
     if profile == "declining":
         return _("Cosa sta funzionando")
     icons = {row.get("icon") for row in rows}
-    if "fa-fire" in icons and "fa-trophy" in icons:
-        return _("Streak e classifica")
+    if {"fa-calendar-check", "fa-trophy"} <= icons:
+        return _("Settimane e classifica")
     return _("Tutti i tuoi numeri")
 
 

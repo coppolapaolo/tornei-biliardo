@@ -7,7 +7,6 @@ from flask import url_for
 
 from models import User
 from models.competition.models import Gara, Inscription
-from models.gamification.models import UserLevel, XPTransaction, XPTransactionType
 
 
 @pytest.fixture(autouse=True)
@@ -50,20 +49,6 @@ def player_with_data(db_session):
     inscription = Inscription(user_id=user.id, gara_id=gara.id)
     db_session.add(inscription)
 
-    # Create gamification data
-    user_level = UserLevel(user_id=user.id, current_level=5, total_xp=1500)
-    db_session.add(user_level)
-
-    xp_tx = XPTransaction(
-        user_id=user.id,
-        transaction_type=XPTransactionType.MATCH_WIN,
-        xp_amount=100,
-        reason="Test XP",
-        level_before=4,
-        level_after=5,
-    )
-    db_session.add(xp_tx)
-
     db_session.commit()
     return user
 
@@ -89,7 +74,6 @@ class TestGDPRExport:
             assert "matches" in data
             assert "classifications" in data
             assert "challenges" in data
-            assert "gamification" in data
 
     def test_collect_user_data_account_info(self, app, player_with_data):
         """Test that account data is correctly collected."""
@@ -111,17 +95,6 @@ class TestGDPRExport:
 
             assert len(data["inscriptions"]) == 1
             assert data["inscriptions"][0]["gara_name"] == "Test Gara"
-
-    def test_collect_user_data_gamification(self, app, player_with_data):
-        """Test that gamification data is correctly collected."""
-        with app.app_context():
-            from routes.player.exports import _collect_user_data
-
-            data = _collect_user_data(player_with_data.id)
-
-            assert data["gamification"]["level"]["current_level"] == 5
-            assert data["gamification"]["level"]["total_xp"] == 1500
-            assert len(data["gamification"]["xp_transactions"]) == 1
 
     def test_request_export_requires_login(self, client, app):
         """Test that export request requires authentication."""

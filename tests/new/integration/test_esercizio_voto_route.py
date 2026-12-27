@@ -43,7 +43,7 @@ def _esercizio(provato_da=None) -> int:
     db.session.add(c)
     db.session.commit()
     if provato_da:
-        # A mano e non dal servizio: gli handler della gamification leggono
+        # A mano e non dal servizio: il servizio legge
         # `current_user` fuori da una richiesta e le richieste dopo risultano
         # anonime (memoria di progetto sul leak di Flask-Login nei test).
         db.session.add(

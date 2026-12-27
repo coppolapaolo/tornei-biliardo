@@ -157,7 +157,7 @@ Vedi `docs/adr/ADR-027-round-level-configuration-enforcement.md`.
 | `matchmaking/` | Pairing strategies | AmalfiStrategy, RoundRobinStrategy, etc. |
 | `campionato/` | Tournament container | Campionato |
 | `classification/` | Rankings | Classification, RoundClassification |
-| `gamification/` | XP, achievements, streaks | LevelService, StreakService |
+| `percorsi/` | Percorsi di scoperta, settimane attive, «Per la community» | solo funzioni di lettura |
 
 ### Key Relationships
 
@@ -260,7 +260,7 @@ Vedi `models/matchmaking/CLAUDE.md`.
 ### Base Classes
 
 - `BaseModel`: business entities — `created_at`/`updated_at` + utility methods (`save`/`delete`/`to_dict`/`find_by_id`/`find_all`)
-- `TimestampMixin`: `created_at`/`updated_at` for `db.Model` subclasses that don't extend `BaseModel` (e.g. `Match`, `Classification`, gamification models)
+- `TimestampMixin`: `created_at`/`updated_at` for `db.Model` subclasses that don't extend `BaseModel` (e.g. `Match`, `Classification`)
 - `SoftDeleteMixin`: soft delete support (`deleted_at` + `is_deleted`)
 
 > **Nota (2026-06):** `UtilityMixin`, `SimpleModel` e `TimestampedModel` sono stati
@@ -286,7 +286,6 @@ For detailed domain-specific documentation, see:
 - `models/matchmaking/CLAUDE.md` - Pairing strategies
 - `models/match/CLAUDE.md` - Match, Set, Rack models
 - `models/user/CLAUDE.md` - User, roles, permissions
-- `models/gamification/CLAUDE.md` - XP, levels, achievements
 
 ---
 

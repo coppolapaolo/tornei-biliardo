@@ -21,8 +21,7 @@ hints:
   section: come_stai_andando
 - id: home.tutti_i_numeri
   label: All your numbers
-  short: 'Opens three or four extra rows: current streak, position in a championship, drills completed,
-    level. It always starts closed, one tap opens it.'
+  short: 'Opens a few extra rows: weeks you played, position in a championship, drills completed. It always starts closed, one tap opens it.'
   anchor: home-tutti-i-numeri
   screens:
   - dashboard.dashboard
@@ -615,14 +614,6 @@ hints:
   - player.view_profile
   page: profilo_e_statistiche
   section: viste
-- id: profilo.livello
-  label: Level
-  short: It measures how much you use the app, not how well you play. For ability there is the rating.
-  anchor: profilo-livello
-  screens:
-  - gamification.dashboard
-  page: progressi
-  section: xp
 - id: campionato.classifica
   label: Standings system
   short: 'It applies to every competition in the championship: you cannot add up competitions that count
@@ -922,7 +913,7 @@ hints:
   section: colpo_per_colpo
 - id: allenamento.annulla
   label: Undo the last one
-  short: 'Removes the attempt you just recorded. The XP goes back too: it is there to fix a wrong tap,
+  short: 'Removes the attempt you just recorded. It is there to fix a wrong tap,
     not to replay a score.'
   anchor: allenamento-annulla
   screens:

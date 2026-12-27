@@ -7,8 +7,6 @@
 from datetime import timedelta
 
 from models.individual_match.models import IndividualMatch
-from models.gamification.leaderboard_service import LeaderboardService
-from models.gamification.models import LeaderboardType
 from models.rating.models import PlayerRating, RatingSystem
 from models.status_enum import MatchStatus
 from models.base import utc_now
@@ -51,12 +49,10 @@ def test_global_leaderboard_ranks_by_global_pool(app, db_session, isolated_playe
     m.confirm_result(b.id)
     db_session.commit()
 
-    board = LeaderboardService.get_leaderboard(
-        LeaderboardType.ELO_GLOBAL_RATING, limit=10, force_refresh=True
-    )
-    assert len(board) == 2
-    assert board[0]["user"].id == a.id  # vincitore in cima
-    assert board[0]["score"] > board[1]["score"]
+    globali = PlayerRating.query.filter_by(rating_system=RatingSystem.ELO_GLOBAL)
+    valori = {r.user_id: r.rating_value for r in globali}
+    assert set(valori) == {a.id, b.id}
+    assert valori[a.id] > valori[b.id]
 
     # Il pool competitivo NON ha entry (il casual non lo alimenta)
     assert PlayerRating.query.filter_by(rating_system=RatingSystem.ELO).count() == 0

@@ -1,8 +1,7 @@
 """Dialog modale mostrata all'apertura della pagina successiva.
 
-Stesso meccanismo di trasporto dei toast di gamification: il messaggio viaggia
-in un flash con una categoria dedicata, che `base.html` non renderizza come
-alert ma consegna al componente `_page_modal.html`.
+Il messaggio viaggia in un flash con una categoria dedicata, che `base.html`
+non renderizza come alert ma consegna al componente `_page_modal.html`.
 
 Serve dove un alert in cima alla pagina non basta: chi arriva sul sito da un
 link esterno (locandina, QR code, post) non conosce la pagina e non sa dove

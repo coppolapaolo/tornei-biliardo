@@ -1,5 +1,4 @@
 # routes/auth.py - Route di autenticazione
-import json
 from flask import (
     Blueprint,
     current_app,
@@ -145,28 +144,9 @@ def login():
                     "Fuso orario non registrato al login", exc_info=True
                 )
 
-            # Gamification: Welcome message
-            try:
-                from models.gamification.frontend_bridge import (
-                    flash_gamification_event,
-                    GamificationEventType,
-                )
-
-                flash_gamification_event(
-                    GamificationEventType.WELCOME,
-                    {
-                        "username": user.username,
-                        "title": _("Che piacere rivederti!"),
-                        "subtitle": _("Tutto pronto per giocare?"),
-                    },
-                )
-
-            except Exception as e:
-                import logging
-
-                logging.getLogger(__name__).warning(
-                    f"Gamification welcome flash failed: {e}"
-                )
+            # La mascotte saluta nella pagina che si apre (`base.html`).
+            if not user.is_admin:
+                flash(_("Che piacere rivederti!"), category="saluto")
 
             # L'admin resta fuori: l'avviso parla di recupero password via
             # email e manda al profilo, ma la sua password arriva dalla
@@ -270,17 +250,6 @@ def register():
                 ),
                 "success",
             )
-
-            # Show welcome gamification event on the login page
-            welcome_payload = {
-                "type": "welcome",
-                "data": {
-                    "username": username,
-                    "title": _("Ti diamo il benvenuto!"),
-                    "subtitle": _("Registrazione completata con successo."),
-                },
-            }
-            flash(json.dumps(welcome_payload), category="gamification_event")
 
             return redirect(url_for("auth.login", next=next_url))
 

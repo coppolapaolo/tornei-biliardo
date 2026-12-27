@@ -39,6 +39,8 @@ Le prime quattro scelte sono del committente.
 6. **I premi si spostano, non si rifanno.** Si confronta chi li merita prima e
    dopo, e si muove solo la differenza: un registro già disallineato per altre
    ragioni non viene toccato.
+   _Nota del 2026-12-27 (ADR-108): XP e traguardi non ci sono più, quindi da
+   spostare resta solo chi sta sul podio, e la sua notifica._
 7. **L'ELO si riavvolge e si rigioca** dalla partita corretta in poi, nello
    stesso ordine (`models/rating/rigioco.py`). Il risultato è quello del
    ricalcolo da zero. Vale anche a gara in corso, dove l'ADR-101 accettava

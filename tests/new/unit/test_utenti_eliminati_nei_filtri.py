@@ -30,15 +30,3 @@ def _user(role: UserRole = UserRole.PLAYER, eliminato: bool = False):
         u.anonymize()
         db.session.commit()
     return u
-
-
-def test_la_scheda_performance_conta_gli_utenti_non_eliminati(db_session):
-    from models.gamification.community_leaderboard_service import (
-        CommunityLeaderboardService,
-    )
-
-    _user()
-    _user(UserRole.DIRECTOR)
-    _user(eliminato=True)
-
-    assert CommunityLeaderboardService.performance_stats()["total_users"] == 2

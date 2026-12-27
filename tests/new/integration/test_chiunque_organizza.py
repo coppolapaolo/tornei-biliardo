@@ -1008,13 +1008,3 @@ class TestLaGaraAnnullataNonConta:
         db_session.commit()
 
         assert prima_gara.e_alla_prima_gara(db_session.get(User, giocatore.id))
-
-    def test_la_metrica_della_regola_usa_lo_stesso_conto(self, db_session):
-        from models.kpi.user_metrics import UserMetricService
-
-        direttore = _direttore_da_se(db_session)
-        annullata = _gara_conclusa(db_session, direttore.id)
-        annullata.status = GaraStatus.CANCELLED.value
-        db_session.commit()
-
-        assert UserMetricService.get_metric(direttore.id, "tournaments_organized") == 1

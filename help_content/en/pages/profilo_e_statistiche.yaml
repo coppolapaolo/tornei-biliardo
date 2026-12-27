@@ -6,7 +6,7 @@ minutes: 4
 summary: "What your profile holds, how to read the rating, what changes between Competitions, Confirmed and All, and where to find the history of competitions you have played."
 screens: [player.profile, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
-related: [privacy_e_dati, progressi]
+related: [privacy_e_dati, primo_accesso]
 
 blocks:
   - type: text
@@ -211,10 +211,8 @@ blocks:
     tone: warning
     title: "Deleting an attempt"
     text: >-
-      It is for the score you entered wrong. It does not just remove the row:
-      the XP that attempt paid goes back too, and streaks and achievements are
-      **recalculated**. If other drills still hold them up, nothing changes —
-      deleting one out of a hundred does not cost you the streak. Attempts
+      It is for the score you entered wrong. The attempt
+      also leaves the drill's trend and statistics. Attempts
       played **in a competition** cannot be deleted: they count in the standings.
 
   - type: text
@@ -238,6 +236,18 @@ blocks:
       from 5 reviews up; before that the profile says how many are missing.
       Whoever opens the profile sees these numbers, even with statistics
       hidden: they help people decide whether to enter the next competition.
+
+  - type: heading
+    id: per_la_community
+    title: "For the community"
+
+  - type: text
+    text: >-
+      A section that appears only for those who have done something for others,
+      and says what: how many players **made their debut** in their
+      competitions, how many people **tried their drills**, how many of the
+      **venues** they added are now played in. These are facts, not points:
+      there is no ranking.
 
   - type: heading
     id: profili_altrui

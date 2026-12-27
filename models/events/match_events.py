@@ -18,7 +18,7 @@ class MatchCompletedEvent(DomainEvent):
     """Event published when a match is completed.
 
     `player_ids` carries the full participant roster (trio = 3, 2-player = 2).
-    Handlers iterating per-player side effects (streak/quest) must prefer this
+    Handlers iterating per-player side effects must prefer this
     field over (`player1_id`, `player2_id`) so that trio `player3` is not
     silently skipped — `player1_id`/`player2_id` map to `Match.player1_id` and
     `Match.player2_id`, which in trios are only the first two of three.
@@ -95,7 +95,7 @@ class IndividualMatchCompletedEvent(DomainEvent):
     """Pubblicato quando un match individuale/casual viene VALIDATO.
 
     Evento DEDICATO (non `MatchCompletedEvent`) di proposito: i consumer di
-    `MatchCompletedEvent` (rating handler, walkover-lookup gamification) fanno
+    `MatchCompletedEvent` (il rating handler) fanno
     `db.session.get(Match, match_id)` sulla tabella `match` — un casual ha id
     sulla tabella `individual_match`, quindi riusare lo stesso evento li farebbe
     leggere la tabella sbagliata. Un evento separato isola i consumer per

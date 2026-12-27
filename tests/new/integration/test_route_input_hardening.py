@@ -1,7 +1,5 @@
 """Regression (review 2026-06-09): route che sollevavano 500 su input grezzo.
 
-- /gamification/leaderboards?limit=<non-numerico>: `int(...)` su query param
-  grezzo su route PUBBLICA → 500 banalmente innescabile (DoS).
 - /rating/handicap/calculate (JSON): `data.get("rule_id", type=int)` su un dict
   solleva TypeError (non catturato da except ValueError) → 500; idem KeyError su
   player1_id/player2_id mancanti.
@@ -33,17 +31,6 @@ def player_user(app):
 def _login(client, user):
     with client.session_transaction() as sess:
         sess["_user_id"] = user.get_id()
-
-
-def test_leaderboards_non_numeric_limit_no_500(client):
-    """Route pubblica: limit non numerico non deve dare 500."""
-    resp = client.get("/gamification/leaderboards?limit=abc")
-    assert resp.status_code != 500
-
-
-def test_leaderboards_negative_limit_no_500(client):
-    resp = client.get("/gamification/leaderboards?limit=-5")
-    assert resp.status_code != 500
 
 
 # Qui c'erano due test su `/rating/handicap/calculate` (input JSON malformato

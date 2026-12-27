@@ -390,7 +390,6 @@ tornei-biliardo/
     ├── handoffs/                  # Handoff tecnici
     ├── DATABASE_SCHEMA.md         # Schema DB auto-generato
     ├── AUTHENTICATION.md          # Sistema autenticazione
-    ├── GAMIFICATION_V2.md         # Gamification v2
     ├── CLASSIFICATION_SYSTEM.md   # Sistema classifiche
     ├── SPECIFICHE.md              # Specifiche complete (italiano)
     ├── UI_CONVENTIONS.md          # Convenzioni UI

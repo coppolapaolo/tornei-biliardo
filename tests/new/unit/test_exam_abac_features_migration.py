@@ -120,21 +120,6 @@ def test_request_examiner_does_not_require_a_prior_exam(seeded):
     assert metrics == {"challenges_completed"}
 
 
-def test_every_metric_cited_actually_exists(seeded):
-    """Il footgun: una metrica sconosciuta vale 0 in silenzio, per sempre."""
-    from models.kpi.user_metrics import UserMetricService
-
-    for code in FEATURE_CODES:
-        for ruleset in _rules(seeded, code):
-            for condition in ruleset["conditions"]:
-                if condition.get("type") != "METRIC":
-                    continue
-                metric = condition["metric"]
-                assert (
-                    getattr(UserMetricService, f"_get_{metric}", None) is not None
-                ), f"{code} cita la metrica inesistente {metric}"
-
-
 def test_the_migration_is_idempotent(tmp_path):
     db_path = _fresh_db(tmp_path)
     module = _load_migration_module()

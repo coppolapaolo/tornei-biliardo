@@ -25,7 +25,6 @@ from models.kpi.attivita import (
     persone_vere,
 )
 from models.kpi.presenze import presenze_in_gara, presenze_in_sfida
-from models.kpi.user_metrics import UserMetricService
 from models.location.models import BilliardHall
 from models.match.models import TrioMatch
 from models.status_enum import Discipline, GaraStatus, MatchStatus
@@ -213,8 +212,6 @@ class TestRegistro:
         _salva(ponte)
 
         assert self._funzioni_di(a) == set()
-        for metrica in ("tournament_drills_completed", "gare_with_drill_played"):
-            assert UserMetricService.get_metric(a.id, metrica) == 1
 
     def test_l_avversario_non_registrato_non_e_un_utente_attivo(self, db_session):
         a, ospite = _utente(), _utente(is_placeholder=True)

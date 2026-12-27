@@ -36,8 +36,6 @@ blocks:
         text: "If the director changes the venue, the date, the time by more than an hour, raises the fee or changes the rules of play. Changes made close together arrive together, in a single notification, about half an hour after the last one; straight away if the competition starts within three hours. Name, tables and small time adjustments stay only in the competition's history."
       - name: "Play-off invitations"
         text: "If you qualify for a championship final, with the invitation to accept or decline."
-      - name: "Milestones reached"
-        text: "When you unlock a milestone or complete a goal."
       - name: "Answers to your requests"
         text: "The outcome of your request to become a competition director, a venue manager or an examiner."
       - name: "New roles"

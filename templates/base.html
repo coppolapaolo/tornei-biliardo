@@ -1,6 +1,6 @@
 <!-- templates/base.html — Design System 7c
      Guscio: sidebar fissa da lg in su, nav flottante sotto lg.
-     La logica Jinja (auth, ABAC, feature_visible, debug, gamification bridge,
+     La logica Jinja (auth, ABAC, feature_visible, debug,
      polling, analytics) e' invariata rispetto alla versione precedente:
      cambiano solo struttura e classi. -->
 <!DOCTYPE html>
@@ -57,10 +57,6 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <!-- Design tokens legacy (CSS custom properties) -->
-    <link href="{{ url_for('static', filename='css/variables.css') }}?v={{ config.ASSET_VERSION }}" rel="stylesheet">
-    <!-- Gamification Animations CSS -->
-    <link href="{{ url_for('static', filename='css/gamification.css') }}?v={{ config.ASSET_VERSION }}" rel="stylesheet">
     <!-- App styles (table assignment, layout) -->
     <link href="{{ url_for('static', filename='css/main.css') }}?v={{ config.ASSET_VERSION }}" rel="stylesheet">
     <!-- Design System 7c: token + tema. SEMPRE per ultimi. -->
@@ -158,9 +154,6 @@
 <body class="{% block body_class %}{% endblock %}">
     <!-- Toast Container for notifications.js -->
     <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
-
-    <!-- Toast della mascotte Chalky: coda gamification, indipendente dai flash -->
-    <div id="chalky-container" aria-live="polite"></div>
 
 {#  ============================================================
     Voci di navigazione: definite una volta, usate dalla sidebar
@@ -304,10 +297,7 @@
             </nav>
 
             <nav class="c7-side__group">
-                <span class="c7-side__grouplabel">{{ _('Gamification') }}</span>
-                <a href="{{ url_for('gamification.admin_dashboard') }}" class="{{ 'is-active' if ep.startswith('gamification.admin') }}">
-                    <i class="fas fa-medal"></i>{{ _('Traguardi e XP') }}
-                </a>
+                <span class="c7-side__grouplabel">{{ _('Community') }}</span>
                 <a href="{{ url_for('admin.kpi.index') }}" class="{{ 'is-active' if ep.startswith('admin.kpi.') }}">
                     <i class="fas fa-chart-line"></i>KPI
                 </a>
@@ -331,9 +321,6 @@
                             {% if current_user.is_admin %}{{ _('amministratore') }}
                             {% elif current_user.is_director %}{{ _('direttore') }}
                             {% else %}{{ _('giocatore') }}{% endif %}
-                            {% if gamification_context and gamification_context.progress %}
-                            &middot; Lv {{ gamification_context.progress.current_level }}
-                            {% endif %}
                         </span>
                     </span>
                     <span class="badge bg-danger notification-badge"{% if unread_notifications_count == 0 %} style="display:none"{% endif %}>{{ unread_notifications_count }}</span>
@@ -395,32 +382,6 @@
                 <div class="c7-head__actions">{{ page_actions_html }}</div>
                 {% endif %}
 
-                {# Badge di livello (§11-quater). I guadagni XP per scelta non
-                   producono toast: questo e' il loro unico riscontro, quindi
-                   deve stare dove l'XP si guadagna — partita, gara — non solo
-                   sulla home. Forma: la pill scura con trofeo e "Lv N" della
-                   13b; l'XP compare da 576px, dove c'e' spazio.
-                   **Una sola istanza per pagina**: il modulo JS la cerca per
-                   id, e su desktop il livello e' anche nella barra laterale
-                   (testo, non elemento vivo). #}
-                {% if current_user.is_authenticated and not current_user.is_admin
-                and gamification_context and gamification_context.progress
-                and feature_visible('gamification.dashboard') %}
-                {% set gami = gamification_context.progress %}
-                <a href="{{ url_for('gamification.dashboard') }}" id="gami-badge" class="gami-badge"
-                   title="{{ _('Livello') }} {{ gami.current_level }} — {{ gami.current_xp }}/{{ gami.xp_for_next_level }} XP"
-                   data-level="{{ gami.current_level }}"
-                   data-current-xp="{{ gami.current_xp }}"
-                   data-xp-next="{{ gami.xp_for_next_level }}"
-                   data-progress="{{ gami.progress_percentage }}">
-                    <span class="gami-badge-ring" style="--gami-progress: {{ gami.progress_percentage }}">
-                        <i class="fas fa-trophy"></i>
-                    </span>
-                    <span class="gami-badge__level">{{ _('Lv') }} <span id="gami-badge-level">{{ gami.current_level }}</span></span>
-                    <span class="gami-badge__xp"><span id="gami-badge-xp">{{ gami.current_xp }}</span> XP</span>
-                </a>
-                {% endif %}
-
                 {% if current_user.is_authenticated %}
                 <div class="dropdown d-lg-none">
                     <a href="#" class="c7-avatar c7-avatar--lg" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -443,7 +404,7 @@
                 {% for category, message in all_messages %}
                 {# Le categorie "di trasporto" (payload JSON per JS) non sono messaggi
                    per l'utente: sono consumate piu' sotto dai rispettivi bridge. #}
-                {% if category not in ['gamification_event', 'analytics_event', 'page_modal'] %}
+                {% if category not in ['saluto', 'analytics_event', 'page_modal'] %}
                     {% if category == 'error' or category == 'danger' %}
                         {% set tone = 'error' %}{% set ico = 'fa-xmark' %}{% set tone_title = _('Non è riuscito') %}
                     {% elif category == 'success' %}
@@ -695,43 +656,6 @@
     <!-- Notifications System (Toast, Confirm Modal, Validation) -->
     <script src="{{ url_for('static', filename='js/notifications.js') }}?v={{ config.ASSET_VERSION }}"></script>
 
-    <!-- Gamification i18n Configuration -->
-    <script type="application/json" id="gamification-config">
-    {
-        "i18n": {
-            "xp_title": {{ _("XP OTTENUTI") | tojson }},
-            "level_up_title": {{ _("LEVEL UP!") | tojson }},
-            "level_up_subtitle": {{ _("Nuovo livello raggiunto!") | tojson }},
-            "achievement_title": {{ _("NUOVO TRAGUARDO!") | tojson }},
-            "streak_title": {{ _("STREAK!") | tojson }},
-            "streak_freeze": {{ _("Freeze attivo") | tojson }},
-            "streak_lost_title": {{ _("STREAK PERSA") | tojson }},
-            "streak_lost_subtitle": {{ _("Non mollare, riprovare!") | tojson }},
-            "quest_title": {{ _("QUEST COMPLETATA!") | tojson }},
-            "welcome_title": {{ _("TI DIAMO IL BENTORNATO!") | tojson }},
-            "welcome_subtitle": {{ _("Tutto pronto per giocare?") | tojson }},
-            "welcome_anonymous": {{ _("Ciao!") | tojson }},
-            "welcome_user": {{ _("Ciao %(username)s!", username="%(username)s") | tojson }}
-        },
-        "container": "#chalky-container",
-        "mascot": {
-            "base": "{{ url_for('static', filename='img/') }}",
-            "welcome": "chalk9.png",
-            "xp": "chalk1.png",
-            "level_up": "chalk2.png",
-            "achievement": "chalk3.png",
-            "achievement_rare": "chalk8.png",
-            "streak": "chalk4.png",
-            "streak_lost": "chalk5.png",
-            "quest": "chalk7.png",
-            "unlock": "chalk6.png",
-            "legendary": "chalk10.png"
-        }
-    }
-    </script>
-
-    <!-- Gamification Animations JS -->
-    <script src="{{ url_for('static', filename='js/gamification.js') }}?v={{ config.ASSET_VERSION }}"></script>
     {# Quando la sessione finisce il poll risponde 401: polling.js si ferma e
        mostra l'avviso. I testi passano di qui perché nessuna stringa visibile
        vive nel JS; il login riporta sulla pagina corrente. #}
@@ -822,30 +746,7 @@
        | map(attribute='1') | map('fromjson') | select | list %}
     {% include "components/_page_modal.html" %}
 
-    <!-- Gamification Bridge: Consumes events from Flask flash and triggers JS animations -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            {% if all_messages %}
-            {% for category, message in all_messages %}
-            {% if category == 'gamification_event' %}
-            try {
-                {# `fromjson|tojson` e non `|safe`: json.dumps non neutralizza
-                   `</script>`, e nel payload ci sono testi scelti dagli
-                   utenti. `tojson` codifica <, > e &: il valore non cambia. #}
-                const eventData = {{ message | fromjson | tojson }};
-                setTimeout(function () {
-                    if (window.showGamificationEvent) {
-                        window.showGamificationEvent(eventData.type, eventData.data);
-                    }
-                }, {{ loop.index0 * 500 + 500 }});
-            } catch (e) {
-                console.error("Error processing gamification event:", e);
-            }
-            {% endif %}
-            {% endfor %}
-            {% endif %}
-        });
-    </script>
+    {% include "components/_saluto_mascotte.html" %}
 
     {% if current_user.is_authenticated %}
     <!-- Polling for Notification Badge Real-time Updates -->

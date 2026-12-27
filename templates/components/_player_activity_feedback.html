@@ -189,14 +189,7 @@
   <div class="c7-rows c7-rows--sunk c7-feedback__panel" id="{{ panel_id }}" hidden>
     {% for row in fb.expanded_rows %}
     <div class="c7-rows__row">
-      {% if row.ring_pct is defined and row.ring_pct is not none %}
-      <span class="c7-feedback__ring"
-            style="background: conic-gradient(var(--c7-accent) {{ row.ring_pct }}%, var(--c7-line) 0)">
-        <span>{{ row.ring_pct }}</span>
-      </span>
-      {% elif row.icon %}
       <i class="fas {{ row.icon }} c7-feedback__rowicon c7-feedback__rowicon--{{ row.color_role }}" aria-hidden="true"></i>
-      {% endif %}
       <div class="c7-rows__main">
         <div class="c7-rows__title">{{ row.title }}</div>
         {% if row.subtitle %}<div class="c7-rows__sub">{{ row.subtitle }}</div>{% endif %}

@@ -16,9 +16,6 @@ from models.events.base import DomainEvent, EventBus
 
 RADICE = Path(__file__).resolve().parents[3]
 
-#: Pubblicati ma senza ascoltatori: si decide quando si ripensa la gamification.
-SENZA_ASCOLTATORI = {"StreakBrokenEvent", "StreakFreezeUsedEvent"}
-
 
 def _eventi(classe: type = DomainEvent) -> set[type]:
     """Le classi evento dell'app; quelle definite dai test non contano."""
@@ -50,4 +47,4 @@ def test_ogni_evento_viene_pubblicato(app):
 @pytest.mark.unit
 def test_ogni_evento_ha_un_ascoltatore(app):
     muti = {e.__name__ for e in _eventi() if not EventBus.get_handlers(e)}
-    assert muti == SENZA_ASCOLTATORI
+    assert muti == set()

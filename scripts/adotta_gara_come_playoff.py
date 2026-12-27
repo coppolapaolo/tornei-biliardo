@@ -28,7 +28,7 @@ più configurazioni di playoff attive.
 In produzione (PythonAnywhere) va lanciato con la **web app su Disabled** e con
 un backup fresco: lo storage è NFS e SQLite non regge scritture concorrenti
 (vedi CLAUDE.md). Il ricalcolo della classifica è l'unica scrittura derivata:
-ELO e XP non cambiano, perché le partite restano dove sono.
+L'ELO non cambia, perché le partite restano dove sono.
 """
 
 import argparse

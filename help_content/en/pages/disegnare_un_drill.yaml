@@ -5,7 +5,7 @@ audience: [giocatore, direttore]
 minutes: 6
 summary: "If you have no photo of the table, the drill can be drawn: balls, shots, lines and labels on an empty table. The catalogue picture comes from the drawing."
 screens: [challenge.diagram_builder, challenge.edit_diagram]
-related: [challenge, esami, progressi]
+related: [challenge, esami]
 
 blocks:
   - type: text

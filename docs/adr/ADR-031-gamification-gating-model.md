@@ -1,7 +1,7 @@
 # ADR-031 — Modello di gating della gamification: loop base aperto, responsabilità a metriche+ruolo, livelli come feedback
 
 **Data**: 2026-06-05
-**Stato**: Superseded per il gating dall'[ADR-105](ADR-105-funzioni-aperte-a-tutti.md) (2026-12-27): non si sblocca più niente
+**Stato**: Superseded per il gating dall'[ADR-105](ADR-105-funzioni-aperte-a-tutti.md) (2026-12-27): non si sblocca più niente; il resto dall'[ADR-108](ADR-108-via-punti-livelli-e-badge.md)
 **Decisori**: Paolo Coppola
 
 ## Contesto
@@ -216,7 +216,7 @@ per i momenti che contano (level-up, sblocco funzione, milestone streak), **max
 ## Note Implementative
 
 Decisione **non ancora in implementazione**. Dettagli risolti il 2026-06-05
-(vedi `docs/reference/GAMIFICATION_V3.md`):
+(vedi `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md`):
 
 - **Onboarding**: brevissimo e obbligatorio (zona + interessi); per gli **utenti
   esistenti** (sistema già in produzione) si innesca **al primo login** via flag
@@ -336,8 +336,8 @@ File coinvolti (riferimento, non ancora modificati):
 
 ## Riferimenti
 
-- `docs/reference/GAMIFICATION_V3.md` — documento di design esteso.
-- `docs/reference/GAMIFICATION_V2.md` — sistema precedente (invisible/signal-based).
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md` — documento di design esteso.
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V2.md` — sistema precedente (invisible/signal-based).
 - `docs/adr/ADR-019-gamification-abac-migration.md` — migrazione a ABAC.
 - `docs/adr/ADR-028-production-endpoint-allowlist.md` — allowlist endpoint.
 - Letteratura: Fogg Behavior Model (B=MAP); Eyal, *Hooked* (Trigger-Action-Reward-Investment);

@@ -10,7 +10,7 @@ dei playoff», una gara di playoff vuota e una gara standalone con tutti i
 risultati.
 
 **Perché si adotta la gara e non si spostano i risultati.** Le partite, i rack,
-il referto, l'ELO e gli XP puntano tutti alla gara **giocata**: spostarli nella
+il referto e l'ELO puntano tutti alla gara **giocata**: spostarli nella
 gara vuota vorrebbe dire riscrivere una quindicina di tabelle e ricopiare a
 mano turni, strategia, tavoli e configurazioni per turno. Cambiare invece a
 chi appartiene la gara è **una riga**: la gara giocata entra nel campionato con

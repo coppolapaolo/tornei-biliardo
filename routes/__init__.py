@@ -27,9 +27,6 @@ def register_blueprints(app):
     from .istruttore import istruttore_bp
     from .individual_match import individual_match_bp
 
-    # Import gamification blueprint (Phase 4)
-    from .gamification import gamification_bp
-
     # Import SSE blueprint for real-time updates
     from .sse import sse_bp
 
@@ -69,9 +66,6 @@ def register_blueprints(app):
     # una scheda — appartengono a un mestiere.
     app.register_blueprint(istruttore_bp)
     app.register_blueprint(individual_match_bp, url_prefix="/match")
-
-    # Registrazione gamification blueprint
-    app.register_blueprint(gamification_bp)
 
     # Registrazione SSE blueprint
     app.register_blueprint(sse_bp)

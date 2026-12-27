@@ -295,7 +295,7 @@ class StateService:
         fissa_alla_conclusione(gara)
         db.session.add(gara)
 
-        # Emit CompetitionCompletedEvent for gamification
+        # Emit CompetitionCompletedEvent
         from models.events.competition_events import CompetitionCompletedEvent
         from models.events.base import EventBus
         from models.classification.models import RoundClassification
@@ -335,9 +335,9 @@ class StateService:
             # Non designare un vincitore "torneo" se il 1° posto è in uno
             # spareggio SSR ancora irrisolto. Le route gara chiamano
             # detect_tiebreakers prima di complete(); il path campionato
-            # (terminate_campionato → complete) bypassa quel gate, e premieremmo
-            # con XP/achievement "vittoria torneo" un vincitore non ancora
-            # determinato. detect_tiebreakers ritorna solo i gruppi irrisolti.
+            # (terminate_campionato → complete) bypassa quel gate, e l'evento
+            # annuncerebbe un vincitore non ancora determinato.
+            # detect_tiebreakers ritorna solo i gruppi irrisolti.
             from models.competition.spareggio_service import SpareggioService
 
             if SpareggioService.tiebreakers_apply_to(gara) and winner_id is not None:

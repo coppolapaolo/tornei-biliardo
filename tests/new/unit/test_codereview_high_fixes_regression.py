@@ -36,67 +36,6 @@ def _make_user(suffix: str, name: str) -> User:
 # ---------------------------------------------------------------------------
 # Bug 2 — leaderboard_service: STREAK_LONGEST senza score → IntegrityError
 # ---------------------------------------------------------------------------
-class TestStreakLongestLeaderboardScore:
-    def test_calculate_streak_longest_sets_score(self, db_session):
-        """Ogni LeaderboardEntry deve avere score valorizzato (colonna NOT NULL)."""
-        from models.gamification.leaderboard_service import LeaderboardService
-        from models.gamification.models import StreakTracker, StreakType
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _make_user(suffix, "streak")
-        db_session.add(user)
-        db_session.flush()
-
-        tracker = StreakTracker(
-            user_id=user.id,
-            streak_type=StreakType.WEEKLY_ACTIVITY,
-            current_streak=3,
-            longest_streak=7,
-        )
-        db_session.add(tracker)
-        db_session.flush()
-
-        entries = LeaderboardService._calculate_streak_longest()
-        mine = [e for e in entries if e.user_id == user.id]
-        assert len(mine) == 1
-        assert mine[0].score == 7
-        assert mine[0].calculated_at is not None
-
-    def test_refresh_streak_longest_does_not_raise_integrity_error(self, db_session):
-        """Il refresh completo (con commit) non deve sollevare IntegrityError."""
-        from models.gamification.leaderboard_service import LeaderboardService
-        from models.gamification.models import (
-            StreakTracker,
-            StreakType,
-            LeaderboardType,
-            LeaderboardEntry,
-        )
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _make_user(suffix, "streak_refresh")
-        db_session.add(user)
-        db_session.flush()
-
-        db_session.add(
-            StreakTracker(
-                user_id=user.id,
-                streak_type=StreakType.WEEKLY_ACTIVITY,
-                current_streak=1,
-                longest_streak=5,
-            )
-        )
-        db_session.flush()
-
-        # Non deve sollevare: prima del fix → NOT NULL constraint failed: score
-        LeaderboardService._refresh_leaderboard(LeaderboardType.STREAK_LONGEST)
-
-        entry = LeaderboardEntry.query.filter_by(
-            leaderboard_type=LeaderboardType.STREAK_LONGEST, user_id=user.id
-        ).first()
-        assert entry is not None
-        assert entry.score == 5
-
-
 # ---------------------------------------------------------------------------
 # Bug 3 — spareggio_service.finalize_classification: ordina ignorando matches_won
 # ---------------------------------------------------------------------------

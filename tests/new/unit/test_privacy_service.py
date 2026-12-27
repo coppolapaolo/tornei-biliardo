@@ -183,65 +183,6 @@ class TestPrivacyServiceSettings:
         assert updated is not None
         assert updated.show_email is True
 
-    def test_update_privacy_settings_awards_open_player_achievement(
-        self, db_session, test_player
-    ):
-        """Should award 'open_player' achievement when user shares gaming data."""
-        from models.gamification.models import Achievement, UserAchievement
-        from models.gamification.achievement_seeds import seed_achievements
-
-        # Seed achievements to ensure 'open_player' exists
-        seed_achievements(db_session)
-
-        # Initially no achievement
-        achievement = Achievement.query.filter_by(slug="open_player").first()
-        assert achievement is not None, "open_player achievement should exist in seeds"
-
-        user_achievement = UserAchievement.query.filter_by(
-            user_id=test_player.id, achievement_id=achievement.id
-        ).first()
-        assert user_achievement is None, "User should not have achievement initially"
-
-        # Share gaming data (statistics)
-        PrivacyService.update_privacy_settings(
-            user_id=test_player.id,
-            show_statistics=True,
-        )
-
-        # Achievement should be awarded
-        user_achievement = UserAchievement.query.filter_by(
-            user_id=test_player.id, achievement_id=achievement.id
-        ).first()
-        assert user_achievement is not None, "User should have open_player achievement"
-        assert user_achievement.is_unlocked is True
-
-    def test_update_privacy_settings_no_achievement_for_contact_info_only(
-        self, db_session, test_player
-    ):
-        """Should NOT award achievement when only sharing contact info (not gaming
-        data).
-        """
-        from models.gamification.models import Achievement, UserAchievement
-        from models.gamification.achievement_seeds import seed_achievements
-
-        # Seed achievements
-        seed_achievements(db_session)
-
-        # Share only contact info (not gaming data)
-        PrivacyService.update_privacy_settings(
-            user_id=test_player.id,
-            show_email=True,
-            show_phone=True,
-        )
-
-        # Achievement should NOT be awarded (only contact info, not gaming data)
-        achievement = Achievement.query.filter_by(slug="open_player").first()
-        user_achievement = UserAchievement.query.filter_by(
-            user_id=test_player.id, achievement_id=achievement.id
-        ).first()
-        # Either no record, or not unlocked
-        assert user_achievement is None or user_achievement.is_unlocked is False
-
 
 class TestPrivacyServiceHideMatch:
     """Tests for hiding/showing individual matches."""

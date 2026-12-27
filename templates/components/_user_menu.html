@@ -32,15 +32,6 @@
         </a>
     </li>
     {% endif %}
-    {% if not current_user.is_admin and gamification_context and gamification_context.progress and feature_visible('gamification.dashboard') %}
-    <li>
-        <a class="dropdown-item" href="{{ url_for('gamification.dashboard') }}">
-            <i class="fas fa-medal"></i>{{ _('Livello e traguardi') }}
-            <span class="c7-num ms-auto">Lv {{ gamification_context.progress.current_level }}</span>
-        </a>
-    </li>
-    {% endif %}
-
     <li><hr class="dropdown-divider"></li>
 
     <li>

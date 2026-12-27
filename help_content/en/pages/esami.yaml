@@ -224,7 +224,6 @@ blocks:
     items:
       - "The exam appears in your **profile**, among the ones you have sat."
       - "If it was certified it carries the **«certified by …»** mark with the date and the venue; practice does not."
-      - "**Certification XP** and the exam-related achievements only fire for certified ones (see [Your progress](/aiuto/account/progressi))."
       - "If you **did not pass**, you can ask to sit it again: a new request opens, just like the first time."
 
   - type: note

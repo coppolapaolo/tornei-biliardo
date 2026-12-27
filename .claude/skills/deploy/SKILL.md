@@ -223,7 +223,7 @@ venv/bin/python scripts/<script>.py ... --database sqlite:////tmp/prova.db
 
 `correggi_risultato_gara_conclusa.py` (19/11/2026) corregge un risultato in
 una gara già conclusa, che l'app non permette: prova per default, `--commit`
-per scrivere, e si **rifiuta da solo** se classifiche, ELO o XP di podio
+per scrivere, e si **rifiuta da solo** se classifiche o ELO
 salvati non coincidono con quelli che il codice ricalcolerebbe sui dati
 invariati. In quel caso non va forzato: il messaggio dice dove sta la
 differenza, che è un guasto da capire prima.
@@ -249,14 +249,13 @@ non importa nulla dal progetto.
 > `send_match_reminders.py` (orario) sono morti a ogni esecuzione con
 > `RuntimeError: SECRET_KEY env var must be set in production` — con nel log,
 > la riga prima, la conferma di aver letto proprio `SECRET_KEY`: le due righe
-> raccontano momenti diversi. `reconcile_achievements.py` aveva lo stesso
-> difetto latente. Dal 2026-08-17 `config.py` rilegge l'ambiente in
+> raccontano momenti diversi. Dal 2026-08-17 `config.py` rilegge l'ambiente in
 > `Config.environment_settings()` (applicata da `create_app`) e il cipher PII
 > si deriva al primo uso, quindi l'ordine non è più fatale; resta però
 > l'unica regola facile da rispettare, ed è presidiata staticamente da
 > `tests/new/unit/test_script_import_order.py`. Gli script di analisi che si
-> lanciano a mano in sviluppo (`diagnose_elo.py`, `set_gara_handicap.py`,
-> `migrate_gamification_rules.py`) **non** usano `prod_env` e restano fuori
+> lanciano a mano in sviluppo (`diagnose_elo.py`,
+> `set_gara_handicap.py`) **non** usano `prod_env` e restano fuori
 > dalla regola: non caricano env di produzione, quindi per loro l'ordine non
 > significa nulla. Se un domani dovessero girare in produzione, vanno prima
 > agganciati a `bootstrap_and_create_app`. `recalc_elo.py` invece usa già

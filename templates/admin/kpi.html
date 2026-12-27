@@ -37,11 +37,6 @@
 {% block title %}{{ _("KPI - Admin") }}{% endblock %}
 {% block page_title %}{{ _("KPI") }}{% endblock %}
 {% block page_sub %}{{ _("Ultime %(n)s settimane, senza quella in corso", n=kpi.settimane|length) }}{% endblock %}
-{% block page_actions %}
-<a href="{{ url_for('admin.kpi.performance') }}" class="btn btn-secondary btn-sm">
-  <i class="fas fa-microchip"></i> {{ _("Performance") }}
-</a>
-{% endblock %}
 
 {% block content %}
 <div class="c7-stack">

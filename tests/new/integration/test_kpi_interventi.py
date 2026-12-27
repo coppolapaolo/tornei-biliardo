@@ -104,7 +104,6 @@ def test_ogni_azione_riservata_all_amministratore_ha_il_suo_ambito(app):
         for regola in app.url_map.iter_rules()
         if regola.methods - {"GET", "HEAD", "OPTIONS"}
         and getattr(app.view_functions[regola.endpoint], "_richiede_admin", False)
-        and not regola.endpoint.startswith("gamification.")
     }
     # Le fa di norma il gestore della sala: contano quando deve farle l'admin.
     anche_del_gestore = {

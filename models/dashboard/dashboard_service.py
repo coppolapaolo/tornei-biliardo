@@ -323,9 +323,6 @@ class DashboardService:
                 user_id
             ),
             bye_challenges=DashboardSectionBuilder.build_bye_challenges(user_id),
-            gamification_stats=DashboardSectionBuilder.build_gamification_stats(
-                user_id
-            ),
         )
 
     # ---- PLAYER -------------------------------------------------------
@@ -483,9 +480,6 @@ class DashboardService:
             bye_challenges=DashboardSectionBuilder.build_bye_challenges(user_id),
             available_challenges=challenge_sections["available_challenges"],
             player_challenge_progress=challenge_sections["player_challenge_progress"],
-            gamification_stats=DashboardSectionBuilder.build_gamification_stats(
-                user_id
-            ),
         )
 
     @staticmethod

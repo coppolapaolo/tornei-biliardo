@@ -188,11 +188,23 @@ def trova_o_aggiungi(
 def fra_le_vicine() -> Any:
     """Condizione SQL: la sala si mostra fra quelle vicine.
 
-    Una sala aggiunta da un utente ci entra quando ci si è giocato: una gara
-    conclusa, o una sfida confermata (ADR-083). Prima si vede solo la sua
-    gara. Quelle verificate e quelle aggiunte dall'amministratore, che non
-    hanno `added_by_id`, ci stanno da subito.
+    Una sala aggiunta da un utente ci entra quando ci si è giocato. Prima si
+    vede solo la sua gara. Quelle verificate e quelle aggiunte
+    dall'amministratore, che non hanno `added_by_id`, ci stanno da subito.
     """
+    return db.and_(
+        BilliardHall.is_active.is_(True),
+        db.or_(
+            BilliardHall.verified.is_(True),
+            BilliardHall.added_by_id.is_(None),
+            ci_si_gioca(),
+        ),
+    )
+
+
+def ci_si_gioca() -> Any:
+    """Condizione SQL: nella sala c'è stata una gara conclusa, o una sfida
+    confermata (ADR-083)."""
     from models.campionato.models import Campionato
     from models.certificazione import VISTA_PREDEFINITA, sfide_della_vista
     from models.competition.models import Gara
@@ -218,12 +230,4 @@ def fra_le_vicine() -> Any:
         IndividualMatch.billiard_hall_id.isnot(None),
         sfide_della_vista(VISTA_PREDEFINITA),
     )
-    return db.and_(
-        BilliardHall.is_active.is_(True),
-        db.or_(
-            BilliardHall.verified.is_(True),
-            BilliardHall.added_by_id.is_(None),
-            BilliardHall.id.in_(con_una_gara),
-            BilliardHall.id.in_(con_una_sfida),
-        ),
-    )
+    return db.or_(BilliardHall.id.in_(con_una_gara), BilliardHall.id.in_(con_una_sfida))

@@ -427,13 +427,3 @@ def test_la_conclusione_della_gara_manda_l_avviso(db_session, scena):
     EventBus.publish(CompetitionCompletedEvent(gara_id=gara.id, name=gara.display_name))
     destinatari = {n.user_id for n in _notifiche(NotificationType.GARA_DA_GIUDICARE)}
     assert destinatari == {g.id for g in giocatori}
-
-
-def test_niente_xp_per_un_giudizio(db_session, scena):
-    from models.gamification.models import XPTransaction
-
-    gara, _org, (a, _b, _c) = scena
-    prima = XPTransaction.query.filter_by(user_id=a.id).count()
-    GiudizioService.giudica(gara.id, a.id, 5)
-    GiudizioService.segnala_non_giocata(gara.id, scena[2][1].id)
-    assert XPTransaction.query.filter_by(user_id=a.id).count() == prima

@@ -150,11 +150,6 @@ def examiner_required(f):
     return decorated_function
 
 
-# --------------------------------------------------------------------------
-# Gamification progression (layer L2 di ADR-031)
-# --------------------------------------------------------------------------
-
-
 def rack_manager_required(f):
     """Richiede che l'utente possa gestire la gara collegata al rack.
 
@@ -486,7 +481,6 @@ __all__ = [
     "examiner_required",
     "rack_manager_required",
     "trio_manager_required",
-    # Gamification progression
     # Player access
     "player_only",
     "player_required",

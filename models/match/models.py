@@ -278,7 +278,7 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
     def is_walkover(self) -> bool:
         """True if completed without real racks played (bye, forfeit, trio walkover).
 
-        Used by gamification/rating handlers to skip XP/Elo updates for walkover
+        Used by the rating handler to skip Elo updates for walkover
         outcomes and by classification to credit the nominal winner with distance
         racks in trio walkovers.
 

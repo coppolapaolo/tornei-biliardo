@@ -14,13 +14,11 @@ Dall'ADR-072 le caselle «riusciti» e «punteggio» sono fatte di **prove del
 catalogo**, e nascono qui: un «4 su 5» sono cinque prove a esito netto, una
 voce a punteggio si segna prova per prova (`record_score`), e una prova colpo
 per colpo giocata nella schermata del catalogo torna nella casella
-(`attach_attempt`). Le prove portano l'origine «scheda», e l'XP non lo pagano
-loro: lo paga la seduta chiusa.
+(`attach_attempt`).
 """
 
 from __future__ import annotations
 
-import logging
 from typing import List, Optional
 
 from flask_babel import gettext as _
@@ -36,8 +34,6 @@ from ..transaction.manager import transactional
 from ..user.models import User
 from .measure import ScoreAggregation, SheetMeasure
 from .models import TrainingEntry, TrainingSession, TrainingSheet, TrainingSheetItem
-
-logger = logging.getLogger(__name__)
 
 #: Quanti minuti può durare una voce a tempo: una giornata, e non di più. Un
 #: numero digitato male non deve entrare in un totale.
@@ -435,7 +431,6 @@ class TrainingSessionService:
         session.ended_at = utc_now()
         db.session.flush()
         TrainingSessionService._timbra_il_gradino(session)
-        TrainingSessionService._publish_closed(session)
         return session
 
     @staticmethod
@@ -450,37 +445,6 @@ class TrainingSessionService:
 
         if session.sheet is not None:
             GradinoService.timbra_alla_soglia(session.sheet)
-
-    @staticmethod
-    def _publish_closed(session: TrainingSession) -> None:
-        """Annuncia la seduta chiusa (XP, serie, traguardi — ADR-067 punto 6).
-
-        Best-effort come per il drill: un ascoltatore che esplode non deve far
-        perdere la seduta appena chiusa, che è il dato importante.
-        """
-        from models.events.base import EventBus
-
-        from .events import TrainingSessionClosedEvent
-
-        try:
-            sheet = session.sheet
-            soglia = sheet.threshold if sheet is not None else None
-            EventBus.publish(
-                TrainingSessionClosedEvent(
-                    session_id=session.id,
-                    sheet_id=session.sheet_id,
-                    sheet_name=(sheet.name if sheet is not None else ""),
-                    user_id=session.user_id,
-                    filled=sum(1 for entry in session.entries if entry.is_filled),
-                    total=session.total,
-                    max_total=session.max_total,
-                    above_threshold=(
-                        None if soglia is None else session.total >= soglia
-                    ),
-                )
-            )
-        except Exception:  # pragma: no cover - la gamification non blocca mai
-            logger.warning("Evento di seduta chiusa non pubblicato", exc_info=True)
 
     @staticmethod
     @transactional(domain="training_sheet")
@@ -644,9 +608,7 @@ class TrainingSessionService:
     ):
         """Una prova del catalogo nata in questa casella, già chiusa.
 
-        Passa da `complete_challenge_attempt` come ogni altra prova: è lì che
-        si pubblica l'evento — con l'origine «scheda», perché il rimando alla
-        casella c'è già — e si riconciliano i traguardi.
+        Passa da `complete_challenge_attempt` come ogni altra prova.
         """
         from ..challenge.models import ChallengeAttempt
         from ..challenge.services import ChallengeService

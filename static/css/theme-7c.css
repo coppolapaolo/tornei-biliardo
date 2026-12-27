@@ -63,7 +63,7 @@ small, .small { font-size: calc(12 * var(--c7-tpx)); }
 hr { border-color: var(--c7-line); opacity: 1; }
 code, kbd, pre, samp, .font-mono { font-family: var(--c7-font-mono); }
 
-/* Cifre confrontabili: punteggi, quote, XP, conteggi, orari. Un «4 — 3» o
+/* Cifre confrontabili: punteggi, quote, conteggi, orari. Un «4 — 3» o
    un «07/11/2026, 18:00» spezzato su due righe non si legge più: va a capo
    tutto intero, mai a metà. */
 .c7-num {
@@ -1030,50 +1030,29 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 .c7-band--ok { background: var(--c7-ok-bg); color: var(--c7-ok-ink); }
 
 /* --------------------------------------------------------------------------
-   10. Toast della mascotte (Chalky)
+   10. Il saluto della mascotte (Chalky)
    Famiglia separata dai flash: i flash sono il sistema, Chalky e' il giocatore.
    -------------------------------------------------------------------------- */
 
-#chalky-container {
+.c7-chalky {
   position: fixed;
   top: 16px; left: 14px; right: 14px;
   z-index: var(--c7-z-toast);
-  display: flex; flex-direction: column; gap: 10px;
-  pointer-events: none;
-}
-@media (min-width: 992px) {
-  #chalky-container { left: auto; right: 24px; width: 380px; top: 20px; }
-}
-
-.c7-chalky {
   border-radius: 24px;
   background: var(--c7-card);
   padding: 14px 16px 14px 12px;
   display: flex; align-items: center; gap: 12px;
   box-shadow: var(--c7-shadow-toast);
-  pointer-events: auto;
   animation: c7-chalky-in var(--c7-dur-base) var(--c7-ease) both;
+}
+@media (min-width: 992px) {
+  .c7-chalky { left: auto; right: 24px; width: 380px; top: 20px; }
 }
 .c7-chalky img { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
 .c7-chalky__body { flex: 1; min-width: 0; }
 .c7-chalky__title { margin-top: 5px; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
 .c7-chalky__sub { margin-top: 3px; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
-.c7-chalky__xp { margin-top: 5px; font-family: var(--c7-font-mono); font-size: calc(22 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.03em; color: var(--c7-ok); }
 .c7-chalky .btn-close { background: none; opacity: .5; }
-
-.c7-chalky--level { background: var(--c7-accent); color: var(--c7-accent-ink); }
-.c7-chalky--level .c7-kicker { color: var(--c7-accent-bright); }
-.c7-chalky--level .c7-chalky__sub { color: var(--c7-accent-dim); }
-.c7-chalky--rare { background: var(--c7-warn-bg); color: var(--c7-warn-ink); }
-.c7-chalky--rare .c7-kicker { color: var(--c7-warn); }
-.c7-chalky--rare .c7-chalky__sub { color: var(--c7-warn-body); }
-.c7-chalky--lost { background: var(--c7-err-bg); color: var(--c7-err-ink); }
-.c7-chalky--lost .c7-kicker { color: var(--c7-err-ink); }
-
-/* Toast in coda: rientrati e attenuati sotto il primo. */
-.c7-chalky.is-queued { margin: 0 12px; opacity: .82; }
-.c7-chalky.is-queued img { width: 46px; height: 46px; }
-.c7-chalky.is-queued .c7-chalky__title { font-size: calc(15 * var(--c7-tpx)); }
 
 @keyframes c7-chalky-in {
   from { opacity: 0; transform: translateY(-14px) scale(.97); }
@@ -1298,8 +1277,7 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 
 /* Dentro un blocco a fondo scuro il testo eredita il colore del blocco: la
    regola generale sui titoli (`h1…h6 { color: var(--c7-ink) }`) li lasciava
-   invece scuri su scuro — la cifra grande della card XP nei pannelli di
-   gamification era illeggibile. */
+   invece scuri su scuro, illeggibili. */
 .bg-primary :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6),
 .bg-dark    :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6),
 .c7-card--accent :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
@@ -1336,7 +1314,7 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 }
 .c7-score__side { display: flex; flex-direction: column; align-items: center; }
 /* Manrope, non mono: nel prototipo la cifra del punteggio e' un titolo, non
-   un dato tabellare — il mono resta ai numeri di servizio (quote, XP, orari,
+   un dato tabellare — il mono resta ai numeri di servizio (quote, orari,
    conteggi), che infatti nel prototipo sono in JetBrains Mono fino a 32px.
    `tabular-nums` tiene comunque ferma la larghezza quando il punteggio
    cambia sotto gli occhi. */
@@ -1779,7 +1757,7 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
    -------------------------------------------------------------------------- */
 
 /* Un elenco compatto e' UNA card con le righe divise da una linea, non N card
-   separate: turni conclusi, iscritti, quest completate, streak. */
+   separate: turni conclusi, iscritti. */
 .c7-rows {
   background: var(--c7-card);
   border-radius: var(--c7-r-card-lg);
@@ -1836,8 +1814,8 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 }
 .c7-sechead__sub { margin-top: 3px; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
 
-/* Tessera con icona: achievement, quest, sblocchi. Piena = ottenuto, affossata
-   = bloccato (mai il grigio disabilitato di Bootstrap). */
+/* Tessera con icona. Piena = in evidenza, affossata = bloccata (mai il grigio
+   disabilitato di Bootstrap). */
 .c7-tile {
   width: 44px; height: 44px;
   border-radius: var(--c7-r-control);
@@ -2641,20 +2619,6 @@ button.c7-tpa-sheet__rack > span:first-child { flex: 1; }
 .c7-feedback__rowicon--ok     { color: var(--c7-ok); }
 
 /* --- Anello piccolo dentro una riga ------------------------------------- */
-
-.c7-feedback__ring {
-  position: relative;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-}
-.c7-feedback__ring::after {
-  content: ""; position: absolute; inset: 5px; border-radius: 50%;
-  background: var(--c7-bg);
-}
-.c7-feedback__ring > span {
-  position: relative; z-index: 1;
-  font-family: var(--c7-font-mono); font-size: calc(11 * var(--c7-tpx)); font-weight: 800;
-}
 
 /* --- Percorsi di scoperta (ADR-107) --------------------------------------- */
 

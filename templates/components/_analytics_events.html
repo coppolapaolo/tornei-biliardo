@@ -6,7 +6,7 @@
 
    Il payload e' JSON prodotto da json.dumps lato server, che non neutralizza
    `</script>`: si rilegge e si riscrive con `|tojson` (che codifica <, > e &)
-   invece di passarlo con `|safe` - stesso schema del bridge gamification. #}
+   invece di passarlo con `|safe`. #}
 {% if config.GA_MEASUREMENT_ID and all_messages %}
 <script>
     (function () {

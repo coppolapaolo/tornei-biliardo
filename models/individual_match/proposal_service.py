@@ -28,27 +28,6 @@ from ..location.models import UserLocationAvailability
 logger = logging.getLogger(__name__)
 
 
-def _reconcile_user_achievements(user_id: int) -> None:
-    """Riconcilia gli achievement dell'utente dopo un'azione sulle proposte.
-
-    Mirror del pattern di privacy_service: chiamata cross-dominio verso la
-    gamification con errori isolati — un fallimento gamification non deve mai
-    bloccare la creazione/accettazione di una proposta. Metric-driven: una sola
-    riconciliazione copre social_butterfly/popular_player (e qualunque futuro
-    achievement basato su dati reali).
-    """
-    try:
-        from models.gamification.achievement_service import AchievementService
-
-        AchievementService.reconcile_achievements(user_id)
-    except Exception:
-        logger.exception(
-            "Achievement non riconciliati per l'utente %s dopo un'azione "
-            "sulle proposte",
-            user_id,
-        )
-
-
 class ProposalService:
     """Service for match proposal creation and management."""
 
@@ -175,9 +154,6 @@ class ProposalService:
                 except Exception:
                     pass  # Notification failure shouldn't block proposal creation
 
-        # Gamification: il proponente può aver sbloccato "social_butterfly".
-        _reconcile_user_achievements(proposer_id)
-
         return proposal
 
     @staticmethod
@@ -290,9 +266,6 @@ class ProposalService:
                     )
         except Exception:
             pass  # Notification failure shouldn't block proposal creation
-
-        # Gamification: il proponente può aver sbloccato "social_butterfly".
-        _reconcile_user_achievements(proposer_id)
 
         return proposal
 
@@ -593,9 +566,6 @@ class ProposalService:
                 )
             except Exception:
                 pass  # Notification failure shouldn't block acceptance
-
-        # Gamification: chi accetta può aver sbloccato "popular_player".
-        _reconcile_user_achievements(user_id)
 
         return individual_match
 

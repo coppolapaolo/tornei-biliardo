@@ -1,1 +1,0 @@
-"""Gamification domain unit tests."""

@@ -6,8 +6,7 @@ non guardava in che stato fosse la prova né di che genere fosse.
 * `ChallengeService.complete_challenge_attempt` non controllava che la prova
   fosse ancora aperta, non confrontava il punteggio col massimo dell'esercizio
   e non guardava come l'esercizio si registra. Chiudere di nuovo una prova già
-  chiusa ne riscriveva il punteggio — anche oltre il massimo — e ripagava l'XP
-  a ogni giro.
+  chiusa ne riscriveva il punteggio — anche oltre il massimo.
 * La route generica `challenge.complete_attempt` accettava qualunque prova di
   chi la chiamava: quella a colpi ancora aperta (ADR-066: il punteggio discende
   dai colpi), quella nata in una scheda (ADR-072: la scrive la seduta) e quella
@@ -39,7 +38,6 @@ from models.competition.models import Gara
 from models.competition.round_service import RoundService
 from models.competition.services import GaraService
 from models.exceptions import ConflictError, ValidationError
-from models.gamification.models import XPTransaction, XPTransactionType
 from models.match.models import Match
 from models.user.models import User
 from models.user.role_enum import UserRole
@@ -83,16 +81,6 @@ def _esercizio(db_session, autore, **campi):
     db_session.add(esercizio)
     db_session.commit()
     return esercizio
-
-
-def _xp_delle_prove(user_id):
-    return [
-        t.xp_amount
-        for t in XPTransaction.query.filter_by(
-            user_id=user_id,
-            transaction_type=XPTransactionType.CHALLENGE_COMPLETION,
-        ).all()
-    ]
 
 
 @pytest.fixture
@@ -147,15 +135,12 @@ def gara_con_x(db_session):
 
 
 class TestUnaProvaChiusaNonSiRichiude:
-    def test_richiudere_non_riscrive_il_punteggio_e_non_ripaga(
-        self, client, db_session, giocatore
-    ):
+    def test_richiudere_non_riscrive_il_punteggio(self, client, db_session, giocatore):
         esercizio = _esercizio(db_session, giocatore)
         prova = ChallengeService.record_attempt(
             user_id=giocatore.id, challenge_id=esercizio.id, score=5
         )
         prova_id = prova.id
-        pagato = _xp_delle_prove(giocatore.id)
         _login(client, giocatore)
 
         for _giro in range(3):
@@ -167,7 +152,6 @@ class TestUnaProvaChiusaNonSiRichiude:
 
         db_session.expire_all()
         assert db_session.get(ChallengeAttempt, prova_id).score == 5
-        assert _xp_delle_prove(giocatore.id) == pagato
 
     def test_il_servizio_rifiuta_la_seconda_chiusura(self, db_session, giocatore):
         esercizio = _esercizio(db_session, giocatore)
@@ -196,7 +180,6 @@ class TestUnaProvaChiusaNonSiRichiude:
         prova = db_session.get(ChallengeAttempt, prova_id)
         assert prova.completed is False
         assert prova.score is None
-        assert _xp_delle_prove(giocatore.id) == []
 
     def test_il_servizio_valida_il_massimo(self, db_session, giocatore):
         esercizio = _esercizio(db_session, giocatore, max_score=10)
@@ -224,7 +207,6 @@ class TestUnaProvaChiusaNonSiRichiude:
         db_session.expire_all()
         prova = db_session.get(ChallengeAttempt, prova_id)
         assert prova.completed is True and prova.score == 7
-        assert len(_xp_delle_prove(giocatore.id)) == 1
 
 
 class TestLaChiusuraGenericaNonEUnaPortaSulRetro:
@@ -251,7 +233,6 @@ class TestLaChiusuraGenericaNonEUnaPortaSulRetro:
         assert risposta.status_code == 422
         db_session.expire_all()
         assert db_session.get(ChallengeAttempt, aperta.id).completed is False
-        assert _xp_delle_prove(giocatore.id) == []
 
     def test_una_prova_nata_in_scheda_non_si_riscrive(
         self, client, db_session, giocatore
@@ -323,14 +304,12 @@ class TestLaProvaDellaX:
 
         buona = client.post(indirizzo, json={"score": 4})
         assert buona.status_code == 200
-        pagato = _xp_delle_prove(di_turno.id)
 
         di_nuovo = client.post(indirizzo, json={"score": 5})
         assert di_nuovo.status_code == 409
 
         db_session.expire_all()
         assert db_session.get(ChallengeAttempt, prova.id).score == 4
-        assert _xp_delle_prove(di_turno.id) == pagato
 
     def test_il_direttore_corregge_ancora_il_punteggio_dichiarato(
         self, db_session, gara_con_x

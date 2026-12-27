@@ -31,18 +31,3 @@ def index():
         persone_per_settimana=PERSONE_PER_SETTIMANA,
         settimane_buone=SETTIMANE_BUONE,
     )
-
-
-@kpi_bp.route("/performance")
-@login_required
-@admin_required
-def performance():
-    """Quanto costa calcolare le classifiche a richiesta (ADR-037)."""
-    from models.gamification.community_leaderboard_service import (
-        CommunityLeaderboardService,
-    )
-
-    return render_template(
-        "admin/kpi_performance.html",
-        perf=CommunityLeaderboardService.performance_stats(),
-    )

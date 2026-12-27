@@ -3,7 +3,7 @@
 Limite di tre, giocatori fittizi con nomi e rating fissi, i tre pulsanti di
 iscrizione, la scadenza con avviso, la cancellazione fisica senza orfani, e i
 tre punti in cui il resto dell'app deve **ignorare** una prova: motore di
-rating, gamification, statistiche del direttore.
+rating, notifiche, statistiche del direttore.
 
 I test lavorano fuori da una richiesta HTTP, dove il filtro di visibilità
 nasconde le prove a chiunque: le query esplicite passano da `prova_visibili()`
@@ -16,7 +16,6 @@ import importlib.util
 import os
 import uuid
 from datetime import date, timedelta
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -28,7 +27,6 @@ from models.competition.services import GaraService
 from models.exceptions import ConflictError, NotFoundError, ValidationError
 from models.match.models import Match
 from models.notification.models import Notification
-from models.prova.guard import evento_di_prova, gara_e_di_prova, senza_prove
 from models.prova.nomi import NOMI_FITTIZI, nome_fittizio
 from models.prova.service import (
     DURATA_PROVA,
@@ -475,32 +473,6 @@ class TestCosaIgnoraUnaProva:
         assert RatingEligibility.exclusion_reason(partita) is RatingExclusion.PROVA
         assert RatingEligibility.counts_for_rating(partita) is False
 
-    def test_la_gamification_scarta_gli_eventi(self, db_session):
-        direttore = _direttore(db_session)
-        prova = _prova(db_session, direttore)
-        vera = _gara_vera(db_session, direttore)
-
-        assert gara_e_di_prova(prova.id) is True
-        assert gara_e_di_prova(vera.id) is False
-        assert evento_di_prova(SimpleNamespace(gara_id=prova.id)) is True
-        assert evento_di_prova(SimpleNamespace(gara_id=vera.id)) is False
-        assert evento_di_prova(SimpleNamespace(match_id=None)) is False
-
-        chiamate = []
-        guardato = senza_prove(lambda event: chiamate.append(event.gara_id))
-        guardato(SimpleNamespace(gara_id=prova.id))
-        guardato(SimpleNamespace(gara_id=vera.id))
-        assert chiamate == [vera.id]
-
-    def test_creare_una_prova_non_da_xp_al_direttore(self, db_session):
-        """`CompetitionCreatedEvent` passa dal guard: niente XP per il creatore."""
-        from models.gamification.level_service import LevelService
-
-        direttore = _direttore(db_session)
-        with patch.object(LevelService, "award_xp") as premia:
-            _prova(db_session, direttore, creator_id=direttore.id)
-        assert premia.call_count == 0
-
     def test_le_notifiche_di_una_prova_lo_dicono_nel_titolo(self, db_session):
         from models.notification.models import NotificationPriority, NotificationType
         from models.notification.services import NotificationService
@@ -520,9 +492,6 @@ class TestCosaIgnoraUnaProva:
 
     def test_le_gare_organizzate_ignorano_le_prove(self, db_session):
         from models.dashboard.activity_feedback import _director_garas
-        from models.gamification.community_leaderboard_service import (
-            CommunityLeaderboardService,
-        )
 
         direttore = _direttore(db_session)
         _prova(db_session, direttore)
@@ -530,7 +499,6 @@ class TestCosaIgnoraUnaProva:
 
         with prova_visibili():
             assert [g.id for g in _director_garas(direttore.id)] == [vera.id]
-            assert CommunityLeaderboardService._gare_organized(direttore.id) == 1
 
     def test_una_query_col_flag_vede_le_prove(self, db_session):
         direttore = _direttore(db_session)

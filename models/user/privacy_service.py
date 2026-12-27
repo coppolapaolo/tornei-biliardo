@@ -55,8 +55,6 @@ class PrivacyService:
         """Update privacy settings for user.
 
         Only updates fields that are explicitly passed (not None).
-        When user shares gaming data publicly for the first time,
-        awards the 'open_player' achievement.
 
         Args:
             user_id: User ID to update settings for
@@ -81,28 +79,6 @@ class PrivacyService:
             settings.show_challenge_stats = show_challenge_stats
         if show_elo is not None:
             settings.show_elo = show_elo
-
-        # Check if user is now sharing any gaming data (for achievement)
-        # Gaming data fields (excluding personal contact info).
-        # `show_elo` resta **fuori**: nasce acceso, quindi contarlo regalerebbe
-        # l'achievement a chiunque salvi questa pagina senza aver condiviso
-        # niente di suo.
-        is_sharing_gaming_data = any(
-            [
-                settings.show_statistics,
-                settings.show_recent_matches,
-                settings.show_classifications,
-                settings.show_challenge_stats,
-            ]
-        )
-
-        if is_sharing_gaming_data:
-            # Award "open_player" achievement if not already unlocked
-            from models.gamification.achievement_service import AchievementService
-
-            AchievementService.check_and_award_achievement(
-                user_id=user_id, achievement_slug="open_player"
-            )
 
         return settings
 

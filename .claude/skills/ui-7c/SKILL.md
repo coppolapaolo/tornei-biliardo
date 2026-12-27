@@ -38,9 +38,9 @@ fondo**. I turni **1–6 sono direzioni scartate: non sono riferimento**. Valgon
 | `#8b` | **Orizzontale**: tabellone da tavolo e classifica larga |
 | `#9a` `#9b` | Match individuali (proposte, disponibilità) · challenge |
 | `#10a` `#10b` | Ospite in sola lettura · direttore che gioca e gestisce |
-| `#11a` | Progressi: XP, streak, achievement, quest |
+| `#11a` | Progressi: superata, XP e badge non ci sono più (ADR-108) |
 | `#12a` `#12b` | Sale biliardo · account e fine gara |
-| `#13a` `#13b` | Messaggi flash · gamification (toast, ricompense) |
+| `#13a` `#13b` | Messaggi flash · ricompense, superate (ADR-108) |
 | `#14a` `#14b` `#14c` | Admin desktop · direttore desktop · direttore mobile (wizard) |
 
 ### Se la schermata non c'è nel prototipo
@@ -70,7 +70,7 @@ Allora **si interpreta**, non si inventa:
 - **Target tattile ≥ 48px.** I comandi frequenti sono grossi: il segnapunti
   usa bersagli da 104px.
 - **Tipografia**: Manrope per l'interfaccia. JetBrains Mono per i **numeri di
-  servizio** (quote, XP, conteggi, orari, date — fino a ~32px). La **cifra
+  servizio** (quote, conteggi, orari, date — fino a ~32px). La **cifra
   protagonista** di una schermata (il punteggio) è Manrope 800, come nel
   prototipo: è un titolo, non un dato tabellare. Aggiungi
   `font-variant-numeric: tabular-nums` dove il numero cambia sotto gli occhi.
@@ -137,7 +137,6 @@ regole, presidiate da `tests/new/unit/test_motion_tokens.py`:
   (`infinite`) sono ammessi solo per il pallino live e portano il proprio
   guard `prefers-reduced-motion`; tutto il resto è coperto dai token, che con
   «riduci movimento» vanno a zero.
-- `gamification.css` ha un lessico suo, voluto: non lo si allinea.
 - **Una cifra che cambia sotto gli occhi salta** (`.is-pop`, keyframe
   `c7-pop`): chi la riscrive in JavaScript passa da
   `window.c7ScorePop.segna(el, valore)`, che anima solo se il valore è

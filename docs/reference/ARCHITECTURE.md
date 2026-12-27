@@ -19,8 +19,8 @@ La codebase è un **monolite** Python con server-side rendering (Jinja2), proget
 app.py → create_app(config_name)
     ├── Inizializza estensioni (db, login, babel, csrf, limiter)
     ├── Registra blueprint (routes)
-    ├── Registra event handler (gamification, rating, notifiche)
-    ├── Context processor (permissions, gamification, enums)
+    ├── Registra event handler (rating, notifiche)
+    ├── Context processor (permissions, enums)
     ├── Filtri Jinja2 custom
     ├── Security headers (CSP, HSTS, X-Frame-Options)
     └── Error handlers (404, 429, 500)
@@ -62,14 +62,11 @@ Il dominio è organizzato in **25 bounded context** sotto `models/`:
     └────────────┘   └──────────────┘
 
     ┌────────────┐   ┌──────────────┐   ┌──────────────┐
-    │GAMIFICATION│   │ INDIVIDUAL   │   │   LOCATION   │
-    │  XP/Level  │   │   MATCH      │   │  BilliardHall│
-    │  Achievement│  │  Proposal    │   │  GeoMatching │
-    │  Streak    │   │  Availability│   └──────────────┘
-    │  Quest     │   └──────────────┘
-    │  Leaderboard│
-    │  ABAC      │
-    └────────────┘
+    │  PERCORSI  │   │ INDIVIDUAL   │   │   LOCATION   │
+    │  Tappe     │   │   MATCH      │   │  BilliardHall│
+    │  Settimane │   │  Proposal    │   │  GeoMatching │
+    │  Community │   │  Availability│   └──────────────┘
+    └────────────┘   └──────────────┘
 
     ┌────────────┐   ┌──────────────┐   ┌──────────────┐
     │   EVENTS   │   │ NOTIFICATION │   │   RATING     │
@@ -138,9 +135,6 @@ DomainEvent.emit()
    ┌──────────────────────────────────────────┐
    │            Event Handlers                 │
    ├──────────────────────────────────────────┤
-   │ gamification/event_handlers.py → XP, ach │
-   │ gamification/notification_handlers.py     │
-   │ gamification/frontend_bridge.py → toasts  │
    │ rating/event_handlers.py → ELO update    │
    │ events/notification_handlers.py → notifs  │
    │ routes/sse_bridge.py → real-time SSE     │
@@ -151,7 +145,6 @@ DomainEvent.emit()
 - `competition_events.py` — 37 simboli (gara, turno, iscrizione)
 - `match_events.py` — 21 simboli (match, rack, risultato)
 - `user_events.py` — 24 simboli (registrazione, login, profilo)
-- `gamification/events.py` — 33 simboli (XP, level up, achievement)
 
 ### 6. Soft Delete (User)
 
@@ -186,7 +179,6 @@ Registrato globalmente in `app.py` via `register_soft_delete_filters(SASession)`
 | Matchmaking | (strategie, no modelli propri) | — |
 | Classification | Classification, RoundClassification, GaraClassification, PlayerEncounter | classification |
 | Campionato | Campionato | campionato |
-| Gamification | UserLevel, XPTransaction, Achievement, UserAchievement, Quest, QuestParticipation, LeaderboardEntry | user_level, xp_transaction |
 | Challenge | Challenge, ChallengeAttempt, ChallengeFavorite | challenge |
 | Individual Match | IndividualMatch, MatchProposal, PlayerAvailability | individual_match |
 | Notification | Notification, NotificationPreference, NotificationTemplate | notification |
@@ -216,7 +208,6 @@ app.register_blueprint(admin_bp)          # /admin
 app.register_blueprint(player_bp)         # /player
 app.register_blueprint(challenge_bp)      # /challenges
 app.register_blueprint(individual_bp)     # /individual-match
-app.register_blueprint(gamification_bp)   # /gamification
 app.register_blueprint(rating_bp)         # /rating
 app.register_blueprint(i18n_bp)           # /i18n
 app.register_blueprint(sse_bp)            # /sse
@@ -229,7 +220,7 @@ Utenti
 ├── Guest (non autenticato) → Homepage, gare pubbliche, classifiche
 ├── Player → Dashboard, profilo, iscrizioni, match, sfide, notifiche
 ├── Director → Gestione gare assegnate, turni, match, classifiche
-└── Admin → Tutto + gestione utenti, campionati, KPI, gamification
+└── Admin → Tutto + gestione utenti, campionati, KPI
 ```
 
 ---
@@ -251,29 +242,11 @@ Utenti
 
 ---
 
-## Gamification
+## Percorsi e settimane attive
 
-Sistema completo event-driven:
-
-```
-Azione utente (match, iscrizione, etc.)
-    ↓ DomainEvent
-event_handlers.py → XP, achievement check, streak update
-    ↓ GamificationEvent
-notification_handlers.py → Notification persistente
-frontend_bridge.py → Flash message (toast UI)
-    ↓
-Template Jinja2 → Toast animato (gamification.js)
-```
-
-Componenti:
-- **XP & Livelli**: Progressione continua con configurazione per azione
-- **Achievement**: 50+ achievement con categorie e difficoltà, seed automatico
-- **Streak**: Serie consecutive (login, match, vittorie)
-- **Quest**: Missioni con obiettivi multipli
-- **Leaderboard**: Classifiche per XP, match, vittorie
-- **ABAC Feature Flags**: Sblocco feature progressivo basato su livello/achievement
-- **Nudge**: Motivazioni contestuali al login
+Niente punti, livelli o badge (ADR-108). `models/percorsi/` legge soltanto: le
+tappe dei percorsi (ADR-107), le settimane attive e «Per la community» si
+calcolano dalle partite, dagli allenamenti e dalle gare, senza eventi né tabelle.
 
 ---
 
@@ -286,7 +259,7 @@ Componenti:
 | SSE | Server → Browser | Server-Sent Events per aggiornamenti live |
 | Polling | Browser → Server | polling.js per stato match |
 | Email | Server → Utente | Flask-Mail SMTP |
-| Flash | Service → Template | Flash message + gamification toast |
+| Flash | Service → Template | Flash message |
 
 ---
 

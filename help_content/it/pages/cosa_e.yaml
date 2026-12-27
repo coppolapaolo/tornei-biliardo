@@ -162,7 +162,7 @@ blocks:
       - name: "Organizzare gare e campionati"
         text: "Se sei un direttore di gara: crei la gara, apri le iscrizioni, avvii i turni e l'app fa il resto."
       - name: "Seguire i tuoi progressi"
-        text: "Statistiche personali, punti esperienza, traguardi e serie di partite giocate."
+        text: "Statistiche personali, rating, andamento degli esercizi e quante delle ultime settimane hai giocato."
 
   - type: faq
     title: "Domande frequenti"

@@ -58,14 +58,6 @@ Le icone sono fornite da [Font Awesome 6 Free](https://fontawesome.com/icons). Q
 | **Calendario/Date** | 📅 | `fa-calendar` | Eventi e scadenze |
 | **Luogo/Venue** | 📍 | `fa-map-marker-alt` | Posizione geografica |
 
-### Gamification
-
-| Concetto | Icona | Classe FA | Note |
-|----------|:-----:|-----------|------|
-| **XP/Livelli** | ⭐ | `fa-star` | Progressione |
-| **Achievement** | 🏅 | `fa-medal` | Obiettivi raggiunti |
-| **Leaderboard** | 📊 | `fa-chart-line` | Classifiche |
-
 ### Navigazione e UI
 
 | Concetto | Icona | Classe FA | Note |
@@ -179,9 +171,6 @@ Le icone sono fornite da [Font Awesome 6 Free](https://fontawesome.com/icons). Q
 
 <!-- Badge stato -->
 <span class="badge bg-success">Completata</span>
-
-<!-- Badge con icona -->
-<span class="badge bg-info"><i class="fas fa-star"></i> +50 XP</span>
 ```
 
 ---
@@ -1279,8 +1268,7 @@ Principi, in ordine di importanza:
    da soli salvo il pallino live.
 2. **Non fa aspettare.** L'azione parte al tocco e l'animazione accompagna;
    lo schiacciamento è istantaneo, si vede il ritorno. Le uscite sono più
-   veloci delle entrate. Niente sopra i 250 ms, salvo i momenti di
-   celebrazione della gamification, che ha un lessico suo.
+   veloci delle entrate. Niente sopra i 250 ms.
 3. **Non costa.** Solo `transform` e `opacity`, che stanno sul compositore.
    L'altezza di una sezione che si apre è l'unica eccezione, un elemento
    alla volta. Mai una cascata su una lista lunga.

@@ -1,6 +1,6 @@
 """Workstream A — emissione di IndividualMatchCompletedEvent (gated).
 
-L'evento alimenta gamification (XP/streak/achievement) per i casual e deve essere
+L'evento alimenta il rating delle sfide e deve essere
 emesso SOLO alla validazione bilaterale (VALIDATED), MAI sui forfait o sul
 complete_match unilaterale (COMPLETED). Vedi
 `IndividualMatch._complete_match_after_confirmation`.

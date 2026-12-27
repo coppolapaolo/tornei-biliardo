@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 22:13+0000\n"
+"POT-Creation-Date: 2026-12-27 22:15+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -22,27 +22,27 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr "Log in to see this page."
 
-#: app.py:1112 templates/errors/403.html:3
+#: app.py:1061 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr "Access denied"
 
-#: app.py:1130
+#: app.py:1079
 msgid "Non è il tuo turno"
 msgstr "Not your turn yet"
 
-#: app.py:1131
+#: app.py:1080
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1132
+#: app.py:1081
 msgid "Riprova fra un momento"
 msgstr "Try again in a moment"
 
-#: app.py:1151
+#: app.py:1100
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1165
+#: app.py:1114
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -306,7 +306,7 @@ msgstr "Not started yet"
 msgid "Regolamento e informazioni"
 msgstr "Rules and information"
 
-#: models/campionato/tournament_service.py:413
+#: models/campionato/tournament_service.py:393
 msgid ""
 "Un campionato che somma vittorie, triangoli o punti propone gare a girone"
 " unico: chi capita nel girone più numeroso giocherebbe una partita in "
@@ -316,7 +316,7 @@ msgstr ""
 "events: whoever lands in the larger group would play one more match. For "
 "groups, choose placement standings."
 
-#: models/campionato/tournament_service.py:453
+#: models/campionato/tournament_service.py:433
 #: models/competition/services.py:687
 #: routes/admin/competition/form_parser.py:130
 msgid ""
@@ -326,7 +326,7 @@ msgstr ""
 "Placement finals are played between two groups: choose \"Groups: up to "
 "2\", or another final phase."
 
-#: models/campionato/tournament_service.py:527
+#: models/campionato/tournament_service.py:507
 #, python-format
 msgid ""
 "Il sistema di classifica non si può più cambiare: la gara «%(gara)s» è "
@@ -335,7 +335,7 @@ msgstr ""
 "The standings system can no longer be changed: the competition «%(gara)s»"
 " has already started."
 
-#: models/campionato/tournament_service.py:585
+#: models/campionato/tournament_service.py:565
 #, python-format
 msgid ""
 "La gara «%(gara)s» è a tabellone: in un campionato che somma vittorie, "
@@ -346,7 +346,7 @@ msgstr ""
 "racks or points it would have no totals to add. Change its format, or "
 "keep placement standings."
 
-#: models/campionato/tournament_service.py:635
+#: models/campionato/tournament_service.py:615
 #, python-format
 msgid ""
 "Con il nuovo sistema di classifica la gara «%(gara)s» non sarebbe valida:"
@@ -355,7 +355,7 @@ msgstr ""
 "With the new standings system the competition «%(gara)s» would not be "
 "valid: %(errori)s"
 
-#: models/campionato/tournament_service.py:1027
+#: models/campionato/tournament_service.py:1007
 msgid "Il peso del playoff è un intero maggiore di zero."
 msgstr "The playoff weight is a whole number greater than zero."
 
@@ -473,8 +473,8 @@ msgid "Questo esercizio ha già delle prove registrate"
 msgstr "This drill already has recorded attempts"
 
 #: models/challenge/authoring.py:270 models/challenge/profile_service.py:94
-#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:88
-#: models/competition/gara_challenge_service.py:85
+#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:86
+#: models/competition/gara_challenge_service.py:82
 #: models/training_sheet/services.py:247
 #: routes/admin/competition/challenges.py:178
 #: routes/admin/competition/challenges.py:188
@@ -879,79 +879,79 @@ msgstr[1] "At this pace you finish at %(proj)s: %(num)s points below your usual.
 msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
 msgstr "At this pace you finish at %(proj)s: your usual."
 
-#: models/challenge/services.py:343 models/competition/prova_della_x.py:194
+#: models/challenge/services.py:338 models/competition/prova_della_x.py:188
 msgid "Questa prova è già stata registrata."
 msgstr "This attempt has already been recorded."
 
-#: models/challenge/services.py:417
+#: models/challenge/services.py:391
 msgid "Questa prova appartiene a una scheda: si segna dalla seduta."
 msgstr "This attempt belongs to a training sheet: score it from the session."
 
-#: models/challenge/services.py:421
+#: models/challenge/services.py:395
 msgid "Questa prova appartiene a una gara: si registra da lì."
 msgstr "This attempt belongs to a competition: record it from there."
 
-#: models/challenge/services.py:425 models/challenge/services.py:769
+#: models/challenge/services.py:399 models/challenge/services.py:589
 msgid "Questo esercizio si registra colpo per colpo, non col totale."
 msgstr "This exercise is recorded shot by shot, not with the total."
 
-#: models/challenge/services.py:442 models/prova/service.py:249
+#: models/challenge/services.py:416 models/prova/service.py:249
 #: models/prova/service.py:481 models/prova/service.py:492
-#: models/training_sheet/session_service.py:386
+#: models/training_sheet/session_service.py:382
 msgid "Prova non trovata"
 msgstr "Attempt not found"
 
-#: models/challenge/services.py:444
+#: models/challenge/services.py:418
 msgid "Questa prova non è tua"
 msgstr "This attempt is not yours"
 
-#: models/challenge/services.py:500
+#: models/challenge/services.py:457
 msgid "Questa prova appartiene a una scheda: si corregge dalla seduta."
 msgstr "This attempt belongs to a training sheet: correct it from the session."
 
-#: models/challenge/services.py:504
+#: models/challenge/services.py:461
 msgid "Questa prova appartiene a una gara: non si cancella da qui."
 msgstr "This attempt belongs to a competition: it can't be deleted from here."
 
-#: models/challenge/services.py:787 models/challenge/shot_service.py:127
-#: models/training_sheet/session_service.py:580
+#: models/challenge/services.py:607 models/challenge/shot_service.py:125
+#: models/training_sheet/session_service.py:544
 msgid "Questa variante non è di questo esercizio"
 msgstr "This variant does not belong to this drill"
 
-#: models/challenge/shot_service.py:91
+#: models/challenge/shot_service.py:89
 msgid "Questo esercizio non si registra colpo per colpo"
 msgstr "This exercise is not recorded shot by shot"
 
-#: models/challenge/shot_service.py:93
+#: models/challenge/shot_service.py:91
 msgid "Non è così che si registra questo esercizio"
 msgstr "This is not how this exercise is recorded"
 
-#: models/challenge/shot_service.py:156 models/challenge/shot_service.py:214
-#: models/challenge/shot_service.py:242
+#: models/challenge/shot_service.py:154 models/challenge/shot_service.py:212
+#: models/challenge/shot_service.py:240
 msgid "Hai già tirato tutti i colpi: chiudi la prova o annulla l'ultimo."
 msgstr "You have taken all the shots: close the attempt or undo the last one."
 
-#: models/challenge/shot_service.py:163
+#: models/challenge/shot_service.py:161
 msgid "Questo esercizio non ha un bersaglio."
 msgstr "This exercise has no target."
 
-#: models/challenge/shot_service.py:166
+#: models/challenge/shot_service.py:164
 msgid "Tocca il panno nel punto in cui si è fermata la bianca."
 msgstr "Tap the cloth where the cue ball stopped."
 
-#: models/challenge/shot_service.py:209 models/challenge/shot_service.py:237
+#: models/challenge/shot_service.py:207 models/challenge/shot_service.py:235
 msgid "Questo esercizio non ha niente da estrarre."
 msgstr "This exercise has nothing to draw."
 
-#: models/challenge/shot_service.py:246
+#: models/challenge/shot_service.py:244
 msgid "Estrai la consegna prima di registrare il colpo."
 msgstr "Draw the task before recording the shot."
 
-#: models/challenge/shot_service.py:275
+#: models/challenge/shot_service.py:273
 msgid "Non c'è nessun colpo da annullare."
 msgstr "There is no shot to undo."
 
-#: models/challenge/shot_service.py:322
+#: models/challenge/shot_service.py:320
 msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr "The attempt closes after the last shot: there are still some to go."
 
@@ -1372,41 +1372,41 @@ msgstr ""
 "groups: group matches can no longer be corrected."
 
 #: models/competition/gara_challenge.py:177
-#: models/competition/gara_challenge_service.py:213
+#: models/competition/gara_challenge_service.py:210
 msgid "Esercizio della gara non trovato"
 msgstr "Competition drill not found"
 
-#: models/competition/gara_challenge_service.py:80
+#: models/competition/gara_challenge_service.py:77
 msgid "Esercizio già presente per questo turno della gara"
 msgstr "This drill is already set for this round of the competition"
 
-#: models/competition/gara_challenge_service.py:219
+#: models/competition/gara_challenge_service.py:216
 #, python-format
 msgid "Raggiunto il numero massimo di tentativi (%(max)s)"
 msgstr "Maximum number of attempts reached (%(max)s)"
 
-#: models/competition/gara_challenge_service.py:231
+#: models/competition/gara_challenge_service.py:228
 msgid "Specificare se l'esercizio è riuscito"
 msgstr "Specify whether the drill was successful"
 
-#: models/competition/gara_challenge_service.py:233
+#: models/competition/gara_challenge_service.py:230
 msgid "Specificare il punteggio"
 msgstr "Specify the score"
 
-#: models/competition/gara_challenge_service.py:238
+#: models/competition/gara_challenge_service.py:235
 msgid "Il punteggio non può essere negativo"
 msgstr "The score cannot be negative"
 
-#: models/competition/gara_challenge_service.py:306
-#: models/competition/prova_della_x.py:188 routes/admin/match/challenges.py:162
+#: models/competition/gara_challenge_service.py:295
+#: models/competition/prova_della_x.py:183 routes/admin/match/challenges.py:162
 msgid "Tentativo non trovato"
 msgstr "Attempt not found"
 
-#: models/competition/gara_challenge_service.py:312
+#: models/competition/gara_challenge_service.py:301
 msgid "La gara non è in corso: i tentativi non si tolgono più."
 msgstr "The competition is not in progress: attempts can no longer be removed."
 
-#: models/competition/gara_challenge_service.py:317
+#: models/competition/gara_challenge_service.py:306
 #, python-format
 msgid ""
 "Il turno %(n)s è già partito: i tentativi dell'esercizio dopo il turno "
@@ -1680,7 +1680,7 @@ msgstr "The start date must be before the end date!"
 
 #: models/competition/inscription_service.py:984
 #: models/competition/inscription_service.py:1028
-#: models/competition/participant_reassign_service.py:383
+#: models/competition/participant_reassign_service.py:357
 #: models/competition/round_cancellation.py:36
 #: models/competition/round_cancellation.py:159
 #: models/competition/round_creation.py:439
@@ -1741,46 +1741,46 @@ msgstr "Unknown form: %(v)s"
 msgid "%(disciplina)s del %(data)s"
 msgstr "%(disciplina)s, %(data)s"
 
-#: models/competition/participant_reassign_service.py:390
+#: models/competition/participant_reassign_service.py:364
 #, python-format
 msgid "Utente sorgente %(id)s non trovato"
 msgstr "Source user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:393
+#: models/competition/participant_reassign_service.py:367
 #, python-format
 msgid "Utente destinazione %(id)s non trovato"
 msgstr "Target user %(id)s not found"
 
-#: models/competition/participant_reassign_service.py:396
+#: models/competition/participant_reassign_service.py:370
 msgid "Sorgente e destinazione coincidono"
 msgstr "Source and target are the same"
 
-#: models/competition/participant_reassign_service.py:399
+#: models/competition/participant_reassign_service.py:373
 msgid "Impossibile spostare la partecipazione di un amministratore"
 msgstr "An administrator's participation cannot be moved"
 
-#: models/competition/participant_reassign_service.py:405
+#: models/competition/participant_reassign_service.py:379
 msgid "Solo un amministratore può spostare una partecipazione"
 msgstr "Only an administrator can move a participation"
 
-#: models/competition/participant_reassign_service.py:411
+#: models/competition/participant_reassign_service.py:385
 #, python-format
 msgid "L'utente %(utente)s non risulta iscritto alla gara %(gara)s"
 msgstr "User %(utente)s is not registered for competition %(gara)s"
 
-#: models/competition/participant_reassign_service.py:422
+#: models/competition/participant_reassign_service.py:396
 msgid "iscrizione"
 msgstr "registration"
 
-#: models/competition/participant_reassign_service.py:427
+#: models/competition/participant_reassign_service.py:401
 msgid "partita"
 msgstr "match"
 
-#: models/competition/participant_reassign_service.py:435
+#: models/competition/participant_reassign_service.py:409
 msgid "spareggio"
 msgstr "tiebreaker"
 
-#: models/competition/participant_reassign_service.py:439
+#: models/competition/participant_reassign_service.py:413
 #, python-format
 msgid ""
 "L'utente %(utente)s compare già nella gara %(gara)s (%(dove)s): "
@@ -1789,7 +1789,7 @@ msgstr ""
 "User %(utente)s already appears in competition %(gara)s (%(dove)s): move "
 "cancelled. The two participations must be merged by hand."
 
-#: models/competition/participant_reassign_service.py:546
+#: models/competition/participant_reassign_service.py:520
 #, python-format
 msgid ""
 "Conflitto su %(colonna)s: il destinatario ha già una riga equivalente. "
@@ -1831,11 +1831,11 @@ msgstr "Before starting round %(n)s: %(cosa)s."
 msgid "Prima di chiudere la gara: %(cosa)s."
 msgstr "Before closing the competition: %(cosa)s."
 
-#: models/competition/prova_della_x.py:140
+#: models/competition/prova_della_x.py:139
 msgid "Nessuna X da sostituire in questo turno."
 msgstr "There is no bye to replace in this round."
 
-#: models/competition/prova_della_x.py:153
+#: models/competition/prova_della_x.py:152
 msgid ""
 "Il direttore non ha ancora scelto l'esercizio da giocare al posto della X"
 " in questa gara."
@@ -1843,8 +1843,8 @@ msgstr ""
 "The director has not yet chosen the drill to play in place of the X in "
 "this competition."
 
-#: models/competition/prova_della_x.py:207
-#: models/competition/prova_della_x.py:330
+#: models/competition/prova_della_x.py:201
+#: models/competition/prova_della_x.py:314
 #, python-format
 msgid ""
 "Il punteggio della prova deve essere compreso fra 0 e %(massimo)s, la "
@@ -1853,7 +1853,7 @@ msgstr ""
 "The challenge score must be between 0 and %(massimo)s, the widest rack "
 "difference achievable in this round."
 
-#: models/competition/prova_della_x.py:321
+#: models/competition/prova_della_x.py:305
 msgid "Serve un punteggio: la prova non ne ha ancora uno registrato."
 msgstr "A score is needed: none has been recorded for this drill yet."
 
@@ -1933,7 +1933,7 @@ msgstr ""
 #: models/competition/round_manager.py:275
 #: models/individual_match/scored_match_service.py:221
 #: models/match/correction_service.py:79 models/match/correction_service.py:128
-#: models/match/correzione_gara_conclusa.py:515
+#: models/match/correzione_gara_conclusa.py:404
 #: models/match/trio_scoring_service.py:384 models/tpa/services.py:205
 #: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:134
 #: routes/admin/match/scoring.py:167 routes/admin/match/scoring.py:294
@@ -1948,7 +1948,7 @@ msgstr "Match not found"
 #: models/competition/spareggio_service.py:946
 #: models/competition/withdraw_policy_service.py:96
 #: models/giudizio/service.py:366 models/giudizio/service.py:436
-#: models/match/correzione_gara_conclusa.py:629
+#: models/match/correzione_gara_conclusa.py:518
 #: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr "Competition not found"
@@ -2634,7 +2634,7 @@ msgid "stabile"
 msgstr "steady"
 
 #: models/dashboard/activity_feedback.py:609
-#: models/dashboard/activity_feedback.py:984
+#: models/dashboard/activity_feedback.py:948
 #, python-format
 msgid "%(num)s vinta"
 msgid_plural "%(num)s vinte"
@@ -2642,7 +2642,7 @@ msgstr[0] "%(num)s won"
 msgstr[1] "%(num)s won"
 
 #: models/dashboard/activity_feedback.py:610
-#: models/dashboard/activity_feedback.py:989
+#: models/dashboard/activity_feedback.py:953
 #, python-format
 msgid "%(num)s pari"
 msgid_plural "%(num)s pari"
@@ -2650,364 +2650,346 @@ msgstr[0] "%(num)s drawn"
 msgstr[1] "%(num)s drawn"
 
 #: models/dashboard/activity_feedback.py:611
-#: models/dashboard/activity_feedback.py:994
+#: models/dashboard/activity_feedback.py:958
 #, python-format
 msgid "%(num)s persa"
 msgid_plural "%(num)s perse"
 msgstr[0] "%(num)s lost"
 msgstr[1] "%(num)s lost"
 
+#: models/dashboard/activity_feedback.py:656
+#, python-format
+msgid "%(attive)s delle ultime %(guardate)s settimane"
+msgstr "%(attive)s of the last %(guardate)s weeks"
+
 #: models/dashboard/activity_feedback.py:660
-#, python-format
-msgid "Il tuo record è %(n)s settimane"
-msgstr "Your record is %(n)s weeks"
+msgid "In cui hai giocato o ti sei allenato"
+msgstr "In which you played or trained"
 
-#: models/dashboard/activity_feedback.py:662
-msgid "È la tua serie più lunga finora"
-msgstr "This is your longest run so far"
-
-#: models/dashboard/activity_feedback.py:669
-#, python-format
-msgid "%(num)s settimana di streak"
-msgid_plural "%(num)s settimane di streak"
-msgstr[0] "%(num)s week streak"
-msgstr[1] "%(num)s week streak"
-
-#: models/dashboard/activity_feedback.py:707
+#: models/dashboard/activity_feedback.py:694
 #, python-format
 msgid "%(pos)s° in %(campionato)s"
 msgstr "Place %(pos)s in %(campionato)s"
 
-#: models/dashboard/activity_feedback.py:712
+#: models/dashboard/activity_feedback.py:699
 #, python-format
 msgid "Su %(num)s giocatore in classifica"
 msgid_plural "Su %(num)s giocatori in classifica"
 msgstr[0] "Out of %(num)s ranked player"
 msgstr[1] "Out of %(num)s ranked players"
 
-#: models/dashboard/activity_feedback.py:739
+#: models/dashboard/activity_feedback.py:726
 #, python-format
 msgid "Punteggio medio %(avg)s"
 msgstr "Average score %(avg)s"
 
-#: models/dashboard/activity_feedback.py:741
+#: models/dashboard/activity_feedback.py:728
 msgid "Nessun punteggio registrato"
 msgstr "No score recorded"
 
-#: models/dashboard/activity_feedback.py:748
+#: models/dashboard/activity_feedback.py:735
 #, python-format
 msgid "%(num)s esercizio completato"
 msgid_plural "%(num)s esercizi completati"
 msgstr[0] "%(num)s drill completed"
 msgstr[1] "%(num)s drills completed"
 
-#: models/dashboard/activity_feedback.py:773
-#, python-format
-msgid "Livello %(level)s al %(pct)s%%"
-msgstr "Level %(level)s at %(pct)s%%"
-
-#: models/dashboard/activity_feedback.py:774
-msgid "Continua a giocare per salire di livello"
-msgstr "Keep playing to level up"
-
-#: models/dashboard/activity_feedback.py:784
+#: models/dashboard/activity_feedback.py:748
 msgid "Cosa sta funzionando"
 msgstr "What is working"
 
-#: models/dashboard/activity_feedback.py:787
-msgid "Streak e classifica"
-msgstr "Streak and ranking"
+#: models/dashboard/activity_feedback.py:751
+msgid "Settimane e classifica"
+msgstr "Weeks and standings"
 
-#: models/dashboard/activity_feedback.py:788
+#: models/dashboard/activity_feedback.py:752
 msgid "Tutti i tuoi numeri"
 msgstr "All your numbers"
 
-#: models/dashboard/activity_feedback.py:1106
+#: models/dashboard/activity_feedback.py:1070
 msgid "Come stai andando"
 msgstr "How you are doing"
 
-#: models/dashboard/activity_feedback.py:1119
+#: models/dashboard/activity_feedback.py:1083
 msgid "Elo gara"
 msgstr "Competition Elo"
 
-#: models/dashboard/activity_feedback.py:1119
-#: models/dashboard/activity_feedback.py:1208
+#: models/dashboard/activity_feedback.py:1083
+#: models/dashboard/activity_feedback.py:1172
 #: templates/player/privacy_settings.html:74
 msgid "Elo"
 msgstr "Elo"
 
-#: models/dashboard/activity_feedback.py:1129
+#: models/dashboard/activity_feedback.py:1093
 msgid "Elo, invariato"
 msgstr "Elo, unchanged"
 
-#: models/dashboard/activity_feedback.py:1129
+#: models/dashboard/activity_feedback.py:1093
 msgid "ti aspetta lì"
 msgstr "waiting for you there"
 
-#: models/dashboard/activity_feedback.py:1145
+#: models/dashboard/activity_feedback.py:1109
 #, python-format
 msgid "in %(num)s"
 msgstr "in %(num)s"
 
-#: models/dashboard/activity_feedback.py:1148
+#: models/dashboard/activity_feedback.py:1112
 #, python-format
 msgid "in %(num)s partita"
 msgid_plural "in %(num)s partite"
 msgstr[0] "in %(num)s match"
 msgstr[1] "in %(num)s matches"
 
-#: models/dashboard/activity_feedback.py:1150
-#: models/dashboard/activity_feedback.py:1187
-#: models/dashboard/activity_feedback.py:1277
+#: models/dashboard/activity_feedback.py:1114
+#: models/dashboard/activity_feedback.py:1151
+#: models/dashboard/activity_feedback.py:1241
 #, python-format
 msgid "in %(num)s gara"
 msgid_plural "in %(num)s gare"
 msgstr[0] "in %(num)s competition"
 msgstr[1] "in %(num)s competitions"
 
-#: models/dashboard/activity_feedback.py:1160
+#: models/dashboard/activity_feedback.py:1124
 msgid "massimo"
 msgstr "all-time high"
 
-#: models/dashboard/activity_feedback.py:1176
+#: models/dashboard/activity_feedback.py:1140
 #: templates/individual_match/statistics.html:51
 msgid "TPA di carriera"
 msgstr "Career TPA"
 
-#: models/dashboard/activity_feedback.py:1185
-#: models/dashboard/activity_feedback.py:1275
+#: models/dashboard/activity_feedback.py:1149
+#: models/dashboard/activity_feedback.py:1239
 msgid "Miglior piazzamento"
 msgstr "Best placing"
 
-#: models/dashboard/activity_feedback.py:1191
-#: templates/gamification/admin/quest_form.html:55
+#: models/dashboard/activity_feedback.py:1155
 msgid "Partite giocate"
 msgstr "Matches Played"
 
-#: models/dashboard/activity_feedback.py:1194
+#: models/dashboard/activity_feedback.py:1158
 #, python-format
 msgid "%(won)s vinte"
 msgstr "%(won)s won"
 
-#: models/dashboard/activity_feedback.py:1209
+#: models/dashboard/activity_feedback.py:1173
 #: templates/individual_match/statistics.html:30
 #: templates/individual_match/tpa_referto.html:104
 msgid "TPA"
 msgstr "TPA"
 
-#: models/dashboard/activity_feedback.py:1225
-#: models/dashboard/activity_feedback.py:1568
+#: models/dashboard/activity_feedback.py:1189
+#: models/dashboard/activity_feedback.py:1532
 msgid "dalla più vecchia"
 msgstr "oldest first"
 
-#: models/dashboard/activity_feedback.py:1231
+#: models/dashboard/activity_feedback.py:1195
 msgid "Dove eri rimasto"
 msgstr "Where you left off"
 
-#: models/dashboard/activity_feedback.py:1233
+#: models/dashboard/activity_feedback.py:1197
 #, python-format
 msgid "%(num)s settimana fa"
 msgid_plural "%(num)s settimane fa"
 msgstr[0] "%(num)s week ago"
 msgstr[1] "%(num)s weeks ago"
 
-#: models/dashboard/activity_feedback.py:1241
+#: models/dashboard/activity_feedback.py:1205
 #, python-format
 msgid "%(num)s attività nel mese"
 msgid_plural "%(num)s attività nel mese"
 msgstr[0] "%(num)s activities this month"
 msgstr[1] "%(num)s activities this month"
 
-#: models/dashboard/activity_feedback.py:1249
+#: models/dashboard/activity_feedback.py:1213
 msgid "L'Elo è scivolato, ma la tua precisione al tavolo continua a crescere."
 msgstr "Your Elo slipped, but your accuracy at the table keeps improving."
 
-#: models/dashboard/activity_feedback.py:1268
-#: templates/gamification/admin/quest_form.html:56
+#: models/dashboard/activity_feedback.py:1232
 msgid "Partite vinte"
 msgstr "Matches won"
 
-#: models/dashboard/activity_feedback.py:1270
+#: models/dashboard/activity_feedback.py:1234
 #, python-format
 msgid "su %(num)s giocata"
 msgid_plural "su %(num)s giocate"
 msgstr[0] "of %(num)s played"
 msgstr[1] "of %(num)s played"
 
-#: models/dashboard/activity_feedback.py:1279
+#: models/dashboard/activity_feedback.py:1243
 msgid "Attività recenti"
 msgstr "Recent activity"
 
-#: models/dashboard/activity_feedback.py:1284
-#: models/dashboard/activity_feedback.py:1289
+#: models/dashboard/activity_feedback.py:1248
+#: models/dashboard/activity_feedback.py:1253
 msgid "Le tue ultime attività"
 msgstr "Your latest activities"
 
-#: models/dashboard/activity_feedback.py:1286
+#: models/dashboard/activity_feedback.py:1250
 msgid "Le tue ultime partite"
 msgstr "Your latest matches"
 
-#: models/dashboard/activity_feedback.py:1287
-#: models/dashboard/activity_feedback.py:1567
+#: models/dashboard/activity_feedback.py:1251
+#: models/dashboard/activity_feedback.py:1531
 msgid "Le tue ultime gare"
 msgstr "Your latest competitions"
 
-#: models/dashboard/activity_feedback.py:1288
+#: models/dashboard/activity_feedback.py:1252
 msgid "I tuoi ultimi esercizi"
 msgstr "Your latest drills"
 
-#: models/dashboard/activity_feedback.py:1298
+#: models/dashboard/activity_feedback.py:1262
 #, python-format
 msgid "ultima partita %(date)s"
 msgstr "last match %(date)s"
 
-#: models/dashboard/activity_feedback.py:1299
+#: models/dashboard/activity_feedback.py:1263
 #: models/istruttore/allievi_view.py:381
 msgid "oggi"
 msgstr "today"
 
-#: models/dashboard/activity_feedback.py:1302
+#: models/dashboard/activity_feedback.py:1266
 #, python-format
 msgid "%(value)s all'inizio"
 msgstr "%(value)s at the start"
 
-#: models/dashboard/activity_feedback.py:1303
+#: models/dashboard/activity_feedback.py:1267
 #, python-format
 msgid "oggi %(value)s"
 msgstr "today %(value)s"
 
-#: models/dashboard/activity_feedback.py:1321
-#: models/dashboard/activity_feedback.py:1367 routes/gamification/admin.py:343
+#: models/dashboard/activity_feedback.py:1285
+#: models/dashboard/activity_feedback.py:1331
 msgid "Esercizi completati"
 msgstr "Drills completed"
 
-#: models/dashboard/activity_feedback.py:1323
+#: models/dashboard/activity_feedback.py:1287
 msgid "nella tua finestra recente"
 msgstr "in your recent window"
 
-#: models/dashboard/activity_feedback.py:1328
+#: models/dashboard/activity_feedback.py:1292
 #, python-format
 msgid "in %(num)s sessione"
 msgid_plural "in %(num)s sessioni"
 msgstr[0] "in %(num)s session"
 msgstr[1] "in %(num)s sessions"
 
-#: models/dashboard/activity_feedback.py:1331
+#: models/dashboard/activity_feedback.py:1295
 msgid "Punteggio esercizi"
 msgstr "Drill score"
 
-#: models/dashboard/activity_feedback.py:1370
+#: models/dashboard/activity_feedback.py:1334
 #, python-format
 msgid "%(num)s superato"
 msgid_plural "%(num)s superati"
 msgstr[0] "%(num)s passed"
 msgstr[1] "%(num)s passed"
 
-#: models/dashboard/activity_feedback.py:1375
+#: models/dashboard/activity_feedback.py:1339
 #, python-format
 msgid "%(num)s fallito"
 msgid_plural "%(num)s falliti"
 msgstr[0] "%(num)s failed"
 msgstr[1] "%(num)s failed"
 
-#: models/dashboard/activity_feedback.py:1392
+#: models/dashboard/activity_feedback.py:1356
 #, python-format
 msgid "%(value)s alla prima"
 msgstr "%(value)s on the first"
 
-#: models/dashboard/activity_feedback.py:1393
+#: models/dashboard/activity_feedback.py:1357
 #, python-format
 msgid "%(value)s oggi"
 msgstr "%(value)s today"
 
-#: models/dashboard/activity_feedback.py:1408
-#: models/dashboard/activity_feedback.py:1453
+#: models/dashboard/activity_feedback.py:1372
+#: models/dashboard/activity_feedback.py:1417
 #, python-format
 msgid "%(num)s da chiudere"
 msgid_plural "%(num)s da chiudere"
 msgstr[0] "%(num)s to close"
 msgstr[1] "%(num)s to close"
 
-#: models/dashboard/activity_feedback.py:1437
+#: models/dashboard/activity_feedback.py:1401
 msgid "Come vanno le tue gare"
 msgstr "How your competitions are going"
 
-#: models/dashboard/activity_feedback.py:1441
+#: models/dashboard/activity_feedback.py:1405
 #: templates/components/_player_organizzatore.html:16
 msgid "Gare organizzate"
 msgstr "Competitions organized"
 
-#: models/dashboard/activity_feedback.py:1443
+#: models/dashboard/activity_feedback.py:1407
 msgid "da quando sei direttore"
 msgstr "since you became a director"
 
-#: models/dashboard/activity_feedback.py:1464
+#: models/dashboard/activity_feedback.py:1428
 #, python-format
 msgid "%(taken)s posti occupati"
 msgstr "%(taken)s seats taken"
 
-#: models/dashboard/activity_feedback.py:1469
+#: models/dashboard/activity_feedback.py:1433
 #, python-format
 msgid "%(free)s liberi"
 msgstr "%(free)s free"
 
-#: models/dashboard/activity_feedback.py:1479
+#: models/dashboard/activity_feedback.py:1443
 msgid "Iscrizioni gestite"
 msgstr "Registrations managed"
 
-#: models/dashboard/activity_feedback.py:1481
+#: models/dashboard/activity_feedback.py:1445
 msgid "in tutte le tue gare"
 msgstr "across all your competitions"
 
-#: models/dashboard/activity_feedback.py:1489
+#: models/dashboard/activity_feedback.py:1453
 #, python-format
 msgid "%(n)s iscritti a %(gara)s"
 msgstr "%(n)s registered for %(gara)s"
 
-#: models/dashboard/activity_feedback.py:1491
+#: models/dashboard/activity_feedback.py:1455
 #, python-format
 msgid "%(n)s a %(gara)s"
 msgstr "%(n)s at %(gara)s"
 
-#: models/dashboard/activity_feedback.py:1555
+#: models/dashboard/activity_feedback.py:1519
 #, python-format
 msgid "%(gara)s, %(n)s iscritti, iscrizioni aperte"
 msgstr "%(gara)s, %(n)s registered, entries open"
 
-#: models/dashboard/activity_feedback.py:1560
+#: models/dashboard/activity_feedback.py:1524
 #, python-format
 msgid "%(gara)s, %(n)s iscritti"
 msgstr "%(gara)s, %(n)s registered"
 
-#: models/dashboard/activity_feedback.py:1578
+#: models/dashboard/activity_feedback.py:1542
 #, python-format
 msgid "%(num)s aperta"
 msgid_plural "%(num)s aperte"
 msgstr[0] "%(num)s open"
 msgstr[1] "%(num)s open"
 
-#: models/dashboard/activity_feedback.py:1579
+#: models/dashboard/activity_feedback.py:1543
 #, python-format
 msgid "%(num)s al completo"
 msgid_plural "%(num)s al completo"
 msgstr[0] "%(num)s full"
 msgstr[1] "%(num)s full"
 
-#: models/dashboard/activity_feedback.py:1583
+#: models/dashboard/activity_feedback.py:1547
 #, python-format
 msgid "%(num)s quasi piena"
 msgid_plural "%(num)s quasi piene"
 msgstr[0] "%(num)s nearly full"
 msgstr[1] "%(num)s nearly full"
 
-#: models/dashboard/activity_feedback.py:1588
+#: models/dashboard/activity_feedback.py:1552
 #, python-format
 msgid "%(num)s senza limite"
 msgid_plural "%(num)s senza limite"
 msgstr[0] "%(num)s with no cap"
 msgstr[1] "%(num)s with no cap"
 
-#: models/dashboard/activity_feedback.py:1593
+#: models/dashboard/activity_feedback.py:1557
 #, python-format
 msgid "%(num)s da riempire"
 msgid_plural "%(num)s da riempire"
@@ -3022,11 +3004,11 @@ msgstr "Admin Dashboard"
 msgid "Dashboard Direttore"
 msgstr "Director Dashboard"
 
-#: models/dashboard/dashboard_service.py:450
+#: models/dashboard/dashboard_service.py:447
 msgid "Dashboard Giocatore"
 msgstr "Player Dashboard"
 
-#: models/dashboard/dashboard_service.py:524
+#: models/dashboard/dashboard_service.py:518
 msgid "Vista Pubblica"
 msgstr "Public View"
 
@@ -3310,11 +3292,11 @@ msgid ""
 "esaminatore."
 msgstr "The request for “%(exam)s” has been taken over by another examiner."
 
-#: models/exam/services.py:1003
+#: models/exam/services.py:970
 msgid "L'esame sta per iniziare"
 msgstr "The exam is about to start"
 
-#: models/exam/services.py:1005
+#: models/exam/services.py:972
 #, python-format
 msgid ""
 "L'esaminatore ha aperto la sessione di «%(exam)s»: accetta l'inizio per "
@@ -3323,19 +3305,19 @@ msgstr ""
 "The examiner has opened the «%(exam)s» session: accept the start to begin"
 " the assessment."
 
-#: models/exam/services.py:1012
+#: models/exam/services.py:979
 msgid "Accetta l'inizio"
 msgstr "Accept the start"
 
-#: models/exam/services.py:1020 templates/exam/compose.html:41
+#: models/exam/services.py:987 templates/exam/compose.html:41
 msgid "superato"
 msgstr "passed"
 
-#: models/exam/services.py:1020
+#: models/exam/services.py:987
 msgid "non superato"
 msgstr "not passed"
 
-#: models/exam/services.py:1024
+#: models/exam/services.py:991
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:92
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:122
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:125
@@ -3343,12 +3325,12 @@ msgstr "not passed"
 msgid "Esame certificato"
 msgstr "Exam certified"
 
-#: models/exam/services.py:1026
+#: models/exam/services.py:993
 #, python-format
 msgid "«%(exam)s»: esito %(outcome)s, certificato da %(examiner)s."
 msgstr "«%(exam)s»: %(outcome)s, certified by %(examiner)s."
 
-#: models/exam/services.py:1037
+#: models/exam/services.py:1004
 msgid "Vedi l'esito"
 msgstr "View the outcome"
 
@@ -3397,105 +3379,6 @@ msgstr "News about your report"
 #: models/feedback/sync.py:229
 msgid "Vedi le tue segnalazioni"
 msgstr "See your reports"
-
-#: models/gamification/frontend_bridge.py:182
-msgid "Hai guadagnato XP"
-msgstr "You earned XP"
-
-#: models/gamification/frontend_bridge.py:185
-msgid "Per aver giocato la partita"
-msgstr "For playing the match"
-
-#: models/gamification/frontend_bridge.py:187
-msgid "Per aver partecipato al torneo"
-msgstr "For tournament participation"
-
-#: models/gamification/frontend_bridge.py:189
-msgid "Per aver completato la quest"
-msgstr "For completing the quest"
-
-#: models/gamification/frontend_bridge.py:191
-msgid "Per aver sbloccato un achievement"
-msgstr "For unlocking an achievement"
-
-#: models/gamification/frontend_bridge.py:201
-#, python-format
-msgid "Hai accumulato %(xp)d XP totali"
-msgstr "You've accumulated %(xp)d total XP"
-
-#: models/gamification/frontend_bridge.py:207
-#, python-format
-msgid "Livello %(level)d raggiunto!"
-msgstr "Level %(level)d reached!"
-
-#: models/gamification/frontend_bridge.py:238
-#, python-format
-msgid "Hai giocato per %(weeks)d settimane consecutive!"
-msgstr "You've played for %(weeks)d consecutive weeks!"
-
-#: models/gamification/frontend_bridge.py:243
-#, python-format
-msgid "Sei attivo da %(weeks)d settimane consecutive!"
-msgstr "You've been active for %(weeks)d consecutive weeks!"
-
-#: models/gamification/frontend_bridge.py:247
-msgid "Hai guadagnato un congelatore!"
-msgstr "You earned a streak freeze!"
-
-#: models/gamification/frontend_bridge.py:270
-#, python-format
-msgid "Hai perso una serie di %(weeks)d settimane."
-msgstr "You lost a %(weeks)d-week streak."
-
-#: models/gamification/frontend_bridge.py:286
-#, python-format
-msgid "Quest completata: %(name)s — +%(xp)d XP"
-msgstr "Quest completed: %(name)s — +%(xp)d XP"
-
-#: models/gamification/frontend_bridge.py:345
-msgid "Sei un esaminatore"
-msgstr "You are an examiner"
-
-#: models/gamification/frontend_bridge.py:347
-msgid ""
-"Ora puoi comporre esami e certificarli di persona. Dichiara le tue "
-"disponibilità per farti trovare."
-msgstr ""
-"You can now put exams together and certify them in person. Publish your "
-"availability so people can find you."
-
-#: models/gamification/frontend_bridge.py:350
-msgid "Sei un istruttore"
-msgstr "You are an instructor"
-
-#: models/gamification/frontend_bridge.py:352
-msgid ""
-"I tuoi allievi possono farti leggere le loro schede. Finché non te ne "
-"aprono una, non vedi niente di loro."
-msgstr ""
-"Your students can let you read their sheets. Until one of them opens a "
-"sheet to you, you see nothing of theirs."
-
-#: models/gamification/frontend_bridge.py:376
-#, python-format
-msgid "+%(xp)d XP — %(category)s"
-msgstr "+%(xp)d XP — %(category)s"
-
-#: models/gamification/quest_seeds.py:45
-msgid "Sfida settimanale: gioca 3 partite"
-msgstr "Weekly challenge: play 3 matches"
-
-#: models/gamification/quest_seeds.py:46
-msgid "Gioca 3 partite questa settimana per mantenere il ritmo."
-msgstr "Play 3 matches this week to keep up the pace."
-
-#: models/gamification/quest_seeds.py:47
-msgid "Vinci una partita questa settimana"
-msgstr "Win a match this week"
-
-#: models/gamification/quest_seeds.py:48
-msgid "Conquista almeno una vittoria questa settimana."
-msgstr "Win at least one match this week."
 
 #: models/giudizio/models.py:44
 msgid "Puntuale"
@@ -3717,8 +3600,8 @@ msgid "La tua sfida è programmata per il %(when)s%(location)s"
 msgstr "Your match is scheduled for %(when)s%(location)s"
 
 #: models/individual_match/match_lifecycle_service.py:335
-#: models/individual_match/proposal_service.py:288
-#: models/individual_match/proposal_service.py:734
+#: models/individual_match/proposal_service.py:264
+#: models/individual_match/proposal_service.py:704
 msgid "Visualizza"
 msgstr "View"
 
@@ -3865,16 +3748,16 @@ msgstr ""
 "%(nome)s withdrew the match that was waiting for your signature: it no "
 "longer counts for either of you."
 
-#: models/individual_match/proposal_service.py:95
-#: models/individual_match/proposal_service.py:224
+#: models/individual_match/proposal_service.py:74
+#: models/individual_match/proposal_service.py:200
 msgid "Non è possibile programmare una sfida nel passato"
 msgstr "A match cannot be scheduled in the past"
 
-#: models/individual_match/proposal_service.py:112
+#: models/individual_match/proposal_service.py:91
 msgid "Il giocatore invitato non esiste"
 msgstr "The invited player does not exist"
 
-#: models/individual_match/proposal_service.py:121
+#: models/individual_match/proposal_service.py:100
 #, python-format
 msgid ""
 "%(nome)s non è ancora registrato: non può ricevere proposte di sfida. Se "
@@ -3883,93 +3766,93 @@ msgstr ""
 "%(nome)s is not registered yet: they cannot receive match proposals. If "
 "you are playing now, open the match with the quick start."
 
-#: models/individual_match/proposal_service.py:253
-#: models/individual_match/proposal_service.py:565
+#: models/individual_match/proposal_service.py:229
+#: models/individual_match/proposal_service.py:538
 #: models/individual_match/quick_match_service.py:521
 #: models/individual_match/services.py:194 models/notification/factory.py:264
 #: models/notification/factory.py:265
 msgid "Un giocatore"
 msgstr "One player"
 
-#: models/individual_match/proposal_service.py:270
-#: models/individual_match/proposal_service.py:552
+#: models/individual_match/proposal_service.py:246
+#: models/individual_match/proposal_service.py:525
 #: models/individual_match/quick_match_service.py:516
 #: models/individual_match/services.py:191
 #, python-format
 msgid "a %(loc)s"
 msgstr "at %(loc)s"
 
-#: models/individual_match/proposal_service.py:273
+#: models/individual_match/proposal_service.py:249
 #, python-format
 msgid "%(username)s propone una sfida aperta%(location)s il %(date)s"
 msgstr "%(username)s proposes an open match%(location)s on %(date)s"
 
-#: models/individual_match/proposal_service.py:284
+#: models/individual_match/proposal_service.py:260
 msgid "Nuova proposta di sfida"
 msgstr "New match proposal"
 
-#: models/individual_match/proposal_service.py:365
+#: models/individual_match/proposal_service.py:338
 msgid "Giocatore già invitato a questa proposta"
 msgstr "Player already invited to this proposal"
 
-#: models/individual_match/proposal_service.py:544
+#: models/individual_match/proposal_service.py:517
 msgid "Proposta già accettata"
 msgstr "Proposal already accepted"
 
-#: models/individual_match/proposal_service.py:562
+#: models/individual_match/proposal_service.py:535
 msgid "Proposta accettata!"
 msgstr "Proposal accepted!"
 
-#: models/individual_match/proposal_service.py:564
+#: models/individual_match/proposal_service.py:537
 #, python-format
 msgid "%(player)s ha accettato la tua proposta di sfida%(location)s"
 msgstr "%(player)s accepted your match proposal%(location)s"
 
-#: models/individual_match/proposal_service.py:570
+#: models/individual_match/proposal_service.py:543
 msgid "Vai alla sfida"
 msgstr "Go to match"
 
-#: models/individual_match/proposal_service.py:585
+#: models/individual_match/proposal_service.py:558
 msgid "Proposta di sfida chiusa"
 msgstr "Match proposal closed"
 
-#: models/individual_match/proposal_service.py:587
+#: models/individual_match/proposal_service.py:560
 #, python-format
 msgid "La proposta di sfida%(location)s è stata accettata da un altro giocatore."
 msgstr "The match proposal%(location)s has been accepted by another player."
 
-#: models/individual_match/proposal_service.py:653
+#: models/individual_match/proposal_service.py:623
 msgid "Proposta non trovata"
 msgstr "Proposal not found"
 
-#: models/individual_match/proposal_service.py:656
+#: models/individual_match/proposal_service.py:626
 msgid "La proposta la cancella chi l'ha fatta."
 msgstr "Only whoever made the proposal can delete it."
 
-#: models/individual_match/proposal_service.py:666
+#: models/individual_match/proposal_service.py:636
 msgid ""
 "Da questa proposta è nata una partita: per farla sparire annulla prima "
 "quella."
 msgstr "This proposal produced a match: cancel that one first to make it go away."
 
-#: models/individual_match/proposal_service.py:725
+#: models/individual_match/proposal_service.py:695
 msgid "Proposta scaduta"
 msgstr "Proposal expired"
 
-#: models/individual_match/proposal_service.py:728
+#: models/individual_match/proposal_service.py:698
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr "Your match proposal%(location)s expired without acceptances."
 
-#: models/individual_match/proposal_service.py:811
+#: models/individual_match/proposal_service.py:781
 msgid "Proposta di sfida aperta"
 msgstr "Open match proposal"
 
-#: models/individual_match/proposal_service.py:819
+#: models/individual_match/proposal_service.py:789
 msgid "Proposta di sfida conclusa"
 msgstr "Match proposal concluded"
 
-#: models/individual_match/proposal_service.py:821
+#: models/individual_match/proposal_service.py:791
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr "The match proposal '%(title)s' has been accepted by another player."
@@ -4294,7 +4177,7 @@ msgid "Il corso non può finire prima di cominciare"
 msgstr "The course cannot end before it starts"
 
 #: models/location/gestione.py:95 models/training_sheet/services.py:318
-#: routes/player/profile.py:277
+#: routes/player/profile.py:279
 msgid "Utente non trovato"
 msgstr "User not found"
 
@@ -4535,13 +4418,13 @@ msgstr ""
 " correct the score, not the winner. To change who goes through, cancel "
 "the next round first."
 
-#: models/match/correzione_gara_conclusa.py:191
+#: models/match/correzione_gara_conclusa.py:167
 msgid "Cambia chi ha vinto la gara: scrivi perché correggi il risultato."
 msgstr ""
 "This changes who won the competition: write why you are correcting the "
 "result."
 
-#: models/match/correzione_gara_conclusa.py:392
+#: models/match/correzione_gara_conclusa.py:284
 #, python-format
 msgid ""
 "%(chi)s ha registrato lo spareggio di %(gara)s: ora sei %(adesso)s°, eri "
@@ -4550,7 +4433,7 @@ msgstr ""
 "%(chi)s recorded the tiebreak of %(gara)s: you are now in place "
 "%(adesso)s, you were in place %(era)s."
 
-#: models/match/correzione_gara_conclusa.py:398
+#: models/match/correzione_gara_conclusa.py:290
 #, python-format
 msgid ""
 "%(chi)s ha corretto un risultato di %(gara)s: ora sei %(adesso)s°, eri "
@@ -4559,20 +4442,20 @@ msgstr ""
 "%(chi)s corrected a result in %(gara)s: you are now in place %(adesso)s, "
 "you were in place %(era)s."
 
-#: models/match/correzione_gara_conclusa.py:404
+#: models/match/correzione_gara_conclusa.py:296
 #, python-format
 msgid "%(chi)s ha corretto un risultato di %(gara)s: ora sei %(adesso)s°."
 msgstr "%(chi)s corrected a result in %(gara)s: you are now in place %(adesso)s."
 
-#: models/match/correzione_gara_conclusa.py:410
+#: models/match/correzione_gara_conclusa.py:302
 msgid "La classifica finale è cambiata"
 msgstr "The final standings have changed"
 
-#: models/match/correzione_gara_conclusa.py:414
+#: models/match/correzione_gara_conclusa.py:306
 msgid "Guarda che cosa è cambiato"
 msgstr "See what changed"
 
-#: models/match/correzione_gara_conclusa.py:534
+#: models/match/correzione_gara_conclusa.py:423
 msgid ""
 "La classifica di questa gara è stata calcolata con regole più vecchie: "
 "una parte delle differenze non dipende dalla correzione."
@@ -4580,7 +4463,7 @@ msgstr ""
 "The standings of this competition were calculated with older rules: some "
 "of the differences do not come from the correction."
 
-#: models/match/correzione_gara_conclusa.py:545
+#: models/match/correzione_gara_conclusa.py:434
 msgid ""
 "Lo spareggio già registrato non decide più: resta un pari merito, finché "
 "non registri lo spareggio nuovo."
@@ -4588,13 +4471,13 @@ msgstr ""
 "The tiebreak already recorded no longer decides: players stay tied until "
 "you record the new tiebreak."
 
-#: models/match/correzione_gara_conclusa.py:551
+#: models/match/correzione_gara_conclusa.py:440
 msgid "Resta un pari merito sul podio: puoi registrare lo spareggio dopo."
 msgstr ""
 "There is still a tie on the podium: you can record the tiebreak "
 "afterwards."
 
-#: models/match/correzione_gara_conclusa.py:578
+#: models/match/correzione_gara_conclusa.py:467
 msgid ""
 "Gli inviti ai playoff restano quelli mandati. Nella pagina del campionato"
 " trovi la proposta per aggiornarli."
@@ -4602,16 +4485,16 @@ msgstr ""
 "The playoff invitations already sent stay as they are. On the "
 "championship page you find the proposal to update them."
 
-#: models/match/correzione_gara_conclusa.py:600
+#: models/match/correzione_gara_conclusa.py:489
 #, python-format
 msgid "%(gara)s è già partita: i suoi abbinamenti restano quelli."
 msgstr "%(gara)s has already started: its pairings stay as they are."
 
-#: models/match/correzione_gara_conclusa.py:631
+#: models/match/correzione_gara_conclusa.py:520
 msgid "La gara non è conclusa"
 msgstr "The competition is not over"
 
-#: models/match/correzione_gara_conclusa.py:653
+#: models/match/correzione_gara_conclusa.py:542
 msgid "Questi punteggi non sciolgono il pari merito"
 msgstr "These scores do not break the tie"
 
@@ -5056,19 +4939,14 @@ msgid "allenamenti"
 msgstr "training"
 
 #: models/notification/templates.py:154
-#: templates/components/_gamification_labels.html:36
-#: templates/gamification/admin/quest_form.html:34
 msgid "Settimanale"
 msgstr "Weekly"
 
 #: models/notification/templates.py:155
-#: templates/components/_gamification_labels.html:37
-#: templates/gamification/admin/quest_form.html:37
 msgid "Mensile"
 msgstr "Monthly"
 
 #: models/notification/templates.py:156
-#: templates/gamification/admin/quest_form.html:40
 msgid "Evento Speciale"
 msgstr "Special Event"
 
@@ -5138,7 +5016,6 @@ msgid "%(n)s volte a settimana, per %(s)s settimane"
 msgstr "%(n)s times a week, for %(s)s weeks"
 
 #: models/obiettivo/progress.py:221
-#: templates/gamification/admin/streak_config.html:187
 msgid "settimane"
 msgstr "weeks"
 
@@ -5857,8 +5734,6 @@ msgstr ""
 #: templates/components/_user_info_card.html:88
 #: templates/components/_user_info_card.html:90 templates/exam/compose.html:63
 #: templates/exam/manage.html:68
-#: templates/gamification/admin/achievement_form.html:26
-#: templates/gamification/admin/quests.html:22
 #: templates/individual_match/quick_match.html:223
 #: templates/individual_match/scored_match.html:47
 #: templates/individual_match/scored_match.html:60 templates/onboarding.html:92
@@ -5895,7 +5770,6 @@ msgstr "Venue"
 #: templates/components/_match_info.html:50
 #: templates/components/_nearby_gare.html:130
 #: templates/components/_new_gara_modal.html:138
-#: templates/gamification/admin/xp_management.html:89
 #: templates/individual_match/discover_players.html:38
 #: templates/public/garas_list.html:11 templates/public/garas_list.html:39
 msgid "Data"
@@ -5927,12 +5801,6 @@ msgstr "Tables"
 #: templates/components/_gara_edit_form.html:460
 #: templates/components/_match_video.html:57 templates/exam/compose.html:68
 #: templates/exam/manage.html:72
-#: templates/gamification/admin/achievement_form.html:34
-#: templates/gamification/admin/level_config.html:101
-#: templates/gamification/admin/level_config.html:163
-#: templates/gamification/admin/level_config.html:214
-#: templates/gamification/admin/quest_form.html:24
-#: templates/gamification/admin/xp_config.html:33
 #: templates/individual_match/quick_match.html:257
 msgid "Descrizione"
 msgstr "Description"
@@ -6436,8 +6304,6 @@ msgstr "Weight of the final"
 #: templates/admin/venue_form.html:244 templates/admin/venue_form.html:311
 #: templates/admin/venues_list.html:83 templates/admin/venues_list.html:129
 #: templates/components/_unified_cards.html:116
-#: templates/gamification/admin/quests.html:44
-#: templates/gamification/admin/quests.html:67
 msgid "Attiva"
 msgstr "Active"
 
@@ -6497,7 +6363,7 @@ msgstr "Round %(n)s"
 #: templates/components/_gara_lista_attesa.html:17
 #: templates/components/_tessera_gara.html:125
 #: templates/components/_tessera_playoff.html:47
-#: templates/components/_unified_cards.html:141 utils/jinja.py:481
+#: templates/components/_unified_cards.html:141 utils/jinja.py:480
 msgid "Lista d'attesa"
 msgstr "Waitlist"
 
@@ -6637,12 +6503,12 @@ msgstr "no limit"
 msgid "%(n)s minuti"
 msgstr "%(n)s minutes"
 
-#: models/storia/etichette.py:346 templates/base.html:582
+#: models/storia/etichette.py:346 templates/base.html:543
 msgid "sì"
 msgstr "yes"
 
 #: models/storia/etichette.py:346 models/training_sheet/summary_view.py:48
-#: templates/base.html:582 templates/exam/session.html:42
+#: templates/base.html:543 templates/exam/session.html:42
 msgid "no"
 msgstr "no"
 
@@ -6815,7 +6681,7 @@ msgid "Apri la scheda"
 msgstr "Open the sheet"
 
 #: models/training_sheet/measure.py:129 routes/feedback.py:145
-#: templates/base.html:450 templates/components/_sequence_editor.html:141
+#: templates/base.html:411 templates/components/_sequence_editor.html:141
 #: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:123
 #: templates/sheet/compose.html:260
 msgid "Fatto"
@@ -6849,7 +6715,6 @@ msgid "Somma"
 msgstr "Sum"
 
 #: models/training_sheet/measure.py:178
-#: templates/gamification/admin/streaks.html:29
 #: templates/player/challenge_detail.html:45
 msgid "Media"
 msgstr "Average"
@@ -6942,12 +6807,12 @@ msgid "soglia %(n)s su %(tot)s"
 msgstr "threshold %(n)s of %(tot)s"
 
 #: models/training_sheet/services.py:79
-#: models/training_sheet/session_service.py:127
+#: models/training_sheet/session_service.py:123
 msgid "Scheda non trovata"
 msgstr "Sheet not found"
 
 #: models/training_sheet/services.py:119
-#: models/training_sheet/session_service.py:129
+#: models/training_sheet/session_service.py:125
 msgid "Questa scheda non è tua"
 msgstr "This sheet is not yours"
 
@@ -6972,7 +6837,7 @@ msgid "Le settimane vanno da 1 a %(n)s."
 msgstr "Weeks go from 1 to %(n)s."
 
 #: models/training_sheet/services.py:244
-#: models/training_sheet/session_service.py:559
+#: models/training_sheet/session_service.py:523
 msgid "Questa voce non è di questa scheda"
 msgstr "This item does not belong to this sheet"
 
@@ -7043,115 +6908,115 @@ msgstr "A threshold needs at least one \"made\" item: the others do not add up."
 msgid "La soglia non può superare il totale della scheda, che è %(n)s."
 msgstr "The threshold cannot be higher than the sheet total, which is %(n)s."
 
-#: models/training_sheet/session_service.py:96
+#: models/training_sheet/session_service.py:92
 msgid "Seduta non trovata"
 msgstr "Session not found"
 
-#: models/training_sheet/session_service.py:137
+#: models/training_sheet/session_service.py:133
 msgid "Questo giorno non è nella scheda"
 msgstr "This day is not in the sheet"
 
-#: models/training_sheet/session_service.py:178
+#: models/training_sheet/session_service.py:174
 msgid "Questa voce si segna una prova alla volta, non col totale"
 msgstr "This item is recorded one attempt at a time, not with a total"
 
-#: models/training_sheet/session_service.py:185
+#: models/training_sheet/session_service.py:181
 msgid "Serve dire se l'hai fatto"
 msgstr "Say whether you did it"
 
-#: models/training_sheet/session_service.py:223
+#: models/training_sheet/session_service.py:219
 msgid "Questa voce si segna con un numero, non tiro per tiro"
 msgstr "This item is recorded with a number, not shot by shot"
 
-#: models/training_sheet/session_service.py:231
+#: models/training_sheet/session_service.py:227
 msgid "Hai già segnato tutti i tiri di questa voce"
 msgstr "You have already recorded every shot of this item"
 
-#: models/training_sheet/session_service.py:261
+#: models/training_sheet/session_service.py:257
 msgid "Non c'è nessun tiro da togliere"
 msgstr "There is no shot to undo"
 
-#: models/training_sheet/session_service.py:322
+#: models/training_sheet/session_service.py:318
 msgid "Questo esercizio si registra colpo per colpo: aprilo dalla seduta"
 msgstr "This exercise is recorded shot by shot: open it from the session"
 
-#: models/training_sheet/session_service.py:351
+#: models/training_sheet/session_service.py:347
 msgid "Non c'è nessuna prova da togliere"
 msgstr "There is no attempt to remove"
 
-#: models/training_sheet/session_service.py:388
+#: models/training_sheet/session_service.py:384
 msgid "Questa prova è di un altro esercizio"
 msgstr "This attempt belongs to another exercise"
 
-#: models/training_sheet/session_service.py:392
+#: models/training_sheet/session_service.py:388
 msgid "Questa prova è già di un'altra casella"
 msgstr "This attempt already belongs to another box"
 
-#: models/training_sheet/session_service.py:414
+#: models/training_sheet/session_service.py:410
 msgid "Questa casella non è ancora stata segnata"
 msgstr "This box has not been filled in yet"
 
-#: models/training_sheet/session_service.py:431
+#: models/training_sheet/session_service.py:427
 msgid "Questa seduta è già chiusa"
 msgstr "This session is already closed"
 
-#: models/training_sheet/session_service.py:498
+#: models/training_sheet/session_service.py:462
 msgid "Questa seduta ha già qualcosa segnato: chiudila, non buttarla"
 msgstr "This session already has something recorded: close it, do not discard it"
 
-#: models/training_sheet/session_service.py:548
+#: models/training_sheet/session_service.py:512
 msgid "Questa seduta non è tua"
 msgstr "This session is not yours"
 
-#: models/training_sheet/session_service.py:555
+#: models/training_sheet/session_service.py:519
 msgid "Questa seduta è chiusa"
 msgstr "This session is closed"
 
-#: models/training_sheet/session_service.py:561
+#: models/training_sheet/session_service.py:525
 msgid "Questa voce non fa più parte della scheda"
 msgstr "This item is no longer part of the sheet"
 
-#: models/training_sheet/session_service.py:574
+#: models/training_sheet/session_service.py:538
 msgid "Serve dire da che parte"
 msgstr "Say which side"
 
-#: models/training_sheet/session_service.py:577
+#: models/training_sheet/session_service.py:541
 msgid "Questa voce si segna in una casella sola"
 msgstr "This item is recorded in a single box"
 
-#: models/training_sheet/session_service.py:616
+#: models/training_sheet/session_service.py:580
 msgid "Questa voce non si segna a punteggio"
 msgstr "This item is not recorded with a score"
 
-#: models/training_sheet/session_service.py:622
+#: models/training_sheet/session_service.py:586
 msgid "Hai già fatto tutte le prove di questa voce"
 msgstr "You have already made every attempt of this item"
 
-#: models/training_sheet/session_service.py:627
+#: models/training_sheet/session_service.py:591
 msgid "Serve il punteggio"
 msgstr "The score is required"
 
-#: models/training_sheet/session_service.py:629
-#: models/training_sheet/session_service.py:697
+#: models/training_sheet/session_service.py:593
+#: models/training_sheet/session_service.py:659
 msgid "Il numero non può essere negativo"
 msgstr "The number cannot be negative"
 
-#: models/training_sheet/session_service.py:632
-#: models/training_sheet/session_service.py:714
+#: models/training_sheet/session_service.py:596
+#: models/training_sheet/session_service.py:676
 #, python-format
 msgid "Questo esercizio arriva a %(n)s."
 msgstr "This drill goes up to %(n)s."
 
-#: models/training_sheet/session_service.py:695
+#: models/training_sheet/session_service.py:657
 msgid "Serve il numero"
 msgstr "The number is required"
 
-#: models/training_sheet/session_service.py:703
+#: models/training_sheet/session_service.py:665
 #, python-format
 msgid "Al massimo %(n)s su questa voce."
 msgstr "At most %(n)s on this item."
 
-#: models/training_sheet/session_service.py:707
+#: models/training_sheet/session_service.py:669
 msgid "Una seduta non dura più di un giorno"
 msgstr "A session does not last longer than a day"
 
@@ -7249,7 +7114,7 @@ msgstr "Recover your password"
 msgid "Se non eri tu, ignora questa email."
 msgstr "If it wasn't you, ignore this email."
 
-#: models/user/attivazione.py:282 routes/auth.py:412
+#: models/user/attivazione.py:282 routes/auth.py:381
 msgid "Link di attivazione non valido o scaduto."
 msgstr "Invalid or expired activation link."
 
@@ -7462,61 +7327,61 @@ msgstr "Revoke the “%(ruolo)s” role?"
 msgid "%(ruolo)s:"
 msgstr "%(ruolo)s:"
 
-#: models/user/role_grant_service.py:559 templates/admin/users_list.html:238
+#: models/user/role_grant_service.py:558 templates/admin/users_list.html:238
 msgid "Esaminatore"
 msgstr "Examiner"
 
-#: models/user/role_grant_service.py:560
+#: models/user/role_grant_service.py:559
 msgid "Istruttore"
 msgstr "Instructor"
 
-#: models/user/role_grant_service.py:561
+#: models/user/role_grant_service.py:560
 msgid "Beta tester"
 msgstr "Beta tester"
 
-#: models/user/role_grant_service.py:592
+#: models/user/role_grant_service.py:591
 msgid "Richiesta di ruolo"
 msgstr "Role request"
 
-#: models/user/role_grant_service.py:594
+#: models/user/role_grant_service.py:593
 #, python-format
 msgid "%(user)s chiede il ruolo di %(role)s."
 msgstr "%(user)s is requesting the %(role)s role."
 
-#: models/user/role_grant_service.py:602
+#: models/user/role_grant_service.py:601
 msgid "Vedi le richieste"
 msgstr "View the requests"
 
-#: models/user/role_grant_service.py:617
+#: models/user/role_grant_service.py:616
 #, python-format
 msgid "%(actor)s ha approvato la tua richiesta: ora sei %(role)s."
 msgstr "%(actor)s approved your request: you are now %(role)s."
 
-#: models/user/role_grant_service.py:623
+#: models/user/role_grant_service.py:622
 #, python-format
 msgid "La tua richiesta per il ruolo di %(role)s non è stata accolta."
 msgstr "Your request for the %(role)s role was not granted."
 
-#: models/user/role_grant_service.py:630
+#: models/user/role_grant_service.py:629
 msgid "Richiesta di ruolo processata"
 msgstr "Role request processed"
 
-#: models/user/role_grant_service.py:645
+#: models/user/role_grant_service.py:644
 msgid "Richiesta di ruolo chiusa"
 msgstr "Role request closed"
 
-#: models/user/role_grant_service.py:647
+#: models/user/role_grant_service.py:646
 #, python-format
 msgid ""
 "La richiesta per il ruolo di %(role)s è stata presa in carico da un altro"
 " titolare."
 msgstr "The request for the %(role)s role has been taken over by another holder."
 
-#: models/user/role_grant_service.py:664
+#: models/user/role_grant_service.py:663
 msgid "Nuovo ruolo"
 msgstr "New role"
 
-#: models/user/role_grant_service.py:666
+#: models/user/role_grant_service.py:665
 #, python-format
 msgid "Hai ottenuto il ruolo di %(role)s."
 msgstr "You have been granted the %(role)s role."
@@ -7573,15 +7438,11 @@ msgstr "requested"
 msgid "puoi chiederlo"
 msgstr "you can ask for it"
 
-#: routes/auth.py:159
+#: routes/auth.py:149
 msgid "Che piacere rivederti!"
 msgstr "Nice to see you again!"
 
-#: routes/auth.py:160 templates/base.html:712
-msgid "Tutto pronto per giocare?"
-msgstr "Ready to play?"
-
-#: routes/auth.py:186
+#: routes/auth.py:166
 msgid ""
 "Il tuo account non è ancora verificato. Senza email confermata non potrai"
 " recuperare la password se la dimentichi."
@@ -7589,51 +7450,43 @@ msgstr ""
 "Your account is not yet verified. Without a confirmed email you will not "
 "be able to recover your password if you forget it."
 
-#: routes/auth.py:194
+#: routes/auth.py:174
 msgid "Vai al profilo per verificare l'email"
 msgstr "Go to your profile to verify your email"
 
-#: routes/auth.py:215
+#: routes/auth.py:195
 msgid "Username o password errati."
 msgstr "Wrong username or password."
 
-#: routes/auth.py:268
+#: routes/auth.py:248
 msgid "Registrazione completata! Controlla la tua email per verificare l'account."
 msgstr "Registration complete! Check your email to verify the account."
 
-#: routes/auth.py:279 templates/onboarding.html:13
-msgid "Ti diamo il benvenuto!"
-msgstr "Welcome aboard!"
-
-#: routes/auth.py:280
-msgid "Registrazione completata con successo."
-msgstr "Registration completed successfully."
-
-#: routes/auth.py:330
+#: routes/auth.py:299
 msgid "Inserisci l'indirizzo email del tuo account."
 msgstr "Enter the email address of your account."
 
-#: routes/auth.py:336
+#: routes/auth.py:305
 msgid "Se l'email esiste, riceverai un link per resettare la password."
 msgstr "If that email exists, you'll receive a link to reset your password."
 
-#: routes/auth.py:346
+#: routes/auth.py:315
 msgid "Non siamo riusciti a inviare l'email. Riprova fra qualche minuto."
 msgstr "We couldn't send the email. Please try again in a few minutes."
 
-#: routes/auth.py:366 routes/auth.py:388
+#: routes/auth.py:335 routes/auth.py:357
 msgid "Token non valido o scaduto."
 msgstr "Invalid or expired link."
 
-#: routes/auth.py:374 routes/auth.py:420
+#: routes/auth.py:343 routes/auth.py:389
 msgid "Le password non coincidono."
 msgstr "Passwords do not match."
 
-#: routes/auth.py:381
+#: routes/auth.py:350
 msgid "Password aggiornata con successo! Ora puoi effettuare il login."
 msgstr "Password updated successfully! You can now log in."
 
-#: routes/auth.py:433
+#: routes/auth.py:402
 msgid ""
 "Account attivato! Accedi con il nome utente e la password che hai scelto:"
 " le tue partite ti aspettano."
@@ -7726,56 +7579,56 @@ msgstr "Drawing updated."
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:978 routes/challenge.py:1378
+#: routes/challenge.py:978 routes/challenge.py:1375
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1009
+#: routes/challenge.py:1006
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1031 routes/challenge.py:1310
+#: routes/challenge.py:1028 routes/challenge.py:1307
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1183
+#: routes/challenge.py:1180
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1343
+#: routes/challenge.py:1340
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1435 routes/sheet/run.py:274
+#: routes/challenge.py:1432 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1640
+#: routes/challenge.py:1637
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1684 templates/challenge/catalog.html:140
+#: routes/challenge.py:1681 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1721
+#: routes/challenge.py:1718
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1784
+#: routes/challenge.py:1781
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1830
+#: routes/challenge.py:1827
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1866
+#: routes/challenge.py:1863
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1876
+#: routes/challenge.py:1873
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -7920,8 +7773,7 @@ msgstr "Reference"
 #: templates/components/_history_filters.html:93
 #: templates/components/_history_filters.html:125
 #: templates/components/_history_filters.html:156
-#: templates/exam/catalog.html:64 templates/gamification/dashboard.html:88
-#: templates/individual_match/dashboard.html:294
+#: templates/exam/catalog.html:64 templates/individual_match/dashboard.html:294
 #: templates/individual_match/matches.html:71
 #: templates/istruttore/allievi.html:101
 #: templates/public/campionatos_list.html:26
@@ -8926,8 +8778,8 @@ msgstr "The match is closed: to change it, reset it from the scoreboard."
 msgid "Turni"
 msgstr "Rounds"
 
-#: routes/admin/competition/preparazione.py:31 templates/base.html:224
-#: templates/base.html:544 templates/challenge/today.html:14
+#: routes/admin/competition/preparazione.py:31 templates/base.html:217
+#: templates/base.html:505 templates/challenge/today.html:14
 #: templates/challenge/today.html:15 templates/components/_gara_info.html:80
 #: templates/components/_history_campionati_tab.html:95
 #: templates/components/_history_campionati_tab.html:96
@@ -9410,228 +9262,6 @@ msgstr "Appointment set."
 msgid "Richiesta ritirata."
 msgstr "Request withdrawn."
 
-#: routes/gamification/admin.py:83
-#: templates/gamification/admin/dashboard.html:2
-#: templates/gamification/admin/dashboard.html:8
-msgid "Admin Gamification"
-msgstr "Gamification Admin"
-
-#: routes/gamification/admin.py:105 templates/gamification/admin/quests.html:2
-#: templates/gamification/admin/quests.html:8
-msgid "Gestione Quest"
-msgstr "Quest Management"
-
-#: routes/gamification/admin.py:125
-msgid "Il nome della quest è obbligatorio"
-msgstr "Quest name is required"
-
-#: routes/gamification/admin.py:136 routes/gamification/admin.py:284
-#: routes/gamification/admin.py:403 routes/gamification/admin.py:488
-msgid "Dati del form non validi"
-msgstr "Invalid form data"
-
-#: routes/gamification/admin.py:157
-msgid "Date del form non valide"
-msgstr "Invalid form dates"
-
-#: routes/gamification/admin.py:175
-msgid "Quest creata con successo"
-msgstr "Quest created successfully"
-
-#: routes/gamification/admin.py:182
-#: templates/gamification/admin/quest_form.html:10
-msgid "Crea Nuova Quest"
-msgstr "Create New Quest"
-
-#: routes/gamification/admin.py:193
-msgid "Quest attivata"
-msgstr "Quest activated"
-
-#: routes/gamification/admin.py:204
-msgid "Quest scaduta"
-msgstr "Quest expired"
-
-#: routes/gamification/admin.py:215
-msgid "Quest eliminata"
-msgstr "Quest deleted"
-
-#: routes/gamification/admin.py:262
-#: templates/gamification/admin/achievements.html:3
-#: templates/gamification/admin/achievements.html:9
-msgid "Gestione Achievement"
-msgstr "Achievement Management"
-
-#: routes/gamification/admin.py:302
-msgid "Achievement creato con successo"
-msgstr "Achievement created successfully"
-
-#: routes/gamification/admin.py:312
-#: templates/gamification/admin/achievement_form.html:11
-msgid "Crea Nuovo Achievement"
-msgstr "Create New Achievement"
-
-#: routes/gamification/admin.py:334
-msgid "Vittorie partita"
-msgstr "Match wins"
-
-#: routes/gamification/admin.py:335
-msgid "Partecipazioni a gara"
-msgstr "Competition entries"
-
-#: routes/gamification/admin.py:336
-msgid "Vittorie di gara"
-msgstr "Competition wins"
-
-#: routes/gamification/admin.py:337
-msgid "Podi di gara"
-msgstr "Competition podiums"
-
-#: routes/gamification/admin.py:338
-msgid "Avversari diversi affrontati"
-msgstr "Distinct opponents faced"
-
-#: routes/gamification/admin.py:339
-msgid "Proposte di partita create"
-msgstr "Match proposals created"
-
-#: routes/gamification/admin.py:340
-msgid "Proposte di partita accettate"
-msgstr "Match proposals accepted"
-
-#: routes/gamification/admin.py:341
-msgid "Serie di vittorie consecutive"
-msgstr "Consecutive win streak"
-
-#: routes/gamification/admin.py:342
-msgid "Formule di gara provate"
-msgstr "Competition formats tried"
-
-#: routes/gamification/admin.py:344
-msgid "Esercizi eseguiti alla perfezione"
-msgstr "Perfect drills"
-
-#: routes/gamification/admin.py:357
-msgid "Stato achievement aggiornato"
-msgstr "Achievement status updated"
-
-#: routes/gamification/admin.py:389
-msgid "Gestione XP"
-msgstr "XP Management"
-
-#: routes/gamification/admin.py:408 routes/gamification/admin.py:492
-msgid "Seleziona un utente valido"
-msgstr "Select a valid user"
-
-#: routes/gamification/admin.py:412
-msgid "L'importo XP deve essere positivo"
-msgstr "XP amount must be positive"
-
-#: routes/gamification/admin.py:424
-#, python-format
-msgid "Concessi %(n)s XP all'utente."
-msgstr "Granted %(n)s XP to the user."
-
-#: routes/gamification/admin.py:435
-msgid "Livello utente resettato a 1"
-msgstr "User level reset to 1"
-
-#: routes/gamification/admin.py:475 templates/gamification/admin/streaks.html:2
-#: templates/gamification/admin/streaks.html:8
-msgid "Gestione Streak"
-msgstr "Streak Management"
-
-#: routes/gamification/admin.py:502
-#, python-format
-msgid "Concessi %(n)s freeze all'utente."
-msgstr "Granted %(n)s freezes to the user."
-
-#: routes/gamification/config.py:55
-#: templates/gamification/admin/config_dashboard.html:2
-#: templates/gamification/admin/config_dashboard.html:8
-#: templates/gamification/admin/dashboard.html:73
-msgid "Configurazione Gamification"
-msgstr "Gamification Configuration"
-
-#: routes/gamification/config.py:75
-msgid "Configurazione XP"
-msgstr "XP Configuration"
-
-#: routes/gamification/config.py:87
-msgid "Valore XP non valido"
-msgstr "Invalid XP value"
-
-#: routes/gamification/config.py:96
-#, python-format
-msgid "XP rate '%(key)s' aggiornato a %(value)s"
-msgstr "XP rate '%(key)s' updated to %(value)s"
-
-#: routes/gamification/config.py:122
-#: templates/gamification/admin/level_config.html:2
-#: templates/gamification/admin/level_config.html:8
-msgid "Configurazione Livelli"
-msgstr "Level Configuration"
-
-#: routes/gamification/config.py:134 routes/gamification/config.py:248
-#: routes/gamification/config.py:269 routes/gamification/config.py:296
-msgid "Valore non valido"
-msgstr "Invalid value"
-
-#: routes/gamification/config.py:138
-msgid "Il valore deve essere almeno 1"
-msgstr "Value must be at least 1"
-
-#: routes/gamification/config.py:147
-#, python-format
-msgid "Parametro '%(key)s' aggiornato a %(value)s"
-msgstr "Parameter '%(key)s' updated to %(value)s"
-
-#: routes/gamification/config.py:159
-msgid "Valore livello non valido"
-msgstr "Invalid level value"
-
-#: routes/gamification/config.py:176
-#, python-format
-msgid "Level unlock per livello %(level)s aggiunto"
-msgstr "Level unlock for level %(level)s added"
-
-#: routes/gamification/config.py:236
-#: templates/gamification/admin/streak_config.html:2
-#: templates/gamification/admin/streak_config.html:8
-msgid "Configurazione Streak"
-msgstr "Streak Configuration"
-
-#: routes/gamification/config.py:282
-#, python-format
-msgid "Milestone %(weeks)s settimane aggiunto"
-msgstr "%(weeks)s-week milestone added"
-
-#: routes/gamification/dashboard.py:65 routes/gamification/dashboard.py:150
-#: routes/gamification/dashboard.py:245 routes/gamification/dashboard.py:285
-msgid "Gli amministratori non partecipano alla gamification."
-msgstr "Administrators do not participate in gamification."
-
-#: routes/gamification/dashboard.py:96
-msgid "Dashboard Gamification"
-msgstr "Gamification Dashboard"
-
-#: routes/gamification/dashboard.py:176
-msgid "I Tuoi Achievement"
-msgstr "Your Achievements"
-
-#: routes/gamification/dashboard.py:223
-#: templates/components/_player_campionato_classifications.html:6
-#: templates/player/privacy_settings.html:62
-msgid "Classifiche"
-msgstr "Leaderboards"
-
-#: routes/gamification/dashboard.py:263
-msgid "Quest Settimanali/Mensili"
-msgstr "Weekly/Monthly Quests"
-
-#: routes/gamification/dashboard.py:300
-msgid "Le Tue Streak"
-msgstr "Your Streaks"
-
 #: routes/individual_match/availability.py:89
 msgid "Devi selezionare una sala"
 msgstr "You must select a venue"
@@ -9937,47 +9567,47 @@ msgstr "Withdrawal from %(gara)s completed!"
 msgid "Errore durante la disiscrizione."
 msgstr "Error during withdrawal."
 
-#: routes/player/competitions.py:185
+#: routes/player/competitions.py:182
 msgid "Questa prova non è tua."
 msgstr "This attempt is not yours."
 
-#: routes/player/competitions.py:190
+#: routes/player/competitions.py:187
 msgid "Prova cancellata."
 msgstr "Attempt deleted."
 
-#: routes/player/competitions.py:192
+#: routes/player/competitions.py:189
 msgid "Non è stato possibile cancellare la prova."
 msgstr "The attempt could not be deleted."
 
-#: routes/player/competitions.py:338
+#: routes/player/competitions.py:335
 msgid "Grazie: la tua iscrizione è confermata."
 msgstr "Thanks: your entry is confirmed."
 
-#: routes/player/exports.py:565
+#: routes/player/exports.py:499
 msgid "Export GDPR Pronto"
 msgstr "GDPR Export Ready"
 
-#: routes/player/exports.py:567
+#: routes/player/exports.py:501
 msgid "Il tuo archivio dati è pronto per il download. Il link scadrà tra 24 ore."
 msgstr "Your data archive is ready for download. The link will expire in 24 hours."
 
-#: routes/player/exports.py:569
+#: routes/player/exports.py:503
 msgid "Scarica"
 msgstr "Download"
 
-#: routes/player/exports.py:570
+#: routes/player/exports.py:504
 msgid "Errore Export GDPR"
 msgstr "GDPR Export Error"
 
-#: routes/player/exports.py:589
+#: routes/player/exports.py:523
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
 msgstr "Export started. You'll get a notification when it's ready to download."
 
-#: routes/player/exports.py:614
+#: routes/player/exports.py:548
 msgid "Il file di export non esiste o è scaduto."
 msgstr "The export file does not exist or has expired."
 
-#: routes/player/exports.py:621
+#: routes/player/exports.py:555
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr "The export file has expired. Request a new export."
 
@@ -10087,11 +9717,11 @@ msgstr "Championship visible"
 msgid "Campionato non era nascosto"
 msgstr "Championship was not hidden"
 
-#: routes/player/profile.py:315
+#: routes/player/profile.py:317
 msgid "Salvato."
 msgstr "Saved."
 
-#: routes/player/profile.py:486
+#: routes/player/profile.py:489
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
@@ -10099,40 +9729,40 @@ msgstr ""
 "Information updated. A new verification email has been sent to the new "
 "address."
 
-#: routes/player/profile.py:492
+#: routes/player/profile.py:495
 msgid "Informazioni aggiornate correttamente."
 msgstr "Information updated successfully."
 
-#: routes/player/profile.py:497
+#: routes/player/profile.py:500
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr "An error occurred during the update."
 
-#: routes/player/profile.py:522
+#: routes/player/profile.py:525
 msgid "La tua email è già verificata."
 msgstr "Your email is already verified."
 
-#: routes/player/profile.py:531
+#: routes/player/profile.py:534
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr "Verification email sent. Check your inbox."
 
-#: routes/player/profile.py:535
+#: routes/player/profile.py:538
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr "Could not send the email. Please try again later."
 
-#: routes/player/profile.py:537
+#: routes/player/profile.py:540
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr "Error while sending: %(detail)s"
 
-#: routes/player/profile.py:552
+#: routes/player/profile.py:555
 msgid "La nuova password e la conferma non coincidono."
 msgstr "The new password and its confirmation do not match."
 
-#: routes/player/profile.py:565
+#: routes/player/profile.py:568
 msgid "Password aggiornata correttamente."
 msgstr "Password updated successfully."
 
-#: routes/player/profile.py:567
+#: routes/player/profile.py:570
 msgid "Password attuale errata o nuova password non valida."
 msgstr "Current password is wrong, or the new password is not valid."
 
@@ -10184,54 +9814,54 @@ msgstr ""
 "American pool tournaments and championships: registration, brackets, "
 "standings."
 
-#: templates/base.html:191
+#: templates/base.html:184
 msgid "Tornei Biliardo"
 msgstr "Billiard Championships"
 
-#: templates/base.html:197
+#: templates/base.html:190
 msgid "vista pubblica"
 msgstr "public view"
 
-#: templates/base.html:198
+#: templates/base.html:191
 msgid "amministrazione"
 msgstr "administration"
 
-#: templates/base.html:199
+#: templates/base.html:192
 msgid "direzione gara"
 msgstr "tournament direction"
 
-#: templates/base.html:200 templates/base.html:333
+#: templates/base.html:193 templates/base.html:323
 msgid "giocatore"
 msgstr "player"
 
-#: templates/base.html:205 templates/base.html:206
+#: templates/base.html:198 templates/base.html:199
 msgid "Nascondi il menu laterale"
 msgstr "Hide the sidebar"
 
-#: templates/base.html:213
+#: templates/base.html:206
 msgid "Generale"
 msgstr "General"
 
-#: templates/base.html:215 templates/base.html:526
+#: templates/base.html:208 templates/base.html:487
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:219
+#: templates/base.html:212
 msgid "Sale Biliardo"
 msgstr "Billiard Halls"
 
-#: templates/base.html:229 templates/components/_training_rooms.html:26
+#: templates/base.html:222 templates/components/_training_rooms.html:26
 #: templates/sheet/index.html:15
 msgid "Schede"
 msgstr "Sheets"
 
-#: templates/base.html:234 templates/base.html:551
+#: templates/base.html:227 templates/base.html:512
 #: templates/components/_training_rooms.html:27 templates/exam/catalog.html:10
 #: templates/exam/catalog.html:12 templates/player/history.html:34
 msgid "Esami"
 msgstr "Exams"
 
-#: templates/base.html:239 templates/components/_history_filters.html:70
+#: templates/base.html:232 templates/components/_history_filters.html:70
 #: templates/components/_player_dashboard_content.html:21
 #: templates/individual_match/admin_overview.html:4
 #: templates/individual_match/admin_overview.html:10
@@ -10240,126 +9870,107 @@ msgstr "Exams"
 msgid "Sfide individuali"
 msgstr "Individual matches"
 
-#: templates/base.html:244 templates/base.html:493 templates/help/_ui.html:10
+#: templates/base.html:237 templates/base.html:454 templates/help/_ui.html:10
 #: templates/help/index.html:6
 msgid "Guida"
 msgstr "Guide"
 
-#: templates/base.html:249 templates/base.html:497
+#: templates/base.html:242 templates/base.html:458
 #: templates/feedback/index.html:4
 msgid "Segnalazioni"
 msgstr "Reports"
 
-#: templates/admin/users_list.html:100 templates/base.html:258
-#: templates/base.html:301 templates/riscatto/richieste.html:8
+#: templates/admin/users_list.html:100 templates/base.html:251
+#: templates/base.html:294 templates/riscatto/richieste.html:8
 msgid "Riscatti"
 msgstr "Claims"
 
-#: templates/admin/kpi.html:75 templates/base.html:267
+#: templates/admin/kpi.html:70 templates/base.html:260
 msgid "Persone"
 msgstr "People"
 
 #: templates/admin/accessi.html:37 templates/admin/users_list.html:12
-#: templates/base.html:270 templates/base.html:539
-#: templates/gamification/admin/dashboard.html:96
+#: templates/base.html:263 templates/base.html:500
 msgid "Utenti"
 msgstr "Users"
 
 #: templates/admin/accessi.html:33 templates/admin/accessi.html:111
-#: templates/admin/users_list.html:105 templates/base.html:275
+#: templates/admin/users_list.html:105 templates/base.html:268
 msgid "Accessi"
 msgstr "Sign-ins"
 
-#: templates/base.html:280
+#: templates/base.html:273
 msgid "Richieste Direttore"
 msgstr "Director requests"
 
-#: templates/admin/venue_manager_requests.html:4 templates/base.html:285
+#: templates/admin/venue_manager_requests.html:4 templates/base.html:278
 msgid "Richieste Gestore Sala"
 msgstr "Venue Manager Requests"
 
-#: templates/base.html:296
+#: templates/base.html:289
 msgid "Richieste Esaminatore"
 msgstr "Examiner requests"
 
-#: templates/base.html:307
-msgid "Gamification"
-msgstr "Gamification"
+#: templates/base.html:300
+msgid "Community"
+msgstr "Community"
 
 #: templates/base.html:309
-msgid "Traguardi e XP"
-msgstr "Achievements and XP"
-
-#: templates/base.html:319
 msgid "Debug"
 msgstr "Debug"
 
-#: templates/base.html:320 templates/base.html:623
+#: templates/base.html:310 templates/base.html:584
 msgid "Reset DB"
 msgstr "Reset DB"
 
-#: templates/base.html:331 templates/components/_storia_modifiche.html:17
+#: templates/base.html:321 templates/components/_storia_modifiche.html:17
 msgid "amministratore"
 msgstr "administrator"
 
-#: templates/base.html:332 templates/components/_storia_modifiche.html:17
+#: templates/base.html:322 templates/components/_storia_modifiche.html:17
 #: templates/direttore/preparazione/_direttori.html:39
 #: templates/direttore/preparazione/_direttori.html:87
 msgid "direttore"
 msgstr "director"
 
-#: templates/base.html:345 templates/base.html:432
+#: templates/base.html:332 templates/base.html:393
 msgid "Login"
 msgstr "Login"
 
-#: templates/base.html:346 templates/login.html:48 templates/register.html:38
+#: templates/base.html:333 templates/login.html:48 templates/register.html:38
 #: templates/vicino_a_te.html:37
 msgid "Registrati"
 msgstr "Register"
 
-#: templates/base.html:355 templates/base.html:356
+#: templates/base.html:342 templates/base.html:343
 msgid "Mostra il menu laterale"
 msgstr "Show the sidebar"
 
-#: templates/base.html:378 templates/components/_gara_header.html:46
+#: templates/base.html:365 templates/components/_gara_header.html:46
 #: templates/help/index.html:11
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:411 templates/challenge/catalog.html:72
-#: templates/challenge/form.html:108
-#: templates/gamification/admin/dashboard.html:95
-#: templates/gamification/admin/dashboard.html:138
-#: templates/gamification/admin/level_config.html:98
-#: templates/gamification/admin/level_config.html:148
-#: templates/gamification/admin/level_config.html:199
-#: templates/gamification/dashboard.html:27 templates/sheet/compose.html:120
-msgid "Livello"
-msgstr "Level"
-
-#: templates/base.html:419
-msgid "Lv"
-msgstr "Lv"
-
-#: templates/base.html:448
+#: templates/base.html:409
 msgid "Non è riuscito"
 msgstr "Did not pass"
 
-#: templates/base.html:452
+#: templates/base.html:413
 msgid "Attenzione"
 msgstr "Warning"
 
-#: templates/base.html:454
+#: templates/base.html:415
 msgid "Informazione"
 msgstr "Information"
 
-#: templates/base.html:464 templates/base.html:772
+#: templates/base.html:425 templates/base.html:696
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
 #: templates/components/_page_modal.html:17
-#: templates/components/_player_activity_feedback.html:211
+#: templates/components/_player_activity_feedback.html:204
+#: templates/components/_saluto_mascotte.html:12
 #: templates/components/_soft_delete_modal.html:7
 #: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:283
 #: templates/individual_match/create_proposal.html:18
@@ -10371,125 +9982,125 @@ msgstr "Information"
 msgid "Chiudi"
 msgstr "Close"
 
-#: templates/base.html:501 templates/privacy.html:3
+#: templates/base.html:462 templates/privacy.html:3
 msgid "Privacy e Cookie"
 msgstr "Privacy and Cookies"
 
-#: templates/base.html:507
+#: templates/base.html:468
 msgid "Segnala un contenuto"
 msgstr "Report content"
 
-#: templates/admin/venue_detail.html:81 templates/base.html:512
+#: templates/admin/venue_detail.html:81 templates/base.html:473
 msgid "Città:"
 msgstr "City:"
 
-#: templates/admin/kpi.html:31 templates/admin/kpi.html:64
-#: templates/admin/kpi.html:74 templates/admin/venue_manager_requests.html:14
-#: templates/base.html:530 templates/components/_vicino_a_te.html:150
+#: templates/admin/kpi.html:31 templates/admin/kpi.html:59
+#: templates/admin/kpi.html:69 templates/admin/venue_manager_requests.html:14
+#: templates/base.html:491 templates/components/_vicino_a_te.html:150
 #: templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr "Venues"
 
-#: templates/base.html:535
+#: templates/base.html:496
 msgid "Sfide"
 msgstr "Matches"
 
-#: templates/base.html:555 templates/components/_user_menu.html:8
+#: templates/base.html:516 templates/components/_user_menu.html:8
 #: templates/player/notifications.html:3 templates/player/notifications.html:8
 msgid "Notifiche"
 msgstr "Notifications"
 
-#: templates/base.html:565
+#: templates/base.html:526
 msgid "DEBUG MODE - Informazioni Sistema"
 msgstr "DEBUG MODE - System Information"
 
-#: templates/base.html:569
+#: templates/base.html:530
 msgid "Utente:"
 msgstr "User:"
 
-#: templates/base.html:576
+#: templates/base.html:537
 msgid "User ID:"
 msgstr "User ID:"
 
-#: templates/base.html:580
+#: templates/base.html:541
 msgid "Esami:"
 msgstr "Exams:"
 
-#: templates/base.html:582 templates/components/_history_exams_tab.html:66
+#: templates/base.html:543 templates/components/_history_exams_tab.html:66
 msgid "esaminatore"
 msgstr "examiner"
 
-#: templates/base.html:590
+#: templates/base.html:551
 msgid "Diventa esaminatore"
 msgstr "Become an examiner"
 
-#: templates/base.html:598
+#: templates/base.html:559
 msgid "Endpoint:"
 msgstr "Endpoint:"
 
-#: templates/base.html:602
+#: templates/base.html:563
 msgid "Method:"
 msgstr "Method:"
 
-#: templates/base.html:608 templates/base.html:622
+#: templates/base.html:569 templates/base.html:583
 msgid "Database:"
 msgstr "Database:"
 
-#: templates/base.html:616
+#: templates/base.html:577
 msgid "Not accessible"
 msgstr "Not accessible"
 
-#: templates/base.html:624
+#: templates/base.html:585
 msgid "Save Reset"
 msgstr "Save Reset"
 
-#: templates/base.html:627
+#: templates/base.html:588
 msgid "Quick Login:"
 msgstr "Quick Login:"
 
-#: templates/base.html:640
+#: templates/base.html:601
 msgid "Test Fixtures:"
 msgstr "Test Fixtures:"
 
-#: templates/base.html:642
+#: templates/base.html:603
 msgid "Player"
 msgstr "Player"
 
-#: templates/base.html:647
+#: templates/base.html:608
 msgid "Fill Gara"
 msgstr "Fill Competition"
 
-#: templates/base.html:651 templates/components/_gara_inscriptions.html:69
+#: templates/base.html:612 templates/components/_gara_inscriptions.html:69
 msgid "Iscrivi"
 msgstr "Enroll"
 
-#: templates/base.html:655
+#: templates/base.html:616
 msgid "Completare le partite in corso del turno attuale con risultati random?"
 msgstr "Complete the current round's in-progress matches with random results?"
 
-#: templates/base.html:656
+#: templates/base.html:617
 msgid "Completa turno"
 msgstr "Complete Round"
 
-#: templates/base.html:660
+#: templates/base.html:621
 msgid "Completa partita"
 msgstr "Complete Match"
 
-#: templates/base.html:664
+#: templates/base.html:625
 msgid "Completare l'intera gara con risultati random fino alla fine?"
 msgstr "Complete the whole competition with random results to the end?"
 
-#: templates/base.html:665
+#: templates/base.html:626
 msgid "Complete Gara"
 msgstr "Complete Competition"
 
-#: templates/base.html:677 templates/base.html:681 templates/base.html:687
+#: templates/base.html:638 templates/base.html:642 templates/base.html:648
 #: templates/challenge/_run_cloth.html:102
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr "Confirm"
 
-#: templates/base.html:682 templates/base.html:791
+#: templates/base.html:643 templates/base.html:715
 msgid "Close"
 msgstr "Close"
 
@@ -10503,8 +10114,8 @@ msgstr "Close"
 #: templates/admin/gara_edit.html:11 templates/admin/gara_edit_avviata.html:19
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
-#: templates/admin/venue_manager_requests.html:143 templates/base.html:686
-#: templates/base.html:804 templates/challenge/_training_board.html:92
+#: templates/admin/venue_manager_requests.html:143 templates/base.html:647
+#: templates/base.html:728 templates/challenge/_training_board.html:92
 #: templates/challenge/builder.html:32 templates/challenge/builder.html:436
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
@@ -10515,12 +10126,6 @@ msgstr "Close"
 #: templates/components/_soft_delete_modal.html:48
 #: templates/direttore/_modali_gioco.html:117
 #: templates/direttore/_scripts.html:65 templates/exam/compose.html:130
-#: templates/gamification/admin/achievement_form.html:124
-#: templates/gamification/admin/level_config.html:173
-#: templates/gamification/admin/level_config.html:220
-#: templates/gamification/admin/quest_form.html:90
-#: templates/gamification/admin/streak_config.html:151
-#: templates/gamification/admin/streak_config.html:273
 #: templates/individual_match/create_proposal.html:27
 #: templates/individual_match/edit_match.html:20
 #: templates/individual_match/quick_match.html:24
@@ -10534,126 +10139,73 @@ msgstr "Close"
 msgid "Annulla"
 msgstr "Cancel"
 
-#: templates/base.html:702
-msgid "XP OTTENUTI"
-msgstr "XP EARNED"
-
-#: templates/base.html:703
-msgid "LEVEL UP!"
-msgstr "LEVEL UP!"
-
-#: templates/base.html:704
-msgid "Nuovo livello raggiunto!"
-msgstr "New level reached!"
-
-#: templates/base.html:705
-msgid "NUOVO TRAGUARDO!"
-msgstr "NEW MILESTONE!"
-
-#: templates/base.html:706
-msgid "STREAK!"
-msgstr "STREAK!"
-
-#: templates/base.html:707
-msgid "Freeze attivo"
-msgstr "Freeze active"
-
-#: templates/base.html:708
-msgid "STREAK PERSA"
-msgstr "STREAK LOST"
-
-#: templates/base.html:709
-msgid "Non mollare, riprovare!"
-msgstr "Don't give up, try again!"
-
-#: templates/base.html:710
-msgid "QUEST COMPLETATA!"
-msgstr "QUEST COMPLETED!"
-
-#: templates/base.html:711
-msgid "TI DIAMO IL BENTORNATO!"
-msgstr "WELCOME BACK!"
-
-#: templates/base.html:713
-msgid "Ciao!"
-msgstr "Hello!"
-
-#: templates/base.html:714
-#, python-format
-msgid "Ciao %(username)s!"
-msgstr "Hello %(username)s!"
-
-#: templates/base.html:742
+#: templates/base.html:666
 msgid "La sessione è scaduta"
 msgstr "Your session has expired"
 
-#: templates/base.html:743
+#: templates/base.html:667
 msgid ""
 "Gli aggiornamenti in tempo reale si sono fermati: accedi di nuovo per "
 "riprenderli."
 msgstr "Live updates have stopped: sign in again to resume them."
 
-#: templates/base.html:744
+#: templates/base.html:668
 msgid "Accedi di nuovo"
 msgstr "Sign in again"
 
-#: templates/base.html:770
+#: templates/base.html:694
 msgid "Aiuto"
 msgstr "Help"
 
-#: templates/base.html:771
+#: templates/base.html:695
 msgid "Leggi nella guida"
 msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:773
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:697
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr "Next"
 
-#: templates/base.html:774 templates/components/_page_modal.html:31
+#: templates/base.html:698 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr "Got it"
 
-#: templates/base.html:775
+#: templates/base.html:699
 msgid "Salta"
 msgstr "Skip"
 
-#: templates/base.html:776
+#: templates/base.html:700
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr "{n} of {total}"
 
-#: templates/base.html:777
+#: templates/base.html:701
 msgid "Presentazione"
 msgstr "Introduction"
 
-#: templates/base.html:790
+#: templates/base.html:714
 msgid "Save Reset Snapshot"
 msgstr "Save Reset Snapshot"
 
-#: templates/base.html:795
+#: templates/base.html:719
 msgid "Nome snapshot"
 msgstr "Snapshot name"
 
-#: templates/base.html:799
+#: templates/base.html:723
 msgid "Descrizione (opzionale)"
 msgstr "Description (optional)"
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:805
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:729
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
 #: templates/components/_preset_modulo.html:47
 #: templates/direttore/_squadre_categorie.html:271
-#: templates/gamification/admin/level_config.html:42
-#: templates/gamification/admin/level_config.html:174
-#: templates/gamification/admin/streak_config.html:34
-#: templates/gamification/admin/streak_config.html:152
 #: templates/individual_match/edit_match.html:119
 #: templates/istruttore/gruppo.html:223
 #: templates/player/privacy_settings.html:98
@@ -10683,7 +10235,6 @@ msgstr "Back to the tournament"
 
 #: templates/admin/users_list.html:163 templates/admin/users_list.html:258
 #: templates/admin/venues_list.html:35
-#: templates/components/_gamification_labels.html:50
 #: templates/components/_gara_matches.html:9
 #: templates/components/_history_matches_tab.html:19
 #: templates/components/_history_matches_tab.html:57
@@ -10724,8 +10275,7 @@ msgstr "Group %(nome)s"
 #: templates/components/_tessera_playoff.html:117
 #: templates/components/_tessera_playoff.html:119
 #: templates/components/_unified_cards.html:110
-#: templates/components/_unified_cards.html:122
-#: templates/gamification/dashboard.html:51 templates/gara_detail.html:18
+#: templates/components/_unified_cards.html:122 templates/gara_detail.html:18
 #: templates/individual_match/dashboard.html:161
 #: templates/individual_match/dashboard.html:340
 #: templates/individual_match/matches.html:211
@@ -10849,7 +10399,7 @@ msgstr "Match"
 #: templates/direttore/_partite.html:46 templates/direttore/_tabellino.html:38
 #: templates/match_detail.html:14 templates/match_detail.html:51
 #: templates/match_detail.html:124 templates/public/schermo_sala.html:121
-#: utils/jinja.py:482
+#: utils/jinja.py:481
 msgid "X a tavolino"
 msgstr "X by walkover"
 
@@ -11046,6 +10596,10 @@ msgstr "Error during validation"
 #: templates/onboarding.html:4
 msgid "Benvenuto!"
 msgstr "Welcome!"
+
+#: templates/onboarding.html:13
+msgid "Ti diamo il benvenuto!"
+msgstr "Welcome aboard!"
 
 #: templates/onboarding.html:18
 msgid ""
@@ -11497,7 +11051,7 @@ msgid "Giocatore non registrato"
 msgstr "Unregistered player"
 
 #: templates/admin/_elimina_utente.html:25
-#: templates/player/delete_account.html:9 templates/player/profile.html:121
+#: templates/player/delete_account.html:9 templates/player/profile.html:122
 msgid "Elimina l'account"
 msgstr "Delete the account"
 
@@ -11877,12 +11431,6 @@ msgstr ""
 #: templates/admin/director_requests.html:13
 #: templates/admin/users_list.html:158 templates/admin/users_list.html:183
 #: templates/admin/venue_manager_requests.html:30
-#: templates/gamification/admin/dashboard.html:137
-#: templates/gamification/admin/streaks.html:65
-#: templates/gamification/admin/streaks.html:102
-#: templates/gamification/admin/xp_management.html:28
-#: templates/gamification/admin/xp_management.html:63
-#: templates/gamification/admin/xp_management.html:90
 msgid "Utente"
 msgstr "User"
 
@@ -11965,11 +11513,6 @@ msgstr "Email confirmed"
 #: templates/admin/venues_list.html:38
 #: templates/components/_gara_matches.html:70
 #: templates/components/_gara_matches.html:104
-#: templates/gamification/admin/achievements.html:30
-#: templates/gamification/admin/level_config.html:103
-#: templates/gamification/admin/quests.html:29
-#: templates/gamification/admin/streak_config.html:66
-#: templates/gamification/admin/xp_config.html:35
 msgid "Azioni"
 msgstr "Actions"
 
@@ -11992,7 +11535,6 @@ msgstr "Yes"
 #: templates/components/_new_gara_modal.html:442
 #: templates/components/_new_gara_modal.html:444
 #: templates/components/_role_grant_actions.html:32
-#: templates/gamification/admin/streak_config.html:85
 msgid "No"
 msgstr "No"
 
@@ -12043,9 +11585,6 @@ msgstr "Back to championships"
 #: templates/direttore/_fase_gioco.html:250
 #: templates/direttore/_fase_preparazione.html:173
 #: templates/direttore/impostazioni.html:27
-#: templates/gamification/admin/config_dashboard.html:75
-#: templates/gamification/admin/config_dashboard.html:101
-#: templates/gamification/admin/config_dashboard.html:132
 #: templates/player/venue_detail.html:17 templates/sheet/detail.html:134
 #: templates/sheet/index.html:101
 msgid "Modifica"
@@ -12056,7 +11595,6 @@ msgid "Passa ai playoff"
 msgstr "Move to the playoffs"
 
 #: templates/admin/campionato_detail.html:41
-#: templates/gamification/admin/quests.html:75
 msgid "Termina"
 msgstr "Terminate"
 
@@ -12064,7 +11602,6 @@ msgstr "Terminate"
 #: templates/admin/campionato_wizard_step2.html:42
 #: templates/components/_campionato_gare.html:37
 #: templates/components/_campionato_general_classification.html:61
-#: templates/components/_gamification_labels.html:51
 #: templates/components/_history_gare_tab.html:14
 #: templates/components/_history_gare_tab.html:50
 #: templates/components/_player_statistics.html:57
@@ -12094,7 +11631,6 @@ msgstr "Playoffs"
 #: templates/admin/campionato_detail.html:398
 #: templates/components/_gestione_sala.html:8
 #: templates/components/_tessera_campionato.html:117
-#: templates/gamification/admin/dashboard.html:39
 msgid "Gestione"
 msgstr "Management"
 
@@ -12436,10 +11972,7 @@ msgstr "Add player..."
 #: templates/components/_playoff_configurazioni.html:64
 #: templates/direttore/preparazione/_direttori.html:92
 #: templates/direttore/preparazione/_esercizi.html:100
-#: templates/exam/examiners.html:45
-#: templates/gamification/admin/level_config.html:221
-#: templates/gamification/admin/streak_config.html:274
-#: templates/istruttore/gruppo.html:174
+#: templates/exam/examiners.html:45 templates/istruttore/gruppo.html:174
 msgid "Aggiungi"
 msgstr "Add"
 
@@ -12969,12 +12502,12 @@ msgstr "Trial competition"
 #: templates/admin/campionato_wizard_step1.html:151
 msgid ""
 "Solo tu la vedi: la popoli di giocatori fittizi, la conduci come un "
-"campionato vero e la elimini quando hai finito. Non tocca ELO, XP né "
+"campionato vero e la elimini quando hai finito. Non tocca ELO né "
 "statistiche, e sparisce da sola dopo 14 giorni."
 msgstr ""
 "Only you can see it: fill it with dummy players, run it like a real "
-"championship and delete it when you are done. It does not touch ELO, XP "
-"or statistics, and it disappears on its own after 14 days."
+"championship and delete it when you are done. It does not touch ELO or "
+"statistics, and it disappears on its own after 14 days."
 
 #: templates/admin/campionato_wizard_step1.html:164
 msgid "Gare speciali a fine campionato: i qualificati ricevono un invito."
@@ -13280,10 +12813,7 @@ msgstr ""
 #: templates/admin/venue_form.html:12 templates/admin/venue_form.html:23
 #: templates/challenge/statistics.html:11
 #: templates/components/_new_gara_modal.html:522 templates/exam/session.html:27
-#: templates/gamification/admin/level_config.html:6
-#: templates/gamification/admin/streak_config.html:6
-#: templates/gamification/admin/xp_config.html:6 templates/help/_base.html:18
-#: templates/individual_match/tpa_referto.html:165
+#: templates/help/_base.html:18 templates/individual_match/tpa_referto.html:165
 msgid "Indietro"
 msgstr "Back"
 
@@ -13482,12 +13012,12 @@ msgstr "e.g. Memorial Rossi 2025"
 #: templates/admin/gara_create_standalone.html:180
 msgid ""
 "Solo tu la vedi: la popoli di giocatori fittizi, la conduci come una gara"
-" vera e la elimini quando hai finito. Non tocca ELO, XP né statistiche, e"
-" sparisce da sola dopo 14 giorni."
+" vera e la elimini quando hai finito. Non tocca ELO né statistiche, e "
+"sparisce da sola dopo 14 giorni."
 msgstr ""
 "Only you can see it: fill it with dummy players, run it like a real event"
-" and delete it when you are done. It does not touch ELO, XP or "
-"statistics, and it disappears on its own after 14 days."
+" and delete it when you are done. It does not touch ELO or statistics, "
+"and it disappears on its own after 14 days."
 
 #: templates/admin/gara_create_standalone.html:193
 msgid "Seleziona disciplina..."
@@ -13678,7 +13208,6 @@ msgstr "Structure"
 #: templates/components/_gara_info.html:50
 #: templates/components/_new_gara_modal.html:55
 #: templates/direttore/_fase_preparazione.html:189
-#: templates/gamification/admin/quests.html:26
 msgid "Partecipanti"
 msgstr "Participants"
 
@@ -13956,8 +13485,8 @@ msgstr "It appears in the competition's history, with your name and the time."
 msgid "Salva modifiche"
 msgstr "Save changes"
 
-#: templates/admin/kpi.html:6 templates/admin/kpi.html:76
-#: templates/admin/kpi.html:98
+#: templates/admin/kpi.html:6 templates/admin/kpi.html:71
+#: templates/admin/kpi.html:93
 #, python-format
 msgid "%(quanti)s su %(su)s"
 msgstr "%(quanti)s of %(su)s"
@@ -14018,7 +13547,7 @@ msgstr "Tournaments and championships"
 msgid "KPI - Admin"
 msgstr "KPI - Admin"
 
-#: templates/admin/kpi.html:38 templates/admin/kpi_performance.html:13
+#: templates/admin/kpi.html:38
 msgid "KPI"
 msgstr "KPI"
 
@@ -14027,19 +13556,15 @@ msgstr "KPI"
 msgid "Ultime %(n)s settimane, senza quella in corso"
 msgstr "Last %(n)s weeks, without the current one"
 
-#: templates/admin/kpi.html:42 templates/admin/kpi_performance.html:9
-msgid "Performance"
-msgstr "Performance"
-
-#: templates/admin/kpi.html:49
+#: templates/admin/kpi.html:44
 msgid "Quante zone vivono da sole?"
 msgstr "How many areas live on their own?"
 
-#: templates/admin/kpi.html:49
+#: templates/admin/kpi.html:44
 msgid "dove aiutare una community a partire"
 msgstr "where to help a community get started"
 
-#: templates/admin/kpi.html:53
+#: templates/admin/kpi.html:48
 #, python-format
 msgid ""
 "Una zona è viva se ci giocano almeno %(persone)s persone in %(buone)s "
@@ -14048,35 +13573,35 @@ msgstr ""
 "An area is alive if at least %(persone)s people play there in %(buone)s "
 "of the last %(guardate)s weeks."
 
-#: templates/admin/kpi.html:57
+#: templates/admin/kpi.html:52
 msgid "Zone vive per settimana"
 msgstr "Live areas per week"
 
-#: templates/admin/kpi.html:63
+#: templates/admin/kpi.html:58
 msgid "Zona"
 msgstr "Area"
 
-#: templates/admin/kpi.html:65
+#: templates/admin/kpi.html:60
 msgid "Persone per settimana"
 msgstr "People per week"
 
-#: templates/admin/kpi.html:66 templates/admin/kpi.html:76
+#: templates/admin/kpi.html:61 templates/admin/kpi.html:71
 msgid "Settimane buone"
 msgstr "Good weeks"
 
-#: templates/admin/kpi.html:67 templates/admin/kpi.html:77
+#: templates/admin/kpi.html:62 templates/admin/kpi.html:72
 msgid "Non registrati"
 msgstr "Not registered"
 
-#: templates/admin/kpi.html:73
+#: templates/admin/kpi.html:68
 msgid "viva"
 msgstr "alive"
 
-#: templates/admin/kpi.html:84
+#: templates/admin/kpi.html:79
 msgid "Nelle ultime settimane nessuno ha giocato in una sala."
 msgstr "Nobody has played in a venue in the last weeks."
 
-#: templates/admin/kpi.html:88
+#: templates/admin/kpi.html:83
 #, python-format
 msgid ""
 "Negli ultimi mesi %(quanti)s partite su %(su)s non hanno la sala, e non "
@@ -14085,15 +13610,15 @@ msgstr ""
 "In the last months %(quanti)s matches out of %(su)s have no venue, so "
 "they belong to no area."
 
-#: templates/admin/kpi.html:94
+#: templates/admin/kpi.html:89
 msgid "Chi arriva comincia?"
 msgstr "Do newcomers get started?"
 
-#: templates/admin/kpi.html:94
+#: templates/admin/kpi.html:89
 msgid "se lavorare sull'accoglienza dei nuovi"
 msgstr "whether to work on welcoming newcomers"
 
-#: templates/admin/kpi.html:100
+#: templates/admin/kpi.html:95
 #, python-format
 msgid ""
 "Nuovi iscritti che hanno fatto qualcosa entro %(n)s giorni. La barra "
@@ -14102,212 +13627,147 @@ msgstr ""
 "New members who did something within %(n)s days. The light bar is who "
 "signed up, the dark one who got started."
 
-#: templates/admin/kpi.html:103
+#: templates/admin/kpi.html:98
 msgid "Nuovi iscritti che cominciano, per settimana di iscrizione"
 msgstr "New members who get started, by sign-up week"
 
-#: templates/admin/kpi.html:106
+#: templates/admin/kpi.html:101
 msgid "Chi comincia torna?"
 msgstr "Do those who start come back?"
 
-#: templates/admin/kpi.html:106
+#: templates/admin/kpi.html:101
 msgid "se il problema è far restare le persone o farne arrivare altre"
 msgstr "whether the problem is keeping people or bringing in more"
 
-#: templates/admin/kpi.html:112
+#: templates/admin/kpi.html:107
 msgid "Iscritti a"
 msgstr "Signed up in"
 
-#: templates/admin/kpi.html:114
+#: templates/admin/kpi.html:109
 #, python-format
 msgid "Dopo %(n)s settimane"
 msgstr "After %(n)s weeks"
 
-#: templates/admin/kpi.html:129
+#: templates/admin/kpi.html:124
 msgid "Negli ultimi mesi nessun nuovo iscritto ha cominciato."
 msgstr "No new member has got started in the last months."
 
-#: templates/admin/kpi.html:132
+#: templates/admin/kpi.html:127
 msgid "Persone attive"
 msgstr "Active people"
 
-#: templates/admin/kpi.html:133
+#: templates/admin/kpi.html:128
 msgid "La barra chiara è chi è entrato, quella scura chi ha anche fatto qualcosa."
 msgstr "The light bar is who came in, the dark one who also did something."
 
-#: templates/admin/kpi.html:135
+#: templates/admin/kpi.html:130
 msgid "Persone attive per settimana"
 msgstr "Active people per week"
 
-#: templates/admin/kpi.html:138
+#: templates/admin/kpi.html:133
 msgid "Quali funzioni servono?"
 msgstr "Which features are useful?"
 
-#: templates/admin/kpi.html:138
+#: templates/admin/kpi.html:133
 msgid "che cosa sviluppare, spiegare meglio o togliere"
 msgstr "what to develop, explain better or remove"
 
-#: templates/admin/kpi.html:143
+#: templates/admin/kpi.html:138
 msgid "Funzione"
 msgstr "Feature"
 
-#: templates/admin/kpi.html:144
+#: templates/admin/kpi.html:139
 msgid "L'hanno provata"
 msgstr "Tried it"
 
-#: templates/admin/kpi.html:145
+#: templates/admin/kpi.html:140
 msgid "Riusata un altro giorno"
 msgstr "Used again another day"
 
-#: templates/admin/kpi.html:161
+#: templates/admin/kpi.html:156
 msgid "Quali passi si fanno?"
 msgstr "Which steps do people take?"
 
-#: templates/admin/kpi.html:161
+#: templates/admin/kpi.html:156
 msgid "quale tappa dei percorsi cambiare"
 msgstr "which stage of the paths to change"
 
-#: templates/admin/kpi.html:162
+#: templates/admin/kpi.html:157
 #, python-format
 msgid ""
 "Nuovi iscritti arrivati a ogni tappa entro %(n)s giorni, per mese di "
 "iscrizione."
 msgstr "New members who reached each stage within %(n)s days, by month of sign-up."
 
-#: templates/admin/kpi.html:169
+#: templates/admin/kpi.html:164
 msgid "Tappa"
 msgstr "Stage"
 
-#: templates/admin/kpi.html:184
+#: templates/admin/kpi.html:179
 #, python-format
 msgid "Nessun nuovo iscritto ha ancora avuto %(n)s giorni."
 msgstr "No new member has had %(n)s days yet."
 
-#: templates/admin/kpi.html:188
+#: templates/admin/kpi.html:183
 msgid "Si regge da sola?"
 msgstr "Does it stand on its own?"
 
-#: templates/admin/kpi.html:188
+#: templates/admin/kpi.html:183
 msgid "che cosa affidare alla community"
 msgstr "what to hand over to the community"
 
-#: templates/admin/kpi.html:192
+#: templates/admin/kpi.html:187
 msgid "Volte in cui è servito un amministratore: meno sono, meglio è."
 msgstr "Times an administrator was needed: the fewer, the better."
 
-#: templates/admin/kpi.html:194
+#: templates/admin/kpi.html:189
 #, python-format
 msgid "Si contano dal %(giorno)s."
 msgstr "Counted since %(giorno)s."
 
-#: templates/admin/kpi.html:196
+#: templates/admin/kpi.html:191
 msgid "Finora non ne è stato registrato nessuno."
 msgstr "None recorded so far."
 
-#: templates/admin/kpi.html:201
+#: templates/admin/kpi.html:196
 msgid "Interventi per settimana"
 msgstr "Interventions per week"
 
-#: templates/admin/kpi.html:206
+#: templates/admin/kpi.html:201
 msgid "Per che cosa"
 msgstr "What for"
 
-#: templates/admin/kpi.html:207
+#: templates/admin/kpi.html:202
 msgid "Interventi"
 msgstr "Interventions"
 
-#: templates/admin/kpi.html:223
+#: templates/admin/kpi.html:218
 msgid "Qualcuno la sta rovinando?"
 msgstr "Is anyone spoiling it?"
 
-#: templates/admin/kpi.html:223
+#: templates/admin/kpi.html:218
 msgid "se stringere una regola"
 msgstr "whether to tighten a rule"
 
-#: templates/admin/kpi.html:225
+#: templates/admin/kpi.html:220
 msgid "Giocatori che dicono «non ho giocato»"
 msgstr "Players who say “I did not play”"
 
-#: templates/admin/kpi.html:226
+#: templates/admin/kpi.html:221
 msgid "Gare contestate"
 msgstr "Disputed tournaments"
 
-#: templates/admin/kpi.html:227
+#: templates/admin/kpi.html:222
 msgid "Sfide contestate"
 msgstr "Disputed matches"
 
-#: templates/admin/kpi.html:239
+#: templates/admin/kpi.html:234
 msgid "Coppie che giocano quasi solo fra loro"
 msgstr "Pairs who play almost only each other"
 
-#: templates/admin/kpi.html:243
+#: templates/admin/kpi.html:238
 msgid "Può essere una coppia di amici: è un segnale da guardare, non un'accusa."
 msgstr "They may be two friends: it is a signal to look at, not an accusation."
-
-#: templates/admin/kpi_performance.html:4
-msgid "Performance - Admin"
-msgstr "Performance - Admin"
-
-#: templates/admin/kpi_performance.html:7
-msgid "Torna ai KPI"
-msgstr "Back to the KPIs"
-
-#: templates/admin/kpi_performance.html:10
-msgid "Quanto costa calcolare le classifiche"
-msgstr "What it costs to compute the leaderboards"
-
-#: templates/admin/kpi_performance.html:22
-msgid "Contributori"
-msgstr "Contributors"
-
-#: templates/admin/kpi_performance.html:22
-#: templates/admin/kpi_performance.html:26
-msgid "soglia"
-msgstr "threshold"
-
-#: templates/admin/kpi_performance.html:26
-msgid "Calcolo board (ms)"
-msgstr "Board compute (ms)"
-
-#: templates/admin/kpi_performance.html:30
-msgid "Città distinte"
-msgstr "Distinct cities"
-
-#: templates/admin/kpi_performance.html:34
-msgid "Utenti totali"
-msgstr "Total users"
-
-#: templates/admin/kpi_performance.html:40
-msgid "Valuta la materializzazione delle classifiche."
-msgstr "Consider materializing the leaderboards."
-
-#: templates/admin/kpi_performance.html:41
-#, python-format
-msgid ""
-"Le classifiche sono calcolate on-demand (cache %(ttl)s s). Soglie "
-"superate:"
-msgstr ""
-"Leaderboards are computed on-demand (cache %(ttl)s s). Thresholds "
-"exceeded:"
-
-#: templates/admin/kpi_performance.html:48
-#, python-format
-msgid ""
-"Calcolo on-demand nei limiti: nessuna materializzazione necessaria. Cache"
-" TTL %(ttl)s s."
-msgstr ""
-"On-demand compute within limits: no materialization needed. Cache TTL "
-"%(ttl)s s."
-
-#: templates/admin/kpi_performance.html:52
-msgid ""
-"Il board \"Contributo\" costa ~(contributori × 3 query). Quando i numeri "
-"sopra superano le soglie, conviene materializzare/cachare in tabella "
-"(vedi ADR-037)."
-msgstr ""
-"The \"Contribution\" board costs ~(contributors × 3 queries). When the "
-"numbers above exceed the thresholds, it is worth materializing/caching in"
-" a table (see ADR-037)."
 
 #: templates/admin/match_anteprima_correzione.html:6
 #: templates/admin/match_anteprima_correzione.html:7
@@ -14682,7 +14142,6 @@ msgstr "User Management - Admin"
 
 #: templates/admin/users_list.html:10 templates/admin/venues_list.html:8
 #: templates/components/_gara_header.html:44 templates/errors/403.html:15
-#: templates/gamification/dashboard.html:8
 #: templates/individual_match/admin_overview.html:8
 #: templates/individual_match/dashboard.html:9 templates/player/history.html:7
 #: templates/player/notifications.html:6
@@ -14700,13 +14159,13 @@ msgstr "Merge users"
 #: templates/admin/users_list.html:32
 msgid ""
 "Unisce l'account SORGENTE in quello DESTINAZIONE: tutte le partite, "
-"iscrizioni, XP e statistiche passano alla destinazione, poi la sorgente "
-"viene anonimizzata. ELO e classifiche vengono ricalcolati. L'operazione "
-"non è reversibile."
+"iscrizioni e statistiche passano alla destinazione, poi la sorgente viene"
+" anonimizzata. ELO e classifiche vengono ricalcolati. L'operazione non è "
+"reversibile."
 msgstr ""
-"Merges the SOURCE account into the TARGET one: all matches, inscriptions,"
-" XP and statistics move to the target, then the source is anonymized. ELO"
-" and classifications are recalculated. This action cannot be undone."
+"Merges the SOURCE account into the TARGET one: all matches, inscriptions "
+"and statistics move to the target, then the source is anonymized. ELO and"
+" classifications are recalculated. This action cannot be undone."
 
 #: templates/admin/users_list.html:40
 msgid "Sorgente (account vecchio, sarà anonimizzato)"
@@ -14850,12 +14309,11 @@ msgstr "There are no registered users yet."
 #: templates/admin/users_list.html:316
 #, python-brace-format
 msgid ""
-"Unire {source} in {target}? Partite, iscrizioni, XP e statistiche di "
-"{source} passano a {target}, poi {source} viene anonimizzato. Non si "
-"annulla."
+"Unire {source} in {target}? Partite, iscrizioni e statistiche di {source}"
+" passano a {target}, poi {source} viene anonimizzato. Non si annulla."
 msgstr ""
-"Merge {source} into {target}? Matches, registrations, XP and statistics "
-"of {source} move to {target}, then {source} is anonymized. It cannot be "
+"Merge {source} into {target}? Matches, registrations and statistics of "
+"{source} move to {target}, then {source} is anonymized. It cannot be "
 "undone."
 
 #: templates/admin/users_list.html:317
@@ -15119,8 +14577,7 @@ msgstr ""
 #: templates/components/_history_filters.html:107
 #: templates/components/_history_filters.html:122
 #: templates/components/_multi_set_score_display.html:64
-#: templates/feedback/tutte.html:17 templates/gamification/admin/quests.html:24
-#: templates/player/my_venue_requests.html:23
+#: templates/feedback/tutte.html:17 templates/player/my_venue_requests.html:23
 #: templates/public/campionatos_list.html:24
 #: templates/public/garas_list.html:13 templates/public/garas_list.html:41
 msgid "Stato"
@@ -15797,9 +15254,6 @@ msgstr "Passed"
 
 #: templates/challenge/_training_board.html:57
 #: templates/components/_player_training.html:58
-#: templates/gamification/admin/streaks.html:104
-#: templates/gamification/dashboard.html:65
-#: templates/gamification/streaks.html:79
 #: templates/player/challenge_detail.html:48
 msgid "Record"
 msgstr "Best"
@@ -15981,7 +15435,6 @@ msgstr "Redo"
 #: templates/components/_soft_delete_modal.html:6
 #: templates/components/_soft_delete_modal.html:49
 #: templates/direttore/_squadre_categorie.html:288
-#: templates/gamification/admin/quests.html:84
 msgid "Elimina"
 msgstr "Delete"
 
@@ -16669,13 +16122,17 @@ msgid "Preferiti"
 msgstr "Favourites"
 
 #: templates/challenge/catalog.html:70 templates/challenge/obiettivo.html:104
-#: templates/components/_gamification_labels.html:53
 msgid "Abilità"
 msgstr "Skill"
 
 #: templates/challenge/catalog.html:71 templates/challenge/obiettivo.html:105
 msgid "Gesto"
 msgstr "Stroke"
+
+#: templates/challenge/catalog.html:72 templates/challenge/form.html:108
+#: templates/sheet/compose.html:120
+msgid "Livello"
+msgstr "Level"
 
 #: templates/challenge/catalog.html:73 templates/challenge/catalog.html:105
 msgid "Voto"
@@ -16686,7 +16143,6 @@ msgstr "Rating"
 #: templates/components/_history_filters.html:62
 #: templates/components/_history_filters.html:113
 #: templates/components/_vista_certificazione.html:28
-#: templates/gamification/dashboard.html:122
 #: templates/public/storico_gare.html:33
 msgid "Tutte"
 msgstr "All"
@@ -17743,10 +17199,6 @@ msgstr "Championship Information"
 
 #: templates/components/_campionato_details_info.html:9
 #: templates/components/_match_info.html:36 templates/feedback/tutte.html:15
-#: templates/gamification/admin/quests.html:23
-#: templates/gamification/admin/streak_config.html:181
-#: templates/gamification/admin/streaks.html:28
-#: templates/gamification/admin/xp_management.html:91
 msgid "Tipo"
 msgstr "Type"
 
@@ -17771,10 +17223,6 @@ msgstr "None"
 #: templates/components/_gara_info.html:70
 #: templates/components/_history_campionati_tab.html:26
 #: templates/direttore/preparazione/_turni.html:181
-#: templates/gamification/admin/level_config.html:102
-#: templates/gamification/admin/level_config.html:169
-#: templates/gamification/admin/streak_config.html:65
-#: templates/gamification/admin/streak_config.html:147
 #: templates/roles/holders.html:55
 msgid "Attivo"
 msgstr "Active"
@@ -19032,62 +18480,6 @@ msgstr ""
 "You typed this town by hand: pick it from the list to find nearby venues "
 "and competitions."
 
-#: templates/components/_gamification_labels.html:22
-msgid "Attività settimanale"
-msgstr "Weekly activity"
-
-#: templates/components/_gamification_labels.html:23
-msgid "Partite settimanali"
-msgstr "Weekly matches"
-
-#: templates/components/_gamification_labels.html:24
-msgid "Tornei settimanali"
-msgstr "Weekly tournaments"
-
-#: templates/components/_gamification_labels.html:25
-msgid "Esercizi settimanali"
-msgstr "Weekly drills"
-
-#: templates/components/_gamification_labels.html:38
-msgid "Speciale"
-msgstr "Special"
-
-#: templates/components/_gamification_labels.html:42
-msgid "Comune"
-msgstr "Common"
-
-#: templates/components/_gamification_labels.html:43
-msgid "Non comune"
-msgstr "Uncommon"
-
-#: templates/components/_gamification_labels.html:44
-msgid "Raro"
-msgstr "Rare"
-
-#: templates/components/_gamification_labels.html:45
-msgid "Epico"
-msgstr "Epic"
-
-#: templates/components/_gamification_labels.html:46
-msgid "Leggendario"
-msgstr "Legendary"
-
-#: templates/components/_gamification_labels.html:52
-msgid "Sociale"
-msgstr "Social"
-
-#: templates/components/_gamification_labels.html:54
-msgid "Costanza"
-msgstr "Consistency"
-
-#: templates/components/_gamification_labels.html:55
-msgid "Esplorazione"
-msgstr "Exploration"
-
-#: templates/components/_gamification_labels.html:56
-msgid "Traguardi"
-msgstr "Milestones"
-
 #: templates/components/_gara_challenge_classification_compact.html:11
 msgid "Tutta la classifica"
 msgstr "The full standings"
@@ -20206,22 +19598,18 @@ msgid "Nessuna partita corrisponde ai filtri scelti."
 msgstr "No match fits the chosen filters."
 
 #: templates/components/_history_pagination.html:3
-#: templates/components/_pagination.html:13
 msgid "Navigazione pagine"
 msgstr "Page navigation"
 
 #: templates/components/_history_pagination.html:53
-#: templates/components/_pagination.html:54
 msgid "Pagina"
 msgstr "Page"
 
 #: templates/components/_history_pagination.html:53
-#: templates/components/_pagination.html:54
 msgid "di"
 msgstr "of"
 
 #: templates/components/_history_pagination.html:54
-#: templates/components/_pagination.html:55
 msgid "risultati"
 msgstr "results"
 
@@ -20937,7 +20325,6 @@ msgid "Nelle tue province non ci sono iscrizioni aperte in questo momento."
 msgstr "There are no open entries in your area right now."
 
 #: templates/components/_nearby_gare.html:28
-#: templates/gamification/leaderboards.html:55
 msgid "Dicci dove giochi"
 msgstr "Tell us where you play"
 
@@ -21186,6 +20573,11 @@ msgstr ""
 msgid "Le mie Classifiche"
 msgstr "My Leaderboards"
 
+#: templates/components/_player_campionato_classifications.html:6
+#: templates/player/privacy_settings.html:62
+msgid "Classifiche"
+msgstr "Leaderboards"
+
 #: templates/components/_player_campionato_classifications.html:13
 #: templates/components/_user_campionato_classifications_table.html:13
 msgid "Vedi classifica completa"
@@ -21226,6 +20618,31 @@ msgstr "your best"
 #: templates/components/_player_challenges_dashboard.html:35
 msgid "Fatta"
 msgstr "Done"
+
+#: templates/components/_player_community.html:15
+msgid "Per la community"
+msgstr "For the community"
+
+#: templates/components/_player_community.html:18
+#, python-format
+msgid "%(num)s giocatore ha esordito in una sua gara"
+msgid_plural "%(num)s giocatori hanno esordito nelle sue gare"
+msgstr[0] "%(num)s player made their debut in one of their competitions"
+msgstr[1] "%(num)s players made their debut in their competitions"
+
+#: templates/components/_player_community.html:21
+#, python-format
+msgid "%(num)s persona ha provato i suoi esercizi"
+msgid_plural "%(num)s persone hanno provato i suoi esercizi"
+msgstr[0] "%(num)s person has tried their drills"
+msgstr[1] "%(num)s people have tried their drills"
+
+#: templates/components/_player_community.html:24
+#, python-format
+msgid "%(num)s sala aggiunta, in cui ora si gioca"
+msgid_plural "%(num)s sale aggiunte, in cui ora si gioca"
+msgstr[0] "%(num)s venue added, now being played in"
+msgstr[1] "%(num)s venues added, now being played in"
 
 #: templates/components/_player_dashboard_content.html:22
 msgid "Proposte aperte"
@@ -21495,7 +20912,6 @@ msgid "Win Rate"
 msgstr "Win Rate"
 
 #: templates/components/_player_statistics.html:72
-#: templates/gamification/achievements.html:41
 msgid "Totali"
 msgstr "Total"
 
@@ -21566,7 +20982,6 @@ msgstr "To pos."
 
 #: templates/components/_playoff_config_form.html:23
 #: templates/components/_playoff_configurazioni.html:60
-#: templates/gamification/admin/streaks.html:30
 msgid "Max"
 msgstr "Max"
 
@@ -21857,7 +21272,7 @@ msgid "Accettata"
 msgstr "Accepted"
 
 #: templates/components/_proposal_labels.html:21
-#: templates/exam/requests.html:36 templates/gamification/admin/quests.html:48
+#: templates/exam/requests.html:36
 msgid "Scaduta"
 msgstr "Expired"
 
@@ -21897,11 +21312,11 @@ msgstr "Not interested"
 
 #: templates/components/_prova_banner.html:29
 msgid ""
-"Solo tu la vedi. Gli iscritti sono giocatori fittizi; ELO, XP e "
-"statistiche non cambiano."
+"Solo tu la vedi. Gli iscritti sono giocatori fittizi; ELO e statistiche "
+"non cambiano."
 msgstr ""
-"Only you can see it. The entries are dummy players; ELO, XP and "
-"statistics do not change."
+"Only you can see it. The entries are dummy players; ELO and statistics do"
+" not change."
 
 #: templates/components/_prova_banner.html:33
 msgid "Sparisce da sola il"
@@ -21972,6 +21387,15 @@ msgstr "Completed"
 msgid "Non iniziato"
 msgstr "Not started"
 
+#: templates/components/_saluto_mascotte.html:9
+#, python-format
+msgid "Ciao %(username)s!"
+msgstr "Hello %(username)s!"
+
+#: templates/components/_saluto_mascotte.html:10
+msgid "Tutto pronto per giocare?"
+msgstr "Ready to play?"
+
 #: templates/components/_separated_dashboard_content.html:58
 msgid "Le tue gare"
 msgstr "Your competitions"
@@ -21985,8 +21409,6 @@ msgid "Aperte, puoi iscriverti"
 msgstr "Open, you can register"
 
 #: templates/components/_separated_dashboard_content.html:100
-#: templates/gamification/admin/quests.html:46
-#: templates/gamification/quests.html:91
 msgid "In arrivo"
 msgstr "Upcoming"
 
@@ -22128,8 +21550,6 @@ msgid "Diventano sfide individuali, slegate dalla gara."
 msgstr "They become individual matches, detached from the tournament."
 
 #: templates/components/_soft_delete_modal.html:36
-#: templates/gamification/admin/xp_management.html:42
-#: templates/gamification/admin/xp_management.html:93
 msgid "Motivo"
 msgstr "Reason"
 
@@ -23496,11 +22916,7 @@ msgstr "My Profile"
 msgid "Le mie Richieste Gestore"
 msgstr "My Venue Manager Requests"
 
-#: templates/components/_user_menu.html:38
-msgid "Livello e traguardi"
-msgstr "Level and achievements"
-
-#: templates/components/_user_menu.html:54
+#: templates/components/_user_menu.html:45
 msgid "Logout"
 msgstr "Logout"
 
@@ -23704,7 +23120,7 @@ msgstr ""
 "1st against 1st, 2nd against 2nd, and so on, in a single round; with a "
 "single group they are not played"
 
-#: templates/direttore/_avvia_gara.html:97 utils/jinja.py:479
+#: templates/direttore/_avvia_gara.html:97 utils/jinja.py:478
 msgid "Riposo, non vale punti"
 msgstr "Rest, scores nothing"
 
@@ -25009,10 +24425,8 @@ msgstr "Recorded by mistake?"
 #: templates/direttore/_foglio_esercizio.html:75
 msgid ""
 "Esce dalla classifica degli esercizi e i tentativi dopo scalano di un "
-"posto. Se era l’unico, torna indietro anche l’XP."
-msgstr ""
-"It leaves the drill standings and the later attempts move up one place. "
-"If it was the only one, the XP is taken back too."
+"posto."
+msgstr "It leaves the drill standings and the later attempts move up one place."
 
 #: templates/direttore/_foglio_esercizio.html:79
 msgid "Togli il tentativo"
@@ -27446,925 +26860,6 @@ msgstr "No reports"
 msgid "Quando qualcuno segnalerà un problema dall'app, lo troverai qui."
 msgstr "When someone reports a problem from the app, you will find it here."
 
-#: templates/gamification/achievements.html:10
-#: templates/gamification/quests.html:8 templates/gamification/streaks.html:8
-msgid "Torna ai progressi"
-msgstr "Back to progress"
-
-#: templates/gamification/achievements.html:12
-#: templates/gamification/admin/achievements.html:23
-#: templates/gamification/admin/dashboard.html:25
-#: templates/gamification/admin/dashboard.html:52
-msgid "Achievement"
-msgstr "Achievement"
-
-#: templates/gamification/achievements.html:14
-#, python-format
-msgid "%(done)s di %(tot)s"
-msgstr "%(done)s of %(tot)s"
-
-#: templates/gamification/achievements.html:15
-#: templates/gamification/dashboard.html:147
-msgid "completato"
-msgstr "completed"
-
-#: templates/gamification/achievements.html:37
-#: templates/gamification/admin/dashboard.html:29
-msgid "Sbloccati"
-msgstr "Unlocked"
-
-#: templates/gamification/achievements.html:47
-msgid "Leggendari"
-msgstr "Legendary"
-
-#: templates/gamification/achievements.html:82
-#: templates/gamification/admin/achievement_form.html:113
-msgid "Achievement nascosto"
-msgstr "Hidden achievement"
-
-#: templates/gamification/achievements.html:91
-msgid "Sbloccato il"
-msgstr "Unlocked on"
-
-#: templates/gamification/achievements.html:92
-msgid "Sbloccato"
-msgstr "Unlocked"
-
-#: templates/gamification/achievements.html:129
-#: templates/gamification/admin/achievements.html:82
-msgid "Nessun achievement disponibile"
-msgstr "No achievements available"
-
-#: templates/gamification/achievements.html:130
-msgid "Appena ce ne sono, li trovi qui divisi per categoria."
-msgstr "As soon as there are any, you will find them here by category."
-
-#: templates/gamification/dashboard.html:10
-msgid "I tuoi progressi"
-msgstr "Your progress"
-
-#: templates/gamification/dashboard.html:29
-msgid "XP totali"
-msgstr "Total XP"
-
-#: templates/gamification/dashboard.html:43
-msgid "al livello"
-msgstr "at level"
-
-#: templates/gamification/dashboard.html:50
-msgid "Streak settimanali"
-msgstr "Weekly streaks"
-
-#: templates/gamification/dashboard.html:65
-#: templates/gamification/streaks.html:34
-#: templates/gamification/streaks.html:102
-#, python-format
-msgid "%(num)d settimana"
-msgid_plural "%(num)d settimane"
-msgstr[0] "%(num)d week"
-msgstr[1] "%(num)d weeks"
-
-#: templates/gamification/dashboard.html:78
-#: templates/gamification/streaks.html:129
-msgid "Nessuna streak ancora"
-msgstr "No streak yet"
-
-#: templates/gamification/dashboard.html:79
-#: templates/gamification/streaks.html:130
-msgid "Gioca una partita a settimana e la streak comincia a salire."
-msgstr "Play one match a week and the streak starts to climb."
-
-#: templates/gamification/dashboard.html:87
-msgid "Achievement recenti"
-msgstr "Recent achievements"
-
-#: templates/gamification/dashboard.html:112
-msgid "Nessun achievement ancora"
-msgstr "No achievements yet"
-
-#: templates/gamification/dashboard.html:113
-msgid "Il primo arriva presto: basta giocare."
-msgstr "The first one comes soon: just play."
-
-#: templates/gamification/admin/dashboard.html:21
-#: templates/gamification/dashboard.html:121
-msgid "Quest attive"
-msgstr "Active quests"
-
-#: templates/gamification/dashboard.html:152
-#: templates/gamification/quests.html:70
-msgid "Partecipi automaticamente giocando"
-msgstr "You take part automatically by playing"
-
-#: templates/gamification/dashboard.html:161
-#: templates/gamification/quests.html:82
-msgid "Nessuna quest attiva"
-msgstr "No active quest"
-
-#: templates/gamification/dashboard.html:162
-#: templates/gamification/quests.html:83
-msgid "Le quest arrivano a ondate: settimanali, mensili e qualche speciale."
-msgstr "Quests come in waves: weekly, monthly and the odd special one."
-
-#: templates/gamification/dashboard.html:180
-msgid "XP Guadagnati!"
-msgstr "XP Earned!"
-
-#: templates/gamification/dashboard.html:181
-msgid "Nuovo Livello!"
-msgstr "New Level!"
-
-#: templates/gamification/dashboard.html:182
-msgid "Achievement Sbloccato!"
-msgstr "Achievement Unlocked!"
-
-#: templates/gamification/leaderboards.html:7
-msgid "La tua zona e chi fa crescere la community"
-msgstr "Your area and who helps the community grow"
-
-#: templates/gamification/leaderboards.html:12
-msgid "La tua zona"
-msgstr "Your area"
-
-#: templates/gamification/leaderboards.html:15
-msgid "Contributo"
-msgstr "Contribution"
-
-#: templates/gamification/leaderboards.html:30
-msgid "Tu"
-msgstr "You"
-
-#: templates/gamification/leaderboards.html:49
-msgid "Accedi per vedere la tua zona"
-msgstr "Sign in to see your area"
-
-#: templates/gamification/leaderboards.html:50
-msgid "La classifica locale confronta i giocatori della tua città."
-msgstr "The local standings compare players from your city."
-
-#: templates/gamification/leaderboards.html:56
-msgid "Imposta la città nel profilo per vedere la classifica della tua zona."
-msgstr "Set your city in the profile to see your local standings."
-
-#: templates/gamification/leaderboards.html:58
-msgid "Vai al profilo"
-msgstr "Go to profile"
-
-#: templates/gamification/leaderboards.html:64
-#, python-format
-msgid "sei %(rank)s°"
-msgstr "you are %(rank)s"
-
-#: templates/gamification/admin/achievements.html:27
-#: templates/gamification/admin/xp_management.html:92
-#: templates/gamification/leaderboards.html:67
-msgid "XP"
-msgstr "XP"
-
-#: templates/gamification/leaderboards.html:68
-msgid "Classifica ancora vuota"
-msgstr "Standings still empty"
-
-#: templates/gamification/leaderboards.html:69
-msgid "Gioca qualche partita per comparire nella classifica della tua zona."
-msgstr "Play a few matches to appear in your local standings."
-
-#: templates/gamification/leaderboards.html:75
-msgid "Esercizi creati per gli altri, gare organizzate e proposte accettate."
-msgstr "Drills created for others, competitions organised and proposals accepted."
-
-#: templates/gamification/leaderboards.html:77
-msgid "Punti contributo"
-msgstr "Contribution points"
-
-#: templates/gamification/leaderboards.html:78
-msgid "Nessun contributo registrato"
-msgstr "No contribution recorded"
-
-#: templates/gamification/leaderboards.html:79
-msgid "Crea esercizi, organizza gare o proponi sfide: la community cresce così."
-msgstr ""
-"Create drills, organise competitions or propose matches: that is how the "
-"community grows."
-
-#: templates/gamification/admin/dashboard.html:46
-#: templates/gamification/quests.html:10
-msgid "Quest"
-msgstr "Quests"
-
-#: templates/gamification/quests.html:11
-msgid "XP bonus a tempo"
-msgstr "Timed XP bonus"
-
-#: templates/gamification/quests.html:25
-msgid "Attive"
-msgstr "Active"
-
-#: templates/gamification/admin/quests.html:50
-#: templates/gamification/quests.html:40 utils/status_ui.py:102
-msgid "Completata"
-msgstr "Completed"
-
-#: templates/gamification/quests.html:60 templates/gamification/quests.html:73
-#: templates/individual_match/proposal_detail.html:91
-msgid "Scade"
-msgstr "Expires"
-
-#: templates/gamification/quests.html:62
-#, python-format
-msgid "%(num)d partecipante"
-msgid_plural "%(num)d partecipanti"
-msgstr[0] "%(num)d participant"
-msgstr[1] "%(num)d participants"
-
-#: templates/gamification/quests.html:114
-#, python-format
-msgid "Inizia il %(data)s"
-msgstr "Starts on %(data)s"
-
-#: templates/gamification/quests.html:125
-msgid "Completate"
-msgstr "Completed"
-
-#: templates/gamification/admin/dashboard.html:64
-#: templates/gamification/streaks.html:10
-msgid "Streak"
-msgstr "Streak"
-
-#: templates/gamification/streaks.html:11
-msgid "Attività settimanali e bonus XP"
-msgstr "Weekly activity and XP bonuses"
-
-#: templates/gamification/streaks.html:29
-msgid "settimana consecutiva di attività"
-msgid_plural "settimane consecutive di attività"
-msgstr[0] "consecutive week of activity"
-msgstr[1] "consecutive weeks of activity"
-
-#: templates/gamification/streaks.html:33
-msgid "Record personale"
-msgstr "Personal record"
-
-#: templates/gamification/streaks.html:42
-#, python-format
-msgid "%(num)d freeze disponibile"
-msgid_plural "%(num)d freeze disponibili"
-msgstr[0] "%(num)d freeze available"
-msgstr[1] "%(num)d freezes available"
-
-#: templates/gamification/streaks.html:62
-msgid "A rischio"
-msgstr "At risk"
-
-#: templates/gamification/streaks.html:65
-#, python-format
-msgid "%(num)d freeze"
-msgid_plural "%(num)d freeze"
-msgstr[0] "%(num)d freeze"
-msgstr[1] "%(num)d freezes"
-
-#: templates/gamification/streaks.html:73
-msgid "Attuale"
-msgstr "Current"
-
-#: templates/gamification/streaks.html:93
-msgid "sett."
-msgstr "wks"
-
-#: templates/gamification/streaks.html:101
-msgid "Prossimo traguardo"
-msgstr "Next milestone"
-
-#: templates/gamification/streaks.html:104
-msgid "da raggiungere"
-msgstr "to reach"
-
-#: templates/gamification/streaks.html:115
-#, python-format
-msgid ""
-"Questa settimana non hai ancora giocato. Hai %(num)d freeze da parte: "
-"quando la funzione sarà attiva potrai usarlo per non azzerare la streak."
-msgid_plural ""
-"Questa settimana non hai ancora giocato. Hai %(num)d freeze da parte: "
-"quando la funzione sarà attiva potrai usarne uno per non azzerare la "
-"streak."
-msgstr[0] ""
-"You have not played this week yet. You have %(num)d freeze saved: when "
-"the feature is live you will be able to use it to keep your streak alive."
-msgstr[1] ""
-"You have not played this week yet. You have %(num)d freezes saved: when "
-"the feature is live you will be able to use one to keep your streak "
-"alive."
-
-#: templates/gamification/streaks.html:119
-msgid ""
-"Questa settimana non hai ancora giocato: una partita basta a tenere in "
-"vita la streak."
-msgstr ""
-"You have not played this week yet: one match is enough to keep the streak"
-" alive."
-
-#: templates/gamification/streaks.html:136
-msgid "Come funzionano"
-msgstr "How they work"
-
-#: templates/gamification/streaks.html:138
-msgid "Ogni settimana in cui giochi almeno una partita la streak sale."
-msgstr "Every week you play at least one match the streak grows."
-
-#: templates/gamification/streaks.html:139
-msgid "A 4, 12 e 52 settimane ottieni un freeze (massimo 3 accumulabili)."
-msgstr "At 4, 12 and 52 weeks you earn a freeze (up to 3 saved)."
-
-#: templates/gamification/streaks.html:140
-msgid "Un freeze copre una settimana saltata senza azzerare la streak."
-msgstr "A freeze covers a missed week without resetting the streak."
-
-#: templates/gamification/admin/achievement_form.html:11
-msgid "Modifica Achievement"
-msgstr "Edit Achievement"
-
-#: templates/gamification/admin/achievement_form.html:19
-msgid "Slug"
-msgstr "Slug"
-
-#: templates/gamification/admin/achievement_form.html:23
-msgid "Solo lettere minuscole e underscore"
-msgstr "Lowercase letters and underscores only"
-
-#: templates/gamification/admin/achievement_form.html:28
-msgid "First Blood"
-msgstr "First Blood"
-
-#: templates/gamification/admin/achievement_form.html:36
-msgid "Vinci la tua prima partita"
-msgstr "Win your first match"
-
-#: templates/gamification/admin/achievement_form.html:41
-#: templates/gamification/admin/achievements.html:25
-msgid "Categoria"
-msgstr "Category"
-
-#: templates/gamification/admin/achievement_form.html:51
-#: templates/gamification/admin/achievements.html:26
-msgid "Difficoltà"
-msgstr "Difficulty"
-
-#: templates/gamification/admin/achievement_form.html:61
-msgid "Percorso Icona"
-msgstr "Icon Path"
-
-#: templates/gamification/admin/achievement_form.html:70
-#: templates/gamification/admin/quest_form.html:45
-msgid "Ricompensa XP"
-msgstr "XP Reward"
-
-#: templates/gamification/admin/achievement_form.html:75
-#: templates/gamification/admin/quest_form.html:53
-msgid "Tipo Requisito"
-msgstr "Requirement Type"
-
-#: templates/gamification/admin/achievement_form.html:91
-msgid "Valore Obiettivo"
-msgstr "Target Value"
-
-#: templates/gamification/admin/achievement_form.html:103
-msgid "Achievement progressivo"
-msgstr "Progressive achievement"
-
-#: templates/gamification/admin/achievement_form.html:105
-msgid "Mostra progresso parziale (es: 50/100)"
-msgstr "Show partial progress (e.g.: 50/100)"
-
-#: templates/gamification/admin/achievement_form.html:115
-msgid "Non visibile finché non sbloccato"
-msgstr "Not visible until unlocked"
-
-#: templates/gamification/admin/achievement_form.html:127
-msgid "Salva Achievement"
-msgstr "Save Achievement"
-
-#: templates/gamification/admin/achievements.html:7
-#: templates/gamification/admin/config_dashboard.html:6
-#: templates/gamification/admin/dashboard.html:6
-#: templates/gamification/admin/quests.html:6
-#: templates/gamification/admin/streaks.html:6
-#: templates/gamification/admin/xp_management.html:6
-msgid "Torna ai pannelli"
-msgstr "Back to the panels"
-
-#: templates/gamification/admin/achievements.html:12
-msgid "Nuovo Achievement"
-msgstr "New Achievement"
-
-#: templates/gamification/admin/achievements.html:24
-msgid "Codice"
-msgstr "Code"
-
-#: templates/gamification/admin/achievements.html:28
-msgid "Sbloccato da"
-msgstr "Unlocked by"
-
-#: templates/gamification/admin/achievements.html:29
-msgid "Nascosto"
-msgstr "Hidden"
-
-#: templates/gamification/admin/achievements.html:72
-msgid "Toggle nascosto"
-msgstr "Toggle hidden"
-
-#: templates/gamification/admin/config_dashboard.html:11
-#: templates/gamification/admin/streaks.html:11
-#: templates/gamification/admin/xp_management.html:11
-msgid "Pannelli"
-msgstr "Panels"
-
-#: templates/gamification/admin/config_dashboard.html:22
-msgid "Sezioni Configurazione"
-msgstr "Configuration Sections"
-
-#: templates/gamification/admin/config_dashboard.html:29
-#: templates/gamification/admin/config_dashboard.html:59
-msgid "XP Rates"
-msgstr "XP Rates"
-
-#: templates/gamification/admin/config_dashboard.html:30
-msgid "Configura XP per attività"
-msgstr "Configure XP per activity"
-
-#: templates/gamification/admin/config_dashboard.html:36
-msgid "Livelli & Unlock"
-msgstr "Levels & Unlocks"
-
-#: templates/gamification/admin/config_dashboard.html:37
-msgid "Curva XP e feature unlock"
-msgstr "XP curve and feature unlocks"
-
-#: templates/gamification/admin/config_dashboard.html:43
-msgid "Streak & Milestone"
-msgstr "Streak & Milestones"
-
-#: templates/gamification/admin/config_dashboard.html:44
-msgid "Reward per streak"
-msgstr "Streak rewards"
-
-#: templates/gamification/admin/config_dashboard.html:85
-msgid "Level Unlocks"
-msgstr "Level Unlocks"
-
-#: templates/gamification/admin/config_dashboard.html:111
-#: templates/gamification/admin/streak_config.html:47
-msgid "Streak Milestones"
-msgstr "Streak Milestones"
-
-#: templates/gamification/admin/config_dashboard.html:122
-#: templates/gamification/admin/streak_config.html:64
-#: templates/gamification/admin/streak_config.html:141
-#: templates/gamification/admin/streak_config.html:227
-#: templates/gamification/admin/streak_config.html:268
-msgid "Ricorrente"
-msgstr "Recurring"
-
-#: templates/gamification/admin/config_dashboard.html:144
-#: templates/gamification/admin/level_config.html:20
-msgid "Parametri Curva Livelli"
-msgstr "Level Curve Parameters"
-
-#: templates/gamification/admin/dashboard.html:17
-msgid "XP distribuiti"
-msgstr "XP handed out"
-
-#: templates/gamification/admin/dashboard.html:58
-msgid "XP & Livelli"
-msgstr "XP & Levels"
-
-#: templates/gamification/admin/dashboard.html:74
-msgid "XP rates, livelli, streak milestones"
-msgstr "XP rates, levels, streak milestones"
-
-#: templates/gamification/admin/dashboard.html:88
-msgid "Distribuzione Livelli"
-msgstr "Level Distribution"
-
-#: templates/gamification/admin/dashboard.html:97
-msgid "Distribuzione"
-msgstr "Distribution"
-
-#: templates/gamification/admin/dashboard.html:119
-#: templates/gamification/admin/streaks.html:47
-#: templates/gamification/admin/streaks.html:128
-msgid "Nessun dato disponibile"
-msgstr "No data available"
-
-#: templates/gamification/admin/dashboard.html:129
-msgid "Top 10 Utenti XP"
-msgstr "Top 10 XP Users"
-
-#: templates/gamification/admin/dashboard.html:139
-msgid "XP Totale"
-msgstr "Total XP"
-
-#: templates/gamification/admin/dashboard.html:154
-msgid "Nessun utente con XP"
-msgstr "No users with XP"
-
-#: templates/gamification/admin/level_config.html:11
-#: templates/gamification/admin/streak_config.html:11
-#: templates/gamification/admin/xp_config.html:11
-msgid "Torna alla Config"
-msgstr "Back to Config"
-
-#: templates/gamification/admin/level_config.html:25
-msgid "Formula XP per livello: XP = base_xp * (livello ^ power)"
-msgstr "XP formula per level: XP = base_xp * (level ^ power)"
-
-#: templates/gamification/admin/level_config.html:47
-msgid "Valore diviso per 100 (es. 150 = 1.5)"
-msgstr "Value divided by 100 (e.g. 150 = 1.5)"
-
-#: templates/gamification/admin/level_config.html:49
-msgid "XP base richiesta per il primo livello"
-msgstr "Base XP required for the first level"
-
-#: templates/gamification/admin/level_config.html:59
-msgid "Anteprima XP per Livello"
-msgstr "XP per Level Preview"
-
-#: templates/gamification/admin/level_config.html:65
-msgid "Lv."
-msgstr "Lv."
-
-#: templates/gamification/admin/level_config.html:89
-msgid "Feature Unlock per Livello"
-msgstr "Feature Unlock per Level"
-
-#: templates/gamification/admin/level_config.html:91
-msgid "Aggiungi Unlock"
-msgstr "Add Unlock"
-
-#: templates/gamification/admin/level_config.html:99
-#: templates/gamification/admin/level_config.html:153
-#: templates/gamification/admin/level_config.html:203
-msgid "Codice Feature"
-msgstr "Feature Code"
-
-#: templates/gamification/admin/level_config.html:100
-#: templates/gamification/admin/level_config.html:158
-#: templates/gamification/admin/level_config.html:209
-msgid "Nome Feature"
-msgstr "Feature Name"
-
-#: templates/gamification/admin/level_config.html:127
-msgid "Eliminare questo unlock?"
-msgstr "Delete this unlock?"
-
-#: templates/gamification/admin/level_config.html:143
-msgid "Modifica Unlock Lv."
-msgstr "Edit Unlock Lv."
-
-#: templates/gamification/admin/level_config.html:150
-msgid "Il livello non può essere modificato"
-msgstr "The level cannot be modified"
-
-#: templates/gamification/admin/level_config.html:155
-msgid "Il codice non può essere modificato"
-msgstr "The code cannot be modified"
-
-#: templates/gamification/admin/level_config.html:194
-msgid "Aggiungi Nuovo Level Unlock"
-msgstr "Add New Level Unlock"
-
-#: templates/gamification/admin/level_config.html:206
-msgid "Identificativo univoco (snake_case)"
-msgstr "Unique identifier (snake_case)"
-
-#: templates/gamification/admin/level_config.html:211
-msgid "es. Creazione Tornei"
-msgstr "e.g. Tournament Creation"
-
-#: templates/gamification/admin/level_config.html:216
-msgid "es. Puoi creare tornei standalone"
-msgstr "e.g. You can create standalone tournaments"
-
-#: templates/gamification/admin/quest_form.html:10
-msgid "Modifica Quest"
-msgstr "Edit Quest"
-
-#: templates/gamification/admin/quest_form.html:17
-msgid "Nome Quest"
-msgstr "Quest Name"
-
-#: templates/gamification/admin/quest_form.html:20
-msgid "Es: Sfida settimanale delle partite"
-msgstr "E.g.: Weekly Match Challenge"
-
-#: templates/gamification/admin/quest_form.html:26
-msgid "Descrizione della quest e come completarla"
-msgstr "Quest description and how to complete it"
-
-#: templates/gamification/admin/quest_form.html:31
-msgid "Tipo Quest"
-msgstr "Quest Type"
-
-#: templates/gamification/admin/quest_form.html:57
-msgid "Iscrizioni Tornei"
-msgstr "Tournament Registrations"
-
-#: templates/gamification/admin/quest_form.html:58
-msgid "Tornei Completati"
-msgstr "Tournaments Completed"
-
-#: templates/gamification/admin/quest_form.html:62
-msgid "Obiettivo"
-msgstr "Target"
-
-#: templates/gamification/admin/quest_form.html:70
-msgid "Data Inizio"
-msgstr "Start Date"
-
-#: templates/gamification/admin/quest_form.html:76
-msgid "Nel tuo fuso orario. Lascia vuoto per iniziare subito"
-msgstr "In your time zone. Leave empty to start immediately"
-
-#: templates/gamification/admin/quest_form.html:79
-msgid "Data Fine"
-msgstr "End Date"
-
-#: templates/gamification/admin/quest_form.html:82
-msgid "Nel tuo fuso orario. Lascia vuoto per durata standard"
-msgstr "In your time zone. Leave empty for standard duration"
-
-#: templates/gamification/admin/quest_form.html:93
-msgid "Salva Quest"
-msgstr "Save Quest"
-
-#: templates/gamification/admin/quests.html:11
-msgid "Nuova Quest"
-msgstr "New Quest"
-
-#: templates/gamification/admin/quests.html:25
-msgid "Periodo"
-msgstr "Period"
-
-#: templates/gamification/admin/quests.html:27
-#: templates/public/campionatos_list.html:28
-msgid "Completati"
-msgstr "Completed"
-
-#: templates/gamification/admin/quests.html:28
-msgid "XP Reward"
-msgstr "XP Reward"
-
-#: templates/gamification/admin/quests.html:82
-msgid "Sei sicuro di voler eliminare questa quest?"
-msgstr "Are you sure you want to delete this quest?"
-
-#: templates/gamification/admin/quests.html:96
-msgid "Nessuna quest disponibile"
-msgstr "No quests available"
-
-#: templates/gamification/admin/streak_config.html:20
-msgid "Configurazione Generale"
-msgstr "General Configuration"
-
-#: templates/gamification/admin/streak_config.html:49
-msgid "Aggiungi Milestone"
-msgstr "Add Milestone"
-
-#: templates/gamification/admin/streak_config.html:55
-msgid ""
-"I milestone definiscono i reward quando un utente raggiunge una certa "
-"streak. I milestone ricorrenti si applicano ogni volta che la streak è un"
-" multiplo delle settimane."
-msgstr ""
-"Milestones define the rewards when a user reaches a certain streak. "
-"Recurring milestones apply every time the streak is a multiple of the "
-"weeks."
-
-#: templates/gamification/admin/streak_config.html:61
-#: templates/gamification/admin/streak_config.html:123
-#: templates/gamification/admin/streak_config.html:178
-#: templates/gamification/admin/streak_config.html:255
-msgid "Settimane"
-msgstr "Weeks"
-
-#: templates/gamification/admin/streak_config.html:62
-#: templates/gamification/admin/streak_config.html:128
-#: templates/gamification/admin/streak_config.html:259
-msgid "Freeze Token"
-msgstr "Freeze Token"
-
-#: templates/gamification/admin/streak_config.html:63
-msgid "XP Multiplier"
-msgstr "XP Multiplier"
-
-#: templates/gamification/admin/streak_config.html:83
-msgid "Si"
-msgstr "Yes"
-
-#: templates/gamification/admin/streak_config.html:102
-msgid "Eliminare questo milestone?"
-msgstr "Delete this milestone?"
-
-#: templates/gamification/admin/streak_config.html:118
-msgid "Modifica Milestone"
-msgstr "Edit Milestone"
-
-#: templates/gamification/admin/streak_config.html:125
-msgid "Le settimane non possono essere modificate"
-msgstr "Weeks cannot be modified"
-
-#: templates/gamification/admin/streak_config.html:133
-#: templates/gamification/admin/streak_config.html:263
-msgid "XP Bonus Multiplier"
-msgstr "XP Bonus Multiplier"
-
-#: templates/gamification/admin/streak_config.html:136
-msgid "XP bonus = streak_bonus * settimane * multiplier"
-msgstr "XP bonus = streak_bonus * weeks * multiplier"
-
-#: templates/gamification/admin/streak_config.html:142
-msgid "Si applica ogni volta che la streak è un multiplo"
-msgstr "Applies every time the streak is a multiple"
-
-#: templates/gamification/admin/streak_config.html:163
-msgid "Nessun milestone configurato"
-msgstr "No milestones configured"
-
-#: templates/gamification/admin/streak_config.html:171
-msgid "Anteprima Reward per Streak"
-msgstr "Streak Reward Preview"
-
-#: templates/gamification/admin/streak_config.html:179
-msgid "Freeze Guadagnati"
-msgstr "Freezes Earned"
-
-#: templates/gamification/admin/streak_config.html:180
-msgid "XP Bonus"
-msgstr "XP Bonus"
-
-#: templates/gamification/admin/streak_config.html:224
-msgid "Milestone"
-msgstr "Milestone"
-
-#: templates/gamification/admin/streak_config.html:250
-msgid "Aggiungi Nuovo Milestone"
-msgstr "Add New Milestone"
-
-#: templates/gamification/admin/streak_config.html:269
-msgid "Reward si applica ogni volta che streak raggiunge un multiplo"
-msgstr "Reward applies every time streak reaches a multiple"
-
-#: templates/gamification/admin/streaks.html:22
-msgid "Statistiche Streak"
-msgstr "Streak Statistics"
-
-#: templates/gamification/admin/streaks.html:31
-msgid "Freeze Totali"
-msgstr "Total Freezes"
-
-#: templates/gamification/admin/streaks.html:59
-#: templates/gamification/admin/streaks.html:84
-msgid "Concedi Freeze"
-msgstr "Grant Freeze"
-
-#: templates/gamification/admin/streaks.html:67
-msgid "ID Utente"
-msgstr "User ID"
-
-#: templates/gamification/admin/streaks.html:68
-msgid "Inserisci ID utente"
-msgstr "Enter user ID"
-
-#: templates/gamification/admin/streaks.html:71
-msgid "Tipo Streak"
-msgstr "Streak Type"
-
-#: templates/gamification/admin/streaks.html:79
-msgid "Numero Freeze"
-msgstr "Freeze Count"
-
-#: templates/gamification/admin/streaks.html:95
-msgid "Top Streaker (Attività Settimanale)"
-msgstr "Top Streaker (Weekly Activity)"
-
-#: templates/gamification/admin/streaks.html:103
-msgid "Streak Attuale"
-msgstr "Current Streak"
-
-#: templates/gamification/admin/streaks.html:105
-msgid "Freeze"
-msgstr "Freeze"
-
-#: templates/gamification/admin/xp_config.html:2
-#: templates/gamification/admin/xp_config.html:8
-msgid "Configurazione XP Rates"
-msgstr "XP Rates Configuration"
-
-#: templates/gamification/admin/xp_config.html:20
-msgid ""
-"Modifica i valori XP assegnati per ogni tipo di attività. Le modifiche "
-"hanno effetto immediato."
-msgstr ""
-"Edit the XP values assigned for each activity type. Changes take effect "
-"immediately."
-
-#: templates/gamification/admin/xp_config.html:26
-msgid "XP per Attività"
-msgstr "XP per Activity"
-
-#: templates/gamification/admin/xp_config.html:32
-msgid "Attività"
-msgstr "Activity"
-
-#: templates/gamification/admin/xp_config.html:34
-msgid "Valore XP"
-msgstr "XP Value"
-
-#: templates/gamification/admin/xp_config.html:75
-msgid "Esempi Calcolo XP"
-msgstr "XP Calculation Examples"
-
-#: templates/gamification/admin/xp_config.html:80
-msgid "Partita completata"
-msgstr "Match Completed"
-
-#: templates/gamification/admin/xp_config.html:82
-msgid "Vincitore: "
-msgstr "Winner: "
-
-#: templates/gamification/admin/xp_config.html:83
-msgid "Perdente: "
-msgstr "Loser: "
-
-#: templates/gamification/admin/xp_config.html:87
-msgid "Torneo Completo (vincitore)"
-msgstr "Tournament Complete (winner)"
-
-#: templates/gamification/admin/xp_config.html:89
-msgid "Iscrizione: "
-msgstr "Registration: "
-
-#: templates/gamification/admin/xp_config.html:90
-msgid "Completamento: "
-msgstr "Completion: "
-
-#: templates/gamification/admin/xp_config.html:91
-msgid "Vittoria: "
-msgstr "Win: "
-
-#: templates/gamification/admin/xp_config.html:96
-msgid "totali"
-msgstr "total"
-
-#: templates/gamification/admin/xp_management.html:2
-#: templates/gamification/admin/xp_management.html:8
-msgid "Gestione XP & Livelli"
-msgstr "XP & Levels Management"
-
-#: templates/gamification/admin/xp_management.html:22
-#: templates/gamification/admin/xp_management.html:47
-msgid "Concedi XP"
-msgstr "Grant XP"
-
-#: templates/gamification/admin/xp_management.html:30
-#: templates/gamification/admin/xp_management.html:65
-msgid "Seleziona utente..."
-msgstr "Select user..."
-
-#: templates/gamification/admin/xp_management.html:37
-msgid "Importo XP"
-msgstr "XP Amount"
-
-#: templates/gamification/admin/xp_management.html:44
-msgid "Es: Bonus evento speciale"
-msgstr "E.g.: Special event bonus"
-
-#: templates/gamification/admin/xp_management.html:56
-#: templates/gamification/admin/xp_management.html:72
-msgid "Reset Livello"
-msgstr "Reset Level"
-
-#: templates/gamification/admin/xp_management.html:59
-msgid "Resetta il livello di un utente a 1. I dati XP storici vengono preservati."
-msgstr "Reset a user's level to 1. Historical XP data is preserved."
-
-#: templates/gamification/admin/xp_management.html:83
-msgid "Transazioni Recenti"
-msgstr "Recent Transactions"
-
-#: templates/gamification/admin/xp_management.html:116
-msgid "Nessuna transazione"
-msgstr "No transactions"
-
-#: templates/gamification/admin/xp_management.html:133
-msgid "Seleziona un utente"
-msgstr "Select a user"
-
-#: templates/gamification/admin/xp_management.html:142
-msgid "Sei sicuro di voler resettare il livello di questo utente?"
-msgstr "Are you sure you want to reset this user's level?"
-
 #: templates/help/_blocks.html:35
 msgid "Collegamento a questa sezione"
 msgstr "Link to this section"
@@ -29766,6 +28261,10 @@ msgstr "Proposed by"
 msgid "Accettata da"
 msgstr "Accepted by"
 
+#: templates/individual_match/proposal_detail.html:91
+msgid "Scade"
+msgstr "Expires"
+
 #: templates/individual_match/proposal_detail.html:110
 msgid "Sfida creata"
 msgstr "Match created"
@@ -30277,14 +28776,6 @@ msgid "%(n)s vinta"
 msgid_plural "%(n)s vinte"
 msgstr[0] "%(n)s won"
 msgstr[1] "%(n)s won"
-
-#: templates/individual_match/statistics.html:316
-msgid "I tuoi traguardi"
-msgstr "Your achievements"
-
-#: templates/individual_match/statistics.html:317
-msgid "Achievement, livelli e strisce"
-msgstr "Achievements, levels and streaks"
 
 #: templates/individual_match/tpa_referto.html:4
 #: templates/individual_match/tpa_referto.html:12
@@ -31762,11 +30253,11 @@ msgstr "Private profile"
 msgid "Questo giocatore ha scelto di tenere riservati i propri dati di gioco."
 msgstr "This player chose to keep their playing data private."
 
-#: templates/player/profile.html:119
+#: templates/player/profile.html:120
 msgid "Azioni irreversibili"
 msgstr "Irreversible actions"
 
-#: templates/player/profile.html:120
+#: templates/player/profile.html:121
 msgid ""
 "Eliminando l'account perdi storico, iscrizioni e statistiche. Non si "
 "torna indietro."
@@ -31949,6 +30440,10 @@ msgstr "Back to the home page"
 #: templates/public/campionatos_list.html:8 templates/public/garas_list.html:60
 msgid "Lista pubblica: si consulta senza registrarsi."
 msgstr "Public list: you can read it without registering."
+
+#: templates/public/campionatos_list.html:28
+msgid "Completati"
+msgstr "Completed"
 
 #: templates/public/campionatos_list.html:29 utils/status_ui.py:158
 msgid "In attesa dei playoff"
@@ -33518,29 +32013,29 @@ msgstr "Global Elo"
 msgid "Sessione chiusa dopo %(minuti)s minuti di inattività: accedi di nuovo."
 msgstr "Signed out after %(minuti)s minutes of inactivity: please sign in again."
 
-#: utils/jinja.py:33 utils/jinja.py:80 utils/jinja.py:143 utils/jinja.py:179
-#: utils/jinja.py:211 utils/jinja.py:234 utils/jinja.py:266 utils/jinja.py:276
-#: utils/jinja.py:312 utils/jinja.py:330 utils/jinja.py:342 utils/jinja.py:359
+#: utils/jinja.py:33 utils/jinja.py:79 utils/jinja.py:142 utils/jinja.py:178
+#: utils/jinja.py:210 utils/jinja.py:233 utils/jinja.py:265 utils/jinja.py:275
+#: utils/jinja.py:311 utils/jinja.py:329 utils/jinja.py:341 utils/jinja.py:358
 msgid "N/A"
 msgstr "N/A"
 
-#: utils/jinja.py:483
+#: utils/jinja.py:482
 msgid "X a tavolino con esercizio"
 msgstr "X by walkover with drill"
 
-#: utils/jinja.py:484
+#: utils/jinja.py:483
 msgid "Trio, partita a tre"
 msgstr "Trio, three-player match"
 
-#: utils/jinja.py:504
+#: utils/jinja.py:503
 msgid "Escludi — chi doveva incontrarlo vince a tavolino"
 msgstr "Exclude — whoever was due to face them wins by walkover"
 
-#: utils/jinja.py:505
+#: utils/jinja.py:504
 msgid "Escludi — X a tavolino o partita a tre"
 msgstr "Exclude — X by walkover or three-player match"
 
-#: utils/jinja.py:507
+#: utils/jinja.py:506
 msgid "Forfait — vittoria all'avversario"
 msgstr "Forfeit — win to the opponent"
 
@@ -33576,6 +32071,10 @@ msgstr "Open Registrations"
 #: utils/status_ui.py:193
 msgid "In Corso"
 msgstr "In Progress"
+
+#: utils/status_ui.py:102
+msgid "Completata"
+msgstr "Completed"
 
 #: utils/status_ui.py:104 utils/status_ui.py:116 utils/status_ui.py:137
 #: utils/status_ui.py:208 utils/status_ui.py:226 utils/status_ui.py:244

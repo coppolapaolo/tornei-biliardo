@@ -29,7 +29,7 @@
     <div id="mergeUsersPanel" class="collapse">
         <div style="margin-top:14px">
             <p class="text-muted small mb-3">
-                {{ _("Unisce l'account SORGENTE in quello DESTINAZIONE: tutte le partite, iscrizioni, XP e statistiche passano alla destinazione, poi la sorgente viene anonimizzata. ELO e classifiche vengono ricalcolati. L'operazione non è reversibile.") }}
+                {{ _("Unisce l'account SORGENTE in quello DESTINAZIONE: tutte le partite, iscrizioni e statistiche passano alla destinazione, poi la sorgente viene anonimizzata. ELO e classifiche vengono ricalcolati. L'operazione non è reversibile.") }}
             </p>
             <form action="{{ url_for('admin.user.merge_users') }}" method="POST"
                   onsubmit='return confermaUnione(this)'>
@@ -313,7 +313,7 @@ function confermaUnione(form) {
         return testo.split('{source}').join(sorgente).split('{target}').join(destinazione);
     };
     return confirmSubmit(form,
-        riempi({{ _("Unire {source} in {target}? Partite, iscrizioni, XP e statistiche di {source} passano a {target}, poi {source} viene anonimizzato. Non si annulla.")|tojson }}),
+        riempi({{ _("Unire {source} in {target}? Partite, iscrizioni e statistiche di {source} passano a {target}, poi {source} viene anonimizzato. Non si annulla.")|tojson }}),
         {confirmText: riempi({{ _("Unisci {source} in {target}")|tojson }})});
 }
 (function () {

@@ -27,7 +27,7 @@ blocks:
     items:
       - "Is seen only by those who direct it: you, the co-directors you add, and the platform administrators. It appears in no list, has no public link and no showcase."
       - "Is filled only with **fictitious players**, created by the app with generic names. No real player can register, not even you."
-      - "Moves nothing: neither the players' rating, nor your experience points, nor the count of competitions you have organised."
+      - "Moves nothing: neither the players' rating, nor the count of competitions you have organised."
       - "Does not make you a director: a player creates a trial competition from the «Organize a competition» panel, runs it to the end and stays a player. The role comes with the first real competition. Trial championships remain for directors."
       - "You can have **three at a time**. It disappears by itself after **14 days**, with a notice three days before; or you delete it when you are done."
 

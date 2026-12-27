@@ -2,23 +2,17 @@
 
 La partita la corregge `MatchCorrectionService`, come a gara in corso. A gara
 conclusa la chiusura ha però già tirato le somme, e vanno rifatte: classifiche
-di turno, di gara e di campionato, posizioni finali, esperienza di vittoria e
-di podio, traguardi. Lo fa `conti_rifatti`, nella stessa transazione della
-correzione: o tutto o niente.
+di turno, di gara e di campionato, posizioni finali. Lo fa `conti_rifatti`,
+nella stessa transazione della correzione: o tutto o niente.
 
-Gli abbinamenti dei turni dopo restano quelli giocati. L'esperienza della
-**partita** resta a chi l'ha ricevuta alla prima chiusura, come per ogni
-correzione. Gli inviti ai playoff già partiti non si toccano: la proposta la fa
-`models/playoff/proposta_inviti.py` e decide il direttore.
+Gli abbinamenti dei turni dopo restano quelli giocati. Gli inviti ai playoff
+già partiti non si toccano: la proposta la fa `models/playoff/proposta_inviti.py`
+e decide il direttore.
 
 **Lo spareggio.** I punteggi restano e contano solo fra chi è ancora a pari
 merito. Se a quel posto arriva chi non ha tirato con loro, non decidono più
 niente: si tolgono, con la loro traccia, e il pari resta finché il direttore
 non registra lo spareggio nuovo (`registra_spareggio`).
-
-**I premi si spostano, non si rifanno.** Si confronta chi li merita sulla
-classifica di prima e su quella di dopo, e si muove solo la differenza: un
-registro già disallineato per altre ragioni non viene toccato.
 
 `anteprima` esegue la correzione vera e poi la annulla, così non può dire una
 cosa diversa da quella che succederà.
@@ -26,11 +20,10 @@ cosa diversa da quella che succederà.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 from flask_babel import lazy_gettext
@@ -39,14 +32,6 @@ from models.base import db
 from models.exceptions import ConflictError, DomainError, NotFoundError, ValidationError
 from models.status_enum import GaraStatus
 from models.transaction.manager import transactional
-
-#: Le metriche dei traguardi che una correzione può togliere a qualcuno.
-METRICHE_TOCCATE: Tuple[str, ...] = (
-    "match_wins",
-    "win_streak",
-    "tournament_podium",
-    "tournament_wins",
-)
 
 
 class MotivoMancante(ValidationError):
@@ -73,7 +58,6 @@ class Fotografia:
     classifica: Tuple[RigaClassifica, ...]
     generale: Tuple[RigaClassifica, ...]
     vincitore: Optional[int]
-    podio: FrozenSet[int]
     #: Chi ha tirato insieme uno spareggio registrato.
     spareggi: Tuple[FrozenSet[int], ...]
     elo: Dict[int, Optional[int]]
@@ -90,11 +74,6 @@ class Fotografia:
             classifica=classifica,
             generale=_generale(gara),
             vincitore=vincitore,
-            podio=frozenset(
-                r.user_id
-                for r in classifica
-                if r.posizione <= 3 and r.user_id != vincitore
-            ),
             spareggi=_spareggi_registrati(gara),
             elo=dict(db.session.query(User.id, User.elo_rating).tuples()),
         )
@@ -167,13 +146,10 @@ def _nome(user_id: Optional[int]) -> str:
 
 
 @contextmanager
-def conti_rifatti(
-    gara, autore_id: int, note: Optional[str], giocatori: Sequence[int]
-) -> Iterator[None]:
+def conti_rifatti(gara, autore_id: int, note: Optional[str]) -> Iterator[None]:
     """Dentro il blocco si corregge un risultato; all'uscita tornano i conti.
 
-    `giocatori` sono quelli della partita corretta: le vittorie di una partita
-    contano per i traguardi. Il chiamante ha già la sua transazione.
+    Il chiamante ha già la sua transazione.
 
     Raises:
         MotivoMancante: se cambia chi ha vinto la gara e `note` è vuota.
@@ -190,8 +166,6 @@ def conti_rifatti(
         raise MotivoMancante(
             _("Cambia chi ha vinto la gara: scrivi perché correggi il risultato.")
         )
-    premiati = _sposta_premi(gara, prima, dopo)
-    _riallinea_traguardi(set(giocatori) | premiati)
     _avvisa_il_podio(gara, prima, dopo, autore_id, note)
 
 
@@ -271,88 +245,6 @@ def _hanno_tirato_insieme(
     if any(chi <= gruppo for gruppo in registrati):
         return True
     return all(punteggi.values()) and not any(chi & gruppo for gruppo in registrati)
-
-
-# ---------------------------------------------------------------- i premi
-
-
-def _sposta_premi(gara, prima: Fotografia, dopo: Fotografia) -> Set[int]:
-    """Vittoria e podio passano a chi li merita ora. Restituisce chi è toccato.
-
-    La riga di chi perde il premio si **cancella**: i traguardi contano le
-    righe, e un movimento negativo dello stesso tipo varrebbe come un premio
-    in più. La traccia della correzione è `MatchCorrection`.
-    """
-    from models.gamification.config_service import GamificationConfigService
-    from models.gamification.level_service import LevelService
-    from models.gamification.models import XPTransactionType
-
-    if gara.is_prova:
-        return set()
-    toccati: Set[int] = set()
-    for tipo, avevano, hanno in (
-        (
-            XPTransactionType.TOURNAMENT_WIN,
-            {prima.vincitore} - {None},
-            {dopo.vincitore} - {None},
-        ),
-        (XPTransactionType.TOURNAMENT_PODIUM, set(prima.podio), set(dopo.podio)),
-    ):
-        righe = _premi_della_gara(gara.id, tipo)
-        for riga in righe:
-            if riga.user_id in avevano - hanno:
-                db.session.delete(riga)
-                toccati.add(riga.user_id)
-        db.session.flush()
-        gia_premiati = {riga.user_id for riga in righe}
-        for user_id in sorted(hanno - avevano - gia_premiati):
-            posizione = dopo.posizione(user_id)
-            LevelService.award_xp(
-                user_id=user_id,
-                xp_amount=GamificationConfigService.get_xp_rate(tipo),
-                transaction_type=tipo,
-                reason=f"Finished {posizione} in tournament {gara.id}",
-                related_entities={"gara_id": gara.id, "position": posizione},
-            )
-            toccati.add(user_id)
-    db.session.flush()
-    return toccati
-
-
-def _premi_della_gara(gara_id: int, tipo) -> List[Any]:
-    from models.gamification.models import XPTransaction
-
-    risultato = []
-    for riga in XPTransaction.query.filter_by(transaction_type=tipo):
-        try:
-            legati = json.loads(riga.related_entities or "{}")
-        except (ValueError, TypeError):
-            continue
-        if legati.get("gara_id") == gara_id:
-            risultato.append(riga)
-    return risultato
-
-
-def _riallinea_traguardi(giocatori: Set[int]) -> None:
-    """Livelli e traguardi di chi la correzione ha toccato.
-
-    Prima la revoca, che restituisce l'esperienza del traguardo con un
-    movimento, poi il livello dal registro, poi lo sblocco: è l'ordine
-    dell'ADR-048.
-    """
-    from models.gamification.achievement_service import AchievementService
-    from models.gamification.recalc_service import GamificationRecalcService
-    from models.user.models import User
-
-    for user_id in sorted(giocatori):
-        utente = db.session.get(User, user_id)
-        if utente is None or utente.is_admin:
-            continue
-        AchievementService.revoke_no_longer_earned(user_id, METRICHE_TOCCATE)
-        db.session.flush()
-        GamificationRecalcService._rebuild_level(user_id)
-        AchievementService.reconcile_achievements(user_id)
-    db.session.flush()
 
 
 # ---------------------------------------------------------------- gli avvisi
@@ -488,18 +380,15 @@ def anteprima(
     Raises:
         ValueError: se la correzione non è ammessa, con lo stesso motivo.
     """
-    from models.gamification.frontend_bridge import senza_animazioni
-
     try:
-        with senza_animazioni():
-            _prova(
-                match_id=match_id,
-                player1_score=player1_score,
-                player2_score=player2_score,
-                player3_score=player3_score,
-                sets=sets,
-                corrected_by_id=corrected_by_id,
-            )
+        _prova(
+            match_id=match_id,
+            player1_score=player1_score,
+            player2_score=player2_score,
+            player3_score=player3_score,
+            sets=sets,
+            corrected_by_id=corrected_by_id,
+        )
     except _SoloProva as prova:
         return prova.esito
     raise AssertionError("l'anteprima finisce sempre annullando la transazione")
@@ -656,7 +545,6 @@ def registra_spareggio(
         gara.id, di_prima, punteggi, autore
     )
     dopo = Fotografia.di(gara)
-    _riallinea_traguardi(_sposta_premi(gara, prima, dopo))
     _avvisa_il_podio(gara, prima, dopo, autore.id, spareggio=True)
 
 

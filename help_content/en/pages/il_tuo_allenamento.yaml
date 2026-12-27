@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "Where you are strong and where you are not, a target you set yourself, and a suggestion of what to do today."
 screens: [challenge.andamento, challenge.nuovo_obiettivo]
-related: [challenge, schede_di_allenamento, progressi]
+related: [challenge, schede_di_allenamento]
 
 blocks:
   - type: text

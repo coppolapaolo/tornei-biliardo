@@ -153,8 +153,8 @@ blocks:
   - type: note
     tone: info
     text: >-
-      Gli amministratori **non partecipano alla parte di gioco**: non hanno
-      punti esperienza né livelli, e non compaiono nelle classifiche. Serve a
+      Gli amministratori **non partecipano alla parte di gioco**: non si
+      iscrivono alle gare e non compaiono nelle classifiche. Serve a
       tenere separato chi arbitra da chi gioca.
 
   - type: heading

@@ -442,30 +442,6 @@ def create_app(config_name=None, *, da_script: bool = False):
             "can_view_ratings": current_user.is_authenticated,
         }
 
-    # Context processor per gamification
-    @app.context_processor
-    def inject_gamification():
-        """Inject gamification stats into all templates for navbar badge."""
-        stats = None
-        if current_user.is_authenticated:
-            from flask import g
-
-            if not hasattr(g, "_gamification_progress"):
-                try:
-                    from models.gamification.level_service import LevelService
-
-                    g._gamification_progress = LevelService.get_level_progress(
-                        current_user.id
-                    )
-                except Exception:
-                    g._gamification_progress = None
-            stats = (
-                {"progress": g._gamification_progress}
-                if g._gamification_progress
-                else None
-            )
-        return {"gamification_context": stats}
-
     # Context processor per enum
     @app.context_processor
     def inject_enums():
@@ -899,18 +875,8 @@ def create_app(config_name=None, *, da_script: bool = False):
 
     register_blueprints(app)
 
-    # Register gamification event handlers
-    # This imports the module which auto-registers handlers with EventBus
-    from models.gamification import (  # noqa: F401, F811
-        event_handlers as _gamification_eh,
-    )
-
     # Register rating event handlers
     from models.rating import event_handlers as _rating_eh  # noqa: F401, F811
-
-    # Register gamification notification handlers
-    # Creates notifications for level ups, achievements, streaks, quests
-    from models.gamification import notification_handlers  # noqa: F401
 
     # Register demand-signal handlers (ADR-036): consume signals on gara created
     from models.demand import event_handlers as _demand_eh  # noqa: F401, F811
@@ -918,28 +884,11 @@ def create_app(config_name=None, *, da_script: bool = False):
     # Register SSE bridge - routes domain events to SSE for real-time updates
     from routes import sse_bridge  # noqa: F401
 
-    # Register gamification frontend bridge - pipes events to flash messages for UI
-    from models.gamification import frontend_bridge  # noqa: F401
-
     # Inizializzazione database per applicazione normale (non testing)
     if not app.config.get("TESTING", False):
         with app.app_context():
             db.create_all()
             create_admin_if_not_exists()
-            # Seed gamification achievements (idempotent)
-            from models.gamification.achievement_seeds import seed_achievements
-
-            created, skipped = seed_achievements(db.session)
-            if created > 0:
-                app.logger.info(f"Gamification: seeded {created} achievements")
-            # Seed quest personali della settimana corrente (idempotente).
-            # L'avvio dell'app si ripete ~quotidianamente: ogni nuova settimana
-            # ISO ottiene così le proprie quest, senza scheduler.
-            from models.gamification.quest_seeds import seed_weekly_quests
-
-            quests_created = seed_weekly_quests(db.session)
-            if quests_created > 0:
-                app.logger.info(f"Gamification: seeded {quests_created} weekly quests")
 
     # Domini necessari a Google Analytics 4. Aggiunti alla CSP solo quando il
     # tracking e' effettivamente configurato: una policy piu' larga del
@@ -993,8 +942,8 @@ def create_app(config_name=None, *, da_script: bool = False):
     # cambia l'URL, quindi la cache si invalida da se e un anno e' sicuro.
     #
     # Il resto di /static/ resta sul default conservativo di Flask. `img/` e
-    # `uploads/` sono referenziati a percorso fisso (es. /static/img/chalk1.png
-    # da gamification.js): con una cache lunga un aggiornamento non
+    # `uploads/` sono referenziati a percorso fisso (es. /static/img/chalk9.png
+    # nel saluto della mascotte): con una cache lunga un aggiornamento non
     # raggiungerebbe piu i browser, e non ci sarebbe modo di forzarlo.
     #
     # E una whitelist e non una blacklist di proposito: una cartella nuova

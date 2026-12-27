@@ -1,0 +1,28 @@
+{# templates/components/_player_community.html — 7c
+
+   «Per la community» (ADR-108): che cosa ha fatto per gli altri. Solo fatti,
+   niente soglie e niente graduatoria, e solo a chi ne ha almeno uno.
+
+   Parametri: `community` (`models.percorsi.comunita.per_la_community`). #}
+{% macro riga(icona, testo) %}
+    <div class="c7-rows__row">
+      <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas {{ icona }}"></i></span>
+      <div class="c7-rows__main"><div class="c7-rows__title">{{ testo }}</div></div>
+    </div>
+{% endmacro %}
+{% if community %}
+<section class="c7-stack" data-community>
+  <div class="c7-sechead"><h2>{{ _("Per la community") }}</h2></div>
+  <div class="c7-rows">
+    {% if community.esordienti %}
+    {{ riga("fa-flag-checkered", ngettext("%(num)s giocatore ha esordito in una sua gara", "%(num)s giocatori hanno esordito nelle sue gare", community.esordienti)) }}
+    {% endif %}
+    {% if community.allenati %}
+    {{ riga("fa-bullseye", ngettext("%(num)s persona ha provato i suoi esercizi", "%(num)s persone hanno provato i suoi esercizi", community.allenati)) }}
+    {% endif %}
+    {% if community.sale %}
+    {{ riga("fa-warehouse", ngettext("%(num)s sala aggiunta, in cui ora si gioca", "%(num)s sale aggiunte, in cui ora si gioca", community.sale)) }}
+    {% endif %}
+  </div>
+</section>
+{% endif %}

@@ -3,7 +3,7 @@
 **Il caso d'uso.** Il direttore iscrive la persona sbagliata — due account con
 nomi che si somigliano — e se ne accorge a gara finita, quando in classifica
 generale compaiono due omonimi. La gara è già stata giocata: iscrizione,
-partite, rack, tentativi di esercizio, XP e posizione in classifica sono tutti
+partite, rack, tentativi di esercizio e posizione in classifica sono tutti
 attribuiti a chi non ha mai toccato una stecca.
 
 **Perché non è un'unione di account.** ``UserMergeService`` esiste già e fa una
@@ -22,12 +22,9 @@ Cosa fa, in ordine:
    ``_GARA_SCOPES``, e ``tests/new/unit/test_gara_participant_reassign_map.py``
    cammina il grafo delle chiavi esterne e pretende che ogni tabella
    raggiungibile sia classificata (spostata, cancellata o esclusa con motivo);
-3. **sposta gli XP della gara** — il registro XP è la fonte esatta del livello,
-   quindi i movimenti legati alla gara e alle sue partite cambiano proprietario.
-   Si riconoscono da ``related_entities`` (``gara_id`` / ``match_id``);
-4. **riscrive la categoria**, se gliela si chiede (vedi sotto);
-5. **ricostruisce i derivati** — classifiche di turno, di gara e di campionato,
-   ELO (competitivo e globale), livello, serie e traguardi. Nessun dato derivato
+3. **riscrive la categoria**, se gliela si chiede (vedi sotto);
+4. **ricostruisce i derivati** — classifiche di turno, di gara e di campionato,
+   ELO (competitivo e globale). Nessun dato derivato
    viene *spostato*: sarebbe il modo comodo di sbagliare. Vengono ricalcolati
    dalla fonte di verità, che a quel punto è già corretta.
 
@@ -62,7 +59,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, Callable, Dict, List, Optional, Sequence, Set
+from typing import Any, Callable, Dict, List, Optional, Set
 
 from flask_babel import gettext as _
 from sqlalchemy import Table, and_, delete, select, update
@@ -195,21 +192,6 @@ _SKIPPED_COLUMNS: Set[str] = {
     "match_correction.corrected_by_id",
 }
 
-#: Metriche degli achievement che possono **scendere** dopo lo spostamento.
-#: Solo queste si rivalutano al ribasso: su un requisito booleano o legato a un
-#: evento irripetibile «non idoneo adesso» non vuol dire «non è mai successo».
-_AFFECTED_METRICS: Sequence[str] = (
-    "match_wins",
-    "tournament_participation",
-    "tournament_wins",
-    "tournament_podium",
-    "unique_opponents",
-    "win_streak",
-    "strategies_tried",
-    "challenges_completed",
-    "perfect_challenges",
-)
-
 
 class GaraParticipantReassignService:
     """Sposta da un giocatore a un altro tutto ciò che è successo in una gara."""
@@ -231,8 +213,8 @@ class GaraParticipantReassignService:
 
         **Perché non è una simulazione completa.** Fino al 2026-09-13 far girare
         lo spostamento e poi annullare non funzionava: un ``@transactional``
-        annidato chiudeva la transazione **esterna** invece del savepoint, e il
-        ricalcolo della gamification committava per davvero. Il difetto è
+        annidato chiudeva la transazione **esterna** invece del savepoint, e i
+        ricalcoli committavano per davvero. Il difetto è
         corretto (ADR-061), ma la prova completa resta su una **copia del file
         .db** (vedi lo script): è anche il backup.
 
@@ -258,7 +240,6 @@ class GaraParticipantReassignService:
             "deleted_rows": GaraParticipantReassignService._count_deletions(
                 gara_id, source_id
             ),
-            "moved_xp": GaraParticipantReassignService._select_xp(gara_id, source_id),
             "categoria": GaraParticipantReassignService._categoria_preview(
                 gara, source_id, categoria
             ),
@@ -320,9 +301,6 @@ class GaraParticipantReassignService:
         report["deleted_rows"] = GaraParticipantReassignService._delete_source_rows(
             gara_id, source_id
         )
-        report["moved_xp"] = GaraParticipantReassignService._move_xp(
-            gara_id, source_id, target_id
-        )
 
         # I bulk UPDATE non sincronizzano l'identity map: senza questo i
         # ricalcoli rileggerebbero le righe vecchie dalla sessione.
@@ -346,10 +324,6 @@ class GaraParticipantReassignService:
             gara_id, gara.campionato_id
         )
         GaraParticipantReassignService._recalculate_elo()
-        report["gamification"] = GaraParticipantReassignService._rebuild_gamification(
-            source_id, target_id
-        )
-        GaraParticipantReassignService._mark_leaderboards_stale(source_id, target_id)
 
         db.session.flush()
         db.session.expire_all()
@@ -586,58 +560,6 @@ class GaraParticipantReassignService:
         return deleted
 
     # ---------------------------------------------------------- registro XP
-
-    @staticmethod
-    def _move_xp(gara_id: int, source_id: int, target_id: int) -> Dict[str, Any]:
-        """Sposta i movimenti XP legati alla gara e alle sue partite.
-
-        Il registro XP è **la** fonte del livello (``_rebuild_level`` lo somma),
-        quindi non basta ricalcolare: i movimenti vanno riattribuiti. Si
-        riconoscono da ``related_entities``, il JSON che ogni handler scrive
-        insieme all'XP (``{"gara_id": …}`` per iscrizione/completamento/podio,
-        ``{"match_id": …}`` per vittoria e partecipazione).
-
-        Gli sblocchi di traguardo (``achievement_id``) restano dove sono: sono
-        derivati, e li rimette in riga la revoca/riconciliazione.
-        """
-        from models.gamification.models import XPTransaction
-
-        selezione = GaraParticipantReassignService._select_xp(gara_id, source_id)
-        for txn_id in selezione["ids"]:
-            txn = db.session.get(XPTransaction, txn_id)
-            if txn is not None:
-                txn.user_id = target_id
-
-        db.session.flush()
-        return selezione
-
-    @staticmethod
-    def _select_xp(gara_id: int, source_id: int) -> Dict[str, Any]:
-        """Quali movimenti XP del sorgente appartengono alla gara. Non scrive."""
-        from models.gamification.models import XPTransaction
-        from models.match.models import Match
-
-        match_ids = {
-            row[0]
-            for row in db.session.query(Match.id).filter(Match.gara_id == gara_id)
-        }
-
-        ids: List[int] = []
-        amount = 0
-        for txn in XPTransaction.query.filter_by(user_id=source_id).all():
-            related = GaraParticipantReassignService._parse_related(
-                txn.related_entities
-            )
-            if not related:
-                continue
-            if (
-                related.get("gara_id") == gara_id
-                or related.get("match_id") in match_ids
-            ):
-                ids.append(txn.id)
-                amount += txn.xp_amount or 0
-
-        return {"count": len(ids), "xp_amount": amount, "ids": ids}
 
     @staticmethod
     def _parse_related(raw: Optional[str]) -> Dict[str, Any]:
@@ -892,40 +814,6 @@ class GaraParticipantReassignService:
 
         RatingCalculationService.recalculate_all_pools()
 
-    @staticmethod
-    def _rebuild_gamification(source_id: int, target_id: int) -> Dict[str, Any]:
-        """Rimette in riga livello, serie e traguardi dei due account.
-
-        Sul **sorgente** si passa prima dalla revoca: la ricostruzione da sola
-        sa solo sbloccare (lo sblocco è monotòno per scelta di dominio), e senza
-        revoca resterebbe acceso un traguardo su una gara che non ha giocato.
-        La revoca è comunque un *ricalcolo*: se altre gare reggono il requisito,
-        il traguardo resta. L'XP del traguardo tolto torna indietro con un
-        movimento compensativo, quindi va fatta **prima** del ricalcolo del
-        livello, che somma il registro.
-        """
-        from models.gamification.achievement_service import AchievementService
-        from models.gamification.recalc_service import GamificationRecalcService
-
-        revoked = AchievementService.revoke_no_longer_earned(
-            source_id, _AFFECTED_METRICS
-        )
-        db.session.flush()
-
-        return {
-            "source_revoked_achievements": revoked,
-            "source": GamificationRecalcService.rebuild_for_user(source_id),
-            "target": GamificationRecalcService.rebuild_for_user(target_id),
-        }
-
-    @staticmethod
-    def _mark_leaderboards_stale(source_id: int, target_id: int) -> None:
-        from models.gamification.models import LeaderboardEntry
-
-        db.session.query(LeaderboardEntry).filter(
-            LeaderboardEntry.user_id.in_([source_id, target_id])
-        ).update({"is_stale": True}, synchronize_session=False)
-
     # -------------------------------------------------------------- report
 
     @staticmethod
@@ -976,15 +864,6 @@ class GaraParticipantReassignService:
                 for r in rows
             ]
 
-        from models.gamification.models import UserLevel
-
-        def _level(uid: int):
-            lvl = db.session.get(UserLevel, uid)
-            return {
-                "total_xp": lvl.total_xp if lvl else 0,
-                "current_level": lvl.current_level if lvl else 1,
-            }
-
         return {
             "gara_classification": _gara_rows(),
             "campionato_classification": _campionato_rows(),
@@ -992,7 +871,6 @@ class GaraParticipantReassignService:
                 source_id: GaraParticipantReassignService._elo(source_id),
                 target_id: GaraParticipantReassignService._elo(target_id),
             },
-            "level": {source_id: _level(source_id), target_id: _level(target_id)},
         }
 
     @staticmethod

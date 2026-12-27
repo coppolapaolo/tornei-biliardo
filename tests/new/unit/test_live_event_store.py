@@ -193,8 +193,8 @@ def test_il_cursore_e_l_id_e_non_salta_niente():
 
 def test_il_cursore_iniziale_e_l_ultimo_id_scritto():
     assert current_cursor() == 0
-    emit_event(EventScope.USER, 1, "xp_gained", {"xp": 10})
-    emit_event(EventScope.USER, 2, "xp_gained", {"xp": 20})
+    emit_event(EventScope.USER, 1, "notification", {"n": 10})
+    emit_event(EventScope.USER, 2, "notification", {"n": 20})
     assert current_cursor() == events_since(EventScope.USER, 2, 0)[0]["id"]
 
 
@@ -224,7 +224,7 @@ def test_gli_eventi_piu_vecchi_di_un_minuto_spariscono():
 
     with patch("models.live_event.time.time", return_value=1000.0):
         emit_event(EventScope.GARA, 42, "match_completed", {"n": 1})
-        emit_event(EventScope.USER, 7, "xp_gained", {"n": 2})
+        emit_event(EventScope.USER, 7, "notification", {"n": 2})
 
     live_event._last_sweep = 0.0
     with patch("models.live_event.time.time", return_value=1000.0 + MAX_EVENT_AGE + 1):

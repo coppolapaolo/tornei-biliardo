@@ -17,9 +17,6 @@ Events Routed:
         (my_match_completed)
     - CompetitionCompletedEvent → gara scope (gara_completed)
     - InscriptionCreatedEvent → gara scope (inscription_added)
-    - XPGainedEvent → user scope (xp_gained)
-    - LevelUpEvent → user scope (level_up)
-    - AchievementUnlockedEvent → user scope (achievement)
 """
 
 import logging
@@ -29,11 +26,6 @@ from models.events.match_events import MatchCompletedEvent
 from models.events.competition_events import (
     CompetitionCompletedEvent,
     InscriptionCreatedEvent,
-)
-from models.gamification.events import (
-    XPGainedEvent,
-    LevelUpEvent,
-    AchievementUnlockedEvent,
 )
 from models.live_event import emit_gara_event, emit_user_event
 
@@ -119,63 +111,5 @@ def on_inscription_created(event: InscriptionCreatedEvent) -> None:
             "user_id": event.user_id,
             "username": event.username,
             "inscription_status": event.inscription_status,
-        },
-    )
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Gamification Events → User SSE
-# ═══════════════════════════════════════════════════════════════════════════
-
-
-@EventBus.subscribe(XPGainedEvent)
-def on_xp_gained(event: XPGainedEvent) -> None:
-    """Route XP gained event to user SSE."""
-    logger.debug(f"SSE Bridge: XPGainedEvent user_id={event.user_id}")
-
-    emit_user_event(
-        event.user_id,
-        "xp_gained",
-        {
-            "xp_amount": event.xp_amount,
-            "transaction_type": event.transaction_type.value,
-            "new_total_xp": event.new_total_xp,
-            "level_before": event.level_before,
-            "level_after": event.level_after,
-        },
-    )
-
-
-@EventBus.subscribe(LevelUpEvent)
-def on_level_up(event: LevelUpEvent) -> None:
-    """Route level up event to user SSE."""
-    logger.debug(f"SSE Bridge: LevelUpEvent user_id={event.user_id}")
-
-    emit_user_event(
-        event.user_id,
-        "level_up",
-        {
-            "old_level": event.old_level,
-            "new_level": event.new_level,
-            "unlocks": event.unlocks,
-            "total_xp": event.total_xp,
-        },
-    )
-
-
-@EventBus.subscribe(AchievementUnlockedEvent)
-def on_achievement_unlocked(event: AchievementUnlockedEvent) -> None:
-    """Route achievement unlocked event to user SSE."""
-    logger.debug(f"SSE Bridge: AchievementUnlockedEvent user_id={event.user_id}")
-
-    emit_user_event(
-        event.user_id,
-        "achievement",
-        {
-            "achievement_id": event.achievement_id,
-            "achievement_name": event.achievement_name,
-            "achievement_slug": event.achievement_slug,
-            "achievement_category": event.achievement_category,
-            "xp_awarded": event.xp_awarded,
         },
     )

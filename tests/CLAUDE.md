@@ -48,7 +48,7 @@ The test suite follows a modern pytest-based approach with clear separation betw
 ### Integration Tests (`new/integration/`)
 **Purpose**: Test component interactions and data flow
 
-Integration tests live in `tests/new/integration/` (one file per flow; `gamification/` has its own subfolder).
+Integration tests live in `tests/new/integration/` (one file per flow).
 
 **Testing Approach**:
 - Real database connections (SQLite)
@@ -159,15 +159,8 @@ messaggio, uno stato che la pagina non mostra.
 
 ### Frontend Headless Tests (`frontend/` — jsdom, Node)
 **Purpose**: Test the deterministic **client-side JS logic** that the Python
-suite cannot reach (no browser). Currently covers the gamification badge /
-anti-invasiveness intensity scale (§11/§11-quater).
+suite cannot reach (no browser).
 
-- **File**: `tests/frontend/test_gamification_badge.cjs` — loads the *real*
-  `static/js/gamification.js` in a jsdom window and asserts: XP → no toast
-  (badge-only), level-up → one toast exempt from the session cap + glow + level
-  update, cap = 1 capped toast/session (with reset + privacy degrade),
-  `prefers-reduced-motion` no-op, confetti only on strong events,
-  welcome/nudge/unlock toasts. **26 checks**.
 - **File**: `tests/frontend/test_x_challenge_section.cjs` — carica i veri
   `static/js/x_challenge_section.js` e `static/js/bracket_options.js` e verifica
   `form.checkValidity()`, cioè la differenza fra «Salva funziona» e «Salva non
@@ -191,9 +184,6 @@ anti-invasiveness intensity scale (§11/§11-quater).
   (jsdom is the only dependency; `node_modules` is gitignored).
 - **Standalone toolchain**: decoupled from pytest; CI runs it as its own step.
   Run it locally after touching the JS under `static/js/` that has a suite here.
-- **Scope**: covers the *automatable* subset of
-  `docs/reference/GAMIFICATION_V3_MANUAL_TEST_REPORT.md` (24/36 rows `✅ auto`);
-  the remaining 12 rows are visual and stay a human browser gate.
 
 ## Test Markers and Categories
 
@@ -246,7 +236,7 @@ Configuration in `pytest.ini` (`[pytest]`, `--strict-markers`: an undeclared mar
 - **Do not use `db.session.refresh()`** - Use `db.session.get()` for test isolation
 - **Keep unit/integration tests short** (30-50 lines, one behavior): long flows belong in `tests/new/e2e/`, through the HTTP drivers
 - **Do not share state between tests** - Each test must be independent
-- **Do not clear `EventBus._handlers = {}`** - This removes ALL handlers (notification, gamification, etc.) and breaks other tests running in parallel. Instead, save handlers before test and restore after:
+- **Do not clear `EventBus._handlers = {}`** - This removes ALL handlers (notification, rating, etc.) and breaks other tests running in parallel. Instead, save handlers before test and restore after:
   ```python
   @pytest.fixture(autouse=True)
   def preserve_handlers():

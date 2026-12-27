@@ -1,7 +1,7 @@
 # ADR-019: Gamification ABAC (Attribute-Based Access Control) Migration
 
 ## Status
-Accepted
+Superseded da [ADR-108](ADR-108-via-punti-livelli-e-badge.md) (2026-12-27)
 
 ## Date
 2026-01-26

@@ -129,10 +129,11 @@ blocks:
       next step»: two numbers (your Elo with its recent change, say, or your
       drill score), a small chart of the trend and a strip of your latest
       activities, each with its result or finishing position. The button at the
-      bottom — called **«All your numbers»** or **«Streak and ranking»**
-      depending on what you have to show — opens three or four extra rows: your
-      current streak, your position in a championship, drills completed, your
-      level. It always starts closed: one tap opens it.
+      bottom — called **«All your numbers»** or **«Weeks and ranking»**
+      depending on what you have to show — opens a few extra rows: in how
+      many of the last 12 weeks you played or practised, your position in a
+      championship, drills completed. A week you skip takes one away, it does
+      not reset anything. It always starts closed: one tap opens it.
 
   - type: note
     tone: info

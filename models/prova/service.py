@@ -458,7 +458,7 @@ class ProvaService:
         figli prima dei padri, con `PRAGMA foreign_keys=ON` rispettato: nessun
         elenco di tabelle scritto a mano (ADR-058). I fittizi sono righe
         `user` che riferiscono la radice, quindi cadono nella stessa passata
-        con tutto ciò che li riferisce — rating, notifiche, XP.
+        con tutto ciò che li riferisce — rating, notifiche.
 
         Due cose non hanno chiave esterna e si tolgono a mano: le
         assegnazioni dei direttori (`entity_id` polimorfico) e i fittizi

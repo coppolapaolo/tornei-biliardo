@@ -26,6 +26,7 @@ Conservata per due ragioni:
 - [`2026-01-spareggio-ssr-spec.md`](./2026-01-spareggio-ssr-spec.md) — spec spareggio SSR (implementato in `models/competition/spareggio_service.py`)
 - [`2026-02-handoff-technical-debt.md`](./2026-02-handoff-technical-debt.md) — handoff refactoring technical debt (round 1-6 completi)
 - [`2026-04-bmad-project-overview.md`](./2026-04-bmad-project-overview.md) — snapshot project overview generato da BMad il 2026-04-04 (sostituito dalla rigenerazione corrente)
+- [`2026-12-gamification/`](./2026-12-gamification/) — sistema di XP, livelli, badge, missioni e serie, tolto con l'ADR-108
 
 ## Quando aggiungere qui
 

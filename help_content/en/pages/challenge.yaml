@@ -3,12 +3,12 @@ section: giocare
 kind: approfondimento
 audience: [giocatore]
 minutes: 4
-summary: "Skill drills you do on your own: for practice, for unlocking milestones, and — inside a competition — for settling tie-breaks."
+summary: "Skill drills you do on your own: for practice and — inside a competition — for settling tie-breaks."
 screens: [challenge.today, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
   challenge.training_summary,
   challenge.start_attempt, challenge.attempt_detail, challenge.create_challenge,
   challenge.edit_challenge, challenge.duplicate_challenge, challenge.challenge_statistics, player.challenge_detail]
-related: [disegnare_un_drill, progressi, numero_dispari, esami]
+related: [disegnare_un_drill, numero_dispari, esami]
 
 blocks:
   - type: text
@@ -586,7 +586,6 @@ blocks:
       - "**Practising** a specific shot and measuring your progress over time."
       - "**Not sitting out** when an odd number leaves someone without an opponent."
       - "**Settling level finishes** without having to replay a whole match."
-      - "**Unlocking milestones** and earning experience points (see [Your progress](/aiuto/account/progressi))."
 
   - type: faq
     items:

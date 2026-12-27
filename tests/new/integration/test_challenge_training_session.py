@@ -206,8 +206,8 @@ class TestUnaProvaUnaRichiesta:
 
         Se il taglio fosse sbagliato — POST che apre e si aspetta una seconda
         chiamata per chiudere — a DB resterebbero righe con `completed=False`
-        che nessuno chiude piu', e il conteggio dei drill completati (che
-        alimenta i gate di gamification) andrebbe alla deriva senza errori.
+        che nessuno chiude piu', e il conteggio dei drill completati
+        andrebbe alla deriva senza errori.
         """
         login(client, player)
 

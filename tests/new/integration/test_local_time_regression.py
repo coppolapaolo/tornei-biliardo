@@ -24,7 +24,6 @@ SURFACES = (
     "routes/exam/requests.py",
     "routes/individual_match/proposals.py",
     "routes/admin/competition/inscriptions.py",
-    "routes/gamification/admin.py",
     "routes/individual_match/matches.py",
 )
 
@@ -35,8 +34,6 @@ SURFACES = (
 REPOPULATED_FIELDS = (
     ("templates/components/_modify_dates_modal.html", "inscription_start"),
     ("templates/components/_modify_dates_modal.html", "inscription_end"),
-    ("templates/gamification/admin/quest_form.html", "start_date"),
-    ("templates/gamification/admin/quest_form.html", "end_date"),
     ("templates/individual_match/match_detail.html", "started_at"),
     ("templates/individual_match/match_detail.html", "ended_at"),
 )

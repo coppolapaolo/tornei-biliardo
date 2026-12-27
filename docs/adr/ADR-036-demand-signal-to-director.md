@@ -182,7 +182,7 @@ admin e resta com'era, così come l'avviso al director che copre la zona.
   `AvailabilityService.city_centroid_for`.
 
 ## Riferimenti
-- `docs/reference/GAMIFICATION_V3.md` §10, §10-ter, §11
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md` §10, §10-ter, §11
 - ADR-034, ADR-033, ADR-028
 - File: `models/demand/*`, `models/user/models.py`, `routes/demand.py`,
   `models/notification/models.py`

@@ -39,7 +39,7 @@ hints:
 
   - id: home.tutti_i_numeri
     label: "Tutti i tuoi numeri"
-    short: "Apre tre o quattro righe in più: serie in corso, posizione in campionato, esercizi completati, livello. Parte sempre chiuso, si apre con un tocco."
+    short: "Apre qualche riga in più: settimane in cui hai giocato, posizione in campionato, esercizi completati. Parte sempre chiuso, si apre con un tocco."
     anchor: home-tutti-i-numeri
     screens: [dashboard.dashboard]
     page: primo_accesso
@@ -538,14 +538,6 @@ hints:
     page: profilo_e_statistiche
     section: viste
 
-  - id: profilo.livello
-    label: "Livello"
-    short: "Misura quanto usi l'app, non quanto giochi bene. Per la bravura c'è il rating."
-    anchor: profilo-livello
-    screens: [gamification.dashboard]
-    page: progressi
-    section: xp
-
   # --- Campionato ----------------------------------------------------------
   - id: campionato.classifica
     label: "Sistema di classifica"
@@ -810,7 +802,7 @@ hints:
 
   - id: allenamento.annulla
     label: "Annulla l'ultima"
-    short: "Toglie l'ultima prova registrata. Torna indietro anche l'XP: serve a correggere un tocco sbagliato, non a rigiocarsi il punteggio."
+    short: "Toglie l'ultima prova registrata. Serve a correggere un tocco sbagliato, non a rigiocarsi il punteggio."
     anchor: allenamento-annulla
     screens: [challenge.training_session]
     page: challenge

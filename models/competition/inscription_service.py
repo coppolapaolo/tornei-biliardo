@@ -297,7 +297,7 @@ class InscriptionService:
         if not is_waitlist and gara.odd_number_policy == "no":
             InscriptionService._promote_from_parity_waitlist(gara_id)
 
-        # Emit InscriptionCreatedEvent for gamification
+        # Emit InscriptionCreatedEvent
         from models.events.competition_events import InscriptionCreatedEvent
         from models.events.base import EventBus
 

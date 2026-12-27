@@ -206,12 +206,6 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
     from models.competition.models import Inscription
     from models.classification.models import Classification
     from models.challenge.models import ChallengeAttempt
-    from models.gamification.models import (
-        UserLevel,
-        UserAchievement,
-        StreakTracker,
-        XPTransaction,
-    )
     from models.user.privacy_service import PrivacyService
 
     user = db.session.get(User, user_id)
@@ -362,65 +356,6 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
         for attempt in challenge_attempts
     ]
 
-    # 7. Gamification - Level & XP
-    user_level = db.session.get(UserLevel, user_id)
-    gamification_data: Dict[str, Any] = {
-        "level": {
-            "current_level": user_level.current_level if user_level else 1,
-            "total_xp": user_level.total_xp if user_level else 0,
-            "current_xp": user_level.current_xp if user_level else 0,
-        },
-        "achievements": [],
-        "streaks": [],
-        "xp_transactions": [],
-    }
-
-    # Achievements
-    achievements = UserAchievement.query.filter_by(
-        user_id=user_id, is_unlocked=True
-    ).all()
-    gamification_data["achievements"] = [
-        {
-            "achievement_slug": ach.achievement.slug if ach.achievement else None,
-            "achievement_name": ach.achievement.name if ach.achievement else None,
-            "unlocked_at": serialize_date(ach.unlocked_at) if ach.unlocked_at else None,
-        }
-        for ach in achievements
-    ]
-
-    # Streaks
-    streaks = StreakTracker.query.filter_by(user_id=user_id).all()
-    gamification_data["streaks"] = [
-        {
-            "streak_type": streak.streak_type.value if streak.streak_type else None,
-            "current_streak": streak.current_streak,
-            "longest_streak": streak.longest_streak,
-            "freeze_count": streak.freeze_count,
-        }
-        for streak in streaks
-    ]
-
-    # XP Transactions (last 100)
-    xp_transactions = (
-        XPTransaction.query.filter_by(user_id=user_id)
-        .order_by(XPTransaction.created_at.desc())
-        .limit(100)
-        .all()
-    )
-    gamification_data["xp_transactions"] = [
-        {
-            "transaction_type": (
-                tx.transaction_type.value if tx.transaction_type else None
-            ),
-            "xp_amount": tx.xp_amount,
-            "reason": tx.reason,
-            "level_before": tx.level_before,
-            "level_after": tx.level_after,
-            "created_at": serialize_date(tx.created_at) if tx.created_at else None,
-        }
-        for tx in xp_transactions
-    ]
-
     return {
         "export_date": serialize_date(utc_now()),
         "export_version": "1.0",
@@ -431,7 +366,6 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
         "individual_matches": individual_matches_data,
         "classifications": classifications_data,
         "challenges": challenges_data,
-        "gamification": gamification_data,
     }
 
 

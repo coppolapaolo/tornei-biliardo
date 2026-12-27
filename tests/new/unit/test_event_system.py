@@ -67,7 +67,7 @@ class TestEventBus:
     def setup_method(self):
         """Snapshot e azzera gli handler per testare l'EventBus isolato."""
         # NON usare clear_handlers() senza ripristino: cancellerebbe gli
-        # handler reali dell'app (rating/notification/gamification) per tutti
+        # handler reali dell'app (rating/notification) per tutti
         # i test successivi dello stesso worker xdist. Vedi CLAUDE.md.
         self._original_handlers = {k: list(v) for k, v in EventBus._handlers.items()}
         EventBus.clear_handlers()

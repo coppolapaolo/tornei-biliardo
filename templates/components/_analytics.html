@@ -6,8 +6,7 @@
    Stesso principio del fail-safe di GLITCHTIP_DSN in app.py.
 
    Gli admin sono esclusi dal tracking: le visite di chi gestisce il sito
-   falserebbero i numeri (coerente con l'esclusione admin gia' applicata dal
-   bridge gamification). #}
+   falserebbero i numeri. #}
 {% if config.GA_MEASUREMENT_ID and not (current_user.is_authenticated and current_user.is_admin) %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ config.GA_MEASUREMENT_ID }}"></script>
 <script>

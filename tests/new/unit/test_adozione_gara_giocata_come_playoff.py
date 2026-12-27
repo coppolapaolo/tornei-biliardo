@@ -10,7 +10,7 @@ gara standalone e ci ha giocato la finale in otto. Il campionato è rimasto
 risultato**: la gara giocata entra nel campionato come finale (chiave alla
 configurazione, numero, peso), gli inviti di chi ha giocato risultano accettati
 e registrati dal direttore, la gara di playoff vuota sparisce e la classifica
-generale si ricalcola. Partite, rack, ELO e XP restano dove sono: cambia solo a
+generale si ricalcola. Partite, rack ed ELO restano dove sono: cambia solo a
 chi appartiene la gara.
 """
 

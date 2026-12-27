@@ -284,7 +284,7 @@ Due scelte prese nell'implementazione, da confermare col committente:
 
 - `docs/redesign-7c/accoglienza/README.md`, «Chiunque organizza una gara»
 - `docs/reference/SPECIFICHE.md`, «Chi organizza una gara»
-- `docs/reference/GAMIFICATION_V3.md` §8, emendamento del 2026-12-20
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md` §8, emendamento del 2026-12-20
 - ADR-028 (allowlist), ADR-041 (ruoli concedibili), ADR-058 (prova), ADR-085
   (non registrati)
 
