@@ -6,7 +6,6 @@ Copre:
 - inscription_service.can_start_with_current_inscriptions — esclude is_withdrawn
 - level_service.check_unlock_eligibility — metodo ripristinato (no AttributeError)
 - quest_service — nessun ZeroDivisionError con target_progress=0 (record legacy)
-- venue_manager_service.process_venue_manager_request — imposta processed_at
 """
 
 import uuid
@@ -251,60 +250,3 @@ class TestQuestZeroTargetNoCrash:
         # Prima del fix: ZeroDivisionError nel calcolo della percentuale
         stats = QuestService.get_quest_statistics(quest.id)
         assert stats is not None
-
-
-# ---------------------------------------------------------------------------
-# venue_manager_service: processed_at impostato su approve/reject
-# ---------------------------------------------------------------------------
-class TestVenueRequestProcessedAt:
-    def _setup(self, db_session, suffix):
-        from models.location.models import BilliardHall
-
-        admin = _user(suffix, "vm_admin", role="admin")
-        applicant = _user(suffix, "vm_user")
-        db_session.add_all([admin, applicant])
-        db_session.flush()
-
-        venue = BilliardHall(name=f"Sala {suffix}", city="Roma")
-        db_session.add(venue)
-        db_session.flush()
-        return admin, applicant, venue
-
-    def _make_request(self, db_session, applicant, venue):
-        from models.user.models import VenueManagerRequest
-        from models.status_enum import VenueManagerRequestStatus
-
-        req = VenueManagerRequest(
-            user_id=applicant.id,
-            venue_id=venue.id,
-            status=VenueManagerRequestStatus.PENDING.value,
-        )
-        db_session.add(req)
-        db_session.flush()
-        return req
-
-    def test_approve_sets_processed_at(self, db_session):
-        from models.user.venue_manager_service import VenueManagerService
-
-        suffix = uuid.uuid4().hex[:8]
-        admin, applicant, venue = self._setup(db_session, suffix)
-        req = self._make_request(db_session, applicant, venue)
-
-        VenueManagerService.process_venue_manager_request(
-            admin_user=admin, request_id=req.id, approve=True, notes="ok"
-        )
-        db_session.flush()
-        assert req.processed_at is not None
-
-    def test_reject_sets_processed_at(self, db_session):
-        from models.user.venue_manager_service import VenueManagerService
-
-        suffix = uuid.uuid4().hex[:8]
-        admin, applicant, venue = self._setup(db_session, suffix)
-        req = self._make_request(db_session, applicant, venue)
-
-        VenueManagerService.process_venue_manager_request(
-            admin_user=admin, request_id=req.id, approve=False, notes="no"
-        )
-        db_session.flush()
-        assert req.processed_at is not None

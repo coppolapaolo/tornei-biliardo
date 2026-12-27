@@ -19,6 +19,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Il gestore di una sala si dichiara da sé.** Se nessuno gestisce la sala,
+  basta premere «Gestisco io questa sala» e vale da subito; se un gestore c'è,
+  la richiesta arriva a lui, che può passarla o rifiutare, e può lasciarla
+  quando vuole. Prima decideva sempre l'amministratore, e il pulsante non
+  compariva a nessuno perché chiedeva un traguardo irraggiungibile. In cambio
+  ogni modifica alla scheda resta scritta: chi, quando, che cosa (ADR-102).
 - **Punti di campionato anche oltre il sedicesimo posto.** In un campionato a
   piazzamenti il direttore tocca «Aggiungi una banda» e scrive quanto valgono
   i posti 17°-32°, poi 33°-64° e 65°-128°. Prima il modulo si fermava al 16°,

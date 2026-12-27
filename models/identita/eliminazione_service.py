@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Optional
 
 from models.base import db
+from models.location.gestione import libera_le_sale_di
 from models.prova.service import ProvaService
 from models.transaction.manager import transactional
 from models.user.models import User
@@ -49,4 +50,5 @@ class EliminazioneService:
         # l'account perda il ruolo: dopo nessuno potrebbe più eliminarle.
         ProvaService.elimina_prove_del_direttore(user_id)
 
+        libera_le_sale_di(user_id)
         user.anonymize()

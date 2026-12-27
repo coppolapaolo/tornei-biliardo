@@ -180,58 +180,38 @@ class NotificationEventHandlers:
     def handle_venue_manager_request_created(
         event: VenueManagerRequestCreatedEvent,
     ) -> None:
-        """Handle venue manager request created by notifying admins."""
+        """Qualcuno chiede una sala che ha già un gestore: lo dice a lui."""
         try:
-            priority = (
-                NotificationPriority.HIGH
-                if event.is_contested
-                else NotificationPriority.NORMAL
-            )
-            title = (
-                _l("Nuova Richiesta Gestore (CONTESA)")
-                if event.is_contested
-                else _l("Nuova Richiesta Gestore")
-            )
 
             def message() -> str:
                 testo = _(
-                    "L'utente %(username)s ha richiesto di gestire la sede "
-                    "'%(sede)s'.",
+                    "%(username)s chiede di gestire «%(sede)s». Puoi passargliela "
+                    "o rifiutare: decidi tu.",
                     username=event.username,
                     sede=event.venue_name,
                 )
-                testo += " " + _(
-                    "Motivazione: %(motivazione)s", motivazione=event.motivation
-                )
-                if event.is_contested:
+                if event.motivation:
                     testo += " " + _(
-                        "ATTENZIONE: Questa richiesta è contesa da altri "
-                        "gestori esistenti."
+                        "Motivazione: %(motivazione)s", motivazione=event.motivation
                     )
                 return testo
 
-            # Notify all admins about the new venue manager request
-            for admin_id in event.admin_user_ids:
-                NotificationService.create_notification(
-                    user_id=admin_id,
-                    notification_type=NotificationType.SYSTEM_ANNOUNCEMENT,
-                    title=title,
-                    message=message,
-                    priority=priority,
-                    related_entities={
-                        "request_id": event.request_id,
-                        "user_id": event.user_id,
-                        "username": event.username,
-                        "venue_id": event.venue_id,
-                        "venue_name": event.venue_name,
-                        "is_contested": event.is_contested,
-                    },
-                    action_url="/admin/manager-requests",
-                    action_text=_l("Gestisci Richiesta"),
-                )
-            logger.info(
-                f"Sent venue manager request notifications for request "
-                f"{event.request_id}"
+            NotificationService.create_notification(
+                user_id=event.manager_id,
+                notification_type=NotificationType.SYSTEM_ANNOUNCEMENT,
+                title=_l(
+                    "Qualcuno chiede di gestire «%(sede)s»", sede=event.venue_name
+                ),
+                message=message,
+                priority=NotificationPriority.HIGH,
+                related_entities={
+                    "request_id": event.request_id,
+                    "user_id": event.user_id,
+                    "username": event.username,
+                    "venue_id": event.venue_id,
+                    "venue_name": event.venue_name,
+                },
+                action_url=f"/admin/venues/{event.venue_id}#gestione",
             )
         except Exception as e:
             logger.error(
@@ -251,9 +231,7 @@ class NotificationEventHandlers:
                 priority = NotificationPriority.HIGH
             elif event.status == "revoked":
                 # Revoca di una gestione già attiva (non un rifiuto di richiesta):
-                # VenueManagerService.revoke_venue_manager pubblica
-                # status="revoked". Prima cadeva nell'else "rejected" → messaggio
-                # fuorviante "richiesta ... rifiutata".
+                # senza il suo ramo direbbe "richiesta ... rifiutata".
                 title = _l("Gestione Sede '%(sede)s' Revocata", sede=sede)
                 priority = NotificationPriority.NORMAL
             else:  # rejected
@@ -261,7 +239,6 @@ class NotificationEventHandlers:
                 priority = NotificationPriority.NORMAL
 
             def message() -> str:
-                contatta = _("Per maggiori informazioni, contatta l'amministratore.")
                 if event.status == "approved":
                     testo = _(
                         "Congratulazioni! La tua richiesta di gestire la sede "
@@ -276,6 +253,9 @@ class NotificationEventHandlers:
                         "La gestione della sede '%(sede)s' ti è stata revocata.",
                         sede=sede,
                     )
+                    testo += " " + _(
+                        "Per maggiori informazioni, contatta l'amministratore."
+                    )
                 else:
                     testo = _(
                         "La tua richiesta di gestire la sede '%(sede)s' è stata "
@@ -284,7 +264,7 @@ class NotificationEventHandlers:
                     )
                 if event.notes:
                     testo += " " + _("Motivo: %(motivo)s", motivo=event.notes)
-                return testo + " " + contatta
+                return testo
 
             NotificationService.create_notification(
                 user_id=event.user_id,

@@ -30,9 +30,7 @@ from .permissions import PermissionChecker, RoleRequirement
 from .services import (
     UserService,
     DirectorRequestService,
-    VenueManagementService,
 )
-from .venue_manager_service import VenueManagerService
 from .privacy_models import (
     UserPrivacySetting,
     HiddenMatch,
@@ -73,8 +71,6 @@ __all__ = [
     # Services
     "UserService",
     "DirectorRequestService",
-    "VenueManagerService",
-    "VenueManagementService",
     "PrivacyService",
 ]
 
@@ -120,8 +116,6 @@ def get_user_services():
     return {
         "UserService": UserService,
         "DirectorRequestService": DirectorRequestService,
-        "VenueManagerService": VenueManagerService,
-        "VenueManagementService": VenueManagementService,
         "PrivacyService": PrivacyService,
         "RoleGrantService": RoleGrantService,
     }

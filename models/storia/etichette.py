@@ -24,6 +24,24 @@ ETICHETTE: Dict[str, object] = {
     "time": _l("Ora"),
     "available_tables": _l("Tavoli"),
     "description": _l("Descrizione"),
+    # La scheda di una sala (ADR-102).
+    "address": _l("Indirizzo"),
+    "city": _l("Città"),
+    "postal_code": _l("CAP"),
+    "country": _l("Paese"),
+    "phone": _l("Telefono"),
+    "email": _l("Email"),
+    "website": _l("Sito Web"),
+    "number_of_tables": _l("Numero Tavoli"),
+    "hourly_rate": _l("Tariffa Oraria"),
+    "latitude": _l("Latitudine"),
+    "longitude": _l("Longitudine"),
+    "verified": _l("Verificata"),
+    "table_types": _l("Tipi di Tavoli"),
+    "servizi": _l("Servizi"),
+    "numeri_tavoli": _l("Numerazione dei tavoli"),
+    "orari": _l("Orari"),
+    "gestore": _l("Gestore"),
     "rounds_count": _l("Numero di turni"),
     "min_participants": _l("Minimo iscritti"),
     "max_participants": _l("Capienza"),
@@ -246,10 +264,12 @@ def valore(campo: str, grezzo: str | None) -> str:
 
         esercizio = db.session.get(Challenge, int(grezzo))
         return esercizio.get_display_name() if esercizio else grezzo
+    if campo == "gestore" and not grezzo:
+        return _("nessuno")
     if campo == "spareggio" and grezzo:
         punteggi = (voce.split(":") for voce in grezzo.split(","))
         return " · ".join(f"{valore('giocatore', chi)} {p}" for chi, p in punteggi)
-    if campo == "giocatore" and grezzo:
+    if campo in ("giocatore", "gestore") and grezzo:
         from models.base import db
         from models.user.models import User
 
