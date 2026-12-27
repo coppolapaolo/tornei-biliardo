@@ -5012,8 +5012,9 @@ class TestGiudizioDopoLaGara:
     def test_la_contesa_scatta_alla_seconda_segnalazione(self, db_session):
         """`SPECIFICHE.md` riga 235.
 
-        > Quando almeno **2** giocatori dicono che la gara non si è giocata, la
-        > gara è **contesa**. […] fino a quella data la contesa mandava una
+        > Quando almeno **2** giocatori, e **più della metà di quelli
+        > registrati** […], dicono che la gara non si è giocata, la gara è
+        > **contesa**. […] fino a quella data la contesa mandava una
         > notifica all'amministratore […] Tolta: la contestazione agisce da sola.
         """
         from models.giudizio.models import GaraContesa
@@ -5169,14 +5170,19 @@ class TestLaGaraDiChiNonEAncoraGarante:
             is StatoGaranzia.DEFINITIVA
         )
 
-    def test_la_gara_e_contestata_da_2_contestazioni(self):
-        """`SPECIFICHE.md` riga 202.
+    @pytest.mark.parametrize(
+        "registrati, servono", [(1, None), (2, 2), (3, 2), (4, 3), (5, 3), (11, 6)]
+    )
+    def test_la_gara_e_contestata_da_piu_della_meta(self, registrati, servono):
+        """`SPECIFICHE.md` riga 202, nota del 2026-12-27.
 
-        > Con **2 contestazioni** la gara è **contestata**
+        > Quando contestano **almeno 2** iscritti, e **più della metà di quelli
+        > registrati** […] la gara è **contestata**
         """
-        from models.organizzatore.garanzia import CONTESTAZIONI_PER_LA_GARA
+        from models.giudizio.regole import gara_contesa
 
-        assert CONTESTAZIONI_PER_LA_GARA == 2
+        bastano = [n for n in range(registrati + 1) if gara_contesa(n, registrati)]
+        assert (bastano[0] if bastano else None) == servono
 
 
 class TestHandicapInTriangoli:

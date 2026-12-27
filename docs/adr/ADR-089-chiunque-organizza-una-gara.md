@@ -295,7 +295,8 @@ restano permessi anche alla prima gara, e che la difesa contro le gare finte
 è la contestazione, che agisce da sola: la gara di chi organizza da sé e non
 è ancora garante non muove l'ELO per sette giorni, e due iscritti che dicono
 «non ho giocato» la tolgono dall'ELO e dai conti di chi organizza — prima
-gara, campionato dopo tre gare, voto. Disegno e motivi nell'ADR-093.
+gara, campionato dopo tre gare, voto (dal 2026-12-27 serve più della metà degli
+iscritti registrati). Disegno e motivi nell'ADR-093.
 
 ## Emendamento (2026-12-20): i non registrati fanno numero
 

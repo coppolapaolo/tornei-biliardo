@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 08:10+0000\n"
+"POT-Creation-Date: 2026-12-27 09:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -766,7 +766,7 @@ msgid ""
 msgstr ""
 
 #: models/challenge/rating_service.py:65 models/challenge/rating_service.py:67
-#: models/giudizio/service.py:380 models/giudizio/service.py:382
+#: models/giudizio/service.py:400 models/giudizio/service.py:402
 msgid "Il voto è un numero da 1 a 5"
 msgstr ""
 
@@ -1844,7 +1844,7 @@ msgstr ""
 #: models/competition/spareggio_service.py:735
 #: models/competition/spareggio_service.py:939
 #: models/competition/withdraw_policy_service.py:96
-#: models/giudizio/service.py:351 models/giudizio/service.py:421
+#: models/giudizio/service.py:371 models/giudizio/service.py:441
 #: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr ""
@@ -3466,39 +3466,39 @@ msgstr ""
 msgid "Bel clima"
 msgstr ""
 
-#: models/giudizio/service.py:338
+#: models/giudizio/service.py:358
 #, python-format
 msgid "Etichetta sconosciuta: %(v)s"
 msgstr ""
 
-#: models/giudizio/service.py:356
+#: models/giudizio/service.py:376
 msgid ""
 "Giudica una gara solo chi l'ha giocata, a gara conclusa, e non chi la "
 "organizza o la dirige."
 msgstr ""
 
-#: models/giudizio/service.py:361 models/giudizio/service.py:431
+#: models/giudizio/service.py:381 models/giudizio/service.py:451
 msgid "Hai già dato il tuo giudizio su questa gara."
 msgstr ""
 
-#: models/giudizio/service.py:426
+#: models/giudizio/service.py:446
 msgid ""
 "Lo può dire solo chi era iscritto alla gara, a gara conclusa, e non chi "
 "la organizza o la dirige."
 msgstr ""
 
-#: models/giudizio/service.py:498
+#: models/giudizio/service.py:518
 #, python-format
 msgid "Com'è andata «%(gara)s»?"
 msgstr ""
 
-#: models/giudizio/service.py:500
+#: models/giudizio/service.py:520
 msgid ""
 "La gara è conclusa: dai un voto a come è stata organizzata. Basta un "
 "tocco."
 msgstr ""
 
-#: models/giudizio/service.py:506
+#: models/giudizio/service.py:526
 msgid "Dai il tuo giudizio"
 msgstr ""
 
@@ -5843,7 +5843,7 @@ msgstr ""
 
 #: models/storia/etichette.py:188 models/storia/etichette.py:189
 #: templates/components/_campionato_general_classification.html:46
-#: templates/components/_unified_rack_history.html:79
+#: templates/components/_unified_rack_history.html:82
 #: templates/direttore/preparazione/_turni.html:91
 #: templates/individual_match/tpa_referto.html:103
 #: templates/player/giudizio_gara.html:40
@@ -18010,8 +18010,8 @@ msgstr ""
 
 #: templates/components/_gara_garanzia.html:19
 msgid ""
-"Due iscritti dicono di non averla giocata: le sue partite non contano per"
-" l'ELO di nessuno. La classifica resta com'è."
+"Più della metà degli iscritti registrati dice di non averla giocata: le "
+"sue partite non contano per l'ELO di nessuno. La classifica resta com'è."
 msgstr ""
 
 #: templates/components/_gara_garanzia.html:27
@@ -21749,57 +21749,57 @@ msgstr ""
 msgid "ha vinto"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:34
+#: templates/components/_unified_rack_history.html:37
 msgid "Triangoli giocati"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:36
+#: templates/components/_unified_rack_history.html:39
 msgid "Chiuso in un solo turno? Tocca il cerchio."
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:48
+#: templates/components/_unified_rack_history.html:51
 msgid "break and run"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:48
+#: templates/components/_unified_rack_history.html:51
 msgid "runout"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:53
+#: templates/components/_unified_rack_history.html:56
 #, python-format
 msgid "segnato da %(user)s"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:63
+#: templates/components/_unified_rack_history.html:66
 #, python-format
 msgid "Triangolo %(n)s chiuso in un turno"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:73
+#: templates/components/_unified_rack_history.html:76
 msgid "Triangoli rimossi"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:74
+#: templates/components/_unified_rack_history.html:77
 msgid "Registro completo, utile in caso di contestazione."
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:80
+#: templates/components/_unified_rack_history.html:83
 msgid "Vinto da"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:81
+#: templates/components/_unified_rack_history.html:84
 msgid "Segnato da"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:82
+#: templates/components/_unified_rack_history.html:85
 msgid "Segnato"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:83
+#: templates/components/_unified_rack_history.html:86
 msgid "Rimosso da"
 msgstr ""
 
-#: templates/components/_unified_rack_history.html:84
+#: templates/components/_unified_rack_history.html:87
 msgid "Rimosso"
 msgstr ""
 
@@ -29769,7 +29769,8 @@ msgstr ""
 msgid ""
 "Dire che non hai giocato questa gara? Le tue partite di questa gara non "
 "conteranno più né per l'ELO né nel tuo profilo, e non si torna indietro. "
-"Se lo dicono due iscritti, la gara non conta per nessuno."
+"Se lo dicono almeno due iscritti, e più della metà di quelli registrati, "
+"la gara non conta per nessuno."
 msgstr ""
 
 #: templates/player/giudizio_gara.html:99
