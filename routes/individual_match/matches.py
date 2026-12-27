@@ -281,6 +281,10 @@ def register_lag(match_id):
             lag_winner_id=int(data["lag_winner_id"]),
             first_break_player_id=int(data["first_break_player_id"]),
         )
+        # L'altro telefono sta facendo le stesse due domande.
+        emit_individual_match_event(
+            match_id, "lag_registered", {"registered_by": current_user.id}
+        )
         if request.is_json:
             return jsonify({"success": True})
         return redirect(url_for("individual_match.match_detail", match_id=match_id))

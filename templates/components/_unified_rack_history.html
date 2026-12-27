@@ -5,6 +5,8 @@ Parametri:
 - match: Match o IndividualMatch (deve avere .racks)
 - player1 / player2: User
 - player1_name / player2_name: string (opzionali)
+- runout_marcabile: la pagina ha il segnapunti aperto, quindi chi gioca puo'
+  marcare da qui i triangoli chiusi in un turno (ADR-056, issue #241)
 #}
 
 {% set p1_name = player1_name|default(player1.username if player1 else match.player1.username) %}
@@ -14,6 +16,8 @@ Parametri:
 
 {% set active_racks = match.racks|selectattr('is_deleted', 'equalto', False)|list %}
 {% set deleted_racks = match.racks|selectattr('is_deleted', 'equalto', True)|list %}
+
+{% set marcabile = runout_marcabile|default(False) and match_scoring_state(match, current_user).can_mark_run_out %}
 
 {% if active_racks|length %}
 {# Lista, non tabella: quattro colonne su 390px costringevano a scorrere in
@@ -28,22 +32,36 @@ Parametri:
 {% endfor %}
 <section class="c7-stack" style="margin-top: 18px;">
     <h3 style="margin: 0;" data-help="partita-rack">{{ _('Triangoli giocati') }}</h3>
+    {% if marcabile %}
+    <p class="text-muted" style="margin: 0; font-size: calc(12 * var(--c7-tpx));">{{ _('Chiuso in un solo turno? Tocca il cerchio.') }}</p>
+    {% endif %}
     <div class="c7-racklist">
         {% for row in rows|reverse %}
         <div class="c7-racklist__row">
             <span class="c7-racklist__n">{{ row.rack.rack_number }}</span>
             <span class="c7-racklist__who">
                 {% if row.rack.winner_id == p1_id %}{{ p1_name }}{% else %}{{ p2_name }}{% endif %}
+                {# B o R lo decide il modello, da chi aveva aperto: qui si scrive
+                   e basta. La parola c'e' sempre, nascosta dove non serve:
+                   cosi' `board_punteggio.js` la accende senza ricaricare. #}
+                {% set sigla = ('B' if row.rack.is_break_and_run else 'R') if row.rack.is_run_out else '' %}
+                <span class="c7-racklist__sub" data-runout-di="{{ row.rack.id }}" data-et-b="{{ _('break and run') }}" data-et-r="{{ _('runout') }}" {% if not sigla %}hidden{% endif %}>{{ _('break and run') if sigla == 'B' else _('runout') }}</span>
                 {# Chi ha segnato conta solo quando non e' il vincitore stesso:
                    e' l'informazione che serve in caso di contestazione. #}
                 {% if row.rack.added_by and row.rack.added_by.id != row.rack.winner_id %}
-                <span class="text-muted" style="display: block; font-size: calc(11 * var(--c7-tpx)); font-weight: 600;">
+                <span class="c7-racklist__sub">
                     {{ _('segnato da %(user)s', user=row.rack.added_by.username) }}
                     {% if row.rack.added_at %}<span class="c7-sep">·</span> <span class="c7-num">{{ row.rack.added_at|time_local }}</span>{% endif %}
                 </span>
                 {% endif %}
             </span>
             <span class="c7-racklist__score">{{ row.p1 }}–{{ row.p2 }}</span>
+            {% if marcabile %}
+            <button type="button" class="c7-racklist__run {{ 'is-runout' if sigla }}" data-rack-id="{{ row.rack.id }}"
+                    onclick="{{ mark_runout_js_func|default('markRunout') }}({{ row.rack.id }}, this)"
+                    aria-pressed="{{ 'true' if sigla else 'false' }}"
+                    aria-label="{{ _('Triangolo %(n)s chiuso in un turno', n=row.rack.rack_number) }}">{{ sigla }}</button>
+            {% endif %}
         </div>
         {% endfor %}
     </div>

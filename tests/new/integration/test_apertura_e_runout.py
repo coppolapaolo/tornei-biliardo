@@ -512,6 +512,80 @@ class TestLeRouteDelTabellone:
         dopo = client.get(f"/admin/match/{match.id}").get_data(as_text=True)
         assert 'id="boardLag"' not in dopo
 
+    def test_una_partita_segnata_dalla_vista_verticale_sa_chi_ha_aperto(
+        self, app, db_session
+    ):
+        """Issue #241: chi non girava il telefono non incontrava mai l'acchito,
+        e nessun triangolo della partita poteva risultare break and run.
+
+        Finché non si risponde i `+1` non ci sono; dopo, ogni triangolo dice
+        chi lo ha aperto e dall'elenco si marca il runout.
+        """
+        gioc = _giocatori(db_session)
+        _, _, match = _match_di_gara(
+            db_session, gioc, start_rule=StartRule.LAG, break_rule=BreakRule.ALTERNATE
+        )
+        match_id, primo, secondo = match.id, gioc[0].id, gioc[1].id
+
+        client = app.test_client()
+        self._login(client, gioc[0])
+        pagina = f"/admin/match/{match_id}"
+
+        prima = client.get(pagina).get_data(as_text=True)
+        assert 'id="acchitoVerticale"' in prima
+        assert "c7-rackpad__plus" not in prima
+
+        client.post(
+            f"/player/match/{match_id}/lag",
+            data={"lag_winner_id": primo, "first_break_player_id": secondo},
+        )
+        eventi = [e["type"] for e in events_since(EventScope.MATCH, match_id, 0)]
+        assert "lag_registered" in eventi
+
+        durante = client.get(pagina).get_data(as_text=True)
+        assert 'id="acchitoVerticale"' not in durante
+        assert "c7-rackpad__plus" in durante
+        assert "c7-rackpad__pill" in durante
+
+        for _ in range(5):
+            client.post(
+                f"/player/match/{match_id}/racks/add", data={"winner_id": primo}
+            )
+        rack = Rack.query.filter_by(match_id=match_id).order_by(Rack.rack_number).all()
+        assert [r.break_player_id for r in rack] == [
+            secondo,
+            primo,
+            secondo,
+            primo,
+            secondo,
+        ]
+
+        client.post(f"/player/match/{match_id}/racks/{rack[1].id}/runout")
+        dopo = client.get(pagina).get_data(as_text=True)
+        marcati = dopo.split("c7-racklist__run is-runout")[1:]
+        assert len(marcati) == 1
+        riga = marcati[0].split("</button>")[0]
+        assert f'data-rack-id="{rack[1].id}"' in riga
+        assert riga.endswith(">B")
+
+    def test_chi_guarda_legge_i_runout_ma_non_li_marca(self, app, db_session):
+        gioc = _giocatori(db_session, 3)
+        gioc[2].role = UserRole.ADMIN.value
+        _, _, match = _match_di_gara(
+            db_session, gioc[:2], start_rule=StartRule.FIRST_PLAYER
+        )
+        rack = ScoringService.add_rack_for_player(
+            match_id=match.id, user_id=gioc[0].id, winner_id=gioc[0].id
+        )
+        ScoringService.toggle_run_out(match.id, rack.id)
+        db_session.commit()
+
+        client = app.test_client()
+        self._login(client, gioc[2])
+        pagina = client.get(f"/admin/match/{match.id}").get_data(as_text=True)
+        assert f'data-runout-di="{rack.id}"' in pagina
+        assert "c7-racklist__run" not in pagina
+
     def test_chi_non_gioca_non_registra_l_acchito(self, app, db_session):
         gioc = _giocatori(db_session, 3)
         _, _, match = _match_di_gara(db_session, gioc[:2], start_rule=StartRule.LAG)

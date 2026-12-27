@@ -153,8 +153,15 @@ blocks:
       in un turno, cioè senza mai lasciare il tavolo all'avversario; un
       secondo tocco lo smarca, se hai sbagliato.
 
+  - type: text
+    text: >-
+      Senza girare il telefono è lo stesso: **spacca** sta sul tasto **+1** di
+      chi apre, e nell'elenco dei triangoli giocati ogni riga ha un cerchio.
+      Toccalo se quel triangolo è stato chiuso in un turno; toccalo di nuovo
+      per togliere il segno.
+
   - type: list
-    title: "Cosa compare sul trattino"
+    title: "Cosa compare sul trattino o nel cerchio"
     items:
       - "**B** se quel triangolo lo aveva aperto lui: ha spaccato e ha chiuso."
       - "**R** se lo ha chiuso rispondendo, cioè dopo che ad aprire era stato l'avversario."
@@ -165,7 +172,7 @@ blocks:
     title: "La distinzione fra B e R non si sceglie"
     text: >-
       Non ti viene chiesta: la app sa già chi aveva il tiro di apertura in quel
-      triangolo, e decide da sé. A te basta premere il trattino.
+      triangolo, e decide da sé. A te basta premere.
 
   - type: text
     text: >-
@@ -178,8 +185,10 @@ blocks:
 
   - type: text
     text: >-
-      Se la regola di inizio è **Acchito**, prima del primo triangolo il
-      tabellone fa due domande al posto del punteggio. In gara la sceglie il
+      Se la regola di inizio è **Acchito**, prima del primo triangolo l'app
+      fa due domande, e finché non rispondi non si può segnare. Le trovi sia
+      nella pagina normale, al posto dei tasti **+1**, sia sul tabellone a
+      telefono ruotato: basta rispondere da una parte. In gara la sceglie il
       direttore; in una [sfida individuale](/aiuto/giocare/partite_amichevoli)
       la scegli tu, insieme al resto di come si gioca.
 
@@ -187,12 +196,12 @@ blocks:
     items:
       - title: "Chi ha vinto l'acchito?"
         text: "Tocca il nome di chi lo ha vinto."
-      - title: "Chi esegue il tiro di apertura?"
+      - title: "Chi spacca?"
         text: >-
           Lo sceglie chi ha vinto l'acchito, e **non deve essere lui**: può
           mandare al tavolo l'avversario. Tocca il nome di chi apre: lo stesso
           di prima se apre lui, l'altro se manda l'avversario.
-      - title: "Il tabellone compare"
+      - title: "Si comincia"
         text: >-
           Dopo il secondo tocco si segna come sempre. Se hai sbagliato il
           primo, **Ricomincia** ti riporta alla prima domanda.

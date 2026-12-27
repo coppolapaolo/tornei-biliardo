@@ -1,5 +1,6 @@
 /**
- * Le due domande dell'acchito sul tabellone orizzontale (ADR-056).
+ * Le due domande dell'acchito, sul tabellone orizzontale e nella vista
+ * verticale (ADR-056).
  *
  * «Regole generali pool» 1.2: chi vince l'acchito **sceglie chi** esegue il
  * tiro di apertura, e può scegliere l'avversario. Quindi due domande — chi ha
@@ -15,6 +16,9 @@
  *
  * Nella fascia resta «Ricomincia», per chi ha sbagliato il primo tocco: è un
  * rimedio, non la strada, quindi se non si vede non blocca nessuno.
+ *
+ * La nota della seconda domanda può contenere `{nome}`: diventa il nome di chi
+ * ha vinto l'acchito, letto dal lato toccato (`data-lag-nome`).
  *
  * L'invio lo fa la pagina ospite (`invia(vinto, apre, lato)`): l'indirizzo di
  * una gara e quello di una sfida sono due. Spegne il lato toccato finché la
@@ -37,6 +41,17 @@
       return Number(lato.getAttribute('data-lag-player'));
     }
 
+    function nomeDi(id) {
+      var lato = lati.find(function (l) { return idDi(l) === id; });
+      var nome = lato && lato.querySelector('[data-lag-nome]');
+      return nome ? nome.textContent.trim() : '';
+    }
+
+    function notaCorrente() {
+      if (vinto === null) { return lag.getAttribute('data-nota-uno'); }
+      return lag.getAttribute('data-nota-due').replace('{nome}', nomeDi(vinto));
+    }
+
     function inCorso() {
       return lati.some(function (lato) { return lato.disabled; });
     }
@@ -44,11 +59,11 @@
     function disegna() {
       var seconda = vinto !== null;
       if (titolo) titolo.textContent = lag.getAttribute(seconda ? 'data-domanda-due' : 'data-domanda-uno');
-      if (nota) nota.textContent = lag.getAttribute(seconda ? 'data-nota-due' : 'data-nota-uno');
+      if (nota) nota.textContent = notaCorrente();
       if (ricomincia) ricomincia.disabled = !seconda;
       lati.forEach(function (lato) {
         var id = idDi(lato);
-        var pill = lato.querySelector('.c7-board__lagq-pill');
+        var pill = lato.querySelector('[data-lag-pill]');
         var mostra = (id === vinto) || (id === apre);
         if (pill) {
           pill.hidden = !mostra;

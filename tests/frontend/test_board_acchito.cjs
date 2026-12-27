@@ -39,7 +39,7 @@ function ambiente() {
       ' data-et-acchito="acchito" data-et-apre="apre" data-et-entrambi="acchito · apre">' +
       "<div data-lag-title></div>" +
       [7, 9].map(function (id) {
-        return '<button data-lag-player="' + id + '"><span class="c7-board__lagq-pill" hidden></span></button>';
+        return '<button data-lag-player="' + id + '"><span class="c7-board__lagq-pill" data-lag-pill hidden></span></button>';
       }).join("") +
       "<span data-lag-note></span><button data-lag-reset disabled></button>" +
       "</div></body>",
@@ -55,7 +55,7 @@ function ambiente() {
   return {
     inviati: inviati,
     lato: function (id) { return lag.querySelector('[data-lag-player="' + id + '"]'); },
-    pill: function (id) { return lag.querySelector('[data-lag-player="' + id + '"] .c7-board__lagq-pill'); },
+    pill: function (id) { return lag.querySelector('[data-lag-player="' + id + '"] [data-lag-pill]'); },
     titolo: lag.querySelector("[data-lag-title]"),
     nota: lag.querySelector("[data-lag-note]"),
     ricomincia: lag.querySelector("[data-lag-reset]"),
@@ -85,6 +85,18 @@ function ambiente() {
     a.inviati.map(function (i) { return [i.vinto, i.apre]; }), [[7, 7]]);
   assert.strictEqual(a.inviati[0].btn, a.lato(7));
   assert.strictEqual(a.pill(7).textContent, "acchito · apre");
+})();
+
+// 2b. La vista verticale dice per nome a chi tocca scegliere (issue #241).
+(function () {
+  const a = ambiente();
+  const lag = a.titolo.parentNode;
+  lag.setAttribute("data-nota-due", "Lo sceglie {nome}.");
+  a.lato(9).insertAdjacentHTML("afterbegin", "<span data-lag-nome> Anna D'Este </span>");
+  a.lato(9).click();
+  assert.strictEqual(a.nota.textContent, "Lo sceglie Anna D'Este.");
+  a.ricomincia.click();
+  assert.strictEqual(a.nota.textContent, "nota uno");
 })();
 
 // 3. Chi ha vinto manda al tavolo l'avversario.

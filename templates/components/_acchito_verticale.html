@@ -1,0 +1,34 @@
+{#
+Le due domande dell'acchito nella vista verticale — 7c (ADR-056, issue #241)
+
+Prendono il posto dei `+1` finche' non si risponde, come sul tabellone: la
+partita segnata da qui e quella segnata col telefono ruotato devono sapere
+tutte e due chi ha aperto. La logica e' la stessa, `static/js/board_acchito.js`.
+
+Parametri: match, p1_name, p2_name, register_lag_js_func
+#}
+<div class="c7-stack c7-lagq" id="acchitoVerticale"
+     data-domanda-uno="{{ _("Chi ha vinto l'acchito?") }}"
+     data-domanda-due="{{ _('Chi spacca?') }}"
+     data-nota-uno="{{ _("Tocca il nome di chi ha vinto l'acchito.") }}"
+     data-nota-due="{{ _("Lo sceglie %(nome)s, che ha vinto l'acchito.", nome='{nome}') }}"
+     data-et-acchito="{{ _('acchito') }}" data-et-apre="{{ _('spacca') }}"
+     data-et-entrambi="{{ _('acchito · spacca') }}">
+    <div class="c7-lagq__title" data-lag-title aria-live="polite">{{ _("Chi ha vinto l'acchito?") }}</div>
+    <p class="c7-lagq__note" data-lag-note>{{ _("Tocca il nome di chi ha vinto l'acchito.") }}</p>
+    <div class="c7-rackpad">
+        {% for pid, pname in [(match.player1_id, p1_name), (match.player2_id, p2_name)] %}
+        <button type="button" class="c7-rackpad__btn" data-lag-player="{{ pid }}">
+            <span class="c7-lagq__who" data-lag-nome>{{ pname }}</span>
+            <span class="c7-rackpad__pill" data-lag-pill hidden></span>
+        </button>
+        {% endfor %}
+    </div>
+    <button type="button" class="c7-undo" data-lag-reset disabled>{{ _('Ricomincia') }}</button>
+</div>
+<script src="{{ url_for('static', filename='js/board_acchito.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script>
+    window.c7BoardAcchito.avvia(document.getElementById('acchitoVerticale'), function (vinto, apre, lato) {
+        window[{{ register_lag_js_func|default('registerLag')|tojson }}](vinto, apre, lato);
+    });
+</script>

@@ -178,11 +178,6 @@
 {% set last_rack = active_racks|last if active_racks else none %}
 {% set mine_is_p2 = current_user.is_authenticated and match.player2_id is defined and current_user.id == match.player2_id %}
 
-{# Marcare un runout ha la stessa finestra dell'annulla: finche' si gioca, o
-   finche' la chiusura e' quella **dei due giocatori** — che e' reversibile. Su
-   una chiusura d'ufficio no: quel risultato non e' piu' dei giocatori. #}
-{% set puo_marcare = board.is_player and (board.in_progress or board.closed_by_players) %}
-
 {# Un trattino per triangolo vinto, nell'ordine in cui sono stati vinti, piu'
    quelli ancora spenti fino al traguardo. `rack_id` c'e' solo dove il trattino
    e' un comando: e' quello che decide se il macro disegna un `<button>` o uno
@@ -191,7 +186,7 @@
 {% set pips_p2 = [] %}
 {% for rack in active_racks %}
     {% set lettera = ('B' if rack.is_break_and_run else 'R') if rack.is_run_out else '' %}
-    {% set voce = {'rack_id': rack.id if puo_marcare else none, 'won': True,
+    {% set voce = {'rack_id': rack.id if board.can_mark_run_out else none, 'won': True,
                    'run_out': rack.is_run_out, 'letter': lettera,
                    'number': loop.index} %}
     {% if rack.winner_id == match.player1_id %}{% set _ = pips_p1.append(voce) %}
@@ -282,11 +277,10 @@
 
        Compare solo se la gara (o la sfida) lo prevede, e solo **prima** del
        primo triangolo: dopo, cambiare chi ha aperto riscriverebbe chi ha
-       aperto tutti quelli venuti dopo. Chi non vuole rispondere chiude il
-       tabellone con la X e segna dalla vista verticale: non e' una trappola. #}
-    {% set chiedi_acchito = board.is_player and board.can_add and not active_racks
-                            and (match.needs_lag if match.needs_lag is defined else False) %}
-    {% if chiedi_acchito %}
+       aperto tutti quelli venuti dopo. La vista verticale fa le stesse due
+       domande (`_acchito_verticale.html`): da qualunque parte si segni, la
+       partita sa chi ha aperto (issue #241). #}
+    {% if board.asks_lag %}
     <div class="c7-board__lagq" id="boardLag"
          data-p1="{{ match.player1_id }}" data-p2="{{ match.player2_id }}"
          data-domanda-uno="{{ _("Chi ha vinto l'acchito?") }}"
@@ -303,7 +297,7 @@
                     data-lag-player="{{ pid }}">
                 <span class="c7-board__name">{{ pname }}</span>
                 <i class="fas fa-play c7-board__lagq-ico"></i>
-                <span class="c7-board__lagq-pillrow"><span class="c7-board__lagq-pill" hidden></span></span>
+                <span class="c7-board__lagq-pillrow"><span class="c7-board__lagq-pill" data-lag-pill hidden></span></span>
             </button>
             {% endfor %}
         </div>
@@ -325,11 +319,11 @@
            Prima lo diceva il riempimento del proprio `+1`, che non c'è più. #}
         {{ board_side(match.player1_id, p1_name, p1_score, p1_behind, pips_p1, board.can_add, add_rack,
              board.is_player and not mine_is_p2, p1_elo, elo_label,
-             breaks_now == match.player1_id, puo_marcare) }}
+             breaks_now == match.player1_id, board.can_mark_run_out) }}
         <div class="c7-board__rule"></div>
         {{ board_side(match.player2_id, p2_name, p2_score, p2_behind, pips_p2, board.can_add, add_rack,
              board.is_player and mine_is_p2, p2_elo, elo_label,
-             breaks_now == match.player2_id, puo_marcare) }}
+             breaks_now == match.player2_id, board.can_mark_run_out) }}
     </div>
 
     {# L'esito a parole sotto le cifre: chi legge da due metri vede i numeri,
@@ -569,9 +563,10 @@
            la scrive la risposta. */
         window.c7BoardRunout = function (pip, marcato, lettera) {
             if (!pip) { return; }
-            pip.classList.toggle('is-runout', !!marcato);
-            pip.setAttribute('aria-pressed', marcato ? 'true' : 'false');
-            pip.textContent = marcato ? (lettera || 'R') : '';
+            // Lo stesso triangolo sta sul tabellone e nell'elenco della vista
+            // verticale: si riscrivono insieme, da qualunque dei due si prema.
+            window.c7BoardPunteggio.scriviRunout(
+                pip.getAttribute('data-rack-id'), marcato, lettera);
             daRicaricare = true;
         };
 

@@ -243,16 +243,28 @@ condiviso che ha chiesto `is_player` ha trovato che esisteva **solo** su
 `IndividualMatch`: è stato spostato anche quello, ed è il difetto che questa
 struttura previene.
 
-**Il tabellone non copre tutti i percorsi, ed è dichiarato.** L'acchito si
-registra dal tabellone orizzontale; chi segna dalla vista verticale non lo
-incontra, quindi su quel match `first_break_player_id` resta NULL e i triangoli
-nascono con `break_player_id` NULL — cioè senza B/R. Non è un ripiego
-silenzioso: NULL vuol dire «non si sa chi ha aperto», e un triangolo così non
-può essere un break and run. Aperta come
-[issue #241](https://github.com/coppolapaolo/tornei-biliardo/issues/241): la
-vista verticale è la stessa partita vista da un'altra postura, e il gesto lì
-va **disegnato**, non ricopiato — sul tabellone il comando è il trattino di
-progresso, che in verticale non esiste.
+**La vista verticale fa le stesse domande** (emendamento 2026-12-26, issue
+#241). Fino ad allora l'acchito si registrava solo dal tabellone: chi segnava
+dalla pagina della partita lasciava `first_break_player_id` a NULL, e nessun
+triangolo di quella partita poteva essere un break and run. Con l'acchito come
+regola predefinita era il caso più comune, non un'eccezione. Tre scelte, su
+bozza approvata da PaCo:
+
+* le due domande **prendono il posto dei `+1`** finché non si risponde, e non si
+  possono saltare. È stato proposto un «Non lo so»: scartato, perché riapre la
+  strada al dato mancante. La X del tabellone non è più una via d'uscita dalla
+  domanda, ma solo dal formato orizzontale;
+* il runout si marca **nell'elenco dei triangoli**, con un cerchio per riga: lì
+  ogni triangolo ha già la sua riga, e il vincolo che sul tabellone aveva
+  escluso un comando dedicato, rubare spazio al gesto frequente, non c'è;
+* la pastiglia **spacca** sta sul `+1` di chi apre, come sul tabellone.
+
+Quando chiedere l'acchito e chi può marcare lo dice `match_scoring_state`, che
+le due viste già condividevano; la logica delle domande resta
+`board_acchito.js`. L'evento `lag_registered` avvisa l'altro telefono, che sta
+mostrando le stesse domande. Restano fuori le partite a set, i cui
+triangoli hanno una colonna per chi apre che nessuno valorizza, e chi segna
+senza giocare: il direttore ha i suoi comandi.
 
 **Le schermate sono quattro, non tre.** La tabella qui sopra elenca i posti in
 cui la scelta si *eredita*, e leggerla come l'elenco completo è stato un errore:

@@ -120,6 +120,13 @@ Parametri:
     {% set can_add = False %}
 {% endif %}
 
+{# Le domande che questa vista e il tabellone devono risolvere allo stesso
+   modo — si chiede l'acchito? — stanno in `match_scoring_state`. #}
+{% set board = match_scoring_state(match, current_user) %}
+{# Di chi e' il tiro di apertura del prossimo triangolo: lo sa il modello, qui
+   si mostra come sul tabellone. #}
+{% set spacca_id = match.next_break_player_id if can_add and match.next_break_player_id is defined else none %}
+
 {# Ultimo rack segnato: serve al comando "Annulla ultimo rack", che nel
    prototipo e' uno solo invece dei due "−1 <nome>". L'endpoint vuole sapere
    a chi togliere il rack, quindi il vincitore dell'ultimo lo si ricava qui. #}
@@ -138,7 +145,7 @@ Parametri:
 {% if is_in_progress or puo_annullare %}
 <section class="c7-stack" style="margin-top: 18px;">
     <div style="display: flex; align-items: center; gap: 10px;">
-        <h3 style="margin: 0;" data-help="partita-segnapunti">{{ _('Segnapunti') }}</h3>
+        <h3 style="margin: 0;" data-help="partita-segnapunti">{{ _('Acchito') if board.asks_lag and not is_multi_set else _('Segnapunti') }}</h3>
         {% if is_multi_set and active_set %}
         <span class="c7-state c7-state--accent" style="margin-left: auto;">{{ _('Set') }} {{ active_set.set_number }} <span class="c7-sep">·</span> {{ _('al') }} {{ active_set.distance }}</span>
         {% endif %}
@@ -272,15 +279,19 @@ Parametri:
         {% endif %}
         {% endif %}
 
-        {% if is_in_progress and not current_user_confirmed %}
+        {% if board.asks_lag %}
+        {% include "components/_acchito_verticale.html" with context %}
+        {% elif is_in_progress and not current_user_confirmed %}
         <div class="c7-rackpad">
             <button type="button" class="c7-rackpad__btn {{ 'c7-rackpad__btn--mine' if not mine_is_p2 }}" onclick="{{ add_rack }}({{ match.player1_id }}, this)" {% if not can_add %}disabled{% endif %}>
                 <span class="c7-rackpad__plus">+1</span>
                 <span class="c7-rackpad__who">{{ p1_name }}</span>
+                {% if spacca_id == match.player1_id %}<span class="c7-rackpad__pill"><i class="fas fa-play"></i>{{ _('spacca') }}</span>{% endif %}
             </button>
             <button type="button" class="c7-rackpad__btn {{ 'c7-rackpad__btn--mine' if mine_is_p2 }}" onclick="{{ add_rack }}({{ match.player2_id }}, this)" {% if not can_add %}disabled{% endif %}>
                 <span class="c7-rackpad__plus">+1</span>
                 <span class="c7-rackpad__who">{{ p2_name }}</span>
+                {% if spacca_id == match.player2_id %}<span class="c7-rackpad__pill"><i class="fas fa-play"></i>{{ _('spacca') }}</span>{% endif %}
             </button>
         </div>
         {% endif %}
@@ -294,7 +305,7 @@ Parametri:
            perdente. Sono proprio gli istanti in cui un rack di troppo fa piu'
            danno, e in cui prima non restava nessun modo di tornare indietro.
            Si ferma quando chiude il direttore (vedi `puo_annullare` in cima). #}
-        {% if puo_annullare %}
+        {% if puo_annullare and not board.asks_lag %}
         <button type="button" class="c7-undo" onclick="{{ remove_rack }}({{ last_rack.winner_id if last_rack else 0 }}, this)" {% if not last_rack %}disabled{% endif %}>
             {{ _('Annulla ultimo triangolo') }}
         </button>

@@ -324,6 +324,8 @@ def register_lag(match_id):
             lag_winner_id=lag_winner_id,
             first_break_player_id=first_break_player_id,
         )
+        # L'altro telefono sta facendo le stesse due domande.
+        emit_match_event(match_id, "lag_registered", {"registered_by": current_user.id})
         return jsonify({"success": True})
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
