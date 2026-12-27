@@ -16,6 +16,7 @@ from typing import List, Optional
 from flask_babel import gettext as _
 
 from ..base import db
+from ..challenge.in_elenco import esercizi_in_elenco
 from ..challenge.models import Challenge, ChallengeAttempt
 from ..challenge.recording import RecordingMode
 from ..challenge.services import ChallengeService
@@ -52,8 +53,8 @@ class ProvaDellaXService:
         toccarla.
         """
         offribili = (
-            db.session.query(Challenge)
-            .filter_by(is_active=True, pass_fail_only=False)
+            esercizi_in_elenco()
+            .filter(Challenge.pass_fail_only.is_(False))
             # Con estrazione no: la prova della X fa classifica, e a due
             # giocatori uscirebbero consegne diverse (#452).
             .filter(Challenge.recording_mode != RecordingMode.DRAW.value)

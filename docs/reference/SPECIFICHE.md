@@ -244,6 +244,20 @@ A gara **conclusa**, ogni giocatore registrato che ci ha giocato almeno una part
 - Un giudizio non tocca l'ELO.
 - Si giudicano solo le gare **concluse dopo l'arrivo del giudizio** su quel database: conta il momento in cui la gara è stata conclusa, non la sua data in calendario. Una gara conclusa prima — o di cui il momento della conclusione non è registrato, come tutte quelle chiuse prima di questa funzione — non reindirizza al giudizio, non mostra il richiamo, non manda la notifica, e non accetta né voti né segnalazioni. _Nota del 2026-12-20: decisione del committente. Il confine non è una data scritta nel codice ma il momento in cui la migration porta la funzione su quel database (ADR-091)._
 
+### Segnalare un contenuto
+
+> **Nota (2026-12-27, ADR-109).** Regole nuove, approvate dal committente.
+
+Sale, gare, esercizi e nomi delle persone hanno il comando **«Segnala»**.
+
+- Un contenuto segnalato da **3 persone diverse**, con l'email verificata, è **nascosto**: la sala esce dagli elenchi e dalle sale vicine, la gara dagli elenchi (gli iscritti e chi la dirige la vedono come prima), l'esercizio dal catalogo; al posto del nome compare «Giocatore» con un numero.
+- **Una persona segnala un contenuto una volta sola**, e non segnala i propri.
+- Chi lo cura riceve un avviso con i motivi, senza i nomi di chi ha segnalato. Torna in vista quando lo **corregge** o dice **«È tutto a posto»**.
+- **La seconda volta** servono altre 3 persone, e il contenuto resta nascosto finché non lo guarda un amministratore. Un contenuto che non cura nessuno aspetta l'amministratore già la prima volta.
+- **«I dati sono sbagliati»**, per una sala, avvisa chi ne cura la scheda e non conta fra le 3.
+- **«È illegale»** arriva subito agli amministratori, da chiunque, anche senza un account; senza un account non conta fra le 3.
+- Al login valgono il nome utente, l'email e il nome nascosto.
+
 ### Turno
 
 Un turno è legato ad una gara. È dato da un abbinamento di giocatori che giocano contemporanemente un match di tipo uguale (non è possibile, ad esempio, che in un turno due giocatori giochino a palla 9 e altri tue a palla 8, oppure che due giochino al meglio di 5 e altri al meglio di 7; tutti i match hanno le stesse caratteristiche. L'unica eccezione sono i match a tre, nella strategia di abbinamento casuale con classifiche basate sulla differenza di rack, descritti più avanti).

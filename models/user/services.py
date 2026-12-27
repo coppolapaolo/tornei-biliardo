@@ -182,7 +182,8 @@ class UserService:
         Consider using UserProfileService.authenticate_user() for new code.
 
         Args:
-            username: Username to authenticate
+            username: Username or email; also the hidden name (ADR-109),
+                which its owner may still type
             password: Password to verify
 
         Returns:
@@ -197,7 +198,11 @@ class UserService:
         username_normalized = username.strip()
 
         # Find user by username (case sensitive)
-        user = User.query.filter(User.username == username_normalized).first()
+        user = (
+            User.query.filter(User.username == username_normalized).first()
+            or UserService.get_user_by_email(username_normalized)
+            or User.query.filter(User.nome_nascosto == username_normalized).first()
+        )
 
         # Check if user exists and password is correct. Un giocatore non
         # registrato non entra (ADR-085).

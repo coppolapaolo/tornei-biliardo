@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{# I contenuti segnalati adesso, per l'amministratore (ADR-109). #}
+{% block title %}{{ _('Contenuti segnalati') }}{% endblock %}
+{% block page_title %}{{ _('Contenuti segnalati') }}{% endblock %}
+{% block page_sub %}{{ _('Sale, gare, esercizi e nomi') }}{% endblock %}
+
+{% block content %}
+{% if righe %}
+<div class="c7-rows">
+    {% for riga in righe %}
+    <a class="c7-rows__row" href="{{ url_for('segnala.avviso', tipo=riga.contenuto.tipo.value, contenuto_id=riga.contenuto.id) }}">
+      <span class="c7-rows__main">
+        <span class="c7-rows__title d-block">{{ riga.contenuto.nome }}</span>
+        <span class="c7-rows__sub d-block">
+          {%- for s in riga.segnalazioni %}{{ Motivo(s.motivo).display_name }}{% if not loop.last %} · {% endif %}{% endfor -%}
+        </span>
+      </span>
+      {% if riga.da_decidere %}<span class="c7-state c7-state--err">{{ _('aspetta te') }}</span>
+      {% elif riga.nascosto %}<span class="c7-state c7-state--warn">{{ _('nascosto') }}</span>
+      {% else %}<span class="c7-state c7-state--muted">{{ _('visibile') }}</span>{% endif %}
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="c7-empty">{{ _('Nessun contenuto segnalato.') }}</div>
+{% endif %}
+{% endblock %}

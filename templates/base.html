@@ -301,6 +301,9 @@
                 <a href="{{ url_for('admin.kpi.index') }}" class="{{ 'is-active' if ep.startswith('admin.kpi.') }}">
                     <i class="fas fa-chart-line"></i>KPI
                 </a>
+                <a href="{{ url_for('segnala.elenco') }}" class="{{ 'is-active' if ep.startswith('segnala.') }}">
+                    <i class="fas fa-flag"></i>{{ _('Contenuti segnalati') }}
+                </a>
             </nav>
             {% endif %}
 

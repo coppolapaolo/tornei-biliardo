@@ -263,7 +263,7 @@ blocks:
   - type: faq
     items:
       - q: "Posso cambiare nome utente dopo?"
-        a: "Il nome utente resta quello scelto alla registrazione, perché è il nome con cui compari nelle classifiche già pubblicate. Email e password si cambiano dal profilo."
+        a: "Sì, dal profilo, come email e password. Il nome nuovo compare anche nelle classifiche già pubblicate. Per entrare puoi usare il nome utente o l'email."
       - q: "Provo a entrare e una pagina dice che il browser non ha inviato i cookie."
         a: "Per riconoscerti tra una pagina e l'altra il sito usa un cookie, e il tuo browser non lo sta mandando. Su quella pagina tocca **Fai il test dei cookie**: si apre il [test dei cookie](/auth/diagnosi), che fa quattro controlli sul tuo dispositivo e ti dice dove si blocca e cosa provare. Se il test dice che i cookie funzionano ma l'accesso continua a fallire, fai uno screenshot della pagina del test e segnala il problema."
       - q: "Mi registro e la pagina dice «Registrazione completata», ma non riesco a entrare."

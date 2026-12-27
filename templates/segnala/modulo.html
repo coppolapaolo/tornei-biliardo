@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{# «Segnala» su sale, gare, esercizi e nomi (ADR-109). #}
+{% block title %}{{ titolo }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back" href="{{ indietro }}" aria-label="{{ _('Torna indietro') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ titolo }}{% endblock %}
+{% block page_sub %}{{ contenuto.nome }}{% endblock %}
+
+{% block content %}
+<form method="POST" class="c7-stack" data-help="segnala"
+      action="{{ url_for('segnala.invia', tipo=contenuto.tipo.value, contenuto_id=contenuto.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <section>
+    <div class="c7-label">{{ _('Che cosa non va') }}</div>
+    <div class="c7-stack">
+      {% for motivo in motivi %}
+      <label class="c7-choice">
+        <input type="radio" name="motivo" value="{{ motivo.value }}" class="d-none" required{% if motivi|length == 1 %} checked{% endif %}>
+        <span class="flex-fill">
+          <span class="c7-choice__title d-block">{{ motivo.display_name }}</span>
+          {% if motivo.value == 'dati_sbagliati' %}
+          <span class="c7-choice__desc d-block">{{ _('Avvisa chi cura la scheda. La sala resta visibile.') }}</span>
+          {% elif motivo.value == 'illegale' %}
+          <span class="c7-choice__desc d-block">{{ _("Arriva subito all'amministratore. Scrivi qui sotto che cosa c'è di illegale.") }}</span>
+          {% endif %}
+        </span>
+        <i class="fas fa-circle-check c7-choice__mark"></i>
+      </label>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <label for="testo" class="c7-label">{{ _('Vuoi aggiungere qualcosa?') }}</label>
+    <textarea class="form-control" id="testo" name="testo" rows="3" maxlength="1000"
+              {% if motivi|length == 1 %}required{% endif %}></textarea>
+    <p class="c7-choice__desc mt-2 mb-0">{{ _('Chi ha scritto il contenuto legge il motivo e queste parole, non il tuo nome.') }}</p>
+  </section>
+
+  {% if current_user.is_authenticated %}
+  <p class="c7-choice__desc mb-0">{{ che_succede }}</p>
+  {% else %}
+  <p class="c7-choice__desc mb-0">{{ _("Senza un account puoi segnalare solo un contenuto illegale. Per gli altri motivi entra, poi torna qui.") }}
+    <a href="{{ url_for('auth.login', next=request.path) }}">{{ _('Entra') }}</a></p>
+  {% endif %}
+
+  <button type="submit" class="btn btn-primary w-100">{{ _('Invia la segnalazione') }}</button>
+</form>
+{% endblock %}

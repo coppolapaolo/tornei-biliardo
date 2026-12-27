@@ -1,0 +1,68 @@
+title: "Reporting a venue, a competition or a name"
+section: account
+kind: tutorial
+audience: [giocatore, direttore]
+minutes: 2
+summary: "What to do about a made-up venue, a fake competition, a drill that does not belong or an offensive name, and what happens when something of yours is reported."
+screens: [segnala.modulo, segnala.avviso]
+related: [segnalare_un_problema, sale_e_disponibilita, privacy_e_dati]
+
+blocks:
+  - type: text
+    text: >-
+      At the foot of the page of a venue, a competition, a drill and a profile
+      there is a **Report** command. It is for content that should not be there.
+      For a fault in the app there is another page: [Reporting a
+      problem](/aiuto/account/segnalare_un_problema).
+
+  - type: heading
+    id: come_si_segnala
+    title: "How to report"
+
+  - type: steps
+    items:
+      - title: "Open the page and tap “Report”"
+        text: "It is the last line of the page. You need a verified email."
+      - title: "Choose the reason"
+        text: "For example: it does not exist, it is offensive, it pretends to be someone else."
+      - title: "Add a few words, if they help"
+        text: "Whoever wrote the content reads them, but does not see your name."
+
+  - type: heading
+    id: che_succede
+    title: "What happens next"
+
+  - type: text
+    text: >-
+      When **three different people** report it, the content leaves the lists.
+      The venue no longer appears among those nearby, the competition among the
+      open ones, the drill in the catalogue. Those entered in the competition
+      see it as before, and those who tried the drill keep their attempts. A
+      name becomes “Giocatore” with a number.
+
+  - type: options
+    items:
+      - name: "The details are wrong"
+        text: "Venues only: an address or a phone number to correct. It tells whoever looks after the page, and the venue stays visible."
+      - name: "It is illegal"
+        text: "It reaches the administrator straight away. You can use it without an account too: write what is illegal."
+
+  - type: heading
+    id: se_segnalano_te
+    title: "If something of yours is reported"
+
+  - type: text
+    text: >-
+      You get a notice with the reasons. Tap **Correct** and fix what is wrong:
+      as soon as you save, the content is back in view. If someone is teasing
+      you, tap **It's all fine** and it comes back as it is. If another three
+      people report it later, an administrator decides.
+
+  - type: faq
+    items:
+      - q: "They reported my name: how do I log in?"
+        a: "As before, with your old username, or with your email. Then choose another name from the notice."
+      - q: "Can I report the same thing twice?"
+        a: "No. One person counts once."
+      - q: "Can one person make my competition disappear?"
+        a: "No. It takes three different people, each with their own verified email."

@@ -1172,6 +1172,24 @@ hints:
   - feedback.le_mie_segnalazioni
   page: segnalare_un_problema
   section: che_fine_fa
+- id: segnala.motivo
+  label: Report
+  short: If three different people report this content, it leaves the lists until whoever
+    wrote it corrects it.
+  anchor: segnala
+  screens:
+  - segnala.modulo
+  page: segnalare_un_contenuto
+  section: che_succede
+- id: segnala.avviso
+  label: What to do
+  short: Correct what is wrong and it comes back as soon as you save. If someone is
+    teasing you, tap “It's all fine”.
+  anchor: segnala-avviso
+  screens:
+  - segnala.avviso
+  page: segnalare_un_contenuto
+  section: se_segnalano_te
 - id: vetrina.locandina
   label: Poster
   short: The image shown in the link preview on WhatsApp or Facebook. Upload it to the

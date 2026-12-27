@@ -11,6 +11,8 @@ from typing import Any, Dict, Iterator, List, Optional
 
 from models.base import db
 from models.location.models import BilliardHall
+from models.segnalazione.models import TipoContenuto
+from models.segnalazione.visibilita import segna_corretto
 from models.storia.models import SettingsChange, SettingsChangeAction
 from models.storia.models import SettingsChangeSource
 from models.storia.service import StoriaModificheService
@@ -56,6 +58,7 @@ def modifica_tracciata(sala: BilliardHall, autore: Any) -> Iterator[None]:
         autore=autore,
         provenienza=SettingsChangeSource.SALA,
     )
+    segna_corretto(TipoContenuto.SALA, sala.id)
 
 
 def registra_foto(sala: BilliardHall, autore: Any) -> None:
@@ -67,6 +70,7 @@ def registra_foto(sala: BilliardHall, autore: Any) -> None:
         provenienza=SettingsChangeSource.SALA,
         azione=SettingsChangeAction.FOTO,
     )
+    segna_corretto(TipoContenuto.SALA, sala.id)
 
 
 def storia_della_scheda(venue_id: int) -> List[SettingsChange]:

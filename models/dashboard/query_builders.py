@@ -13,6 +13,7 @@ from sqlalchemy.orm import joinedload
 from models.base import db
 from models.campionato.models import Campionato
 from models.user.models import DirectorAssignment
+from models.competition.in_elenco import gara_in_elenco
 from models.competition.models import Gara, Inscription
 from models.status_enum import GaraStatus
 
@@ -59,6 +60,11 @@ def standalone_q():
     )
 
 
+def standalone_visibili_q(user_id: Optional[int] = None):
+    """Le gare singole da mostrare a ``user_id``, o a chi non è entrato."""
+    return standalone_q().filter(gara_in_elenco(user_id))
+
+
 def annotate_garas_with_flags(gare: Optional[List[Gara]]) -> List[Gara]:
     """Arricchisce le Gare per la UI con flag derivati (no logica in Jinja).
 
@@ -99,7 +105,7 @@ def standalone_available_for_user(
     from datetime import date as _date
 
     today = _date.today()
-    q = standalone_q().filter(
+    q = standalone_visibili_q(user_id).filter(
         or_(
             Gara.status == GaraStatus.INSCRIPTION.value,
             and_(

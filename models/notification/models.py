@@ -91,6 +91,9 @@ class NotificationType(Enum):
     # Segnalazioni degli utenti (issue #255)
     FEEDBACK_UPDATE = "feedback_update"  # La tua segnalazione è cambiata di stato
 
+    # «Segnala» su sale, gare, esercizi e nomi (ADR-109)
+    CONTENUTO_SEGNALATO = "contenuto_segnalato"  # Un tuo contenuto, o all'admin
+
     SYSTEM_ANNOUNCEMENT = "system_announcement"  # System-wide announcement
     ACCOUNT_UPDATE = "account_update"  # Account-related updates
     ADMIN_ACTION_REQUIRED = "admin_action_required"  # Action required by admin

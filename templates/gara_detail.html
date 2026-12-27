@@ -292,6 +292,7 @@
   </div>
 </div>
 {% endif %}
+{% with tipo='gara', contenuto_id=gara.id, testo=_("Segnala questa gara") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}
 
 {% block scripts %}

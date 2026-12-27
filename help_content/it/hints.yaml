@@ -1015,6 +1015,21 @@ hints:
     page: segnalare_un_problema
     section: che_fine_fa
 
+  - id: segnala.motivo
+    label: "Segnala"
+    short: "Se tre persone diverse segnalano questo contenuto, esce dagli elenchi finché chi l'ha scritto non lo corregge."
+    anchor: segnala
+    screens: [segnala.modulo]
+    page: segnalare_un_contenuto
+    section: che_succede
+  - id: segnala.avviso
+    label: "Che cosa fare"
+    short: "Correggi quello che non va e torna in vista appena salvi. Se è un dispetto, tocca «È tutto a posto»."
+    anchor: segnala-avviso
+    screens: [segnala.avviso]
+    page: segnalare_un_contenuto
+    section: se_segnalano_te
+
   - id: vetrina.locandina
     label: "Locandina"
     short: "L'immagine che compare nell'anteprima del link su WhatsApp o Facebook. Caricala sul campionato e la usano tutte le sue gare."

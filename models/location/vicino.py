@@ -187,6 +187,7 @@ def _gare_attive(stati: Iterable[str], dal: date):
     (ADR-058) e le gare cancellate restano fuori. Una query.
     """
     from models.campionato.models import Campionato
+    from models.competition.in_elenco import gara_in_elenco
     from models.competition.models import Gara
 
     sala = db.func.coalesce(Gara.billiard_hall_id, Campionato.default_venue_id)
@@ -199,6 +200,7 @@ def _gare_attive(stati: Iterable[str], dal: date):
             Gara.is_prova.is_(False),
             Gara.deleted_at.is_(None),
             sala.isnot(None),
+            gara_in_elenco(),
         )
         .order_by(Gara.date, Gara.time, Gara.id)
         .all()

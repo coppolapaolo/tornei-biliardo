@@ -122,6 +122,7 @@ Crea un ADR quando:
 | ADR-106 | [Il turno di scrittura si prende all'inizio, e poi si rilegge](ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | Accepted | 2026-12-27 |
 | ADR-107 | [I percorsi di scoperta: un passo alla volta, letto dai fatti](ADR-107-percorsi-di-scoperta.md) | Accepted | 2026-12-27 |
 | ADR-108 | [Via punti, livelli e badge: al loro posto i fatti](ADR-108-via-punti-livelli-e-badge.md) | Accepted | 2026-12-27 |
+| ADR-109 | [«Segnala»: tre persone nascondono, chi ha scritto rimette in vista](ADR-109-segnala-un-contenuto.md) | Accepted | 2026-12-27 |
 
 ## Come Creare un Nuovo ADR
 

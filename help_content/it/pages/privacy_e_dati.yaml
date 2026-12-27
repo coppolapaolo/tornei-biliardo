@@ -131,8 +131,10 @@ blocks:
     text: >-
       Le cose che non funzionano si segnalano dall'app, dalla voce
       **Segnalazioni**: vedi [Segnalare un
-      problema](/aiuto/account/segnalare_un_problema). Per un contenuto da
-      togliere, invece, si scrive all'indirizzo qui sopra.
+      problema](/aiuto/account/segnalare_un_problema). Per una sala, una gara,
+      un esercizio o un nome c'è **Segnala** in fondo alla loro pagina: vedi
+      [Segnalare una sala, una gara o un
+      nome](/aiuto/account/segnalare_un_contenuto).
 
   - type: heading
     id: cookie

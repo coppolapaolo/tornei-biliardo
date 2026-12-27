@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 22:15 UTC
+> Last updated: 2026-12-27 22:16 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -61,6 +61,7 @@
 | `organization` | VARCHAR(120) | YES |  |  |  |
 | `elo_rating` | INTEGER | YES |  |  |  |
 | `previous_username` | VARCHAR(80) | YES |  |  |  |
+| `nome_nascosto` | VARCHAR(80) | YES |  |  |  |
 | `home_city` | VARCHAR(100) | YES |  |  |  |
 | `home_city_id` | INTEGER | YES | FK→citta.id |  |  |
 | `home_radius_km` | INTEGER | YES |  |  |  |
@@ -2090,6 +2091,26 @@
 - `recipient_id` → `user.id` (ON DELETE NO ACTION)
 - `request_id` → `role_request.id` (ON DELETE NO ACTION)
 
+### segnalazione_contenuto
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `tipo` | VARCHAR(20) | NO |  |  |  |
+| `contenuto_id` | INTEGER | NO |  |  |  |
+| `user_id` | INTEGER | YES | FK→user.id |  |  |
+| `motivo` | VARCHAR(20) | NO |  |  |  |
+| `testo` | TEXT | YES |  |  |  |
+| `chiusa_at` | DATETIME | YES |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(tipo, contenuto_id, user_id)
+
+**Foreign Keys:**
+- `user_id` → `user.id` (ON DELETE CASCADE)
+
 ### settings_change
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2433,5 +2454,5 @@
 
 ## Summary
 
-- **Total tables**: 98
+- **Total tables**: 99
 - **Domains**: 12

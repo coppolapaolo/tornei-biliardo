@@ -616,6 +616,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [106](docs/adr/ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | il `@transactional` più esterno prende il **turno di scrittura all'inizio** (`BEGIN IMMEDIATE`) e poi fa rileggere gli oggetti già caricati; attesa scaduta = `DatabaseBusyError`, 503 «Riprova fra un momento» |
 | [107](docs/adr/ADR-107-percorsi-di-scoperta.md) | la home propone **un passo solo** da cinque percorsi di tre tappe: una tappa è una voce di `models/percorsi/registro.py`, raggiunta quando esiste il suo fatto (nessun contatore, evento o tabella); si salva solo `User.percorsi_nascosti` |
 | [108](docs/adr/ADR-108-via-punti-livelli-e-badge.md) | **via XP, livelli, badge, missioni, serie** e le loro classifiche: al loro posto le settimane attive (N delle ultime 12) e «Per la community» nel profilo, calcolate dai fatti; le tabelle restano nel database, senza modelli, finché non le toglie una migration |
+| [109](docs/adr/ADR-109-segnala-un-contenuto.md) | **«Segnala»** su sale, gare, esercizi e nomi: tre persone diverse con l'email verificata nascondono, chi cura il contenuto lo rimette in vista, la seconda volta decide un admin; «nascosto» si calcola in `models/segnalazione/visibilita.py`, e ogni elenco nuovo usa `sale_attive`, `gara_in_elenco` o `esercizi_in_elenco` |
 
 ---
 

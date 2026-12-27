@@ -171,4 +171,5 @@
         </div>
     </div>
 </div>
+{% with tipo='sala', contenuto_id=venue.id, testo=_("Segnala questa sala") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}

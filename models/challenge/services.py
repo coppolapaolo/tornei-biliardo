@@ -13,6 +13,9 @@ from sqlalchemy import desc
 from ..base import db
 from ..exceptions import ConflictError, NotFoundError, ValidationError
 from ..transaction.manager import transactional
+from ..segnalazione.models import TipoContenuto
+from ..segnalazione.visibilita import segna_corretto
+from .in_elenco import esercizi_in_elenco
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
 from .recording import RecordingMode
 from .usi import e_usato, prove_vincolate, ritira
@@ -156,6 +159,7 @@ class ChallengeService:
         if disattivato_ora:
             ritira(challenge)
 
+        segna_corretto(TipoContenuto.ESERCIZIO, challenge_id)
         return challenge
 
     @staticmethod
@@ -214,7 +218,7 @@ class ChallengeService:
     @staticmethod
     def get_active_challenges() -> List[Challenge]:
         """Recupera solo le sfide attive visibili ai giocatori."""
-        return db.session.query(Challenge).filter_by(is_active=True).all()
+        return esercizi_in_elenco().all()
 
     @staticmethod
     def get_user_challenges(user_id: int) -> Dict[str, List[Challenge]]:

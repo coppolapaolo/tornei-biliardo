@@ -42,6 +42,7 @@ from .query_builders import (
     campionatos_q,
     managed_campionatos_q,
     standalone_q,
+    standalone_visibili_q,
     annotate_garas_with_flags,
     standalone_available_for_user,
 )
@@ -157,7 +158,7 @@ class DashboardService:
 
         managed = managed_campionatos_q(user_id).all()
         campionati = campionatos_q().all()
-        standalones_all: List[Gara] = standalone_q().all()
+        standalones_all: List[Gara] = standalone_visibili_q(user_id).all()
         has_director = hasattr(Gara, "director_id")
 
         selected = (
@@ -340,7 +341,7 @@ class DashboardService:
         caps = caps_for(user)
 
         campionati = campionatos_q().all()
-        standalones_all: List[Gara] = standalone_q().all()
+        standalones_all: List[Gara] = standalone_visibili_q(user_id).all()
 
         selected = (
             db.session.get(Campionato, selected_campionato_id)
@@ -401,7 +402,7 @@ class DashboardService:
             user_id, selected
         )
 
-        # Riusa standalones_all (riga ~332): standalone_q() e' deterministica
+        # Riusa standalones_all (riga ~332): la query e' deterministica
         # (filtro/ordine fissi) ed eseguita sulla stessa session nello stesso
         # request, quindi un secondo .all() restituirebbe dati identici.
         all_standalone_garas = standalones_all
@@ -490,7 +491,7 @@ class DashboardService:
         # Le stesse gare standalone della dashboard: `build_unified_items`
         # toglie da sé le SETUP con data passata (zombie) a chi non le
         # gestisce, e quelle future sono «in arrivo» come per chi è entrato.
-        standalone_garas = standalone_q().all()
+        standalone_garas = standalone_visibili_q().all()
 
         unified_items = build_unified_items(
             campionati, standalone_garas, user_role=UserRole.GUEST.value, user_id=None

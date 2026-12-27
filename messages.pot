@@ -21,27 +21,27 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr ""
 
-#: app.py:1061 templates/errors/403.html:3
+#: app.py:1069 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr ""
 
-#: app.py:1079
+#: app.py:1087
 msgid "Non è il tuo turno"
 msgstr ""
 
-#: app.py:1080
+#: app.py:1088
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1081
+#: app.py:1089
 msgid "Riprova fra un momento"
 msgstr ""
 
-#: app.py:1100
+#: app.py:1108
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1114
+#: app.py:1122
 msgid "Tiro non valido"
 msgstr ""
 
@@ -313,7 +313,7 @@ msgid ""
 msgstr ""
 
 #: models/campionato/tournament_service.py:433
-#: models/competition/services.py:687
+#: models/competition/services.py:691
 #: routes/admin/competition/form_parser.py:130
 msgid ""
 "Le finali per piazzamento si giocano fra due gironi: scegli «Gironi: fino"
@@ -838,41 +838,41 @@ msgstr[1] ""
 msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
 msgstr ""
 
-#: models/challenge/services.py:338 models/competition/prova_della_x.py:188
+#: models/challenge/services.py:342 models/competition/prova_della_x.py:189
 msgid "Questa prova è già stata registrata."
 msgstr ""
 
-#: models/challenge/services.py:391
+#: models/challenge/services.py:395
 msgid "Questa prova appartiene a una scheda: si segna dalla seduta."
 msgstr ""
 
-#: models/challenge/services.py:395
+#: models/challenge/services.py:399
 msgid "Questa prova appartiene a una gara: si registra da lì."
 msgstr ""
 
-#: models/challenge/services.py:399 models/challenge/services.py:589
+#: models/challenge/services.py:403 models/challenge/services.py:593
 msgid "Questo esercizio si registra colpo per colpo, non col totale."
 msgstr ""
 
-#: models/challenge/services.py:416 models/prova/service.py:249
+#: models/challenge/services.py:420 models/prova/service.py:249
 #: models/prova/service.py:481 models/prova/service.py:492
 #: models/training_sheet/session_service.py:382
 msgid "Prova non trovata"
 msgstr ""
 
-#: models/challenge/services.py:418
+#: models/challenge/services.py:422
 msgid "Questa prova non è tua"
 msgstr ""
 
-#: models/challenge/services.py:457
+#: models/challenge/services.py:461
 msgid "Questa prova appartiene a una scheda: si corregge dalla seduta."
 msgstr ""
 
-#: models/challenge/services.py:461
+#: models/challenge/services.py:465
 msgid "Questa prova appartiene a una gara: non si cancella da qui."
 msgstr ""
 
-#: models/challenge/services.py:607 models/challenge/shot_service.py:125
+#: models/challenge/services.py:611 models/challenge/shot_service.py:125
 #: models/training_sheet/session_service.py:544
 msgid "Questa variante non è di questo esercizio"
 msgstr ""
@@ -1342,7 +1342,7 @@ msgid "Il punteggio non può essere negativo"
 msgstr ""
 
 #: models/competition/gara_challenge_service.py:295
-#: models/competition/prova_della_x.py:183 routes/admin/match/challenges.py:162
+#: models/competition/prova_della_x.py:184 routes/admin/match/challenges.py:162
 msgid "Tentativo non trovato"
 msgstr ""
 
@@ -1548,14 +1548,14 @@ msgid "Un giocatore fittizio gioca solo nella sua prova"
 msgstr ""
 
 #: models/competition/inscription_service.py:193
-#: models/competition/showcase_view.py:458 routes/main.py:605
+#: models/competition/showcase_view.py:458 routes/main.py:607
 #: templates/components/_unified_cards.html:81
 #: templates/direttore/_fase_iscrizioni.html:36
 msgid "Iscrizioni non ancora aperte"
 msgstr ""
 
 #: models/competition/inscription_service.py:195
-#: models/competition/showcase_view.py:459 routes/main.py:616
+#: models/competition/showcase_view.py:459 routes/main.py:618
 #: templates/components/_tessera_gara.html:46
 #: templates/components/_tessera_playoff.html:55
 msgid "Iscrizioni chiuse"
@@ -1602,7 +1602,7 @@ msgstr ""
 
 #: models/competition/inscription_service.py:979
 #: models/competition/inscription_service.py:1040
-#: models/competition/services.py:1198
+#: models/competition/services.py:1202
 msgid "La data di inizio deve essere precedente alla data di fine!"
 msgstr ""
 
@@ -1614,11 +1614,11 @@ msgstr ""
 #: models/competition/round_creation.py:439
 #: models/competition/round_creation.py:478
 #: models/competition/round_manager.py:52
-#: models/competition/round_service.py:71 models/competition/services.py:363
-#: models/competition/services.py:901 models/competition/services.py:936
-#: models/competition/services.py:952 models/competition/services.py:1193
-#: models/competition/services.py:1215 models/competition/services.py:1222
-#: models/competition/services.py:1229 models/competition/services.py:1461
+#: models/competition/round_service.py:71 models/competition/services.py:365
+#: models/competition/services.py:905 models/competition/services.py:940
+#: models/competition/services.py:956 models/competition/services.py:1197
+#: models/competition/services.py:1219 models/competition/services.py:1226
+#: models/competition/services.py:1233 models/competition/services.py:1465
 #: models/competition/showcase_service.py:158
 #: models/competition/showcase_service.py:191
 #: models/competition/withdraw_policy_service.py:263
@@ -1649,8 +1649,8 @@ msgstr ""
 msgid "Gara %(number)s"
 msgstr ""
 
-#: models/competition/models.py:931 models/competition/services.py:1033
-#: models/competition/services.py:1112
+#: models/competition/models.py:931 models/competition/services.py:1037
+#: models/competition/services.py:1116
 #: templates/admin/gara_create_standalone.html:319
 msgid ""
 "Sul tabellone il numero massimo di iscritti è obbligatorio: dichiara "
@@ -1753,25 +1753,25 @@ msgstr ""
 msgid "Prima di chiudere la gara: %(cosa)s."
 msgstr ""
 
-#: models/competition/prova_della_x.py:139
+#: models/competition/prova_della_x.py:140
 msgid "Nessuna X da sostituire in questo turno."
 msgstr ""
 
-#: models/competition/prova_della_x.py:152
+#: models/competition/prova_della_x.py:153
 msgid ""
 "Il direttore non ha ancora scelto l'esercizio da giocare al posto della X"
 " in questa gara."
 msgstr ""
 
-#: models/competition/prova_della_x.py:201
-#: models/competition/prova_della_x.py:314
+#: models/competition/prova_della_x.py:202
+#: models/competition/prova_della_x.py:315
 #, python-format
 msgid ""
 "Il punteggio della prova deve essere compreso fra 0 e %(massimo)s, la "
 "differenza più ampia ottenibile in questo turno."
 msgstr ""
 
-#: models/competition/prova_della_x.py:305
+#: models/competition/prova_della_x.py:306
 msgid "Serve un punteggio: la prova non ne ha ancora uno registrato."
 msgstr ""
 
@@ -1952,52 +1952,52 @@ msgstr ""
 msgid "Servono almeno %(num)s iscritti per avviare la gara!"
 msgstr ""
 
-#: models/competition/services.py:92
+#: models/competition/services.py:94
 #, python-format
 msgid ""
 "La data/ora della gara %(numero)s deve essere successiva alla gara "
 "%(altra)s (%(data)s %(ora)s)"
 msgstr ""
 
-#: models/competition/services.py:117
+#: models/competition/services.py:119
 #, python-format
 msgid ""
 "La data/ora della gara %(numero)s deve essere precedente alla gara "
 "%(altra)s (%(data)s %(ora)s)"
 msgstr ""
 
-#: models/competition/services.py:149
+#: models/competition/services.py:151
 msgid "Una gara deve appartenere a un campionato o avere un direttore."
 msgstr ""
 
-#: models/competition/services.py:156
+#: models/competition/services.py:158
 msgid "Data della gara non può essere nel passato"
 msgstr ""
 
-#: models/competition/services.py:231 routes/admin/competition/crud.py:108
+#: models/competition/services.py:233 routes/admin/competition/crud.py:108
 #: routes/admin/competition/crud.py:514
 #, python-format
 msgid "Configurazione non valida: %(errori)s"
 msgstr ""
 
-#: models/competition/services.py:242 models/competition/services.py:516
+#: models/competition/services.py:244 models/competition/services.py:518
 #, python-format
 msgid "Configurazione classificazione non valida: %(errori)s"
 msgstr ""
 
-#: models/competition/services.py:418
+#: models/competition/services.py:420
 #, python-format
 msgid ""
 "Nel frattempo qualcun altro ha modificato: %(campi)s. Ricarica la pagina "
 "e rifai la modifica."
 msgstr ""
 
-#: models/competition/services.py:432
+#: models/competition/services.py:434
 #, python-format
 msgid "Ci sono già %(dentro)s iscritti: la capienza non può scendere a %(nuovo)s."
 msgstr ""
 
-#: models/competition/services.py:651
+#: models/competition/services.py:655
 msgid ""
 "In un campionato che somma vittorie, triangoli o punti le gare restano a "
 "girone unico: chi capita nel girone più numeroso giocherebbe una partita "
@@ -2005,25 +2005,25 @@ msgid ""
 "piazzamenti."
 msgstr ""
 
-#: models/competition/services.py:698
+#: models/competition/services.py:702
 msgid ""
 "Il tabellone dopo i gironi si gioca solo con più gironi: scegli «Gironi: "
 "fino a 2» o più, oppure nessuna fase finale."
 msgstr ""
 
-#: models/competition/services.py:708
+#: models/competition/services.py:712
 msgid ""
 "Con le finali per piazzamento le partite si giocano «al N»: ogni finale "
 "assegna due posti, e il pareggio non esiste."
 msgstr ""
 
-#: models/competition/services.py:715
+#: models/competition/services.py:719
 msgid ""
 "Con il tabellone dopo i gironi le partite si giocano «al N»: nel "
 "tabellone qualcuno deve passare il turno, e il pareggio non esiste."
 msgstr ""
 
-#: models/competition/services.py:729
+#: models/competition/services.py:733
 msgid ""
 "In un campionato che somma vittorie, triangoli o punti le gare non hanno "
 "una fase finale: la classifica di una gara col tabellone viene dal "
@@ -2031,35 +2031,35 @@ msgid ""
 " campionati a piazzamenti."
 msgstr ""
 
-#: models/competition/services.py:940
+#: models/competition/services.py:944
 msgid "Impossibile cancellare la gara: ci sono già delle iscrizioni!"
 msgstr ""
 
-#: models/competition/services.py:956
+#: models/competition/services.py:960
 msgid "La gara non può essere cancellata in questo stato!"
 msgstr ""
 
-#: models/competition/services.py:991
+#: models/competition/services.py:995
 #, python-format
 msgid ""
 "La %(gara)s del campionato '%(campionato)s' del %(data)s è stata "
 "cancellata."
 msgstr ""
 
-#: models/competition/services.py:998
+#: models/competition/services.py:1002
 #, python-format
 msgid "La %(gara)s del %(data)s è stata cancellata."
 msgstr ""
 
-#: models/competition/services.py:1009
+#: models/competition/services.py:1013
 msgid "Gara Cancellata"
 msgstr ""
 
-#: models/competition/services.py:1249
+#: models/competition/services.py:1253
 msgid "Gli admin non possono essere direttori di gara"
 msgstr ""
 
-#: models/competition/services.py:1256
+#: models/competition/services.py:1260
 msgid "Solo gli utenti con ruolo direttore possono essere co-direttori"
 msgstr ""
 
@@ -2140,7 +2140,7 @@ msgid "%(campionato)s · gara %(n)s"
 msgstr ""
 
 #: models/competition/showcase_view.py:449
-#: models/competition/showcase_view.py:650 routes/main.py:635
+#: models/competition/showcase_view.py:650 routes/main.py:637
 #: templates/direttore/_fase_conclusa.html:27
 #: templates/direttore/_fase_conclusa.html:75
 #: templates/player/giudizio_gara.html:16
@@ -2837,19 +2837,19 @@ msgid_plural "%(num)s da riempire"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/dashboard/dashboard_service.py:118
+#: models/dashboard/dashboard_service.py:119
 msgid "Dashboard Amministratore"
 msgstr ""
 
-#: models/dashboard/dashboard_service.py:292
+#: models/dashboard/dashboard_service.py:293
 msgid "Dashboard Direttore"
 msgstr ""
 
-#: models/dashboard/dashboard_service.py:447
+#: models/dashboard/dashboard_service.py:448
 msgid "Dashboard Giocatore"
 msgstr ""
 
-#: models/dashboard/dashboard_service.py:518
+#: models/dashboard/dashboard_service.py:519
 msgid "Vista Pubblica"
 msgstr ""
 
@@ -3362,7 +3362,7 @@ msgstr ""
 msgid "Rivedi le partite"
 msgstr ""
 
-#: models/individual_match/availability_service.py:60
+#: models/individual_match/availability_service.py:62
 #, python-format
 msgid "Non ho capito la fascia oraria «%(testo)s». Scrivila come 18:00-22:00."
 msgstr ""
@@ -3985,12 +3985,12 @@ msgstr ""
 msgid "Questa richiesta ha già avuto risposta."
 msgstr ""
 
-#: models/location/sale.py:130
+#: models/location/sale.py:133
 #, python-format
 msgid "C'è già una sala con questo nome in questa città: %(nome)s."
 msgstr ""
 
-#: models/location/vicino.py:255
+#: models/location/vicino.py:257
 #, python-format
 msgid "%(km)s km"
 msgstr ""
@@ -5335,6 +5335,110 @@ msgstr ""
 msgid "La gara non è ancora iniziata"
 msgstr ""
 
+#: models/segnalazione/models.py:34
+msgid "Non esiste, è inventata"
+msgstr ""
+
+#: models/segnalazione/models.py:35
+msgid "È offensivo o fuori posto"
+msgstr ""
+
+#: models/segnalazione/models.py:36
+msgid "Non è un esercizio di biliardo"
+msgstr ""
+
+#: models/segnalazione/models.py:37
+msgid "Si spaccia per un'altra persona"
+msgstr ""
+
+#: models/segnalazione/models.py:38
+msgid "I dati sono sbagliati"
+msgstr ""
+
+#: models/segnalazione/models.py:39
+msgid "È illegale"
+msgstr ""
+
+#: models/segnalazione/service.py:75
+#, python-format
+msgid "«%(nome)s» segnalato come illegale"
+msgstr ""
+
+#: models/segnalazione/service.py:76
+msgid "Guarda che cosa ha scritto chi l'ha segnalato."
+msgstr ""
+
+#: models/segnalazione/service.py:84
+#, python-format
+msgid "«%(nome)s»: qualcuno dice che i dati sono sbagliati"
+msgstr ""
+
+#: models/segnalazione/service.py:87
+msgid "Controlla la scheda e correggila se serve. Intanto resta visibile."
+msgstr ""
+
+#: models/segnalazione/service.py:162
+msgid "Questo contenuto non c'è più."
+msgstr ""
+
+#: models/segnalazione/service.py:195
+msgid "Scegli il motivo."
+msgstr ""
+
+#: models/segnalazione/service.py:202
+msgid "Scrivi che cosa c'è di illegale."
+msgstr ""
+
+#: models/segnalazione/service.py:205
+msgid "Per segnalare devi entrare."
+msgstr ""
+
+#: models/segnalazione/service.py:208
+msgid "È un contenuto tuo: puoi correggerlo."
+msgstr ""
+
+#: models/segnalazione/service.py:211
+msgid "Per segnalare serve un'email verificata: la confermi dal profilo."
+msgstr ""
+
+#: models/segnalazione/service.py:217
+msgid "L'hai già segnalato."
+msgstr ""
+
+#: models/segnalazione/service.py:222
+msgid "Può farlo solo chi cura questo contenuto."
+msgstr ""
+
+#: models/segnalazione/service.py:224
+msgid "È la seconda volta: decide un amministratore."
+msgstr ""
+
+#: models/segnalazione/service.py:237
+#, python-format
+msgid "«%(nome)s» è nascosto: l'hanno segnalato in tre"
+msgstr ""
+
+#: models/segnalazione/service.py:239
+msgid "È la seconda volta: ora lo guarda un amministratore."
+msgstr ""
+
+#: models/segnalazione/service.py:241
+msgid "Correggilo, o rimettilo in vista se è tutto a posto."
+msgstr ""
+
+#: models/segnalazione/service.py:248
+#, python-format
+msgid "«%(nome)s» è nascosto e aspetta te"
+msgstr ""
+
+#: models/segnalazione/service.py:249
+msgid "L'hanno segnalato tre persone. Decidi se rimetterlo in vista."
+msgstr ""
+
+#: models/segnalazione/service.py:270
+msgid "Guarda"
+msgstr ""
+
 #: models/squadra/service.py:140
 msgid ""
 "Il primo turno è già partito: il tabellone è estratto e la squadra non è "
@@ -6170,12 +6274,12 @@ msgstr ""
 msgid "%(n)s minuti"
 msgstr ""
 
-#: models/storia/etichette.py:346 templates/base.html:543
+#: models/storia/etichette.py:346 templates/base.html:546
 msgid "sì"
 msgstr ""
 
 #: models/storia/etichette.py:346 models/training_sheet/summary_view.py:48
-#: templates/base.html:543 templates/exam/session.html:42
+#: templates/base.html:546 templates/exam/session.html:42
 msgid "no"
 msgstr ""
 
@@ -6333,7 +6437,7 @@ msgid "Apri la scheda"
 msgstr ""
 
 #: models/training_sheet/measure.py:129 routes/feedback.py:145
-#: templates/base.html:411 templates/components/_sequence_editor.html:141
+#: templates/base.html:414 templates/components/_sequence_editor.html:141
 #: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:123
 #: templates/sheet/compose.html:260
 msgid "Fatto"
@@ -6854,8 +6958,14 @@ msgstr ""
 msgid "L'indirizzo email non può restare vuoto."
 msgstr ""
 
-#: models/user/profile_service.py:370
+#: models/user/profile_service.py:372
 msgid "Questo indirizzo email non si può usare: scrivine un altro."
+msgstr ""
+
+#: models/user/profile_service.py:403
+msgid ""
+"Il tuo nome è stato segnalato due volte: lo puoi cambiare dopo che l'ha "
+"guardato un amministratore."
 msgstr ""
 
 #: models/user/role_copy.py:44
@@ -7467,94 +7577,94 @@ msgstr ""
 msgid "Corso chiuso. Resta nello storico."
 msgstr ""
 
-#: routes/main.py:410
+#: routes/main.py:412
 msgid "Senza data"
 msgstr ""
 
-#: routes/main.py:557
+#: routes/main.py:559
 #, python-format
 msgid "Iscrizioni dal %(start)s al %(end)s."
 msgstr ""
 
-#: routes/main.py:563
+#: routes/main.py:565
 #, python-format
 msgid "Iscrizioni aperte fino al %(end)s."
 msgstr ""
 
-#: routes/main.py:568
+#: routes/main.py:570
 #, python-format
 msgid "Iscrizioni aperte dal %(start)s."
 msgstr ""
 
-#: routes/main.py:574
+#: routes/main.py:576
 msgid "Sei già iscritto"
 msgstr ""
 
-#: routes/main.py:575
+#: routes/main.py:577
 #, python-format
 msgid "Risulti iscritto a %(gara)s."
 msgstr ""
 
-#: routes/main.py:581
+#: routes/main.py:583
 msgid "Sei in lista d'attesa"
 msgstr ""
 
-#: routes/main.py:583
+#: routes/main.py:585
 #, python-format
 msgid ""
 "Sei in lista d'attesa per %(gara)s, in posizione %(position)s. Se si "
 "libera un posto entri automaticamente."
 msgstr ""
 
-#: routes/main.py:593
+#: routes/main.py:595
 msgid "Puoi iscriverti"
 msgstr ""
 
-#: routes/main.py:595
+#: routes/main.py:597
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono aperte: premi «Iscriviti» per confermare."
 msgstr ""
 
-#: routes/main.py:607
+#: routes/main.py:609
 #, python-format
 msgid "Le iscrizioni a %(gara)s non sono ancora aperte."
 msgstr ""
 
-#: routes/main.py:617
+#: routes/main.py:619
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono chiuse."
 msgstr ""
 
-#: routes/main.py:624
+#: routes/main.py:626
 msgid "Gara già iniziata"
 msgstr ""
 
-#: routes/main.py:626
+#: routes/main.py:628
 #, python-format
 msgid ""
 "%(gara)s è già iniziata: non è più possibile iscriversi, ma puoi seguire "
 "i risultati da questa pagina."
 msgstr ""
 
-#: routes/main.py:637
+#: routes/main.py:639
 #, python-format
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr ""
 
-#: routes/main.py:645 templates/direttore/_fase_conclusa.html:24
+#: routes/main.py:647 templates/direttore/_fase_conclusa.html:24
 msgid "Gara annullata"
 msgstr ""
 
-#: routes/main.py:646
+#: routes/main.py:648
 #, python-format
 msgid "%(gara)s è stata annullata."
 msgstr ""
 
-#: routes/main.py:652
+#: routes/main.py:654
 msgid "Iscrizione non riuscita"
 msgstr ""
 
-#: routes/main.py:654
+#: routes/main.py:656
 #, python-format
 msgid ""
 "Non è stato possibile iscriverti a %(gara)s. Riprova dal pulsante "
@@ -7613,6 +7723,58 @@ msgstr ""
 
 #: routes/role_grant.py:249
 msgid "Ruolo concesso (debug)."
+msgstr ""
+
+#: routes/segnala.py:29 templates/player/venue_detail.html:174
+msgid "Segnala questa sala"
+msgstr ""
+
+#: routes/segnala.py:30 templates/gara_detail.html:295
+msgid "Segnala questa gara"
+msgstr ""
+
+#: routes/segnala.py:31 templates/player/challenge_detail.html:248
+msgid "Segnala questo esercizio"
+msgstr ""
+
+#: routes/segnala.py:32 templates/player/profile.html:130
+msgid "Segnala questo nome"
+msgstr ""
+
+#: routes/segnala.py:39
+msgid ""
+"Se la segnalano tre persone diverse, la sala esce dagli elenchi finché "
+"chi ne cura la scheda non la corregge."
+msgstr ""
+
+#: routes/segnala.py:43
+msgid ""
+"Se la segnalano tre persone diverse, la gara esce dagli elenchi finché "
+"chi la organizza non la corregge. Gli iscritti la vedono come prima."
+msgstr ""
+
+#: routes/segnala.py:48
+msgid ""
+"Se lo segnalano tre persone diverse, l'esercizio esce dal catalogo finché"
+" chi l'ha creato non lo corregge."
+msgstr ""
+
+#: routes/segnala.py:52
+msgid ""
+"Se lo segnalano tre persone diverse, al suo posto compare «Giocatore» con"
+" un numero finché la persona non ne sceglie un altro."
+msgstr ""
+
+#: routes/segnala.py:109
+msgid "Grazie, segnalazione ricevuta."
+msgstr ""
+
+#: routes/segnala.py:154
+msgid "È di nuovo in vista."
+msgstr ""
+
+#: routes/segnala.py:171
+msgid "Nome cambiato."
 msgstr ""
 
 #: routes/zona.py:120
@@ -8050,32 +8212,32 @@ msgstr ""
 msgid "Esercizio rimosso"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:301
+#: routes/admin/competition/challenges.py:299
 msgid "La descrizione è obbligatoria"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:309
-#: routes/admin/competition/challenges.py:316
+#: routes/admin/competition/challenges.py:307
+#: routes/admin/competition/challenges.py:314
 msgid "L'immagine è obbligatoria"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:328
+#: routes/admin/competition/challenges.py:326
 msgid "Immagine troppo grande (max 5MB)"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:336
+#: routes/admin/competition/challenges.py:334
 msgid "Nome file non valido"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:350
+#: routes/admin/competition/challenges.py:348
 msgid "Formato file non supportato. Usa JPG, PNG, GIF o WebP"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:385
+#: routes/admin/competition/challenges.py:383
 msgid "Esercizio creato"
 msgstr ""
 
-#: routes/admin/competition/challenges.py:412
+#: routes/admin/competition/challenges.py:410
 msgid "Nessun esercizio attivo in questa gara"
 msgstr ""
 
@@ -8365,7 +8527,7 @@ msgid "Turni"
 msgstr ""
 
 #: routes/admin/competition/preparazione.py:31 templates/base.html:217
-#: templates/base.html:505 templates/challenge/today.html:14
+#: templates/base.html:508 templates/challenge/today.html:14
 #: templates/challenge/today.html:15 templates/components/_gara_info.html:80
 #: templates/components/_history_campionati_tab.html:95
 #: templates/components/_history_campionati_tab.html:96
@@ -9320,7 +9482,7 @@ msgstr ""
 msgid "Scheda archiviata."
 msgstr ""
 
-#: routes/sheet/compose.py:138
+#: routes/sheet/compose.py:139
 msgid "Scheda salvata."
 msgstr ""
 
@@ -9374,7 +9536,7 @@ msgstr ""
 msgid "direzione gara"
 msgstr ""
 
-#: templates/base.html:193 templates/base.html:323
+#: templates/base.html:193 templates/base.html:326
 msgid "giocatore"
 msgstr ""
 
@@ -9386,7 +9548,7 @@ msgstr ""
 msgid "Generale"
 msgstr ""
 
-#: templates/base.html:208 templates/base.html:487
+#: templates/base.html:208 templates/base.html:490
 msgid "Dashboard"
 msgstr ""
 
@@ -9399,7 +9561,7 @@ msgstr ""
 msgid "Schede"
 msgstr ""
 
-#: templates/base.html:227 templates/base.html:512
+#: templates/base.html:227 templates/base.html:515
 #: templates/components/_training_rooms.html:27 templates/exam/catalog.html:10
 #: templates/exam/catalog.html:12 templates/player/history.html:34
 msgid "Esami"
@@ -9414,12 +9576,12 @@ msgstr ""
 msgid "Sfide individuali"
 msgstr ""
 
-#: templates/base.html:237 templates/base.html:454 templates/help/_ui.html:10
+#: templates/base.html:237 templates/base.html:457 templates/help/_ui.html:10
 #: templates/help/index.html:6
 msgid "Guida"
 msgstr ""
 
-#: templates/base.html:242 templates/base.html:458
+#: templates/base.html:242 templates/base.html:461
 #: templates/feedback/index.html:4
 msgid "Segnalazioni"
 msgstr ""
@@ -9434,7 +9596,7 @@ msgid "Persone"
 msgstr ""
 
 #: templates/admin/accessi.html:37 templates/admin/users_list.html:12
-#: templates/base.html:263 templates/base.html:500
+#: templates/base.html:263 templates/base.html:503
 msgid "Utenti"
 msgstr ""
 
@@ -9459,55 +9621,60 @@ msgstr ""
 msgid "Community"
 msgstr ""
 
-#: templates/base.html:309
+#: templates/admin/kpi.html:223 templates/base.html:305
+#: templates/segnala/elenco.html:3 templates/segnala/elenco.html:4
+msgid "Contenuti segnalati"
+msgstr ""
+
+#: templates/base.html:312
 msgid "Debug"
 msgstr ""
 
-#: templates/base.html:310 templates/base.html:584
+#: templates/base.html:313 templates/base.html:587
 msgid "Reset DB"
 msgstr ""
 
-#: templates/base.html:321 templates/components/_storia_modifiche.html:17
+#: templates/base.html:324 templates/components/_storia_modifiche.html:17
 msgid "amministratore"
 msgstr ""
 
-#: templates/base.html:322 templates/components/_storia_modifiche.html:17
+#: templates/base.html:325 templates/components/_storia_modifiche.html:17
 #: templates/direttore/preparazione/_direttori.html:39
 #: templates/direttore/preparazione/_direttori.html:87
 msgid "direttore"
 msgstr ""
 
-#: templates/base.html:332 templates/base.html:393
+#: templates/base.html:335 templates/base.html:396
 msgid "Login"
 msgstr ""
 
-#: templates/base.html:333 templates/login.html:48 templates/register.html:38
+#: templates/base.html:336 templates/login.html:48 templates/register.html:38
 #: templates/vicino_a_te.html:37
 msgid "Registrati"
 msgstr ""
 
-#: templates/base.html:342 templates/base.html:343
+#: templates/base.html:345 templates/base.html:346
 msgid "Mostra il menu laterale"
 msgstr ""
 
-#: templates/base.html:365 templates/components/_gara_header.html:46
+#: templates/base.html:368 templates/components/_gara_header.html:46
 #: templates/help/index.html:11
 msgid "Home"
 msgstr ""
 
-#: templates/base.html:409
+#: templates/base.html:412
 msgid "Non è riuscito"
 msgstr ""
 
-#: templates/base.html:413
+#: templates/base.html:416
 msgid "Attenzione"
 msgstr ""
 
-#: templates/base.html:415
+#: templates/base.html:418
 msgid "Informazione"
 msgstr ""
 
-#: templates/base.html:425 templates/base.html:696
+#: templates/base.html:428 templates/base.html:699
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
@@ -9526,125 +9693,125 @@ msgstr ""
 msgid "Chiudi"
 msgstr ""
 
-#: templates/base.html:462 templates/privacy.html:3
+#: templates/base.html:465 templates/privacy.html:3
 msgid "Privacy e Cookie"
 msgstr ""
 
-#: templates/base.html:468
+#: templates/base.html:471
 msgid "Segnala un contenuto"
 msgstr ""
 
-#: templates/admin/venue_detail.html:81 templates/base.html:473
+#: templates/admin/venue_detail.html:81 templates/base.html:476
 msgid "Città:"
 msgstr ""
 
 #: templates/admin/kpi.html:31 templates/admin/kpi.html:59
 #: templates/admin/kpi.html:69 templates/admin/venue_manager_requests.html:14
-#: templates/base.html:491 templates/components/_vicino_a_te.html:150
+#: templates/base.html:494 templates/components/_vicino_a_te.html:150
 #: templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr ""
 
-#: templates/base.html:496
+#: templates/base.html:499
 msgid "Sfide"
 msgstr ""
 
-#: templates/base.html:516 templates/components/_user_menu.html:8
+#: templates/base.html:519 templates/components/_user_menu.html:8
 #: templates/player/notifications.html:3 templates/player/notifications.html:8
 msgid "Notifiche"
 msgstr ""
 
-#: templates/base.html:526
+#: templates/base.html:529
 msgid "DEBUG MODE - Informazioni Sistema"
 msgstr ""
 
-#: templates/base.html:530
+#: templates/base.html:533
 msgid "Utente:"
 msgstr ""
 
-#: templates/base.html:537
+#: templates/base.html:540
 msgid "User ID:"
 msgstr ""
 
-#: templates/base.html:541
+#: templates/base.html:544
 msgid "Esami:"
 msgstr ""
 
-#: templates/base.html:543 templates/components/_history_exams_tab.html:66
+#: templates/base.html:546 templates/components/_history_exams_tab.html:66
 msgid "esaminatore"
 msgstr ""
 
-#: templates/base.html:551
+#: templates/base.html:554
 msgid "Diventa esaminatore"
 msgstr ""
 
-#: templates/base.html:559
+#: templates/base.html:562
 msgid "Endpoint:"
 msgstr ""
 
-#: templates/base.html:563
+#: templates/base.html:566
 msgid "Method:"
 msgstr ""
 
-#: templates/base.html:569 templates/base.html:583
+#: templates/base.html:572 templates/base.html:586
 msgid "Database:"
 msgstr ""
 
-#: templates/base.html:577
+#: templates/base.html:580
 msgid "Not accessible"
 msgstr ""
 
-#: templates/base.html:585
+#: templates/base.html:588
 msgid "Save Reset"
 msgstr ""
 
-#: templates/base.html:588
+#: templates/base.html:591
 msgid "Quick Login:"
 msgstr ""
 
-#: templates/base.html:601
+#: templates/base.html:604
 msgid "Test Fixtures:"
 msgstr ""
 
-#: templates/base.html:603
+#: templates/base.html:606
 msgid "Player"
 msgstr ""
 
-#: templates/base.html:608
+#: templates/base.html:611
 msgid "Fill Gara"
 msgstr ""
 
-#: templates/base.html:612 templates/components/_gara_inscriptions.html:69
+#: templates/base.html:615 templates/components/_gara_inscriptions.html:69
 msgid "Iscrivi"
 msgstr ""
 
-#: templates/base.html:616
+#: templates/base.html:619
 msgid "Completare le partite in corso del turno attuale con risultati random?"
 msgstr ""
 
-#: templates/base.html:617
+#: templates/base.html:620
 msgid "Completa turno"
 msgstr ""
 
-#: templates/base.html:621
+#: templates/base.html:624
 msgid "Completa partita"
 msgstr ""
 
-#: templates/base.html:625
+#: templates/base.html:628
 msgid "Completare l'intera gara con risultati random fino alla fine?"
 msgstr ""
 
-#: templates/base.html:626
+#: templates/base.html:629
 msgid "Complete Gara"
 msgstr ""
 
-#: templates/base.html:638 templates/base.html:642 templates/base.html:648
+#: templates/base.html:641 templates/base.html:645 templates/base.html:651
 #: templates/challenge/_run_cloth.html:102
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr ""
 
-#: templates/base.html:643 templates/base.html:715
+#: templates/base.html:646 templates/base.html:718
 msgid "Close"
 msgstr ""
 
@@ -9658,8 +9825,8 @@ msgstr ""
 #: templates/admin/gara_edit.html:11 templates/admin/gara_edit_avviata.html:19
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
-#: templates/admin/venue_manager_requests.html:143 templates/base.html:647
-#: templates/base.html:728 templates/challenge/_training_board.html:92
+#: templates/admin/venue_manager_requests.html:143 templates/base.html:650
+#: templates/base.html:731 templates/challenge/_training_board.html:92
 #: templates/challenge/builder.html:32 templates/challenge/builder.html:436
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
@@ -9683,68 +9850,68 @@ msgstr ""
 msgid "Annulla"
 msgstr ""
 
-#: templates/base.html:666
+#: templates/base.html:669
 msgid "La sessione è scaduta"
 msgstr ""
 
-#: templates/base.html:667
+#: templates/base.html:670
 msgid ""
 "Gli aggiornamenti in tempo reale si sono fermati: accedi di nuovo per "
 "riprenderli."
 msgstr ""
 
-#: templates/base.html:668
+#: templates/base.html:671
 msgid "Accedi di nuovo"
 msgstr ""
 
-#: templates/base.html:694
+#: templates/base.html:697
 msgid "Aiuto"
 msgstr ""
 
-#: templates/base.html:695
+#: templates/base.html:698
 msgid "Leggi nella guida"
 msgstr ""
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:697
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:700
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr ""
 
-#: templates/base.html:698 templates/components/_page_modal.html:31
+#: templates/base.html:701 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr ""
 
-#: templates/base.html:699
+#: templates/base.html:702
 msgid "Salta"
 msgstr ""
 
-#: templates/base.html:700
+#: templates/base.html:703
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr ""
 
-#: templates/base.html:701
+#: templates/base.html:704
 msgid "Presentazione"
 msgstr ""
 
-#: templates/base.html:714
+#: templates/base.html:717
 msgid "Save Reset Snapshot"
 msgstr ""
 
-#: templates/base.html:719
+#: templates/base.html:722
 msgid "Nome snapshot"
 msgstr ""
 
-#: templates/base.html:723
+#: templates/base.html:726
 msgid "Descrizione (opzionale)"
 msgstr ""
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:729
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:732
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
@@ -9890,10 +10057,8 @@ msgstr ""
 msgid "Bentornato"
 msgstr ""
 
-#: templates/auth/attiva_account.html:26
-#: templates/components/_player_personal_info.html:15 templates/login.html:24
-#: templates/player/profile.html:86 templates/register.html:18
-msgid "Nome utente"
+#: templates/login.html:24
+msgid "Nome utente o email"
 msgstr ""
 
 #: templates/auth/attiva_account.html:33 templates/login.html:29
@@ -10334,11 +10499,18 @@ msgid ""
 "prontamente il materiale quando è fondata."
 msgstr ""
 
-#: templates/privacy.html:81
+#: templates/privacy.html:79
+msgid ""
+"Sale, gare, esercizi e profili hanno anche il comando «Segnala», in fondo"
+" alla pagina. Il motivo «È illegale» ci arriva subito e si può usare "
+"anche senza un account."
+msgstr ""
+
+#: templates/privacy.html:84
 msgid "I tuoi diritti"
 msgstr ""
 
-#: templates/privacy.html:83
+#: templates/privacy.html:86
 msgid ""
 "Puoi in qualsiasi momento accedere ai tuoi dati, correggerli, chiederne "
 "la cancellazione o opporti al trattamento. La maggior parte delle "
@@ -10346,7 +10518,7 @@ msgid ""
 " per le altre puoi contattarci all'indirizzo indicato sopra."
 msgstr ""
 
-#: templates/privacy.html:88
+#: templates/privacy.html:91
 msgid "Ultimo aggiornamento: agosto 2026."
 msgstr ""
 
@@ -10381,6 +10553,12 @@ msgstr ""
 
 #: templates/register.html:9
 msgid "Crea il tuo account"
+msgstr ""
+
+#: templates/auth/attiva_account.html:26
+#: templates/components/_player_personal_info.html:15
+#: templates/player/profile.html:86 templates/register.html:18
+msgid "Nome utente"
 msgstr ""
 
 #: templates/register.html:30
@@ -13075,11 +13253,15 @@ msgstr ""
 msgid "Sfide contestate"
 msgstr ""
 
-#: templates/admin/kpi.html:234
+#: templates/admin/kpi.html:224
+msgid "Contenuti nascosti da tre persone"
+msgstr ""
+
+#: templates/admin/kpi.html:236
 msgid "Coppie che giocano quasi solo fra loro"
 msgstr ""
 
-#: templates/admin/kpi.html:238
+#: templates/admin/kpi.html:240
 msgid "Può essere una coppia di amici: è un segnale da guardare, non un'accusa."
 msgstr ""
 
@@ -20355,6 +20537,14 @@ msgstr ""
 msgid "Tutto pronto per giocare?"
 msgstr ""
 
+#: templates/components/_segnala.html:12
+msgid "Tre persone lo hanno segnalato: per ora non compare negli elenchi"
+msgstr ""
+
+#: templates/components/_segnala.html:13
+msgid "Guarda che cosa dicono"
+msgstr ""
+
 #: templates/components/_separated_dashboard_content.html:58
 msgid "Le tue gare"
 msgstr ""
@@ -22264,6 +22454,7 @@ msgid "A set"
 msgstr ""
 
 #: templates/direttore/_card_partita.html:241 templates/exam/session.html:256
+#: templates/segnala/avviso.html:49
 msgid "Correggi"
 msgstr ""
 
@@ -24642,6 +24833,7 @@ msgid "Segnala questo problema"
 msgstr ""
 
 #: templates/errors/dominio.html:23 templates/public/campionato_detail.html:25
+#: templates/segnala/avviso.html:6 templates/segnala/modulo.html:5
 msgid "Torna indietro"
 msgstr ""
 
@@ -25511,7 +25703,7 @@ msgid ""
 "di altri giocatori."
 msgstr ""
 
-#: templates/feedback/nuova.html:65
+#: templates/feedback/nuova.html:65 templates/segnala/modulo.html:49
 msgid "Invia la segnalazione"
 msgstr ""
 
@@ -28222,12 +28414,12 @@ msgid "Il tuo voto"
 msgstr ""
 
 #: templates/player/challenge_detail.html:67
-#: templates/player/challenge_detail.html:253
+#: templates/player/challenge_detail.html:254
 msgid "Tocca di nuovo la tua bilia per toglierlo"
 msgstr ""
 
 #: templates/player/challenge_detail.html:67
-#: templates/player/challenge_detail.html:254
+#: templates/player/challenge_detail.html:255
 msgid "Aiuta gli altri a scegliere"
 msgstr ""
 
@@ -28312,19 +28504,19 @@ msgstr ""
 msgid "Registri una prova dopo l'altra, sulla stessa schermata"
 msgstr ""
 
-#: templates/player/challenge_detail.html:255
+#: templates/player/challenge_detail.html:256
 msgid "Non è stato possibile registrare il voto."
 msgstr ""
 
-#: templates/player/challenge_detail.html:266
+#: templates/player/challenge_detail.html:267
 msgid "Confermi di voler eliminare questo esercizio? Non si torna indietro."
 msgstr ""
 
-#: templates/player/challenge_detail.html:276
+#: templates/player/challenge_detail.html:277
 msgid "Non è stato possibile eliminare l'esercizio."
 msgstr ""
 
-#: templates/player/challenge_detail.html:282
+#: templates/player/challenge_detail.html:283
 msgid "Errore di rete: l'esercizio non è stato eliminato."
 msgstr ""
 
@@ -29695,6 +29887,115 @@ msgstr ""
 
 #: templates/roles/requests.html:58
 msgid "Nessuna richiesta in attesa."
+msgstr ""
+
+#: templates/segnala/avviso.html:4 templates/segnala/avviso.html:9
+msgid "Segnalazioni ricevute"
+msgstr ""
+
+#: templates/segnala/avviso.html:15
+msgid "Per ora non si vede"
+msgstr ""
+
+#: templates/segnala/avviso.html:18
+msgid ""
+"È la seconda volta che tre persone lo segnalano. Resta nascosto finché "
+"non lo guarda un amministratore."
+msgstr ""
+
+#: templates/segnala/avviso.html:20
+#, python-format
+msgid "Tre persone hanno segnalato questo nome. Al suo posto si legge «%(nome)s»."
+msgstr ""
+
+#: templates/segnala/avviso.html:22
+msgid ""
+"Tre persone lo hanno segnalato, e non compare più negli elenchi. Chi ha "
+"il link lo apre ancora."
+msgstr ""
+
+#: templates/segnala/avviso.html:30
+msgid "Che cosa dicono"
+msgstr ""
+
+#: templates/segnala/avviso.html:37
+msgid "senza account"
+msgstr ""
+
+#: templates/segnala/avviso.html:44
+msgid "Non c'è niente da correggere."
+msgstr ""
+
+#: templates/segnala/avviso.html:53
+msgid "Scegli un altro nome"
+msgstr ""
+
+#: templates/segnala/avviso.html:55
+msgid "Usa questo nome"
+msgstr ""
+
+#: templates/segnala/avviso.html:61
+msgid "È tutto a posto"
+msgstr ""
+
+#: templates/segnala/avviso.html:64
+msgid ""
+"Torna in vista subito, così com'è. Se altre tre persone lo segnalano, "
+"decide un amministratore."
+msgstr ""
+
+#: templates/segnala/elenco.html:5
+msgid "Sale, gare, esercizi e nomi"
+msgstr ""
+
+#: templates/segnala/elenco.html:18
+msgid "aspetta te"
+msgstr ""
+
+#: templates/segnala/elenco.html:19
+msgid "nascosto"
+msgstr ""
+
+#: templates/segnala/elenco.html:20
+msgid "visibile"
+msgstr ""
+
+#: templates/segnala/elenco.html:25
+msgid "Nessun contenuto segnalato."
+msgstr ""
+
+#: templates/segnala/modulo.html:16
+msgid "Che cosa non va"
+msgstr ""
+
+#: templates/segnala/modulo.html:24
+msgid "Avvisa chi cura la scheda. La sala resta visibile."
+msgstr ""
+
+#: templates/segnala/modulo.html:26
+msgid ""
+"Arriva subito all'amministratore. Scrivi qui sotto che cosa c'è di "
+"illegale."
+msgstr ""
+
+#: templates/segnala/modulo.html:36
+msgid "Vuoi aggiungere qualcosa?"
+msgstr ""
+
+#: templates/segnala/modulo.html:39
+msgid ""
+"Chi ha scritto il contenuto legge il motivo e queste parole, non il tuo "
+"nome."
+msgstr ""
+
+#: templates/segnala/modulo.html:45
+msgid ""
+"Senza un account puoi segnalare solo un contenuto illegale. Per gli altri"
+" motivi entra, poi torna qui."
+msgstr ""
+
+#: templates/segnala/modulo.html:46
+msgid "Entra"
 msgstr ""
 
 #: templates/sheet/_run_dock.html:30

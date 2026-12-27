@@ -198,14 +198,13 @@ def get_available_challenges_for_gara(gara_id):
     """Get available challenges for selection, excluding those already added
     to the gara (AJAX endpoint)."""
     from models.challenge import Challenge
+    from models.challenge.in_elenco import esercizi_in_elenco
     from models.competition.gara_challenge_service import GaraChallengeService
 
     try:
         # Get all active challenges
         all_challenges = (
-            Challenge.query.filter_by(is_active=True)
-            .order_by(Challenge.description)
-            .all()
+            esercizi_in_elenco(current_user.id).order_by(Challenge.description).all()
         )
 
         # Get challenge IDs already assigned to this gara
@@ -250,12 +249,11 @@ def get_available_challenges_for_gara(gara_id):
 def get_available_challenges():
     """Get all available challenges for selection (AJAX endpoint)."""
     from models.challenge import Challenge
+    from models.challenge.in_elenco import esercizi_in_elenco
 
     try:
         challenges = (
-            Challenge.query.filter_by(is_active=True)
-            .order_by(Challenge.description)
-            .all()
+            esercizi_in_elenco(current_user.id).order_by(Challenge.description).all()
         )
 
         challenges_data = []

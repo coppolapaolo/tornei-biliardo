@@ -312,6 +312,8 @@ class UserProfileService:
                 raise ValueError(
                     _("Lo username «%(nome)s» è già in uso.", nome=new_username)
                 )
+            if new_username != user.username:
+                UserProfileService._al_posto_del_nome_nascosto(user)
 
         # Update allowed fields, tracking whether the email actually changed
         # so we can revoke verification + queue a new verification email.
@@ -382,6 +384,28 @@ class UserProfileService:
             }
 
         return user
+
+    @staticmethod
+    def _al_posto_del_nome_nascosto(user: User) -> None:
+        """Il nome nuovo rimette in vista chi era stato segnalato (ADR-109).
+
+        La seconda volta no: finché non decide un amministratore il nome non
+        si cambia.
+        """
+        from models.segnalazione.models import TipoContenuto
+        from models.segnalazione.visibilita import decide_amministratore, segna_corretto
+
+        if user.nome_nascosto is None:
+            return
+        if decide_amministratore(TipoContenuto.NOME, user.id):
+            raise ValueError(
+                _(
+                    "Il tuo nome è stato segnalato due volte: lo puoi cambiare "
+                    "dopo che l'ha guardato un amministratore."
+                )
+            )
+        user.nome_nascosto = None
+        segna_corretto(TipoContenuto.NOME, user.id)
 
     @staticmethod
     @transactional(domain="user")

@@ -24,6 +24,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca
   si prendono gli stessi punti dalle due parti. Nel riepilogo «a destra» e «a
   sinistra» sono quelle di chi ha tirato (#539).
+- **«Segnala» su sale, gare, esercizi e nomi.** Se tre persone diverse dicono che
+  qualcosa è inventato o fuori posto, esce dagli elenchi; chi l'ha scritto lo
+  corregge, o dice che è tutto a posto, e torna in vista subito. Un nome diventa
+  «Giocatore» con un numero finché la persona non ne sceglie un altro.
+  «È illegale» arriva subito agli amministratori, anche da chi non ha un account.
+  Al login ora va bene anche l'email (ADR-109).
 - **Le settimane attive e «Per la community».** La home dice in quante delle
   ultime 12 settimane si è giocato o ci si è allenati: chi ne salta una scende
   di uno, non riparte da zero. Il profilo dice che cosa una persona ha fatto per

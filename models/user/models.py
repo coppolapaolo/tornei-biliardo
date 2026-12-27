@@ -88,6 +88,10 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # per utenti cancellati
     previous_username = db.Column(db.String(80), nullable=True)
 
+    # Il nome vero, finché quello mostrato è «Giocatore» con un numero perché
+    # tre persone l'hanno segnalato (ADR-109). NULL quando non è nascosto.
+    nome_nascosto = db.Column(db.String(80), nullable=True)
+
     # Città "home" auto-dichiarata (livello città) usata come fallback per la
     # discovery di prossimità quando il GPS del browser non è disponibile
     # (ADR-034). Opt-in; mai coordinate precise dell'utente.
@@ -467,6 +471,7 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
             self.deleted_at = utc_now()
         if not self.previous_username:
             self.previous_username = self.username
+        self.nome_nascosto = None
         # Username tecnico e univoco; UI mostrerà una versione "accattivante"
         stamp = (
             self.deleted_at.strftime("%Y%m%d")

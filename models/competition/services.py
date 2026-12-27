@@ -22,6 +22,8 @@ from datetime import date, datetime
 from flask_babel import gettext as _
 
 from models.base import db, utc_now
+from models.segnalazione.models import TipoContenuto
+from models.segnalazione.visibilita import segna_corretto
 from models.status_enum import GaraStatus
 from .models import Gara, Inscription
 from models.transaction.manager import transactional
@@ -524,6 +526,8 @@ class GaraService:
             logger = logging.getLogger(__name__)
             for warning in classification_warnings:
                 logger.warning(f"Gara config warning (update): {warning}")
+
+        segna_corretto(TipoContenuto.GARA, gara.id)
 
         dopo = GaraService._valori_per_la_storia(gara, campi_storia)
         cambi = {campo: (prima.get(campo), dopo[campo]) for campo in dopo}
