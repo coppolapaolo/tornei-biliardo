@@ -445,14 +445,10 @@ Sotto-modelli per tipi specifici di spareggio.
 
 ## 14. KPI & METRICHE
 
-### KpiFeatureUsage
-Uso feature giornaliero aggregato (anonimo, GDPR compliant).
+Nessuna tabella di misure: i KPI si calcolano dai fatti (ADR-100).
 
-### KpiDailySnapshot
-Metriche giornaliere piattaforma (utenti, match, retention, XP).
-
-### KpiMilestone
-Milestone raggiunti (de-duplicazione per notifiche).
+### InterventoAdmin
+Interventi riservati all'amministratore: che cosa, quando e chi, mai a chi.
 
 ---
 

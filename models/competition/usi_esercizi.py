@@ -85,21 +85,15 @@ class EsercizioDellaX(UsoDegliEsercizi):
     """L'esercizio che si gioca al posto della X."""
 
     def prove_vincolate(self, user_id: int) -> Dict[int, Optional[str]]:
-        # `gara_id` sulla prova è la colonna di prima del ponte (ADR-004): i
-        # dati vecchi la portano ancora.
-        senza_ponte = db.session.query(ChallengeAttempt.id).filter(
-            ChallengeAttempt.user_id == user_id,
-            ChallengeAttempt.gara_id.isnot(None),
-        )
-        vincolate: Dict[int, Optional[str]] = {riga.id: None for riga in senza_ponte}
         ponti = (
             GaraByeChallenge.query.options(joinedload(GaraByeChallenge.gara))
             .join(GaraByeChallenge.challenge_attempt)
             .filter(ChallengeAttempt.user_id == user_id)
         )
-        for ponte in ponti:
-            vincolate[ponte.challenge_attempt_id] = getattr(ponte.gara, "name", None)
-        return vincolate
+        return {
+            ponte.challenge_attempt_id: getattr(ponte.gara, "name", None)
+            for ponte in ponti
+        }
 
     def esercizio_ritirato(self, challenge: Challenge) -> None:
         """Alla disattivazione, le gare non concluse passano a **una** copia attiva.

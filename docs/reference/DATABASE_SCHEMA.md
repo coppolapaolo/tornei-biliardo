@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 07:58 UTC
+> Last updated: 2026-12-27 20:07 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -1063,14 +1063,11 @@
 | `pending_prompt` | VARCHAR(200) | YES |  |  |  |
 | `variant_id` | INTEGER | YES | FK→challenge_variant.id |  |  |
 | `training_entry_id` | INTEGER | YES | FK→training_entry.id |  |  |
-| `gara_id` | INTEGER | YES | FK→gara.id |  |  |
-| `round_number` | INTEGER | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 
 **Foreign Keys:**
 - `challenge_id` → `challenge.id` (ON DELETE CASCADE)
-- `gara_id` → `gara.id` (ON DELETE SET NULL)
 - `training_entry_id` → `training_entry.id` (ON DELETE CASCADE)
 - `user_id` → `user.id` (ON DELETE CASCADE)
 - `variant_id` → `challenge_variant.id` (ON DELETE SET NULL)

@@ -39,6 +39,7 @@ from models.match.models import Match
 from models.user.models import User
 from models.user.role_enum import UserRole
 from models.status_enum import GaraStatus
+from models.competition.gara_bye_challenge import GaraByeChallenge
 from models.competition.prova_della_x import ProvaDellaXService
 
 
@@ -107,14 +108,26 @@ def _attempt(
     attempt = ChallengeAttempt(
         challenge_id=challenge.id,
         user_id=player.id,
-        gara_id=gara.id,
-        round_number=1,
         score=score,
         completed=score is not None,
     )
     db_session.add(attempt)
     db_session.flush()
+
+    ponte = GaraByeChallenge.create_for_bye(
+        gara_id=gara.id, user_id=player.id, round_number=1
+    )
+    ponte.challenge_attempt_id = attempt.id
+    db_session.add(ponte)
+    db_session.flush()
     return attempt
+
+
+def _convalida(gara: Gara, player: User) -> None:
+    """Il direttore conferma il punteggio dichiarato: da qui conta."""
+    ProvaDellaXService.convalida(
+        gara_id=gara.id, round_number=1, user_id=player.id, actor_id=player.id
+    )
 
 
 @pytest.mark.unit
@@ -123,9 +136,9 @@ def test_il_punteggio_della_prova_diventa_la_differenza_triangoli(db_session):
     gara = _gara(db_session, distance=5)
     player = _user(db_session)
     _bye(db_session, gara, player)
-    attempt = _attempt(db_session, gara, player, score=3)
+    _attempt(db_session, gara, player, score=3)
 
-    ProvaDellaXService._scrivi_sul_match(attempt)
+    _convalida(gara, player)
 
     match = Match.query.filter_by(
         gara_id=gara.id, round_number=1, player1_id=player.id, is_bye=True
@@ -147,9 +160,8 @@ def test_due_prove_diverse_danno_classifiche_diverse(db_session):
     bravo, meno_bravo = _user(db_session), _user(db_session)
     for giocatore, punteggio in ((bravo, 4), (meno_bravo, 1)):
         _bye(db_session, gara, giocatore)
-        ProvaDellaXService._scrivi_sul_match(
-            _attempt(db_session, gara, giocatore, score=punteggio)
-        )
+        _attempt(db_session, gara, giocatore, score=punteggio)
+        _convalida(gara, giocatore)
 
     punteggi = {
         match.player1_id: match.player1_score

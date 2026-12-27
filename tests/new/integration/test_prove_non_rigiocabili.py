@@ -379,7 +379,6 @@ class TestAvviareUnaProvaNonLaLegaAUnaGara:
 
         assert risposta.status_code == 200
         prova = db_session.get(ChallengeAttempt, risposta.get_json()["attempt_id"])
-        assert prova.gara_id is None and prova.round_number is None
         assert GaraByeChallenge.query.count() == 0
         # E senza legame la porta della X resta chiusa.
         chiusura = client.post(

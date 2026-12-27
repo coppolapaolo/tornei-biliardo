@@ -162,10 +162,6 @@ class ProvaDellaXService:
             user_id=user_id,
             challenge_id=final_challenge_id,
         )
-        # Deprecati: la gara della prova la dice il ponte qui sotto. Si scrivono
-        # ancora perché le statistiche d'uso li leggono.
-        attempt.gara_id = gara_id
-        attempt.round_number = round_number
 
         ponte = GaraByeChallenge.create_for_bye(
             gara_id=gara_id, user_id=user_id, round_number=round_number
@@ -185,27 +181,24 @@ class ProvaDellaXService:
         La transazione è sua: il punteggio dichiarato si salva qui, e non
         perché più sotto l'handler dell'XP salva la sessione per conto proprio.
         """
-        attempt = db.session.get(ChallengeAttempt, attempt_id)
-        if not attempt:
+        ponte = GaraByeChallenge.query.filter_by(
+            challenge_attempt_id=attempt_id
+        ).first()
+        if ponte is None:
             raise ValueError(_("Tentativo non trovato"))
+        attempt = db.session.get_one(ChallengeAttempt, attempt_id)
         # Il giocatore dichiara il punteggio una volta sola: richiudere
         # ripubblicherebbe l'evento. Chi corregge dopo è il direttore, da
         # `convalida`.
         if attempt.completed:
             raise ConflictError(_("Questa prova è già stata registrata."))
 
-        bye_challenge = GaraByeChallenge.query.filter_by(
-            challenge_attempt_id=attempt_id
-        ).first()
-
         # Il punteggio va verificato PRIMA di scriverlo: è il giocatore stesso
         # a dichiararlo, e senza un limite superiore un valore fuori scala
         # finirebbe dritto in classifica (SPECIFICHE.md riga 65).
         limite = ProvaDellaXService._limite_del_punteggio(
-            gara_id=(bye_challenge.gara_id if bye_challenge else attempt.gara_id),
-            round_number=(
-                bye_challenge.round_number if bye_challenge else attempt.round_number
-            ),
+            gara_id=ponte.gara_id,
+            round_number=ponte.round_number,
             user_id=attempt.user_id,
         )
         if limite is not None and not 0 <= score <= limite:
@@ -223,8 +216,7 @@ class ProvaDellaXService:
         if notes:
             attempt.notes = notes
 
-        if bye_challenge:
-            bye_challenge.complete_with_attempt(attempt_id)
+        ponte.complete_with_attempt(attempt_id)
 
         # Il punteggio **non** arriva ancora sul match: lo porta li' la
         # validazione del direttore (`convalida`). A dichiararlo e'
@@ -240,14 +232,14 @@ class ProvaDellaXService:
         ChallengeService.annuncia_prova_conclusa(
             attempt,
             DrillOrigin.GARA,
-            gara_id=(bye_challenge.gara_id if bye_challenge else attempt.gara_id),
+            gara_id=ponte.gara_id,
         )
 
         return attempt
 
     @staticmethod
     def _limite_del_punteggio(
-        gara_id: Optional[int], round_number: Optional[int], user_id: int
+        gara_id: int, round_number: int, user_id: int
     ) -> Optional[int]:
         """Quanto può valere al massimo la prova giocata al posto della X.
 
@@ -264,9 +256,6 @@ class ProvaDellaXService:
         partita con la X: non c'è scala su cui misurare, e un limite inventato
         sarebbe peggio di nessun limite.
         """
-        if not gara_id or not round_number:
-            return None
-
         match = (
             db.session.query(Match)
             .filter_by(
@@ -311,21 +300,20 @@ class ProvaDellaXService:
         prova giocata da soli non puo' avere.
         """
         ponte = ProvaDellaXService._ponte(gara_id, round_number, user_id)
-        attempt = (
-            db.session.get(ChallengeAttempt, ponte.challenge_attempt_id)
-            if ponte is not None and ponte.challenge_attempt_id
-            else None
-        )
 
         # Il direttore puo' arrivare qui prima del giocatore: se non c'e' nessun
         # tentativo lo apre lui. `inizia` verifica anche
         # che quel giocatore abbia davvero la X in quel turno, quindi la
         # protezione contro un id sbagliato vale anche per questa strada.
-        if attempt is None:
+        if ponte is None or ponte.challenge_attempt_id is None:
             attempt = ProvaDellaXService.inizia(
                 user_id=user_id, gara_id=gara_id, round_number=round_number
             )
-            ponte = ProvaDellaXService._ponte(gara_id, round_number, user_id)
+            ponte = GaraByeChallenge.query.filter_by(
+                challenge_attempt_id=attempt.id
+            ).one()
+        else:
+            attempt = db.session.get_one(ChallengeAttempt, ponte.challenge_attempt_id)
 
         punteggio = score if score is not None else attempt.score
         if punteggio is None:
@@ -349,15 +337,10 @@ class ProvaDellaXService:
         if attempt.score != punteggio or not attempt.completed:
             attempt.complete_attempt(score=punteggio, passed=None)
 
-        if ponte is None:
-            ponte = GaraByeChallenge.create_for_bye(
-                gara_id=gara_id, user_id=user_id, round_number=round_number
-            )
-            db.session.add(ponte)
         ponte.complete_with_attempt(attempt.id)
         ponte.validate(actor_id)
 
-        ProvaDellaXService._scrivi_sul_match(attempt)
+        ProvaDellaXService._scrivi_sul_match(ponte, punteggio)
         return attempt
 
     @staticmethod
@@ -392,32 +375,14 @@ class ProvaDellaXService:
 
     @staticmethod
     @transactional(domain="competition")
-    def _scrivi_sul_match(attempt: ChallengeAttempt) -> None:
-        """Porta il punteggio della prova sulla partita con la X di quel turno.
-
-        La gara la dice il ponte; le prove nate prima del ponte la portano
-        ancora addosso.
-        """
-        bye_challenge = GaraByeChallenge.query.filter_by(
-            challenge_attempt_id=attempt.id
-        ).first()
-
-        if bye_challenge:
-            gara_id = bye_challenge.gara_id
-            round_number = bye_challenge.round_number
-        else:
-            gara_id = attempt.gara_id
-            round_number = attempt.round_number
-
-        if not gara_id or not round_number:
-            return
-
+    def _scrivi_sul_match(ponte: GaraByeChallenge, punteggio: int) -> None:
+        """Porta il punteggio della prova sulla partita con la X di quel turno."""
         match = (
             db.session.query(Match)
             .filter_by(
-                gara_id=gara_id,
-                round_number=round_number,
-                player1_id=attempt.user_id,
+                gara_id=ponte.gara_id,
+                round_number=ponte.round_number,
+                player1_id=ponte.user_id,
                 is_bye=True,
             )
             .first()
@@ -425,13 +390,13 @@ class ProvaDellaXService:
 
         if not match:
             match = Match(
-                gara_id=gara_id,
-                round_number=round_number,
-                player1_id=attempt.user_id,
+                gara_id=ponte.gara_id,
+                round_number=ponte.round_number,
+                player1_id=ponte.user_id,
                 player2_id=None,
                 is_bye=True,
                 status="completed",
-                winner_id=attempt.user_id,
+                winner_id=ponte.user_id,
             )
             db.session.add(match)
             db.session.flush()  # rende match.gara accessibile (effective_distance)
@@ -449,8 +414,8 @@ class ProvaDellaXService:
         # e quindi rendere la variante con challenge indistinguibile dalla X
         # secca — che è esattamente ciò che la riga 65 vuole evitare. Il
         # controllo sta ora dove il dato entra.
-        match.player1_score = attempt.score or 0
+        match.player1_score = punteggio
         match.player2_score = 0  # X gets 0
         # La prova può arrivare a turno già chiuso, e il suo punteggio è la
         # differenza di quel turno.
-        aggiorna_classifiche(gara_id, round_number)
+        aggiorna_classifiche(ponte.gara_id, ponte.round_number)
