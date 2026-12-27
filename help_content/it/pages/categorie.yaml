@@ -51,8 +51,10 @@ blocks:
 
   - type: text
     text: >-
-      Non c'è un elenco da preparare prima. Nella scheda della gara, sotto ogni
-      iscritto, trovi il campo **Categoria**: scrivi il nome e premi Invio.
+      Nella scheda della gara, accanto a ogni iscritto, trovi il campo della
+      categoria: scrivi il nome e premi Invio. Se preferisci preparare l'elenco
+      prima, anche senza iscritti, apri **Categorie** e scrivi il nome in
+      «Nuova categoria».
 
   - type: steps
     items:
@@ -105,15 +107,23 @@ blocks:
   - type: text
     text: >-
       Se la gara usa l'handicap **in triangoli, per categoria**, l'app deve
-      sapere quale categoria è più forte. Apri l'elenco **Categorie**, tocca
-      una voce e scrivi il suo **livello**: 1 è la più forte, poi 2, 3 e così
-      via. Fra due giocatori, chi ha il livello più alto parte da tanti
-      triangoli quanta è la differenza.
+      sapere quale categoria è più forte. Lo dice il **livello**: 1 è la più
+      forte, poi 2, 3 e così via. Fra due giocatori, chi ha il livello più alto
+      parte da tanti triangoli quanta è la differenza.
+
+  - type: text
+    text: >-
+      Nell'elenco **Categorie** ogni voce nuova propone già il livello
+      successivo: aggiungi A, B e C in quest'ordine e hanno 1, 2 e 3. Se il
+      numero non va bene, cambialo prima di aggiungere. Una categoria nata
+      scrivendola accanto a un iscritto è invece segnata **senza livello**:
+      tocca la voce e scrivilo.
 
   - type: text
     text: >-
       Il turno **non parte** finché un iscritto è senza categoria o una
-      categoria usata è senza livello: l'app ti dice chi e quale. Come la
+      categoria usata è senza livello: l'app ti dice chi e quale, e dal foglio
+      di avvio apri l'elenco per rimediare. Come la
       categoria, un livello cambiato a gara avviata vale per le partite dei
       turni successivi.
 

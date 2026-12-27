@@ -26,6 +26,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   sale vicine la sala compare quando ci si è giocato, e la sua scheda la
   corregge chi l'ha aggiunta. Due sale con lo stesso nome in città diverse ora
   sono due sale (ADR-101).
+- **Le categorie si preparano prima degli iscritti.** Nel foglio «Categorie»
+  c'è «Nuova categoria». Con l'handicap in triangoli propone anche il livello
+  successivo: A, B e C scritte in quest'ordine hanno già 1, 2 e 3. Chi è senza
+  livello si vede nella riga e nell'elenco, e l'avviso prima dell'avvio dice
+  cosa fare e apre le categorie.
 - **I KPI dicono se la community si regge da sola.** Da ora l'app conta le
   volte in cui è servito un amministratore: per le sale, i ruoli, gli account,
   le gare. Di ogni intervento resta che cosa, quando e chi l'ha fatto, mai la
@@ -81,6 +86,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chiudere una partita non fa più sparire il triangolo segnato in un'altra.**
+  Sulla pagina gara del direttore la ricarica partiva anche mentre un altro
+  punteggio era ancora in viaggio: il triangolo era salvato, ma la pagina nuova
+  mostrava il numero di prima e restava così. Peggio, il tocco seguente
+  ripartiva da quel numero. Ora la pagina aspetta che ogni card abbia salvato.
 - **Le categorie scritte accanto agli iscritti compaiono subito nell'elenco.**
   Dopo aver scritto A, B e C il foglio «Categorie» diceva ancora «Nessuna
   categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in

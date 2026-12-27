@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 18:31+0000\n"
+"POT-Creation-Date: 2026-12-27 19:18+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -399,17 +399,17 @@ msgstr ""
 msgid "Categoria non trovata in questa competizione"
 msgstr ""
 
-#: models/categoria/service.py:218 models/categoria/service.py:233
+#: models/categoria/service.py:218 models/categoria/service.py:235
 #, python-format
 msgid "La categoria «%(nome)s» è già in elenco"
 msgstr ""
 
-#: models/categoria/service.py:247
+#: models/categoria/service.py:249
 #, python-format
 msgid "Il livello va da 1, la più forte, a %(max)s"
 msgstr ""
 
-#: models/categoria/service.py:304
+#: models/categoria/service.py:316
 #, python-format
 msgid ""
 "«%(nome)s» è assegnata a %(num)d iscritto: disattivala invece di "
@@ -420,18 +420,20 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/categoria/service.py:337 routes/admin/competition/squadre.py:132
+#: models/categoria/service.py:349 routes/admin/competition/squadre.py:132
 msgid "Iscrizione non trovata in questa gara"
 msgstr ""
 
-#: models/categoria/service.py:474
+#: models/categoria/service.py:487
 #, python-format
-msgid "Senza categoria: %(nomi)s."
+msgid "Senza categoria: %(nomi)s. Scrivila accanto al nome."
 msgstr ""
 
-#: models/categoria/service.py:478
+#: models/categoria/service.py:494
 #, python-format
-msgid "Categorie senza livello: %(nomi)s."
+msgid ""
+"Categorie senza livello: %(nomi)s. Scrivilo nell'elenco «Categorie»: 1 è "
+"la più forte."
 msgstr ""
 
 #: models/challenge/authoring.py:99
@@ -5563,7 +5565,7 @@ msgid "Gironi"
 msgstr ""
 
 #: models/storia/etichette.py:63 templates/components/_campo_gironi.html:72
-#: templates/direttore/_avvia_gara.html:145
+#: templates/direttore/_avvia_gara.html:150
 msgid "Composizione dei gironi"
 msgstr ""
 
@@ -7762,23 +7764,27 @@ msgstr ""
 msgid "Anagrafica aggiornata."
 msgstr ""
 
-#: routes/admin/competition/categorie.py:135
+#: routes/admin/competition/categorie.py:119
+msgid "Categoria aggiunta all'elenco"
+msgstr ""
+
+#: routes/admin/competition/categorie.py:155
 msgid "Categoria aggiornata"
 msgstr ""
 
-#: routes/admin/competition/categorie.py:137
+#: routes/admin/competition/categorie.py:157
 msgid "Categoria rinominata"
 msgstr ""
 
-#: routes/admin/competition/categorie.py:159
+#: routes/admin/competition/categorie.py:179
 msgid "Categoria riattivata"
 msgstr ""
 
-#: routes/admin/competition/categorie.py:159
+#: routes/admin/competition/categorie.py:179
 msgid "Categoria disattivata"
 msgstr ""
 
-#: routes/admin/competition/categorie.py:177
+#: routes/admin/competition/categorie.py:197
 msgid "Categoria eliminata"
 msgstr ""
 
@@ -9878,7 +9884,7 @@ msgstr ""
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
 #: templates/components/_preset_modulo.html:47
-#: templates/direttore/_squadre_categorie.html:251
+#: templates/direttore/_squadre_categorie.html:271
 #: templates/gamification/admin/level_config.html:42
 #: templates/gamification/admin/level_config.html:174
 #: templates/gamification/admin/streak_config.html:34
@@ -13419,7 +13425,7 @@ msgid "senza playoff"
 msgstr ""
 
 #: templates/admin/preset_miei.html:76 templates/admin/preset_miei.html:106
-#: templates/direttore/_squadre_categorie.html:128
+#: templates/direttore/_squadre_categorie.html:140
 msgid "Rinomina"
 msgstr ""
 
@@ -13571,7 +13577,7 @@ msgid "Destinazione (account da tenere)"
 msgstr ""
 
 #: templates/admin/users_list.html:66
-#: templates/direttore/_squadre_categorie.html:141
+#: templates/direttore/_squadre_categorie.html:153
 msgid "Unisci"
 msgstr ""
 
@@ -13752,7 +13758,7 @@ msgstr ""
 
 #: templates/admin/venue_detail.html:62 templates/admin/venue_form.html:246
 #: templates/admin/venue_form.html:312 templates/admin/venues_list.html:87
-#: templates/direttore/_squadre_categorie.html:74
+#: templates/direttore/_squadre_categorie.html:76
 #: templates/gamification/admin/features.html:46
 msgid "Disattivata"
 msgstr ""
@@ -14918,7 +14924,7 @@ msgstr ""
 #: templates/components/_campionato_gare.html:75
 #: templates/components/_soft_delete_modal.html:6
 #: templates/components/_soft_delete_modal.html:49
-#: templates/direttore/_squadre_categorie.html:268
+#: templates/direttore/_squadre_categorie.html:288
 #: templates/gamification/admin/quests.html:84
 msgid "Elimina"
 msgstr ""
@@ -16940,7 +16946,7 @@ msgid "ha vinto %(nome)s"
 msgstr ""
 
 #: templates/components/_campionato_gare.html:59
-#: templates/direttore/_avvia_gara.html:53
+#: templates/direttore/_avvia_gara.html:58
 #: templates/direttore/_fase_iscrizioni.html:55
 #, python-format
 msgid "%(n)d iscritto"
@@ -17168,7 +17174,7 @@ msgid "Triangoli per vincere nella fase finale"
 msgstr ""
 
 #: templates/components/_campo_gironi.html:64
-#: templates/direttore/_avvia_gara.html:115
+#: templates/direttore/_avvia_gara.html:120
 msgid "Girone unico"
 msgstr ""
 
@@ -17311,12 +17317,10 @@ msgid "Città non specificata"
 msgstr ""
 
 #: templates/components/_campo_sala.html:27
-#, python-format
 msgid "Città della sala"
 msgstr ""
 
 #: templates/components/_campo_sala.html:32
-#, python-format
 msgid "Dov'è la sala?"
 msgstr ""
 
@@ -18117,7 +18121,7 @@ msgid "Non attivo"
 msgstr ""
 
 #: templates/components/_gara_info.html:73
-#: templates/direttore/_avvia_gara.html:99
+#: templates/direttore/_avvia_gara.html:104
 msgid "Numero dispari"
 msgstr ""
 
@@ -18287,7 +18291,7 @@ msgid "Squadra di %(username)s in questa gara"
 msgstr ""
 
 #: templates/components/_gara_inscriptions.html:241
-#: templates/direttore/_squadre_categorie.html:194
+#: templates/direttore/_squadre_categorie.html:206
 msgid "Senza squadra"
 msgstr ""
 
@@ -18899,7 +18903,7 @@ msgid "Nome della categoria"
 msgstr ""
 
 #: templates/components/_listino.html:33
-#: templates/direttore/_squadre_categorie.html:242
+#: templates/direttore/_squadre_categorie.html:267
 msgid "Quota della categoria, in euro"
 msgstr ""
 
@@ -18908,6 +18912,7 @@ msgid "Togli dal listino"
 msgstr ""
 
 #: templates/components/_listino.html:49
+#: templates/direttore/_squadre_categorie.html:244
 msgid "Aggiungi categoria"
 msgstr ""
 
@@ -19977,7 +19982,7 @@ msgid "Non indicata"
 msgstr ""
 
 #: templates/components/_player_personal_info.html:27
-#: templates/direttore/_squadre_categorie.html:185
+#: templates/direttore/_squadre_categorie.html:197
 #: templates/player/profile_edit.html:71
 msgid "Squadra"
 msgstr ""
@@ -21486,7 +21491,7 @@ msgstr ""
 
 #: templates/components/_tessera_gara.html:369
 #: templates/direttore/_avvia_gara.html:39
-#: templates/direttore/_avvia_gara.html:176 templates/direttore/_macros.html:50
+#: templates/direttore/_avvia_gara.html:181 templates/direttore/_macros.html:50
 msgid "Avvia la gara"
 msgstr ""
 
@@ -22145,232 +22150,236 @@ msgid "Ciao"
 msgstr ""
 
 #: templates/direttore/_avvia_gara.html:39
-#: templates/direttore/_avvia_gara.html:176 templates/direttore/_macros.html:50
+#: templates/direttore/_avvia_gara.html:181 templates/direttore/_macros.html:50
 msgid "Sorteggia il tabellone"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:54
+#: templates/direttore/_avvia_gara.html:52
+msgid "Apri le categorie"
+msgstr ""
+
+#: templates/direttore/_avvia_gara.html:59
 msgid ""
 "tutti quelli che hanno accettato entrano in gara; gli inviti senza "
 "risposta scadono"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:54
+#: templates/direttore/_avvia_gara.html:59
 msgid "tutti gli attivi entrano in gara; le iscrizioni si chiudono"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:56
+#: templates/direttore/_avvia_gara.html:61
 msgid "Il tabellone si sorteggia adesso"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:57
+#: templates/direttore/_avvia_gara.html:62
 msgid ""
 "il percorso di ognuno resta fissato fino alla finale, salvo annullare il "
 "sorteggio"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:59
+#: templates/direttore/_avvia_gara.html:64
 msgid "con gli iscritti di adesso"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:65
+#: templates/direttore/_avvia_gara.html:70
 msgid ""
 "ognuno incontra tutti gli altri una volta; i turni si giocano uno alla "
 "volta"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:66
+#: templates/direttore/_avvia_gara.html:71
 msgid ""
 "ognuno incontra tutti gli altri del suo girone; i gironi giocano in "
 "parallelo"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:72
+#: templates/direttore/_avvia_gara.html:77
 msgid "Il calendario si fissa adesso"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:74
+#: templates/direttore/_avvia_gara.html:79
 #, python-format
 msgid "%(n)d turno generato adesso"
 msgid_plural "%(n)d turni generati adesso"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_avvia_gara.html:75
+#: templates/direttore/_avvia_gara.html:80
 msgid "la formula casuale crea tutti i turni all’avvio"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:77
+#: templates/direttore/_avvia_gara.html:82
 msgid "Il turno 1 si sorteggia adesso"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:78
+#: templates/direttore/_avvia_gara.html:83
 msgid "i turni dopo nascono dai risultati, uno alla volta"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:81
+#: templates/direttore/_avvia_gara.html:86
 #, python-format
 msgid "Poi il tabellone fra i primi di ogni girone"
 msgid_plural "Poi il tabellone fra i primi %(num)d di ogni girone"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_avvia_gara.html:82
+#: templates/direttore/_avvia_gara.html:87
 msgid "a eliminazione diretta, con la finalina; con un girone solo non si gioca"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:82
+#: templates/direttore/_avvia_gara.html:87
 msgid "a eliminazione diretta; con un girone solo non si gioca"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:85
+#: templates/direttore/_avvia_gara.html:90
 msgid "Poi le finali per piazzamento"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:86
+#: templates/direttore/_avvia_gara.html:91
 msgid ""
 "1° contro 1°, 2° contro 2°, e così via, in un turno solo; con un girone "
 "solo non si giocano"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:92 utils/jinja.py:479
+#: templates/direttore/_avvia_gara.html:97 utils/jinja.py:479
 msgid "Riposo, non vale punti"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:93
+#: templates/direttore/_avvia_gara.html:98
 msgid "in un girone dispari ognuno riposa una volta"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:96
+#: templates/direttore/_avvia_gara.html:101
 msgid "Un giocatore riposa"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:97
+#: templates/direttore/_avvia_gara.html:102
 msgid ""
 "gli iscritti sono dispari: uno prende la X del primo turno, scegli chi "
 "qui sotto"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:100
+#: templates/direttore/_avvia_gara.html:105
 #, python-format
 msgid "chi riposa lo decide la formula: %(policy)s"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:102
+#: templates/direttore/_avvia_gara.html:107
 msgid "Numero pari"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:102
+#: templates/direttore/_avvia_gara.html:107
 msgid "nessuno riposa al primo turno"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:105
+#: templates/direttore/_avvia_gara.html:110
 #, python-format
 msgid "Tavoli %(tavoli)s"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:105
+#: templates/direttore/_avvia_gara.html:110
 msgid "Nessun tavolo"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:106
+#: templates/direttore/_avvia_gara.html:111
 msgid "in quest’ordine: il primo alla partita di cartello"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:106
+#: templates/direttore/_avvia_gara.html:111
 msgid "le partite si avviano dal segnapunti, senza assegnazione"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:116
+#: templates/direttore/_avvia_gara.html:121
 msgid "tutti contro tutti"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:119
+#: templates/direttore/_avvia_gara.html:124
 msgid "il tabellone non si gioca: la gara finisce col girone"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:119
+#: templates/direttore/_avvia_gara.html:124
 msgid "le finali non si giocano: la gara finisce col girone"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:122
+#: templates/direttore/_avvia_gara.html:127
 #, python-format
 msgid "%(n)s gironi"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:124
+#: templates/direttore/_avvia_gara.html:129
 #, python-format
 msgid "Girone %(nome)s: %(n)s"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:127
+#: templates/direttore/_avvia_gara.html:132
 msgid "poi il tabellone"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:129
+#: templates/direttore/_avvia_gara.html:134
 msgid "poi le finali"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:132
+#: templates/direttore/_avvia_gara.html:137
 #, python-format
 msgid "%(num)d turno"
 msgid_plural "%(num)d turni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_avvia_gara.html:133
+#: templates/direttore/_avvia_gara.html:138
 msgid "proposta"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:137
+#: templates/direttore/_avvia_gara.html:142
 msgid "Quanti gironi?"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:138
+#: templates/direttore/_avvia_gara.html:143
 #, python-format
 msgid ""
 "La gara ammette fino a %(tetto)s gironi: con %(n)s iscritti ne stanno al "
 "massimo %(max)s, almeno 3 per girone."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:138
+#: templates/direttore/_avvia_gara.html:143
 msgid ""
 "Almeno 3 giocatori per girone. I gironi non cambiano più, nemmeno con un "
 "ritiro."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:146
+#: templates/direttore/_avvia_gara.html:151
 msgid "I compagni di squadra finiscono in gironi diversi, quando si può."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:154
+#: templates/direttore/_avvia_gara.html:159
 msgid "A chi va la X del primo turno?"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:156
+#: templates/direttore/_avvia_gara.html:161
 msgid "A sorteggio"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:157
+#: templates/direttore/_avvia_gara.html:162
 msgid "La decide l'algoritmo insieme agli abbinamenti, come sempre."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:159
+#: templates/direttore/_avvia_gara.html:164
 #, python-format
 msgid "A %(username)s"
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:160
+#: templates/direttore/_avvia_gara.html:165
 msgid "L'ultimo iscritto alla gara."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:169
+#: templates/direttore/_avvia_gara.html:174
 msgid ""
 "Da qui gli inviti senza risposta scadono e gli abbinamenti sono fissati. "
 "Finché nessun risultato è inserito puoi ancora annullare l’avvio."
 msgstr ""
 
-#: templates/direttore/_avvia_gara.html:171
+#: templates/direttore/_avvia_gara.html:176
 msgid ""
 "Da qui le iscrizioni si chiudono e gli abbinamenti sono fissati. Finché "
 "nessun risultato è inserito puoi ancora annullare l’avvio."
@@ -24177,53 +24186,58 @@ msgid "elenco del campionato"
 msgstr ""
 
 #: templates/direttore/_squadre_categorie.html:41
-#: templates/direttore/_squadre_categorie.html:53
+#: templates/direttore/_squadre_categorie.html:55
 msgid "fissate dal sorteggio"
 msgstr ""
 
 #: templates/direttore/_squadre_categorie.html:43
-#: templates/direttore/_squadre_categorie.html:97
+#: templates/direttore/_squadre_categorie.html:109
 msgid "Squadre"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:52
+#: templates/direttore/_squadre_categorie.html:53
 #, python-format
 msgid "%(num)d categoria"
 msgid_plural "%(num)d categorie"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_squadre_categorie.html:52
+#: templates/direttore/_squadre_categorie.html:53
 msgid "nessuna categoria"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:55
-#: templates/direttore/_squadre_categorie.html:219
+#: templates/direttore/_squadre_categorie.html:54
+#, python-format
+msgid "%(n)s senza livello"
+msgstr ""
+
+#: templates/direttore/_squadre_categorie.html:57
+#: templates/direttore/_squadre_categorie.html:231
 msgid "Categorie"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:65
+#: templates/direttore/_squadre_categorie.html:67
 #, python-format
 msgid "%(n)s senza categoria"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:71
+#: templates/direttore/_squadre_categorie.html:73
 #, python-format
 msgid "%(num)s iscritto in questa gara"
 msgid_plural "%(num)s iscritti in questa gara"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_squadre_categorie.html:71
+#: templates/direttore/_squadre_categorie.html:73
 msgid "Nessun iscritto in questa gara"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:72
+#: templates/direttore/_squadre_categorie.html:74
 #, python-format
 msgid "quota %(fee)s"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:73
+#: templates/direttore/_squadre_categorie.html:75
 #: templates/istruttore/dai_scheda.html:82
 #: templates/istruttore/scheda_gruppo.html:122 templates/sheet/detail.html:23
 #: templates/sheet/index.html:20 templates/sheet/proposta.html:38
@@ -24231,148 +24245,160 @@ msgstr ""
 msgid "livello %(n)s"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:99
-#: templates/direttore/_squadre_categorie.html:221
+#: templates/direttore/_squadre_categorie.html:86
+msgid "senza livello"
+msgstr ""
+
+#: templates/direttore/_squadre_categorie.html:93
+msgid "Livello (1 è la più forte)"
+msgstr ""
+
+#: templates/direttore/_squadre_categorie.html:111
+#: templates/direttore/_squadre_categorie.html:233
 msgid "Elenco del campionato: le modifiche valgono per tutte le sue gare."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:99
-#: templates/direttore/_squadre_categorie.html:221
+#: templates/direttore/_squadre_categorie.html:111
+#: templates/direttore/_squadre_categorie.html:233
 msgid "Elenco di questa gara."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:108
+#: templates/direttore/_squadre_categorie.html:120
 msgid "Nuova squadra"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:108
+#: templates/direttore/_squadre_categorie.html:120
 msgid "Nome della nuova squadra"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:109
+#: templates/direttore/_squadre_categorie.html:121
 msgid "Aggiungi squadra"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:127
+#: templates/direttore/_squadre_categorie.html:139
 msgid "Nuovo nome della squadra"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:132
+#: templates/direttore/_squadre_categorie.html:144
 #, python-format
 msgid ""
 "Unire «%(nome)s» in un’altra squadra? Le iscrizioni passano alla squadra "
 "scelta e questa voce sparisce dall’elenco."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:135
+#: templates/direttore/_squadre_categorie.html:147
 msgid "Squadra in cui unire questa voce"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:136
+#: templates/direttore/_squadre_categorie.html:148
 msgid "Unisci in…"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:148
-#: templates/direttore/_squadre_categorie.html:257
+#: templates/direttore/_squadre_categorie.html:160
+#: templates/direttore/_squadre_categorie.html:277
 msgid "Togli dalle scelte"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:151
-#: templates/direttore/_squadre_categorie.html:260
+#: templates/direttore/_squadre_categorie.html:163
+#: templates/direttore/_squadre_categorie.html:280
 msgid "Rimetti fra le scelte"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:162
+#: templates/direttore/_squadre_categorie.html:174
 msgid ""
 "Nessuna squadra in elenco. Le squadre si aggiungono qui, oppure nascono "
 "da sole quando un iscritto indica la propria."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:166
+#: templates/direttore/_squadre_categorie.html:178
 msgid "Togliere una squadra dalle scelte non cambia le iscrizioni che la usano."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:167
+#: templates/direttore/_squadre_categorie.html:179
 msgid ""
 "Il sorteggio tiene lontani i compagni di squadra il più a lungo "
 "possibile; con squadre molto numerose l’incontro viene rinviato, non "
 "evitato."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:170
+#: templates/direttore/_squadre_categorie.html:182
 msgid ""
 "Il primo turno è partito: il tabellone è già estratto, quindi l’elenco "
 "non si modifica più."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:186
+#: templates/direttore/_squadre_categorie.html:198
 msgid ""
 "La squadra con cui gioca questa gara: il sorteggio la usa per tenere "
 "lontani i compagni."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:205
+#: templates/direttore/_squadre_categorie.html:217
 msgid "Una squadra nuova si aggiunge dall’elenco «Squadre»."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:237
+#: templates/direttore/_squadre_categorie.html:242
+msgid "Nuova categoria, es. A"
+msgstr ""
+
+#: templates/direttore/_squadre_categorie.html:242
+msgid "Nome della nuova categoria"
+msgstr ""
+
+#: templates/direttore/_squadre_categorie.html:262
 msgid "Nuovo nome della categoria"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:246
-msgid "Livello (1 è la più forte)"
-msgstr ""
-
-#: templates/direttore/_squadre_categorie.html:265
+#: templates/direttore/_squadre_categorie.html:285
 #, python-format
 msgid "Eliminare la categoria «%(name)s»? Non è assegnata a nessuno."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:279
-msgid "Nessuna categoria. Scrivine una accanto a un iscritto e comparirà qui."
+#: templates/direttore/_squadre_categorie.html:299
+msgid "Nessuna categoria. Aggiungile qui, oppure scrivile accanto agli iscritti."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:283
+#: templates/direttore/_squadre_categorie.html:303
 msgid ""
 "Fra due giocatori, chi è di categoria inferiore parte da +1 per ogni "
 "livello di differenza: senza categoria, o senza livello, il turno non "
 "parte. Un cambio vale dal turno successivo."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:284
+#: templates/direttore/_squadre_categorie.html:304
 msgid ""
 "In una gara con handicap l’Elo si aggiorna solo nelle partite fra "
 "giocatori della stessa categoria."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:284
+#: templates/direttore/_squadre_categorie.html:304
 msgid ""
 "Senza handicap le categorie servono al listino delle quote: non cambiano "
 "l’Elo e non cambiano le partite."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:285
+#: templates/direttore/_squadre_categorie.html:305
 msgid ""
 "Le categorie si scrivono accanto a ogni iscritto: un nome nuovo entra da "
-"solo in elenco. Da qui si riparano i refusi."
+"solo in elenco."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:288
+#: templates/direttore/_squadre_categorie.html:308
 msgid ""
 "Il primo turno è partito: le categorie hanno già deciso quali partite "
 "contano per l’Elo e non si modificano più."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:290
+#: templates/direttore/_squadre_categorie.html:310
 msgid "Le categorie di questa gara non si modificano più."
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:326
+#: templates/direttore/_squadre_categorie.html:347
 #, python-format
 msgid "Squadra di %(username)s"
 msgstr ""
 
-#: templates/direttore/_squadre_categorie.html:340
+#: templates/direttore/_squadre_categorie.html:361
 msgid "Categoria non salvata"
 msgstr ""
 

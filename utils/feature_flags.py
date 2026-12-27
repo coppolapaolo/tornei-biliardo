@@ -375,6 +375,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # partite muovono l'Elo, e autoassegnarsela sarebbe un pulsante "fammi
     # contare".
     "admin.competition.set_inscription_categoria": {"director"},
+    "admin.competition.create_categoria": {"director"},
     "admin.competition.rename_categoria": {"director"},
     "admin.competition.toggle_categoria": {"director"},
     "admin.competition.delete_categoria": {"director"},

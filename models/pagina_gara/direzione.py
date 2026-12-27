@@ -8,7 +8,7 @@ pagine offrono gli stessi candidati e gli stessi elenchi.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from models.base import db
 from models.categoria.avviso import avviso_senza_categoria
@@ -99,6 +99,10 @@ class Categorie(Sezione):
     categoria_counts: Dict[int, int] = field(default_factory=dict)
     categorie_editable: bool = False
     iscritti_senza_categoria: int = 0
+    #: Le voci attive che l'handicap in triangoli non sa ancora ordinare.
+    categorie_senza_livello: int = 0
+    #: Il livello proposto per una categoria nuova (ADR-095).
+    prossimo_livello: Optional[int] = None
     avviso_categorie: str = ""
 
     @classmethod
@@ -106,14 +110,20 @@ class Categorie(Sezione):
         del_campionato = bool(gara.campionato_id)
         if not gara.usa_categorie:
             return cls(categoria_owner_is_campionato=del_campionato)
+        categorie = CategoriaService.list_for_gara(gara)
+        senza_livello = [c for c in categorie if c.livello is None]
         return cls(
             categoria_owner_is_campionato=del_campionato,
-            categorie=CategoriaService.list_for_gara(gara),
+            categorie=categorie,
             categorie_all=CategoriaService.list_for_gara(gara, include_inactive=True),
             categoria_counts=CategoriaService.counts_by_categoria(gara.id),
             categorie_editable=CategoriaService.can_edit_inscription(
                 gara, lettore.utente
             ),
             iscritti_senza_categoria=CategoriaService.count_senza_categoria(gara.id),
+            categorie_senza_livello=(
+                len(senza_livello) if gara.handicap_in_triangoli else 0
+            ),
+            prossimo_livello=CategoriaService.prossimo_livello(categorie),
             avviso_categorie=avviso_senza_categoria(gara),
         )
