@@ -176,3 +176,33 @@ bersaglio e riportare il punto toccato nelle coordinate del disegno prima di
 dargli i punti, il che vuol dire che il panno deve sapere quale variante è
 accesa **prima** del primo colpo. È un lavoro suo, non un effetto collaterale
 di questo.
+
+## Emendamento (2026-12-27) — lo specchio anche col bersaglio (#539)
+
+Il rifiuto dell'emendamento precedente cade: una variante ribaltata si può usare
+anche su un esercizio colpo per colpo.
+
+**Si gira la vista, non il bersaglio.** La issue proponeva di specchiare il
+bersaglio (`Target.mirrored()`), riconvertire sul server il punto toccato e
+chiedere al server un panno nuovo a ogni cambio di variante. Così il server
+avrebbe dovuto sapere quale panno aveva davanti chi ha toccato: con due schede
+aperte su due varianti, o con la variante modificata dall'autore a pagina
+aperta, avrebbe convertito dalla parte sbagliata, in silenzio. Invece il panno
+si gira con una trasformazione CSS, come già la figura, e chi l'ha girato — il
+browser — riporta il punto nelle coordinate del disegno prima di mandarlo.
+Bersaglio, punti, colpi salvati e percentuali restano in un sistema di
+coordinate solo e non sanno niente dello specchio.
+
+* **L'asse segue l'orientamento del disegno** (`diagram.mirror_axis`). Con la
+  figura in orizzontale si gira la lunghezza; un disegno in verticale è il
+  tavolo ruotato di un quarto, e la sua destra è un capo della larghezza. Il
+  panno è sempre disteso: girarlo sempre sulla lunghezza lo mostrerebbe ruotato
+  di mezzo giro rispetto alla figura.
+* **La variante è di tutta la prova.** Si dice col colpo che la apre (o con la
+  prima estrazione) e a prova aperta la scelta è ferma.
+* **Le parole della dispersione si scambiano**: allo specchio la destra del
+  disegno è la sinistra di chi tira (`read_dispersion(mirrored=…)`). Forza e
+  distanza dal centro non cambiano.
+
+Il prezzo: il server si fida del browser per la conversione, come già si fida
+del punto toccato.

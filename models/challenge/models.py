@@ -673,8 +673,8 @@ class ChallengeVariant(BaseModel):
     #: sono la stessa disposizione vista dall'altro lato, e ridisegnarla
     #: vorrebbe dire due disegni da tenere allineati a mano — cioe' il difetto
     #: che l'ADR-065 evita fra esercizi e che rientrerebbe fra le varianti.
-    #: Con un bersaglio non si puo': il punteggio discende dal disegno, e il
-    #: panno che si tocca e' uno solo (`ChallengeProfileService.set_profile`).
+    #: Vale anche per il panno dei colpi: si gira la vista, mentre i punti
+    #: d'arrivo si salvano sempre nelle coordinate del disegno.
     mirrored = db.Column(db.Boolean, nullable=False, default=False)
 
     challenge = db.relationship("Challenge", back_populates="variants")

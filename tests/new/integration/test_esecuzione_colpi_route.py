@@ -14,7 +14,12 @@ import uuid
 import pytest
 
 from models.base import db
-from models.challenge.models import Challenge, ChallengeAttempt, ChallengeShot
+from models.challenge.models import (
+    Challenge,
+    ChallengeAttempt,
+    ChallengeShot,
+    ChallengeVariant,
+)
 from models.challenge.recording import RecordingMode
 from models.user.models import User
 from models.user.role_enum import UserRole
@@ -193,3 +198,76 @@ class TestIlTotaleNonPassaDiQui:
 
         assert risposta.status_code == 422
         assert ChallengeAttempt.query.count() == 0
+
+
+@pytest.fixture
+def varianti(esercizio):
+    """Destra com'è disegnata, sinistra allo specchio: ``(id_dx, id_sx)``."""
+    dx = ChallengeVariant(challenge_id=esercizio, label="destra", position=1)
+    sx = ChallengeVariant(
+        challenge_id=esercizio, label="sinistra", position=2, mirrored=True
+    )
+    db.session.add_all([dx, sx])
+    db.session.commit()
+    return dx.id, sx.id
+
+
+def _annulla(client, cid):
+    return client.post(f"/challenges/{cid}/train/shot/undo", headers=AJAX).get_json()
+
+
+class TestDaChePartePerColpo:
+    """La variante su una prova a colpi, ribaltata compresa (#539)."""
+
+    def test_vale_per_tutta_la_prova(self, client, giocatore, esercizio, varianti):
+        dx, sx = varianti
+        payload = _colpo(client, esercizio, made=False, variant_id=sx).get_json()
+        assert (payload["run_open"], payload["variant_id"]) == (True, sx)
+
+        payload = _colpo(client, esercizio, made=False, variant_id=dx).get_json()
+
+        assert payload["variant_id"] == sx
+        assert ChallengeAttempt.query.one().variant_id == sx
+
+    def test_a_prova_aperta_la_scelta_e_ferma(
+        self, client, giocatore, esercizio, varianti
+    ):
+        _dx, sx = varianti
+        pagina = f"/challenges/{esercizio}/train"
+        prima = client.get(pagina).get_data(as_text=True)
+        _colpo(client, esercizio, made=False, variant_id=sx)
+        durante = client.get(pagina).get_data(as_text=True)
+
+        def scelta(html):
+            inizio = html.index("<fieldset data-variant-picker")
+            return " ".join(html[inizio : html.index("</fieldset>", inizio)].split())
+
+        assert "disabled" not in scelta(prima)
+        assert "disabled" in scelta(durante)
+        assert f'value="{sx}" data-mirror="1" checked' in scelta(durante)
+
+    def test_annullato_l_unico_colpo_si_torna_a_scegliere(
+        self, client, giocatore, esercizio, varianti
+    ):
+        _colpo(client, esercizio, made=False, variant_id=varianti[1])
+        assert _annulla(client, esercizio)["run_open"] is False
+
+    def test_il_riepilogo_mostra_il_panno_come_lo_si_e_giocato(
+        self, client, giocatore, esercizio, varianti
+    ):
+        """Punti nelle coordinate del disegno, vista e parole di chi ha tirato."""
+
+        def riepilogo(variante):
+            for _ in range(3):
+                _colpo(client, esercizio, made=True, x=600, y=260, variant_id=variante)
+            chiusa = client.post(
+                f"/challenges/{esercizio}/train/shot/close", headers=AJAX
+            ).get_json()
+            return client.get(chiusa["redirect_url"]).get_data(as_text=True)
+
+        dritta, ribaltata = (riepilogo(v) for v in varianti)
+
+        assert "data-mirror=" not in dritta and "Arrivi a destra" in dritta
+        assert 'data-mirror="x"' in ribaltata and "Arrivi a sinistra" in ribaltata
+        # Lo stesso punto del disegno vale gli stessi punti dalle due parti.
+        assert [a.score for a in ChallengeAttempt.query.all()] == [6, 6]

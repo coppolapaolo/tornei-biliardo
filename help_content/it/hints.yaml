@@ -713,7 +713,7 @@ hints:
 
   - id: allenamento.variante
     label: "Da che parte"
-    short: "Scegli la variante prima di tirare: resta accesa per tutte le prove che registri. Se non la dici, la prova vale per l'esercizio in generale."
+    short: "Scegli la variante prima di tirare: resta accesa per tutte le prove che registri. Colpo per colpo vale per tutta la prova. Se non la dici, la prova vale per l'esercizio in generale."
     anchor: allenamento-variante
     screens: [challenge.training_session]
     page: challenge

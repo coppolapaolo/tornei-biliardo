@@ -341,36 +341,17 @@ class TestVarianteSpecchiata:
         )
         assert db_session.get(Challenge, c.id).variants[0].mirrored is False
 
-    def test_con_un_bersaglio_si_rifiuta(self, db_session):
-        """Il punteggio discende dal disegno, e il panno da toccare è uno solo.
-
-        Mostrare il disegno ribaltato e chiedere dove si è fermata la bianca sul
-        panno dritto registrerebbe ogni colpo dal lato sbagliato: senza errori,
-        senza segnali, con dei numeri plausibili.
-        """
+    def test_vale_anche_con_un_bersaglio(self, db_session):
+        """Fino al 2026-12-27 si rifiutava: ora si gira anche il panno (#539)."""
         scena = json.dumps(
             {
                 "v": 4,
                 "items": [
-                    {
-                        "type": "target",
-                        "id": "t1",
-                        "x": 600,
-                        "y": 200,
-                        "step": 50,
-                        "values": [3, 2, 1],
-                    }
+                    {"type": "target", "x": 600, "y": 200, "step": 50, "values": [3, 1]}
                 ],
             }
         )
         c = _esercizio(db_session, diagram_scene=scena)
-        with pytest.raises(ValidationError):
-            ChallengeProfileService.set_profile(
-                c.id, variants=[{"label": "sinistra", "mirrored": True}]
-            )
-
-    def test_senza_bersaglio_lo_stesso_esercizio_la_accetta(self, db_session):
-        c = _esercizio(db_session, diagram_scene='{"v":4,"items":[]}')
         ChallengeProfileService.set_profile(
             c.id, variants=[{"label": "sinistra", "mirrored": True}]
         )

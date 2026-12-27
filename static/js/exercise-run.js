@@ -11,6 +11,8 @@
  * si scrive una volta sola, e duplicarlo avrebbe fatto aggiornare un contatore
  * su due, in silenzio, a seconda dell'orientamento.
  *
+ * La variante scelta la dice `exercise-variant.js`, che si carica prima.
+ *
  * Dati e testi arrivano dai `data-*` di `[data-run]`; `csrfToken()` e
  * `showError()` sono quelli di `base.html`.
  */
@@ -136,8 +138,8 @@
 
     // La variante scelta viaggia con ogni prova: resta accesa fra una e
     // l'altra, perché chi tira da destra ne fa dieci di fila da destra.
-    var variant = document.querySelector('input[name="variant_id"]:checked');
-    if (variant && variant.value) payload.variant_id = variant.value;
+    var variant = window.c7Variante.id();
+    if (variant) payload.variant_id = variant;
 
     function done() {
       lock(false);
@@ -176,24 +178,6 @@
       }).then(function () { lock(false); });
     });
   });
-
-  /* ---- La variante ribaltata gira il disegno ----------------------------- *
-     Una variante specchiata (fase 9c) non ha un disegno suo: è lo stesso, allo
-     specchio. Scegliendola si gira la figura, così chi si allena vede la
-     disposizione dalla parte da cui la sta giocando invece di doverla
-     ribaltare a mente. Il tabellone orizzontale ha la sua copia della figura,
-     quindi si girano tutte. */
-  function mirrorDiagram() {
-    var chosen = document.querySelector('input[name="variant_id"]:checked');
-    var mirrored = !!(chosen && chosen.dataset.mirror === '1');
-    all('.c7-diagram__img').forEach(function (img) {
-      img.classList.toggle('is-mirrored', mirrored);
-    });
-  }
-  all('input[name="variant_id"]').forEach(function (radio) {
-    radio.addEventListener('change', mirrorDiagram);
-  });
-  mirrorDiagram();
 
   /* ---- I comandi agganciati in basso ------------------------------------- */
   // Sotto lg i comandi stanno fissi al posto della nav: la loro altezza vera

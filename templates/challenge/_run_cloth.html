@@ -44,7 +44,11 @@
    d'arrivo — e non c'è niente da toccare. Stesso disegno, un attributo in meno,
    così le due schermate non divergono. #}
 {% set readonly = readonly|default(false) %}
-<div class="c7-cloth" data-cloth>
+{# `mirror`: la variante ribaltata gira la **vista** del panno sull'asse detto,
+   come `is-mirrored` fa con la figura. Le coordinate dentro restano quelle del
+   disegno. A prova in corso lo mette `exercise-variant.js`, che sa quale
+   variante è accesa. #}
+<div class="c7-cloth" data-cloth {% if mirror|default(none) %}data-mirror="{{ mirror }}"{% endif %}>
   {# ── Il tavolo intero ─────────────────────────────────────────────── #}
   <svg class="c7-cloth__svg{{ ' is-readonly' if readonly }}" viewBox="-30 -30 860 460"
        {% if not readonly %}data-cloth-full{% endif %}

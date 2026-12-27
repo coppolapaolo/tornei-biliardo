@@ -54,6 +54,7 @@
 
 <div class="c7-run"
      data-run
+     data-mirror-axis="{{ mirror_axis }}"
      data-pass-fail="{{ 'true' if is_pass_fail else 'false' }}"
      data-max-score="{{ max_score if max_score is not none else 0 }}"
      data-record-url="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}"
@@ -103,21 +104,29 @@
        singola, con «senza dirlo» accesa di partenza: la variante è
        facoltativa anche quando c'è, e non si inventa un lato a chi non lo
        dice. Si sceglie una volta, poi si tira: resta accesa fra una prova e
-       l'altra, e il tabellone orizzontale legge lo stesso campo. #}
+       l'altra, e il tabellone orizzontale legge lo stesso campo.
+
+       Colpo per colpo la variante è di tutta la prova: a prova aperta la
+       scelta è ferma, e da una casella di scheda che dice il lato
+       (`data-fixed`) lo è sempre. La muove `exercise-variant.js`. #}
     {% if challenge.has_variants %}
-    <div data-help="allenamento-variante">
+    {% set lato_scheda = sheet_context.variant_id if sheet_context else none %}
+    {% set variante_scelta = run.variant_id if run else lato_scheda %}
+    <fieldset data-variant-picker data-help="allenamento-variante"
+              {% if lato_scheda %}data-fixed{% endif %} {% if run or lato_scheda %}disabled{% endif %}>
       <div class="form-label">{{ _("Da che parte") }}</div>
       <div class="c7-hscroll">
-        <label class="c7-pill"><input type="radio" name="variant_id" value="" checked>{{ _("senza dirlo") }}</label>
+        <label class="c7-pill"><input type="radio" name="variant_id" value="" {% if not variante_scelta %}checked{% endif %}>{{ _("senza dirlo") }}</label>
         {# Una variante ribaltata (fase 9c) non ha un disegno suo: è questo,
-           allo specchio. Il segno viaggia sul radio, e il disegno si gira
-           quando la scegli. #}
+           allo specchio. Il segno viaggia sul radio, e il disegno — col panno
+           dei colpi, se c'è — si gira quando la scegli. #}
         {% for variante in challenge.variants %}
         <label class="c7-pill"><input type="radio" name="variant_id" value="{{ variante.id }}"
-               {% if variante.mirrored %}data-mirror="1"{% endif %}>{{ variante.label }}</label>
+               {% if variante.mirrored %}data-mirror="1"{% endif %} {% if variante.id == variante_scelta %}checked{% endif %}>{{ variante.label }}</label>
         {% endfor %}
       </div>
-    </div>
+      <div class="form-text" data-variant-hint {% if not run or lato_scheda %}hidden{% endif %}>{{ _("Per cambiare parte, chiudi la prova o ricominciala.") }}</div>
+    </fieldset>
     {% endif %}
 
     {# ---------- 2 · Come sta andando ---------- #}
@@ -184,6 +193,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/exercise-variant.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% if is_shots %}
 <script src="{{ url_for('static', filename='js/exercise-shots.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% else %}

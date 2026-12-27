@@ -11,7 +11,10 @@
  * 6. «Non è entrata» manda subito un colpo senza posizione;
  * 7. la risposta ridisegna sia «come sta andando» sia i comandi;
  * 8. annulla e chiudi chiamano le loro route; un errore si mostra e la pagina
- *    resta com'era.
+ *    resta com'era;
+ * 9. la variante scelta viaggia col colpo che apre la prova, e poi è ferma;
+ * 10. con una variante ribaltata figura e panno si girano, e il punto toccato
+ *    torna nelle coordinate del disegno (issue #539).
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -19,6 +22,12 @@ const fs = require("fs");
 const path = require("path");
 const assert = require("assert");
 const { JSDOM } = require("jsdom");
+
+// La variante scelta la dice un modulo suo, che la pagina carica prima.
+const VARIANTE = fs.readFileSync(
+  path.join(__dirname, "..", "..", "static", "js", "exercise-variant.js"),
+  "utf8"
+);
 
 const SRC = fs.readFileSync(
   path.join(__dirname, "..", "..", "static", "js", "exercise-shots.js"),
@@ -41,13 +50,24 @@ const LOGIN = {
   },
 };
 
-function pagina({ risposte = [] } = {}) {
+// La scelta «da che parte»: la 7 è dritta, la 8 è il disegno ribaltato.
+const VARIANTI = `
+  <img class="c7-diagram__img">
+  <fieldset data-variant-picker>
+    <input type="radio" name="variant_id" value="" checked>
+    <input type="radio" name="variant_id" value="7">
+    <input type="radio" name="variant_id" value="8" data-mirror="1">
+    <div data-variant-hint hidden></div>
+  </fieldset>`;
+
+function pagina({ risposte = [], varianti = "", asse = "x" } = {}) {
   const dom = new JSDOM(
-    `<div data-run data-shot-url="/shot" data-shot-undo-url="/shot/undo"
+    `<div data-run data-mirror-axis="${asse}" data-shot-url="/shot" data-shot-undo-url="/shot/undo"
           data-shot-close-url="/shot/close" data-shot-restart-url="/shot/restart"
           data-draw-url="/draw" data-outcome-url="/outcome"
           data-msg-error="errore" data-msg-network="rete"
           data-msg-session="sessione scaduta">
+       ${varianti}
        <div data-run-progress>
          <div class="c7-cloth" data-cloth>
            <svg data-cloth-full data-vb="${VB}"></svg>
@@ -87,13 +107,19 @@ function pagina({ risposte = [] } = {}) {
   const riquadro = (el, box) => { el.getBoundingClientRect = () => box; };
   riquadro(doc.querySelector("[data-cloth-full]"), { left: 0, top: 0, width: 860, height: 460 });
   riquadro(doc.querySelector("[data-cloth-zoomsvg]"), { left: 0, top: 0, width: 300, height: 300 });
+  w.eval(VARIANTE);
   w.eval(SRC);
   const $ = (s) => doc.querySelector(s);
   const tocca = (el, clientX, clientY) => {
     const ev = new w.MouseEvent("pointerdown", { clientX, clientY, bubbles: true });
     el.dispatchEvent(ev);
   };
-  return { w, doc, $, chiamate, tocca, riquadro, attesa: () => new Promise((ok) => setTimeout(ok, 0)) };
+  const scegli = (id) => {
+    const radio = doc.querySelector(`input[name="variant_id"][value="${id}"]`);
+    radio.checked = true;
+    radio.dispatchEvent(new w.Event("change", { bubbles: true }));
+  };
+  return { w, doc, $, scegli, chiamate, tocca, riquadro, attesa: () => new Promise((ok) => setTimeout(ok, 0)) };
 }
 
 const ok = () => ({
@@ -207,7 +233,7 @@ const ok = () => ({
     dock.insertAdjacentHTML("beforeend", "<button data-draw-next></button>");
     p.$("[data-draw-next]").click();
     await p.attesa();
-    assert.deepStrictEqual(p.chiamate[0], { url: "/draw", body: null });
+    assert.deepStrictEqual(p.chiamate[0], { url: "/draw", body: {} });
 
     // Gli esiti stanno nel pezzo «come sta andando», che il server ridisegna.
     p.doc
@@ -232,6 +258,65 @@ const ok = () => ({
     p.$("[data-shot-miss]").click();
     await p.attesa();
     assert.strictEqual(p.chiamate.length, 2);
+  }
+
+  // 11. la variante viaggia col colpo; a prova aperta la scelta è ferma
+  {
+    const aperta = { ...ok(), run_open: true, variant_id: 7 };
+    const chiusa = { ...ok(), dock_html: undefined, run_open: false, variant_id: null };
+    const p = pagina({ varianti: VARIANTI, risposte: [{ ...aperta, dock_html: undefined }, chiusa] });
+    p.scegli(7);
+    p.$("[data-shot-miss]").click();
+    await p.attesa();
+    assert.deepStrictEqual(p.chiamate[0].body, { made: false, variant_id: "7" });
+    assert.strictEqual(p.$("[data-variant-picker]").disabled, true);
+    assert.strictEqual(p.$("[data-variant-hint]").hidden, false);
+    // annullato l'unico colpo si torna a scegliere, e la scelta è rimasta
+    p.$("[data-shot-undo]").click();
+    await p.attesa();
+    assert.strictEqual(p.$("[data-variant-picker]").disabled, false);
+    assert.strictEqual(p.w.c7Variante.id(), "7");
+  }
+
+  // una prova aperta altrove, dall'altra parte: la pagina si mette in pari
+  {
+    const p = pagina({
+      varianti: VARIANTI,
+      risposte: [{ ...ok(), progress_html: "<div data-cloth></div>", run_open: true, variant_id: 8 }],
+    });
+    p.$("[data-shot-miss]").click();
+    await p.attesa();
+    assert.strictEqual(p.w.c7Variante.id(), "8");
+    assert.strictEqual(p.$("[data-cloth]").dataset.mirror, "x", "il panno nuovo va girato");
+  }
+
+  // 12. ribaltata: si gira la vista, e il punto torna nelle coordinate del disegno
+  {
+    const p = pagina({ varianti: VARIANTI, risposte: [ok()] });
+    p.scegli(8);
+    assert.ok(p.$(".c7-diagram__img").classList.contains("is-mirrored"));
+    assert.strictEqual(p.$("[data-cloth]").dataset.mirror, "x");
+    // (330, 230) sullo schermo è (300, 200) sul panno visto, (500, 200) nel disegno.
+    p.tocca(p.$("[data-cloth-full]"), 330, 230);
+    assert.strictEqual(p.$("[data-cloth-marker]").getAttribute("cx"), "500");
+    // anche l'ingrandimento si legge allo specchio: 450 + (300 - 100) = 650
+    p.tocca(p.$("[data-cloth-zoomsvg]"), 100, 150);
+    p.$("[data-cloth-confirm]").click();
+    await p.attesa();
+    assert.deepStrictEqual(p.chiamate[0].body, { made: true, x: 650, y: 200, variant_id: "8" });
+  }
+
+  // disegno in verticale: destra e sinistra sono i capi della larghezza
+  {
+    const p = pagina({ varianti: VARIANTI, asse: "y" });
+    p.scegli(8);
+    p.tocca(p.$("[data-cloth-full]"), 330, 130);
+    const m = p.$("[data-cloth-marker]");
+    assert.deepStrictEqual([m.getAttribute("cx"), m.getAttribute("cy")], ["300", "300"]);
+    // cambiando parte il punto indicato non vale più
+    p.scegli(7);
+    assert.strictEqual(p.$("[data-cloth-zoom]").hidden, true);
+    assert.strictEqual(p.$("[data-cloth]").dataset.mirror, undefined);
   }
 
   console.log("test_exercise_shots: ok");

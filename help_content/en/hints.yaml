@@ -806,7 +806,7 @@ hints:
   section: catalogo
 - id: allenamento.variante
   label: Which side
-  short: 'Pick the variant before shooting: it stays selected for every attempt you record. If you do not say, the attempt counts for the drill in general.'
+  short: 'Pick the variant before shooting: it stays selected for every attempt you record. Shot by shot, it holds for the whole attempt. If you do not say, the attempt counts for the drill in general.'
   anchor: allenamento-variante
   screens:
   - challenge.training_session

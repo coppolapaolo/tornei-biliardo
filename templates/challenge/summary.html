@@ -39,7 +39,7 @@
 
     {# ---------- La dispersione, e che cosa dice ---------- #}
     {% if summary.dispersion %}
-    {% with target = summary.target, shots = summary.shots, readonly = true %}
+    {% with target = summary.target, shots = summary.shots, readonly = true, mirror = summary.mirror %}
     {% include "challenge/_run_cloth.html" %}
     {% endwith %}
 

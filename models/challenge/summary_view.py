@@ -16,6 +16,7 @@ from typing import List, Optional
 
 from flask_babel import ngettext
 
+from .diagram import mirror_axis
 from .dispersion import Dispersion, read_dispersion
 from .draw_spec import parse_draw_spec
 from .models import ChallengeAttempt
@@ -40,6 +41,8 @@ class AttemptSummary:
     target: Optional[Target]
     dispersion: Optional[Dispersion]
     with_draw: bool
+    #: Prova giocata sulla variante ribaltata: l'asse su cui il panno si gira.
+    mirror: Optional[str] = None
 
     @property
     def shots_count(self) -> int:
@@ -51,6 +54,7 @@ def build_summary(attempt: ChallengeAttempt) -> AttemptSummary:
     challenge = attempt.challenge
     bersaglio = target_from_scene(challenge.diagram_scene)
     colpi = list(attempt.shots)
+    ribaltata = attempt.variant is not None and attempt.variant.mirrored
     con_estrazione = RecordingMode.parse(challenge.recording_mode) is RecordingMode.DRAW
 
     # Il record di **prima**: confrontarsi con se stessi compresa la prova
@@ -88,8 +92,9 @@ def build_summary(attempt: ChallengeAttempt) -> AttemptSummary:
         position=position_pct(colpi, bersaglio),
         streak=longest_made_streak(colpi),
         target=bersaglio,
-        dispersion=read_dispersion(colpi, bersaglio),
+        dispersion=read_dispersion(colpi, bersaglio, mirrored=ribaltata),
         with_draw=con_estrazione and parse_draw_spec(challenge.draw_spec) is not None,
+        mirror=mirror_axis(challenge.diagram_scene) if ribaltata else None,
     )
 
 

@@ -89,6 +89,17 @@ class TestLaLettura:
         assert lettura.headline == "Arrivi lungo, e a destra"
         assert "è forza e mira insieme." in lettura.detail
 
+    def test_allo_specchio_la_destra_e_la_sinistra(self):
+        """I punti sono nelle coordinate del disegno, ma chi ha giocato la
+        variante ribaltata ha tirato dall'altra parte: il lato si scambia, la
+        forza no (#539)."""
+        lettura = read_dispersion(
+            _colpi((660, 260), (665, 265)), BERSAGLIO, mirrored=True
+        )
+        assert lettura is not None
+        assert lettura.headline == "Arrivi lungo, e a sinistra"
+        assert (lettura.bias_x, lettura.bias_y) == (62.5, 62.5)
+
     def test_conta_quanti_vanno_dalla_stessa_parte(self):
         """Tre lunghi e uno corto: la frase dice tre su quattro, non quattro."""
         lettura = read_dispersion(

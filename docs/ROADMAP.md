@@ -168,7 +168,7 @@ deciso prima di scrivere codice: **#471** (un TPA semplificato per gli
 allievi), **#472** (giochi di allenamento a due o più giocatori), **#500**
 (sessione d'esame di prova, per l'esaminatore che deve imparare), **#506**
 (esercizi con estrazione anche in esami e gare, col seme fissato), **#539** (la
-variante ribaltata su un esercizio che ha un bersaglio).
+variante ribaltata su un esercizio che ha un bersaglio; fatta il 27/12/2026).
 
 > **Quello che questa fase insegna sull'ordine.** Le undici issue sembravano
 > lontane perché erano tante, e sembravano tante perché ognuna descriveva un
