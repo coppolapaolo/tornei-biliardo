@@ -84,4 +84,21 @@ def parse_scene(raw: Optional[str]) -> Optional[str]:
     return json.dumps(scene, separators=(",", ":"), ensure_ascii=False)
 
 
-__all__ = ["parse_scene", "SUPPORTED_VERSIONS", "MAX_SCENE_BYTES"]
+def mirror_axis(raw_scene: Optional[str]) -> str:
+    """L'asse del **panno** che si gira quando il disegno va allo specchio.
+
+    Lo specchio scambia destra e sinistra della figura, e il panno su cui si
+    segnano i colpi e' sempre disteso. Col disegno in orizzontale la figura ha
+    le sue stesse coordinate, e si gira la lunghezza (``x``); un disegno in
+    verticale e' lo stesso tavolo ruotato di un quarto, e la destra della figura
+    e' un capo della larghezza (``y``). Girare sempre ``x`` mostrerebbe un panno
+    ruotato di mezzo giro rispetto alla figura che gli sta sopra.
+    """
+    try:
+        scene = json.loads(raw_scene or "{}")
+    except ValueError:
+        return "x"
+    return "y" if isinstance(scene, dict) and scene.get("orient") == "v" else "x"
+
+
+__all__ = ["mirror_axis", "parse_scene", "SUPPORTED_VERSIONS", "MAX_SCENE_BYTES"]

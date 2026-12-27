@@ -68,6 +68,8 @@ class RunProgress:
     # `None` e lista vuota su ogni altro modo.
     prompt: Optional[str] = None
     outcomes: Sequence[Outcome] = ()
+    #: La variante con cui la prova è stata aperta: vale per tutti i suoi colpi.
+    variant_id: Optional[int] = None
 
     @property
     def can_undo(self) -> bool:
@@ -133,6 +135,7 @@ def build_run(run: ShotRun) -> Optional[RunProgress]:
         position=position_pct(run.shots, bersaglio),
         prompt=run.attempt.pending_prompt,
         outcomes=spec.outcomes if spec else (),
+        variant_id=run.attempt.variant_id,
     )
 
 

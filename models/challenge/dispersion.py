@@ -53,8 +53,14 @@ class Dispersion:
         return len(self.points)
 
 
-def read_dispersion(shots: Iterable, target: Optional[Target]) -> Optional[Dispersion]:
+def read_dispersion(
+    shots: Iterable, target: Optional[Target], *, mirrored: bool = False
+) -> Optional[Dispersion]:
     """La lettura della nuvola, o ``None`` se non c'è niente da leggere.
+
+    ``mirrored`` dice che la prova si è giocata sul disegno ribaltato. I punti
+    sono comunque nelle coordinate del disegno, quindi forza e distanza non
+    cambiano; ma allo specchio la destra del disegno è la sinistra di chi tira.
 
     Solo i colpi **imbucati** hanno un punto d'arrivo: gli altri non entrano,
     ed è il motivo per cui questa figura non si legge da sola — accanto ci
@@ -77,7 +83,7 @@ def read_dispersion(shots: Iterable, target: Optional[Target]) -> Optional[Dispe
     # coincidono, quindi per loro non cambia niente.
     lungo = scarto_x / (target.scale_x or 1)
     lato = scarto_y / (target.scale_y or 1)
-    titolo, dettaglio = _frase(punti, target, lungo, lato)
+    titolo, dettaglio = _frase(punti, target, lungo, lato, mirrored)
     return Dispersion(
         points=punti,
         bias_x=round(scarto_x, 1),
@@ -87,9 +93,9 @@ def read_dispersion(shots: Iterable, target: Optional[Target]) -> Optional[Dispe
     )
 
 
-def _frase(punti, target: Target, lungo: float, lato: float):
+def _frase(punti, target: Target, lungo: float, lato: float, mirrored: bool):
     verso_x = _("lungo") if lungo > 0 else _("corto")
-    verso_y = _("a destra") if lato > 0 else _("a sinistra")
+    verso_y = _("a destra") if (lato > 0) != mirrored else _("a sinistra")
     forte_x = abs(lungo) >= SOGLIA
     forte_y = abs(lato) >= SOGLIA
 

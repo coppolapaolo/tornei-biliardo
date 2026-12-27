@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:40+0000\n"
+"POT-Creation-Date: 2026-12-27 21:53+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -571,60 +571,60 @@ msgstr ""
 "the results make it look easier: those who try it get to %(q)s%% of what "
 "can be done"
 
-#: models/challenge/dispersion.py:91
+#: models/challenge/dispersion.py:97
 msgid "lungo"
 msgstr "long"
 
-#: models/challenge/dispersion.py:91
+#: models/challenge/dispersion.py:97
 msgid "corto"
 msgstr "short"
 
-#: models/challenge/dispersion.py:92
+#: models/challenge/dispersion.py:98
 msgid "a destra"
 msgstr "to the right"
 
-#: models/challenge/dispersion.py:92
+#: models/challenge/dispersion.py:98
 msgid "a sinistra"
 msgstr "to the left"
 
-#: models/challenge/dispersion.py:98
+#: models/challenge/dispersion.py:104
 msgid "Sparse attorno al centro"
 msgstr "Spread around the centre"
 
-#: models/challenge/dispersion.py:100
+#: models/challenge/dispersion.py:106
 msgid ""
 "Nessuna direzione ricorrente: gli arrivi si distribuiscono attorno al "
 "bersaglio."
 msgstr "No recurring direction: the arrivals spread around the target."
 
-#: models/challenge/dispersion.py:113
+#: models/challenge/dispersion.py:119
 #, python-format
 msgid "Arrivi %(lungo)s, e %(lato)s"
 msgstr "You arrive %(lungo)s, and %(lato)s"
 
-#: models/challenge/dispersion.py:114
+#: models/challenge/dispersion.py:120
 msgid "è forza e mira insieme."
 msgstr "that is force and aim together."
 
-#: models/challenge/dispersion.py:116
+#: models/challenge/dispersion.py:122
 #, python-format
 msgid "Arrivi %(lungo)s"
 msgstr "You arrive %(lungo)s"
 
-#: models/challenge/dispersion.py:117
+#: models/challenge/dispersion.py:123
 msgid "è forza, non mira."
 msgstr "that is force, not aim."
 
-#: models/challenge/dispersion.py:119
+#: models/challenge/dispersion.py:125
 #, python-format
 msgid "Arrivi %(lato)s"
 msgstr "You arrive %(lato)s"
 
-#: models/challenge/dispersion.py:120
+#: models/challenge/dispersion.py:126
 msgid "è mira, non forza."
 msgstr "that is aim, not force."
 
-#: models/challenge/dispersion.py:123
+#: models/challenge/dispersion.py:129
 #, python-format
 msgid ""
 "%(quanti)s battenti su %(totale)s si sono fermate dalla stessa parte "
@@ -697,7 +697,7 @@ msgid "la tua media %(avg)s"
 msgstr "your average %(avg)s"
 
 #: models/challenge/execution_view.py:170
-#: models/challenge/execution_view.py:212 models/challenge/run_view.py:165
+#: models/challenge/execution_view.py:212 models/challenge/run_view.py:168
 msgid "È la tua prima prova su questo esercizio."
 msgstr "This is your first attempt at this exercise."
 
@@ -754,56 +754,48 @@ msgstr "A drill trains at most %(max)s skills"
 msgid "Il passo ha senso solo dentro una famiglia di esercizi"
 msgstr "A step only makes sense inside a drill family"
 
-#: models/challenge/profile_service.py:188
-msgid ""
-"Con un bersaglio la variante specchiata non si può usare: il punteggio "
-"discende dal disegno, e il panno da toccare è uno solo"
-msgstr ""
-"With a target the mirrored variant cannot be used: the score comes from "
-"the drawing, and there is only one cloth to tap"
-
-#: models/challenge/profile_service.py:206
+#: models/challenge/profile_service.py:177
 #, python-format
 msgid "«%(value)s» non è una voce ammessa"
 msgstr "“%(value)s” is not an allowed entry"
 
-#: models/challenge/profile_service.py:238 routes/challenge_form.py:138
+#: models/challenge/profile_service.py:209 routes/challenge_form.py:138
 msgid "Il livello deve essere un numero"
 msgstr "The level must be a number"
 
-#: models/challenge/profile_service.py:242
+#: models/challenge/profile_service.py:213
 #, python-format
 msgid "Il livello va da %(min)s a %(max)s"
 msgstr "The level goes from %(min)s to %(max)s"
 
-#: models/challenge/profile_service.py:256 routes/challenge_form.py:142
+#: models/challenge/profile_service.py:227 routes/challenge_form.py:142
 msgid "Il passo deve essere un numero"
 msgstr "The step must be a number"
 
-#: models/challenge/profile_service.py:258
+#: models/challenge/profile_service.py:229
 msgid "Il passo parte da 1"
 msgstr "Steps start at 1"
 
-#: models/challenge/profile_service.py:273
+#: models/challenge/profile_service.py:244
 msgid "Ogni variante vuole un nome"
 msgstr "Every variant needs a name"
 
-#: models/challenge/profile_service.py:277
+#: models/challenge/profile_service.py:248
 #, python-format
 msgid "Il nome di una variante ha al più %(max)s caratteri"
 msgstr "A variant name can be at most %(max)s characters"
 
-#: models/challenge/profile_service.py:283
+#: models/challenge/profile_service.py:254
 #, python-format
 msgid "Due varianti non possono chiamarsi «%(label)s»"
 msgstr "Two variants cannot both be called “%(label)s”"
 
-#: models/challenge/profile_service.py:296
-#: models/challenge/profile_service.py:299
+#: models/challenge/profile_service.py:267
+#: models/challenge/profile_service.py:270
 msgid "Variante non riconosciuta"
 msgstr "Unknown variant"
 
-#: models/challenge/profile_service.py:313
+#: models/challenge/profile_service.py:284
 #, python-format
 msgid ""
 "La variante «%(label)s» ha già %(count)s prove: si può rinominare, non "
@@ -842,47 +834,47 @@ msgstr ""
 "An exercise with a draw cannot go into an exam or a competition: everyone"
 " would get a different task, and the attempts would not be comparable."
 
-#: models/challenge/run_view.py:99
+#: models/challenge/run_view.py:101
 #, python-format
 msgid "Colpo %(n)s di %(tot)s"
 msgstr "Shot %(n)s of %(tot)s"
 
-#: models/challenge/run_view.py:103
+#: models/challenge/run_view.py:105
 #: templates/components/_campionato_general_classification.html:194
 #: templates/components/_campionato_general_classification.html:195
 #, python-format
 msgid "%(n)s punti"
 msgstr "%(n)s points"
 
-#: models/challenge/run_view.py:113
+#: models/challenge/run_view.py:115
 #, python-format
 msgid "la tua media %(avg)s a colpo"
 msgstr "your average %(avg)s a shot"
 
-#: models/challenge/run_view.py:163
+#: models/challenge/run_view.py:166
 msgid "Hai tirato tutti i colpi: chiudi la prova quando vuoi."
 msgstr "You have taken all the shots: close the attempt whenever you like."
 
-#: models/challenge/run_view.py:168
+#: models/challenge/run_view.py:171
 #, python-format
 msgid "Di solito chiudi a %(solito)s."
 msgstr "You usually finish at %(solito)s."
 
-#: models/challenge/run_view.py:179
+#: models/challenge/run_view.py:182
 #, python-format
 msgid "A questo ritmo chiudi a %(proj)s: %(num)s punto sopra il tuo solito."
 msgid_plural "A questo ritmo chiudi a %(proj)s: %(num)s punti sopra il tuo solito."
 msgstr[0] "At this pace you finish at %(proj)s: %(num)s point above your usual."
 msgstr[1] "At this pace you finish at %(proj)s: %(num)s points above your usual."
 
-#: models/challenge/run_view.py:186
+#: models/challenge/run_view.py:189
 #, python-format
 msgid "A questo ritmo chiudi a %(proj)s: %(num)s punto sotto il tuo solito."
 msgid_plural "A questo ritmo chiudi a %(proj)s: %(num)s punti sotto il tuo solito."
 msgstr[0] "At this pace you finish at %(proj)s: %(num)s point below your usual."
 msgstr[1] "At this pace you finish at %(proj)s: %(num)s points below your usual."
 
-#: models/challenge/run_view.py:191
+#: models/challenge/run_view.py:194
 #, python-format
 msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
 msgstr "At this pace you finish at %(proj)s: your usual."
@@ -921,7 +913,7 @@ msgstr "This attempt belongs to a training sheet: correct it from the session."
 msgid "Questa prova appartiene a una gara: non si cancella da qui."
 msgstr "This attempt belongs to a competition: it can't be deleted from here."
 
-#: models/challenge/services.py:787 models/challenge/shot_service.py:163
+#: models/challenge/services.py:787 models/challenge/shot_service.py:127
 #: models/training_sheet/session_service.py:580
 msgid "Questa variante non è di questo esercizio"
 msgstr "This variant does not belong to this drill"
@@ -934,43 +926,43 @@ msgstr "This exercise is not recorded shot by shot"
 msgid "Non è così che si registra questo esercizio"
 msgstr "This is not how this exercise is recorded"
 
-#: models/challenge/shot_service.py:140 models/challenge/shot_service.py:204
-#: models/challenge/shot_service.py:234
+#: models/challenge/shot_service.py:156 models/challenge/shot_service.py:214
+#: models/challenge/shot_service.py:242
 msgid "Hai già tirato tutti i colpi: chiudi la prova o annulla l'ultimo."
 msgstr "You have taken all the shots: close the attempt or undo the last one."
 
-#: models/challenge/shot_service.py:147
+#: models/challenge/shot_service.py:163
 msgid "Questo esercizio non ha un bersaglio."
 msgstr "This exercise has no target."
 
-#: models/challenge/shot_service.py:150
+#: models/challenge/shot_service.py:166
 msgid "Tocca il panno nel punto in cui si è fermata la bianca."
 msgstr "Tap the cloth where the cue ball stopped."
 
-#: models/challenge/shot_service.py:199 models/challenge/shot_service.py:229
+#: models/challenge/shot_service.py:209 models/challenge/shot_service.py:237
 msgid "Questo esercizio non ha niente da estrarre."
 msgstr "This exercise has nothing to draw."
 
-#: models/challenge/shot_service.py:238
+#: models/challenge/shot_service.py:246
 msgid "Estrai la consegna prima di registrare il colpo."
 msgstr "Draw the task before recording the shot."
 
-#: models/challenge/shot_service.py:267
+#: models/challenge/shot_service.py:275
 msgid "Non c'è nessun colpo da annullare."
 msgstr "There is no shot to undo."
 
-#: models/challenge/shot_service.py:314
+#: models/challenge/shot_service.py:322
 msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr "The attempt closes after the last shot: there are still some to go."
 
-#: models/challenge/summary_view.py:98
+#: models/challenge/summary_view.py:103
 #, python-format
 msgid "%(num)s colpo"
 msgid_plural "%(num)s colpi"
 msgstr[0] "%(num)s shot"
 msgstr[1] "%(num)s shots"
 
-#: models/challenge/summary_view.py:107 templates/sheet/detail.html:118
+#: models/challenge/summary_view.py:112 templates/sheet/detail.html:118
 #: templates/sheet/summary.html:21
 #, python-format
 msgid "%(num)s minuto"
@@ -7647,56 +7639,56 @@ msgstr "Drawing updated."
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:992 routes/challenge.py:1384
+#: routes/challenge.py:995 routes/challenge.py:1395
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1023
+#: routes/challenge.py:1026
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1045 routes/challenge.py:1316
+#: routes/challenge.py:1048 routes/challenge.py:1327
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1191
+#: routes/challenge.py:1200
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1349
+#: routes/challenge.py:1360
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1441 routes/sheet/run.py:274
+#: routes/challenge.py:1452 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1646
+#: routes/challenge.py:1657
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1690 templates/challenge/catalog.html:140
+#: routes/challenge.py:1701 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1727
+#: routes/challenge.py:1738
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1790
+#: routes/challenge.py:1801
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1843
+#: routes/challenge.py:1854
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1879
+#: routes/challenge.py:1890
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1889
+#: routes/challenge.py:1900
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -10504,7 +10496,7 @@ msgid "Complete Gara"
 msgstr "Complete Competition"
 
 #: templates/base.html:689 templates/base.html:693 templates/base.html:699
-#: templates/challenge/_run_cloth.html:98
+#: templates/challenge/_run_cloth.html:102
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr "Confirm"
@@ -15473,7 +15465,7 @@ msgstr "Update Password"
 
 #: templates/challenge/_challenge_detail.html:25
 #: templates/challenge/_training_board.html:27
-#: templates/challenge/training.html:92 templates/sheet/_run_progress.html:23
+#: templates/challenge/training.html:93 templates/sheet/_run_progress.html:23
 msgid "Disposizione dell'esercizio"
 msgstr "Drill layout"
 
@@ -15655,19 +15647,19 @@ msgstr "You started from %(n)s."
 msgid "Lascia"
 msgstr "Leave"
 
-#: templates/challenge/_run_cloth.html:52
+#: templates/challenge/_run_cloth.html:56
 msgid "Il tavolo: dove si è fermata la bianca"
 msgstr "The table: where the cue ball stopped"
 
-#: templates/challenge/_run_cloth.html:52
+#: templates/challenge/_run_cloth.html:56
 msgid "Il tavolo: tocca dove si è fermata la bianca"
 msgstr "The table: tap where the cue ball stopped"
 
-#: templates/challenge/_run_cloth.html:95
+#: templates/challenge/_run_cloth.html:99
 msgid "Trascina la battente per correggere il punto."
 msgstr "Drag the cue ball to adjust the point."
 
-#: templates/challenge/_run_cloth.html:97
+#: templates/challenge/_run_cloth.html:101
 msgid "Tavolo intero"
 msgstr "Whole table"
 
@@ -15681,7 +15673,7 @@ msgstr "How did it go?"
 
 #: templates/challenge/_run_progress.html:51
 #: templates/challenge/_training_board.html:65
-#: templates/challenge/training.html:140
+#: templates/challenge/training.html:149
 #: templates/components/_history_drills_tab.html:133
 #: templates/components/_match_challenge_input.html:54
 #: templates/components/_player_challenge_statistics.html:55
@@ -15696,7 +15688,7 @@ msgstr "Passed"
 
 #: templates/challenge/_run_progress.html:51
 #: templates/challenge/_training_board.html:68
-#: templates/challenge/training.html:143
+#: templates/challenge/training.html:152
 #: templates/components/_history_drills_tab.html:133
 #: templates/components/_match_challenge_input.html:55
 #: templates/components/_player_challenge_statistics.html:55
@@ -15777,7 +15769,7 @@ msgstr "Back to the session"
 
 #: templates/challenge/_run_shots_dock.html:59
 #: templates/challenge/_training_board.html:95
-#: templates/challenge/summary.html:124 templates/challenge/training.html:179
+#: templates/challenge/summary.html:124 templates/challenge/training.html:188
 #: templates/sheet/_run_dock.html:156 templates/sheet/summary.html:142
 msgid "Ho finito"
 msgstr "I'm done"
@@ -16922,12 +16914,12 @@ msgstr ""
 #: templates/challenge/form.html:229
 msgid ""
 "«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
-"serve per destra e sinistra. Con un bersaglio non si può, perché il "
-"punteggio discende dal disegno."
+"serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
+"cui si segnano i colpi."
 msgstr ""
 "«Mirrored» shows the same drawing in a mirror, without redrawing it: it "
-"is there for right and left. With a target it cannot be used, because the"
-" score comes from the drawing."
+"is there for right and left. With a target, the cloth where shots are "
+"marked is mirrored too."
 
 #: templates/challenge/form.html:240
 msgid "un tocco per prova"
@@ -17209,7 +17201,7 @@ msgid "Alla fine registri il punteggio"
 msgstr "At the end you record your score"
 
 #: templates/challenge/start_attempt.html:43
-#: templates/challenge/training.html:129
+#: templates/challenge/training.html:138
 msgid "Puoi riprovare quante volte vuoi: resta il tuo risultato migliore."
 msgstr "You can try as often as you like: your best result is the one that stays."
 
@@ -17258,7 +17250,7 @@ msgid "Punteggio della prova"
 msgstr "Score of the attempt"
 
 #: templates/challenge/summary.html:30 templates/challenge/training.html:40
-#: templates/challenge/training.html:152 templates/exam/session.html:238
+#: templates/challenge/training.html:161 templates/exam/session.html:238
 #: templates/sheet/_run_dock.html:75 templates/sheet/_run_dock.html:89
 #, python-format
 msgid "su %(n)s"
@@ -17378,55 +17370,59 @@ msgstr "Training"
 msgid "%(n)s colpi"
 msgstr "%(n)s shots"
 
-#: templates/challenge/training.html:61
+#: templates/challenge/training.html:62
 msgid "Registro…"
 msgstr "Recording…"
 
-#: templates/challenge/training.html:62
+#: templates/challenge/training.html:63
 msgid "Non è stato possibile registrare la prova."
 msgstr "The attempt could not be recorded."
 
-#: templates/challenge/training.html:63
+#: templates/challenge/training.html:64
 msgid "Non è stato possibile registrare la prova. Riprova."
 msgstr "The attempt could not be recorded. Try again."
 
-#: templates/challenge/training.html:64
+#: templates/challenge/training.html:65
 msgid "Non è stato possibile annullare la prova."
 msgstr "The attempt could not be undone."
 
-#: templates/challenge/training.html:65 templates/sheet/run.html:50
+#: templates/challenge/training.html:66 templates/sheet/run.html:50
 msgid "La sessione è scaduta: accedi di nuovo e riprova."
 msgstr "Your session has expired: log in again and retry."
 
-#: templates/challenge/training.html:88
+#: templates/challenge/training.html:89
 msgid "Rivedi la disposizione"
 msgstr "Look at the layout again"
 
-#: templates/challenge/training.html:109 templates/sheet/compose.html:241
+#: templates/challenge/training.html:117 templates/sheet/compose.html:241
 msgid "Da che parte"
 msgstr "Which side"
 
-#: templates/challenge/training.html:111
+#: templates/challenge/training.html:119
 msgid "senza dirlo"
 msgstr "unspecified"
 
-#: templates/challenge/training.html:149 templates/exam/session.html:231
+#: templates/challenge/training.html:128
+msgid "Per cambiare parte, chiudi la prova o ricominciala."
+msgstr "To change side, close the attempt or start it again."
+
+#: templates/challenge/training.html:158 templates/exam/session.html:231
 #: templates/sheet/_run_dock.html:70 templates/sheet/_run_dock.html:85
 #: templates/sheet/run.html:93
 msgid "Uno in meno"
 msgstr "One less"
 
-#: templates/challenge/training.html:155 templates/exam/session.html:240
+#: templates/challenge/training.html:164 templates/exam/session.html:240
 #: templates/sheet/_run_dock.html:78 templates/sheet/_run_dock.html:92
 #: templates/sheet/run.html:100
 msgid "Uno in più"
 msgstr "One more"
 
-#: templates/challenge/training.html:166
+#: templates/challenge/training.html:175
 msgid "Registra la prova"
 msgstr "Record the attempt"
 
-#: templates/challenge/training.html:177 templates/sheet/_run_dock.html:101
+#: templates/challenge/training.html:186 templates/sheet/_run_dock.html:101
 msgid "Annulla l'ultima"
 msgstr "Undo the last one"
 

@@ -474,9 +474,9 @@ blocks:
           variant that already has attempts can be renamed, not removed.
           Ticking **«is the drawing mirrored»** shows the picture in a mirror
           when that variant is chosen: it is how right and left are done
-          without drawing twice. With a target it cannot be used — the score
-          comes from the drawing, and there is only one cloth to tap — and the
-          app says so.
+          without drawing twice. With a target the cloth is mirrored too: you
+          tap where the cue ball really stopped, and the points are the same on
+          both sides.
       - name: "How it is recorded"
         values: "made or not · scored · shot by shot · with a draw"
         text: >-

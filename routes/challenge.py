@@ -938,12 +938,15 @@ def training_session(challenge_id):
         )
 
     if request.method == "GET":
+        from models.challenge.diagram import mirror_axis
+
         return render_template(
             "challenge/training.html",
             attempts=_recent_attempts(challenge_id),
             best_score=_best_score(challenge),
             is_shots=_is_shots(challenge),
             sheet_context=_sheet_context_from_args(challenge),
+            mirror_axis=mirror_axis(challenge.diagram_scene),
             **_run_context(challenge),
         )
 
@@ -1095,10 +1098,11 @@ def _sheet_context_from_args(challenge):
     del TrainingSessionService  # solo per il tipo: la seduta si è letta sopra
     voci = session.sheet.items_for_day(session.day)
     indice = next((i for i, voce in enumerate(voci) if voce.id == item.id), 0)
+    lato = request.args.get("lato", type=int)
     return {
         "session_id": session.id,
         "item_id": item.id,
-        "variant_id": request.args.get("lato", type=int),
+        "variant_id": lato if lato in {v.id for v in challenge.variants} else None,
         "back_url": url_for("sheet.run", session_id=session.id, voce=indice),
     }
 
@@ -1166,11 +1170,16 @@ def _shots_payload(challenge):
     stati che prima o poi divergono.
     """
     context = _run_context(challenge)
+    run = context["run"]
     return {
+        # Con che variante è aperta la prova, se ce n'è una: la scelta «da che
+        # parte» resta ferma finché la prova non si chiude.
+        "run_open": run is not None,
+        "variant_id": run.variant_id if run else None,
         "progress_html": _progress_html(challenge, context),
         "dock_html": render_template(
             "challenge/_run_shots_dock.html",
-            run=context["run"],
+            run=run,
             challenge=challenge,
             # La frase dei comandi nomina la forma del bersaglio, e prima del
             # primo colpo la prova non c'è ancora: il bersaglio arriva di qui,
@@ -1238,9 +1247,11 @@ def training_draw(challenge_id):
     from models.challenge.shot_service import ShotRunService
 
     challenge = db.get_or_404(Challenge, challenge_id)
+    data = (request.get_json(silent=True) if request.is_json else request.form) or {}
+    variant = _payload_int(data, "variant_id")
 
     def _estrai():
-        ShotRunService.draw_next(current_user.id, challenge_id)
+        ShotRunService.draw_next(current_user.id, challenge_id, variant_id=variant)
         return _shots_payload(challenge)
 
     return handle_ajax_service_action(

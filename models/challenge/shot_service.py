@@ -117,6 +117,22 @@ class ShotRunService:
 
     # ── Scrittura ─────────────────────────────────────────────────────────
     @staticmethod
+    def _start(
+        challenge: Challenge, user_id: int, variant_id: Optional[int]
+    ) -> ChallengeAttempt:
+        """Apre la prova. La variante si dice qui, e vale fino alla chiusura."""
+        if variant_id is not None and variant_id not in {
+            v.id for v in challenge.variants
+        }:
+            raise ValidationError(_("Questa variante non è di questo esercizio"))
+        attempt = ChallengeAttempt(
+            user_id=user_id, challenge_id=challenge.id, variant_id=variant_id
+        )
+        db.session.add(attempt)
+        db.session.flush()
+        return attempt
+
+    @staticmethod
     @transactional(domain="challenge")
     def record_shot(
         user_id: int,
@@ -157,15 +173,7 @@ class ShotRunService:
 
         attempt = run.attempt
         if attempt is None:
-            if variant_id is not None and variant_id not in {
-                v.id for v in challenge.variants
-            }:
-                raise ValidationError(_("Questa variante non è di questo esercizio"))
-            attempt = ChallengeAttempt(
-                user_id=user_id, challenge_id=challenge.id, variant_id=variant_id
-            )
-            db.session.add(attempt)
-            db.session.flush()
+            attempt = ShotRunService._start(challenge, user_id, variant_id)
 
         db.session.add(
             ChallengeShot(
@@ -183,7 +191,9 @@ class ShotRunService:
 
     @staticmethod
     @transactional(domain="challenge")
-    def draw_next(user_id: int, challenge_id: int) -> ShotRun:
+    def draw_next(
+        user_id: int, challenge_id: int, *, variant_id: Optional[int] = None
+    ) -> ShotRun:
         """La consegna del colpo che sta per essere giocato (#452).
 
         La **prima** estrazione apre la prova: con l'estrazione cominciare è un
@@ -206,9 +216,7 @@ class ShotRunService:
 
         attempt = run.attempt
         if attempt is None:
-            attempt = ChallengeAttempt(user_id=user_id, challenge_id=challenge.id)
-            db.session.add(attempt)
-            db.session.flush()
+            attempt = ShotRunService._start(challenge, user_id, variant_id)
         if not attempt.pending_prompt:
             attempt.pending_prompt = spec.draw()
         db.session.flush()

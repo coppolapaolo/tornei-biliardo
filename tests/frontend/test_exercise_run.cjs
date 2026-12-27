@@ -20,6 +20,12 @@ const path = require("path");
 const assert = require("assert");
 const { JSDOM } = require("jsdom");
 
+// La variante scelta la dice un modulo suo, che la pagina carica prima.
+const VARIANTE = fs.readFileSync(
+  path.join(__dirname, "..", "..", "static", "js", "exercise-variant.js"),
+  "utf8"
+);
+
 const SRC = fs.readFileSync(
   path.join(__dirname, "..", "..", "static", "js", "exercise-run.js"),
   "utf8"
@@ -72,6 +78,7 @@ function pagina({ passFail = false, max = 3, risposte = [] } = {}) {
       ? Promise.reject(r)
       : Promise.resolve(r.__grezza || { json: () => Promise.resolve(r) });
   };
+  w.eval(VARIANTE);
   w.eval(SRC);
   const $ = (s) => w.document.querySelector(s);
   const attesa = () => new Promise((ok) => setTimeout(ok, 0));

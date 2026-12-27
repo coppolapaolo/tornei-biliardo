@@ -11,6 +11,11 @@
  * dell'SVG, bande di «xMidYMid meet» comprese. È l'unica geometria qui dentro;
  * quanto vale un punto lo sa **solo il server**, che ha il bersaglio.
  *
+ * Con una variante ribaltata il panno si **vede** allo specchio, ma dentro ha le
+ * coordinate del disegno: `toTable` riporta lì il punto toccato, e tutto il
+ * resto — anelli, colpi, punteggio — non sa niente dello specchio. Quale
+ * variante è accesa lo dice `exercise-variant.js`, che si carica prima.
+ *
  * Il pezzo «come sta andando» e i comandi li ridisegna il server a ogni colpo,
  * e con loro il panno: per questo qui si ascolta sul contenitore
  * (`[data-run]`), che non viene sostituito, e non sui nodi di dentro.
@@ -39,12 +44,16 @@
 
   /* Da pixel dello schermo a unità del disegnatore. `xMidYMid meet` scala il
    * viewBox per il lato più stretto e centra l'avanzo: le due bande vanno
-   * tolte, o il punto slitta di quanto è larga la cornice. */
+   * tolte, o il punto slitta di quanto è larga la cornice. Un panno allo
+   * specchio si legge dal bordo opposto. */
   function toTable(svg, clientX, clientY) {
     var vb = (svg.dataset.vb || '').split(/\s+/).map(Number);
     var r = svg.getBoundingClientRect();
     var scala = Math.min(r.width / vb[2], r.height / vb[3]);
     if (!scala || !isFinite(scala)) return null;
+    var specchio = svg.closest('[data-cloth]').dataset.mirror;
+    if (specchio === 'x') clientX = 2 * r.left + r.width - clientX;
+    if (specchio === 'y') clientY = 2 * r.top + r.height - clientY;
     return {
       x: vb[0] + (clientX - r.left - (r.width - vb[2] * scala) / 2) / scala,
       y: vb[1] + (clientY - r.top - (r.height - vb[3] * scala) / 2) / scala
@@ -146,6 +155,15 @@
       if (dock) dock.innerHTML = data.dock_html;
     }
     punto = null;
+    window.c7Variante.segui(data);
+  }
+
+  /* Il primo colpo — o la prima estrazione — apre la prova, e con lei dice da
+     che parte la si gioca. */
+  function conVariante(payload) {
+    var variante = window.c7Variante.id();
+    if (variante) payload.variant_id = variante;
+    return payload;
   }
 
   /* ---- I gesti ------------------------------------------------------------ */
@@ -173,6 +191,12 @@
     if (zoomsvg) sposta(zoomsvg, ev);
   });
 
+  // Cambiata parte, il panno si gira sotto un punto indicato prima: si ricomincia
+  // a indicarlo.
+  root.addEventListener('change', function (ev) {
+    if (ev.target.name === 'variant_id') chiudiZoom();
+  });
+
   root.addEventListener('click', function (ev) {
     var el = ev.target.closest && ev.target.closest(
       '[data-cloth-confirm],[data-cloth-cancel],[data-shot-miss],[data-shot-undo],' +
@@ -181,17 +205,17 @@
     if (!el) return;
     // Con estrazione (#452): si estrae la consegna, si tira, si dice com'è
     // andata scegliendo una voce. Quanto vale lo sa il server.
-    if (el.hasAttribute('data-draw-next')) { post(root.dataset.drawUrl, null); return; }
+    if (el.hasAttribute('data-draw-next')) { post(root.dataset.drawUrl, conVariante({})); return; }
     if (el.hasAttribute('data-draw-outcome')) {
       post(root.dataset.outcomeUrl, { outcome_index: el.dataset.drawOutcome });
       return;
     }
     if (el.hasAttribute('data-cloth-cancel')) { chiudiZoom(); return; }
     if (el.hasAttribute('data-cloth-confirm')) {
-      if (punto) post(root.dataset.shotUrl, { made: true, x: punto.x, y: punto.y });
+      if (punto) post(root.dataset.shotUrl, conVariante({ made: true, x: punto.x, y: punto.y }));
       return;
     }
-    if (el.hasAttribute('data-shot-miss')) { post(root.dataset.shotUrl, { made: false }); return; }
+    if (el.hasAttribute('data-shot-miss')) { post(root.dataset.shotUrl, conVariante({ made: false })); return; }
     if (el.hasAttribute('data-shot-undo')) { post(root.dataset.shotUndoUrl, null); return; }
     if (el.hasAttribute('data-shot-close')) { post(root.dataset.shotCloseUrl, contestoScheda()); return; }
     if (el.hasAttribute('data-shot-restart')) { post(root.dataset.shotRestartUrl, null); }

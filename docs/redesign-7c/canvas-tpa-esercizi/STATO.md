@@ -216,7 +216,7 @@ sessione aperta sul primo ne blocca la composizione.
 | `DisegnatoreMobile` | Telefono: strumenti in una striscia | `challenge/builder.html` | #536 (9a) | **fatta il 20/09** — tavolo in cima, striscia che scorre, proprietà del solo strumento acceso |
 | `DisegnatoreCerchi` | Il bersaglio come dato, misure in quarti di diamante (D14, #179) | `models/challenge/target.py`, `challenge/builder.html`, `_run_cloth.html` | #538 (9b) | **fatta il 20/09** — due forme, cerchi e riquadro; più posizioni numerate, richiami e marcatori |
 | `DisegnatoreInquadratura` | L'inquadratura: una cornice salvata accanto alla scena | `static/js/drill-builder.js`, `challenge/builder.html` | #540 (9c) | **fatta il 20/09** — ritaglia l'immagine, non il tavolo su cui si lavora |
-| `DisegnatoreVarianti` | Variante specchiata, tratto di sponda evidenziato | `challenge/form.html`, `models/challenge/profile_service.py` | #540 (9c) | **fatta il 20/09** — con un bersaglio la specchiata si rifiuta (#539) |
+| `DisegnatoreVarianti` | Variante specchiata, tratto di sponda evidenziato | `challenge/form.html`, `models/challenge/profile_service.py` | #540 (9c) | **fatta il 20/09** — col bersaglio si gira anche il panno dal 27/12 (#539) |
 
 ### 8 · Decisioni
 
@@ -253,7 +253,7 @@ adesso — ciascuna con scritto cosa andrebbe deciso prima di scrivere codice:
 | **#472** | giochi di allenamento a due o più giocatori | fase 0: «non ora» |
 | **#500** | sessione d'esame di prova, per l'esaminatore | fase 5, chiudendo la #326 |
 | **#506** | esercizi con estrazione anche in esami e gare, col seme fissato | fase 5c |
-| **#539** | la variante ribaltata su un esercizio col bersaglio | fase 9c |
+| ~~#539~~ | la variante ribaltata su un esercizio col bersaglio — fatta il 27/12/2026 | fase 9c |
 
 Fuori dal perimetro fin dall'inizio, e ancora nella fase 2 della ROADMAP,
 le due issue del **segnapunti**: **#208** (segnare il break and run dal

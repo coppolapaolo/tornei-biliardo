@@ -4880,7 +4880,8 @@ button.c7-seg__item.is-on { background: var(--c7-ink); }
 .c7-seg__item input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .c7-seg__item:has(input:checked) { background: var(--c7-ink); color: var(--c7-on-ink); }
 .c7-seg__item:has(input:focus-visible) { outline: 2px solid var(--c7-accent); outline-offset: 2px; }
-.c7-pill.is-off { opacity: .4; cursor: not-allowed; }
+.c7-pill.is-off,
+fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-allowed; }
 /* La voce di una scheda senza il suo numero (ADR-072): si vede da lontano, e
    il salvataggio la apre. */
 .c7-pill.is-missing { background: var(--c7-warn-bg); color: var(--c7-warn-ink); font-weight: 800; }
@@ -5037,6 +5038,11 @@ span.c7-exam-pad__v { display: block; }
   display: block; width: 100%; height: auto;
   border-radius: var(--c7-r-card); touch-action: none; cursor: crosshair;
 }
+/* La variante ribaltata gira la vista del panno, come `.is-mirrored` la figura.
+   Le coordinate dentro restano quelle del disegno: `exercise-shots.js` legge lo
+   stesso attributo per riportarci il punto toccato. */
+.c7-cloth[data-mirror="x"] .c7-cloth__svg { transform: scaleX(-1); }
+.c7-cloth[data-mirror="y"] .c7-cloth__svg { transform: scaleY(-1); }
 .c7-cloth__rail { fill: #175f80; }
 .c7-cloth__felt { fill: #2f8fc0; }
 .c7-cloth__dia { fill: #fff; opacity: .85; }

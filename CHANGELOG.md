@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **La variante ribaltata vale anche con un bersaglio.** Un esercizio colpo per
+  colpo può avere destra e sinistra da un disegno solo: scelta la parte, si
+  girano la figura e il panno, e toccando il punto dove si è fermata la bianca
+  si prendono gli stessi punti dalle due parti. Nel riepilogo «a destra» e «a
+  sinistra» sono quelle di chi ha tirato (#539).
 - **Il gestore di una sala si dichiara da sé.** Se nessuno gestisce la sala,
   basta premere «Gestisco io questa sala» e vale da subito; se un gestore c'è,
   la richiesta arriva a lui, che può passarla o rifiutare, e può lasciarla
@@ -129,6 +134,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   una scrittura sul database; ora la aprono solo se c'è qualcosa da far
   scadere. E l'invio di una segnalazione a GitHub, che può durare fino a 15
   secondi, non tiene più aperta una scrittura mentre aspetta la risposta.
+- **«Da che parte» si salva anche colpo per colpo.** La variante scelta non
+  arrivava al server: la prova risultava sempre senza parte, e la figura non si
+  girava. Ora vale per tutta la prova, e a prova aperta la scelta è ferma.
 - **Un turno con una partita corretta si annulla.** Se una partita era stata
   corretta e poi azzerata, l'annullamento del turno falliva.
 - **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
