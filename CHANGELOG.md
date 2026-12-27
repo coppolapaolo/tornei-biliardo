@@ -74,6 +74,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chiudere una partita non fa più sparire il triangolo segnato in un'altra.**
+  Sulla pagina gara del direttore la ricarica partiva anche mentre un altro
+  punteggio era ancora in viaggio: il triangolo era salvato, ma la pagina nuova
+  mostrava il numero di prima e restava così. Peggio, il tocco seguente
+  ripartiva da quel numero. Ora la pagina aspetta che ogni card abbia salvato.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.
