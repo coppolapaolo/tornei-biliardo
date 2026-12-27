@@ -14,7 +14,6 @@ sessione e si rilegge.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -23,8 +22,9 @@ from sqlalchemy.exc import IntegrityError
 
 import models.transaction.manager as gestore
 from models.base import db
-from models.kpi.models import KpiDailySnapshot
 from models.transaction.manager import savepoint, transactional
+from models.user.models import User
+from models.user.privacy_models import UserPrivacySetting
 
 TABELLA = "prova_savepoint_a_mano"
 RADICE = Path(__file__).resolve().parents[3]
@@ -127,18 +127,26 @@ def test_riuscito_salva_con_il_chiamante(tabella):
     assert _salvati() == ["interna", "esterna"]
 
 
-def _get_or_create_poi_annullato(giorno: date) -> None:
+def _utente_salvato() -> int:
+    utente = User(username="savepoint", email="savepoint@test.com", role="player")
+    utente.set_password("x")
+    db.session.add(utente)
+    db.session.commit()
+    return utente.id
+
+
+def _get_or_create_poi_annullato(user_id: int) -> None:
     """Un chiamante non decorato che crea e poi rinuncia."""
     db.session.commit()
-    KpiDailySnapshot.get_or_create(giorno)  # legge, poi crea nel savepoint
+    UserPrivacySetting.get_or_create(user_id)  # legge, poi crea nel savepoint
     db.session.rollback()
 
 
 def test_un_uso_vero_get_or_create_si_annulla_con_il_chiamante(db_session):
-    giorno = date(2026, 9, 13)
-    _get_or_create_poi_annullato(giorno)
+    user_id = _utente_salvato()
+    _get_or_create_poi_annullato(user_id)
 
-    assert KpiDailySnapshot.query.filter_by(date=giorno).count() == 0
+    assert UserPrivacySetting.query.filter_by(user_id=user_id).count() == 0
 
 
 def test_un_uso_vero_senza_l_apertura_salverebbe(db_session, monkeypatch):
@@ -150,10 +158,10 @@ def test_un_uso_vero_senza_l_apertura_salverebbe(db_session, monkeypatch):
             yield transazione
 
     monkeypatch.setattr(gestore, "savepoint", nudo)
-    giorno = date(2026, 9, 14)
-    _get_or_create_poi_annullato(giorno)
+    user_id = _utente_salvato()
+    _get_or_create_poi_annullato(user_id)
 
-    assert KpiDailySnapshot.query.filter_by(date=giorno).count() == 1
+    assert UserPrivacySetting.query.filter_by(user_id=user_id).count() == 1
 
 
 def test_nessun_begin_nested_scritto_a_mano_fuori_dal_gestore():

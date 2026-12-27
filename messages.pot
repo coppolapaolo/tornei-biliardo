@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:53+0000\n"
+"POT-Creation-Date: 2026-12-27 08:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,7 +174,7 @@ msgstr ""
 #: templates/istruttore/gruppi.html:54
 #: templates/player/challenge_attempt_detail.html:24
 #: templates/public/campionatos_list.html:27
-#: templates/public/schermo_sala.html:138 templates/vicino_a_te.html:98
+#: templates/public/schermo_sala.html:139 templates/vicino_a_te.html:98
 msgid "In corso"
 msgstr ""
 
@@ -1832,8 +1832,8 @@ msgstr ""
 #: models/individual_match/scored_match_service.py:221
 #: models/match/correction_service.py:81
 #: models/match/trio_scoring_service.py:380 models/tpa/services.py:210
-#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:125
-#: routes/admin/match/scoring.py:153 routes/admin/match/scoring.py:281
+#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:124
+#: routes/admin/match/scoring.py:152 routes/admin/match/scoring.py:279
 msgid "Partita non trovata"
 msgstr ""
 
@@ -1958,8 +1958,8 @@ msgstr ""
 msgid "Data della gara non può essere nel passato"
 msgstr ""
 
-#: models/competition/services.py:231 routes/admin/competition/crud.py:128
-#: routes/admin/competition/crud.py:562
+#: models/competition/services.py:231 routes/admin/competition/crud.py:127
+#: routes/admin/competition/crud.py:560
 #, python-format
 msgid "Configurazione non valida: %(errori)s"
 msgstr ""
@@ -2293,9 +2293,9 @@ msgstr ""
 #: models/competition/trio_service.py:241
 #: models/competition/trio_service.py:291
 #: models/competition/trio_service.py:351
-#: models/competition/trio_service.py:419 routes/player/matches.py:32
-#: routes/player/matches.py:68 routes/player/matches.py:95
-#: routes/player/matches.py:120
+#: models/competition/trio_service.py:419 routes/player/matches.py:33
+#: routes/player/matches.py:69 routes/player/matches.py:96
+#: routes/player/matches.py:121
 msgid "Partita a tre non trovata"
 msgstr ""
 
@@ -2645,8 +2645,7 @@ msgstr ""
 msgid "Miglior piazzamento"
 msgstr ""
 
-#: models/dashboard/activity_feedback.py:1298 templates/admin/kpi.html:194
-#: templates/admin/kpi.html:254 templates/admin/kpi.html:859
+#: models/dashboard/activity_feedback.py:1298
 #: templates/gamification/admin/quest_form.html:55
 msgid "Partite giocate"
 msgstr ""
@@ -4193,89 +4192,6 @@ msgstr ""
 msgid "Il corso non può finire prima di cominciare"
 msgstr ""
 
-#: models/kpi/notifications.py:56
-#, python-format
-msgid "Milestone: %(value)s utenti!"
-msgstr ""
-
-#: models/kpi/notifications.py:58
-#, python-format
-msgid "La community ha raggiunto %(value)s utenti registrati. Congratulazioni!"
-msgstr ""
-
-#: models/kpi/notifications.py:63
-#, python-format
-msgid "Milestone: %(value)s partite!"
-msgstr ""
-
-#: models/kpi/notifications.py:65
-#, python-format
-msgid ""
-"Sono state giocate %(value)s partite sulla piattaforma. La community "
-"cresce!"
-msgstr ""
-
-#: models/kpi/notifications.py:70
-#, python-format
-msgid "Milestone: %(value)s gare completate!"
-msgstr ""
-
-#: models/kpi/notifications.py:72
-#, python-format
-msgid "Sono state completate %(value)s gare. Ottimo lavoro!"
-msgstr ""
-
-#: models/kpi/notifications.py:76
-msgid "Milestone raggiunta!"
-msgstr ""
-
-#: models/kpi/notifications.py:78
-#, python-format
-msgid "Una nuova milestone e stata raggiunta: %(type)s = %(value)s"
-msgstr ""
-
-#: models/kpi/notifications.py:97 models/kpi/notifications.py:163
-msgid "Visualizza KPI"
-msgstr ""
-
-#: models/kpi/notifications.py:127
-msgid "Attenzione: calo attivita"
-msgstr ""
-
-#: models/kpi/notifications.py:129
-msgid ""
-"Non sono state giocate partite negli ultimi 3 giorni. Potrebbe essere "
-"utile stimolare la community."
-msgstr ""
-
-#: models/kpi/notifications.py:134
-msgid "Attenzione: nessuna partita da 7 giorni"
-msgstr ""
-
-#: models/kpi/notifications.py:136
-msgid ""
-"Non sono state giocate partite negli ultimi 7 giorni. La community "
-"potrebbe aver bisogno di attenzione."
-msgstr ""
-
-#: models/kpi/notifications.py:141
-msgid "Attenzione: nessuna registrazione"
-msgstr ""
-
-#: models/kpi/notifications.py:143
-msgid ""
-"Non ci sono state nuove registrazioni negli ultimi 7 giorni. Considera "
-"strategie di promozione."
-msgstr ""
-
-#: models/kpi/notifications.py:148
-msgid "Alert attivita"
-msgstr ""
-
-#: models/kpi/notifications.py:149
-msgid "Si e verificato un calo di attivita sulla piattaforma."
-msgstr ""
-
 #: models/location/vicino.py:232
 #, python-format
 msgid "%(km)s km"
@@ -4559,8 +4475,8 @@ msgid "Il set non è in corso: inizia il prossimo."
 msgstr ""
 
 #: models/match/match_service.py:828 routes/admin/competition/matches.py:207
-#: routes/admin/match/multi_set.py:211 routes/admin/match/scoring.py:117
-#: routes/admin/match/scoring.py:474
+#: routes/admin/match/multi_set.py:211 routes/admin/match/scoring.py:116
+#: routes/admin/match/scoring.py:471
 msgid "Punteggio non valido."
 msgstr ""
 
@@ -4574,7 +4490,7 @@ msgid "Questa partita non si decide con l'acchito: apre il primo giocatore."
 msgstr ""
 
 #: models/match/opening_service.py:52 routes/individual_match/matches.py:276
-#: routes/player/matches.py:317
+#: routes/player/matches.py:312
 msgid "Scegli uno dei due giocatori."
 msgstr ""
 
@@ -5025,7 +4941,7 @@ msgid ""
 msgstr ""
 
 #: models/organizzatore/service.py:68 models/organizzatore/service.py:106
-#: routes/admin/competition/crud.py:92 routes/admin/competition/crud.py:242
+#: routes/admin/competition/crud.py:91 routes/admin/competition/crud.py:240
 msgid "Non puoi organizzare una gara."
 msgstr ""
 
@@ -5429,7 +5345,7 @@ msgstr ""
 #: templates/direttore/_fase_gioco.html:250
 #: templates/direttore/_fase_iscrizioni.html:139
 #: templates/direttore/_fase_preparazione.html:158
-#: templates/player/venues.html:29 templates/public/schermo_sala.html:125
+#: templates/player/venues.html:29 templates/public/schermo_sala.html:126
 msgid "Tavoli"
 msgstr ""
 
@@ -5838,8 +5754,8 @@ msgstr ""
 #: templates/direttore/_classifica_bande.html:19
 #: templates/direttore/_fase_conclusa.html:47
 #: templates/direttore/_fase_conclusa.html:63
-#: templates/public/schermo_sala.html:245
-#: templates/public/schermo_sala.html:286
+#: templates/public/schermo_sala.html:246
+#: templates/public/schermo_sala.html:287
 #: templates/public/vetrina_campionato.html:54
 #: templates/public/vetrina_gara.html:103
 msgid "Classifica finale"
@@ -6886,8 +6802,8 @@ msgstr ""
 #: models/user/roles_view.py:61 routes/gamification/features.py:79
 #: routes/help.py:59 templates/admin/_elimina_utente.html:18
 #: templates/admin/accessi.html:85 templates/admin/accessi.html:139
-#: templates/admin/kpi.html:587 templates/admin/users_list.html:126
-#: templates/admin/users_list.html:233 templates/admin/venue_detail.html:237
+#: templates/admin/users_list.html:126 templates/admin/users_list.html:233
+#: templates/admin/venue_detail.html:237
 #: templates/admin/venue_manager_requests.html:46
 #: templates/components/_user_info_card.html:40
 #: templates/dashboard/base.html:18 templates/player/profile.html:101
@@ -7239,8 +7155,8 @@ msgstr ""
 msgid "Cerchi una funzione e non la trovi"
 msgstr ""
 
-#: routes/help.py:50 templates/admin/kpi.html:112
-#: templates/direttore/_macros.html:88 templates/direttore/_macros.html:98
+#: routes/help.py:50 templates/direttore/_macros.html:88
+#: templates/direttore/_macros.html:98
 msgid "Panoramica"
 msgstr ""
 
@@ -7511,226 +7427,226 @@ msgstr ""
 msgid "La tua richiesta per questa città c'è già."
 msgstr ""
 
-#: routes/admin/campionato.py:89
+#: routes/admin/campionato.py:90
 msgid ""
 "Per creare un campionato servono tre gare organizzate: intanto puoi "
 "organizzare gare singole."
 msgstr ""
 
-#: routes/admin/campionato.py:150 routes/admin/campionato.py:470
+#: routes/admin/campionato.py:151 routes/admin/campionato.py:471
 msgid "Il nome del campionato è obbligatorio"
 msgstr ""
 
-#: routes/admin/campionato.py:159
+#: routes/admin/campionato.py:160
 msgid "Il numero di gare deve essere un numero positivo"
 msgstr ""
 
-#: routes/admin/campionato.py:302
+#: routes/admin/campionato.py:303
 msgid "Sessione wizard scaduta. Ricomincia la creazione."
 msgstr ""
 
-#: routes/admin/campionato.py:383 routes/admin/competition/crud.py:174
+#: routes/admin/campionato.py:384 routes/admin/competition/crud.py:173
 #, python-format
 msgid "Prova «%(name)s» creata: solo tu la vedi."
 msgstr ""
 
-#: routes/admin/campionato.py:391 routes/admin/campionato.py:498
+#: routes/admin/campionato.py:392 routes/admin/campionato.py:499
 #, python-format
 msgid "Campionato \"%(name)s\" creato con successo!"
 msgstr ""
 
-#: routes/admin/campionato.py:401
+#: routes/admin/campionato.py:402
 #, python-format
 msgid "Errore durante la creazione: %(error)s"
 msgstr ""
 
-#: routes/admin/campionato.py:444
+#: routes/admin/campionato.py:445
 msgid "Creazione campionato annullata"
 msgstr ""
 
-#: routes/admin/campionato.py:462
+#: routes/admin/campionato.py:463
 msgid "Non hai i permessi per creare un campionato."
 msgstr ""
 
-#: routes/admin/campionato.py:702
+#: routes/admin/campionato.py:703
 msgid "Campionato aggiornato: la modifica resta nella sua storia."
 msgstr ""
 
-#: routes/admin/campionato.py:839
+#: routes/admin/campionato.py:840
 #, python-format
 msgid "Valori applicati a %(num)d gara."
 msgid_plural "Valori applicati a %(num)d gare."
 msgstr[0] ""
 msgstr[1] ""
 
-#: routes/admin/campionato.py:845
+#: routes/admin/campionato.py:846
 msgid "Nessuna gara cambiata: restano con i loro valori."
 msgstr ""
 
-#: routes/admin/campionato.py:939
+#: routes/admin/campionato.py:940
 #, python-format
 msgid "Campionato \"%(name)s\" terminato con successo."
 msgstr ""
 
-#: routes/admin/campionato.py:945
+#: routes/admin/campionato.py:946
 msgid "Il campionato è già stato terminato."
 msgstr ""
 
-#: routes/admin/campionato.py:963
+#: routes/admin/campionato.py:964
 msgid "Parametri non validi."
 msgstr ""
 
-#: routes/admin/campionato.py:976
+#: routes/admin/campionato.py:977
 msgid "Requisito minimo gare aggiornato."
 msgstr ""
 
-#: routes/admin/campionato.py:1021
+#: routes/admin/campionato.py:1022
 #, python-format
 msgid "Playoff avviati: %(count)s giocatori qualificati."
 msgstr ""
 
-#: routes/admin/campionato.py:1048 routes/admin/campionato.py:1098
-#: routes/admin/campionato.py:1131 routes/admin/campionato.py:1440
+#: routes/admin/campionato.py:1049 routes/admin/campionato.py:1099
+#: routes/admin/campionato.py:1132 routes/admin/campionato.py:1441
 msgid "Configurazione playoff non trovata."
 msgstr ""
 
-#: routes/admin/campionato.py:1059 routes/admin/campionato.py:1418
+#: routes/admin/campionato.py:1060 routes/admin/campionato.py:1419
 msgid "Invito non trovato."
 msgstr ""
 
-#: routes/admin/campionato.py:1110
+#: routes/admin/campionato.py:1111
 msgid "Data e scadenza del playoff aggiornate."
 msgstr ""
 
-#: routes/admin/campionato.py:1145
+#: routes/admin/campionato.py:1146
 #, python-format
 msgid "Gara playoff \"%(name)s\" creata con successo."
 msgstr ""
 
-#: routes/admin/campionato.py:1170
+#: routes/admin/campionato.py:1171
 msgid "Seleziona un giocatore."
 msgstr ""
 
-#: routes/admin/campionato.py:1183
+#: routes/admin/campionato.py:1184
 msgid "Giocatore aggiunto ai playoff."
 msgstr ""
 
-#: routes/admin/campionato.py:1206
+#: routes/admin/campionato.py:1207
 msgid "Qualificazione non specificata."
 msgstr ""
 
-#: routes/admin/campionato.py:1221
+#: routes/admin/campionato.py:1222
 msgid "Giocatore rimosso dai playoff."
 msgstr ""
 
-#: routes/admin/campionato.py:1246
+#: routes/admin/campionato.py:1247
 msgid "Risposta non valida."
 msgstr ""
 
-#: routes/admin/campionato.py:1268
+#: routes/admin/campionato.py:1269
 msgid "Partecipazione confermata per conto del giocatore."
 msgstr ""
 
-#: routes/admin/campionato.py:1272 routes/admin/campionato.py:1777
+#: routes/admin/campionato.py:1273 routes/admin/campionato.py:1779
 #, python-format
 msgid "Rifiuto registrato: l'invito passa a %(name)s."
 msgstr ""
 
-#: routes/admin/campionato.py:1279 routes/admin/campionato.py:1784
+#: routes/admin/campionato.py:1280 routes/admin/campionato.py:1786
 msgid "Rifiuto registrato. Nessun altro giocatore idoneo da invitare."
 msgstr ""
 
-#: routes/admin/campionato.py:1308
+#: routes/admin/campionato.py:1309
 msgid "Regole della classifica finale aggiornate."
 msgstr ""
 
-#: routes/admin/campionato.py:1374
+#: routes/admin/campionato.py:1375
 msgid "Configurazione playoff aggiornata."
 msgstr ""
 
-#: routes/admin/campionato.py:1422
+#: routes/admin/campionato.py:1423
 msgid "Partecipazione riconfermata: resta scritto che l'hai fatto tu."
 msgstr ""
 
-#: routes/admin/campionato.py:1451
+#: routes/admin/campionato.py:1452
 #, python-format
 msgid "Inviti aggiornati: %(ritirati)d ritirati, %(nuovi)d nuovi."
 msgstr ""
 
-#: routes/admin/campionato.py:1459
+#: routes/admin/campionato.py:1460
 msgid "Gli inviti restano come sono."
 msgstr ""
 
-#: routes/admin/campionato.py:1461
+#: routes/admin/campionato.py:1462
 msgid "Scelta non valida."
 msgstr ""
 
-#: routes/admin/campionato.py:1497
+#: routes/admin/campionato.py:1498
 msgid "Finale aggiornata."
 msgstr ""
 
-#: routes/admin/campionato.py:1499
+#: routes/admin/campionato.py:1500
 msgid "La finale resta com'era."
 msgstr ""
 
-#: routes/admin/campionato.py:1527
+#: routes/admin/campionato.py:1528
 msgid "Tutti i campi obbligatori devono essere compilati."
 msgstr ""
 
-#: routes/admin/campionato.py:1546
+#: routes/admin/campionato.py:1547
 msgid "Configurazione playoff aggiunta."
 msgstr ""
 
-#: routes/admin/campionato.py:1569
+#: routes/admin/campionato.py:1570
 msgid "Configurazione playoff disattivata."
 msgstr ""
 
-#: routes/admin/campionato.py:1667
+#: routes/admin/campionato.py:1668
 msgid ""
 "Una competizione di prova non ha vetrina né link pubblico: in un "
 "campionato vero qui trovi il link da condividere."
 msgstr ""
 
-#: routes/admin/campionato.py:1732 routes/admin/competition/prova.py:134
+#: routes/admin/campionato.py:1734 routes/admin/competition/prova.py:134
 #, python-format
 msgid "Prova «%(nome)s» eliminata."
 msgstr ""
 
-#: routes/admin/campionato.py:1773
+#: routes/admin/campionato.py:1775
 msgid "Invito accettato."
 msgstr ""
 
-#: routes/admin/campionato.py:1809
+#: routes/admin/campionato.py:1811
 msgid "Nessun invito in attesa."
 msgstr ""
 
-#: routes/admin/campionato.py:1811
+#: routes/admin/campionato.py:1813
 #, python-format
 msgid "%(quanti)s inviti accettati."
 msgstr ""
 
-#: routes/admin/campionato.py:1832
+#: routes/admin/campionato.py:1834
 msgid "Vetrina del campionato aggiornata."
 msgstr ""
 
-#: routes/admin/campionato.py:1861 routes/admin/competition/vetrina.py:164
+#: routes/admin/campionato.py:1863 routes/admin/competition/vetrina.py:166
 msgid "Nessuna immagine selezionata."
 msgstr ""
 
-#: routes/admin/campionato.py:1864 routes/admin/competition/vetrina.py:168
+#: routes/admin/campionato.py:1866 routes/admin/competition/vetrina.py:170
 msgid "Formato non supportato. Usa JPG, PNG o GIF."
 msgstr ""
 
-#: routes/admin/campionato.py:1877
+#: routes/admin/campionato.py:1879
 msgid "Locandina caricata: la useranno tutte le gare senza una propria."
 msgstr ""
 
-#: routes/admin/campionato.py:1882 routes/admin/competition/vetrina.py:186
+#: routes/admin/campionato.py:1884 routes/admin/competition/vetrina.py:188
 #, python-format
 msgid "Non è stato possibile caricare l'immagine: %(errore)s"
 msgstr ""
 
-#: routes/admin/campionato.py:1896
+#: routes/admin/campionato.py:1898
 msgid "Locandina rimossa."
 msgstr ""
 
@@ -7740,33 +7656,6 @@ msgstr ""
 msgid ""
 "Il limite di tempo si scrive in minuti, da 1 a %(max)s; lascia vuoto per "
 "non mettere limiti."
-msgstr ""
-
-#: routes/admin/kpi.py:204
-msgid "Nessuna partita giocata negli ultimi 3 giorni"
-msgstr ""
-
-#: routes/admin/kpi.py:211
-msgid "Nessuna partita giocata negli ultimi 7 giorni"
-msgstr ""
-
-#: routes/admin/kpi.py:218
-msgid "Nessuna nuova registrazione negli ultimi 7 giorni"
-msgstr ""
-
-#: routes/admin/kpi.py:242
-#, python-format
-msgid "Milestone raggiunta: %(value)s utenti!"
-msgstr ""
-
-#: routes/admin/kpi.py:250
-#, python-format
-msgid "Milestone raggiunta: %(value)s partite giocate!"
-msgstr ""
-
-#: routes/admin/kpi.py:259
-#, python-format
-msgid "Milestone raggiunta: %(value)s gare completate!"
 msgstr ""
 
 #: routes/admin/preset.py:80 routes/admin/preset.py:153
@@ -7940,137 +7829,137 @@ msgstr ""
 msgid "Nessun esercizio attivo in questa gara"
 msgstr ""
 
-#: routes/admin/competition/crud.py:90
+#: routes/admin/competition/crud.py:89
 msgid "Prima di organizzare una gara completa il tuo profilo."
 msgstr ""
 
-#: routes/admin/competition/crud.py:109
+#: routes/admin/competition/crud.py:108
 msgid "Il nome della competizione è obbligatorio!"
 msgstr ""
 
-#: routes/admin/competition/crud.py:183
+#: routes/admin/competition/crud.py:181
 #, python-format
 msgid "Gara singola '%(name)s' creata con successo!"
 msgstr ""
 
-#: routes/admin/competition/crud.py:192
+#: routes/admin/competition/crud.py:190
 #, python-format
 msgid "Errore nella creazione: %(errore)s"
 msgstr ""
 
-#: routes/admin/competition/crud.py:195
+#: routes/admin/competition/crud.py:193
 #, python-format
 msgid "Errore imprevisto: %(errore)s"
 msgstr ""
 
-#: routes/admin/competition/crud.py:279
+#: routes/admin/competition/crud.py:277
 #, python-format
 msgid "Strategia '%(strategia)s' non valida"
 msgstr ""
 
-#: routes/admin/competition/crud.py:302
+#: routes/admin/competition/crud.py:300
 msgid "Campionato non indicato."
 msgstr ""
 
-#: routes/admin/competition/crud.py:309
+#: routes/admin/competition/crud.py:307
 msgid "Non è possibile creare gare in un campionato terminato."
 msgstr ""
 
-#: routes/admin/competition/crud.py:331
+#: routes/admin/competition/crud.py:329
 msgid "Non puoi creare gare in questo campionato."
 msgstr ""
 
-#: routes/admin/competition/crud.py:339
+#: routes/admin/competition/crud.py:337
 #, python-format
 msgid "La gara %(numero)s esiste già!"
 msgstr ""
 
-#: routes/admin/competition/crud.py:373
+#: routes/admin/competition/crud.py:371
 #, python-format
 msgid "Gara %(number)d creata con successo!"
 msgstr ""
 
-#: routes/admin/competition/crud.py:383
+#: routes/admin/competition/crud.py:381
 msgid "Nessuna gara precedente da cui copiare gli iscritti."
 msgstr ""
 
-#: routes/admin/competition/crud.py:393
+#: routes/admin/competition/crud.py:391
 #, python-format
 msgid "%(num)d iscritto copiato dalla gara precedente."
 msgid_plural "%(num)d iscritti copiati dalla gara precedente."
 msgstr[0] ""
 msgstr[1] ""
 
-#: routes/admin/competition/crud.py:401
+#: routes/admin/competition/crud.py:399
 msgid "Nessun iscritto da copiare dalla gara precedente."
 msgstr ""
 
-#: routes/admin/competition/crud.py:432
+#: routes/admin/competition/crud.py:430
 #, python-format
 msgid "La nuova data supera %(gara)s, che è già avviata: non si può spostare."
 msgstr ""
 
-#: routes/admin/competition/crud.py:442
+#: routes/admin/competition/crud.py:440
 #, python-format
 msgid "Spostata insieme a %(gara)s"
 msgstr ""
 
-#: routes/admin/competition/crud.py:477
+#: routes/admin/competition/crud.py:475
 #, python-format
 msgid "Iscrizione di %(nome)s riconfermata: resta scritto che l'hai fatto tu."
 msgstr ""
 
-#: routes/admin/competition/crud.py:499
+#: routes/admin/competition/crud.py:497
 #, python-format
 msgid "Notifica mandata a %(num)d giocatore."
 msgid_plural "Notifica mandata a %(num)d giocatori."
 msgstr[0] ""
 msgstr[1] ""
 
-#: routes/admin/competition/crud.py:521
+#: routes/admin/competition/crud.py:519
 msgid "La gara è chiusa: non si modifica più."
 msgstr ""
 
-#: routes/admin/competition/crud.py:588 routes/admin/competition/crud.py:599
-#: routes/admin/competition/crud.py:734 routes/admin/competition/crud.py:745
+#: routes/admin/competition/crud.py:586 routes/admin/competition/crud.py:597
+#: routes/admin/competition/crud.py:732 routes/admin/competition/crud.py:743
 msgid "Gara aggiornata: la modifica resta nella sua storia."
 msgstr ""
 
-#: routes/admin/competition/crud.py:590 routes/admin/competition/crud.py:736
+#: routes/admin/competition/crud.py:588 routes/admin/competition/crud.py:734
 msgid "Nessuna modifica da salvare."
 msgstr ""
 
-#: routes/admin/competition/crud.py:723
+#: routes/admin/competition/crud.py:721
 #, python-format
 msgid "Configurazione non valida: %(e)s"
 msgstr ""
 
-#: routes/admin/competition/crud.py:799
+#: routes/admin/competition/crud.py:797
 msgid "Tavoli salvati."
 msgstr ""
 
-#: routes/admin/competition/crud.py:824
+#: routes/admin/competition/crud.py:822
 #, python-format
 msgid "Gara «%(nome)s» eliminata."
 msgstr ""
 
-#: routes/admin/competition/crud.py:869
+#: routes/admin/competition/crud.py:867
 #, python-format
 msgid ""
 "%(gara)s eliminata. Le partite sono state mantenute come partite "
 "individuali."
 msgstr ""
 
-#: routes/admin/competition/crud.py:876
+#: routes/admin/competition/crud.py:874
 #, python-format
 msgid "%(gara)s eliminata con successo!"
 msgstr ""
 
-#: routes/admin/competition/crud.py:924
+#: routes/admin/competition/crud.py:922
 msgid "La gara non è stata annullata per un errore imprevisto."
 msgstr ""
 
-#: routes/admin/competition/crud.py:931
+#: routes/admin/competition/crud.py:929
 #, python-format
 msgid "«%(nome)s» annullata: gli iscritti ricevono la notifica."
 msgstr ""
@@ -8556,21 +8445,21 @@ msgstr ""
 msgid "%(username)s gioca senza squadra in questa gara"
 msgstr ""
 
-#: routes/admin/competition/vetrina.py:113
+#: routes/admin/competition/vetrina.py:115
 msgid ""
 "Una competizione di prova non ha vetrina né link pubblico: in una gara "
 "vera qui trovi il link da condividere."
 msgstr ""
 
-#: routes/admin/competition/vetrina.py:149
+#: routes/admin/competition/vetrina.py:151
 msgid "Vetrina aggiornata."
 msgstr ""
 
-#: routes/admin/competition/vetrina.py:183
+#: routes/admin/competition/vetrina.py:185
 msgid "Locandina caricata."
 msgstr ""
 
-#: routes/admin/competition/vetrina.py:206
+#: routes/admin/competition/vetrina.py:208
 msgid "Locandina rimossa: la gara torna a usare quella del campionato, se c'è."
 msgstr ""
 
@@ -8586,31 +8475,31 @@ msgstr ""
 msgid "La partita è chiusa: si cambia dal segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:132
+#: routes/admin/match/scoring.py:131
 msgid "Questa partita si segna dal suo segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:135 utils/card_partita.py:29
+#: routes/admin/match/scoring.py:134 utils/card_partita.py:29
 msgid "La partita è chiusa: si cambia con «Correggi il risultato»."
 msgstr ""
 
-#: routes/admin/match/scoring.py:284
+#: routes/admin/match/scoring.py:282
 msgid "La X a tavolino non ha un avversario: non c'è ritiro da registrare."
 msgstr ""
 
-#: routes/admin/match/scoring.py:288
+#: routes/admin/match/scoring.py:286
 msgid "Il ritiro nella partita a tre si registra dal trio."
 msgstr ""
 
-#: routes/admin/match/scoring.py:292
+#: routes/admin/match/scoring.py:290
 msgid "Scegli uno dei due giocatori della partita."
 msgstr ""
 
-#: routes/admin/match/scoring.py:295
+#: routes/admin/match/scoring.py:293
 msgid "La partita è chiusa: il ritiro non si registra più."
 msgstr ""
 
-#: routes/admin/match/scoring.py:503
+#: routes/admin/match/scoring.py:500
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr ""
 
@@ -8861,30 +8750,30 @@ msgstr ""
 msgid "Milestone %(weeks)s settimane aggiunto"
 msgstr ""
 
-#: routes/gamification/dashboard.py:67 routes/gamification/dashboard.py:158
-#: routes/gamification/dashboard.py:256 routes/gamification/dashboard.py:296
+#: routes/gamification/dashboard.py:66 routes/gamification/dashboard.py:157
+#: routes/gamification/dashboard.py:252 routes/gamification/dashboard.py:292
 msgid "Gli amministratori non partecipano alla gamification."
 msgstr ""
 
-#: routes/gamification/dashboard.py:104
+#: routes/gamification/dashboard.py:103
 msgid "Dashboard Gamification"
 msgstr ""
 
-#: routes/gamification/dashboard.py:185
+#: routes/gamification/dashboard.py:183
 msgid "I Tuoi Achievement"
 msgstr ""
 
-#: routes/gamification/dashboard.py:234
+#: routes/gamification/dashboard.py:230
 #: templates/components/_player_campionato_classifications.html:6
 #: templates/player/privacy_settings.html:62
 msgid "Classifiche"
 msgstr ""
 
-#: routes/gamification/dashboard.py:274
+#: routes/gamification/dashboard.py:270
 msgid "Quest Settimanali/Mensili"
 msgstr ""
 
-#: routes/gamification/dashboard.py:311
+#: routes/gamification/dashboard.py:307
 msgid "Le Tue Streak"
 msgstr ""
 
@@ -9252,62 +9141,62 @@ msgstr ""
 msgid "Non hai accesso a questo esercizio"
 msgstr ""
 
-#: routes/player/competitions.py:59
+#: routes/player/competitions.py:58
 msgid "Le iscrizioni non sono disponibili."
 msgstr ""
 
-#: routes/player/competitions.py:67
+#: routes/player/competitions.py:66
 msgid "Sei già iscritto a questa gara."
 msgstr ""
 
-#: routes/player/competitions.py:87
+#: routes/player/competitions.py:85
 #, python-format
 msgid "Aggiunto alla lista d'attesa per %(gara)s (posizione %(position)d)!"
 msgstr ""
 
-#: routes/player/competitions.py:94
+#: routes/player/competitions.py:92
 #, python-format
 msgid "Iscrizione a %(gara)s completata!"
 msgstr ""
 
-#: routes/player/competitions.py:108
+#: routes/player/competitions.py:106
 msgid "Errore durante l'iscrizione."
 msgstr ""
 
-#: routes/player/competitions.py:128
+#: routes/player/competitions.py:126
 msgid "Non sei iscritto a questa gara."
 msgstr ""
 
-#: routes/player/competitions.py:133
+#: routes/player/competitions.py:131
 msgid "Impossibile disiscriversi: la gara è già iniziata!"
 msgstr ""
 
-#: routes/player/competitions.py:145
+#: routes/player/competitions.py:143
 msgid "Impossibile disiscriversi: ci sono già partite programmate!"
 msgstr ""
 
-#: routes/player/competitions.py:154
+#: routes/player/competitions.py:152
 #, python-format
 msgid "Disiscrizione da %(gara)s completata!"
 msgstr ""
 
-#: routes/player/competitions.py:156
+#: routes/player/competitions.py:154
 msgid "Errore durante la disiscrizione."
 msgstr ""
 
-#: routes/player/competitions.py:187
+#: routes/player/competitions.py:185
 msgid "Questa prova non è tua."
 msgstr ""
 
-#: routes/player/competitions.py:192
+#: routes/player/competitions.py:190
 msgid "Prova cancellata."
 msgstr ""
 
-#: routes/player/competitions.py:194
+#: routes/player/competitions.py:192
 msgid "Non è stato possibile cancellare la prova."
 msgstr ""
 
-#: routes/player/competitions.py:340
+#: routes/player/competitions.py:338
 msgid "Grazie: la tua iscrizione è confermata."
 msgstr ""
 
@@ -9353,15 +9242,15 @@ msgstr ""
 msgid "Segnalazione registrata."
 msgstr ""
 
-#: routes/player/matches.py:131
+#: routes/player/matches.py:132
 msgid "Puoi ritirare solo te stesso da questo trio"
 msgstr ""
 
-#: routes/player/matches.py:160
+#: routes/player/matches.py:161
 msgid "Manca il vincitore"
 msgstr ""
 
-#: routes/player/matches.py:238
+#: routes/player/matches.py:233
 msgid "Manca il giocatore"
 msgstr ""
 
@@ -9542,7 +9431,7 @@ msgstr ""
 msgid "Generale"
 msgstr ""
 
-#: templates/admin/kpi.html:37 templates/base.html:221 templates/base.html:532
+#: templates/base.html:221 templates/base.html:532
 msgid "Dashboard"
 msgstr ""
 
@@ -9586,7 +9475,7 @@ msgstr ""
 msgid "Riscatti"
 msgstr ""
 
-#: templates/base.html:273
+#: templates/admin/kpi.html:68 templates/base.html:273
 msgid "Persone"
 msgstr ""
 
@@ -9704,6 +9593,7 @@ msgstr ""
 msgid "Città:"
 msgstr ""
 
+#: templates/admin/kpi.html:57 templates/admin/kpi.html:67
 #: templates/admin/venue_manager_requests.html:14 templates/base.html:536
 #: templates/components/_vicino_a_te.html:150 templates/vicino_a_te.html:198
 msgid "Sale"
@@ -9988,7 +9878,7 @@ msgstr ""
 #: templates/direttore/_fase_preparazione.html:182
 #: templates/direttore/_tabellino.html:46 templates/gara_bracket.html:4
 #: templates/gara_bracket.html:12 templates/gara_detail.html:173
-#: templates/public/schermo_sala.html:174
+#: templates/public/schermo_sala.html:175
 msgid "Tabellone"
 msgstr ""
 
@@ -10000,8 +9890,8 @@ msgstr ""
 msgid "Torna alla gara"
 msgstr ""
 
-#: templates/admin/kpi.html:802 templates/admin/users_list.html:163
-#: templates/admin/users_list.html:261 templates/admin/venues_list.html:35
+#: templates/admin/users_list.html:163 templates/admin/users_list.html:261
+#: templates/admin/venues_list.html:35
 #: templates/components/_gamification_labels.html:50
 #: templates/components/_gara_matches.html:9
 #: templates/components/_history_matches_tab.html:19
@@ -10015,7 +9905,7 @@ msgid "Partite"
 msgstr ""
 
 #: templates/direttore/_fase_gioco.html:274 templates/gara_bracket.html:35
-#: templates/public/schermo_sala.html:212
+#: templates/public/schermo_sala.html:213
 msgid "Classifiche dei gironi"
 msgstr ""
 
@@ -10028,8 +9918,8 @@ msgstr ""
 #: templates/direttore/_card_partita.html:230
 #: templates/direttore/_classifica.html:104
 #: templates/direttore/_partite.html:53 templates/gara_bracket.html:41
-#: templates/public/schermo_sala.html:220
-#: templates/public/schermo_sala.html:268
+#: templates/public/schermo_sala.html:221
+#: templates/public/schermo_sala.html:269
 #, python-format
 msgid "Girone %(nome)s"
 msgstr ""
@@ -10165,7 +10055,7 @@ msgstr ""
 #: templates/direttore/_card_partita.html:110
 #: templates/direttore/_partite.html:44 templates/direttore/_tabellino.html:38
 #: templates/match_detail.html:14 templates/match_detail.html:51
-#: templates/match_detail.html:124 templates/public/schermo_sala.html:120
+#: templates/match_detail.html:124 templates/public/schermo_sala.html:121
 #: utils/jinja.py:482
 msgid "X a tavolino"
 msgstr ""
@@ -10204,8 +10094,8 @@ msgstr ""
 #: templates/match_detail.html:436 templates/match_detail.html:463
 #: templates/match_detail.html:488 templates/match_detail.html:515
 #: templates/match_detail.html:543 templates/match_detail.html:569
-#: templates/match_detail.html:594 templates/match_detail.html:647
-#: templates/match_detail.html:696 templates/match_detail.html:719
+#: templates/match_detail.html:594 templates/match_detail.html:660
+#: templates/match_detail.html:707 templates/match_detail.html:730
 msgid "Errore:"
 msgstr ""
 
@@ -10216,7 +10106,7 @@ msgstr ""
 #: templates/match_detail.html:208 templates/match_detail.html:240
 #: templates/match_detail.html:276 templates/match_detail.html:309
 #: templates/match_detail.html:335 templates/match_detail.html:543
-#: templates/match_detail.html:647
+#: templates/match_detail.html:660
 msgid "Errore sconosciuto"
 msgstr ""
 
@@ -10315,40 +10205,40 @@ msgstr ""
 msgid "Errore durante l'avvio del nuovo set"
 msgstr ""
 
-#: templates/admin/venue_form.html:314 templates/match_detail.html:654
+#: templates/admin/venue_form.html:314 templates/match_detail.html:666
 msgid "Errore durante l'aggiornamento"
 msgstr ""
 
-#: templates/match_detail.html:662
+#: templates/match_detail.html:673
 msgid ""
 "Sei sicuro di voler resettare completamente questa partita? Tutti i "
 "risultati verranno cancellati."
 msgstr ""
 
-#: templates/direttore/_scripts.html:68 templates/match_detail.html:673
-#: templates/match_detail.html:678 templates/match_detail.html:696
-#: templates/match_detail.html:701
+#: templates/direttore/_scripts.html:68 templates/match_detail.html:684
+#: templates/match_detail.html:689 templates/match_detail.html:707
+#: templates/match_detail.html:712
 msgid "Errore durante il reset"
 msgstr ""
 
-#: templates/match_detail.html:684
+#: templates/match_detail.html:695
 msgid ""
 "Sei sicuro di voler resettare completamente questa partita trio? Tutti i "
 "risultati verranno cancellati."
 msgstr ""
 
 #: templates/direttore/_scripts.html:51 templates/direttore/_scripts.html:948
-#: templates/match_detail.html:707
+#: templates/match_detail.html:718
 msgid ""
 "Confermi di voler validare questo risultato? Il tavolo verrà liberato e "
 "assegnato alla prossima partita in attesa."
 msgstr ""
 
-#: templates/direttore/_scripts.html:82 templates/match_detail.html:719
+#: templates/direttore/_scripts.html:82 templates/match_detail.html:730
 msgid "Impossibile validare il risultato"
 msgstr ""
 
-#: templates/direttore/_scripts.html:71 templates/match_detail.html:724
+#: templates/direttore/_scripts.html:71 templates/match_detail.html:735
 msgid "Errore durante la validazione"
 msgstr ""
 
@@ -11150,7 +11040,7 @@ msgid "Permanenza"
 msgstr ""
 
 #: templates/admin/accessi.html:122 templates/admin/accessi.html:147
-#: templates/admin/kpi.html:77 templates/components/_history_filters.html:139
+#: templates/components/_history_filters.html:139
 msgid "Da"
 msgstr ""
 
@@ -11363,7 +11253,7 @@ msgid "Gare di playoff"
 msgstr ""
 
 #: templates/admin/campionato_detail.html:123
-#: templates/public/schermo_sala.html:61
+#: templates/public/schermo_sala.html:62
 msgid "conclusa"
 msgstr ""
 
@@ -13082,312 +12972,275 @@ msgstr ""
 msgid "Salva modifiche"
 msgstr ""
 
-#: templates/admin/kpi.html:4
-msgid "KPI Dashboard"
+#: templates/admin/kpi.html:6 templates/admin/kpi.html:69
+#: templates/admin/kpi.html:91
+#, python-format
+msgid "%(quanti)s su %(su)s"
 msgstr ""
 
-#: templates/admin/kpi.html:31 templates/admin/users_list.html:10
-#: templates/admin/venues_list.html:8 templates/components/_gara_header.html:44
-#: templates/errors/403.html:15 templates/gamification/dashboard.html:8
-#: templates/individual_match/admin_overview.html:8
-#: templates/individual_match/dashboard.html:9 templates/player/history.html:7
-#: templates/player/notifications.html:6
-msgid "Torna alla dashboard"
+#: templates/admin/kpi.html:6
+msgid "troppo presto"
 msgstr ""
 
-#: templates/admin/kpi.html:33 templates/components/_player_training.html:68
-#: templates/components/_training_rooms.html:28
-msgid "Andamento"
+#: templates/admin/kpi.html:13
+msgid "Per decidere:"
 msgstr ""
 
-#: templates/admin/kpi.html:34
-msgid "I numeri della piattaforma"
+#: templates/admin/kpi.html:20
+msgid "Giocare in gara"
 msgstr ""
 
-#: templates/admin/kpi.html:48
-msgid "Periodo:"
+#: templates/admin/kpi.html:21
+msgid "Iscriversi a una gara"
 msgstr ""
 
-#: templates/admin/kpi.html:52
-msgid "Oggi"
+#: templates/admin/kpi.html:22
+msgid "Organizzare una gara"
 msgstr ""
 
-#: templates/admin/kpi.html:56 templates/admin/kpi.html:60
-#: templates/admin/kpi.html:64
-msgid "gg"
+#: templates/admin/kpi.html:23
+msgid "Giocare una sfida"
 msgstr ""
 
-#: templates/admin/kpi.html:68
-msgid "Tutto"
+#: templates/admin/kpi.html:24
+msgid "Allenarsi con gli esercizi"
 msgstr ""
 
-#: templates/admin/kpi.html:82 templates/components/_history_filters.html:146
-msgid "A"
+#: templates/admin/kpi.html:25
+msgid "Seguire una scheda"
 msgstr ""
 
-#: templates/admin/kpi.html:118
-msgid "Acquisizione"
+#: templates/admin/kpi.html:26
+msgid "Provare un esame"
 msgstr ""
 
-#: templates/admin/kpi.html:124
-msgid "Retention"
+#: templates/admin/kpi.html:27
+msgid "Chiedere una gara in zona"
 msgstr ""
 
-#: templates/admin/kpi.html:130
-msgid "Engagement"
+#: templates/admin/kpi.html:30
+msgid "KPI - Admin"
 msgstr ""
 
-#: templates/admin/kpi.html:136
-msgid "Features"
+#: templates/admin/kpi.html:31 templates/admin/kpi_performance.html:13
+msgid "KPI"
 msgstr ""
 
-#: templates/admin/kpi.html:142
-msgid "Business & Community"
+#: templates/admin/kpi.html:32
+#, python-format
+msgid "Ultime %(n)s settimane, senza quella in corso"
 msgstr ""
 
-#: templates/admin/kpi.html:148
+#: templates/admin/kpi.html:35 templates/admin/kpi_performance.html:9
 msgid "Performance"
 msgstr ""
 
-#: templates/admin/kpi.html:166 templates/admin/kpi.html:272
-#: templates/admin/kpi.html:689
-msgid "Utenti totali"
+#: templates/admin/kpi.html:42
+msgid "Quante zone vivono da sole?"
 msgstr ""
 
-#: templates/admin/kpi.html:175
-msgid "Nuovi utenti"
+#: templates/admin/kpi.html:42
+msgid "dove aiutare una community a partire"
 msgstr ""
 
-#: templates/admin/kpi.html:213
-msgid "Gare attive"
-msgstr ""
-
-#: templates/admin/kpi.html:222
-msgid "Attivazione"
-msgstr ""
-
-#: templates/admin/kpi.html:242 templates/admin/kpi.html:776
-msgid "Registrazioni"
-msgstr ""
-
-#: templates/admin/kpi.html:280
-msgid "Nuovi nel periodo"
-msgstr ""
-
-#: templates/admin/kpi.html:289
-msgid "vs periodo precedente"
-msgstr ""
-
-#: templates/admin/kpi.html:298
-msgid "Periodo precedente"
-msgstr ""
-
-#: templates/admin/kpi.html:306
-msgid "Trend registrazioni"
-msgstr ""
-
-#: templates/admin/kpi.html:323
-msgid "Utenti attivi oggi"
-msgstr ""
-
-#: templates/admin/kpi.html:332
-msgid "Utenti attivi settimana"
-msgstr ""
-
-#: templates/admin/kpi.html:341
-msgid "Utenti attivi mese"
-msgstr ""
-
-#: templates/admin/kpi.html:352
-msgid "Retention 7gg"
-msgstr ""
-
-#: templates/admin/kpi.html:353
-msgid "Tornati entro 7 giorni"
-msgstr ""
-
-#: templates/admin/kpi.html:361
-msgid "Retention 30gg"
-msgstr ""
-
-#: templates/admin/kpi.html:362
-msgid "Tornati entro 30 giorni"
-msgstr ""
-
-#: templates/admin/kpi.html:370
-msgid "Utenti dormienti"
-msgstr ""
-
-#: templates/admin/kpi.html:371
-msgid "Registrati ma mai attivi"
-msgstr ""
-
-#: templates/admin/kpi.html:384
-msgid "Partite totali"
-msgstr ""
-
-#: templates/admin/kpi.html:392
-msgid "Nel periodo"
-msgstr ""
-
-#: templates/admin/kpi.html:410
-msgid "Gare in corso"
-msgstr ""
-
-#: templates/admin/kpi.html:418
-msgid "Gare completate"
-msgstr ""
-
-#: templates/admin/kpi.html:429
-msgid "Partite per utente attivo"
-msgstr ""
-
-#: templates/admin/kpi.html:437
-msgid "Livello medio"
-msgstr ""
-
-#: templates/admin/kpi.html:445
-msgid "XP erogati"
-msgstr ""
-
-#: templates/admin/kpi.html:453
-msgid "Partite giornaliere"
-msgstr ""
-
-#: templates/admin/kpi.html:466
-msgid "Utilizzo funzionalità"
-msgstr ""
-
-#: templates/admin/kpi.html:473
-msgid "Funzionalità"
-msgstr ""
-
-#: templates/admin/kpi.html:474
-msgid "Utilizzi"
-msgstr ""
-
-#: templates/admin/kpi.html:475
-msgid "Utenti unici"
-msgstr ""
-
-#: templates/admin/kpi.html:476
-msgid "Trend"
-msgstr ""
-
-#: templates/admin/kpi.html:528
-msgid "Nessun dato di utilizzo disponibile"
-msgstr ""
-
-#: templates/admin/kpi.html:541
-msgid "Stickiness"
-msgstr ""
-
-#: templates/admin/kpi.html:542
-msgid "DAU / MAU Ratio"
-msgstr ""
-
-#: templates/admin/kpi.html:550
-msgid "Viralità"
-msgstr ""
-
-#: templates/admin/kpi.html:551
-msgid "Partite New vs Vet"
-msgstr ""
-
-#: templates/admin/kpi.html:559
-msgid "Churn Mese"
-msgstr ""
-
-#: templates/admin/kpi.html:560
+#: templates/admin/kpi.html:46
 #, python-format
-msgid "%(count)s utenti persi"
+msgid ""
+"Una zona è viva se ci giocano almeno %(persone)s persone in %(buone)s "
+"delle ultime %(guardate)s settimane."
 msgstr ""
 
-#: templates/admin/kpi.html:568
-msgid "Power Users"
+#: templates/admin/kpi.html:50
+msgid "Zone vive per settimana"
 msgstr ""
 
-#: templates/admin/kpi.html:569
-msgid "Top 10"
+#: templates/admin/kpi.html:56
+msgid "Zona"
 msgstr ""
 
-#: templates/admin/kpi.html:569
-msgid "activity"
+#: templates/admin/kpi.html:58
+msgid "Persone per settimana"
 msgstr ""
 
-#: templates/admin/kpi.html:580
-msgid "Rendimento dei direttori di gara"
+#: templates/admin/kpi.html:59 templates/admin/kpi.html:69
+msgid "Settimane buone"
 msgstr ""
 
-#: templates/admin/kpi.html:588
-msgid "Gare Gestite"
+#: templates/admin/kpi.html:60 templates/admin/kpi.html:70
+msgid "Non registrati"
 msgstr ""
 
-#: templates/admin/kpi.html:589
-msgid "Saturazione Avg"
+#: templates/admin/kpi.html:66
+msgid "viva"
 msgstr ""
 
-#: templates/admin/kpi.html:606
-msgid "complete"
+#: templates/admin/kpi.html:77
+msgid "Nelle ultime settimane nessuno ha giocato in una sala."
 msgstr ""
 
-#: templates/admin/kpi.html:624
-msgid "Nessun dato sui direttori di gara"
+#: templates/admin/kpi.html:81
+#, python-format
+msgid ""
+"Negli ultimi mesi %(quanti)s partite su %(su)s non hanno la sala, e non "
+"stanno in nessuna zona."
 msgstr ""
 
-#: templates/admin/kpi.html:639
-msgid "Power Users (30gg)"
+#: templates/admin/kpi.html:87
+msgid "Chi arriva comincia?"
 msgstr ""
 
-#: templates/admin/kpi.html:653 templates/gamification/admin/dashboard.html:126
-#: templates/gamification/admin/streaks.html:47
-#: templates/gamification/admin/streaks.html:128
-msgid "Nessun dato disponibile"
+#: templates/admin/kpi.html:87
+msgid "se lavorare sull'accoglienza dei nuovi"
 msgstr ""
 
-#: templates/admin/kpi.html:669
+#: templates/admin/kpi.html:93
+#, python-format
+msgid ""
+"Nuovi iscritti che hanno fatto qualcosa entro %(n)s giorni. La barra "
+"chiara è chi si è iscritto, quella scura chi ha cominciato."
+msgstr ""
+
+#: templates/admin/kpi.html:96
+msgid "Nuovi iscritti che cominciano, per settimana di iscrizione"
+msgstr ""
+
+#: templates/admin/kpi.html:99
+msgid "Chi comincia torna?"
+msgstr ""
+
+#: templates/admin/kpi.html:99
+msgid "se il problema è far restare le persone o farne arrivare altre"
+msgstr ""
+
+#: templates/admin/kpi.html:105
+msgid "Iscritti a"
+msgstr ""
+
+#: templates/admin/kpi.html:107
+#, python-format
+msgid "Dopo %(n)s settimane"
+msgstr ""
+
+#: templates/admin/kpi.html:122
+msgid "Negli ultimi mesi nessun nuovo iscritto ha cominciato."
+msgstr ""
+
+#: templates/admin/kpi.html:125
+msgid "Persone attive"
+msgstr ""
+
+#: templates/admin/kpi.html:126
+msgid "La barra chiara è chi è entrato, quella scura chi ha anche fatto qualcosa."
+msgstr ""
+
+#: templates/admin/kpi.html:128
+msgid "Persone attive per settimana"
+msgstr ""
+
+#: templates/admin/kpi.html:131
+msgid "Quali funzioni servono?"
+msgstr ""
+
+#: templates/admin/kpi.html:131
+msgid "che cosa sviluppare, spiegare meglio o togliere"
+msgstr ""
+
+#: templates/admin/kpi.html:136
+msgid "Funzione"
+msgstr ""
+
+#: templates/admin/kpi.html:137
+msgid "L'hanno provata"
+msgstr ""
+
+#: templates/admin/kpi.html:138
+msgid "Riusata un altro giorno"
+msgstr ""
+
+#: templates/admin/kpi.html:154
+msgid "Qualcuno la sta rovinando?"
+msgstr ""
+
+#: templates/admin/kpi.html:154
+msgid "se stringere una regola"
+msgstr ""
+
+#: templates/admin/kpi.html:156
+msgid "Giocatori che dicono «non ho giocato»"
+msgstr ""
+
+#: templates/admin/kpi.html:157
+msgid "Gare contestate"
+msgstr ""
+
+#: templates/admin/kpi.html:158
+msgid "Sfide contestate"
+msgstr ""
+
+#: templates/admin/kpi.html:170
+msgid "Coppie che giocano quasi solo fra loro"
+msgstr ""
+
+#: templates/admin/kpi.html:174
+msgid "Può essere una coppia di amici: è un segnale da guardare, non un'accusa."
+msgstr ""
+
+#: templates/admin/kpi_performance.html:4
+msgid "Performance - Admin"
+msgstr ""
+
+#: templates/admin/kpi_performance.html:7
+msgid "Torna ai KPI"
+msgstr ""
+
+#: templates/admin/kpi_performance.html:10
+msgid "Quanto costa calcolare le classifiche"
+msgstr ""
+
+#: templates/admin/kpi_performance.html:22
 msgid "Contributori"
 msgstr ""
 
-#: templates/admin/kpi.html:670 templates/admin/kpi.html:677
+#: templates/admin/kpi_performance.html:22
+#: templates/admin/kpi_performance.html:26
 msgid "soglia"
 msgstr ""
 
-#: templates/admin/kpi.html:676
+#: templates/admin/kpi_performance.html:26
 msgid "Calcolo board (ms)"
 msgstr ""
 
-#: templates/admin/kpi.html:683
+#: templates/admin/kpi_performance.html:30
 msgid "Città distinte"
 msgstr ""
 
-#: templates/admin/kpi.html:697
+#: templates/admin/kpi_performance.html:34
+msgid "Utenti totali"
+msgstr ""
+
+#: templates/admin/kpi_performance.html:40
 msgid "Valuta la materializzazione delle classifiche."
 msgstr ""
 
-#: templates/admin/kpi.html:698
+#: templates/admin/kpi_performance.html:41
 #, python-format
 msgid ""
 "Le classifiche sono calcolate on-demand (cache %(ttl)s s). Soglie "
 "superate:"
 msgstr ""
 
-#: templates/admin/kpi.html:706
+#: templates/admin/kpi_performance.html:48
 #, python-format
 msgid ""
 "Calcolo on-demand nei limiti: nessuna materializzazione necessaria. Cache"
 " TTL %(ttl)s s."
 msgstr ""
 
-#: templates/admin/kpi.html:710
+#: templates/admin/kpi_performance.html:52
 msgid ""
 "Il board \"Contributo\" costa ~(contributori × 3 query). Quando i numeri "
 "sopra superano le soglie, conviene materializzare/cachare in tabella "
 "(vedi ADR-037)."
-msgstr ""
-
-#: templates/admin/kpi.html:831
-msgid "Nuove registrazioni"
 msgstr ""
 
 #: templates/admin/playoff_proposta_finale.html:8
@@ -13620,6 +13473,15 @@ msgstr ""
 
 #: templates/admin/users_list.html:6
 msgid "Gestione Utenti - Admin"
+msgstr ""
+
+#: templates/admin/users_list.html:10 templates/admin/venues_list.html:8
+#: templates/components/_gara_header.html:44 templates/errors/403.html:15
+#: templates/gamification/dashboard.html:8
+#: templates/individual_match/admin_overview.html:8
+#: templates/individual_match/dashboard.html:9 templates/player/history.html:7
+#: templates/player/notifications.html:6
+msgid "Torna alla dashboard"
 msgstr ""
 
 #: templates/admin/users_list.html:13
@@ -15284,8 +15146,8 @@ msgstr ""
 #: templates/direttore/_card_partita.html:249
 #: templates/direttore/_fase_gioco.html:255
 #: templates/direttore/_partite.html:30 templates/direttore/_partite.html:69
-#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:111
-#: templates/public/schermo_sala.html:130
+#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:112
+#: templates/public/schermo_sala.html:131
 msgid "Tavolo"
 msgstr ""
 
@@ -16565,13 +16427,13 @@ msgstr ""
 
 #: templates/components/_bracket_view.html:83
 #: templates/direttore/_tabellino.html:55
-#: templates/public/schermo_sala.html:187
+#: templates/public/schermo_sala.html:188
 msgid "Vincenti"
 msgstr ""
 
 #: templates/components/_bracket_view.html:83
 #: templates/direttore/_tabellino.html:55
-#: templates/public/schermo_sala.html:187
+#: templates/public/schermo_sala.html:188
 msgid "Ripescati"
 msgstr ""
 
@@ -16587,7 +16449,7 @@ msgstr ""
 
 #: templates/components/_bracket_view.html:121
 #: templates/direttore/_tabellino.html:51
-#: templates/public/schermo_sala.html:181
+#: templates/public/schermo_sala.html:182
 #, python-format
 msgid "Girone %(num)s"
 msgstr ""
@@ -16598,7 +16460,7 @@ msgstr ""
 
 #: templates/components/_bracket_view.html:126
 #: templates/direttore/_tabellino.html:52
-#: templates/public/schermo_sala.html:182
+#: templates/public/schermo_sala.html:183
 msgid "Tabellone finale"
 msgstr ""
 
@@ -16625,7 +16487,7 @@ msgstr ""
 #: templates/components/_tessera_gara.html:186
 #: templates/components/_tessera_gara.html:202
 #: templates/public/garas_list.html:14 templates/public/garas_list.html:45
-#: templates/public/schermo_sala.html:49
+#: templates/public/schermo_sala.html:50
 msgid "Turno"
 msgstr ""
 
@@ -17422,7 +17284,7 @@ msgstr ""
 #: templates/components/_classification_mobile.html:93
 #: templates/components/_detailed_classification.html:119
 #: templates/direttore/_classifica.html:40
-#: templates/public/schermo_sala.html:299
+#: templates/public/schermo_sala.html:300
 #, python-format
 msgid "%(pos)s girone %(nome)s"
 msgstr ""
@@ -17486,8 +17348,8 @@ msgid ""
 msgstr ""
 
 #: templates/components/_detailed_classification.html:20
-#: templates/public/schermo_sala.html:264
-#: templates/public/schermo_sala.html:287
+#: templates/public/schermo_sala.html:265
+#: templates/public/schermo_sala.html:288
 msgid "Classifica complessiva"
 msgstr ""
 
@@ -18437,8 +18299,8 @@ msgstr ""
 #: templates/direttore/_partite.html:30 templates/direttore/_partite.html:86
 #: templates/direttore/preparazione/_turni.html:46
 #: templates/direttore/preparazione/_turni.html:72
-#: templates/public/schermo_sala.html:316
-#: templates/public/schermo_sala.html:324
+#: templates/public/schermo_sala.html:317
+#: templates/public/schermo_sala.html:325
 #, python-format
 msgid "Turno %(num)s"
 msgstr ""
@@ -18470,7 +18332,7 @@ msgstr ""
 #: templates/direttore/_partite.html:91
 #: templates/individual_match/match_detail.html:304
 #: templates/individual_match/matches.html:174
-#: templates/public/schermo_sala.html:325
+#: templates/public/schermo_sala.html:326
 msgid "Concluso"
 msgstr ""
 
@@ -18857,6 +18719,10 @@ msgstr ""
 
 #: templates/components/_history_filters.html:131
 msgid "Conclusi"
+msgstr ""
+
+#: templates/components/_history_filters.html:146
+msgid "A"
 msgstr ""
 
 #: templates/components/_history_filters.html:173
@@ -20231,6 +20097,11 @@ msgstr ""
 msgid "Mai superato"
 msgstr ""
 
+#: templates/components/_player_training.html:68
+#: templates/components/_training_rooms.html:28
+msgid "Andamento"
+msgstr ""
+
 #: templates/components/_player_training.html:86
 #: templates/player/challenge_detail.html:159
 #: templates/player/gara_challenge_detail.html:124
@@ -20872,7 +20743,7 @@ msgstr ""
 
 #: templates/components/_ssr_section.html:27
 #: templates/public/campionato_detail.html:87
-#: templates/public/schermo_sala.html:44
+#: templates/public/schermo_sala.html:45
 #, python-format
 msgid "%(n)d giocatore"
 msgid_plural "%(n)d giocatori"
@@ -21123,17 +20994,17 @@ msgstr ""
 
 #: templates/components/_tabellone_macros.html:110
 #: templates/direttore/_tabellino.html:30
-#: templates/public/schermo_sala.html:115
+#: templates/public/schermo_sala.html:116
 msgid "da definire"
 msgstr ""
 
 #: templates/components/_tabellone_macros.html:124
-#: templates/public/schermo_sala.html:110
+#: templates/public/schermo_sala.html:111
 msgid "chi vince"
 msgstr ""
 
 #: templates/components/_tabellone_macros.html:124
-#: templates/public/schermo_sala.html:110
+#: templates/public/schermo_sala.html:111
 msgid "chi perde"
 msgstr ""
 
@@ -21728,7 +21599,7 @@ msgstr ""
 #: templates/components/_trio_rack_input.html:351
 #: templates/components/_unified_rack_input.html:202
 #: templates/components/_unified_rack_input.html:235
-#: templates/public/schermo_sala.html:149
+#: templates/public/schermo_sala.html:150
 msgid "Partita conclusa"
 msgstr ""
 
@@ -21900,7 +21771,7 @@ msgid "Inizia il set"
 msgstr ""
 
 #: templates/components/_unified_rack_input.html:192
-#: templates/public/schermo_sala.html:57
+#: templates/public/schermo_sala.html:58
 msgid "concluso"
 msgstr ""
 
@@ -22742,7 +22613,7 @@ msgid "SSR segna chi è stato messo in ordine dallo spareggio."
 msgstr ""
 
 #: templates/direttore/_classifica_bande.html:20
-#: templates/public/schermo_sala.html:246
+#: templates/public/schermo_sala.html:247
 msgid "dal tabellone"
 msgstr ""
 
@@ -23096,7 +22967,7 @@ msgid ""
 msgstr ""
 
 #: templates/direttore/_fase_gioco.html:154
-#: templates/public/schermo_sala.html:54
+#: templates/public/schermo_sala.html:55
 #, python-format
 msgid "Turno %(n)s di %(tot)s"
 msgstr ""
@@ -23153,7 +23024,7 @@ msgid "c’è un tavolo libero: assegnalo dalla card"
 msgstr ""
 
 #: templates/direttore/_fase_gioco.html:240
-#: templates/public/schermo_sala.html:22
+#: templates/public/schermo_sala.html:23
 msgid "Schermo in sala"
 msgstr ""
 
@@ -23166,7 +23037,7 @@ msgid "libero"
 msgstr ""
 
 #: templates/direttore/_fase_gioco.html:275
-#: templates/public/schermo_sala.html:213
+#: templates/public/schermo_sala.html:214
 msgid "finali"
 msgstr ""
 
@@ -26324,6 +26195,12 @@ msgstr ""
 msgid "Distribuzione"
 msgstr ""
 
+#: templates/gamification/admin/dashboard.html:126
+#: templates/gamification/admin/streaks.html:47
+#: templates/gamification/admin/streaks.html:128
+msgid "Nessun dato disponibile"
+msgstr ""
+
 #: templates/gamification/admin/dashboard.html:136
 msgid "Top 10 Utenti XP"
 msgstr ""
@@ -27458,7 +27335,7 @@ msgstr ""
 #: templates/individual_match/match_detail.html:276
 #: templates/individual_match/quick_match.html:130
 #: templates/individual_match/scored_match.html:97
-#: templates/public/schermo_sala.html:139
+#: templates/public/schermo_sala.html:140
 msgid "Libero"
 msgstr ""
 
@@ -28596,7 +28473,7 @@ msgid "La leggono i due giocatori nell'avviso e nella pagina della partita."
 msgstr ""
 
 #: templates/individual_match/scored_match.html:96
-#: templates/public/schermo_sala.html:137
+#: templates/public/schermo_sala.html:138
 msgid "Alla distanza"
 msgstr ""
 
@@ -30603,79 +30480,79 @@ msgstr ""
 msgid "Turni %(dal)s–%(al)s"
 msgstr ""
 
-#: templates/public/schermo_sala.html:35 templates/public/vetrina_gara.html:56
+#: templates/public/schermo_sala.html:36 templates/public/vetrina_gara.html:56
 #, python-format
 msgid "Locandina di %(gara)s"
 msgstr ""
 
-#: templates/public/schermo_sala.html:51 templates/public/schermo_sala.html:57
+#: templates/public/schermo_sala.html:52 templates/public/schermo_sala.html:58
 msgid "in corso"
 msgstr ""
 
-#: templates/public/schermo_sala.html:59
+#: templates/public/schermo_sala.html:60
 msgid "spareggio in corso"
 msgstr ""
 
-#: templates/public/schermo_sala.html:63
+#: templates/public/schermo_sala.html:64
 msgid "non ancora cominciata"
 msgstr ""
 
-#: templates/public/schermo_sala.html:73
+#: templates/public/schermo_sala.html:74
 msgid "La gara non è ancora cominciata"
 msgstr ""
 
-#: templates/public/schermo_sala.html:75
+#: templates/public/schermo_sala.html:76
 msgid ""
 "Appena il direttore avvia il primo turno, qui compaiono i tavoli con le "
 "partite."
 msgstr ""
 
-#: templates/public/schermo_sala.html:155
+#: templates/public/schermo_sala.html:156
 msgid "Prossima partita"
 msgstr ""
 
-#: templates/public/schermo_sala.html:157
+#: templates/public/schermo_sala.html:158
 msgid "in attesa di un tavolo libero"
 msgstr ""
 
-#: templates/public/schermo_sala.html:159
+#: templates/public/schermo_sala.html:160
 msgid "nessuna partita in attesa"
 msgstr ""
 
-#: templates/public/schermo_sala.html:175
+#: templates/public/schermo_sala.html:176
 msgid "il turno che si gioca e quello dopo"
 msgstr ""
 
-#: templates/public/schermo_sala.html:206
+#: templates/public/schermo_sala.html:207
 msgid "Il tabellone compare dopo il sorteggio."
 msgstr ""
 
-#: templates/public/schermo_sala.html:264
-#: templates/public/schermo_sala.html:288
+#: templates/public/schermo_sala.html:265
+#: templates/public/schermo_sala.html:289
 #, python-format
 msgid "Classifica dopo il turno %(n)s"
 msgstr ""
 
-#: templates/public/schermo_sala.html:265
-#: templates/public/schermo_sala.html:290
+#: templates/public/schermo_sala.html:266
+#: templates/public/schermo_sala.html:291
 msgid "Vinti · persi"
 msgstr ""
 
-#: templates/public/schermo_sala.html:265
-#: templates/public/schermo_sala.html:290
+#: templates/public/schermo_sala.html:266
+#: templates/public/schermo_sala.html:291
 msgid "Punti · diff"
 msgstr ""
 
-#: templates/public/schermo_sala.html:265
-#: templates/public/schermo_sala.html:290
+#: templates/public/schermo_sala.html:266
+#: templates/public/schermo_sala.html:291
 msgid "Vinte · diff"
 msgstr ""
 
-#: templates/public/schermo_sala.html:307
+#: templates/public/schermo_sala.html:308
 msgid "La classifica compare alla fine del primo turno."
 msgstr ""
 
-#: templates/public/schermo_sala.html:317
+#: templates/public/schermo_sala.html:318
 msgid "partite già concluse"
 msgstr ""
 

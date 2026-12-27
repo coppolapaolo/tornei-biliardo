@@ -80,9 +80,9 @@ Il dominio è organizzato in **25 bounded context** sotto `models/`:
 
     ┌────────────┐   ┌──────────────┐   ┌──────────────┐
     │    KPI     │   │   PLAYOFF    │   │    EXAM      │
-    │  Metrics   │   │  Config      │   │  Challenge   │
-    │  Milestones│   │  Qualification│  │  Attempt     │
-    │  Tracking  │   │  Tournament  │   │  Result      │
+    │  Attività  │   │  Config      │   │  Challenge   │
+    │  Misure    │   │  Qualification│  │  Attempt     │
+    │  Zone      │   │  Tournament  │   │  Result      │
     └────────────┘   └──────────────┘   └──────────────┘
 ```
 
@@ -192,7 +192,6 @@ Registrato globalmente in `app.py` via `register_soft_delete_filters(SASession)`
 | Notification | Notification, NotificationPreference, NotificationTemplate | notification |
 | Rating | PlayerRating, RatingHistory, CategoryLevel | player_rating |
 | Location | BilliardHall, UserLocationAvailability | billiard_hall |
-| KPI | KpiFeatureUsage, KpiDailySnapshot, KpiMilestone | kpi_feature_usage |
 | Exam | Exam, ExamChallenge, ExamAttempt, ExamChallengeResult | exam |
 | Playoff | PlayoffConfiguration, PlayoffQualification, PlayoffTournament | playoff_configuration |
 | Tiebreaker | TiebreakerConfig, TiebreakerMatch | tiebreaker_config |

@@ -29,7 +29,6 @@ from models.gamification.models import (
     Quest,
     QuestStatus,
 )
-from models.kpi import track_achievement_view, track_leaderboard_view
 
 from . import gamification_bp
 
@@ -175,7 +174,6 @@ def achievements():
             achievements_by_category[category] = []
         achievements_by_category[category].append(ua)
 
-    track_achievement_view()  # KPI tracking
     return render_template(
         "gamification/achievements.html",
         achievements_by_category=achievements_by_category,
@@ -223,8 +221,6 @@ def leaderboards():
     contribution_board = CommunityLeaderboardService.get_contribution_leaderboard(
         limit=limit
     )
-
-    track_leaderboard_view()  # KPI tracking
 
     return render_template(
         "gamification/leaderboards.html",

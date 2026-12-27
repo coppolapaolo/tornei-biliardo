@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-24 13:58 UTC
+> Last updated: 2026-12-27 07:48 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -20,7 +20,6 @@
 - [Gamification](#gamification)
 - [Notification](#notification)
 - [Location](#location)
-- [KPI & Analytics](#kpi--analytics)
 - [System](#system)
 - [Other Tables](#other-tables)
 
@@ -1776,64 +1775,6 @@
 
 ---
 
-## KPI & Analytics
-
-### kpi_daily_snapshot
-
-| Column | Type | Nullable | Key | Default | Description |
-|--------|------|----------|-----|---------|-------------|
-| `id` | INTEGER | NO | PK |  |  |
-| `date` | DATE | NO | UQ |  |  |
-| `total_users` | INTEGER | YES |  | 0 |  |
-| `new_users` | INTEGER | YES |  | 0 |  |
-| `active_users` | INTEGER | YES |  | 0 |  |
-| `total_matches` | INTEGER | YES |  | 0 |  |
-| `new_matches` | INTEGER | YES |  | 0 |  |
-| `total_gare` | INTEGER | YES |  | 0 |  |
-| `active_gare` | INTEGER | YES |  | 0 |  |
-| `completed_gare` | INTEGER | YES |  | 0 |  |
-| `total_xp_awarded` | INTEGER | YES |  | 0 |  |
-| `avg_user_level` | FLOAT | YES |  | 0.0 |  |
-| `retention_7d` | FLOAT | YES |  | 0.0 |  |
-| `retention_30d` | FLOAT | YES |  | 0.0 |  |
-| `created_at` | DATETIME | NO |  | func |  |
-| `updated_at` | DATETIME | NO |  | func |  |
-
-**Constraints:**
-- UNIQUE(date)
-
-### kpi_feature_usage
-
-| Column | Type | Nullable | Key | Default | Description |
-|--------|------|----------|-----|---------|-------------|
-| `id` | INTEGER | NO | PK |  |  |
-| `feature_name` | VARCHAR(100) | NO |  |  |  |
-| `date` | DATE | NO |  |  |  |
-| `usage_count` | INTEGER | YES |  | 0 |  |
-| `unique_users` | INTEGER | YES |  | 0 |  |
-| `created_at` | DATETIME | NO |  | func |  |
-| `updated_at` | DATETIME | NO |  | func |  |
-
-**Constraints:**
-- UNIQUE(feature_name, date)
-
-### kpi_milestone
-
-| Column | Type | Nullable | Key | Default | Description |
-|--------|------|----------|-----|---------|-------------|
-| `id` | INTEGER | NO | PK |  |  |
-| `milestone_type` | VARCHAR(50) | NO |  |  |  |
-| `milestone_value` | INTEGER | NO |  |  |  |
-| `reached_at` | DATETIME | YES |  | func |  |
-| `notification_sent` | BOOLEAN | YES |  | False |  |
-| `created_at` | DATETIME | NO |  | func |  |
-| `updated_at` | DATETIME | NO |  | func |  |
-
-**Constraints:**
-- UNIQUE(milestone_type, milestone_value)
-
----
-
 ## System
 
 ---
@@ -2707,5 +2648,5 @@
 
 ## Summary
 
-- **Total tables**: 113
-- **Domains**: 13
+- **Total tables**: 110
+- **Domains**: 12

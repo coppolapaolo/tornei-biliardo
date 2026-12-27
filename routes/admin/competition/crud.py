@@ -42,7 +42,6 @@ from models.competition.modulo_gara import (
 from models.matchmaking.configuration import get_available_strategies
 from models.location.models import BilliardHall
 from models.location.services import LocationService
-from models.kpi import track_gara_create
 from models.exceptions import http_status_for_exception
 from utils.route_helpers import ajax_error, ajax_success, is_ajax_request
 
@@ -175,7 +174,6 @@ def create_gara_standalone():
                     "success",
                 )
             else:
-                track_gara_create()
                 track_event(
                     AnalyticsEvent.GARA_CREATED, gara_id=gara.id, standalone=True
                 )

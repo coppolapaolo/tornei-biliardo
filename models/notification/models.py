@@ -118,7 +118,7 @@ class NotificationType(Enum):
     QUEST_COMPLETED = "quest_completed"  # Quest finished
     QUEST_NEW = "quest_new"  # New quest available
 
-    # KPI (Admin only)
+    # KPI: non si mandano più (ADR-100), restano per leggere quelle già scritte.
     KPI_MILESTONE = "kpi_milestone"  # Community milestone reached
     KPI_ACTIVITY_ALERT = "kpi_activity_alert"  # Activity drop alert
 

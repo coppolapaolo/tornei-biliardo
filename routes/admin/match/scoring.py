@@ -23,7 +23,6 @@ from utils import (
 )
 from models.match.services import RackService
 from models.status_enum import MatchStatus
-from models.kpi import track_match_played
 from models.live_event import emit_gara_event, emit_match_event
 from utils.route_helpers import handle_service_action, safe_json_error
 from utils.safe_redirect import safe_next_url
@@ -250,7 +249,6 @@ def interrompi_partita(match_id):
     emit_match_event(match_id, "result_confirmed", dati)
     if result["gara_id"]:
         emit_gara_event(result["gara_id"], "match_completed", dati)
-    track_match_played()
     return jsonify({"success": True, "match_completed": True})
 
 
@@ -373,7 +371,6 @@ def validate_match(match_id):
                 },
             )
 
-        track_match_played()  # KPI tracking
         flash("Risultato validato e partita completata!")
         return jsonify(
             {

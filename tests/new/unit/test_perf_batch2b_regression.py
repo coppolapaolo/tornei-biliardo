@@ -3,8 +3,6 @@
 - NotificationService.auto_delete_by_user_preferences: SELECT .all() + delete
   per riga sostituiti da una bulk DELETE per preferenza. Verifica che il conteggio
   ritornato sia ancora corretto e che le righe vengano effettivamente eliminate.
-- CommunityService.get_director_performance: batch-load invece di query per
-  iterazione (smoke su correttezza dei risultati).
 """
 
 import uuid
@@ -85,12 +83,3 @@ def test_auto_delete_bulk_count_correct(db_session):
 
     remaining = Notification.query.filter_by(user_id=user.id).count()
     assert remaining == 2
-
-
-@pytest.mark.unit
-def test_director_performance_runs(db_session):
-    """Smoke: get_director_performance non esplode e ritorna una lista."""
-    from models.kpi.community_service import CommunityService
-
-    result = CommunityService.get_director_performance()
-    assert isinstance(result, list)

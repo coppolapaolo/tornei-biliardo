@@ -1,0 +1,25 @@
+{# Una serie di settimane a barre, dalla più vecchia alla più recente.
+
+   `valori` sono i numeri; `su`, se c'è, è il totale di cui ogni valore è una
+   parte, e la barra diventa di due toni. La cifra sta sopra ogni barra: senza
+   passaggio del mouse, sul telefono, è l'unico modo di leggerla. #}
+{% macro serie(nome, settimane, valori, su=none) %}
+{% set massimo = [(su or valori)|max, 1]|max %}
+<figure class="c7-serie" role="group" aria-label="{{ nome }}">
+  <div class="c7-serie__barre">
+    {% for valore in valori %}
+    {% set totale = su[loop.index0] if su else valore %}
+    <div class="c7-serie__sett">
+      <span class="c7-serie__n">{{ valore }}</span>
+      <span class="c7-serie__barra" style="height: {{ (100 * totale / massimo)|round(1) }}%" aria-hidden="true">
+        <span class="c7-serie__parte" style="height: {{ (100 * valore / totale)|round(1) if totale else 0 }}%"></span>
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+  <figcaption class="c7-serie__date">
+    <span>{{ settimane[0]|dateformat('d MMM') }}</span>
+    <span>{{ settimane[-1]|dateformat('d MMM') }}</span>
+  </figcaption>
+</figure>
+{% endmacro %}
