@@ -19,6 +19,7 @@
    altri due form della gara (turni, numero esatto di rack, forfait, dispari,
    anti-reincontro, spareggio): non hanno effetto, e il parser li impone
    comunque. #}
+{% from "components/_campo_sala.html" import citta_della_sala, elenco_sale, foglio_citta %}
 {% set scelta_libera = campionato_a_piazzamenti(campionato) %}
 {% set strategia_proposta = campionato.campionato_type or MatchmakingStrategy.AMALFI.value %}
 {% set modal_is_bracket = strategia_proposta in bracket_minimum_players %}
@@ -153,21 +154,15 @@
                             <div class="col-md-8">
                                 <div class="mb-3">
                                     <label for="location" class="form-label">{{ _("Luogo") }}</label>
-                                    <input type="text" class="form-control" name="location" id="create_location"
+                                    <input type="text" class="form-control" name="location" id="create_location" data-campo-sala
                                         placeholder="{{ _('es: Circolo Biliardo Centro') }}" list="venue-suggestions"
                                         autocomplete="off"
                                         value="{{ campionato.default_venue.name if campionato.default_venue else '' }}">
-                                    <datalist id="venue-suggestions">
-                                        {% if verified_venues %}
-                                        {% for venue in verified_venues %}
-                                        <option value="{{ venue.name }}" data-tables="{{ venue.number_of_tables or 0 }}">{{
-                                            venue.name }} - {{ venue.city or '' }}</option>
-                                        {% endfor %}
-                                        {% endif %}
-                                    </datalist>
+                                    {{ elenco_sale(sale) }}
                                     <small class="text-muted">
-                                        <i class="fas fa-info-circle"></i> {{ _("Seleziona da sale verificate o inserisci nome") }}
+                                        <i class="fas fa-info-circle"></i> {{ _("Seleziona una sala esistente o scrivine una nuova.") }}
                                     </small>
+                                    {{ citta_della_sala(citta_sala, zona_proposta, nome_sala=(campionato.default_venue.name if campionato.default_venue else "")) }}
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -888,3 +883,4 @@
 <script src="{{ url_for('static', filename='js/strategia_gara.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/campo_punti.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/preset_modulo.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{{ foglio_citta() }}

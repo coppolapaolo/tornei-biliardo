@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
+  l'app non conosce ne scrive il nome e la città, e la gara compare subito a
+  chi gioca lì vicino. Prima la sala restava spenta e senza città finché
+  l'amministratore non la verificava, e la gara non la trovava nessuno. Fra le
+  sale vicine la sala compare quando ci si è giocato, e la sua scheda la
+  corregge chi l'ha aggiunta. Due sale con lo stesso nome in città diverse ora
+  sono due sale (ADR-102).
 - **Un risultato sbagliato si corregge in ogni turno.** A gara in corso il
   direttore tocca la matita anche sulle partite dei turni passati. Gli
   abbinamenti già fatti restano, le classifiche si ricalcolano da quel turno

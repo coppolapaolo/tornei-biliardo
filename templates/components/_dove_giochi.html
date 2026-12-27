@@ -2,7 +2,7 @@
 
     Tavole Posizione2 e Posizione3 del progetto «accoglienza». Due macro:
 
-    * `foglio_dove_giochi(citta_vive, modo, next, raggi, raggio)` — il
+    * `foglio_dove_giochi(citta_vive, modo, next, raggi, raggio, titolo)` — il
       foglio. Si include una volta sola per pagina (ha un id). Con `raggi`
       (i raggi fra cui scegliere, ADR-088) il foglio mostra le tre pastiglie
       30/50/100 km e manda il raggio scelto insieme alla città; `raggio` è
@@ -15,7 +15,9 @@
       (detail = la città) e chiama `preventDefault()`.
     * `campo_citta(valore, citta_id, ...)` — il campo «La tua città» dei
       moduli. Manda `home_city` (il nome) e `home_city_id` (vuoto per un nome
-      scritto a mano prima di questa versione, che resta com'è).
+      scritto a mano prima di questa versione, che resta com'è); `campo`
+      cambia i due nomi. Con `specchio` mostra la stessa città di un altro
+      campo della pagina e non manda niente.
 
     `citta_vive` è la forma di `ZonaService.citta_dove_si_gioca()`.
     JavaScript: `static/js/dove_giochi.js`, da caricare nella pagina. -#}
@@ -29,7 +31,7 @@
   {{ [regione, sale, gare]|select|join(" · ") }}
 {%- endmacro %}
 
-{% macro foglio_dove_giochi(citta_vive=[], modo="zona", next=None, raggi=None, raggio=None) %}
+{% macro foglio_dove_giochi(citta_vive=[], modo="zona", next=None, raggi=None, raggio=None, titolo=None) %}
 <div class="modal fade c7-dove" id="doveGiochi" tabindex="-1"
      aria-labelledby="doveGiochiTitolo" aria-hidden="true"
      data-dove-giochi data-modo="{{ modo }}"
@@ -56,7 +58,7 @@
         <button type="button" class="c7-dove__chiudi" data-bs-dismiss="modal" aria-label="{{ _('Chiudi') }}">
           <i class="fas fa-xmark" aria-hidden="true"></i>
         </button>
-        <h2 class="c7-dove__titolo" id="doveGiochiTitolo">{{ _("Dove giochi?") }}</h2>
+        <h2 class="c7-dove__titolo" id="doveGiochiTitolo">{{ titolo or _("Dove giochi?") }}</h2>
       </div>
       <div class="c7-dove__corpo">
         <div class="c7-dove__avviso" data-avviso role="status" hidden>
@@ -119,13 +121,16 @@
 </div>
 {% endmacro %}
 
-{% macro campo_citta(valore="", citta_id=None, etichetta=None, aiuto=None) %}
+{% macro campo_citta(valore="", citta_id=None, etichetta=None, aiuto=None, campo="home_city", specchio=False, nota_a_mano=True) %}
+{%- set id_bottone = "campoCittaSpecchio" if specchio else "campoCittaScelta" %}
 <div class="c7-campo-citta" data-campo-citta>
-  <label class="form-label" for="campoCittaScelta">{{ etichetta or _("La tua città") }}</label>
-  <input type="hidden" name="home_city" value="{{ valore or '' }}" data-campo-nome>
-  <input type="hidden" name="home_city_id" value="{{ citta_id or '' }}" data-campo-id>
+  <label class="form-label" for="{{ id_bottone }}">{{ etichetta or _("La tua città") }}</label>
+  {% if not specchio %}
+  <input type="hidden" name="{{ campo }}" value="{{ valore or '' }}" data-campo-nome>
+  <input type="hidden" name="{{ campo }}_id" value="{{ citta_id or '' }}" data-campo-id>
+  {% endif %}
   <div class="c7-campo-citta__riga">
-    <button type="button" id="campoCittaScelta" class="c7-campo-citta__bottone"
+    <button type="button" id="{{ id_bottone }}" class="c7-campo-citta__bottone"
             data-bs-toggle="modal" data-bs-target="#doveGiochi">
       <i class="fas fa-location-dot" aria-hidden="true"></i>
       <span class="c7-campo-citta__testo{% if not valore %} is-vuoto{% endif %}" data-campo-testo
@@ -134,9 +139,11 @@
     </button>
     <button type="button" class="c7-campo-citta__togli" data-campo-togli{% if not valore %} hidden{% endif %}>{{ _("Togli") }}</button>
   </div>
+  {% if nota_a_mano %}
   <div class="form-text text-muted" data-campo-a-mano{% if not valore or citta_id %} hidden{% endif %}>
     {{ _("Questa città l'avevi scritta a mano: sceglila dall'elenco per trovare sale e gare vicine.") }}
   </div>
+  {% endif %}
   {% if aiuto %}<div class="form-text text-muted">{{ aiuto }}</div>{% endif %}
 </div>
 {% endmacro %}

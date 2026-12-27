@@ -36,7 +36,10 @@ blocks:
     tone: tip
     title: "Your venue is missing?"
     text: >-
-      Ask an administrator to add it. If you are the one running the club, you
+      It is added the first time someone [runs a competition in
+      it](/aiuto/organizzare/creare_una_gara): they write its name and town,
+      and from then on anyone can pick it. It shows among the nearby venues
+      once people have played there. If you are the one running the club, you
       can also ask to look after its page: see [Becoming a director or venue
       manager](/aiuto/account/diventare_direttore).
 
@@ -106,4 +109,4 @@ blocks:
       - q: "I have changed clubs."
         a: "Update your availability and the town in your profile: from then on you will see competitions in the new area."
       - q: "A venue has wrong details."
-        a: "Report it to whoever manages it or to an administrator: they are the ones who edit the page."
+        a: "Report it to whoever manages it or to an administrator. If the venue has no manager and you are the one who added it, correct the page yourself with **Edit**."

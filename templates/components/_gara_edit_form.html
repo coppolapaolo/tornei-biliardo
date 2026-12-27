@@ -3,6 +3,7 @@
    admin/gara_edit.html continua a trovare matchmaking_strategy,
    first_round_policy, odd_number_policy, anti_rematch_enabled,
    classification_system, trio_warning, strategy_description. #}
+{% from "components/_campo_sala.html" import citta_della_sala, elenco_sale, foglio_citta %}
 <form action="{{ url_for('admin.competition.edit_gara', gara_id=gara.id) }}" method="POST" class="c7-stack" style="gap:16px" id="gara-edit-form">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   {# Lo stato che il modulo mostra adesso (ADR-075): al salvataggio dice quali
@@ -283,14 +284,11 @@
 
     <div class="mb-3">
       <label for="location" class="form-label">{{ _('Sala') }}</label>
-      <input type="text" class="form-control" id="location" name="location" value="{{ gara.location or '' }}"
+      <input type="text" class="form-control" id="location" name="location" data-campo-sala value="{{ gara.location or '' }}"
              placeholder="{{ _('es. Biliardo Centrale') }}" list="venue-suggestions" autocomplete="off">
-      <datalist id="venue-suggestions">
-        {% if verified_venues %}{% for venue in verified_venues %}
-        <option value="{{ venue.name }}">{{ venue.name }} - {{ venue.city or _('Città non specificata') }}</option>
-        {% endfor %}{% endif %}
-      </datalist>
-      <div class="form-text">{{ _('Scegli una sala verificata o scrivi un nuovo nome') }}</div>
+      {{ elenco_sale(sale) }}
+      <div class="form-text">{{ _("Seleziona una sala esistente o scrivine una nuova.") }}</div>
+      {{ citta_della_sala(citta_sala, zona_proposta, nome_sala=gara.location) }}
     </div>
 
     <div class="d-flex gap-3 flex-wrap">
@@ -551,3 +549,4 @@
 </script>
 <script src="{{ url_for('static', filename='js/x-challenge-picker.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/x_challenge_section.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{{ foglio_citta() }}

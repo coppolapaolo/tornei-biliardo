@@ -82,6 +82,9 @@ Player availability at a specific venue.
 - `find_available_players(billiard_hall_id, proposed_datetime)` - Find opponents
 - `get_user_locations(user_id)` - All venues for user
 
+### `sale.py`
+- `trova_o_aggiungi(nome, citta, tavoli, autore_id)` - The venue written in a gara form, added if missing
+
 `get_available_players_at_venue` lives on
 `AvailabilityService` (`models/individual_match/availability_service.py`).
 
@@ -92,7 +95,7 @@ Player availability at a specific venue.
 - **Do not store JSON manually** - Use model methods for `table_names`, `business_hours`
 - **Do not query without venue context** - Always scope availability to venue
 - **Do not call `db.session.commit()`** - Services use `@transactional`
-- **Do not trust unverified venues** - Check `verified` flag for official venues
+- **Do not filter venues by hand** - `sale.py` (ADR-102) decides which venues can be chosen (`sale_attive`, `elenco_per_i_moduli`), which show among the nearby ones (`fra_le_vicine`) and which venue a text means (`trova_sala`: a venue is a name plus a city)
 
 ---
 

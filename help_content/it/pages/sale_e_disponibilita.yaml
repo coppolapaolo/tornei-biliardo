@@ -36,8 +36,11 @@ blocks:
     tone: tip
     title: "Manca la tua sala?"
     text: >-
-      Chiedi a un amministratore di aggiungerla. Se sei tu a gestire il
-      circolo, puoi anche chiedere di curarne la scheda: vedi [Diventare
+      Si aggiunge da sola la prima volta che qualcuno ci [organizza una
+      gara](/aiuto/organizzare/creare_una_gara): si scrivono il nome e la
+      città, e da quel momento la può scegliere chiunque. Fra le sale vicine
+      compare quando ci si è giocato. Se sei tu a gestire il circolo, puoi
+      anche chiedere di curarne la scheda: vedi [Diventare
       direttore o gestore di sala](/aiuto/account/diventare_direttore).
 
   - type: heading
@@ -106,4 +109,4 @@ blocks:
       - q: "Ho cambiato circolo."
         a: "Modifica le disponibilità e la città nel profilo: da quel momento vedrai le gare della zona nuova."
       - q: "Una sala ha dati sbagliati."
-        a: "Segnalalo a chi la gestisce o a un amministratore: la scheda la modificano loro."
+        a: "Segnalalo a chi la gestisce o a un amministratore. Se la sala non ha un gestore e l'hai aggiunta tu, correggi tu la scheda con **Modifica**."

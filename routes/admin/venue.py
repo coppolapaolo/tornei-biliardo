@@ -7,11 +7,12 @@ import os
 from typing import cast
 
 from models import BilliardHall
+from models.location.sale import sale_attive, verifica_nome_e_citta
 from models.location.services import LocationService
 from models.user.services import VenueManagementService
 from models.user.venue_manager_service import VenueManagerService
 from models.user.models import User
-from utils import admin_required, venue_manager_required
+from utils import admin_required, venue_editor_required, venue_manager_required
 from utils.route_helpers import handle_service_action, safe_json_error
 from utils.image_upload import estensione_ammessa, salva_immagine_ridimensionata
 from flask_login import login_required
@@ -48,11 +49,7 @@ def venues_list():
             BilliardHall.is_active.desc(), BilliardHall.name
         ).all()
     else:
-        venues = (
-            BilliardHall.query.filter_by(is_active=True)
-            .order_by(BilliardHall.name)
-            .all()
-        )
+        venues = sale_attive()
 
     if current_user.is_admin:
         # Vista completa admin con statistiche, manager e richieste
@@ -188,9 +185,6 @@ def venue_detail(venue_id):
         )
     else:
         # Vista semplificata player/director
-        # Check if current user can manage this venue
-        can_manage = current_user.can_manage_venue(venue_id)
-
         # Check if user has pending requests
         has_pending_requests = False
         if not current_user.is_admin:
@@ -204,7 +198,7 @@ def venue_detail(venue_id):
             venue=venue,
             stats=stats,
             manager=manager,
-            can_manage=can_manage,
+            can_edit=current_user.can_edit_venue(venue_id),
             has_pending_requests=has_pending_requests,
         )
 
@@ -244,6 +238,7 @@ def create_venue():
         amenities = [a.strip() for a in amenities_str.split(",") if a.strip()]
 
         try:
+            verifica_nome_e_citta(name, city)
             venue = LocationService.create_billiard_hall(
                 name=name,
                 address=address,
@@ -273,7 +268,7 @@ def create_venue():
 
 
 @venue_bp.route("/venues/<int:venue_id>/edit", methods=["GET", "POST"])
-@venue_manager_required
+@venue_editor_required
 def edit_venue(venue_id):
     """Modifica sala biliardo"""
     venue = db.get_or_404(BilliardHall, venue_id)
@@ -336,6 +331,8 @@ def edit_venue(venue_id):
             LocationService.update_billiard_hall(venue_id, **update_kwargs)
             flash("Sala biliardo aggiornata con successo!", "success")
             return redirect(url_for("admin.venue.venue_detail", venue_id=venue_id))
+        except ValueError as e:
+            flash(str(e), "error")
         except Exception as e:
             flash(f"Errore nell'aggiornamento: {e}", "error")
 
@@ -496,9 +493,7 @@ def upload_photo(venue_id):
 @admin_required
 def venue_names_api():
     """API per i nomi delle venue (per la datalist delle location esistenti)."""
-    venues = (
-        BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
-    )
+    venues = sale_attive()
     venue_names = [venue.name for venue in venues]
 
     from flask import jsonify

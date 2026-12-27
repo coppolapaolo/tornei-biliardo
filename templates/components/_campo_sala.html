@@ -1,0 +1,35 @@
+{#- La sala nei moduli (ADR-102).
+
+    * `elenco_sale(sale)` — i suggerimenti del campo «sala», da
+      `models.location.sale.elenco_per_i_moduli()`. Il campo ha
+      `list="venue-suggestions"`.
+    * `citta_della_sala(...)` — la città, accanto a un campo sala di un modulo
+      di gara. Compare quando un nome c'è: per una sala dell'elenco mostra la
+      sua, per una nuova propone la zona di chi scrive. Con `specchio` è una
+      seconda vista dello stesso dato (il modulo semplice, ADR-090).
+    * `foglio_citta()` — il foglio da cui si sceglie, una volta per pagina e
+      **fuori dal form**, con i due script.
+
+    Li tiene insieme `static/js/campo_sala.js`. -#}
+{% from "components/_dove_giochi.html" import campo_citta, foglio_dove_giochi %}
+
+{% macro elenco_sale(sale) %}
+<datalist id="venue-suggestions">
+  {% for s in sale or [] %}
+  <option value="{{ s.etichetta }}" data-tables="{{ s.tavoli }}" data-citta="{{ s.citta }}">{{ s.etichetta }} - {{ s.citta or _('Città non specificata') }}</option>
+  {% endfor %}
+</datalist>
+{% endmacro %}
+
+{% macro citta_della_sala(citta, zona=None, nome_sala="", specchio=False) %}
+<div class="mt-2" data-citta-sala{% if not nome_sala %} hidden{% endif %}
+     data-zona='{{ (zona or {})|tojson }}'>
+  {{ campo_citta(citta, etichetta=_("Città della sala"), campo="sala_citta", specchio=specchio, nota_a_mano=False) }}
+</div>
+{% endmacro %}
+
+{% macro foglio_citta() %}
+{{ foglio_dove_giochi(modo="campo", titolo=_("Dov'è la sala?")) }}
+<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/campo_sala.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endmacro %}

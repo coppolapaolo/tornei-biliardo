@@ -134,7 +134,7 @@ def _quick_match_form():
     from models.individual_match.statistics_service import (
         IndividualMatchStatisticsService,
     )
-    from models.location.models import BilliardHall
+    from models.location.sale import elenco_per_i_moduli
 
     defaults = QuickMatchService.get_defaults(current_user.id)
 
@@ -161,12 +161,6 @@ def _quick_match_form():
         if QuickMatchService.can_be_opponent(player)
     ][:6]
 
-    verified_venues = (
-        BilliardHall.query.filter_by(is_active=True, verified=True)
-        .order_by(BilliardHall.name)
-        .all()
-    )
-
     # Il preselezionato apre l'elenco, e non ci compare due volte.
     if preselected is not None:
         frequent = [preselected] + [p for p in frequent if p.id != preselected.id]
@@ -180,7 +174,7 @@ def _quick_match_form():
         defaults=defaults,
         preselected_id=preselected.id if preselected else None,
         frequent_opponents=frequent,
-        verified_venues=verified_venues,
+        sale=elenco_per_i_moduli(),
         in_progress=_own_matches_in_progress(),
         # Chi può aggiungere un avversario non registrato (ADR-085): direttori
         # e istruttori. Gli altri lo trovano nella ricerca, se c'è già.
