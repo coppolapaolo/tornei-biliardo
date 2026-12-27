@@ -15,6 +15,7 @@ from utils.card_partita import (
     annuncia_punteggio,
     rifiuto_del_dominio,
     rifiuto_punteggio_card,
+    rifiuto_punteggio_superato,
 )
 from utils.route_helpers import get_or_ajax_404, safe_json_error
 
@@ -216,6 +217,13 @@ def set_punteggio(match_id):
     )
     if rifiuto is not None:
         return rifiuto
+    in_corso = match.get_current_set()
+    if in_corso is not None:
+        superato = rifiuto_punteggio_superato(
+            [in_corso.player1_racks, in_corso.player2_racks]
+        )
+        if superato is not None:
+            return superato
 
     try:
         corrente = MatchService.set_current_set_racks(

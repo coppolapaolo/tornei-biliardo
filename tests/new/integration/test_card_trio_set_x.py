@@ -118,11 +118,23 @@ def _trio(db_session, gara, giocatori):
     return match, trio
 
 
-def _punti_trio(client, trio_id, a, b, c):
+def _punti_trio(client, trio_id, a, b, c, **altro):
     return client.post(
         f"/admin/gara/trio/{trio_id}/punteggio",
-        data={"player1_racks": a, "player2_racks": b, "player3_racks": c},
+        data={"player1_racks": a, "player2_racks": b, "player3_racks": c, **altro},
     )
+
+
+def test_il_trio_non_riscrive_un_punteggio_cambiato_nel_frattempo(
+    client, admin, db_session, isolated_players
+):
+    gara = _gara(db_session, distance=4)
+    _, trio = _trio(db_session, gara, isolated_players)
+    assert _punti_trio(client, trio.id, 1, 0, 0, da="0,0,0").status_code == 200
+
+    r = _punti_trio(client, trio.id, 0, 1, 0, da="0,0,0")
+    assert r.status_code == 409
+    assert r.get_json()["punti"] == [1, 0, 0]
 
 
 def test_il_trio_si_segna_dalla_card_nell_ordine_del_girone(
@@ -473,11 +485,24 @@ def _a_set(db_session, gara, giocatori, *, sets=2):
     return match
 
 
-def _punti_set(client, match_id, a, b):
+def _punti_set(client, match_id, a, b, **altro):
     return client.post(
         f"/admin/match/{match_id}/set/punteggio",
-        data={"player1_racks": a, "player2_racks": b},
+        data={"player1_racks": a, "player2_racks": b, **altro},
     )
+
+
+def test_il_set_non_riscrive_un_punteggio_cambiato_nel_frattempo(
+    client, admin, db_session, isolated_players
+):
+    gara = _gara(db_session, distance=4)
+    match = _a_set(db_session, gara, isolated_players)
+    client.post(f"/admin/match/{match.id}/start-next-set")
+    assert _punti_set(client, match.id, 1, 0, da="0,0").status_code == 200
+
+    r = _punti_set(client, match.id, 0, 1, da="0,0")
+    assert r.status_code == 409
+    assert r.get_json()["punti"] == [1, 0]
 
 
 def test_il_set_in_corso_si_segna_dalla_card_e_si_chiude_alla_sua_distanza(

@@ -5,15 +5,16 @@ Tre endpoint segnano dalla card — la partita a due (`punteggio_partita`), il
 trio (`trio_punteggio`) e il set in corso di una partita a set
 (`set_punteggio`) — e devono rifiutare le stesse cose con gli stessi codici:
 una partita chiusa si cambia solo con la correzione o dal segnapunti (409),
-un turno bloccato non si tocca (409). Nascondere gli stepper non basta: e' la
+un turno bloccato non si tocca (409), un tocco partito da un punteggio che nel
+frattempo e' cambiato non lo riscrive (409). Nascondere gli stepper non basta: e' la
 route che rifiuta (rilievo della revisione automatica sulla PR #349).
 """
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, Sequence
 
-from flask import jsonify
+from flask import jsonify, request
 from flask_babel import gettext as _
 
 from models.status_enum import MatchStatus
@@ -33,6 +34,29 @@ def rifiuto_punteggio_card(match, messaggio_chiusa: Optional[str] = None):
     if not consentito:
         return jsonify({"success": False, "error": str(motivo)}), 409
     return None
+
+
+def rifiuto_punteggio_superato(attuali: Sequence[int]):
+    """La risposta JSON se il tocco parte da un punteggio superato, o `None`.
+
+    La card manda il punteggio intero, non un incremento: se intanto un
+    giocatore ha segnato dal telefono, scriverlo cancellerebbe il suo triangolo
+    (gara di prova del 27/12/2026). Per questo dice in `da` («3,1») da quale
+    punteggio e' partita, e col rifiuto riceve in `punti` quello vero. Senza
+    `da`, una pagina aperta da prima dell'aggiornamento, si segna come allora.
+    """
+    partenza = request.form.get("da")
+    if partenza is None or partenza == ",".join(str(p) for p in attuali):
+        return None
+    errore = _(
+        "Il punteggio è cambiato nel frattempo: ora è %(punteggio)s. "
+        "Se serve, ripeti il tocco.",
+        punteggio="-".join(str(p) for p in attuali),
+    )
+    return (
+        jsonify({"success": False, "error": errore, "punti": list(attuali)}),
+        409,
+    )
 
 
 def rifiuto_del_dominio(errore: Exception):
@@ -77,4 +101,9 @@ def annuncia_punteggio(match, autore_id: int, **extra) -> None:
     )
 
 
-__all__ = ["annuncia_punteggio", "rifiuto_del_dominio", "rifiuto_punteggio_card"]
+__all__ = [
+    "annuncia_punteggio",
+    "rifiuto_del_dominio",
+    "rifiuto_punteggio_card",
+    "rifiuto_punteggio_superato",
+]

@@ -48,6 +48,10 @@
  * chi ha segnato non ricaricano. Il triangolo seguente ripartiva da quel
  * numero e cancellava davvero quello sparito.
  *
+ * Con ogni punteggio parte anche `da`, quello da cui il tocco e' nato: se nel
+ * frattempo un giocatore ha segnato dal telefono il server rifiuta e rimanda il
+ * punteggio vero in `punti`, e la card riparte da li' invece di riscriverlo.
+ *
  * Il foglio della correzione usa le stesse funzioni sui suoi lati: `due`, o
  * `trio` senza `data-piu` e con `data-massimo` e `data-totale`, i limiti del
  * trio giocato per intero.
@@ -129,7 +133,7 @@
   function statoDi(card) {
     let st = stati.get(card);
     if (!st) {
-      st = { confermati: punti(card), inVolo: null, ancora: false, timer: null, tic: null, prima: null, opzioni: {} };
+      st = { confermati: punti(card), spediti: null, inVolo: null, ancora: false, timer: null, tic: null, prima: null, opzioni: {} };
       stati.set(card, st);
     }
     return st;
@@ -155,6 +159,9 @@
     String(card.dataset.campi || '').split(',').forEach(function (campo, i) {
       dati.append(campo, p[i]);
     });
+    // Dietro una richiesta in volo si parte dal punteggio che quella porta.
+    const st = statoDi(card);
+    dati.append('da', (st.inVolo ? st.spediti : st.confermati).join(','));
     return root.fetch(card.dataset.url, {
       method: 'POST',
       keepalive: true,
@@ -324,11 +331,15 @@
       delete card.dataset.inCorso;
       inViaggio.delete(card);
     };
+    st.spediti = spediti;
     st.inVolo = richiesta(card, o)
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (esito) {
         const d = esito.d || {};
-        if (!esito.ok || !d.success) throw new Error(d.error || o.messaggioErrore || '');
+        if (!esito.ok || !d.success) {
+          if (d.punti) st.confermati = d.punti;
+          throw new Error(d.error || o.messaggioErrore || '');
+        }
         arrivata();
         const eraDaValidare = card.dataset.stato === 'da_validare';
         if (d.finished || d.set_chiuso) {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:06+0000\n"
+"POT-Creation-Date: 2026-12-27 20:19+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -1841,8 +1841,8 @@ msgstr ""
 #: models/individual_match/scored_match_service.py:221
 #: models/match/correction_service.py:77
 #: models/match/trio_scoring_service.py:384 models/tpa/services.py:210
-#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:132
-#: routes/admin/match/scoring.py:160 routes/admin/match/scoring.py:287
+#: routes/admin/competition/matches.py:199 routes/admin/match/scoring.py:133
+#: routes/admin/match/scoring.py:166 routes/admin/match/scoring.py:293
 msgid "Partita non trovata"
 msgstr ""
 
@@ -4487,7 +4487,7 @@ msgstr ""
 msgid "È pari: scegli chi passa il turno."
 msgstr ""
 
-#: models/match/match_service.py:821 routes/admin/match/multi_set.py:204
+#: models/match/match_service.py:821 routes/admin/match/multi_set.py:205
 msgid "Questa non è una partita a set."
 msgstr ""
 
@@ -4495,9 +4495,9 @@ msgstr ""
 msgid "Il set non è in corso: inizia il prossimo."
 msgstr ""
 
-#: models/match/match_service.py:828 routes/admin/competition/matches.py:207
-#: routes/admin/match/multi_set.py:211 routes/admin/match/scoring.py:124
-#: routes/admin/match/scoring.py:479
+#: models/match/match_service.py:828 routes/admin/competition/matches.py:208
+#: routes/admin/match/multi_set.py:212 routes/admin/match/scoring.py:125
+#: routes/admin/match/scoring.py:485
 msgid "Punteggio non valido."
 msgstr ""
 
@@ -8118,16 +8118,16 @@ msgstr ""
 msgid "Errore: direttore non trovato."
 msgstr ""
 
-#: routes/admin/competition/matches.py:99
+#: routes/admin/competition/matches.py:100
 msgid "Giocatore non indicato."
 msgstr ""
 
-#: routes/admin/competition/matches.py:121
+#: routes/admin/competition/matches.py:122
 msgid "Trio resettato con successo"
 msgstr ""
 
-#: routes/admin/competition/matches.py:152
-#: routes/admin/competition/matches.py:212
+#: routes/admin/competition/matches.py:153
+#: routes/admin/competition/matches.py:213
 msgid "La partita è chiusa: per cambiarla azzerala dal segnapunti."
 msgstr ""
 
@@ -8514,36 +8514,36 @@ msgstr ""
 msgid "Video della partita salvato."
 msgstr ""
 
-#: routes/admin/match/multi_set.py:215
+#: routes/admin/match/multi_set.py:216
 msgid "La partita è chiusa: si cambia dal segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:89 routes/admin/match/scoring.py:142
-#: utils/card_partita.py:29
+#: routes/admin/match/scoring.py:90 routes/admin/match/scoring.py:143
+#: utils/card_partita.py:30
 msgid "La partita è chiusa: si cambia con «Correggi il risultato»."
 msgstr ""
 
-#: routes/admin/match/scoring.py:139
+#: routes/admin/match/scoring.py:140
 msgid "Questa partita si segna dal suo segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:290
+#: routes/admin/match/scoring.py:296
 msgid "La X a tavolino non ha un avversario: non c'è ritiro da registrare."
 msgstr ""
 
-#: routes/admin/match/scoring.py:294
+#: routes/admin/match/scoring.py:300
 msgid "Il ritiro nella partita a tre si registra dal trio."
 msgstr ""
 
-#: routes/admin/match/scoring.py:298
+#: routes/admin/match/scoring.py:304
 msgid "Scegli uno dei due giocatori della partita."
 msgstr ""
 
-#: routes/admin/match/scoring.py:301
+#: routes/admin/match/scoring.py:307
 msgid "La partita è chiusa: il ritiro non si registra più."
 msgstr ""
 
-#: routes/admin/match/scoring.py:508
+#: routes/admin/match/scoring.py:514
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr ""
 
@@ -31912,6 +31912,13 @@ msgstr ""
 
 #: templates/sheet/summary.html:147
 msgid "Un'altra seduta"
+msgstr ""
+
+#: utils/card_partita.py:52
+#, python-format
+msgid ""
+"Il punteggio è cambiato nel frattempo: ora è %(punteggio)s. Se serve, "
+"ripeti il tocco."
 msgstr ""
 
 #: utils/elo_visibility.py:76
