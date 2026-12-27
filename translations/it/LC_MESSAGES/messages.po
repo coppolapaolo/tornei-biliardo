@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:52+0000\n"
+"POT-Creation-Date: 2026-12-27 21:14+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -18,31 +18,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:313
+#: app.py:321
 msgid "Accedi per vedere questa pagina."
 msgstr ""
 
-#: app.py:1114 templates/errors/403.html:3
+#: app.py:1122 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr ""
 
-#: app.py:1132
+#: app.py:1140
 msgid "Non è il tuo turno"
 msgstr ""
 
-#: app.py:1133
+#: app.py:1141
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1134
+#: app.py:1142
 msgid "Riprova fra un momento"
 msgstr ""
 
-#: app.py:1153
+#: app.py:1161
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1167
+#: app.py:1175
 msgid "Tiro non valido"
 msgstr ""
 
@@ -5827,7 +5827,7 @@ msgid "Limite di tempo proposto"
 msgstr ""
 
 #: models/storia/etichette.py:108 models/storia/etichette.py:193
-#: templates/components/_position_points.html:27
+#: templates/components/_position_points.html:32
 msgid "Punti per posizione"
 msgstr ""
 
@@ -7779,7 +7779,7 @@ msgstr ""
 msgid "Locandina rimossa."
 msgstr ""
 
-#: routes/admin/campionato_form_parser.py:157
+#: routes/admin/campionato_form_parser.py:153
 #: routes/admin/competition/form_parser.py:732
 #, python-format
 msgid ""
@@ -20513,14 +20513,22 @@ msgid ""
 "moltiplicato per il peso. Peso 1 = una prova come le altre."
 msgstr ""
 
-#: templates/components/_position_points.html:29
+#: templates/components/_position_points.html:34
 msgid ""
-"Quanti punti di campionato vale ciascun piazzamento nelle gare a "
-"tabellone. I pari merito di una banda prendono lo stesso punteggio: i "
-"quattro quartifinalisti sono tutti quinti."
+"Quanti punti di campionato vale ciascun piazzamento nelle gare. I pari "
+"merito di una banda prendono lo stesso punteggio: i quattro "
+"quartifinalisti sono tutti quinti."
 msgstr ""
 
-#: templates/components/_position_points.html:44
+#: templates/components/_position_points.html:50
+msgid "Aggiungi una banda"
+msgstr ""
+
+#: templates/components/_position_points.html:53
+msgid "Togli l'ultima banda"
+msgstr ""
+
+#: templates/components/_position_points.html:58
 msgid ""
 "Lasciando i valori proposti il campionato continua a seguire la tabella "
 "di default, invece di portarsene dietro una copia."

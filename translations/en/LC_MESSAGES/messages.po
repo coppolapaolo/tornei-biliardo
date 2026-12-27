@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:52+0000\n"
+"POT-Creation-Date: 2026-12-27 21:14+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,31 +18,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:313
+#: app.py:321
 msgid "Accedi per vedere questa pagina."
 msgstr "Log in to see this page."
 
-#: app.py:1114 templates/errors/403.html:3
+#: app.py:1122 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr "Access denied"
 
-#: app.py:1132
+#: app.py:1140
 msgid "Non è il tuo turno"
 msgstr "Not your turn yet"
 
-#: app.py:1133
+#: app.py:1141
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1134
+#: app.py:1142
 msgid "Riprova fra un momento"
 msgstr "Try again in a moment"
 
-#: app.py:1153
+#: app.py:1161
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1167
+#: app.py:1175
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -6171,7 +6171,7 @@ msgid "Limite di tempo proposto"
 msgstr "Proposed time limit"
 
 #: models/storia/etichette.py:108 models/storia/etichette.py:193
-#: templates/components/_position_points.html:27
+#: templates/components/_position_points.html:32
 msgid "Punti per posizione"
 msgstr "Position points"
 
@@ -8192,7 +8192,7 @@ msgstr "The image could not be uploaded: %(errore)s"
 msgid "Locandina rimossa."
 msgstr "Poster removed."
 
-#: routes/admin/campionato_form_parser.py:157
+#: routes/admin/campionato_form_parser.py:153
 #: routes/admin/competition/form_parser.py:732
 #, python-format
 msgid ""
@@ -21538,17 +21538,25 @@ msgstr ""
 "The playoff score is added to the championship score, multiplied by the "
 "weight. Weight 1 = an event like any other."
 
-#: templates/components/_position_points.html:29
+#: templates/components/_position_points.html:34
 msgid ""
-"Quanti punti di campionato vale ciascun piazzamento nelle gare a "
-"tabellone. I pari merito di una banda prendono lo stesso punteggio: i "
-"quattro quartifinalisti sono tutti quinti."
+"Quanti punti di campionato vale ciascun piazzamento nelle gare. I pari "
+"merito di una banda prendono lo stesso punteggio: i quattro "
+"quartifinalisti sono tutti quinti."
 msgstr ""
-"How many championship points each finishing place is worth in bracket "
-"competitions. Everyone tied in a band scores the same: the four quarter-"
+"How many championship points each finishing place in a competition is "
+"worth. Everyone tied in a band scores the same: the four quarter-"
 "finalists are all fifth."
 
-#: templates/components/_position_points.html:44
+#: templates/components/_position_points.html:50
+msgid "Aggiungi una banda"
+msgstr "Add a band"
+
+#: templates/components/_position_points.html:53
+msgid "Togli l'ultima banda"
+msgstr "Remove the last band"
+
+#: templates/components/_position_points.html:58
 msgid ""
 "Lasciando i valori proposti il campionato continua a seguire la tabella "
 "di default, invece di portarsene dietro una copia."

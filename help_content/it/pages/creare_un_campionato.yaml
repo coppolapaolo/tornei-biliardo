@@ -204,8 +204,8 @@ blocks:
 
   - type: text
     text: >-
-      Non si compilano sedici caselle: si indicano **sei soglie**, cioè le
-      bande di piazzamento che nel tabellone esistono davvero — 1°, 2°, 3°, 4°,
+      Non si compila una casella per ogni posto: si indicano le **bande** di
+      piazzamento che nel tabellone esistono davvero — 1°, 2°, 3°, 4°,
       5°-8° e 9°-16°. Chi condivide una banda prende lo stesso punteggio: i
       quattro quartifinalisti sono tutti quinti, e prendono tutti i punti del
       quinto posto.
@@ -219,6 +219,13 @@ blocks:
       - "**4°** — 12 punti"
       - "**5°-8°** — 8 punti"
       - "**9°-16°** — 4 punti"
+
+  - type: text
+    text: >-
+      Se le tue gare hanno più di sedici iscritti, tocca **«Aggiungi una
+      banda»**: compare la casella 17°-32°, poi 33°-64° e infine 65°-128°.
+      Nasce a zero, e i punti li scrivi tu. **«Togli l'ultima banda»** la
+      leva, e quei posti tornano a valere zero.
 
   - type: note
     tone: tip

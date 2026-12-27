@@ -3163,6 +3163,15 @@ class TestIlCampionatoAPiazzamenti:
         ]
         assert points_for_position(3, {1: 10, 2: 6}) == 0
 
+    def test_le_fasce_oltre_il_sedicesimo_si_aggiungono_e_nascono_a_zero(self):
+        """> il direttore può **aggiungere alla tabella le fasce successive** —
+        > 17°-32°, 33°-64°, 65°-128° — che nascono a zero"""
+        from models.classification.position_points import form_rows
+
+        aggiunte = [riga for riga in form_rows() if riga.addable]
+        assert [riga.label for riga in aggiunte] == ["17°-32°", "33°-64°", "65°-128°"]
+        assert {riga.points for riga in aggiunte} == {0}
+
     def test_a_piazzamenti_ogni_formato_e_il_tabellone_resta_tale(self):
         """> Le gare possono avere **formati diversi** […] Il sistema della gara
         > […] lo **propone il campionato** (vittorie, rack o punti; di norma
