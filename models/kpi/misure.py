@@ -22,6 +22,9 @@ GIORNI_PER_COMINCIARE = 7
 #: A quante settimane dall'iscrizione si guarda se una persona c'è ancora.
 SETTIMANE_DI_RITORNO = (4, 12)
 
+#: Entro quanti giorni dall'iscrizione si guarda se una tappa è raggiunta.
+GIORNI_PER_UNA_TAPPA = 30
+
 #: Due persone giocano «quasi solo fra loro» con almeno tante sfide insieme, e
 #: se queste sono almeno questa parte delle partite di **ciascuno** dei due.
 SFIDE_DI_UNA_COPPIA_CHIUSA = 10
@@ -90,6 +93,27 @@ def chi_torna(
                 continue
             tornato = any(inizio <= g <= fine for g in giorni[user_id])
             mese[n] = Quota(mese[n].quanti + tornato, mese[n].su + 1)
+    return dict(sorted(quote.items()))
+
+
+def chi_arriva_alla_tappa(
+    persone: Mapping[int, date], raggiunta: Mapping[int, date], al: date
+) -> Dict[date, Quota]:
+    """Per mese di iscrizione, chi raggiunge una tappa entro 30 giorni.
+
+    ``raggiunta`` è il giorno di ogni persona che c'è arrivata. Si guarda solo
+    chi ha avuto tutti i suoi 30 giorni. Vale anche una tappa raggiunta prima
+    dell'iscrizione, da non registrato (ADR-086): chi arriva la trova fatta.
+    """
+    limite = timedelta(days=GIORNI_PER_UNA_TAPPA)
+    quote: Dict[date, Quota] = {}
+    for user_id, iscritto in persone.items():
+        if iscritto + limite >= al:
+            continue
+        mese = iscritto.replace(day=1)
+        prima = quote.get(mese, Quota(0, 0))
+        arrivato = raggiunta.get(user_id, date.max) <= iscritto + limite
+        quote[mese] = Quota(prima.quanti + arrivato, prima.su + 1)
     return dict(sorted(quote.items()))
 
 

@@ -90,7 +90,7 @@ blocks:
 
   - type: shot
     shot: dashboard-giocatore
-    caption: "Your home right after you come in: at the top the panel with how you are doing, below «Your competitions» and the head-to-head matches, then «Live now» with the competitions in progress, the ones open for registration, the upcoming ones, those finished in the last month — with «You played» on yours —, the championships and competitions near you."
+    caption: "Your home right after you come in: at the top the panel with how you are doing, below it your next step, «Your competitions» and the head-to-head matches, then «Live now» with the competitions in progress, the ones open for registration, the upcoming ones, those finished in the last month — with «You played» on yours —, the championships and competitions near you."
 
   - type: heading
     id: come_stai_andando
@@ -100,19 +100,33 @@ blocks:
     text: >-
       As soon as you come in, just under the greeting there is a panel telling
       you how you are doing. Right after signing up it has nothing to say yet,
-      so in its place you find **«Your profile is ready»** with three steps to
-      tick off: *Account created*, *Play your first match*, *Try a drill*.
-      Above it, one line tells you where you start from: your **Elo** — the
-      rating you also find in your
-      [profile](/aiuto/account/profilo_e_statistiche) — is 1200 for everyone,
-      and starts moving with your first recorded match. Those three steps greet
-      you when you come in and then give way to the things to do: you find them
-      again next time you sign in, until you do your first activity.
+      so you find **«Your next step»** straight away.
+
+  - type: heading
+    id: prossimo_passo
+    title: "Your next step"
 
   - type: text
     text: >-
-      After your first activity that panel gives way to **«How you are
-      doing»**: two numbers (your Elo with its recent change, say, or your
+      One card, with **one thing** to try and the button to do it: register for
+      a competition, record a match, try a drill. It follows what you have
+      already started and the interests you chose when signing up, and it does
+      not suggest a competition if none near you is open for registration. When
+      a step is done it says so for a week, and moves on to the next.
+
+  - type: text
+    text: >-
+      The steps belong to five paths of three stages: **Play**, **Challenge**,
+      **Practise**, **Run competitions** and **Teach**. You see them all in your profile,
+      with the **Paths** button. If one is not for you tap **«Not
+      interested»**: it leaves your home, and you can bring it back from the
+      paths page whenever you like. No stage is required and none unlocks
+      anything: it is just a way to find out what there is.
+
+  - type: text
+    text: >-
+      After your first activity, **«How you are doing»** appears above «Your
+      next step»: two numbers (your Elo with its recent change, say, or your
       drill score), a small chart of the trend and a strip of your latest
       activities, each with its result or finishing position. The button at the
       bottom — called **«All your numbers»** or **«Streak and ranking»**

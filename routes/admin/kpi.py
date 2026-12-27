@@ -5,7 +5,11 @@ from __future__ import annotations
 from flask import Blueprint, render_template
 from flask_login import login_required
 
-from models.kpi.misure import GIORNI_PER_COMINCIARE, SETTIMANE_DI_RITORNO
+from models.kpi.misure import (
+    GIORNI_PER_COMINCIARE,
+    GIORNI_PER_UNA_TAPPA,
+    SETTIMANE_DI_RITORNO,
+)
 from models.kpi.pagina import pagina_kpi
 from models.kpi.zone import PERSONE_PER_SETTIMANA, SETTIMANE_BUONE
 from utils import admin_required
@@ -22,6 +26,7 @@ def index():
         "admin/kpi.html",
         kpi=pagina_kpi(),
         giorni_per_cominciare=GIORNI_PER_COMINCIARE,
+        giorni_per_una_tappa=GIORNI_PER_UNA_TAPPA,
         settimane_di_ritorno=SETTIMANE_DI_RITORNO,
         persone_per_settimana=PERSONE_PER_SETTIMANA,
         settimane_buone=SETTIMANE_BUONE,

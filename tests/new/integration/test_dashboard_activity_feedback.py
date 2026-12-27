@@ -91,17 +91,16 @@ def test_la_home_del_giocatore_attivo_disegna_il_blocco(logged_in_client):
     assert "url_for" not in blocco
 
 
-def test_la_home_del_giocatore_nuovo_disegna_il_setup_e_non_il_blocco(logged_in_client):
+def test_la_home_del_giocatore_nuovo_propone_un_passo_e_non_il_blocco(logged_in_client):
     client, _user = logged_in_client(role="player")
 
     response = client.get("/dashboard")
     html = response.get_data(as_text=True)
 
     assert response.status_code == 200
-    # Nessun numero inventato: al posto del blocco, i tre passi.
+    # Nessun numero inventato: al posto del blocco, il primo passo (ADR-107).
     assert "Come stai andando" not in html
-    assert "c7-setup" in html
-    assert "Il tuo Elo parte da 1200" in html
+    assert "data-prossimo-passo" in html
 
 
 def test_le_tessere_portano_il_dato_anche_nel_markup(logged_in_client):

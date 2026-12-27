@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 22:11 UTC
+> Last updated: 2026-12-27 22:13 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -71,6 +71,7 @@
 | `modulo_gara` | VARCHAR(10) | YES |  |  |  |
 | `onboarding_completed` | BOOLEAN | NO |  | False |  |
 | `onboarding_interests` | VARCHAR(100) | YES |  |  |  |
+| `percorsi_nascosti` | VARCHAR(100) | YES |  |  |  |
 | `signal_radius_km` | INTEGER | NO |  | 30 |  |
 | `signal_notified_at` | DATETIME | YES |  |  |  |
 | `last_active_at` | DATETIME | YES |  |  |  |

@@ -82,7 +82,7 @@ shots:
   - id: dashboard-giocatore
     route: /dashboard
     as: Marco Rossi
-    caption: "La home del giocatore appena entrato: in cima il riquadro «Come stai andando», poi «Le tue gare», «Sfide a due», «In diretta ora», «Aperte, puoi iscriverti», le concluse dell'ultimo mese, i campionati e le gare vicine a te."
+    caption: "La home del giocatore appena entrato: in cima il riquadro «Come stai andando», poi il prossimo passo, «Le tue gare», «Sfide a due», «In diretta ora», «Aperte, puoi iscriverti», le concluse dell'ultimo mese, i campionati e le gare vicine a te."
     viewports: [mobile, desktop]
 
   - id: organizza-una-gara

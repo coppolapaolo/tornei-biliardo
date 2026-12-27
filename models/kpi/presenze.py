@@ -33,8 +33,12 @@ class Presenza:
     sala_id: Optional[int]
 
 
-def presenze_in_gara(dal: Optional[datetime] = None) -> List[Presenza]:
+def presenze_in_gara(
+    dal: Optional[datetime] = None, user_id: Optional[int] = None
+) -> List[Presenza]:
     """Le partite di gara finite: niente X, prove o gare cancellate.
+
+    Di tutti, o di una persona sola con ``user_id``.
 
     In una partita a tre `Match` porta solo due dei giocatori: il terzo si
     legge da `TrioMatch`, e chi sta in entrambi conta una volta.
@@ -46,17 +50,21 @@ def presenze_in_gara(dal: Optional[datetime] = None) -> List[Presenza]:
         (TrioMatch.player2_id, True),
         (TrioMatch.player3_id, True),
     )
-    query = [_in_gara(giocatore, trio, dal) for giocatore, trio in colonne]
+    query = [_in_gara(giocatore, trio, dal, user_id) for giocatore, trio in colonne]
     return _presenze("gara", query)
 
 
-def presenze_in_sfida(vista: Vista, dal: Optional[datetime] = None) -> List[Presenza]:
-    """Le sfide individuali che ``vista`` comprende."""
+def presenze_in_sfida(
+    vista: Vista, dal: Optional[datetime] = None, user_id: Optional[int] = None
+) -> List[Presenza]:
+    """Le sfide individuali che ``vista`` comprende, di tutti o di una persona."""
     colonne = (IndividualMatch.player1_id, IndividualMatch.player2_id)
-    return _presenze("sfida", [_in_sfida(g, vista, dal) for g in colonne])
+    return _presenze("sfida", [_in_sfida(g, vista, dal, user_id) for g in colonne])
 
 
-def _in_gara(giocatore: Any, trio: bool, dal: Optional[datetime]) -> Any:
+def _in_gara(
+    giocatore: Any, trio: bool, dal: Optional[datetime], user_id: Optional[int]
+) -> Any:
     fine = func.coalesce(Match.ended_at, Match.created_at)
     query = (
         select(
@@ -78,10 +86,12 @@ def _in_gara(giocatore: Any, trio: bool, dal: Optional[datetime]) -> Any:
     )
     if trio:
         query = query.join(TrioMatch, TrioMatch.match_id == Match.id)
-    return query if dal is None else query.where(fine >= dal)
+    return _filtra(query, giocatore, user_id, fine, dal)
 
 
-def _in_sfida(giocatore: Any, vista: Vista, dal: Optional[datetime]) -> Any:
+def _in_sfida(
+    giocatore: Any, vista: Vista, dal: Optional[datetime], user_id: Optional[int]
+) -> Any:
     fine = func.coalesce(IndividualMatch.ended_at, IndividualMatch.scheduled_at)
     query = select(
         IndividualMatch.id,
@@ -90,6 +100,18 @@ def _in_sfida(giocatore: Any, vista: Vista, dal: Optional[datetime]) -> Any:
         IndividualMatch.billiard_hall_id,
         IndividualMatch.location,
     ).where(sfide_della_vista(vista, user_id=giocatore))
+    return _filtra(query, giocatore, user_id, fine, dal)
+
+
+def _filtra(
+    query: Any,
+    giocatore: Any,
+    user_id: Optional[int],
+    fine: Any,
+    dal: Optional[datetime],
+) -> Any:
+    if user_id is not None:
+        query = query.where(giocatore == user_id)
     return query if dal is None else query.where(fine >= dal)
 
 

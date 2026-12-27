@@ -91,7 +91,7 @@ blocks:
 
   - type: shot
     shot: dashboard-giocatore
-    caption: "La tua home appena entrato: in cima il riquadro con il tuo andamento, sotto «Le tue gare» e le sfide a due, poi «In diretta ora» con le gare in corso, le gare aperte alle iscrizioni, quelle in arrivo, le concluse dell'ultimo mese — con «Hai giocato» su quelle tue —, i campionati e le gare vicine a te."
+    caption: "La tua home appena entrato: in cima il riquadro con il tuo andamento, sotto il prossimo passo, «Le tue gare» e le sfide a due, poi «In diretta ora» con le gare in corso, le gare aperte alle iscrizioni, quelle in arrivo, le concluse dell'ultimo mese — con «Hai giocato» su quelle tue —, i campionati e le gare vicine a te."
 
   - type: heading
     id: come_stai_andando
@@ -100,18 +100,34 @@ blocks:
   - type: text
     text: >-
       Appena entri, subito sotto il saluto c'è un riquadro che ti racconta come
-      stai andando. Appena registrato non ha ancora niente da dire, quindi al
-      suo posto trovi **«Il tuo profilo è pronto»** con tre passi da spuntare:
-      *Account creato*, *Gioca la prima partita*, *Prova un esercizio*. Sopra, una
-      riga spiega da dove parti: il punteggio **Elo** — il rating che trovi
-      anche nel [profilo](/aiuto/account/profilo_e_statistiche) — vale 1200 per
-      tutti, e comincia a muoversi con la prima partita registrata. Anche quei
-      tre passi ti accolgono all'ingresso e poi lasciano il posto alle cose da
-      fare: li ritrovi al prossimo accesso, finché non fai la prima attività.
+      stai andando. Appena registrato non ha ancora niente da dire, quindi
+      trovi subito **«Il prossimo passo»**.
+
+  - type: heading
+    id: prossimo_passo
+    title: "Il prossimo passo"
 
   - type: text
     text: >-
-      Dopo la prima attività quel riquadro lascia il posto a **«Come stai
+      Una scheda sola, con **una cosa sola** da provare e il pulsante per
+      farla: iscriverti a una gara, registrare una sfida, provare un esercizio.
+      Segue quello che hai già cominciato e gli interessi che hai scelto
+      iscrivendoti, e non ti propone una gara se in zona non ce n'è una con le
+      iscrizioni aperte. Quando un passo è fatto te lo dice per una settimana, e
+      passa a quello dopo.
+
+  - type: text
+    text: >-
+      I passi stanno in cinque percorsi di tre tappe: **Gioca**, **Sfida**,
+      **Allenati**, **Organizza gare** e **Insegna**. Li vedi tutti nel tuo profilo,
+      con il pulsante **Percorsi**. Se uno non fa per te tocca **«Non mi
+      interessa»**: sparisce dalla home, e dalla pagina dei percorsi lo rimetti
+      quando vuoi. Nessuna tappa è obbligatoria e nessuna apre qualcosa: è solo
+      un modo per scoprire che cosa c'è.
+
+  - type: text
+    text: >-
+      Dopo la prima attività sopra «Il prossimo passo» arriva **«Come stai
       andando»**: due numeri (per esempio il tuo Elo con la variazione recente,
       oppure il punteggio degli esercizi), un piccolo grafico dell'andamento e la
       striscia delle ultime attività, ognuna con il risultato o il piazzamento.

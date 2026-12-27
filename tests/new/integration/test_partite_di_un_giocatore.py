@@ -503,20 +503,6 @@ def test_la_home_conta_ogni_partita_anche_a_tre(scenario):
     assert activities_since(io_.id, utc_now() + timedelta(days=1)) == 0
 
 
-def test_chi_ha_giocato_solo_a_tre_non_e_appena_iscritto(scenario):
-    from models.dashboard.activity_feedback import has_any_activity
-
-    _client, _io, (anna, bruno, _carla) = scenario
-    terzo = _utente("terzo")
-    db.session.commit()
-    assert not has_any_activity(terzo.id)
-
-    _trio_perso_dal_terzo(Gara.query.filter_by(name="Tappa").one(), anna, bruno, terzo)
-    db.session.commit()
-
-    assert has_any_activity(terzo.id)
-
-
 def test_le_ultime_partite_sono_le_prime_dello_storico_per_ora_di_fine(scenario):
     _client, io_, _altri = scenario
     tutte = sorted(partite_di(io_.id), key=lambda v: v.ended_at, reverse=True)

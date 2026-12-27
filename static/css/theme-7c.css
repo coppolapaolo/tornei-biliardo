@@ -2656,20 +2656,14 @@ button.c7-tpa-sheet__rack > span:first-child { flex: 1; }
   font-family: var(--c7-font-mono); font-size: calc(11 * var(--c7-tpx)); font-weight: 800;
 }
 
-/* --- Appena iscritto: setup, non feedback -------------------------------- */
+/* --- Percorsi di scoperta (ADR-107) --------------------------------------- */
 
-.c7-setup { background: var(--c7-card); border-radius: var(--c7-r-card-lg); padding: var(--c7-pad-card-lg); }
-.c7-setup__intro {
-  margin: 6px 0 0; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-soft);
-}
-.c7-setup__head { display: flex; align-items: center; gap: 14px; }
-.c7-setup__head h2 { margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
-.c7-setup__head p {
-  margin: 3px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted);
-}
-.c7-setup__steps { margin-top: 18px; }
-.c7-setup__mark { font-size: calc(14 * var(--c7-tpx)); width: 16px; text-align: center; color: var(--c7-chart-ink); }
-.c7-setup__mark--done { color: var(--c7-ok); }
+/* Una tacca per tappa: dicono quanto manca senza un numero. */
+.c7-tacche { display: inline-flex; gap: 6px; flex: none; }
+.c7-tacche__una { width: 26px; height: 6px; border-radius: 999px; background: var(--c7-line); }
+.c7-tacche__una.is-fatta { background: var(--c7-ok); }
+.c7-tappa__segno { width: 16px; text-align: center; font-size: calc(14 * var(--c7-tpx)); color: var(--c7-ink-muted); }
+.c7-tappa__segno--fatta { color: var(--c7-ok); }
 
 /* ============================================================
    Allenamento su un esercizio

@@ -1,0 +1,9 @@
+{# Una tacca per tappa. Chi non le vede sente «1 tappa su 3». #}
+{% macro tacche(avanzamento) %}
+<span class="c7-tacche" role="img"
+      aria-label="{{ _('%(fatte)s tappe su %(tutte)s', fatte=avanzamento.fatte, tutte=avanzamento.tappe|length) }}">
+  {% for tappa in avanzamento.tappe %}
+  <span class="c7-tacche__una{{ ' is-fatta' if avanzamento.fatta(tappa) }}"></span>
+  {% endfor %}
+</span>
+{% endmacro %}

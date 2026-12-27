@@ -51,6 +51,24 @@ def direzione_della_gara(gara: Any) -> List[Direttore]:
     return elenco
 
 
+def titolarita() -> Any:
+    """I titolari di ogni gara, come sottoquery `(user_id, gara_id)`.
+
+    È `direzione_della_gara(...).titolare` detta in SQL, per contare: il
+    direttore di una gara singola, i direttori del campionato per le altre.
+    """
+    singole = db.select(Gara.director_id.label("user_id"), Gara.id.label("gara_id"))
+    di_campionato = db.select(DirectorAssignment.user_id, Gara.id).join(
+        Gara, Gara.campionato_id == DirectorAssignment.entity_id
+    )
+    return db.union(
+        singole.where(Gara.campionato_id.is_(None), Gara.director_id.isnot(None)),
+        di_campionato.where(
+            DirectorAssignment.entity_type == EntityType.CAMPIONATO.value
+        ),
+    ).subquery()
+
+
 def puo_gestire_gara(user: Any, gara_id: Optional[int]) -> bool:
     """L'amministratore, il titolare, i co-direttori e i direttori del campionato.
 

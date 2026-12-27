@@ -10,7 +10,7 @@ Due regole che valgono per tutto il modulo:
 * **niente numeri inventati.** Se una fonte non ha dati non si mette un
   placeholder: la griglia si stringe e il posto lo prende la metrica
   successiva disponibile. Un giocatore appena iscritto non riceve il blocco
-  (`for_player` torna ``None``) ma la card di setup di `setup_card`.
+  (`for_player` torna ``None``): sotto trova la scheda dei percorsi (ADR-107).
 * **la finestra e' «le ultime 10 attivita'»**, non «gli ultimi 30 giorni». Un
   giocatore che gioca due volte l'anno deve vedere le sue due partite, non un
   riquadro vuoto.
@@ -869,46 +869,6 @@ def _director_last_event(user_id: int) -> Optional[datetime]:
     return max(momenti) if momenti else None
 
 
-def has_any_activity(user_id: int, user: Any = None) -> bool:
-    """Se questo utente ha qualcosa da raccontare, senza calcolare il blocco.
-
-    E' la stessa condizione da cui `for_player` esce restituendo ``None``, ma
-    fatta di `EXISTS`: serve a decidere se disegnare la card di setup **senza**
-    costruire prima il blocco intero per poi buttarlo via.
-
-    Niente filtro temporale, e nessun `>=` su `ended_at`: una partita conclusa
-    con la data di fine mancante e' comunque una partita giocata, e chi l'ha
-    giocata non e' «appena iscritto».
-    """
-    from models.challenge.models import ChallengeAttempt
-    from models.classification.models import GaraClassification
-    from models.competition.models import Gara
-
-    if esiti_di(user_id).giocate:
-        return True
-
-    checks = (
-        db.session.query(GaraClassification.id).filter(
-            GaraClassification.user_id == user_id
-        ),
-        db.session.query(ChallengeAttempt.id).filter(
-            ChallengeAttempt.user_id == user_id,
-            ChallengeAttempt.completed.is_(True),
-        ),
-    )
-    if any(q.first() is not None for q in checks):
-        return True
-
-    # Un direttore con gare organizzate ha il suo blocco anche senza aver
-    # giocato: per lui la card di setup sarebbe fuori posto.
-    if user is not None and getattr(user, "is_director", False):
-        return (
-            db.session.query(Gara.id).filter(Gara.director_id == user_id).first()
-            is not None
-        )
-    return False
-
-
 def activities_since(user_id: int, since: datetime) -> int:
     """Quante attivita' ha svolto un giocatore da una certa data.
 
@@ -1116,64 +1076,6 @@ class ActivityFeedbackService:
         block["toggle_label"] = _toggle_label(profile, rows)
         block["profile"] = profile
         return block
-
-    @staticmethod
-    def setup_card(user_id: int, user: Any = None) -> Dict[str, Any]:
-        """La card del giocatore appena iscritto: tre passi, nessun numero finto."""
-        from models.challenge.models import ChallengeAttempt
-        from models.user.models import User
-
-        if user is None:
-            user = db.session.get(User, user_id)
-
-        # `User` non ha una sala preferita: la citta' dichiarata
-        # nell'onboarding e' l'unico ancoraggio geografico che il profilo ha.
-        home_city = getattr(user, "home_city", None) if user else None
-
-        played = bool(esiti_di(user_id).giocate)
-        drilled = (
-            db.session.query(ChallengeAttempt.id)
-            .filter(
-                ChallengeAttempt.user_id == user_id,
-                ChallengeAttempt.completed.is_(True),
-            )
-            .first()
-            is not None
-        )
-
-        steps = [
-            {
-                "done": True,
-                "title": _("Account creato"),
-                "subtitle": (
-                    _("La tua città: %(city)s", city=home_city)
-                    if home_city
-                    else _("Il tuo profilo è attivo")
-                ),
-            },
-            {
-                "done": played,
-                "title": _("Gioca la prima partita"),
-                "subtitle": _("Da qui parte il tuo Elo"),
-            },
-            {
-                "done": drilled,
-                "title": _("Prova un esercizio"),
-                "subtitle": _("Sblocca il punteggio di precisione"),
-            },
-        ]
-        done = sum(1 for s in steps if s["done"])
-        return {
-            "title": _("Il tuo profilo è pronto"),
-            "subtitle": _("Fai la prima attività e qui comparirà il tuo andamento."),
-            "intro": _(
-                "Il tuo Elo parte da 1200: si muove alla prima partita registrata."
-            ),
-            "steps": steps,
-            "done": done,
-            "total": len(steps),
-            "ring_pct": round(done / len(steps) * 100),
-        }
 
 
 def _build_player(
@@ -1730,4 +1632,4 @@ def _fill_outcome(filled: int, capacity: Optional[int], is_open: bool = False) -
     return "draw"
 
 
-__all__ = ["ActivityFeedbackService", "Activity", "has_any_activity"]
+__all__ = ["ActivityFeedbackService", "Activity"]

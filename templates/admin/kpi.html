@@ -158,6 +158,33 @@
   </div>
   {% endcall %}
 
+  {% call domanda(_("Quali passi si fanno?"), _("quale tappa dei percorsi cambiare")) %}
+  <p class="c7-rows__sub mb-0">{{ _("Nuovi iscritti arrivati a ogni tappa entro %(n)s giorni, per mese di iscrizione.", n=giorni_per_una_tappa) }}</p>
+  {% set mesi = kpi.tappe[0].per_mese|list %}
+  {% if mesi %}
+  <div class="c7-table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Tappa") }}</th>
+          {% for mese in mesi %}<th>{{ mese|dateformat('MMM yyyy') }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for riga in kpi.tappe %}
+        <tr>
+          <td>{{ riga.tappa.titolo }}<div class="c7-rows__sub">{{ riga.percorso.nome }}</div></td>
+          {% for mese in mesi %}<td>{{ quota(riga.per_mese[mese]) }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted mb-0">{{ _("Nessun nuovo iscritto ha ancora avuto %(n)s giorni.", n=giorni_per_una_tappa) }}</p>
+  {% endif %}
+  {% endcall %}
+
   {% call domanda(_("Si regge da sola?"), _("che cosa affidare alla community")) %}
   <div>
     <div class="c7-num-xl">{{ kpi.interventi.per_settimana|sum }}</div>
