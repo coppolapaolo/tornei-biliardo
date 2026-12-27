@@ -251,7 +251,7 @@ class AdvancedRoundManager:
         (``NotFoundError``), come per un id inesistente.
 
         ``autore_id``: chi azzera. Se la partita aveva un punteggio, resta
-        scritto nella traccia insieme al suo nome (ADR-102).
+        scritto nella traccia insieme al suo nome (ADR-103).
 
         Business Rules:
         - Validates round locking: blocked if subsequent rounds exist

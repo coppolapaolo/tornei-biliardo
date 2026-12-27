@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_campo_sala.html" import elenco_sale %}
 {% from "components/_form_macros.html" import choice, stepper, toggle, form_macros_scripts %}
 {% from "components/_nome_giocatore.html" import badge_non_registrato %}
 
@@ -156,11 +157,7 @@
                placeholder="{{ _('es. Sala Regina, Udine') }}"
                list="venue-suggestions" autocomplete="off"
                value="{{ defaults.location }}">
-        <datalist id="venue-suggestions">
-          {% for venue in verified_venues or [] %}
-          <option value="{{ venue.name }}">{{ venue.name }} - {{ venue.city or _('Città non specificata') }}</option>
-          {% endfor %}
-        </datalist>
+        {{ elenco_sale(sale) }}
       </div>
 
       <div id="panel-opening" class="c7-recap__panel d-none" data-panel="opening">

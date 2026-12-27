@@ -122,7 +122,7 @@ ETICHETTE: Dict[str, object] = {
     # La proposta di inviti dopo una correzione della classifica.
     "inviti_ritirati": _l("Inviti ritirati"),
     "inviti_nuovi": _l("Inviti nuovi"),
-    # Gli atti che portano via dei risultati (ADR-102).
+    # Gli atti che portano via dei risultati (ADR-103).
     "turno_annullato": _l("Turno"),
     "spareggio": _l("Punteggi dello spareggio"),
 }

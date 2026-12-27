@@ -25,7 +25,7 @@ from models import (
     db,
     Campionato,
 )
-from models.location.models import BilliardHall
+from models.location.sale import sale_attive
 from models.matchmaking.configuration import (
     ETICHETTE_STRATEGIA,
     MatchmakingStrategy,
@@ -46,6 +46,7 @@ from utils import (
 from models.campionato.services import TournamentService
 from models.competition.prova_della_x import ProvaDellaXService
 from .campionato_form_parser import CampionatoFormParser
+from .competition.sala import contesto_sala
 
 # Initialize the TournamentService
 campionato_service = TournamentService()
@@ -221,9 +222,7 @@ def wizard_step2():
     }
 
     # Get venues for dropdown
-    venues = (
-        BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
-    )
+    venues = sale_attive()
 
     # Le formule dei dispari compatibili col sistema delle serate, coi nomi
     # che la gara mostrera' poi (unica fonte: utils.jinja). A piazzamenti è
@@ -548,15 +547,6 @@ def campionato_detail(campionato_id):
             campionato_id
         )
 
-    # Get verified venues for location suggestions
-    from models.location.models import BilliardHall
-
-    verified_venues = (
-        BilliardHall.query.filter_by(is_active=True, verified=True)
-        .order_by(BilliardHall.name)
-        .all()
-    )
-
     # Playoff feasibility check (for terminate button warning)
     playoff_feasibility = None
     if campionato.has_playoff_configurations() and not campionato.terminated_at:
@@ -627,7 +617,7 @@ def campionato_detail(campionato_id):
         general_classification=general_classification,
         last_completed_gara_number=last_completed_gara_number,
         zone_playoff=zone,
-        verified_venues=verified_venues,
+        **contesto_sala(campionato.default_venue),
         default_distance=DEFAULT_DISTANCE,
         discipline_choices=Discipline.get_choices(),
         default_discipline=Discipline.NINE_BALL.value,

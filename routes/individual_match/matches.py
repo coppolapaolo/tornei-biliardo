@@ -692,7 +692,7 @@ def edit_match(match_id):
     from flask import render_template
     from models.exceptions import DomainError, http_status_for_exception
     from models.individual_match.quick_match_service import QuickMatchService
-    from models.location.models import BilliardHall
+    from models.location.sale import elenco_per_i_moduli
 
     match = db.get_or_404(IndividualMatch, match_id)
 
@@ -712,11 +712,7 @@ def edit_match(match_id):
             "individual_match/edit_match.html",
             match=match,
             settings=QuickMatchService.settings_of(match),
-            verified_venues=(
-                BilliardHall.query.filter_by(is_active=True, verified=True)
-                .order_by(BilliardHall.name)
-                .all()
-            ),
+            sale=elenco_per_i_moduli(),
         )
 
     data = request.get_json() if request.is_json else request.form

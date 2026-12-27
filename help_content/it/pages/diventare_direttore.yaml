@@ -89,8 +89,10 @@ blocks:
         shot: sala-dettaglio
       - title: "Chiedi di gestirla"
         text: >-
-          Il pulsante è nella scheda della sala. Se la sala non è ancora
-          registrata, chiedi a un amministratore di crearla.
+          Il pulsante è nella scheda della sala. Se la sala non c'è ancora, si
+          aggiunge da sola la prima volta che qualcuno ci organizza una gara.
+          Finché non ha un gestore, la sua scheda la corregge chi l'ha
+          aggiunta.
       - title: "Segui lo stato della richiesta"
         text: >-
           Dal profilo, alla voce «Le mie richieste gestore», vedi se è in

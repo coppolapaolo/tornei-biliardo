@@ -1,4 +1,4 @@
-# [102] La traccia di un risultato vale anche senza la sua partita
+# [103] La traccia di un risultato vale anche senza la sua partita
 
 **Data**: 2026-12-27
 **Stato**: Accepted

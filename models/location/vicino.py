@@ -82,7 +82,7 @@ def giocatori_da_mostrare(numero: int) -> Optional[int]:
 
 @dataclass
 class Luogo:
-    """Una sala attiva con le coordinate da usare sulla mappa."""
+    """Una sala con le coordinate da usare sulla mappa."""
 
     id: int
     nome: str
@@ -96,14 +96,16 @@ class Luogo:
         return self.latitude is not None and self.longitude is not None
 
 
-def luoghi_delle_sale(solo_attive: bool = True) -> Dict[int, Luogo]:
+def luoghi_delle_sale(solo_vicine: bool = True) -> Dict[int, Luogo]:
     """Le sale con la loro posizione: quella della sala o il centro della città.
 
     Due query: le sale, e le città dell'elenco per i nomi delle sale senza
-    coordinate (con omonimi vince il comune più popoloso).
+    coordinate (con omonimi vince il comune più popoloso). Con ``solo_vicine``
+    solo quelle da mostrare fra le sale vicine (`sale.fra_le_vicine`).
     """
     from models.location.citta import Citta
     from models.location.models import BilliardHall
+    from models.location.sale import fra_le_vicine
 
     q = db.session.query(
         BilliardHall.id,
@@ -113,8 +115,8 @@ def luoghi_delle_sale(solo_attive: bool = True) -> Dict[int, Luogo]:
         BilliardHall.latitude,
         BilliardHall.longitude,
     )
-    if solo_attive:
-        q = q.filter(BilliardHall.is_active.is_(True))
+    if solo_vicine:
+        q = q.filter(fra_le_vicine())
     righe = q.all()
 
     senza = {
@@ -205,7 +207,7 @@ def _gare_attive(stati: Iterable[str], dal: date):
 
 def gare_in_programma_per_citta() -> Dict[str, int]:
     """Per chiave di città, quante gare in programma ci sono (due query)."""
-    luoghi = luoghi_delle_sale(solo_attive=False)
+    luoghi = luoghi_delle_sale(solo_vicine=False)
     conti: Dict[str, int] = {}
     for _gara, sala_id in _gare_attive(_stati_in_programma(), oggi()):
         luogo = luoghi.get(sala_id)
@@ -484,7 +486,7 @@ class VicinoATeService:
         raggio = zona.raggio_km
         vista = VistaZona(zona=zona)
 
-        # Sale: tutte le attive (sono poche), con la distanza dal centro.
+        # Sale: tutte quelle da mostrare (sono poche), con la distanza.
         luoghi = luoghi_delle_sale()
         per_sala = giocatori_per_sala()
         dentro: List[SalaVicina] = []
@@ -503,13 +505,14 @@ class VicinoATeService:
         vista.giocatori = _giocatori_nel_raggio(centro, raggio)
 
         # Gare: le sole in programma o in corso. Le sale delle gare possono
-        # essere spente: per localizzarle servono anche quelle.
+        # non esserci ancora fra le vicine, o essere spente: per localizzarle
+        # servono tutte.
         tutte = dict(luoghi)
         stati = _stati_in_programma() + _stati_in_corso()
         dal = oggi() - timedelta(days=GIORNI_DIRETTA)
         candidate = _gare_attive(stati, dal)
         if any(sala_id not in tutte for _g, sala_id in candidate):
-            tutte = luoghi_delle_sale(solo_attive=False)
+            tutte = luoghi_delle_sale(solo_vicine=False)
         lontane: List[GaraVicina] = []
         for gara, sala_id in candidate:
             luogo = tutte.get(sala_id)
@@ -557,7 +560,7 @@ class VicinoATeService:
     @staticmethod
     def gare_in_corso(limite: int = MASSIMO_IN_CORSO) -> List[GaraVicina]:
         """Le gare in corso adesso, ovunque: per chi non ha ancora una zona."""
-        luoghi = luoghi_delle_sale(solo_attive=False)
+        luoghi = luoghi_delle_sale(solo_vicine=False)
         dal = oggi() - timedelta(days=GIORNI_DIRETTA)
         elenco: List[GaraVicina] = []
         for gara, sala_id in _gare_attive(_stati_in_corso(), dal):
@@ -599,7 +602,7 @@ def punti_della_mappa(vista: VistaZona) -> List[dict]:
     if vista.sala_lontana is not None:
         sale.append(vista.sala_lontana)
     gia = {s.luogo.id for s in sale}
-    # La sala di una gara che non è fra quelle attive si mostra lo stesso.
+    # La sala di una gara che non è fra le vicine si mostra lo stesso.
     for g in [vista.prossima, vista.diretta.vicina if vista.diretta else None]:
         if g is not None and g.luogo.id not in gia:
             sale.append(SalaVicina(g.luogo, g.distanza_km, 0))

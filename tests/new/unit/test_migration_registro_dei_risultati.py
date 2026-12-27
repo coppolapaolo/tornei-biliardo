@@ -1,4 +1,4 @@
-"""La migration che ricostruisce `match_correction` tiene tutte le righe (ADR-102)."""
+"""La migration che ricostruisce `match_correction` tiene tutte le righe (ADR-103)."""
 
 import sqlite3
 

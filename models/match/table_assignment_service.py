@@ -33,7 +33,6 @@ from sqlalchemy import func
 
 from models.base import db, transactional
 from models.match.models import Match
-from models.location.models import BilliardHall
 from models.status_enum import MatchStatus
 from models.matchmaking.configuration import MatchmakingStrategy
 
@@ -42,39 +41,6 @@ logger = logging.getLogger(__name__)
 
 class TableAssignmentService:
     """Service for managing table assignments to matches."""
-
-    @staticmethod
-    def get_available_tables_count(location: str) -> Optional[int]:
-        """Get number of available tables for a venue.
-
-        Args:
-            location: Name of the billiard hall
-
-        Returns:
-            Number of tables if venue found, None otherwise
-        """
-        venue = BilliardHall.query.filter_by(name=location).first()
-        if not venue:
-            return None
-        return venue.number_of_tables
-
-    @staticmethod
-    def get_table_names(location: str) -> List[str]:
-        """Get list of table names for a venue.
-
-        DEPRECATED: Use get_table_names_for_gara() instead, which respects
-        gara-specific table configuration.
-
-        Args:
-            location: Name of the billiard hall
-
-        Returns:
-            List of table names (custom or default ["1", "2", ...])
-        """
-        venue = BilliardHall.query.filter_by(name=location).first()
-        if not venue:
-            return []
-        return venue.get_table_names()
 
     @staticmethod
     def get_table_names_for_gara(gara_id: int) -> List[str]:

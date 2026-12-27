@@ -146,7 +146,7 @@ _GARA_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
     # colonna utente (`added_by_id`) è configurazione del direttore ed è esclusa
     # dallo spostamento (vedi `_SKIPPED_TABLES`).
     "gara_challenge": _by_gara("gara_id"),
-    # La traccia dei risultati cambiati (ADR-102): i giocatori seguono la
+    # La traccia dei risultati cambiati (ADR-103): i giocatori seguono la
     # partita, chi ha corretto resta (`_SKIPPED_COLUMNS`).
     "match_correction": _by_gara("gara_id"),
 }

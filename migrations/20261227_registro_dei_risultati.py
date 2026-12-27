@@ -1,4 +1,4 @@
-"""La traccia di un risultato cambiato vale anche senza la sua partita (ADR-102).
+"""La traccia di un risultato cambiato vale anche senza la sua partita (ADR-103).
 
 `match_correction` teneva solo le correzioni, e apparteneva alla partita: con
 `match_id` obbligatorio, annullare l'avvio di un turno con una partita

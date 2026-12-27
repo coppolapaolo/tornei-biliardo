@@ -1,4 +1,4 @@
-"""Il registro dei risultati (SPECIFICHE.md, «Correggere un risultato»; ADR-102).
+"""Il registro dei risultati (SPECIFICHE.md, «Correggere un risultato»; ADR-103).
 
 Chi corregge o azzera una partita, annulla l'avvio di un turno o lo spareggio
 lascia scritto chi, quando e che cosa. La traccia resta anche quando la

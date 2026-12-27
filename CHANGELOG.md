@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
+  l'app non conosce ne scrive il nome e la città, e la gara compare subito a
+  chi gioca lì vicino. Prima la sala restava spenta e senza città finché
+  l'amministratore non la verificava, e la gara non la trovava nessuno. Fra le
+  sale vicine la sala compare quando ci si è giocato, e la sua scheda la
+  corregge chi l'ha aggiunta. Due sale con lo stesso nome in città diverse ora
+  sono due sale (ADR-102).
 - **Un risultato sbagliato si corregge in ogni turno.** A gara in corso il
   direttore tocca la matita anche sulle partite dei turni passati. Gli
   abbinamenti già fatti restano, le classifiche si ricalcolano da quel turno
@@ -29,7 +36,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 - **Il registro dei risultati.** Ogni gara avviata ha una pagina, visibile a
   tutti, con ogni partita corretta o azzerata e ogni avvio di turno o
   spareggio annullato: chi, quando, il punteggio di prima e quello di dopo.
-  Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-102).
+  Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-103).
 - **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
   un risultato si apre la storia delle correzioni di quella partita. Nei turni
   conclusi era solo testo.
@@ -113,6 +120,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in
   triangoli non si potevano dare. Ora riga e foglio si aggiornano a ogni
   salvataggio.
+- **Il direttore non cancella più il triangolo appena segnato da un giocatore.**
+  Se un giocatore segnava dal telefono e il direttore toccava la stessa partita
+  prima che la sua pagina si aggiornasse, vinceva il punteggio vecchio. Ora il
+  tocco viene rifiutato, e la card mostra subito il punteggio vero.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.

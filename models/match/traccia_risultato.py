@@ -1,4 +1,4 @@
-"""La traccia di un risultato cambiato: correzione o azzeramento (ADR-101, ADR-102).
+"""La traccia di un risultato cambiato: correzione o azzeramento (ADR-101, ADR-103).
 
 Chi cambia un risultato chiuso scrive una riga `MatchCorrection` **prima** di
 toccare la partita, da un posto solo: `lascia_traccia` fotografa turno,

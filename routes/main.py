@@ -821,7 +821,7 @@ def regolamento_gara(gara_id):
 
 @main_bp.route("/gara/<int:gara_id>/registro")
 def registro_gara(gara_id):
-    """Il registro dei risultati (ADR-102): pubblico, chi, quando e che cosa."""
+    """Il registro dei risultati (ADR-103): pubblico, chi, quando e che cosa."""
     from models.storia.registro import registro_della_gara
 
     gara = db.get_or_404(Gara, gara_id)

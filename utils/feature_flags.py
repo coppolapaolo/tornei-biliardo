@@ -282,7 +282,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.competition.invia_avviso_modifiche": {"director"},
     # Il Regolamento di gara (ADR-075): pubblico, come la pagina della gara.
     "main.regolamento_gara": {"anonimo", "player", "director"},
-    # Il registro dei risultati (ADR-102): chi ha cambiato cosa, per tutti.
+    # Il registro dei risultati (ADR-103): chi ha cambiato cosa, per tutti.
     "main.registro_gara": {"anonimo", "player", "director"},
     "main.regolamento_campionato": {"anonimo", "player", "director"},
     "admin.competition.riconferma_per_conto": {"director"},

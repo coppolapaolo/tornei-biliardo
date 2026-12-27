@@ -51,7 +51,9 @@ blocks:
       - name: "Luogo / Sala"
         text: >-
           Scegliendo una sala registrata la gara eredita i suoi tavoli e potrai
-          assegnarli durante la serata. Puoi anche scrivere un luogo a mano.
+          assegnarli durante la serata. Puoi anche scrivere una sala nuova: sotto
+          al nome indichi la **città**, che parte dalla tua zona, e la gara
+          compare a chi gioca lì vicino.
       - name: "Tavoli disponibili"
         text: >-
           Quali tavoli della sala userete davvero stasera. Se la sala ne ha

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_campo_sala.html" import citta_della_sala, elenco_sale, foglio_citta %}
 {# Modifica di una gara avviata (ADR-075) — Design System 7c.
    Mostra solo ciò che si può ancora cambiare: la logistica, le regole di gioco
    (che valgono dal turno successivo), lo spareggio finché non è cominciato, il
@@ -71,13 +72,10 @@
     </div>
     <div class="mb-3">
       <label for="location" class="form-label">{{ _('Sala') }}</label>
-      <input type="text" class="form-control" id="location" name="location" value="{{ gara.location or '' }}"
+      <input type="text" class="form-control" id="location" name="location" data-campo-sala value="{{ gara.location or '' }}"
              list="venue-suggestions" autocomplete="off">
-      <datalist id="venue-suggestions">
-        {% for venue in verified_venues or [] %}
-        <option value="{{ venue.name }}">{{ venue.name }} - {{ venue.city or _('Città non specificata') }}</option>
-        {% endfor %}
-      </datalist>
+      {{ elenco_sale(sale) }}
+      {{ citta_della_sala(citta_sala, zona_proposta, nome_sala=gara.location) }}
     </div>
     <div class="mb-3" style="max-width:220px">
       <label for="entry_fee" class="form-label">{{ _("Quota d'iscrizione") }}</label>
@@ -314,6 +312,7 @@
 {% include "components/_avviso_in_attesa.html" %}
 {% include "components/_storia_modifiche.html" %}
 </div>
+{{ foglio_citta() }}
 {% endblock %}
 
 {% block scripts %}

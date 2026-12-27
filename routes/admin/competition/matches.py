@@ -16,6 +16,7 @@ from utils.card_partita import (
     annuncia_punteggio,
     rifiuto_del_dominio,
     rifiuto_punteggio_card,
+    rifiuto_punteggio_superato,
 )
 from utils.route_helpers import safe_json_error
 
@@ -212,6 +213,9 @@ def trio_punteggio(trio_id):
     )
     if rifiuto is not None:
         return rifiuto
+    superato = rifiuto_punteggio_superato(trio.player_racks_list)
+    if superato is not None:
+        return superato
 
     try:
         TrioScoringService.set_racks_won(trio_id, punti, current_user.id)

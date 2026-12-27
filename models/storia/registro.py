@@ -1,4 +1,4 @@
-"""Il registro della gara: ogni risultato cambiato, in un posto solo (ADR-102).
+"""Il registro della gara: ogni risultato cambiato, in un posto solo (ADR-103).
 
 Due fonti, lette insieme e mai copiate:
 

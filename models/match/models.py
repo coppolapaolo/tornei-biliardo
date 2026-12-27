@@ -1486,7 +1486,7 @@ class MatchCorrection(TimestampMixin, db.Model):
     facoltativa. La mostrano la pagina della partita e il registro della gara
     (`models/storia/registro.py`), a chiunque.
 
-    **Vale da sola** (ADR-102): porta gara, turno e giocatori, perché
+    **Vale da sola** (ADR-103): porta gara, turno e giocatori, perché
     annullare l'avvio di un turno cancella le partite e la traccia deve
     restare (`ondelete="SET NULL"`). La scrive `traccia_risultato`.
     """

@@ -33,7 +33,7 @@ blocks:
     title: "Il modulo semplice chiede solo cinque cose"
     items:
       - "**Quando**: giorno e ora."
-      - "**Dove**: la sala. Scegline una registrata o scrivine una nuova."
+      - "**Dove**: la sala. Scegline una registrata, oppure scrivine una nuova con la sua città: si usa subito, e la gara compare a chi gioca lì vicino."
       - "**Disciplina**: palla 9, palla 8 o palla 10."
       - "**Formato**: **Girone all'italiana** (tutti contro tutti, da 3 a 8 giocatori) oppure **Eliminazione diretta** (chi perde esce, da 4 a 32 giocatori)."
       - "**Distanza**: a quanti triangoli si vince. Si parte da 5."

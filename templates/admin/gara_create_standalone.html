@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_campo_sala.html" import citta_della_sala, elenco_sale, foglio_citta %}
 
 {# Il titolo segue il modulo: «Nuova gara» nel semplice, come nella tavola;
    il completo tiene quello di sempre. Cambiando modulo lo aggiorna
@@ -211,20 +212,13 @@
                                 <label for="location" class="form-label">{{ _("Luogo") }}</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
-                                    <input type="text" class="form-control" id="location" name="location"
+                                    <input type="text" class="form-control" id="location" name="location" data-campo-sala
                                         placeholder="{{ _('es. Circolo Biliardo Milano') }}" list="venue-suggestions"
                                         autocomplete="off">
                                 </div>
-                                <datalist id="venue-suggestions">
-                                    {% if verified_venues %}
-                                    {% for venue in verified_venues %}
-                                    <option value="{{ venue.name }}" data-tables="{{ venue.number_of_tables or 0 }}">
-                                        {{ venue.name }} - {{ venue.city or _('Città non specificata') }}
-                                    </option>
-                                    {% endfor %}
-                                    {% endif %}
-                                </datalist>
+                                {{ elenco_sale(sale) }}
                                 <small class="text-muted">{{ _("Seleziona una sala esistente o scrivine una nuova.") }}</small>
+                                {{ citta_della_sala(citta_sala, zona_proposta) }}
                             </div>
 
                             <div class="mb-3">
@@ -566,6 +560,7 @@
         </div>
     </div>
 </div>
+{{ foglio_citta() }}
 {% endblock %}
 
 {% block scripts %}
@@ -855,7 +850,7 @@
         maxParticipantsInput.addEventListener('input', validateAntiRematchConstraint);
         roundsInput.addEventListener('input', validateAntiRematchConstraint);
 
-        // Venue logic - prefill tables from verified venues
+        // Venue logic - prefill tables from existing venues
         const locationInput = document.getElementById('location');
         const tablesInput = document.getElementById('available_tables');
         const venueOptions = document.querySelectorAll('#venue-suggestions option');
@@ -871,7 +866,7 @@
             );
 
             if (matchingOption) {
-                // Existing verified venue - prefill with venue's table count
+                // Existing venue - prefill with venue's table count
                 const tablesCount = matchingOption.getAttribute('data-tables');
                 if (tablesCount && tablesCount !== '0' && !tablesInput.value) {
                     tablesInput.value = tablesCount;

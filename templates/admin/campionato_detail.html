@@ -612,6 +612,7 @@
         {% if gare %}
         const lastProva = {{ {
             'location': gare[-1].location or '',
+            'citta': gare[-1].venue.city if gare[-1].venue else '',
             'min_participants': gare[-1].min_participants,
             'max_participants': gare[-1].max_participants or '',
             'entry_fee': gare[-1].entry_fee,
@@ -631,7 +632,10 @@
     // 2026-09-13, decide solo se copiare gli iscritti.
     function copyFromPrevious() {
         if (lastProva) {
-            document.getElementById('create_location').value = lastProva.location;
+            const sala = document.getElementById('create_location');
+            sala.value = lastProva.location;
+            sala.dispatchEvent(new Event('input', { bubbles: true }));
+            document.dispatchEvent(new CustomEvent('campocitta:imposta', { detail: { nome: lastProva.citta } }));
             document.getElementById('create_min_participants').value = lastProva.min_participants;
             document.getElementById('create_max_participants').value = lastProva.max_participants;
             document.getElementById('create_entry_fee').value = lastProva.entry_fee;
@@ -668,8 +672,12 @@
     // Event listeners
     const newProvaModal = document.getElementById('newProvaModal');
     if (newProvaModal) {
-        // I parametri della gara precedente si propongono a ogni apertura.
-        newProvaModal.addEventListener('shown.bs.modal', copyFromPrevious);
+        // I parametri della gara precedente si propongono a ogni apertura, ma
+        // non tornando dalla scelta della città: il modulo è già in corso.
+        newProvaModal.addEventListener('shown.bs.modal', function (e) {
+            if (e.relatedTarget && e.relatedTarget.matches('[data-dove-giochi]')) return;
+            copyFromPrevious();
+        });
     }
 
     if (createDistanceInput && createExactNumberCheck && createGameModeText) {

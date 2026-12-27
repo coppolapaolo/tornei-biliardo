@@ -2,7 +2,6 @@
 """CRUD operations for Gara (competition) management."""
 
 import logging
-from typing import Optional
 from flask import (
     render_template,
     request,
@@ -40,31 +39,13 @@ from models.competition.modulo_gara import (
     ricorda_modulo,
 )
 from models.matchmaking.configuration import get_available_strategies
-from models.location.models import BilliardHall
-from models.location.services import LocationService
 from models.exceptions import http_status_for_exception
 from utils.route_helpers import ajax_error, ajax_success, is_ajax_request
 
 from . import competition_bp
+from .sala import contesto_sala, sala_dal_modulo, sala_se_cambiata
 
 logger = logging.getLogger(__name__)
-
-
-def _handle_venue_creation(
-    location: str, tables_input: Optional[str] = None
-) -> tuple[str, Optional[int]]:
-    """Handle venue creation/validation for competitions.
-
-    Delegates to LocationService.find_or_create_venue and flashes any user message.
-    """
-    loc, hall_id, msg = LocationService.find_or_create_venue(
-        location=location,
-        tables_input=tables_input,
-        added_by_id=current_user.id,
-    )
-    if msg:
-        flash(msg, "info" if hall_id else "warning")
-    return (loc, hall_id)
 
 
 @competition_bp.route("/create_standalone", methods=["GET", "POST"])
@@ -145,19 +126,11 @@ def create_gara_standalone():
             # un rifiuto dopo lascerebbe una sala creata per niente.
             verifica_puo_creare(current_user, e_prova, data.get("max_participants"))
 
-            # Venue handling
-            location_input = request.form.get("location", "").strip()
-            tables_input = request.form.get("available_tables", "").strip()
-            location, billiard_hall_id = _handle_venue_creation(
-                location_input, tables_input
-            )
-
             gara = crea_gara_singola(
                 current_user.id,
                 e_prova=e_prova,
                 name=name,
-                billiard_hall_id=billiard_hall_id,
-                location=location,
+                **sala_dal_modulo(di_prova=e_prova),
                 **data,
             )
             if voci_listino:
@@ -194,13 +167,6 @@ def create_gara_standalone():
             return redirect(url_for("admin.competition.create_gara_standalone"))
 
     # GET request - show form
-    # Get verified venues for location suggestions
-    verified_venues = (
-        BilliardHall.query.filter_by(is_active=True, verified=True)
-        .order_by(BilliardHall.name)
-        .all()
-    )
-
     # Ottieni le strategie disponibili
     available_strategies = get_available_strategies()
 
@@ -209,7 +175,7 @@ def create_gara_standalone():
     return render_template(
         "admin/gara_create_standalone.html",
         WithdrawPolicy=WithdrawPolicy,
-        verified_venues=verified_venues,
+        **contesto_sala(),
         available_strategies=available_strategies,
         discipline_choices=Discipline.get_choices(),
         prove_attive=len(ProvaService.prove_attive(current_user.id)),
@@ -343,11 +309,6 @@ def create_gara():
 
     name = request.form.get("name", f"Gara {number}")
 
-    # Venue handling
-    location = request.form.get("location", "").strip()
-    tables_input = request.form.get("available_tables", "").strip()
-    location, billiard_hall_id = _handle_venue_creation(location, tables_input)
-
     try:
         # Parse common fields (campionato defaults as fallback per ADR-0001)
         # Dentro il `try`: `parse()` solleva su un modulo malformato — il peso
@@ -362,8 +323,7 @@ def create_gara():
             campionato_id=campionato_id,
             number=number,
             name=name,
-            billiard_hall_id=billiard_hall_id,
-            location=location,
+            **sala_dal_modulo(),
             **data,
         )
 
@@ -529,12 +489,6 @@ def edit_gara(gara_id):
     if request.method == "POST":
         import json
 
-        # Venue auto-creation -> (location_str, billiard_hall_id)
-        location = request.form.get("location", "").strip()
-        tables_input = request.form.get("available_tables", "").strip()
-
-        location, billiard_hall_id = _handle_venue_creation(location, tables_input)
-
         # Lo stato che il modulo mostrava all'apertura (ADR-075): dice quali
         # campi il direttore ha cambiato, e se qualcun altro li ha toccati.
         try:
@@ -573,10 +527,8 @@ def edit_gara(gara_id):
                 verifica_capienza(data.get("max_participants"))
 
             data["name"] = request.form.get("name", gara.name)
-            data["location"] = location  # String for backward compat/display cache
+            data.update(sala_se_cambiata(originali))
             cambiati = GaraFormParser.campi_cambiati(data, originali)
-            if "location" in cambiati:
-                cambiati["billiard_hall_id"] = billiard_hall_id  # FK to BilliardHall
 
             listino_cambiato = _salva_listino(gara)
             pagina = _proposta_di_spostamento(gara, cambiati)
@@ -603,13 +555,6 @@ def edit_gara(gara_id):
     # Get available strategies for the form
     available_strategies = get_available_strategies()
 
-    # Get verified venues for location suggestions
-    verified_venues = (
-        BilliardHall.query.filter_by(is_active=True, verified=True)
-        .order_by(BilliardHall.name)
-        .all()
-    )
-
     from models.competition.prova_della_x import ProvaDellaXService
     from models.storia.service import StoriaModificheService
 
@@ -625,7 +570,7 @@ def edit_gara(gara_id):
         ),
         WithdrawPolicy=WithdrawPolicy,
         available_strategies=available_strategies,
-        verified_venues=verified_venues,
+        **contesto_sala(gara.venue),
         discipline_choices=Discipline.get_choices(),
     )
 
@@ -693,12 +638,6 @@ def _edit_gara_avviata(gara: Gara):
             data = parser.parse_a_gara_avviata(ammessi)
             if "name" in ammessi and "name" in request.form:
                 data["name"] = request.form.get("name", gara.name)
-            billiard_hall_id = None
-            if "location" in ammessi and "location" in request.form:
-                location, billiard_hall_id = _handle_venue_creation(
-                    request.form.get("location", "").strip(), ""
-                )
-                data["location"] = location
 
             # Le regole nuove devono stare in piedi con la struttura che resta.
             if {"odd_number_policy", "distance", "is_race_to"} & data.keys():
@@ -721,9 +660,9 @@ def _edit_gara_avviata(gara: Gara):
                         _("Configurazione non valida: %(e)s", e=", ".join(errori))
                     )
 
+            if "location" in ammessi:
+                data.update(sala_se_cambiata(originali))
             cambiati = GaraFormParser.campi_cambiati(data, originali)
-            if "location" in cambiati:
-                cambiati["billiard_hall_id"] = billiard_hall_id
             listino_cambiato = _salva_listino(gara)
             pagina = _proposta_di_spostamento(gara, cambiati)
             if pagina is not None:
@@ -745,11 +684,6 @@ def _edit_gara_avviata(gara: Gara):
             flash(str(ve), "error")
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara.id))
 
-    verified_venues = (
-        BilliardHall.query.filter_by(is_active=True, verified=True)
-        .order_by(BilliardHall.name)
-        .all()
-    )
     return render_template(
         "admin/gara_edit_avviata.html",
         gara=gara,
@@ -764,7 +698,7 @@ def _edit_gara_avviata(gara: Gara):
             includi_id=gara.x_challenge_id
         ),
         WithdrawPolicy=WithdrawPolicy,
-        verified_venues=verified_venues,
+        **contesto_sala(gara.venue),
         discipline_choices=Discipline.get_choices(),
     )
 
