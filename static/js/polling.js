@@ -101,8 +101,19 @@ window.Polling = (function() {
     document.addEventListener('touchcancel', function() { dita = false; siMuove(); }, passivo);
     document.addEventListener('scroll', siMuove, passivo);
 
+    // Chi ha qualcosa da salvare ferma la ricarica con `preventDefault()`, e
+    // si riprova. Se non la ferma nessuno la pagina se ne va subito dopo.
+    var PRIMA_DI_RICARICARE = 'c7:prima-di-ricaricare';
+
+    function nessunoChiedeDiAspettare() {
+        return document.dispatchEvent(
+            new CustomEvent(PRIMA_DI_RICARICARE, { cancelable: true })
+        );
+    }
+
     /**
-     * Ricarica la pagina appena nessuno la sta toccando o scorrendo.
+     * Ricarica la pagina appena nessuno la sta toccando o scorrendo, e nessuno
+     * ha un salvataggio in corso (evento `c7:prima-di-ricaricare`).
      *
      * Chiamata piu' volte ricarica una volta sola: dieci eventi arrivati
      * durante uno scorrimento sono un ricaricamento, non dieci.
@@ -115,7 +126,7 @@ window.Polling = (function() {
         var esegui = ricarica || function() { location.reload(); };
 
         (function controlla() {
-            if (!dita && Date.now() - ultimoMovimento >= QUIETE) {
+            if (!dita && Date.now() - ultimoMovimento >= QUIETE && nessunoChiedeDiAspettare()) {
                 esegui();
                 return;
             }

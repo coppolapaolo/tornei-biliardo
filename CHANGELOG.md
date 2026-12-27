@@ -74,6 +74,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chiudere una partita non fa più sparire il triangolo segnato in un'altra.**
+  Sulla pagina gara del direttore la ricarica partiva anche mentre un altro
+  punteggio era ancora in viaggio: il triangolo era salvato, ma la pagina nuova
+  mostrava il numero di prima e restava così. Peggio, il tocco seguente
+  ripartiva da quel numero. Ora la pagina aspetta che ogni card abbia salvato.
 - **Le categorie scritte accanto agli iscritti compaiono subito nell'elenco.**
   Dopo aver scritto A, B e C il foglio «Categorie» diceva ancora «Nessuna
   categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in
