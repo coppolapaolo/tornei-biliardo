@@ -408,7 +408,7 @@ class TestIlTrioSiCorregge:
                 corrected_by_id=isolated_players[4].id,
             )
 
-    def test_il_turno_bloccato_blocca_anche_il_trio(
+    def test_il_trio_di_un_turno_superato_si_corregge(
         self, db_session, trio_chiuso, gara_in_corso, isolated_players
     ):
         from models.match.models import Match
@@ -424,9 +424,10 @@ class TestIlTrioSiCorregge:
         )
         db_session.commit()
 
-        consentito, motivo = MatchCorrectionService.can_correct(trio_chiuso[0])
-        assert not consentito
-        assert motivo.strip()
+        perimetro = MatchCorrectionService.perimetro(
+            db_session.get(Match, trio_chiuso[0])
+        )
+        assert perimetro.consentita and perimetro.turno_superato
 
 
 def _partita_a_set(db_session, gara, giocatori, punteggi):
@@ -618,7 +619,7 @@ class TestLaPartitaASetSiCorregge:
                 corrected_by_id=isolated_players[0].id,
             )
 
-    def test_il_turno_bloccato_blocca_anche_la_partita_a_set(
+    def test_la_partita_a_set_di_un_turno_superato_si_corregge(
         self, db_session, gara_in_corso, isolated_players
     ):
         from models.match.models import Match
@@ -637,6 +638,5 @@ class TestLaPartitaASetSiCorregge:
         )
         db_session.commit()
 
-        consentito, motivo = MatchCorrectionService.can_correct(match_id)
-        assert not consentito
-        assert motivo.strip()
+        perimetro = MatchCorrectionService.perimetro(db_session.get(Match, match_id))
+        assert perimetro.consentita and perimetro.turno_superato

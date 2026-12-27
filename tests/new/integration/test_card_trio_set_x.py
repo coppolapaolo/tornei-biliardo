@@ -361,7 +361,7 @@ def test_la_correzione_del_trio_riscrive_triangoli_vincitore_e_classifica(
     )
 
 
-def test_il_trio_di_un_turno_bloccato_non_si_corregge(
+def test_il_trio_di_un_turno_superato_si_corregge(
     client, admin, db_session, isolated_players
 ):
     from models.match.models import MatchCorrection
@@ -375,9 +375,9 @@ def test_il_trio_di_un_turno_bloccato_non_si_corregge(
         f"/admin/match/{match.id}/correct",
         data={"player1_score": 1, "player2_score": 3, "player3_score": 2},
     )
-    assert db_session.get(TrioMatch, trio.id).player_racks_list == [4, 2, 0]
-    assert MatchCorrection.query.filter_by(match_id=match.id).count() == 0
-    assert not _eventi_della_correzione(gara.id, match.id)
+    assert db_session.get(TrioMatch, trio.id).player_racks_list == [1, 3, 2]
+    assert MatchCorrection.query.filter_by(match_id=match.id).count() == 1
+    assert _eventi_della_correzione(gara.id, match.id)
 
 
 def _eventi_della_correzione(gara_id, match_id):
@@ -713,7 +713,7 @@ def test_una_partita_a_set_impossibile_non_si_scrive(
     assert MatchCorrection.query.filter_by(match_id=match.id).count() == 0
 
 
-def test_la_partita_a_set_di_un_turno_bloccato_non_si_corregge(
+def test_la_partita_a_set_di_un_turno_superato_si_corregge(
     client, admin, db_session, isolated_players
 ):
     from models.match.models import MatchCorrection
@@ -728,9 +728,9 @@ def test_la_partita_a_set_di_un_turno_bloccato_non_si_corregge(
         data=_campi_set([(4, 1), (2, 4), (1, 4)], player1_score=1, player2_score=2),
     )
     riletta = db_session.get(Match, match.id)
-    assert (riletta.player1_score, riletta.player2_score) == (2, 0)
-    assert MatchCorrection.query.filter_by(match_id=match.id).count() == 0
-    assert not _eventi_della_correzione(gara.id, match.id)
+    assert (riletta.player1_score, riletta.player2_score) == (1, 2)
+    assert MatchCorrection.query.filter_by(match_id=match.id).count() == 1
+    assert _eventi_della_correzione(gara.id, match.id)
 
 
 def test_a_set_pari_con_i_triangoli_esatti_la_partita_non_e_alla_distanza(
