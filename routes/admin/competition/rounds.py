@@ -19,7 +19,7 @@ from models import (
     Inscription,
     Match,
 )
-from models.exceptions import NotFoundError
+from models.exceptions import DomainError, NotFoundError
 from models.status_enum import (
     Discipline,
     GaraStatus,
@@ -410,6 +410,23 @@ def cancel_ssr(gara_id):
     return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
 
+def _registra_spareggio_a_gara_conclusa(gara, posizione: int, punteggi: dict):
+    """Lo spareggio giocato, o corretto, dopo la chiusura (ADR-104)."""
+    from models.match.correzione_gara_conclusa import registra_spareggio
+
+    try:
+        registra_spareggio(gara.id, posizione, punteggi, current_user)
+    except DomainError as e:
+        return jsonify({"success": False, "error": str(e)}), 400
+    return jsonify(
+        {
+            "success": True,
+            "message": _("Spareggio registrato: classifica e podio sono aggiornati."),
+            "all_resolved": True,
+        }
+    )
+
+
 @competition_bp.route("/<int:gara_id>/save_ssr_group", methods=["POST"])
 @login_required
 @gara_manager_required
@@ -423,8 +440,11 @@ def save_ssr_group(gara_id):
 
     gara = db.get_or_404(Gara, gara_id)
 
-    # Accept both playing and awaiting_ssr states
-    if gara.status not in [GaraStatus.PLAYING.value, GaraStatus.AWAITING_SSR.value]:
+    if gara.status not in [
+        GaraStatus.PLAYING.value,
+        GaraStatus.AWAITING_SSR.value,
+        GaraStatus.COMPLETED.value,
+    ]:
         return jsonify({"success": False, "error": _("La gara non è in corso!")}), 400
 
     # Parse request data
@@ -454,6 +474,9 @@ def save_ssr_group(gara_id):
             ),
             400,
         )
+
+    if gara.status == GaraStatus.COMPLETED.value:
+        return _registra_spareggio_a_gara_conclusa(gara, group_position, scores)
 
     # Save scores for this specific group
     success, message = SpareggioService.save_ssr_scores_for_group(

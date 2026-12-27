@@ -37,6 +37,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   tutti, con ogni partita corretta o azzerata e ogni avvio di turno o
   spareggio annullato: chi, quando, il punteggio di prima e quello di dopo.
   Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-103).
+- **Un risultato si corregge anche a gara conclusa.** Il direttore tocca la
+  matita e, prima di confermare, vede che cosa cambia: chi vince, la
+  classifica della gara e del campionato, l'ELO. Se cambia chi ha vinto deve
+  scrivere perché. Chi entra o esce dal podio riceve una notifica, e gli
+  inviti ai playoff già mandati restano finché il direttore non accetta la
+  proposta di aggiornarli. Se resta un pari merito, lo spareggio si registra
+  anche dopo (ADR-104).
 - **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
   un risultato si apre la storia delle correzioni di quella partita. Nei turni
   conclusi era solo testo.
@@ -100,10 +107,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
-- **Gli errori spediti al servizio di controllo non portano più dati delle
-  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
-  stavano scrivendo: per una registrazione, il nome e l'hash della password.
-  Ora dice quale operazione è fallita e dove, senza i valori.
+- **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
+  sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
+  una scrittura sul database; ora la aprono solo se c'è qualcosa da far
+  scadere. E l'invio di una segnalazione a GitHub, che può durare fino a 15
+  secondi, non tiene più aperta una scrittura mentre aspetta la risposta.
 - **Un turno con una partita corretta si annulla.** Se una partita era stata
   corretta e poi azzerata, l'annullamento del turno falliva.
 - **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
@@ -421,6 +429,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   faceva fallire il primo ritiro a gara in corso. Ora il form la rifiuta
   subito. In produzione non era capitato: l'interfaccia manda i valori
   giusti (#466).
+- **Gli errori spediti al servizio di controllo non portano più dati delle
+  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
+  stavano scrivendo: per una registrazione, il nome e l'hash della password.
+  Ora dice quale operazione è fallita e dove, senza i valori.
 
 ### Modificato
 

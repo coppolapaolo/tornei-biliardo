@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 20:15 UTC
+> Last updated: 2026-12-27 20:16 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -2225,6 +2225,7 @@
 | `new_player3_score` | INTEGER | YES |  |  |  |
 | `previous_detail` | VARCHAR(120) | YES |  |  |  |
 | `new_detail` | VARCHAR(120) | YES |  |  |  |
+| `a_gara_conclusa` | BOOLEAN | NO |  | False |  |
 | `note` | VARCHAR(200) | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |

@@ -149,7 +149,8 @@
         <h3 class="mb-0">{{ _('Correggi il risultato') }}</h3>
         {% if correzione.consentita %}
         <form method="POST" action="{{ url_for('admin.match.correct_match_result', match_id=match.id) }}" class="c7-stack" style="gap:10px"
-              onsubmit='return confirmSubmit(this, {{ _("I triangoli segnati uno per uno vengono cancellati: resta solo il punteggio finale. La correzione resterà visibile sulla partita. Procedere?")|tojson }}, {confirmText: {{ _("Correggi il risultato")|tojson }}, confirmClass: "btn-danger"})'>
+              {# A gara conclusa la conferma è l'anteprima (ADR-104). #}
+              {% if not correzione.gara_conclusa %}onsubmit='return confirmSubmit(this, {{ _("I triangoli segnati uno per uno vengono cancellati: resta solo il punteggio finale. La correzione resterà visibile sulla partita. Procedere?")|tojson }}, {confirmText: {{ _("Correggi il risultato")|tojson }}, confirmClass: "btn-danger"})'{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
                 {% if _tm %}
@@ -200,12 +201,13 @@
                 <input type="text" class="form-control" id="correctNote" name="note" maxlength="200"
                        placeholder="{{ _('Es. punteggio invertito in fase di inserimento') }}">
             </div>
-            {% if correzione.turno_superato %}
+            {% if correzione.turno_superato or correzione.vincitore_fissato %}
             {% from "components/_avviso_correzione.html" import avviso_turno_superato with context %}
             {{ avviso_turno_superato(correzione.vincitore_fissato) }}
             {% endif %}
             <button type="submit" class="btn btn-secondary w-100">
-                <i class="fas fa-pen"></i> {{ _('Correggi il risultato') }}
+                {% if correzione.gara_conclusa %}<i class="fas fa-eye"></i> {{ _('Vedi che cosa cambia') }}
+                {% else %}<i class="fas fa-pen"></i> {{ _('Correggi il risultato') }}{% endif %}
             </button>
             <div class="text-muted" style="font-size: calc(12 * var(--c7-tpx)); font-weight: 600;">
                 {{ _('La correzione resta scritta sulla partita: chi aveva visto il risultato di prima capisce perché è cambiato.') }}

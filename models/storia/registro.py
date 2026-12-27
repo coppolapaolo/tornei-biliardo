@@ -3,8 +3,8 @@
 Due fonti, lette insieme e mai copiate:
 
 * `MatchCorrection`, i risultati corretti e le partite azzerate;
-* `SettingsChange`, gli atti sulla gara intera che portano via dei risultati:
-  l'avvio di un turno o lo spareggio annullati.
+* `SettingsChange`, gli atti sulla gara intera: l'avvio di un turno o lo
+  spareggio annullati, lo spareggio registrato a gara conclusa (ADR-104).
 
 Qui si legge soltanto. Chi scrive è chi fa l'azione, nella sua transazione.
 """
@@ -22,6 +22,7 @@ from .models import SettingsChange, SettingsChangeAction
 AZIONI_DEL_REGISTRO = (
     SettingsChangeAction.ANNULLA_AVVIO,
     SettingsChangeAction.ANNULLA_SPAREGGIO,
+    SettingsChangeAction.SPAREGGIO_DOPO,
 )
 
 

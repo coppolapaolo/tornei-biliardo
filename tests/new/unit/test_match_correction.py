@@ -241,18 +241,14 @@ class TestIlPerimetro:
         assert not consentito
         assert motivo
 
-    def test_a_gara_conclusa_non_si_corregge(
+    def test_a_gara_conclusa_si_corregge(
         self, db_session, gara_in_corso, partita_chiusa
     ):
-        """Il perimetro è quello di `can_modify_match`, e lì la gara conclusa
-        è chiusa: la via d'uscita è riaprire la gara, non correggere."""
+        """Dal 2026-12-27 (ADR-104): i conti li rifà `correzione_gara_conclusa`."""
         gara_in_corso.status = GaraStatus.COMPLETED.value
         db_session.commit()
 
-        consentito, motivo = MatchCorrectionService.can_correct(partita_chiusa.id)
-
-        assert not consentito
-        assert motivo
+        assert MatchCorrectionService.can_correct(partita_chiusa.id)[0]
 
     def test_il_motivo_del_rifiuto_non_e_mai_muto(
         self, db_session, gara_in_corso, partita_chiusa
@@ -329,6 +325,19 @@ class TestIlTrioSiCorregge:
         assert match.winner_id == isolated_players[1].id
         assert (match.player1_score, match.player2_score) == (1, 3)
         assert match.status == MatchStatus.CLOSED_UNILATERALLY.value
+
+    def test_a_gara_conclusa(
+        self, db_session, gara_in_corso, trio_chiuso, isolated_players
+    ):
+        from models.classification.models import GaraClassification
+
+        gara_in_corso.status = GaraStatus.COMPLETED.value
+        db_session.commit()
+
+        self._corregge(trio_chiuso[0], (1, 3, 2), isolated_players[4].id, "foglio")
+
+        prima = GaraClassification.query.filter_by(gara_id=gara_in_corso.id, position=1)
+        assert prima.one().user_id == isolated_players[1].id
 
     def test_i_triangoli_si_ricostruiscono_nell_ordine_del_girone(
         self, db_session, trio_chiuso, isolated_players
@@ -525,6 +534,22 @@ class TestLaPartitaASetSiCorregge:
             (2, 3, 5, p2.id, chiuso),
             (3, 2, 5, p2.id, chiuso),
         ]
+
+    def test_a_gara_conclusa(self, db_session, gara_in_corso, isolated_players):
+        from models.classification.models import GaraClassification
+
+        match_id = _partita_a_set(
+            db_session, gara_in_corso, isolated_players, [(5, 1), (5, 3)]
+        )
+        gara_in_corso.status = GaraStatus.COMPLETED.value
+        db_session.commit()
+
+        self._corregge(
+            match_id, [(5, 1), (3, 5), (2, 5)], isolated_players[0].id, "foglio"
+        )
+
+        prima = GaraClassification.query.filter_by(gara_id=gara_in_corso.id, position=1)
+        assert prima.one().user_id == isolated_players[4].id
 
     def test_un_set_in_meno(self, db_session, gara_in_corso, isolated_players):
         from models.match.models import Match

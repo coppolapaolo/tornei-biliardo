@@ -58,6 +58,11 @@ def ruolo_di(utente: Any) -> Optional[str]:
     return "direttore"
 
 
+def _punteggi(punteggi: Mapping[int, int]) -> List[str]:
+    """I punti dello spareggio come li tiene la riga `spareggio`: `id:punti`."""
+    return [f"{chi}:{punti}" for chi, punti in punteggi.items()]
+
+
 class StoriaModificheService:
     """La storia delle modifiche: scrittura unica, letture per oggetto."""
 
@@ -140,15 +145,22 @@ class StoriaModificheService:
     ) -> None:
         """Lo spareggio annullato, con i punteggi che si cancellano."""
         StoriaModificheService.registra(
-            cambi={
-                "spareggio": (
-                    [f"{chi}:{punti}" for chi, punti in punteggi.items()],
-                    None,
-                )
-            },
+            cambi={"spareggio": (_punteggi(punteggi), None)},
             gara_id=gara_id,
             autore=autore,
             azione=SettingsChangeAction.ANNULLA_SPAREGGIO,
+        )
+
+    @staticmethod
+    def registra_spareggio_a_gara_conclusa(
+        gara_id: int, prima: Mapping[int, int], dopo: Mapping[int, int], autore: Any
+    ) -> None:
+        """Uno spareggio registrato dopo la chiusura, o corretto: prima e dopo."""
+        StoriaModificheService.registra(
+            cambi={"spareggio": (_punteggi(prima), _punteggi(dopo))},
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.SPAREGGIO_DOPO,
         )
 
     @staticmethod
