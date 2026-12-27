@@ -4479,6 +4479,12 @@ button.c7-tavolo:not(:disabled):hover { filter: brightness(.96); }
 .c7-elenco .c7-rows__row + .c7-rows__row,
 .c7-voce + .c7-voce { border-top: 1px solid var(--c7-line); }
 
+/* Il contenuto della riga «Categorie» si riscrive dopo un salvataggio
+   (categorie_foglio.js), e il salvataggio parte spesso proprio dal clic sulla
+   riga: se il bersaglio fosse il testo, sparirebbe fra pressione e rilascio e
+   il clic andrebbe perso. Così il bersaglio è sempre il pulsante. */
+button[data-categorie-vivo] > * { pointer-events: none; }
+
 /* La voce: la riga apre i comandi. */
 .c7-voce > summary { list-style: none; cursor: pointer; }
 .c7-voce > summary::-webkit-details-marker { display: none; }
