@@ -79,6 +79,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   punteggio era ancora in viaggio: il triangolo era salvato, ma la pagina nuova
   mostrava il numero di prima e restava così. Peggio, il tocco seguente
   ripartiva da quel numero. Ora la pagina aspetta che ogni card abbia salvato.
+- **Le categorie scritte accanto agli iscritti compaiono subito nell'elenco.**
+  Dopo aver scritto A, B e C il foglio «Categorie» diceva ancora «Nessuna
+  categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in
+  triangoli non si potevano dare. Ora riga e foglio si aggiornano a ogni
+  salvataggio.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.

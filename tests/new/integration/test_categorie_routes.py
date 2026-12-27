@@ -315,3 +315,21 @@ class TestElencoCondiviso:
         db_session.commit()
 
         assert _inscription_of(seconda, giocatore).categoria.name == "B"
+
+
+class TestRigaEFoglioSiRileggono:
+    """Il combo salva senza ricaricare: la pagina deve dire cosa rileggere."""
+
+    def test_riga_e_foglio_sono_marcati(self, db_session, client):
+        """Senza i marcatori, dopo aver scritto A, B e C il foglio resta fermo
+        a «Nessuna categoria» (`static/js/categorie_foglio.js`)."""
+        gara, director = _gara(db_session)
+        _login(client, director, "director123")
+
+        pagina = client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)
+
+        assert "js/categorie_foglio.js" in pagina
+        riga = 'data-bs-target="#categorieModal" data-categorie-vivo'
+        assert riga in pagina
+        foglio = pagina.split('id="categorieModal"')[1]
+        assert '<div class="modal-body c7-stack" data-categorie-vivo>' in foglio

@@ -55,7 +55,7 @@
 {{ d.riga('fa-layer-group', _('Categorie'), _sub,
           tone=('locked' if not categorie_editable else ('warn' if _k else ('ok' if _n else 'neutral'))),
           button=True, right=_chev,
-          attrs='data-bs-toggle="modal" data-bs-target="#categorieModal"') }}
+          attrs='data-bs-toggle="modal" data-bs-target="#categorieModal" data-categorie-vivo') }}
 {%- endif -%}
 {%- endmacro %}
 
@@ -221,7 +221,7 @@
           {% if categoria_owner_is_campionato %}{{ _('Elenco del campionato: le modifiche valgono per tutte le sue gare.') }}{% else %}{{ _('Elenco di questa gara.') }}{% endif %}
         </div>
       </div>
-      <div class="modal-body c7-stack">
+      <div class="modal-body c7-stack" data-categorie-vivo>
         {% if categorie_all %}
         <div class="c7-rows c7-elenco">
           {% for categoria in categorie_all %}
@@ -301,6 +301,7 @@
   <option value="{{ categoria.name }}"></option>
   {% endfor %}
 </datalist>
+<script src="{{ url_for('static', filename='js/categorie_foglio.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endif %}
 {% endif %}
 
@@ -407,6 +408,8 @@
         }
         if (dati.senza_categoria !== undefined) aggiornaSenzaCategoria(dati.senza_categoria);
         segnala(campo, true);
+        // Riga e foglio «Categorie» li compone il server: vanno riletti.
+        rileggiCategorie();
       } catch (e) {
         segnala(campo, false);
         campo.title = MESSAGGI.errore;
