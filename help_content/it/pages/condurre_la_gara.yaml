@@ -341,7 +341,9 @@ blocks:
     text: >-
       Accanto a un risultato cambiato compare **corretto**. Chiunque può
       toccarlo per leggere chi l'ha corretto, quando, il punteggio di prima e
-      quello di dopo, e il perché se l'hai scritto.
+      quello di dopo, e il perché se l'hai scritto. Il **Registro dei
+      risultati**, in fondo alle informazioni della gara, elenca tutto in un
+      posto solo: partite corrette e azzerate, turni e spareggi annullati.
 
   - type: shot
     shot: gara-trio-correggi

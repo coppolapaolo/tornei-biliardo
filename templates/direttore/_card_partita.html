@@ -374,7 +374,7 @@
   {% elif finita and _set and _set.chiusi %}
   <div class="c7-partita__hint">{% for num, a, b in _set.chiusi %}{{ a }}–{{ b }}{% if not loop.last %} <span class="c7-sep">·</span> {% endif %}{% endfor %}</div>
   {% elif stato == 'da_giocare' and not can_modify %}
-  {% elif finita and match.corrections %}
+  {% elif finita and match.is_corrected %}
   <a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}" class="c7-partita__corretto"
      title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}">
     <i class="fas fa-pen"></i> {{ _('corretto') }}

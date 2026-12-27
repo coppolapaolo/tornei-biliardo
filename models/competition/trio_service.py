@@ -13,6 +13,7 @@ from typing import Optional
 from flask_babel import gettext as _
 
 from models.base import db
+from models.exceptions import ConflictError
 from models.transaction.manager import transactional
 from models.live_event import emit_gara_event, emit_trio_event
 
@@ -124,24 +125,26 @@ class TrioMatchService:
 
     @staticmethod
     @transactional(domain="competition")
-    def reset_trio(trio_id: int) -> None:
-        """Reset completo di una partita trio.
+    def reset_trio(trio_id: int, *, autore_id: int) -> None:
+        """Azzera una partita a tre: le stesse regole, e la stessa traccia, di
+        ogni altra partita (`AdvancedRoundManager.reset_match_with_validation`).
 
-        Uses the new TrioMatch.reset() method which handles:
-        - Resetting all scores to 0
-        - Resetting round-robin tracking (current_round, racks_played, etc.)
-        - Resetting the associated match status
+        Raises:
+            ConflictError: se la partita non si riapre più.
         """
         from models.match.models import TrioMatch
+
+        from .round_manager import AdvancedRoundManager
 
         trio = db.session.get(TrioMatch, trio_id)
         if not trio:
             raise ValueError(_("Partita a tre non trovata"))
 
-        # Use TrioScoringService for reset
-        from models.match.trio_scoring_service import TrioScoringService
-
-        TrioScoringService.reset(trio.id)
+        azzerata, motivo = AdvancedRoundManager.reset_match_with_validation(
+            trio.match_id, autore_id=autore_id
+        )
+        if not azzerata:
+            raise ConflictError(motivo)
 
     @staticmethod
     @transactional(domain="competition")

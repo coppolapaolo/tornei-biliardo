@@ -125,7 +125,9 @@ class TestUseCaseMatchReset:
         assert match is not None
 
         # Reset the match
-        success, message = AdvancedRoundManager.reset_match_with_validation(match.id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match.id, autore_id=match.player1_id
+        )
 
         assert success is True, f"Reset failed: {message}"
 
@@ -163,7 +165,9 @@ class TestUseCaseMatchReset:
         original_winner = match.winner_id
 
         # Reset the match
-        success, message = AdvancedRoundManager.reset_match_with_validation(match.id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match.id, autore_id=match.player1_id
+        )
         assert success is True
 
         # Complete with different result (swap winner)

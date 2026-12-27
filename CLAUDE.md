@@ -609,6 +609,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [100](docs/adr/ADR-100-i-kpi-si-calcolano-dai-fatti.md) | i KPI si **calcolano dai fatti** con la loro data, mai da contatori nelle route né da fotografie: una funzione nuova è una voce di `models/kpi/attivita.py`; misure pure in `misure.py` e `zone.py`; una quota porta sempre «7 su 12» |
 | [101](docs/adr/ADR-101-correggere-un-risultato-in-ogni-turno.md) | un risultato si **corregge in ogni turno** a gara in corso, con la traccia: abbinamenti fermi, classifiche ricalcolate; nel tabellone non il vincitore, nei gironi non a fase finale partita (`perimetro_correzione`); azzerare e riaprire restano del turno corrente (`can_modify_match`) |
 | [102](docs/adr/ADR-102-sale-senza-amministratore.md) | le regole delle sale stanno in `models/location/sale.py`: la sala nuova nasce con la città ed è **attiva da subito**, fra le vicine compare quando ci si è **giocato**, una sala è **nome più città** (`trova_sala`, mai `filter_by(name=…)`), la scheda la corregge chi l'ha aggiunta finché non c'è un gestore (`can_edit_venue`) |
+| [103](docs/adr/ADR-103-la-traccia-di-un-risultato-vale-senza-la-sua-partita.md) | ogni risultato cambiato lascia **traccia**: correzioni e azzeramenti in `match_correction` (scritta solo da `lascia_traccia`, con gara, turno e giocatori: vale anche se la partita sparisce), turni e spareggi annullati in `settings_change`; il **registro** `/gara/<id>/registro` le unisce in lettura, senza copiarle |
 
 ---
 

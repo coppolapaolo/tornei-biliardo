@@ -340,7 +340,9 @@ blocks:
     text: >-
       Next to a changed result you see **corrected**. Anyone can tap it to read
       who corrected it, when, the score before and after, and why, if you
-      wrote it.
+      wrote it. The **Results log**, at the bottom of the competition's
+      information, lists everything in one place: matches corrected or reset,
+      rounds and tiebreaks cancelled.
 
   - type: shot
     shot: gara-trio-correggi

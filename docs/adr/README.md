@@ -116,6 +116,7 @@ Crea un ADR quando:
 | ADR-100 | [I KPI si calcolano dai fatti, non da contatori](ADR-100-i-kpi-si-calcolano-dai-fatti.md) | Accepted | 2026-12-27 |
 | ADR-101 | [Un risultato si corregge in ogni turno, e il resto si ricalcola](ADR-101-correggere-un-risultato-in-ogni-turno.md) | Accepted | 2026-12-27 |
 | ADR-102 | [Le sale crescono senza l'amministratore](ADR-102-sale-senza-amministratore.md) | Accepted | 2026-12-27 |
+| ADR-103 | [La traccia di un risultato vale anche senza la sua partita](ADR-103-la-traccia-di-un-risultato-vale-senza-la-sua-partita.md) | Accepted | 2026-12-27 |
 
 ## Come Creare un Nuovo ADR
 

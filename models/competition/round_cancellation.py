@@ -6,10 +6,13 @@ Purpose: Round cancellation logic (cancel_first_round_startup,
 
 from __future__ import annotations
 
+from typing import Any
+
 from flask_babel import gettext as _
 
 from models.base import db, transactional
 from models.status_enum import GaraStatus
+from models.storia.service import StoriaModificheService
 from .models import Gara
 
 
@@ -18,7 +21,7 @@ class RoundCancellationService:
 
     @staticmethod
     @transactional(domain="competition")
-    def cancel_first_round_startup(gara_id: int) -> Gara:
+    def cancel_first_round_startup(gara_id: int, autore: Any = None) -> Gara:
         """Cancella l'avvio del primo turno se non sono stati inseriti risultati.
 
         Riporta la gara allo stato 'inscription' e rimuove tutte le partite del
@@ -51,6 +54,8 @@ class RoundCancellationService:
             raise ValueError(
                 _("Impossibile cancellare l'avvio: ci sono già dei risultati inseriti")
             )
+
+        StoriaModificheService.registra_turno_annullato(gara_id, 1, autore)
 
         # Cancella le classifiche della gara
         from models.classification.models import RoundClassification, GaraClassification
@@ -141,7 +146,7 @@ class RoundCancellationService:
 
     @staticmethod
     @transactional(domain="competition")
-    def cancel_current_round_startup(gara_id: int) -> Gara:
+    def cancel_current_round_startup(gara_id: int, autore: Any = None) -> Gara:
         """Cancella l'avvio del turno corrente se non sono stati inseriti risultati.
 
         Decrementa il current_round e rimuove tutte le partite del turno corrente.
@@ -180,6 +185,8 @@ class RoundCancellationService:
                         "risultati (anche parziali)"
                     )
                 )
+
+        StoriaModificheService.registra_turno_annullato(gara_id, current_round, autore)
 
         # Rimuovi tutte le partite del turno corrente e dati correlati
         from models.classification.models import (
