@@ -5220,6 +5220,33 @@ class TestHandicapInTriangoli:
         assert partita.racks_won == (2, 3)
 
 
+class TestSegnalareUnContenuto:
+    """SPECIFICHE.md, «Segnalare un contenuto» (ADR-109). I casi sul database
+    stanno in `tests/new/unit/test_segnalare_un_contenuto.py`."""
+
+    def test_tre_persone_nascondono(self):
+        """> segnalato da **3 persone diverse** […] è **nascosto**"""
+        from models.segnalazione.regole import PERSONE_PER_NASCONDERE
+
+        assert PERSONE_PER_NASCONDERE == 3
+
+    def test_i_dati_sbagliati_non_contano_e_valgono_per_le_sale(self):
+        """> **«I dati sono sbagliati»**, per una sala, avvisa […] e non conta"""
+        from models.segnalazione.models import Motivo, TipoContenuto
+        from models.segnalazione.regole import MOTIVI, MOTIVI_CHE_NASCONDONO
+
+        assert Motivo.DATI_SBAGLIATI not in MOTIVI_CHE_NASCONDONO
+        con = [t for t, m in MOTIVI.items() if Motivo.DATI_SBAGLIATI in m]
+        assert con == [TipoContenuto.SALA]
+
+    def test_illegale_si_puo_dire_di_tutto(self):
+        """> **«È illegale»** arriva subito agli amministratori, da chiunque"""
+        from models.segnalazione.models import Motivo, TipoContenuto
+        from models.segnalazione.regole import MOTIVI
+
+        assert all(Motivo.ILLEGALE in MOTIVI[t] for t in TipoContenuto)
+
+
 class TestPartiteCheContano:
     """SPECIFICHE.md, «Quali partite contano nei numeri di un giocatore».
 

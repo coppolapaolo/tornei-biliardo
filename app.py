@@ -752,6 +752,14 @@ def create_app(config_name=None, *, da_script: bool = False):
         ) and ClaimService.puo_proporre_riscatto(_utente_corrente, giocatore)
 
     app.jinja_env.globals["puo_riscattare"] = puo_riscattare
+
+    # «Segnala» in fondo alle pagine dei contenuti, o l'avviso a chi li cura
+    # (ADR-109).
+    from models.segnalazione.service import riquadro
+
+    app.jinja_env.globals["riquadro_segnala"] = lambda tipo, contenuto_id: riquadro(
+        tipo, contenuto_id, _utente_corrente
+    )
     app.jinja_env.globals["riscatti_da_decidere"] = (
         lambda: ClaimService.conta_da_decidere(_utente_corrente)
     )

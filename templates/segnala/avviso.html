@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{# Un contenuto segnalato, visto da chi lo cura o dall'amministratore (ADR-109).
+   I nomi di chi ha segnalato li vede solo l'amministratore. #}
+{% block title %}{{ _('Segnalazioni ricevute') }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back" href="{{ pagina }}" aria-label="{{ _('Torna indietro') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ nome_vero or contenuto.nome }}{% endblock %}
+{% block page_sub %}{{ _('Segnalazioni ricevute') }}{% endblock %}
+
+{% block content %}
+<div class="c7-stack" data-help="segnala-avviso">
+  {% if nascosto %}
+  <div class="c7-card c7-card--warn">
+    <h2 class="c7-rows__title">{{ _('Per ora non si vede') }}</h2>
+    <p class="mb-0">
+      {% if aspetta_amministratore and not current_user.is_admin %}
+      {{ _('È la seconda volta che tre persone lo segnalano. Resta nascosto finché non lo guarda un amministratore.') }}
+      {% elif contenuto.tipo.value == 'nome' %}
+      {{ _('Tre persone hanno segnalato questo nome. Al suo posto si legge «%(nome)s».', nome=contenuto.nome) }}
+      {% else %}
+      {{ _('Tre persone lo hanno segnalato, e non compare più negli elenchi. Chi ha il link lo apre ancora.') }}
+      {% endif %}
+    </p>
+  </div>
+  {% endif %}
+
+  {% if segnalazioni %}
+  <section>
+    <h2 class="c7-label">{{ _('Che cosa dicono') }}</h2>
+    <div class="c7-rows">
+      {% for motivo, s in segnalazioni %}
+      <div class="c7-rows__row">
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ motivo.display_name }}</div>
+          {% if s.testo %}<div class="c7-rows__sub">{{ s.testo }}</div>{% endif %}
+          {% if current_user.is_admin %}<div class="c7-rows__sub">{{ s.user.username if s.user else _('senza account') }} · {{ s.created_at|datetime_local }}</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <div class="c7-empty">{{ _('Non c\'è niente da correggere.') }}</div>
+  {% endif %}
+
+  {% if segnalazioni and (current_user.is_admin or not aspetta_amministratore) %}
+    {% if correzione %}
+    <a class="btn btn-primary w-100" href="{{ correzione }}">{{ _('Correggi') }}</a>
+    {% elif nascosto %}
+    <form method="POST" class="c7-card" action="{{ url_for('segnala.nome_nuovo', contenuto_id=contenuto.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="nome" class="c7-label">{{ _('Scegli un altro nome') }}</label>
+      <input type="text" class="form-control mb-3" id="nome" name="nome" maxlength="80" required autocomplete="off">
+      <button type="submit" class="btn btn-primary w-100">{{ _('Usa questo nome') }}</button>
+    </form>
+    {% endif %}
+    {% if nascosto or current_user.is_admin %}
+    <form method="POST" action="{{ url_for('segnala.a_posto', tipo=contenuto.tipo.value, contenuto_id=contenuto.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-secondary w-100">{{ _('È tutto a posto') }}</button>
+    </form>
+    {% if not current_user.is_admin %}
+    <p class="c7-choice__desc mb-0">{{ _('Torna in vista subito, così com\'è. Se altre tre persone lo segnalano, decide un amministratore.') }}</p>
+    {% endif %}
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

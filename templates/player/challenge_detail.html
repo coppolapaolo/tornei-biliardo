@@ -245,6 +245,7 @@
   </a>
 </div>
 {% endif %}
+{% with tipo='esercizio', contenuto_id=challenge.id, testo=_("Segnala questo esercizio") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}
 
 {% block scripts %}

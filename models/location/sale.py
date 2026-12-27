@@ -23,6 +23,8 @@ from flask_babel import gettext as _
 from models.base import db
 from models.location.models import BilliardHall
 from models.location.services import LocationService
+from models.segnalazione.models import TipoContenuto
+from models.segnalazione.visibilita import in_elenco
 from models.user.models import User
 from utils.geo import normalizza_nome_citta
 
@@ -49,6 +51,7 @@ def sale_attive() -> List[BilliardHall]:
     """Le sale che si possono scegliere, per nome."""
     return (
         BilliardHall.query.filter_by(is_active=True)
+        .filter(in_elenco(TipoContenuto.SALA, BilliardHall.id))
         .order_by(BilliardHall.name, BilliardHall.id)
         .all()
     )
@@ -194,6 +197,7 @@ def fra_le_vicine() -> Any:
     """
     return db.and_(
         BilliardHall.is_active.is_(True),
+        in_elenco(TipoContenuto.SALA, BilliardHall.id),
         db.or_(
             BilliardHall.verified.is_(True),
             BilliardHall.added_by_id.is_(None),

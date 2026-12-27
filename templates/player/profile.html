@@ -127,4 +127,5 @@
 {% include "player/_change_password_modal.html" %}
 {% endif %}
 
+{% with tipo='nome', contenuto_id=user.id, testo=_("Segnala questo nome") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}

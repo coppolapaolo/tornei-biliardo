@@ -1,0 +1,20 @@
+{# «Segnala» in fondo alla pagina di un contenuto, o l'avviso a chi lo cura
+   quando è nascosto (ADR-109).
+
+   Uso: {% with tipo='sala', contenuto_id=venue.id, testo=_("Segnala questa sala") %}
+          {% include "components/_segnala.html" %}
+        {% endwith %} #}
+{% set stato = riquadro_segnala(tipo, contenuto_id) %}
+{% if stato.avviso %}
+<div class="c7-flash c7-flash--warning mt-3">
+  <span class="c7-flash__ico"><i class="fas fa-eye-slash"></i></span>
+  <div class="c7-flash__body">
+    <div class="c7-flash__title">{{ _('Tre persone lo hanno segnalato: per ora non compare negli elenchi') }}</div>
+    <div class="c7-flash__text"><a href="{{ url_for('segnala.avviso', tipo=tipo, contenuto_id=contenuto_id) }}">{{ _('Guarda che cosa dicono') }}</a></div>
+  </div>
+</div>
+{% elif stato.segnalabile and feature_visible('segnala.modulo') %}
+<p class="text-center mt-4 mb-0">
+  <a class="c7-rows__sub" href="{{ url_for('segnala.modulo', tipo=tipo, contenuto_id=contenuto_id) }}"><i class="fas fa-flag me-1"></i>{{ testo }}</a>
+</p>
+{% endif %}

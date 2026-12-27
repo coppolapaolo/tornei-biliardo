@@ -16,6 +16,7 @@ from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
 from models.base import db
+from models.challenge.in_elenco import esercizi_in_elenco
 from models.challenge.models import Challenge
 from models.exceptions import DomainError
 from models.training_sheet import (
@@ -50,7 +51,7 @@ def _catalogo() -> List[Challenge]:
     motivo per cui un esame li rifiuta — a due candidati uscirebbero consegne
     diverse — qui non c'è.
     """
-    esercizi = Challenge.query.filter_by(is_active=True).all()
+    esercizi = esercizi_in_elenco(current_user.id).all()
     return sorted(esercizi, key=lambda c: c.get_display_name().lower())
 
 

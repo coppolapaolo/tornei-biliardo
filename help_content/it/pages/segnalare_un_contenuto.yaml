@@ -1,0 +1,68 @@
+title: "Segnalare una sala, una gara o un nome"
+section: account
+kind: tutorial
+audience: [giocatore, direttore]
+minutes: 2
+summary: "Che cosa fare davanti a una sala inventata, una gara finta, un esercizio fuori posto o un nome offensivo, e che cosa succede quando segnalano una cosa tua."
+screens: [segnala.modulo, segnala.avviso]
+related: [segnalare_un_problema, sale_e_disponibilita, privacy_e_dati]
+
+blocks:
+  - type: text
+    text: >-
+      In fondo alla pagina di una sala, di una gara, di un esercizio e di un
+      profilo c'è il comando **Segnala**. Serve per i contenuti che non
+      dovrebbero esserci. Per un guasto dell'app c'è un'altra pagina:
+      [Segnalare un problema](/aiuto/account/segnalare_un_problema).
+
+  - type: heading
+    id: come_si_segnala
+    title: "Come si segnala"
+
+  - type: steps
+    items:
+      - title: "Apri la pagina e tocca «Segnala»"
+        text: "È l'ultima riga della pagina. Ti serve un'email verificata."
+      - title: "Scegli il motivo"
+        text: "Per esempio: non esiste, è offensivo, si spaccia per un'altra persona."
+      - title: "Aggiungi due parole, se servono"
+        text: "Chi ha scritto il contenuto le legge, ma non vede il tuo nome."
+
+  - type: heading
+    id: che_succede
+    title: "Che cosa succede dopo"
+
+  - type: text
+    text: >-
+      Quando lo segnalano **tre persone diverse**, il contenuto esce dagli
+      elenchi. La sala non compare più fra quelle vicine, la gara fra le gare
+      aperte, l'esercizio nel catalogo. Chi è iscritto alla gara la vede come
+      prima, e chi ha provato l'esercizio tiene le sue prove. Un nome diventa
+      «Giocatore» con un numero.
+
+  - type: options
+    items:
+      - name: "I dati sono sbagliati"
+        text: "Solo per le sale: un indirizzo o un telefono da correggere. Avvisa chi cura la scheda, e la sala resta visibile."
+      - name: "È illegale"
+        text: "Arriva subito all'amministratore. Si può usare anche senza un account: scrivi che cosa c'è di illegale."
+
+  - type: heading
+    id: se_segnalano_te
+    title: "Se segnalano una cosa tua"
+
+  - type: text
+    text: >-
+      Ricevi un avviso con i motivi. Tocca **Correggi** e sistema quello che
+      non va: appena salvi, il contenuto torna in vista. Se è un dispetto tocca
+      **È tutto a posto** e torna in vista così com'è. Se poi lo segnalano altre
+      tre persone, decide un amministratore.
+
+  - type: faq
+    items:
+      - q: "Hanno segnalato il mio nome: come entro?"
+        a: "Come prima, con il tuo vecchio nome utente, oppure con la tua email. Poi scegli un altro nome dall'avviso."
+      - q: "Posso segnalare due volte la stessa cosa?"
+        a: "No. Una persona conta una volta sola."
+      - q: "Una persona sola può far sparire la mia gara?"
+        a: "No. Servono tre persone diverse, ognuna con la propria email verificata."

@@ -130,6 +130,7 @@ from .squadra.models import Squadra
 from .categoria.models import Categoria
 from .preset.models import ConfigPreset
 from .giudizio.models import GaraContesa, GiudizioAttivazione, GiudizioGara
+from .segnalazione.models import SegnalazioneContenuto
 from .storia.models import SettingsChange, SettingsChangeField
 from .storia.avvisi import SettingsNotice
 from .feedback.models import (
@@ -281,6 +282,7 @@ __all__ = [
     "GaraContesa",
     "GiudizioAttivazione",
     "GiudizioGara",
+    "SegnalazioneContenuto",
     "SettingsChange",
     "SettingsChangeField",
     "SettingsNotice",

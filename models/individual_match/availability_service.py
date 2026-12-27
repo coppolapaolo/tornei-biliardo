@@ -20,6 +20,8 @@ from models.base import db, transactional, utc_now
 from models.exceptions import ValidationError
 from models.individual_match.models import MatchProposal
 from models.location.models import BilliardHall, UserLocationAvailability
+from models.segnalazione.models import TipoContenuto
+from models.segnalazione.visibilita import in_elenco
 from models.status_enum import Discipline, MatchStatus
 from models.user.models import User
 
@@ -175,6 +177,7 @@ class AvailabilityService:
             .filter(
                 UserLocationAvailability.is_available.is_(True),
                 BilliardHall.is_active.is_(True),
+                in_elenco(TipoContenuto.SALA, BilliardHall.id),
             )
             .distinct()
             .all()

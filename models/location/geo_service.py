@@ -12,7 +12,10 @@ from typing import List, Optional, Set, TYPE_CHECKING
 
 
 from models.location.models import BilliardHall, UserLocationAvailability
+from models.competition.in_elenco import gara_in_elenco
 from models.competition.models import Gara
+from models.segnalazione.models import TipoContenuto
+from models.segnalazione.visibilita import in_elenco
 from models.status_enum import GaraStatus
 from models.base import utc_now
 
@@ -67,7 +70,10 @@ class GeoMatchingService:
         # Query gare with billiard_hall in provinces
         query = Gara.query.join(
             BilliardHall, Gara.billiard_hall_id == BilliardHall.id
-        ).filter(BilliardHall.province.in_([p.upper() for p in provinces]))
+        ).filter(
+            BilliardHall.province.in_([p.upper() for p in provinces]),
+            gara_in_elenco(),
+        )
 
         if status:
             query = query.filter(Gara.status == status)
@@ -123,6 +129,7 @@ class GeoMatchingService:
                 Gara.status == GaraStatus.INSCRIPTION.value,
                 Gara.inscription_start <= now,
                 Gara.inscription_end >= now,
+                gara_in_elenco(user_id),
             )
             .order_by(Gara.date.asc())
         )
@@ -180,7 +187,9 @@ class GeoMatchingService:
             List of BilliardHall objects in province
         """
         query = BilliardHall.query.filter(
-            BilliardHall.province == province.upper(), BilliardHall.is_active.is_(True)
+            BilliardHall.province == province.upper(),
+            BilliardHall.is_active.is_(True),
+            in_elenco(TipoContenuto.SALA, BilliardHall.id),
         )
 
         if verified_only:

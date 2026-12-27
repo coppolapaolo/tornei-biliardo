@@ -260,7 +260,7 @@ blocks:
   - type: faq
     items:
       - q: "Can I change my username later?"
-        a: "The username stays as chosen at sign-up, because it is the name you appear under in standings that are already published. Email and password can be changed from your profile."
+        a: "Yes, from your profile, like your email and password. The new name also appears in standings that are already published. To log in you can use your username or your email."
       - q: "I try to log in and a page says my browser did not send cookies."
         a: "To recognise you from one page to the next the site uses a cookie, and your browser is not sending it. On that page tap **Run the cookie test**: it opens the [cookie test](/auth/diagnosi), which runs four checks on your device and tells you where it breaks and what to try. If the test says cookies work but you still cannot log in, take a screenshot of the test page and report the problem."
       - q: "I sign up and the page says «Registration complete», but I can't log in."

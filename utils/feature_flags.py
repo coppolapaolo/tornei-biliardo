@@ -147,6 +147,13 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # Profile
     "player.profile": {"player", "director"},
     "player.view_profile": {"player", "director"},
+    # «Segnala» su sale, gare, esercizi e nomi (ADR-109). Anche senza account:
+    # è l'unica strada per dire «È illegale». L'elenco resta all'amministratore.
+    "segnala.modulo": {"anonimo", "player", "director"},
+    "segnala.invia": {"anonimo", "player", "director"},
+    "segnala.avviso": {"player", "director"},
+    "segnala.a_posto": {"player", "director"},
+    "segnala.nome_nuovo": {"player", "director"},
     # Il giudizio dopo la gara (ADR-091): chi ha giocato una gara conclusa.
     # Il permesso vero (ha giocato, non dirige, gara non di prova) lo
     # verifica il servizio; un direttore puo' giudicare le gare altrui.

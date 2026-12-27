@@ -341,6 +341,7 @@ def public_garas_list():
     B5: split active vs completed gare so the guest sees two distinct
     sections instead of completed gare mixed with active ones.
     """
+    from models.competition.in_elenco import gara_in_elenco
     from models.status_enum import GaraStatus
     from datetime import date as _date
     from sqlalchemy import and_, or_
@@ -358,7 +359,8 @@ def public_garas_list():
                     Gara.status == GaraStatus.SETUP.value,
                     or_(Gara.date.is_(None), Gara.date >= today),
                 ),
-            )
+            ),
+            gara_in_elenco(current_user.id if current_user.is_authenticated else None),
         )
         .order_by(Gara.date.desc())
         .all()

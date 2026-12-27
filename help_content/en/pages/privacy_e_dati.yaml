@@ -130,8 +130,10 @@ blocks:
     text: >-
       Things that do not work are reported from inside the app, under
       **Reports**: see [Reporting a
-      problem](/aiuto/account/segnalare_un_problema). To have a piece of
-      content taken down, write to the address above instead.
+      problem](/aiuto/account/segnalare_un_problema). For a venue, a
+      competition, a drill or a name, use **Report** at the foot of its page:
+      see [Reporting a venue, a competition or a
+      name](/aiuto/account/segnalare_un_contenuto).
 
   - type: heading
     id: cookie

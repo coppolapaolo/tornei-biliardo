@@ -23,6 +23,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 from ..base import db
 from ..status_enum import _StrEnum
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
+from .in_elenco import esercizi_in_elenco
 from .popularity import ChallengePopularity, popularity_for
 from .training_service import TrainingHistoryService
 from .vocabulary import MAX_LEVEL, MIN_LEVEL, Abilita, Gesto
@@ -248,13 +249,13 @@ def _sorted(cards: List[ExerciseCard], sort: CatalogSort) -> List[ExerciseCard]:
     return sorted(cards, key=lambda c: (-c.popularity.players, -c.challenge.id))
 
 
-def _active() -> List[Challenge]:
-    return db.session.query(Challenge).filter_by(is_active=True).all()
+def _active(user_id: Optional[int]) -> List[Challenge]:
+    return esercizi_in_elenco(user_id).all()
 
 
 def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
     """Il catalogo attivo, filtrato e ordinato."""
-    tutte = _cards(_active(), user_id)
+    tutte = _cards(_active(user_id), user_id)
     counts = {
         CatalogScope.ALL.value: len(tutte),
         CatalogScope.MINE.value: sum(
@@ -293,7 +294,7 @@ def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
 
 def build_today(user_id: Optional[int]) -> TodayView:
     """La porta d'ingresso: riprendi l'ultimo, i preferiti, i più provati."""
-    tutte = _cards(_active(), user_id)
+    tutte = _cards(_active(user_id), user_id)
 
     provate = [c for c in tutte if c.mine.tried and c.mine.last_attempted_at]
     resume = max(provate, key=lambda c: c.mine.last_attempted_at, default=None)

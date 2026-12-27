@@ -15,6 +15,7 @@ def register_blueprints(app):
     from .help import help_bp
     from .role_grant import role_grant_bp
     from .feedback import feedback_bp
+    from .segnala import segnala_bp
 
     # Il riscatto dei non registrati (ADR-086) aggiunge la sua pagina pubblica
     # a `main_bp`: va importato prima che `main_bp` sia registrato.
@@ -49,6 +50,8 @@ def register_blueprints(app):
     # Segnalazioni (issue #255): il prefisso /segnalazioni lo dichiara il
     # blueprint. Non sta sotto /admin perché chi segnala è un giocatore.
     app.register_blueprint(feedback_bp)
+    # «Segnala» su sale, gare, esercizi e nomi (ADR-109). Prefisso /segnala.
+    app.register_blueprint(segnala_bp)
     app.register_blueprint(riscatto_bp)
 
     # Registrazione blueprints extended domains
