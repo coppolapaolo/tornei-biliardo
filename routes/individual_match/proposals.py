@@ -175,15 +175,9 @@ def get_opponents():
 def create_proposal():
     """Create new match proposal."""
     if request.method == "GET":
-        from models.location.models import BilliardHall
+        from models.location.sale import elenco_per_i_moduli
         from models.user.models import User
         from models.base import db
-
-        verified_venues = (
-            BilliardHall.query.filter_by(is_active=True, verified=True)
-            .order_by(BilliardHall.name)
-            .all()
-        )
 
         # Check for rematch parameters
         rematch_opponent = None
@@ -215,7 +209,7 @@ def create_proposal():
 
         return render_template(
             "individual_match/create_proposal.html",
-            verified_venues=verified_venues,
+            sale=elenco_per_i_moduli(),
             rematch_opponent=rematch_opponent,
             rematch_params=rematch_params,
         )
@@ -252,15 +246,15 @@ def create_proposal():
             ProposalType.DIRECT if proposal_type_str == "direct" else ProposalType.OPEN
         )
 
-        # Look up BilliardHall FK from location string
+        # Una sala dell'elenco diventa il collegamento; un testo libero resta.
         location = data["location"].strip() if data.get("location") else ""
         billiard_hall_id = None
         if location:
-            from models.location.models import BilliardHall
+            from models.location.sale import trova_sala
 
-            venue = BilliardHall.query.filter_by(name=location).first()
-            if venue:
-                billiard_hall_id = venue.id
+            sala = trova_sala(location)
+            if sala:
+                location, billiard_hall_id = sala.name, sala.id
 
         # Parse match format (single, multi, free)
         match_format = data.get("match_format", "single")

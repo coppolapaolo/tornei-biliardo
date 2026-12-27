@@ -51,7 +51,9 @@ blocks:
         text: >-
           Choosing a registered venue means the competition inherits its tables
           and you will be able to assign them during the evening. You can also
-          type a location by hand.
+          type a new venue: below the name you set its **town**, which starts
+          from your own area, and the competition shows up for people who play
+          nearby.
       - name: "Available tables"
         text: >-
           Which of the venue's tables you will actually use tonight. If the

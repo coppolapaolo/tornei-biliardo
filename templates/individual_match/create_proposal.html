@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components/_campo_sala.html" import elenco_sale %}
 {% from "components/_form_macros.html" import choice, stepper, form_macros_scripts %}
 
 {% block title %}{{ _("Nuova proposta") }} - {{ config.APP_NAME }}{% endblock %}
@@ -89,11 +90,7 @@
              placeholder="{{ _('es. Sala Regina, Udine') }}"
              list="venue-suggestions" autocomplete="off"
              value="{{ rematch_params.location if rematch_params else '' }}">
-      <datalist id="venue-suggestions">
-        {% for venue in verified_venues or [] %}
-        <option value="{{ venue.name }}">{{ venue.name }} - {{ venue.city or _('Città non specificata') }}</option>
-        {% endfor %}
-      </datalist>
+      {{ elenco_sale(sale) }}
       <div class="form-text">{{ _("Scegli una sala verificata o scrivine una nuova") }}</div>
     </div>
 

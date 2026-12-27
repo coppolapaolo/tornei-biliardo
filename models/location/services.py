@@ -9,80 +9,13 @@ from __future__ import annotations
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
-from ..base import db, utc_now
+from ..base import db
 from ..transaction.manager import transactional
 from .models import BilliardHall, UserLocationAvailability, DayOfWeek
 
 
 class LocationService:
     """Service for location and availability management."""
-
-    @staticmethod
-    def find_or_create_venue(
-        location: str,
-        tables_input: Optional[str],
-        added_by_id: int,
-    ) -> tuple[str, Optional[int], Optional[str]]:
-        """Find an existing venue by name or auto-create a disabled one.
-
-        Args:
-            location: Name of the venue.
-            tables_input: Table config string (single number or comma list).
-            added_by_id: ID of the user creating the venue.
-
-        Returns:
-            Tuple of (location_str, billiard_hall_id, user_message):
-            - user_message is a flash-ready string (or None) informing the user.
-        """
-        if not location or not location.strip():
-            return ("", None, None)
-
-        location = location.strip()
-
-        existing_venue = BilliardHall.query.filter_by(name=location).first()
-        if existing_venue:
-            return (location, existing_venue.id, None)
-
-        if not tables_input or not tables_input.strip():
-            return (
-                location,
-                None,
-                f"Impossibile creare '{location}': specificare il numero di tavoli.",
-            )
-
-        from models.competition.models import Gara  # local to avoid circular import
-
-        parsed_tables = Gara.parse_tables_input(tables_input)
-        if not parsed_tables:
-            return (location, None, None)
-
-        number_of_tables = len(parsed_tables)
-        is_explicit_list = (
-            "," in tables_input.strip() or not tables_input.strip().isdigit()
-        )
-
-        try:
-            # is_active/verified/table_names passati al create così da essere
-            # committati ATOMICAMENTE: se mutati dopo il ritorno (transaction
-            # già chiusa) resterebbero pendenti e, in caso di early-return a
-            # monte (es. validate_strategy fallisce nella route), verrebbero
-            # scartati al teardown lasciando un venue ATTIVO non verificato.
-            new_venue = LocationService.create_billiard_hall(
-                name=location,
-                added_by_id=added_by_id,
-                number_of_tables=number_of_tables,
-                is_active=False,
-                verified=False,
-                table_names=parsed_tables if is_explicit_list else None,
-            )
-
-            msg = (
-                f"Nuovo luogo '{location}' aggiunto come disattivato. "
-                f"Sarà verificato dall'admin."
-            )
-            return (location, new_venue.id, msg)
-        except Exception as e:
-            return (location, None, f"Errore nella creazione del luogo: {e}")
 
     @staticmethod
     @transactional(domain="location")
@@ -112,7 +45,7 @@ class LocationService:
         ``is_active``/``verified``/``table_names`` vanno passati QUI così da
         essere persistiti nello stesso commit di ``@transactional``: mutarli
         dopo il ritorno (a transaction già chiusa) lascia le modifiche pendenti
-        e a rischio di scarto al teardown (cfr. bug find_or_create_venue).
+        e a rischio di scarto al teardown.
         """
 
         hall = BilliardHall(
@@ -148,25 +81,6 @@ class LocationService:
         db.session.add(hall)
 
         return hall
-
-    @staticmethod
-    def get_nearby_halls(
-        city: Optional[str] = None, country: str = "Italy", verified_only: bool = False
-    ) -> List[BilliardHall]:
-        """Get billiard halls in a specific area."""
-
-        query = BilliardHall.query.filter_by(is_active=True)
-
-        if city:
-            query = query.filter(BilliardHall.city.ilike(f"%{city}%"))
-
-        if country:
-            query = query.filter_by(country=country)
-
-        if verified_only:
-            query = query.filter_by(verified=True)
-
-        return query.order_by(BilliardHall.name).all()
 
     @staticmethod
     @transactional(domain="location")
@@ -337,56 +251,18 @@ class LocationService:
 
     @staticmethod
     @transactional(domain="location")
-    def record_match_at_location(user_id: int, location_name: str) -> None:
-        """Record that a user played a match at a location."""
-
-        # Guard input vuoto/spazi: f"%{name}%" diventerebbe "%%" e matcherebbe
-        # una sala arbitraria.
-        location_name = (location_name or "").strip()
-        if not location_name:
-            return
-
-        # Preferisci il match esatto; fallback su substring con ORDER BY
-        # deterministico (evita di attribuire il match a una sala arbitraria
-        # con nomi sovrapposti, es. 'Roma Nord'/'Roma Sud').
-        hall = (
-            BilliardHall.query.filter(BilliardHall.name == location_name)
-            .order_by(BilliardHall.id)
-            .first()
-            or BilliardHall.query.filter(BilliardHall.name.ilike(f"%{location_name}%"))
-            .order_by(BilliardHall.id)
-            .first()
-        )
-
-        if not hall:
-            return
-
-        # Update or create availability record
-        availability = UserLocationAvailability.query.filter_by(
-            user_id=user_id, billiard_hall_id=hall.id
-        ).first()
-
-        if availability:
-            availability.record_match_played()
-        else:
-            # Create new availability record
-            availability = UserLocationAvailability(
-                user_id=user_id,
-                billiard_hall_id=hall.id,
-                is_available=True,
-                matches_played_here=1,
-                last_played_at=utc_now(),
-            )
-            db.session.add(availability)
-
-    @staticmethod
-    @transactional(domain="location")
     def update_billiard_hall(hall_id: int, **kwargs) -> BilliardHall:
         """Update billiard hall information."""
 
         hall = db.session.get(BilliardHall, hall_id)
         if hall is None:
             raise ValueError("Sala biliardo non trovata")
+
+        from .sale import verifica_nome_e_citta
+
+        verifica_nome_e_citta(
+            kwargs.get("name", hall.name), kwargs.get("city", hall.city), hall
+        )
 
         # Update simple fields
         simple_fields = [
@@ -421,35 +297,6 @@ class LocationService:
             hall.set_business_hours(kwargs["business_hours"])
 
         return hall
-
-    @staticmethod
-    def search_billiard_halls(
-        query: str,
-        city: Optional[str] = None,
-        country: str = "Italy",
-        verified_only: bool = False,
-    ) -> List[BilliardHall]:
-        """Search billiard halls by name or location."""
-
-        search_query = BilliardHall.query.filter(
-            BilliardHall.is_active.is_(True),
-            db.or_(
-                BilliardHall.name.ilike(f"%{query}%"),
-                BilliardHall.address.ilike(f"%{query}%"),
-                BilliardHall.city.ilike(f"%{query}%"),
-            ),
-        )
-
-        if city:
-            search_query = search_query.filter(BilliardHall.city.ilike(f"%{city}%"))
-
-        if country:
-            search_query = search_query.filter_by(country=country)
-
-        if verified_only:
-            search_query = search_query.filter_by(verified=True)
-
-        return search_query.order_by(BilliardHall.name).all()
 
     @staticmethod
     @transactional(domain="location")

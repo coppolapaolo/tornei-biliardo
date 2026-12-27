@@ -92,8 +92,9 @@ blocks:
         shot: sala-dettaglio
       - title: "Ask to manage it"
         text: >-
-          The button is on the venue's page. If the venue is not registered
-          yet, ask an administrator to create it.
+          The button is on the venue's page. If the venue is not there yet, it
+          is added the first time someone runs a competition in it. Until it
+          has a manager, whoever added it can correct its page.
       - title: "Track your request"
         text: >-
           From your profile, under «My venue manager requests», you can see

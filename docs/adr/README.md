@@ -114,6 +114,7 @@ Crea un ADR quando:
 | ADR-098 | [Utenti ed esercizi non conoscono le gare](ADR-098-utenti-ed-esercizi-non-conoscono-le-gare.md) | Accepted | 2026-12-25 |
 | ADR-099 | [La pagina della gara la compone un pacchetto di sola lettura](ADR-099-la-pagina-della-gara-la-compone-un-pacchetto-di-sola-lettura.md) | Accepted | 2026-12-25 |
 | ADR-100 | [I KPI si calcolano dai fatti, non da contatori](ADR-100-i-kpi-si-calcolano-dai-fatti.md) | Accepted | 2026-12-27 |
+| ADR-101 | [Le sale crescono senza l'amministratore](ADR-101-sale-senza-amministratore.md) | Accepted | 2026-12-27 |
 
 ## Come Creare un Nuovo ADR
 

@@ -12,9 +12,9 @@
 {%- if venue.city %}{{ venue.city }}{% else %}{{ _("Sala biliardo") }}{% endif %}
 {% endblock %}
 {% block page_actions %}
-{% if can_manage %}
+{% if can_edit %}
 <a href="{{ url_for('admin.venue.edit_venue', venue_id=venue.id) }}" class="btn btn-primary btn-sm">
-  <i class="fas fa-pencil"></i>&nbsp;{{ _("Gestisci") }}
+  <i class="fas fa-pencil"></i>&nbsp;{{ _("Modifica") }}
 </a>
 {% endif %}
 {% endblock %}
@@ -157,7 +157,7 @@
         {% endif %}
 
         <!-- Richiesta Gestione -->
-        {% if not current_user.is_admin and not manager and not can_manage and
+        {% if not current_user.is_admin and not manager and
         current_user.can_access('request_venue_manager') %}
         <div class="card mb-4">
             <div class="card-header">
@@ -235,7 +235,7 @@
 </div>
 
 <!-- Modal per richiesta gestore sala -->
-{% if not current_user.is_admin and not manager and not can_manage and current_user.can_access('request_venue_manager')
+{% if not current_user.is_admin and not manager and current_user.can_access('request_venue_manager')
 %}
 <div class="modal fade" id="venueManagerRequestModal" tabindex="-1">
     <div class="modal-dialog">

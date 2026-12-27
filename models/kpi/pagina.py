@@ -93,7 +93,7 @@ def pagina_kpi(oggi: Optional[date] = None) -> PaginaKpi:
     presenze = presenze_in_gara(dal) + presenze_in_sfida(Vista.CONFERMATE, dal)
     presenze = [p for p in presenze if p.giorno < _fine(settimane)]
     trovate, senza_sala = zone(
-        presenze, luoghi_delle_sale(solo_attive=False), persone, non_registrati()
+        presenze, luoghi_delle_sale(solo_vicine=False), persone, non_registrati()
     )
     # La prima settimana mostrata guarda anche le tre che la precedono.
     storia = settimane_complete(oggi, SETTIMANE_MOSTRATE + SETTIMANE_GUARDATE - 1)

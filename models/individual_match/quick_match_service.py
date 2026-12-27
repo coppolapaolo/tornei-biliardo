@@ -453,6 +453,7 @@ class QuickMatchService:
         (`location`), la FK è un di più quando la sala è già in anagrafica.
         """
         from ..location.models import BilliardHall
+        from ..location.sale import trova_sala
 
         location = settings.get("location") or ""
         hall_id = settings.get("billiard_hall_id")
@@ -468,8 +469,9 @@ class QuickMatchService:
             return None
 
         if location:
-            venue = BilliardHall.query.filter_by(name=location).first()
+            venue = trova_sala(location)
             if venue is not None:
+                settings["location"] = venue.name
                 return venue.id
         return None
 

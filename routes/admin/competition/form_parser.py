@@ -519,6 +519,9 @@ class GaraFormParser:
                 valori[campo] = catene.testo_in_vigore(gara, campo)
             else:
                 valori[campo] = serializza(getattr(gara, campo, None))
+        # Una sala è nome più città (ADR-101): il modulo mostra anche questa.
+        sala = gara.venue
+        valori["sala_citta"] = serializza(sala.city if sala else None)
         return valori
 
     @staticmethod

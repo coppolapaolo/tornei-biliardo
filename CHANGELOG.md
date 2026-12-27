@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
+  l'app non conosce ne scrive il nome e la città, e la gara compare subito a
+  chi gioca lì vicino. Prima la sala restava spenta e senza città finché
+  l'amministratore non la verificava, e la gara non la trovava nessuno. Fra le
+  sale vicine la sala compare quando ci si è giocato, e la sua scheda la
+  corregge chi l'ha aggiunta. Due sale con lo stesso nome in città diverse ora
+  sono due sale (ADR-101).
 - **I KPI dicono se la community si regge da sola.** Da ora l'app conta le
   volte in cui è servito un amministratore: per le sale, i ruoli, gli account,
   le gare. Di ogni intervento resta che cosa, quando e chi l'ha fatto, mai la

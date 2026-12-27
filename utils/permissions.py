@@ -16,10 +16,12 @@ Decorator Categories:
     - Entity ownership: inscription_owner_required, challenge_attempt_player_required
     - Match participation: match_player_required, trio_player_required
     - Management: campionato_manager_required, gara_manager_required,
-      venue_manager_required
+      venue_manager_required, venue_editor_required
 """
 
 from functools import wraps
+from typing import Any, Callable
+
 from flask import abort, flash, redirect, url_for, request
 from flask_login import current_user
 
@@ -94,26 +96,34 @@ def match_manager_required(f):
     return decorated_function
 
 
-def venue_manager_required(f):
-    """Permette l'accesso solo a chi gestisce la venue specificata."""
+def _venue_required(puo: Callable[[Any, int], bool]):
+    """Il decoratore delle pagine di una sala: passa chi ``puo`` ammette."""
 
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        # Check if user is authenticated first
-        if not current_user.is_authenticated:
-            return redirect(url_for("auth.login"))
+    def decorator(f):
+        @wraps(f)
+        def decorated_function(*args, **kwargs):
+            if not current_user.is_authenticated:
+                return redirect(url_for("auth.login"))
 
-        venue_id = kwargs.get("venue_id")
-        if venue_id is None:
-            abort(400)  # Bad request if venue_id is missing
+            venue_id = kwargs.get("venue_id")
+            if venue_id is None:
+                abort(400)  # Bad request if venue_id is missing
 
-        # Check if user can manage this venue
-        if not current_user.can_manage_venue(venue_id):
-            abort(403)
+            if not puo(current_user, venue_id):
+                abort(403)
 
-        return f(*args, **kwargs)
+            return f(*args, **kwargs)
 
-    return decorated_function
+        return decorated_function
+
+    return decorator
+
+
+#: Permette l'accesso solo a chi gestisce la venue specificata.
+venue_manager_required = _venue_required(lambda u, vid: u.can_manage_venue(vid))
+
+#: Come sopra, più chi ha aggiunto la sala finché non ha un gestore (ADR-101).
+venue_editor_required = _venue_required(lambda u, vid: u.can_edit_venue(vid))
 
 
 def examiner_required(f):
@@ -515,6 +525,7 @@ __all__ = [
     "campionato_manager_required",
     "gara_manager_required",
     "match_manager_required",
+    "venue_editor_required",
     "venue_manager_required",
     "examiner_required",
     "rack_manager_required",

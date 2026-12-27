@@ -25,7 +25,7 @@ from flask import (
 from flask_babel import gettext as _
 from flask_login import login_required, current_user
 
-from models.location.models import BilliardHall
+from models.location.sale import sale_attive
 from models.user.onboarding_service import OnboardingService, VALID_INTERESTS
 
 onboarding_bp = Blueprint("onboarding", __name__)
@@ -62,9 +62,7 @@ def onboarding():
             return redirect(url_for("riscatto.omonimi"))
         return redirect(url_for("dashboard.dashboard"))
 
-    active_venues = (
-        BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
-    )
+    active_venues = sale_attive()
     # La città: quella del profilo, oppure — solo se il profilo non ne ha —
     # quella scelta prima di registrarsi sulla home pubblica (cookie della
     # zona, ADR-088), come proposta. Il campo del profilo passa da
