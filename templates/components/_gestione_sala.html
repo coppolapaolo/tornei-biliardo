@@ -1,0 +1,75 @@
+{# templates/components/_gestione_sala.html — Design System 7c
+   Chi gestisce la sala, e cosa può fare chi legge (ADR-102). Richiede `venue`,
+   `manager`, `mia_richiesta` (in attesa, o None) e `richieste` (in attesa, solo
+   per chi la gestisce). Un gestore passa la sala o la lascia; gli altri la
+   prendono, se è libera, o la chiedono a lui. #}
+{% set mia = manager and manager.id == current_user.id %}
+<div class="c7-card mb-4" id="gestione">
+    <h3 class="mb-1">{{ _("Gestione") }}</h3>
+
+    {% if mia %}
+    <p class="c7-nota mb-0">{{ _("Gestisci tu questa sala: puoi correggere la scheda, cambiare la foto e numerare i tavoli.") }}</p>
+    {% elif manager %}
+    <p class="mb-0">{{ _("La gestisce %(nome)s.", nome=manager.username) }}</p>
+    {% else %}
+    <p class="c7-nota mb-0">{{ _("Nessuno la gestisce ancora.") }}</p>
+    {% endif %}
+
+    {# ── a chi la gestisce: le richieste degli altri ── #}
+    {% for richiesta in richieste %}
+    <div class="mt-3 pt-3" style="border-top: 1px solid var(--c7-line);">
+        <p class="mb-1"><strong>{{ _("%(nome)s chiede di gestirla", nome=richiesta.user.username) }}</strong>
+            <span class="text-muted c7-num">{{ richiesta.requested_at|datetime_local }}</span></p>
+        {% if richiesta.notes %}<p class="mb-2" style="font-style: italic;">«{{ richiesta.notes }}»</p>{% endif %}
+        <div style="display: flex; gap: 8px;">
+            <form method="POST" style="flex: 1;"
+                  action="{{ url_for('admin.venue.process_venue_manager_request', request_id=richiesta.id) }}"
+                  onsubmit='return confirmSubmit(this, {{ _("Da adesso %(sala)s la gestisce %(nome)s, e chi la gestiva non può più correggere la scheda.", sala=venue.name, nome=richiesta.user.username)|tojson }}, {confirmText: {{ _("Passa la sala")|tojson }}, confirmClass: "btn-success"})'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="btn btn-success w-100">{{ _("Passa la sala") }}</button>
+            </form>
+            <form method="POST" style="flex: 1;"
+                  action="{{ url_for('admin.venue.process_venue_manager_request', request_id=richiesta.id) }}"
+                  onsubmit='return confirmSubmit(this, {{ _("%(nome)s riceverà un avviso.", nome=richiesta.user.username)|tojson }}, {confirmText: {{ _("Rifiuta")|tojson }}})'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="btn btn-secondary w-100">{{ _("Rifiuta") }}</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if mia or (manager and current_user.is_admin) %}
+    {% set domanda = _("%(sala)s resta senza gestore: la può prendere chi dice di gestirla.", sala=venue.name) %}
+    {% set comando = _("Non la gestisco più") if mia else _("Togli il gestore") %}
+    <form method="POST" class="mt-3" action="{{ url_for('admin.venue.revoke_venue_manager', venue_id=venue.id) }}"
+          onsubmit='return confirmSubmit(this, {{ domanda|tojson }}, {confirmText: {{ comando|tojson }}})'>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary w-100">{{ comando }}</button>
+    </form>
+
+    {# ── agli altri: prenderla, o chiederla ── #}
+    {% elif not current_user.is_admin and mia_richiesta and manager %}
+    <p class="mt-3 mb-2">{{ _("Hai chiesto di gestirla: decide %(nome)s, e riceverai un avviso.", nome=manager.username) }}</p>
+    <form method="POST" action="{{ url_for('player.cancel_venue_manager_request', request_id=mia_richiesta.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary w-100">{{ _("Annulla la richiesta") }}</button>
+    </form>
+
+    {% elif not current_user.is_admin %}
+    <form method="POST" class="mt-3" action="{{ url_for('player.request_venue_manager') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="venue_id" value="{{ venue.id }}">
+        {% if manager %}
+        <label for="notes" class="form-label">{{ _("Se la sala la gestisci tu, scrivigli perché") }}</label>
+        <textarea class="form-control mb-2" name="notes" id="notes" rows="2" maxlength="500"
+                  placeholder="{{ _('es: ho preso in gestione il circolo a gennaio') }}"></textarea>
+        <button type="submit" class="btn btn-secondary w-100">{{ _("Chiedi di gestirla") }}</button>
+        {% else %}
+        <p class="c7-nota mb-2">{{ _("Se il circolo lo mandi avanti tu, tieni tu la scheda: indirizzo, tavoli, orari, foto. Vale da subito, e puoi lasciarla quando vuoi.") }}</p>
+        <button type="submit" class="btn btn-primary w-100">{{ _("Gestisco io questa sala") }}</button>
+        {% endif %}
+    </form>
+    {% endif %}
+</div>

@@ -165,8 +165,9 @@ blocks:
     text: >-
       C'è infine un ruolo secondario, che si aggiunge agli altri: il gestore di
       una sala biliardo, che può tenere aggiornata la scheda della sua sala
-      (indirizzo, tavoli, orari). Si richiede dal profilo, come per il ruolo di
-      direttore, e viene approvato da un amministratore.
+      (indirizzo, tavoli, orari). Si prende dalla scheda della sala: da subito
+      se nessuno la gestisce, altrimenti si chiede a chi la gestisce. Vedi
+      [Gestire una sala](/aiuto/account/diventare_direttore).
 
   - type: heading
     id: istruttore

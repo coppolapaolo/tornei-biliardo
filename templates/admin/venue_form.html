@@ -128,14 +128,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="number_of_tables" class="form-label">{{ _("Numero Tavoli") }} *</label>
+                                <label for="number_of_tables" class="form-label">{{ _("Numero Tavoli") }}{% if not is_edit %} *{% endif %}</label>
                                 <input type="number" 
                                        class="form-control" 
                                        id="number_of_tables" 
                                        name="number_of_tables" 
                                        min="1"
                                        value="{{ venue.number_of_tables if is_edit and venue.number_of_tables else '' }}"
-                                       required>
+                                       {% if not is_edit %}required{% endif %}>
                             </div>
                             
                             <div class="mb-3">
@@ -157,7 +157,7 @@
                                           id="amenities"
                                           name="amenities"
                                           rows="3"
-                                          placeholder="{{ _('es: Parcheggio, Bar, WiFi, Aria Condizionata') }}">{% if is_edit %}{% set filtered_amenities = [] %}{% for amenity in venue.get_amenities() %}{% if not amenity.startswith("Tavoli:") and not amenity.startswith("Foto:") %}{% set _void = filtered_amenities.append(amenity) %}{% endif %}{% endfor %}{{ filtered_amenities|join(', ') }}{% endif %}</textarea>
+                                          placeholder="{{ _('es: Parcheggio, Bar, WiFi, Aria Condizionata') }}">{{ venue.servizi|join(', ') if is_edit else '' }}</textarea>
                                 <small class="text-muted">{{ _("Separare con virgola") }}</small>
                             </div>
                         </div>
@@ -183,7 +183,7 @@
 Lunedì: 15:00-24:00
 Martedì: 15:00-24:00
 Mercoledì: Chiuso
-...') }}">{{ (venue.business_hours or '') if is_edit else '' }}</textarea>
+...') }}">{{ (venue.orari or '') if is_edit else '' }}</textarea>
                         <small class="text-muted">{{ _("Formato libero - inserire orari come testo") }}</small>
                     </div>
                 </div>

@@ -12,7 +12,7 @@ blocks:
     text: >-
       Ogni account nasce **giocatore**. Ci sono due ruoli in più: direttore di
       gara, che si prende da soli organizzando una gara, e gestore di sala, che
-      si chiede. Si aggiungono a quello che già fai, non lo sostituiscono.
+      si prende dalla scheda della sala. Si aggiungono a quello che già fai, non lo sostituiscono.
 
   - type: heading
     id: direttore
@@ -74,37 +74,41 @@ blocks:
 
   - type: heading
     id: gestore
-    title: "Chiedere di gestire una sala"
+    title: "Gestire una sala"
 
   - type: text
     text: >-
       Serve se sei tu a mandare avanti un circolo e vuoi tenere aggiornata la
-      sua scheda: indirizzo, numero di tavoli, contatti, orari. Non dà alcun
-      potere sulle gare.
+      sua scheda: indirizzo, numero di tavoli, contatti, orari, foto. Non dà
+      alcun potere sulle gare.
 
   - type: steps
     items:
       - title: "Apri la sala"
-        text: "Dalla sezione **Sale** cerca la tua e aprine la scheda."
+        text: >-
+          Dalla sezione **Sale** cerca la tua e aprine la scheda. Se non c'è
+          ancora, si aggiunge da sola la prima volta che qualcuno ci organizza
+          una gara. Finché non ha un gestore, la sua scheda la corregge chi
+          l'ha aggiunta.
         shot: sala-dettaglio
-      - title: "Chiedi di gestirla"
+      - title: "Se nessuno la gestisce, la gestisci da subito"
         text: >-
-          Il pulsante è nella scheda della sala. Se la sala non c'è ancora, si
-          aggiunge da sola la prima volta che qualcuno ci organizza una gara.
-          Finché non ha un gestore, la sua scheda la corregge chi l'ha
-          aggiunta.
-      - title: "Segui lo stato della richiesta"
+          Premi **Gestisco io questa sala**: non serve che qualcuno approvi.
+      - title: "Se ha già un gestore, la chiedi a lui"
         text: >-
-          Dal profilo, alla voce «Le mie richieste gestore», vedi se è in
-          attesa, accettata o rifiutata. Finché è in attesa puoi annullarla.
+          Scrivi perché e premi **Chiedi di gestirla**. Il gestore riceve un
+          avviso e decide se passartela. Le tue richieste sono nel profilo,
+          alla voce «Le mie richieste gestore»: finché una è in attesa puoi
+          annullarla.
         shot: richieste-gestore
 
   - type: note
     tone: info
     text: >-
-      Questa richiesta viene di solito verificata fuori dall'app — una
-      telefonata al circolo — perché chiunque potrebbe chiedere di gestire una
-      sala qualsiasi. Se ci mette qualche giorno, è normale.
+      Ogni modifica alla scheda resta scritta, con chi l'ha fatta e quando:
+      tutti vedono l'ultima, chi cura la scheda vede l'intera storia. Se
+      qualcuno si è preso una sala che non è sua, scrivi a un amministratore,
+      che può togliergliela.
 
   - type: heading
     id: cosa_cambia
@@ -123,8 +127,8 @@ blocks:
           materiale di cui hai i diritti. Le gare non ne risentono.
       - name: "Se cambi idea"
         text: >-
-          Entrambi i ruoli si possono revocare: chiedilo a un amministratore.
-          Le gare che hai già creato restano dove sono.
+          Una sala la lasci da solo, dalla sua scheda, con **Non la gestisco
+          più**. Per il ruolo di direttore chiedi a un amministratore. Le gare che hai già creato restano dove sono.
 
   - type: note
     tone: tip

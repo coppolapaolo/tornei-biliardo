@@ -32,13 +32,14 @@ class Ambito(enum.Enum):
 
 #: Le azioni riservate all'amministratore che valgono come interventi. La
 #: configurazione della gamification non c'è: regola l'app, non aiuta nessuno.
+#: Le due sul gestore di una sala le fa di norma lui (ADR-102): qui contano le
+#: volte in cui è toccato all'amministratore.
 INTERVENTI: Mapping[str, Ambito] = {
     "admin.venue.create_venue": Ambito.SALE,
     "admin.venue.delete_venue": Ambito.SALE,
     "admin.venue.activate_venue": Ambito.SALE,
     "admin.venue.toggle_venue_status": Ambito.SALE,
     "admin.venue.process_venue_manager_request": Ambito.RUOLI,
-    "admin.venue.assign_venue_manager": Ambito.RUOLI,
     "admin.venue.revoke_venue_manager": Ambito.RUOLI,
     "admin.user.approve_director_request": Ambito.RUOLI,
     "admin.user.reject_director_request": Ambito.RUOLI,

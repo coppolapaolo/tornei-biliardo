@@ -4,15 +4,13 @@
 {% block title %}{{ _("Sale biliardo") }}{% endblock %}
 
 {% block page_title %}{{ _("Sale biliardo") }}{% endblock %}
-{% block page_sub %}{{ _("%(n)s sale registrate", n=venues_with_managers|length) }}{% endblock %}
+{% block page_sub %}{{ _("%(n)s sale registrate", n=venues|length) }}{% endblock %}
 
 {% block content %}
-{% if venues_with_managers %}
+{% if venues %}
 <div class="c7-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-    {% for item in venues_with_managers %}
-    {% set venue = item.venue %}
-    {% set manager = item.manager %}
-    {% set has_pending_request = item.has_pending_request %}
+    {% for venue in venues %}
+    {% set manager = gestori.get(venue.id) %}
     <article class="c7-card" style="display: flex; flex-direction: column;">
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
             <div style="min-width: 0;">
@@ -43,14 +41,6 @@
             {% else %}
             <a href="{{ url_for('admin.venue.venue_detail', venue_id=venue.id) }}" class="btn btn-secondary btn-sm" style="flex: 1;">{{ _("Dettagli") }}</a>
             {% endif %}
-
-            {% if not current_user.is_admin and not manager and current_user.can_access('request_venue_manager') %}
-            {% if has_pending_request %}
-            <a href="{{ url_for('player.my_venue_requests') }}" class="btn btn-warning btn-sm" style="flex: 1;">{{ _("Richiesta inviata") }}</a>
-            {% else %}
-            <button type="button" class="btn btn-success btn-sm" style="flex: 1;" data-bs-toggle="modal" data-bs-target="#venueManagerRequestModal{{ venue.id }}">{{ _("Diventa gestore") }}</button>
-            {% endif %}
-            {% endif %}
         </div>
     </article>
     {% endfor %}
@@ -61,50 +51,6 @@
     <h2 class="c7-empty__title">{{ _("Nessuna sala registrata") }}</h2>
     <p class="c7-empty__text">{{ _("Quando verranno aggiunte delle sale, le troverai qui.") }}</p>
 </div>
-{% endif %}
-
-<!-- Un modale per ogni sala senza gestore -->
-{% if not current_user.is_admin %}
-{% for item in venues_with_managers %}
-{% set venue = item.venue %}
-{% set manager = item.manager %}
-{% if not manager %}
-<div class="modal fade" id="venueManagerRequestModal{{ venue.id }}" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ _("Gestire %(name)s", name=venue.name) }}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Chiudi') }}"></button>
-            </div>
-            <form method="POST" action="{{ url_for('player.request_venue_manager') }}">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="hidden" name="venue_id" value="{{ venue.id }}">
-                <div class="modal-body">
-                    <p class="text-muted" style="margin: 0 0 14px; font-size: calc(13 * var(--c7-tpx));">{{ _("Chi gestisce una sala può:") }}</p>
-                    <ul style="margin: 0; padding-left: 18px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; line-height: 1.7;">
-                        <li>{{ _("Aggiornare le informazioni della sala") }}</li>
-                        <li>{{ _("Modificare servizi e dettagli") }}</li>
-                        <li>{{ _("Caricare le foto") }}</li>
-                        <li>{{ _("Gestire la numerazione dei tavoli") }}</li>
-                    </ul>
-
-                    <div style="margin-top: 18px;">
-                        <label for="notes{{ venue.id }}" class="form-label">{{ _("Motivazione") }}</label>
-                        <textarea class="form-control" name="notes" id="notes{{ venue.id }}" rows="3"
-                            placeholder="{{ _('Perché vuoi gestire questa sala? Hai già esperienza?') }}"></textarea>
-                        <div class="form-text">{{ _("Facoltativa, ma aiuta chi valuta la richiesta.") }}</div>
-                    </div>
-                </div>
-                <div class="modal-footer" style="display: flex; gap: 10px;">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Annulla") }}</button>
-                    <button type="submit" class="btn btn-primary" style="flex: 1;">{{ _("Invia la richiesta") }}</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-{% endif %}
-{% endfor %}
 {% endif %}
 
 {% endblock %}

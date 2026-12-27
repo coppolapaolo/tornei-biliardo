@@ -169,8 +169,9 @@ blocks:
     text: >-
       Finally there is a secondary role that adds to the others: the manager of
       a billiard venue, who can keep their venue's page up to date (address,
-      tables, opening hours). You ask for it from your profile, as with the
-      director role, and an administrator approves it.
+      tables, opening hours). You take it from the venue's page: straight away
+      if nobody manages it, otherwise by asking its manager. See [Managing a
+      venue](/aiuto/account/diventare_direttore).
 
   - type: heading
     id: istruttore

@@ -19,6 +19,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Il gestore di una sala si dichiara da sé.** Se nessuno gestisce la sala,
+  basta premere «Gestisco io questa sala» e vale da subito; se un gestore c'è,
+  la richiesta arriva a lui, che può passarla o rifiutare, e può lasciarla
+  quando vuole. Prima decideva sempre l'amministratore, e il pulsante non
+  compariva a nessuno perché chiedeva un traguardo irraggiungibile. In cambio
+  ogni modifica alla scheda resta scritta: chi, quando, che cosa (ADR-102).
 - **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
   l'app non conosce ne scrive il nome e la città, e la gara compare subito a
   chi gioca lì vicino. Prima la sala restava spenta e senza città finché

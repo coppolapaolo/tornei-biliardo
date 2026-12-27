@@ -3,11 +3,14 @@
 
 from typing import cast
 
-from flask import render_template, request, redirect, url_for, flash
+from flask import abort, flash, redirect, render_template, request, url_for
+from flask_babel import gettext as _
 from flask_login import login_required, current_user
 
-from models import db, User
-from utils import feature_required
+from models import User
+from models.location import gestione
+from models.status_enum import VenueManagerRequestStatus
+from utils.route_helpers import handle_service_action
 
 from . import player_bp
 
@@ -176,75 +179,46 @@ def update_auto_delete():
 
 @player_bp.route("/request_venue_manager", methods=["POST"])
 @login_required
-@feature_required("request_venue_manager")
 def request_venue_manager():
-    """Richiesta per diventare gestore di una sala specifica"""
-    if current_user.is_admin:
-        flash(
-            "Gli amministratori non hanno bisogno di richiedere "
-            "il ruolo di gestore sala.",
-            "info",
-        )
-        return redirect(url_for("admin.venue.venues_list"))
-
-    venue_id = request.form.get("venue_id")
-    notes = request.form.get("notes", "").strip()
-
-    if not venue_id:
-        flash("Errore: Sala non specificata.", "error")
-        return redirect(url_for("admin.venue.venues_list"))
-
-    try:
-        from models.user.venue_manager_service import VenueManagerService
-        from models import BilliardHall
-
-        new_request = VenueManagerService.create_venue_manager_request(
-            current_user.id, int(venue_id), notes
-        )
-
-        # Get venue for flash message
-        venue = db.session.get(BilliardHall, venue_id)
-
-        flash_message = f"Richiesta per gestire '{venue.name}' inviata con successo!"
-        if new_request.is_contested:
-            flash_message += (
-                " Nota: questa sala ha già un gestore, "
-                "l'admin valuterà la tua richiesta."
+    """«Gestisco io questa sala»: subito, o chiedendo a chi la gestisce."""
+    venue_id = request.form.get("venue_id", type=int)
+    if venue_id is None:
+        abort(400)
+    return handle_service_action(
+        action=lambda: gestione.chiedi_gestione(
+            current_user.id, venue_id, request.form.get("notes")
+        ),
+        redirect_url=url_for("admin.venue.venue_detail", venue_id=venue_id),
+        success_message=lambda richiesta: (
+            _("Ora gestisci %(sala)s.", sala=richiesta.venue.name)
+            if richiesta.status == VenueManagerRequestStatus.APPROVED.value
+            else _(
+                "Richiesta inviata a chi gestisce %(sala)s.", sala=richiesta.venue.name
             )
-        flash(flash_message, "success")
-
-    except ValueError as e:
-        flash(str(e), "error")
-
-    return redirect(url_for("admin.venue.venues_list"))
+        ),
+        error_prefix=None,
+    )
 
 
 @player_bp.route("/cancel_venue_manager_request/<int:request_id>", methods=["POST"])
 @login_required
 def cancel_venue_manager_request(request_id):
-    """Annulla una richiesta per diventare gestore di sala"""
-    try:
-        from models.user.venue_manager_service import VenueManagerService
-
-        VenueManagerService.cancel_venue_manager_request(
-            request_id, cast(User, current_user)
-        )
-        flash("Richiesta annullata con successo.", "success")
-    except Exception as e:
-        flash(f"Errore nell'annullare la richiesta: {str(e)}", "error")
-
-    return redirect(url_for("admin.venue.venues_list"))
+    """Annulla una richiesta di gestione ancora senza risposta."""
+    return handle_service_action(
+        action=lambda: gestione.annulla_richiesta(request_id, cast(User, current_user)),
+        redirect_url=url_for("player.my_venue_requests"),
+        success_message=_("Richiesta annullata."),
+        error_prefix=None,
+    )
 
 
 @player_bp.route("/my_venue_requests")
 @login_required
 def my_venue_requests():
-    """Visualizza le richieste di gestione venue dell'utente"""
+    """Le richieste di gestione fatte da chi legge."""
     if current_user.is_admin:
         return redirect(url_for("admin.venue.venue_manager_requests"))
-
-    from models.user.venue_manager_service import VenueManagerService
-
-    requests = VenueManagerService.get_venue_manager_requests_by_user(current_user.id)
-
-    return render_template("player/my_venue_requests.html", requests=requests)
+    return render_template(
+        "player/my_venue_requests.html",
+        requests=gestione.richieste_di(current_user.id),
+    )

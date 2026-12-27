@@ -39,9 +39,9 @@ blocks:
       It is added the first time someone [runs a competition in
       it](/aiuto/organizzare/creare_una_gara): they write its name and town,
       and from then on anyone can pick it. It shows among the nearby venues
-      once people have played there. If you are the one running the club, you
-      can also ask to look after its page: see [Becoming a director or venue
-      manager](/aiuto/account/diventare_direttore).
+      once people have played there. If you are the one running the club,
+      open its page and press **I manage this venue**: see [Managing a
+      venue](/aiuto/account/diventare_direttore).
 
   - type: heading
     id: disponibilita

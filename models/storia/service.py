@@ -49,12 +49,18 @@ def serializza(valore: Any) -> str:
     return str(valore).strip()
 
 
-def ruolo_di(utente: Any) -> Optional[str]:
-    """Con che titolo agisce chi modifica. Salvato sulla voce, non ricalcolato."""
+def ruolo_di(utente: Any, sala_id: Optional[int] = None) -> Optional[str]:
+    """Con che titolo agisce chi modifica. Salvato sulla voce, non ricalcolato.
+
+    Sulla scheda di una sala il titolo è gestirla; chi l'ha solo aggiunta non
+    ne ha uno.
+    """
     if utente is None:
         return None
     if getattr(utente, "is_admin", False):
         return "admin"
+    if sala_id is not None:
+        return "gestore" if utente.can_manage_venue(sala_id) else None
     return "direttore"
 
 
@@ -82,6 +88,7 @@ class StoriaModificheService:
         gara_id: Optional[int] = None,
         campionato_id: Optional[int] = None,
         playoff_config_id: Optional[int] = None,
+        billiard_hall_id: Optional[int] = None,
         autore: Any = None,
         motivo: Optional[str] = None,
         provenienza: str = SettingsChangeSource.GARA,
@@ -101,7 +108,8 @@ class StoriaModificheService:
         ]
         if not righe and azione == SettingsChangeAction.MODIFICA:
             return None
-        if gara_id is None and campionato_id is None and playoff_config_id is None:
+        oggetti = (gara_id, campionato_id, playoff_config_id, billiard_hall_id)
+        if all(oggetto is None for oggetto in oggetti):
             raise ValueError("Una voce della storia deve dire di cosa parla")
 
         motivo_pulito = (motivo or "").strip() or None
@@ -109,8 +117,9 @@ class StoriaModificheService:
             gara_id=gara_id,
             campionato_id=campionato_id,
             playoff_config_id=playoff_config_id,
+            billiard_hall_id=billiard_hall_id,
             author_id=getattr(autore, "id", None),
-            author_role=ruolo_di(autore),
+            author_role=ruolo_di(autore, billiard_hall_id),
             source=provenienza,
             action=azione,
             reason=motivo_pulito,
@@ -150,6 +159,15 @@ class StoriaModificheService:
             return []
         return (
             SettingsChange.query.filter(SettingsChange.playoff_config_id.in_(ids))
+            .order_by(SettingsChange.created_at.desc(), SettingsChange.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def voci_della_sala(billiard_hall_id: int) -> List[SettingsChange]:
+        """La storia della scheda di una sala, dalla voce più recente."""
+        return (
+            SettingsChange.query.filter_by(billiard_hall_id=billiard_hall_id)
             .order_by(SettingsChange.created_at.desc(), SettingsChange.id.desc())
             .all()
         )

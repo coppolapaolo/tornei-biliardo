@@ -740,39 +740,6 @@ class VenueManagerRequest(BaseModel):
         db.UniqueConstraint("user_id", "venue_id", name="_user_venue_request_uc"),
     )
 
-    # state helpers ---
-    def approve(self, admin: "User", admin_notes: str | None = None) -> None:
-        """Approve venue manager request and automatically assign venue."""
-        from ..status_enum import VenueManagerRequestStatus
-
-        self.status = VenueManagerRequestStatus.APPROVED
-        self.processed_at = utc_now()
-        self.processed_by = admin
-        if admin_notes:
-            self.admin_notes = admin_notes
-
-        # Automatically create venue management assignment
-        from .services import VenueManagementService
-
-        VenueManagementService.assign_venue_manager(self.user_id, self.venue_id, admin)
-
-    def reject(self, admin: "User", admin_notes: str | None = None) -> None:
-        """Reject venue manager request."""
-        from ..status_enum import VenueManagerRequestStatus
-
-        self.status = VenueManagerRequestStatus.REJECTED
-        self.processed_at = utc_now()
-        self.processed_by = admin
-        if admin_notes:
-            self.admin_notes = admin_notes
-
-    def cancel(self) -> None:
-        """Cancel venue manager request."""
-        from ..status_enum import VenueManagerRequestStatus
-
-        self.status = VenueManagerRequestStatus.CANCELLED
-        self.processed_at = utc_now()
-
     def __repr__(self) -> str:  # pragma: no cover
         return f"<VenueManagerRequest {self.id} {self.status}>"
 
@@ -804,12 +771,6 @@ class VenueManagement(BaseModel):
     __table_args__ = (
         db.UniqueConstraint("venue_id", "is_active", name="uq_venue_active_manager"),
     )
-
-    def revoke(self, admin: "User") -> None:
-        """Revoke venue management assignment."""
-        self.is_active = False
-        self.revoked_at = utc_now()
-        self.revoked_by = admin
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<VenueManagement {self.user_id} -> {self.venue_id}>"
