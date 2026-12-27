@@ -8,7 +8,7 @@
    aria-label="{{ _('Torna alle sale') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ _("Richieste di gestione") }}{% endblock %}
-{% block page_sub %}{{ _("Chi ha chiesto di gestire una sala") }}{% endblock %}
+{% block page_sub %}{{ _("In attesa del gestore: rispondi tu solo se non lo fa lui") }}{% endblock %}
 {% block page_actions %}
 <a href="{{ url_for('admin.venue.venues_list') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
   <i class="fas fa-arrow-left"></i>&nbsp;{{ _("Sale") }}
@@ -52,11 +52,6 @@
                                 <td>
                                     <strong>{{ request.venue.name }}</strong><br>
                                     <small class="text-muted">{{ request.venue.city or _("Città N/A") }}</small>
-                                    {% if request.is_contested %}
-                                        <br><span class="badge bg-danger">
-                                            <i class="fas fa-exclamation-triangle"></i> {{ _("CONTENZIOSO") }}
-                                        </span>
-                                    {% endif %}
                                 </td>
                                 <td>
                                     <small class="text-muted">{{ request.requested_at|datetime_local }}</small>
@@ -137,17 +132,10 @@
                                                             {% set chi = '<strong>' ~ request.user.username|e ~ '</strong>' %}
                                                             {% set quale = '<strong>' ~ request.venue.name|e ~ '</strong>' %}
                                                             <p>{{ _("Stai per rifiutare la richiesta di %(user)s per gestire %(venue)s.", user=chi, venue=quale)|safe }}</p>
-                                                            {% if request.is_contested %}
-                                                                <div class="alert alert-warning">
-                                                                    <i class="fas fa-exclamation-triangle"></i>
-                                                                    <strong>{{ _("Richiesta di contenzioso:") }}</strong> {{ _("Questa sala ha già un gestore.") }}
-                                                                </div>
-                                                            {% endif %}
                                                             <div class="mb-3">
-                                                                <label for="notes{{ request.id }}" class="form-label">{{ _("Motivo del rifiuto") }}{% if request.is_contested %} ({{ _("importante per contenzioso") }}){% else %} ({{ _("opzionale") }}){% endif %}</label>
+                                                                <label for="notes{{ request.id }}" class="form-label">{{ _("Motivo del rifiuto") }} ({{ _("opzionale") }})</label>
                                                                 <textarea class="form-control" name="admin_notes" id="notes{{ request.id }}" rows="3"
-                                                                          placeholder="{% if request.is_contested %}{{ _('Spiega perché mantieni l\'attuale gestore...') }}{% else %}{{ _('Spiega perché la richiesta è stata rifiutata...') }}{% endif %}"
-                                                                          {% if request.is_contested %}required{% endif %}></textarea>
+                                                                          placeholder="{{ _('Spiega perché la richiesta è stata rifiutata...') }}"></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="modal-footer">

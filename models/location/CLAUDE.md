@@ -55,7 +55,7 @@ Venue with facility and contact information.
 - `name`, `address`, `city`, `postal_code`, `country`
 - `phone`, `email`, `website`
 - `number_of_tables`, `table_names` (JSON), `table_types` (JSON)
-- `business_hours` (JSON), `hourly_rate`, `currency`
+- `business_hours` (free text), `hourly_rate`, `currency`
 - `is_active`, `verified`, `added_by_id`
 - `latitude`, `longitude` (for mapping)
 
@@ -85,6 +85,13 @@ Player availability at a specific venue.
 ### `sale.py`
 - `trova_o_aggiungi(nome, citta, tavoli, autore_id)` - The venue written in a gara form, added if missing
 
+### `gestione.py`
+- `chiedi_gestione(user_id, venue_id, motivo)` - Takes a venue with no manager at once, or asks its manager
+- `rispondi(request_id, chi, accetta)`, `togli_gestore(venue_id, chi)`, `gestore_di(venue_id)`
+
+### `scheda.py`
+- `modifica_tracciata(sala, autore)` - Context manager: what the block changes on the venue page goes to its history
+
 `get_available_players_at_venue` lives on
 `AvailabilityService` (`models/individual_match/availability_service.py`).
 
@@ -92,7 +99,8 @@ Player availability at a specific venue.
 
 ## Do Not
 
-- **Do not store JSON manually** - Use model methods for `table_names`, `business_hours`
+- **Do not store JSON manually** - Use model methods for `table_names`, `table_types`; read `servizi`, `numeri_tavoli`, `foto`, `orari`, never `get_amenities()` in a page
+- **Do not write a venue column directly** - Go through `LocationService.update_billiard_hall(..., autore=...)`, or the change leaves no trace
 - **Do not query without venue context** - Always scope availability to venue
 - **Do not call `db.session.commit()`** - Services use `@transactional`
 - **Do not filter venues by hand** - `sale.py` (ADR-102) decides which venues can be chosen (`sale_attive`, `elenco_per_i_moduli`), which show among the nearby ones (`fra_le_vicine`) and which venue a text means (`trova_sala`: a venue is a name plus a city)

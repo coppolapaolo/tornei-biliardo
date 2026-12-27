@@ -14,7 +14,7 @@
       <div style="font-size:calc(13 * var(--c7-tpx));color:var(--c7-ink-muted)">
         {{ voce.created_at|datetime_local }}
         · {% if voce.author %}{{ voce.author.username }}{% else %}{{ _('correzione dei dati') }}{% endif %}
-        {%- if voce.author_role == 'admin' %} ({{ _('amministratore') }}){% elif voce.author_role == 'direttore' %} ({{ _('direttore') }}){% endif %}
+        {%- if voce.author_role == 'admin' %} ({{ _('amministratore') }}){% elif voce.author_role == 'direttore' %} ({{ _('direttore') }}){% elif voce.author_role == 'gestore' %} ({{ _('gestore') }}){% endif %}
         {%- if voce.source == 'campionato' %} · {{ _('modificato dal campionato') }}{% elif voce.source == 'playoff' and storia_da != 'playoff' %} · {{ _('modificato dai playoff') }}{% elif voce.source == 'script' %} · {{ _('correzione dei dati') }}{% endif %}
         {%- if voce.from_round %} · {{ _('vale dal turno %(n)s', n=voce.from_round) }}{% endif %}
       </div>
@@ -32,6 +32,8 @@
       <div class="fw-bold mt-1">{{ _('Risposta registrata per conto del giocatore') }}</div>
       {% elif voce.action == 'riconferma' %}
       <div class="fw-bold mt-1">{{ _('Iscrizione riconfermata per conto del giocatore') }}</div>
+      {% elif voce.action == 'foto' %}
+      <div class="fw-bold mt-1">{{ _('Foto cambiata') }}</div>
       {% elif voce.action == 'ricalcolo' %}
       <div class="fw-bold mt-1">{{ _('Correzione a gara finita: la classifica è stata ricalcolata') }}</div>
       {% elif voce.action == 'proposta_accettata' %}

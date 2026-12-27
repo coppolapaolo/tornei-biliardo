@@ -4,6 +4,10 @@
 **Stato**: Accepted
 **Decisori**: Paolo Coppola
 
+> **Nota 2026-12-27**: l'apertura della transazione non è più un `BEGIN`
+> differito ma un `BEGIN IMMEDIATE`, e `_apri_transazione_sqlite` si chiama
+> `_prendi_il_turno_di_scrittura` (ADR-106). Il resto della decisione vale.
+
 ## Contesto
 
 Il decoratore `@transactional` (`models/transaction/manager.py`) apre una

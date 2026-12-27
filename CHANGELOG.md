@@ -24,6 +24,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca
   si prendono gli stessi punti dalle due parti. Nel riepilogo «a destra» e «a
   sinistra» sono quelle di chi ha tirato (#539).
+- **Il gestore di una sala si dichiara da sé.** Se nessuno gestisce la sala,
+  basta premere «Gestisco io questa sala» e vale da subito; se un gestore c'è,
+  la richiesta arriva a lui, che può passarla o rifiutare, e può lasciarla
+  quando vuole. Prima decideva sempre l'amministratore, e il pulsante non
+  compariva a nessuno perché chiedeva un traguardo irraggiungibile. In cambio
+  ogni modifica alla scheda resta scritta: chi, quando, che cosa (ADR-102).
 - **Punti di campionato anche oltre il sedicesimo posto.** In un campionato a
   piazzamenti il direttore tocca «Aggiungi una banda» e scrive quanto valgono
   i posti 17°-32°, poi 33°-64° e 65°-128°. Prima il modulo si fermava al 16°,
@@ -117,6 +123,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Due salvataggi nello stesso istante riescono entrambi.** Se due persone
+  segnavano insieme, il database poteva rifiutare subito una delle due, e chi
+  aveva premuto leggeva un errore generico. Ora il secondo aspetta il primo, di
+  solito pochi millisecondi, e riparte dal punteggio appena salvato: prima
+  poteva sommare a quello vecchio. Se l'attesa supera i cinque secondi, l'app
+  dice di riprovare (ADR-106).
 - **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
   sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
   una scrittura sul database; ora la aprono solo se c'è qualcosa da far
@@ -442,6 +454,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   faceva fallire il primo ritiro a gara in corso. Ora il form la rifiuta
   subito. In produzione non era capitato: l'interfaccia manda i valori
   giusti (#466).
+- **Gli errori spediti al servizio di controllo non portano più dati delle
+  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
+  stavano scrivendo: per una registrazione, il nome e l'hash della password.
+  Ora dice quale operazione è fallita e dove, senza i valori.
 
 ### Modificato
 

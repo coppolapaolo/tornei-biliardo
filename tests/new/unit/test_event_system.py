@@ -494,8 +494,8 @@ class TestNotificationEventHandlers:
     @patch(
         "models.events.notification_handlers.NotificationService.create_notification"
     )
-    def test_venue_manager_request_contested_handler(self, mock_create_notification):
-        """Test contested venue manager request creates high priority notification."""
+    def test_venue_manager_request_created_handler(self, mock_create_notification):
+        """La richiesta avvisa chi gestisce la sala (ADR-102)."""
         event = VenueManagerRequestCreatedEvent(
             request_id=1,
             user_id=123,
@@ -503,8 +503,7 @@ class TestNotificationEventHandlers:
             venue_id=456,
             venue_name="Test Pool Hall",
             motivation="I want to manage this venue",
-            admin_user_ids=[1],
-            is_contested=True,
+            manager_id=77,
         )
 
         EventBus.publish(event)
@@ -513,5 +512,6 @@ class TestNotificationEventHandlers:
         call_kwargs = mock_create_notification.call_args[1]
 
         assert call_kwargs["priority"] == NotificationPriority.HIGH
-        assert "(CONTESA)" in _testo(call_kwargs["title"])
-        assert "ATTENZIONE" in _testo(call_kwargs["message"])
+        assert call_kwargs["user_id"] == 77
+        assert "Test Pool Hall" in _testo(call_kwargs["title"])
+        assert "I want to manage this venue" in _testo(call_kwargs["message"])

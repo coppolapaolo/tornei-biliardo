@@ -129,14 +129,8 @@
                         <!-- Gestione numerazione tavoli -->
                         <div class="mt-3">
                             <strong>{{ _("Numerazione Tavoli:") }}</strong>
-                            {% set table_numbers = [] %}
-                            {% for amenity in venue.get_amenities() %}
-                                {% if amenity.startswith("Tavoli:") %}
-                                    {% set _void = table_numbers.append(amenity) %}
-                                {% endif %}
-                            {% endfor %}
-                            {% if table_numbers %}
-                                <p class="text-success">{{ table_numbers[0].replace("Tavoli: ", "") }}</p>
+                            {% if venue.numeri_tavoli %}
+                                <p class="text-success">{{ venue.numeri_tavoli }}</p>
                             {% else %}
                                 <p class="text-muted">{{ _("Standard") }} (1-{{ venue.number_of_tables or 'N' }})</p>
                             {% endif %}
@@ -149,7 +143,7 @@
                                            name="table_numbers"
                                            class="form-control"
                                            placeholder="{{ _('es: 1,2,3,A,B,C') }}"
-                                           value="{% if table_numbers %}{{ table_numbers[0].replace('Tavoli: ', '') }}{% endif %}">
+                                           value="{{ venue.numeri_tavoli or '' }}">
                                     <button type="submit" class="btn btn-outline-primary">
                                         <i class="fas fa-save"></i> {{ _("Aggiorna") }}
                                     </button>
@@ -172,15 +166,9 @@
                         {% endif %}
 
                         <p><strong>{{ _("Servizi:") }}</strong></p>
-                        {% set filtered_amenities = [] %}
-                        {% for amenity in stats.amenities %}
-                            {% if not amenity.startswith("Tavoli:") and not amenity.startswith("Foto:") %}
-                                {% set _void = filtered_amenities.append(amenity) %}
-                            {% endif %}
-                        {% endfor %}
-                        {% if filtered_amenities %}
+                        {% if venue.servizi %}
                             <ul class="list-unstyled">
-                                {% for amenity in filtered_amenities %}
+                                {% for amenity in venue.servizi %}
                                     <li><i class="fas fa-check text-success"></i> {{ amenity }}</li>
                                 {% endfor %}
                             </ul>
@@ -191,61 +179,13 @@
                 </div>
             </div>
         </div>
+
+        {% include "components/_storia_scheda_sala.html" %}
     </div>
 
     <!-- Sidebar con Statistiche e Foto -->
     <div class="col-lg-4">
-        <!-- Gestione Sala -->
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5><i class="fas fa-user-cog"></i> {{ _("Gestione Sala") }}</h5>
-            </div>
-            <div class="card-body">
-                {% if manager %}
-                    <div class="text-center mb-3">
-                        <i class="fas fa-user-circle fa-3x text-primary mb-2"></i>
-                        <h6><a href="{{ url_for('admin.user.user_detail', user_id=manager.id) }}" class="text-decoration-none">{{ manager.username }}</a></h6>
-                        <small class="text-muted">{{ _("Gestore Attuale") }}</small>
-                    </div>
-                    <form method="POST" action="{{ url_for('admin.venue.revoke_venue_manager', assignment_id=manager.id) }}"
-                          onsubmit='return confirmSubmit(this, {{ _("Sei sicuro di voler revocare la gestione di questa sala?")|tojson }})'>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn btn-outline-danger btn-sm w-100">
-                            <i class="fas fa-user-times"></i> {{ _("Revoca Gestione") }}
-                        </button>
-                    </form>
-                {% else %}
-                    <p class="text-muted text-center mb-3">
-                        <i class="fas fa-user-slash fa-2x"></i><br>
-                        {{ _("Nessun gestore assegnato") }}
-                    </p>
-                {% endif %}
-
-                {% if eligible_users %}
-                    <hr>
-                    <form method="POST" action="{{ url_for('admin.venue.assign_venue_manager', venue_id=venue.id) }}">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <div class="mb-3">
-                            <label for="user_id" class="form-label">
-                                {% if manager %}{{ _("Cambia Gestore") }}{% else %}{{ _("Assegna Gestore") }}{% endif %}
-                            </label>
-                            <select class="form-select" name="user_id" id="user_id" required>
-                                <option value="">{{ _("Seleziona utente...") }}</option>
-                                {% for user in eligible_users %}
-                                    <option value="{{ user.id }}">
-                                        {{ user.username }}
-                                        {% if user.is_admin %}({{ _("Admin") }}){% elif user.is_director %}({{ _("Direttore di gara") }}){% endif %}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-sm w-100">
-                            <i class="fas fa-user-plus"></i> {{ _("Assegna Gestore") }}
-                        </button>
-                    </form>
-                {% endif %}
-            </div>
-        </div>
+        {% include "components/_gestione_sala.html" %}
 
         <!-- Statistiche -->
         <div class="card mb-4">
@@ -270,21 +210,10 @@
                 <h5><i class="fas fa-camera"></i> {{ _("Foto") }}</h5>
             </div>
             <div class="card-body">
-                {% set photos = [] %}
-                {% for amenity in venue.get_amenities() %}
-                    {% if amenity.startswith("Foto:") %}
-                        {% set _void = photos.append(amenity) %}
-                    {% endif %}
-                {% endfor %}
-                {% if photos %}
-                    {% for photo in photos %}
-                        {% set photo_path = photo.replace("Foto: ", "") %}
-                        {# Remove static/ prefix since it's already in the path #}
-                        {% set clean_path = photo_path.replace("static/", "", 1) if photo_path.startswith("static/") else photo_path %}
-                        <img src="{{ url_for('static', filename=clean_path) }}"
-                             alt="{{ _('Foto %(name)s', name=venue.name) }}"
-                             class="venue-photo mb-2">
-                    {% endfor %}
+                {% if venue.foto %}
+                    <img src="{{ url_for('static', filename=venue.foto) }}"
+                         alt="{{ _('Foto %(name)s', name=venue.name) }}"
+                         class="venue-photo mb-2">
                 {% else %}
                     <p class="text-muted text-center">{{ _("Nessuna foto caricata") }}</p>
                 {% endif %}
@@ -310,13 +239,13 @@
         </div>
 
         <!-- Orari -->
-        {% if venue.business_hours %}
+        {% if venue.orari %}
         <div class="card mb-4">
             <div class="card-header">
                 <h5><i class="fas fa-clock"></i> {{ _("Orari") }}</h5>
             </div>
             <div class="card-body">
-                <pre class="text-muted">{{ venue.business_hours }}</pre>
+                <p class="mb-0" style="white-space: pre-line;">{{ venue.orari }}</p>
             </div>
         </div>
         {% endif %}

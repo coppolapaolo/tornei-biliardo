@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 20:16 UTC
+> Last updated: 2026-12-27 21:12 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -2325,6 +2325,7 @@
 | `gara_id` | INTEGER | YES | FK→gara.id |  |  |
 | `campionato_id` | INTEGER | YES | FK→campionato.id |  |  |
 | `playoff_config_id` | INTEGER | YES | FK→playoff_configuration.id |  |  |
+| `billiard_hall_id` | INTEGER | YES | FK→billiard_hall.id |  |  |
 | `author_id` | INTEGER | YES | FK→user.id |  |  |
 | `author_role` | VARCHAR(20) | YES |  |  |  |
 | `source` | VARCHAR(20) | NO |  | gara |  |
@@ -2336,6 +2337,7 @@
 
 **Foreign Keys:**
 - `author_id` → `user.id` (ON DELETE SET NULL)
+- `billiard_hall_id` → `billiard_hall.id` (ON DELETE CASCADE)
 - `campionato_id` → `campionato.id` (ON DELETE CASCADE)
 - `gara_id` → `gara.id` (ON DELETE CASCADE)
 - `playoff_config_id` → `playoff_configuration.id` (ON DELETE CASCADE)
