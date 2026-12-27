@@ -32,7 +32,7 @@ from models.base import db, utc_now
 from models.exceptions import ValidationError
 from models.transaction.manager import transactional
 
-from .github_client import GitHubClient, IssueRemota
+from .github_client import GitHubClient, IssueRemota, Risposta
 from .models import (
     MAX_BODY_LENGTH,
     MAX_TITLE_LENGTH,
@@ -122,13 +122,17 @@ class FeedbackService:
     # ── Spedizione ─────────────────────────────────────────────────────────
 
     @staticmethod
-    @transactional(domain="feedback")
     def spedisci(segnalazione_id: int) -> bool:
         """Prova a far nascere la issue. `False` se non ci è riuscita.
 
         Non solleva mai per un guasto di GitHub: l'errore si annota sulla
         riga e il prossimo giro riprova. Chi chiama — la route dopo il
         salvataggio, o il job — non deve avere un modo di rompersi qui.
+
+        Non è `@transactional` di proposito: GitHub può metterci
+        `TIMEOUT_SECONDI`, e una transazione aperta per tutto quel tempo
+        farebbe aspettare chiunque altro voglia salvare. In transazione c'è
+        solo l'annotazione dell'esito.
         """
         segnalazione = db.session.get(FeedbackReport, segnalazione_id)
         if segnalazione is None or segnalazione.issue_number is not None:
@@ -141,6 +145,16 @@ class FeedbackService:
             corpo=FeedbackService.corpo_issue(segnalazione),
             etichette=[ETICHETTA_SEGNALAZIONE] + ([tipo.label_github] if tipo else []),
         )
+        return FeedbackService._annota_esito_invio(segnalazione_id, esito)
+
+    @staticmethod
+    @transactional(domain="feedback")
+    def _annota_esito_invio(segnalazione_id: int, esito: Risposta) -> bool:
+        """Scrive sulla riga com'è andata la spedizione. `True` se è issue."""
+        segnalazione = db.session.get(FeedbackReport, segnalazione_id)
+        if segnalazione is None:
+            # Cancellata mentre GitHub rispondeva: non c'è più dove scriverlo.
+            return False
 
         segnalazione.tentativi_invio = (segnalazione.tentativi_invio or 0) + 1
         if not esito.ok:
