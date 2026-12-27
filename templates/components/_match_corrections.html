@@ -11,7 +11,7 @@
    direttore l'ha scritto. Mai il colore da solo. #}
 {% set corrections = match.corrections %}
 {% if corrections %}
-<section class="c7-card c7-stack">
+<section class="c7-card c7-stack" id="correzioni">
     <div class="c7-kicker">
         <i class="fas fa-pen"></i>
         {{ ngettext('Risultato corretto', 'Risultato corretto %(num)s volte', corrections|length, num=corrections|length) }}

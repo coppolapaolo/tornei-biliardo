@@ -1499,6 +1499,10 @@
     document.getElementById('correggiSotto').textContent = nomi + (d.sub ? ' · ' + d.sub : '');
     document.getElementById('correggiForm').action = '/admin/match/' + d.matchId + '/correct';
     document.getElementById('correggiNota').value = '';
+    // Turno superato: cosa si ricalcola, o — nel tabellone — cosa resta fermo.
+    lati.dataset.vincitore = d.vincitore || '';
+    document.getElementById('correggiSuperato').hidden = !d.turnoSuperato || !!d.vincitore;
+    document.getElementById('correggiVincitoreFisso').hidden = !d.vincitore;
     aggiornaCorrezione();
     bootstrap.Modal.getOrCreateInstance(document.getElementById('correggiRisultatoModal')).show();
   }
@@ -1528,6 +1532,14 @@
     const max = parseInt(lati.dataset.max || '0', 10);
     const raceTo = lati.dataset.raceTo === '1';
     const completo = raceTo ? (p1 >= max || p2 >= max) && Math.max(p1, p2) === max : (p1 + p2 === max);
+    const vincitore = lati.dataset.vincitore;
+    if (completo && vincitore && vincitore !== (p1 > p2 ? '1' : '2')) {
+      document.getElementById('correggiInvia').disabled = true;
+      document.getElementById('correggiHint').textContent =
+        {{ _('Il turno dopo è già partito con %(nome)s, che deve restare in vantaggio.', nome='__N__')|tojson }}
+          .replace('__N__', document.getElementById('correggiNome' + vincitore).textContent);
+      return;
+    }
     document.getElementById('correggiInvia').disabled = !completo;
     document.getElementById('correggiHint').textContent = completo
       ? (p1 === p2

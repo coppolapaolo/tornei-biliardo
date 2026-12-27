@@ -224,8 +224,9 @@ blocks:
           minus sign instead.
       - name: "Reset a wrong match"
         text: >-
-          Puts the score back to zero keeping the same pair, who replay. This
-          is the correction to use when a result was entered wrongly.
+          Puts the score back to zero keeping the same pair, who replay. Only
+          in the current round. If you just need to change the score, use
+          **Correct**.
         hint: gara.reset_partita
 
   - type: shot
@@ -279,11 +280,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Starting a round locks the previous one"
+    title: "Check the scores before starting a round"
     text: >-
-      As soon as the new round starts, the previous round's matches become
-      **Locked**: they can no longer be corrected, because the pairings just
-      created are based on those results. Check the scores **before** pressing.
+      The new pairings come from those results. A wrong score can still be
+      **corrected** later, but the pairs already made stay as they are. The
+      previous round's matches, however, can no longer be **reset**.
 
   - type: text
     text: >-
@@ -317,20 +318,29 @@ blocks:
         values: "still easy"
         text: >-
           The round's matches are rows: tap the pencil on the row and
-          correct. Until you start the next round, results can be changed.
+          correct. The next round is paired on the corrected standings.
       - name: "The next round has already started"
         values: "think it over"
         text: >-
-          The matches are locked. To correct them you have to **cancel the next
-          round**: its matches are deleted and the pairs are freed. Then you
-          correct, and start again. The players in the cancelled round will
-          have to replay, so weigh up whether it is worth it.
+          Tap the pencil on the row and correct, as usual. The standings are
+          recalculated from that round on, but **the pairings already made
+          stay**. If you want new ones, and nobody has scored a rack yet, use
+          the round's «⋯» menu to cancel the start, correct, and start again.
+          In **brackets** you can change the score but not who won, because
+          the winner has already moved on. **Groups** can be corrected until
+          the final phase starts.
 
   - type: text
     text: >-
       Trios and matches played in sets are corrected from the same
       **Correct**, with the sheet to match: three numbers for a trio, one
       block per set for a match played in sets.
+
+  - type: text
+    text: >-
+      Next to a changed result you see **corrected**. Anyone can tap it to read
+      who corrected it, when, the score before and after, and why, if you
+      wrote it.
 
   - type: shot
     shot: gara-trio-correggi

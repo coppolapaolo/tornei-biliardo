@@ -21,6 +21,7 @@ from utils import (
     match_manager_required,
     rack_manager_required,
 )
+from models.exceptions import ConflictError
 from models.match.services import RackService
 from models.status_enum import MatchStatus
 from models.live_event import emit_gara_event, emit_match_event
@@ -77,12 +78,19 @@ def set_match_result_direct(match_id):
         player1_score = int(request.form["player1_score"])
         player2_score = int(request.form["player2_score"])
 
-        RackService.set_match_result_direct(match_id, player1_score, player2_score)
-
-        from models.match.models import Match
         from models.competition.round_service import RoundService
 
+        # Una partita chiusa si cambia solo con la correzione, che ne lascia
+        # traccia: di qui il risultato si riscriveva in silenzio, anche in un
+        # turno superato (2026-12-27).
         match = db.session.get(Match, match_id)
+        if match and MatchStatus.is_finished(match.status):
+            raise ConflictError(
+                _("La partita è chiusa: si cambia con «Correggi il risultato».")
+            )
+
+        RackService.set_match_result_direct(match_id, player1_score, player2_score)
+
         if match and match.gara_id:
             RoundService.update_round_progression(match.gara_id)
 
@@ -521,6 +529,7 @@ def remove_rack_admin(rack_id):
     """Rimuovi un rack (admin)"""
     try:
         # Prima ottieni le info del match per il round update e SSE
+        from models.competition.round_manager import AdvancedRoundManager
         from models.competition.round_service import RoundService
 
         rack = db.session.get(Rack, rack_id)
@@ -530,6 +539,13 @@ def remove_rack_admin(rack_id):
             match_id = rack.match_id
             if rack.match.gara_id:
                 gara_id = rack.match.gara_id
+
+        # In un turno superato, o a gara ferma, il risultato si cambia solo con
+        # la correzione, che ne lascia traccia.
+        if match_id is not None:
+            consentito, motivo = AdvancedRoundManager.can_modify_match(match_id)
+            if not consentito:
+                return jsonify({"error": motivo}), 409
 
         # Usa il service layer invece del direct database access
         result = RackService.remove_rack_admin(rack_id)

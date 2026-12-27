@@ -372,7 +372,7 @@ class TestTableAssignmentReassign:
         )
 
         assert success is False
-        assert "bloccato" in message.lower()
+        assert "turno successivo" in message.lower()
         assert swapped_id is None
 
         # Verify table unchanged

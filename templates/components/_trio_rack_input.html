@@ -349,8 +349,10 @@
                 <div class="alert alert-success text-center mb-3">
                     <i class="fas fa-check"></i>
                     <strong>{{ _('Partita conclusa') }}</strong>
+                    {% if match.score_can_change %}
                     <br>
                     <small class="text-muted">{{ _("Se l'ultimo triangolo è stato segnato per errore puoi ancora annullarlo, finché il direttore non valida il risultato.") }}</small>
+                    {% endif %}
                 </div>
             {% else %}
                 <div class="alert alert-success text-center mb-3">
@@ -386,17 +388,17 @@
                             <i class="fas fa-check"></i> {{ rack.winner.username }}
                         </span>
                     </div>
-                    {# La finestra si chiude col **sigillo del direttore**, non
-                       con la terza conferma: quel che i giocatori hanno
+                    {# La finestra si chiude col **sigillo del direttore** o con
+                       l'avvio del turno dopo (`score_can_change`), non con la
+                       terza conferma: quel che i giocatori hanno
                        concordato possono ancora disfarlo, come nella partita a
                        due. Prima la condizione era `not trio.is_completed`,
                        quindi l'annulla spariva nell'istante in cui l'ultimo
                        confermava. Il rifiuto vero sta sul server
                        (`TrioScoringService.remove_last_rack`): qui si decide
                        solo se mostrare il pulsante. #}
-                    {% set status_str = match.status.value|default(match.status) %}
                     {% if rack.can_undo and (user_can_manage or user_is_player)
-                          and status_str != MatchStatus.CLOSED_UNILATERALLY.value %}
+                          and match.score_can_change %}
                     <button class="btn btn-outline-danger btn-sm"
                             onclick="removeTrioLastRack(this)"
                             title="{{ _('Annulla ultimo triangolo') }}">
