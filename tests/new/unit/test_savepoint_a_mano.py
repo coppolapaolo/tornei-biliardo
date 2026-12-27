@@ -66,7 +66,7 @@ def test_premessa_il_begin_nested_nudo_dopo_letture_salva_da_solo(tabella):
 
     Se questo test diventa rosso, il driver ha smesso di comportarsi così — per
     esempio con una configurazione del motore diversa — e l'apertura esplicita
-    della transazione in `_apri_transazione_sqlite` va rivalutata.
+    della transazione in `_prendi_il_turno_di_scrittura` va rivalutata.
     """
     db.session.execute(text(f"SELECT COUNT(*) FROM {TABELLA}")).scalar()
     with db.session.begin_nested():

@@ -118,6 +118,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Due salvataggi nello stesso istante riescono entrambi.** Se due persone
+  segnavano insieme, il database poteva rifiutare subito una delle due, e chi
+  aveva premuto leggeva un errore generico. Ora il secondo aspetta il primo, di
+  solito pochi millisecondi, e riparte dal punteggio appena salvato: prima
+  poteva sommare a quello vecchio. Se l'attesa supera i cinque secondi, l'app
+  dice di riprovare (ADR-106).
 - **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
   sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
   una scrittura sul database; ora la aprono solo se c'è qualcosa da far
@@ -440,6 +446,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   faceva fallire il primo ritiro a gara in corso. Ora il form la rifiuta
   subito. In produzione non era capitato: l'interfaccia manda i valori
   giusti (#466).
+- **Gli errori spediti al servizio di controllo non portano più dati delle
+  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
+  stavano scrivendo: per una registrazione, il nome e l'hash della password.
+  Ora dice quale operazione è fallita e dove, senza i valori.
 
 ### Modificato
 

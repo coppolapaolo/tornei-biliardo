@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:12+0000\n"
+"POT-Creation-Date: 2026-12-27 21:40+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,27 +18,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app.py:313
+#: app.py:321
 msgid "Accedi per vedere questa pagina."
 msgstr "Log in to see this page."
 
-#: app.py:1114 templates/errors/403.html:3
+#: app.py:1122 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr "Access denied"
 
-#: app.py:1132
+#: app.py:1140
 msgid "Non è il tuo turno"
 msgstr "Not your turn yet"
 
-#: app.py:1133
+#: app.py:1141
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1152
+#: app.py:1142
+msgid "Riprova fra un momento"
+msgstr "Try again in a moment"
+
+#: app.py:1161
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1166
+#: app.py:1175
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -7076,6 +7080,10 @@ msgstr "done"
 #: templates/individual_match/tpa_referto.html:222
 msgid "Voce"
 msgstr "Item"
+
+#: models/transaction/manager.py:465
+msgid "Il sistema è occupato. Riprova fra un momento."
+msgstr "The system is busy. Try again in a moment."
 
 #: models/user/attivazione.py:206
 #, python-format
