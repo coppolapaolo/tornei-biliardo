@@ -46,7 +46,12 @@
            riempie `startFirstRound()` all'apertura. #}
         <div class="c7-flash c7-flash--warning" id="avviaGaraCategoriaWarn" hidden>
           <span class="c7-flash__ico"><i class="fas fa-exclamation"></i></span>
-          <div class="c7-flash__body"><div class="c7-flash__text" id="avviaGaraCategoriaWarnText"></div></div>
+          <div class="c7-flash__body"><div class="c7-flash__text" id="avviaGaraCategoriaWarnText"></div>
+            {% if gara.handicap_in_triangoli %}
+            {# Bootstrap chiude questo foglio prima di aprire l'altro. #}
+            <button type="button" class="btn btn-secondary mt-2" data-bs-toggle="modal" data-bs-target="#categorieModal"><i class="fas fa-layer-group"></i> {{ _('Apri le categorie') }}</button>
+            {% endif %}
+          </div>
         </div>
 
         <div class="c7-rows">

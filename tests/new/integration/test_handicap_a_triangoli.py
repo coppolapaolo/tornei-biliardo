@@ -503,13 +503,50 @@ class TestLeSchermate:
         categoria = db_session.get(type(categoria), categoria.id)
         assert (categoria.name, categoria.livello) == ("C", 3)
 
+    def test_le_categorie_si_preparano_prima_degli_iscritti(self, client, db_session):
+        """Scritte in ordine di forza, A, B e C trovano il livello già pronto."""
+        gara = _gara(db_session, "")
+        self._entra(client, db_session, gara)
+        for nome, atteso in (("A", 1), ("B", 2), ("C", 3)):
+            pagina = client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)
+            modulo = pagina.split("/categorie/create")[1].split("</form>")[0]
+            livello = modulo.split('name="livello"')[1].split('value="')[1]
+            assert livello.startswith(f'{atteso}"')
+            client.post(
+                f"/admin/gara/{gara.id}/categorie/create",
+                data={"name": nome, "livello": str(atteso)},
+            )
+        elenco = CategoriaService.list_for_gara(gara)
+        assert [(c.name, c.livello) for c in elenco] == [("A", 1), ("B", 2), ("C", 3)]
+
+    def test_un_livello_sbagliato_non_crea_la_categoria(self, client, db_session):
+        gara = _gara(db_session, "")
+        self._entra(client, db_session, gara)
+        client.post(
+            f"/admin/gara/{gara.id}/categorie/create",
+            data={"name": "A", "livello": "0"},
+        )
+        assert CategoriaService.list_for_gara(gara) == []
+
+    def test_la_categoria_senza_livello_si_vede(self, client, db_session):
+        gara = _gara(db_session, "AC", livelli={"A": 1})
+        self._entra(client, db_session, gara)
+        pagina = client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)
+        assert "2 categorie · 1 senza livello" in pagina
+        foglio = pagina.split('id="categorieModal"')[1]
+        assert foglio.count('c7-state--warn">senza livello') == 1
+        avvio = pagina.split('id="avviaGaraModal"')[1].split("</form>")[0]
+        assert 'data-bs-target="#categorieModal"' in avvio
+
     def test_con_l_handicap_al_tavolo_il_livello_non_si_chiede(
         self, client, db_session
     ):
         gara = _gara(db_session, "AC", handicap_type=HandicapType.AL_TAVOLO.value)
         self._entra(client, db_session, gara)
         pagina = client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)
+        assert "/categorie/create" in pagina
         assert 'name="livello"' not in pagina
+        assert "senza livello" not in pagina
 
     def test_la_card_del_direttore_porta_limite_e_vantaggio(self, client, db_session):
         gara = _avviata(db_session, "AC", matchmaking_strategy="random", rounds_count=1)

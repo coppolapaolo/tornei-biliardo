@@ -48,12 +48,14 @@
 {%- if _con_categorie and (quali == 'tutte' or (quali == 'modificabili') == categorie_editable) -%}
 {%- set _n = categorie_all|length -%}
 {%- set _k = iscritti_senza_categoria or 0 -%}
+{%- set _l = categorie_senza_livello or 0 -%}
 {%- set _sub -%}
 {%- if _n %}{{ ngettext('%(num)d categoria', '%(num)d categorie', _n) }}{% else %}{{ _('nessuna categoria') }}{% endif -%}
+{%- if _l %} · {{ _('%(n)s senza livello', n=_l) }}{% endif -%}
 {%- if categorie_editable %}{{ senza_categoria() }}{% else %} · {{ _('fissate dal sorteggio') }}{% endif -%}
 {%- endset -%}
 {{ d.riga('fa-layer-group', _('Categorie'), _sub,
-          tone=('locked' if not categorie_editable else ('warn' if _k else ('ok' if _n else 'neutral'))),
+          tone=('locked' if not categorie_editable else ('warn' if _k or _l else ('ok' if _n else 'neutral'))),
           button=True, right=_chev,
           attrs='data-bs-toggle="modal" data-bs-target="#categorieModal" data-categorie-vivo') }}
 {%- endif -%}
@@ -75,13 +77,23 @@
 {%- endmacro %}
 
 {# La testa di una voce dell'elenco: la stessa riga, da leggere o da aprire. #}
-{% macro _voce(icona, nome, iscritti, attiva, apribile, quota=none, livello=none) -%}
+{% macro _voce(icona, nome, iscritti, attiva, apribile, quota=none, livello=none, manca_livello=false) -%}
 <span class="c7-tile c7-tile--sm {{ 'c7-tile--neutral' if attiva else 'c7-tile--locked' }}"><i class="fas {{ icona }}"></i></span>
 <span class="c7-rows__main">
   <span class="c7-rows__title d-block">{{ nome }}</span>
   <span class="c7-rows__sub d-block">{{ _sotto(iscritti, attiva, quota, livello) }}</span>
 </span>
+{% if manca_livello %}<span class="c7-state c7-state--warn">{{ _('senza livello') }}</span>{% endif %}
 {% if apribile %}<i class="fas fa-chevron-down c7-rows__chev c7-voce__chev" aria-hidden="true"></i>{% endif %}
+{%- endmacro %}
+
+{# Il livello dell'handicap in triangoli (ADR-095), su una riga sua. #}
+{% macro _campo_livello(livello) -%}
+<label class="c7-elenco__livello">
+  <span>{{ _('Livello (1 è la più forte)') }}</span>
+  <input type="number" name="livello" class="form-control c7-num" min="1" max="20" step="1" inputmode="numeric"
+         value="{{ livello if livello is not none else '' }}">
+</label>
 {%- endmacro %}
 
 {# ---- I fogli ---- #}
@@ -222,13 +234,26 @@
         </div>
       </div>
       <div class="modal-body c7-stack" data-categorie-vivo>
+        {% if categorie_editable %}
+        <form method="POST" action="{{ url_for('admin.competition.create_categoria', gara_id=gara.id) }}" class="c7-elenco__campo">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ _ritorno }}#categorie">
+          <input type="text" name="name" class="form-control" maxlength="50" required
+                 placeholder="{{ _('Nuova categoria, es. A') }}" aria-label="{{ _('Nome della nuova categoria') }}">
+          {% if gara.handicap_in_triangoli %}{{ _campo_livello(prossimo_livello) }}{% endif %}
+          <button type="submit" class="btn btn-primary" aria-label="{{ _('Aggiungi categoria') }}" title="{{ _('Aggiungi categoria') }}">
+            <i class="fas fa-plus"></i>
+          </button>
+        </form>
+        {% endif %}
+
         {% if categorie_all %}
         <div class="c7-rows c7-elenco">
           {% for categoria in categorie_all %}
           {% set iscritti = categoria_counts.get(categoria.id, 0) %}
           {% if categorie_editable %}
           <details class="c7-voce">
-            <summary class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, true, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none) }}</summary>
+            <summary class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, true, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none, gara.handicap_in_triangoli and categoria.is_active and categoria.livello is none) }}</summary>
             <div class="c7-voce__corpo c7-stack">
               <form method="POST" action="{{ url_for('admin.competition.rename_categoria', gara_id=gara.id, categoria_id=categoria.id) }}" class="c7-elenco__campo">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -241,12 +266,7 @@
                        value="{{ formatta_quota(categoria.entry_fee) if categoria.entry_fee is not none else '' }}"
                        aria-label="{{ _('Quota della categoria, in euro') }}" title="{{ _('Quota della categoria, in euro') }}">
                 {% if gara.handicap_in_triangoli %}
-                {# Il livello dell'handicap in triangoli (ADR-095). #}
-                <label class="c7-elenco__livello">
-                  <span>{{ _('Livello (1 è la più forte)') }}</span>
-                  <input type="number" name="livello" class="form-control c7-num" min="1" max="20" step="1" inputmode="numeric"
-                         value="{{ categoria.livello if categoria.livello is not none else '' }}">
-                </label>
+                {{ _campo_livello(categoria.livello) }}
                 {% endif %}
                 <button type="submit" class="btn btn-secondary">{{ _('Salva') }}</button>
               </form>
@@ -271,18 +291,18 @@
             </div>
           </details>
           {% else %}
-          <div class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, false, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none) }}</div>
+          <div class="c7-rows__row">{{ _voce('fa-layer-group', categoria.name, iscritti, categoria.is_active, false, categoria.entry_fee, categoria.livello if gara.handicap_in_triangoli else none, gara.handicap_in_triangoli and categoria.is_active and categoria.livello is none) }}</div>
           {% endif %}
           {% endfor %}
         </div>
         {% else %}
-        <div class="c7-nota">{{ _('Nessuna categoria. Scrivine una accanto a un iscritto e comparirà qui.') }}</div>
+        <div class="c7-nota">{{ _('Nessuna categoria. Aggiungile qui, oppure scrivile accanto agli iscritti.') }}</div>
         {% endif %}
 
         <div class="c7-nota">
           {% if gara.handicap_in_triangoli %}{{ _('Fra due giocatori, chi è di categoria inferiore parte da +1 per ogni livello di differenza: senza categoria, o senza livello, il turno non parte. Un cambio vale dal turno successivo.') }}{% endif %}
           {% if gara.effective_has_handicap %}{{ _('In una gara con handicap l’Elo si aggiorna solo nelle partite fra giocatori della stessa categoria.') }}{% else %}{{ _('Senza handicap le categorie servono al listino delle quote: non cambiano l’Elo e non cambiano le partite.') }}{% endif %}
-          {% if categorie_editable %}{{ _('Le categorie si scrivono accanto a ogni iscritto: un nome nuovo entra da solo in elenco. Da qui si riparano i refusi.') }}{% endif %}
+          {% if categorie_editable %}{{ _('Le categorie si scrivono accanto a ogni iscritto: un nome nuovo entra da solo in elenco.') }}{% endif %}
         </div>
         {% if not categorie_editable and gara.effective_has_handicap %}
         <div class="c7-nota">{{ _('Il primo turno è partito: le categorie hanno già deciso quali partite contano per l’Elo e non si modificano più.') }}</div>

@@ -25,7 +25,7 @@ vincolo:
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from flask_babel import gettext as _, ngettext
 
@@ -205,7 +205,7 @@ class CategoriaService:
 
     @staticmethod
     @transactional(domain="categoria")
-    def create(gara, name: str, actor=None) -> Categoria:
+    def create(gara, name: str, actor=None, livello: Optional[int] = None) -> Categoria:
         """Aggiunge una voce all'elenco della competizione."""
         if actor is not None:
             CategoriaService._assert_can_manage(gara, actor)
@@ -217,7 +217,9 @@ class CategoriaService:
             raise ConflictError(
                 _("La categoria «%(nome)s» è già in elenco", nome=existing.name)
             )
-        return CategoriaService._build(gara, cleaned)
+        categoria = CategoriaService._build(gara, cleaned)
+        categoria.livello = livello
+        return categoria
 
     @staticmethod
     @transactional(domain="categoria")
@@ -247,6 +249,16 @@ class CategoriaService:
                 _("Il livello va da 1, la più forte, a %(max)s", max=MAX_LIVELLO)
             )
         return int(pulito)
+
+    @staticmethod
+    def prossimo_livello(categorie: Iterable[Categoria]) -> Optional[int]:
+        """Il livello da proporre per una categoria nuova: dopo la più debole.
+
+        È una proposta che si vede e si cambia, non un livello supposto: chi
+        scrive A, B e C in quest'ordine non deve numerarle.
+        """
+        proposto = max((c.livello or 0 for c in categorie), default=0) + 1
+        return proposto if proposto <= MAX_LIVELLO else None
 
     @staticmethod
     @transactional(domain="categoria")
@@ -471,10 +483,17 @@ class CategoriaService:
         frasi = []
         if senza_categoria:
             frasi.append(
-                _("Senza categoria: %(nomi)s.", nomi=", ".join(senza_categoria))
+                _(
+                    "Senza categoria: %(nomi)s. Scrivila accanto al nome.",
+                    nomi=", ".join(senza_categoria),
+                )
             )
         if senza_livello:
             frasi.append(
-                _("Categorie senza livello: %(nomi)s.", nomi=", ".join(senza_livello))
+                _(
+                    "Categorie senza livello: %(nomi)s. Scrivilo nell'elenco "
+                    "«Categorie»: 1 è la più forte.",
+                    nomi=", ".join(senza_livello),
+                )
             )
         return frasi

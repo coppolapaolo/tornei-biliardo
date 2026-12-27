@@ -9,9 +9,9 @@ Due forme diverse, per due gesti diversi:
 - **assegnare** è JSON, perché il combo salva sul posto mentre si scende
   l'elenco degli iscritti. Con una gara da 32 persone il salvataggio a form
   significherebbe 32 ricariche che riportano ogni volta in cima alla pagina;
-- **gestire l'elenco** (rinomina, disattiva, elimina) resta form + redirect:
-  sono gesti rari e di riparazione, e il messaggio di errore conta più della
-  fluidità.
+- **gestire l'elenco** (aggiungi, rinomina, disattiva, elimina) resta form + redirect:
+  sono gesti rari, di preparazione o di riparazione, e il messaggio di errore
+  conta più della fluidità.
 
 Il combo manda un **nome**, non un id: è ciò che rende «definire l'elenco» e
 «assegnare» un gesto solo. Chi organizza scrive «B» sul primo iscritto e la
@@ -99,6 +99,26 @@ def set_inscription_categoria(gara_id: int, inscription_id: int):
 
 
 # ── Gestione dell'elenco: form + redirect ────────────────────────────────
+
+
+@competition_bp.route("/<int:gara_id>/categorie/create", methods=["POST"])
+@login_required
+@gara_manager_required
+def create_categoria(gara_id: int):
+    """Aggiunge una voce all'elenco, col suo livello se il foglio lo porta."""
+    gara = db.get_or_404(Gara, gara_id)
+
+    return handle_service_action(
+        action=lambda: CategoriaService.create(
+            gara,
+            request.form.get("name", ""),
+            current_user,
+            livello=CategoriaService.livello_dal_testo(request.form.get("livello")),
+        ),
+        redirect_url=_back_to_gara(gara_id),
+        success_message=_("Categoria aggiunta all'elenco"),
+        error_prefix=None,
+    )
 
 
 @competition_bp.route(

@@ -317,6 +317,22 @@ class TestElencoCondiviso:
         assert _inscription_of(seconda, giocatore).categoria.name == "B"
 
 
+class TestNuovaCategoriaDalFoglio:
+    def test_un_direttore_estraneo_non_aggiunge(self, db_session, client):
+        gara, _ = _gara(db_session)
+        _, estraneo = _gara(db_session)
+        _login(client, estraneo, "director123")
+        client.post(f"/admin/gara/{gara.id}/categorie/create", data={"name": "A"})
+        assert CategoriaService.list_for_gara(gara) == []
+
+    def test_un_doppione_non_si_aggiunge(self, db_session, client):
+        gara, director = _gara(db_session)
+        _login(client, director, "director123")
+        for nome in ("A", " a "):
+            client.post(f"/admin/gara/{gara.id}/categorie/create", data={"name": nome})
+        assert [c.name for c in CategoriaService.list_for_gara(gara)] == ["A"]
+
+
 class TestRigaEFoglioSiRileggono:
     """Il combo salva senza ricaricare: la pagina deve dire cosa rileggere."""
 
