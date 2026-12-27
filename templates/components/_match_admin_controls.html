@@ -141,14 +141,13 @@
     {# Correzione del risultato (issue #90). Compare a partita **chiusa** — o
        ferma «in attesa» dopo un annullamento, che è il caso da cui la issue è
        nata: lì il punteggio non si poteva più reinserire da nessuna parte.
-       Quando non si può correggere si dice **perché**: di solito il turno
-       successivo è già partito, e la via d'uscita è annullare quello. #}
+       Quando non si può correggere si dice **perché**. #}
     {% if not match.is_bye and (MatchStatus.is_finished(match.status) or match.status == MatchStatus.PENDING.value) %}
     {% set _tm = match.trio_match if match.is_trio else none %}
     <hr class="c7-divider">
     <div class="c7-stack" style="gap: 10px;">
         <h3 class="mb-0">{{ _('Correggi il risultato') }}</h3>
-        {% if match_can_correct %}
+        {% if correzione.consentita %}
         <form method="POST" action="{{ url_for('admin.match.correct_match_result', match_id=match.id) }}" class="c7-stack" style="gap:10px"
               onsubmit='return confirmSubmit(this, {{ _("I triangoli segnati uno per uno vengono cancellati: resta solo il punteggio finale. La correzione resterà visibile sulla partita. Procedere?")|tojson }}, {confirmText: {{ _("Correggi il risultato")|tojson }}, confirmClass: "btn-danger"})'>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -201,6 +200,10 @@
                 <input type="text" class="form-control" id="correctNote" name="note" maxlength="200"
                        placeholder="{{ _('Es. punteggio invertito in fase di inserimento') }}">
             </div>
+            {% if correzione.turno_superato %}
+            {% from "components/_avviso_correzione.html" import avviso_turno_superato with context %}
+            {{ avviso_turno_superato(correzione.vincitore_fissato) }}
+            {% endif %}
             <button type="submit" class="btn btn-secondary w-100">
                 <i class="fas fa-pen"></i> {{ _('Correggi il risultato') }}
             </button>
@@ -213,7 +216,7 @@
             <span class="c7-flash__ico"><i class="fas fa-lock"></i></span>
             <div class="c7-flash__body">
                 <div class="c7-flash__title">{{ _('Il risultato non si può correggere') }}</div>
-                <div class="c7-flash__text">{{ match_correct_reason }}</div>
+                <div class="c7-flash__text">{{ correzione.motivo }}</div>
             </div>
         </div>
         {% endif %}
@@ -223,7 +226,7 @@
     <!-- Reset Match - Always available for completed matches or matches with scores -->
     {% if reset_visible %}
     <button class="btn btn-danger" data-help="gara-reset-partita" onclick="{% if match.is_trio and match.trio_match %}resetTrio({{ match.trio_match.id }}){% else %}resetMatch({{ match.id }}){% endif %}">
-        <i class="fas fa-undo"></i> {{ _('Reset Partita') }}
+        <i class="fas fa-undo"></i> {{ _('Azzera la partita') }}
     </button>
     {% endif %}
 

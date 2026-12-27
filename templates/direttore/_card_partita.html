@@ -375,13 +375,13 @@
   <div class="c7-partita__hint">{% for num, a, b in _set.chiusi %}{{ a }}–{{ b }}{% if not loop.last %} <span class="c7-sep">·</span> {% endif %}{% endfor %}</div>
   {% elif stato == 'da_giocare' and not can_modify %}
   {% elif finita and match.corrections %}
-  <a href="{{ url_for('admin.match.match_detail', match_id=match.id) }}" class="c7-partita__corretto"
-     title="{{ _('Il risultato è stato corretto dopo la chiusura: apri la partita per vedere da cosa a cosa') }}">
+  <a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}" class="c7-partita__corretto"
+     title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}">
     <i class="fas fa-pen"></i> {{ _('corretto') }}
   </a>
   {% endif %}
   {% if not can_modify and not finita and not mia %}
-  <div class="c7-partita__nota"><i class="fas fa-lock"></i> {{ _('Il turno dopo è già avviato: questa partita non si tocca più.') }}</div>
+  <div class="c7-partita__nota"><i class="fas fa-lock"></i> {{ _('Il turno dopo è già avviato: questa partita non si riapre più.') }}</div>
   {% endif %}
   {% if _dest and not finita %}
   <div class="c7-partita__nota c7-partita__dove"><i class="fas fa-sitemap" aria-hidden="true"></i> {{ t.destinazione(_dest, match) }}</div>

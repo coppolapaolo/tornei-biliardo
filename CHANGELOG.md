@@ -19,6 +19,16 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Un risultato sbagliato si corregge in ogni turno.** A gara in corso il
+  direttore tocca la matita anche sulle partite dei turni passati. Gli
+  abbinamenti già fatti restano, le classifiche si ricalcolano da quel turno
+  in poi, e l'app lo dice prima di confermare. Nei tabelloni, se il turno dopo
+  è partito, si corregge il punteggio ma non chi ha vinto. Prima, per
+  sistemare un punteggio del turno 1 bisognava azzerare tutto il turno 2
+  (ADR-101).
+- **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
+  un risultato si apre la storia delle correzioni di quella partita. Nei turni
+  conclusi era solo testo.
 - **I KPI dicono se la community si regge da sola.** Da ora l'app conta le
   volte in cui è servito un amministratore: per le sale, i ruoli, gli account,
   le gare. Di ogni intervento resta che cosa, quando e chi l'ha fatto, mai la
@@ -74,6 +84,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Una partita di un turno passato non si riapre più dal telefono.** Un
+  giocatore poteva annullare l'ultimo triangolo di una partita confermata da
+  entrambi anche a turno successivo avviato, e la classifica di quel turno
+  spariva. Ora serve il direttore, con la correzione. Una partita chiusa non si
+  riscrive più nemmeno dall'indirizzo del risultato secco, che non lasciava
+  traccia.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.

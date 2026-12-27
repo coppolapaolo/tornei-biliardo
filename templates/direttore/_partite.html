@@ -14,12 +14,14 @@
 {% set _turno = conteggi.turno if conteggi else (gara.display_round or 1) %}
 {% set _concluso = turno_concluso %}
 
-{% macro riga_partita(match, correggibile) -%}
+{# `correzione` è il `PerimetroCorrezione` del turno della riga. #}
+{% macro riga_partita(match, correzione=none) -%}
 {% set _stato = stati_partite.get(match.id, 'conclusa') %}
 {% set _finita = _stato == 'conclusa' %}
 <div class="c7-rows__row c7-riga-partita{% if _stato == 'x' %} c7-riga-partita--x{% endif %}"
      data-match-id="{{ match.id }}" data-p1="{{ match.player1_score }}" data-p2="{{ match.player2_score }}"
      data-p1-name="{{ match.player1.username }}" data-p2-name="{{ match.player2.username if match.player2 else '' }}"
+     {% if correzione and correzione.turno_superato %}data-turno-superato="1" {% if correzione.vincitore_fissato %}data-vincitore="{{ 1 if match.winner_id == match.player1_id else 2 }}"{% endif %}{% endif %}
      data-max="{{ match.score_limit }}" data-min="{{ match.start_scores|join(',') }}" data-race-to="{{ '1' if match.effective_is_race_to else '0' }}"
      {% if match.is_trio and match.trio_match %}{% set _cfg = match.trio_match.trio_config %}data-correzione="trio" data-punti-trio="{{ match.trio_match.player_racks_list|join(',') }}"
      data-p3-name="{{ match.trio_match.player3.username }}" data-totale="{{ _cfg.total_played_racks }}" data-massimo="{{ _cfg.racks_played_per_player }}"
@@ -53,7 +55,8 @@
       {% if _girone_partita %}{{ _('Girone %(nome)s', nome=nome_del_girone(match.bracket_group)) }}{% endif %}
       {% if _nome_finale %}{{ t.nome_partita(_nome_finale, match.round_number) }}{% endif %}
       {% if (_girone_partita or _nome_finale) and _finita and match.corrections %} · {% endif %}
-      {% if _finita and match.corrections %}<i class="fas fa-pen" style="font-size:calc(9 * var(--c7-tpx))"></i> {{ _('corretto') }}{% endif %}
+      {% if _finita and match.corrections %}<a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}" class="c7-partita__corretto"
+         title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}"><i class="fas fa-pen"></i> {{ _('corretto') }}</a>{% endif %}
     </div>
     {% endif %}
   </div>
@@ -68,7 +71,7 @@
   {% if match.played_on_table or match.table_assignment %}
   <span class="c7-rows__sub c7-riga-partita__tavolo">{{ _('Tavolo') }} <span class="c7-num">{{ match.played_on_table or match.table_assignment }}</span></span>
   {% endif %}
-  {% if correggibile and _finita %}
+  {% if correzione and correzione.consentita and _finita %}
   <button type="button" class="c7-iconbtn" onclick="apriCorrezione(this)"
           aria-label="{% if match.is_trio and match.trio_match %}{{ _('Correggi il risultato di %(p1)s – %(p2)s – %(p3)s', p1=match.trio_match.player1.username, p2=match.trio_match.player2.username, p3=match.trio_match.player3.username) }}{% else %}{{ _('Correggi il risultato di %(p1)s – %(p2)s', p1=match.player1.username, p2=match.player2.username) }}{% endif %}" title="{{ _('Correggi il risultato') }}">
     <i class="fas fa-pen"></i>
@@ -114,11 +117,11 @@
     </div>
     {% endif %}
     <div class="c7-rows">
-      {% for match in partite_turno if match.id not in _x_aperte %}{{ riga_partita(match, match_can_modify.get(match.id, True)) }}{% endfor %}
+      {% for match in partite_turno if match.id not in _x_aperte %}{{ riga_partita(match, correzioni_turni.get(match.round_number)) }}{% endfor %}
     </div>
     <div class="c7-nota">
       {% if _turno < (gara.rounds_count or _turno) %}
-      {{ _('Per correggere una partita si tocca la sua riga: si può finché il turno %(n)s non è avviato.', n=_turno + 1) }}
+      {{ _('Per correggere una partita si tocca la sua riga: si può anche dopo aver avviato il turno %(n)s, ma gli abbinamenti già fatti restano.', n=_turno + 1) }}
       {% else %}
       {{ _('Per correggere una partita si tocca la sua riga: si può finché la gara non è chiusa.') }}
       {% endif %}
@@ -140,7 +143,7 @@
   <div class="c7-stack" style="gap:10px">
     {{ testata_turno(n, 'concluso') }}
     <div class="c7-rows">
-      {% for match in _del_turno %}{{ riga_partita(match, match_can_modify.get(match.id, False)) }}{% endfor %}
+      {% for match in _del_turno %}{{ riga_partita(match, correzioni_turni.get(match.round_number)) }}{% endfor %}
     </div>
   </div>
   {% endif %}
@@ -153,7 +156,7 @@
   <div class="c7-stack" style="gap:10px">
     {{ testata_turno(n, 'da_giocare') }}
     <div class="c7-rows c7-rows--spenta">
-      {% for match in _del_turno %}{{ riga_partita(match, False) }}{% endfor %}
+      {% for match in _del_turno %}{{ riga_partita(match) }}{% endfor %}
     </div>
   </div>
   {% endif %}

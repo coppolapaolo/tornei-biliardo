@@ -390,9 +390,9 @@ def match_scoring_state(match: Any, user: Any) -> Dict[str, Any]:
         elif p2 > p1:
             winner_id = getattr(match, "player2_id", None)
 
-    # Tornare indietro: nelle partite di gara anche dalla doppia conferma, che
-    # `ScoringService` riapre; la sfida individuale invece lo dice da sé, e
-    # confermata da entrambi è conclusa (2026-10-18, `score_can_change`).
+    # Tornare indietro: la partita lo dice da sé (`score_can_change`). Quella di
+    # gara anche dalla doppia conferma, finché il turno dopo non è partito; la
+    # sfida individuale confermata da entrambi è conclusa (2026-10-18).
     score_can_change = getattr(match, "score_can_change", None)
     if score_can_change is None:
         can_undo = in_progress or closed_by_players

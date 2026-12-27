@@ -85,9 +85,9 @@
            perché è cambiato, e i particolari stanno sulla pagina della
            partita (issue #90). #}
         {% if match.corrections %}
-        <a href="{{ url_for('admin.match.match_detail', match_id=match.id) }}"
+        <a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}"
            style="font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); white-space: nowrap;"
-           title="{{ _('Il risultato è stato corretto dopo la chiusura: apri la partita per vedere da cosa a cosa') }}">
+           title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}">
             <i class="fas fa-pen" style="font-size: calc(9 * var(--c7-tpx));"></i> {{ _('corretto') }}
         </a>
         {% endif %}

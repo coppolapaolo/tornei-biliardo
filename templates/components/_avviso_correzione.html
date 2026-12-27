@@ -1,0 +1,18 @@
+{# templates/components/_avviso_correzione.html — Design System 7c
+
+   Cosa succede correggendo una partita di un turno superato (SPECIFICHE.md,
+   «Correggere un risultato»). Lo usano il foglio della pagina della gara e il
+   form della pagina della partita. `vincitore_fissato` come in
+   `PerimetroCorrezione`. #}
+{% macro avviso_turno_superato(vincitore_fissato) -%}
+<div class="c7-flash c7-flash--warning">
+  <span class="c7-flash__ico"><i class="fas fa-triangle-exclamation"></i></span>
+  <div class="c7-flash__body">
+    <div class="c7-flash__title">{{ _('Il turno dopo è già partito') }}</div>
+    <div class="c7-flash__text">
+      {% if vincitore_fissato %}{{ _('Puoi correggere il punteggio, ma non chi ha vinto: è già passato al turno dopo.') }}
+      {% else %}{{ _('Le classifiche si ricalcolano da questo turno in poi. Gli abbinamenti già fatti restano.') }}{% endif %}
+    </div>
+  </div>
+</div>
+{%- endmacro %}

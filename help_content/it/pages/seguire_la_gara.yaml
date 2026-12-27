@@ -62,9 +62,8 @@ blocks:
         text: "Coppia già formata, partita non ancora cominciata. Spesso in attesa che si liberi un tavolo."
       - name: "Bloccato"
         text: >-
-          La partita appartiene a un turno già chiuso: il risultato non è più
-          modificabile perché il turno successivo è già partito e si basa su
-          quel risultato.
+          La partita appartiene a un turno già chiuso e non si riapre più. Se
+          il risultato è sbagliato, il direttore può ancora correggerlo.
       - name: "X a tavolino"
         text: >-
           Nessun avversario per quel turno, per via del numero dispari di

@@ -113,7 +113,8 @@ un'ora, sala, quota in aumento. Nessun ritiro automatico.
 
 ### AdvancedRoundManager
 - `get_round_lock_status(gara_id, round_number)` - LOCKED/UNLOCKED
-- `can_modify_match(match_id)` - Returns (bool, reason)
+- `can_modify_match(match_id)` - Riaprire: azzerare, tavolo, ritiro (solo turno corrente)
+- **Correggere** un risultato chiuso è un'altra domanda: `correzione_turni.perimetro_correzione` (ogni turno, ADR-101)
 - `reset_match_with_validation(match_id)` - Respects locking
 - `cancel_round(gara_id, round_number)` - Delete round matches
 
@@ -126,7 +127,7 @@ un'ora, sala, quota in aumento. Nessun ritiro automatico.
 - **Do not assume idempotency fails** - `create_round_with_strategy()` returns counts if round exists
 - **Do not call `db.session.commit()`** - All services use `@transactional`
 - **Do not hard-delete inscriptions** - Use soft delete/withdraw mechanisms
-- **Do not modify locked rounds** - Check `get_round_lock_status()` first
+- **Do not reopen matches of locked rounds** - Check `can_modify_match()`; correcting a result is allowed (`perimetro_correzione`)
 - **Do not confuse Random strategy** - Creates ALL rounds at startup, others create one at a time
 - **Do not create gare with non-sequential dates** - Gara N must have date/time >= gara N-1 (ADR-016)
 
