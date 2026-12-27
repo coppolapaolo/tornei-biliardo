@@ -60,7 +60,7 @@
     <input type="hidden" name="next" value="{{ request.path }}">
     <div>
       <label class="c7-label" for="slug" data-help="vetrina-indirizzo">{{ _("Indirizzo pubblico") }}</label>
-      <div class="input-group">
+      <div class="c7-indirizzo">
         <span class="input-group-text">{{ sito }}/g/</span>
         <input type="text" class="form-control" id="slug" name="slug" value="{{ gara.slug or '' }}"
                maxlength="60" placeholder="{{ _('open-di-natale-2026') }}">
