@@ -32,16 +32,6 @@ def _user(role: UserRole = UserRole.PLAYER, eliminato: bool = False):
     return u
 
 
-def test_gli_avvisi_kpi_trovano_gli_admin(db_session):
-    from models.kpi.notifications import KpiNotificationService
-
-    admin = _user(UserRole.ADMIN)
-    _user(UserRole.ADMIN, eliminato=True)
-    _user(UserRole.PLAYER)
-
-    assert KpiNotificationService.get_admin_user_ids() == [admin.id]
-
-
 def test_la_scheda_performance_conta_gli_utenti_non_eliminati(db_session):
     from models.gamification.community_leaderboard_service import (
         CommunityLeaderboardService,

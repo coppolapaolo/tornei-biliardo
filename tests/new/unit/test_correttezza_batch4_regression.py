@@ -1,7 +1,5 @@
 """Regression (review 2026-06-09, batch 4): correttezza dominio.
 
-- kpi/metrics_service: get_activation_rate sommava distinct(p1)+distinct(p2)
-  → doppio conteggio di chi gioca in entrambi i ruoli. Ora UNION.
 - individual_match/match_models: _check_multi_set_completion assegnava la
   vittoria a player2 anche in parità (exact-sets). Ora None su tie.
 - dashboard/section_builders: player_challenge_progress sovrascritto per gara
@@ -22,46 +20,6 @@ def _make_user(suffix, i):
     db.session.add(u)
     db.session.flush()
     return u
-
-
-# -------------------------------------------------------- activation rate
-@pytest.mark.unit
-def test_activation_rate_no_double_count(db_session):
-    """Un utente che gioca sia come p1 sia come p2 conta UNA volta."""
-    from models.match.models import Match
-    from models.status_enum import MatchStatus
-    from models.kpi.metrics_service import MetricsService
-
-    suffix = uuid.uuid4().hex[:8]
-    a = _make_user(suffix, 1)
-    b = _make_user(suffix, 2)
-    db.session.flush()
-
-    # a come player1 in un match, e come player2 in un altro (ruoli alternati).
-    db.session.add(
-        Match(
-            player1_id=a.id,
-            player2_id=b.id,
-            status=MatchStatus.CLOSED_UNILATERALLY.value,
-            round_number=1,
-        )
-    )
-    db.session.add(
-        Match(
-            player1_id=b.id,
-            player2_id=a.id,
-            status=MatchStatus.CLOSED_UNILATERALLY.value,
-            round_number=1,
-        )
-    )
-    db.session.commit()
-
-    total_users = User.query.filter(User.deleted_at.is_(None)).count()
-    rate = MetricsService.get_activation_rate()
-    # 2 giocatori distinti hanno giocato; il rate non deve superare 100% né
-    # contare a/b due volte (vecchio bug: distinct(p1)+distinct(p2)=4).
-    expected = round((2 / total_users) * 100, 1)
-    assert rate == expected
 
 
 # ------------------------------------------------- multi-set tie no winner

@@ -228,12 +228,8 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 
 | Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
 |-----------|--------|----------|-----------|------|-------------|
-| `/admin/kpi/` | GET | `admin.kpi.index` | `@admin_required` | UI page | Dashboard KPI e metriche di sistema |
-| `/admin/kpi/api/overview` | GET | `admin.kpi.api_overview` | `@admin_required` | JSON API | Metriche di sintesi per la dashboard |
-| `/admin/kpi/api/chart-data` | GET | `admin.kpi.api_chart_data` | `@admin_required` | JSON API | Serie storiche per i grafici |
-| `/admin/kpi/api/feature-usage` | GET | `admin.kpi.api_feature_usage` | `@admin_required` | JSON API | Utilizzo delle feature |
-| `/admin/kpi/api/check-alerts` | GET | `admin.kpi.api_check_alerts` | `@admin_required` | JSON API | Alert attivi sulle metriche |
-| `/admin/kpi/api/check-milestones` | POST | `admin.kpi.api_check_milestones` | `@admin_required` | JSON action | Verifica il raggiungimento dei milestone |
+| `/admin/kpi/` | GET | `admin.kpi.index` | `@admin_required` | UI page | I KPI, calcolati dai fatti (ADR-100) |
+| `/admin/kpi/performance` | GET | `admin.kpi.performance` | `@admin_required` | UI page | Costo del calcolo delle classifiche (ADR-037) |
 
 **Endpoint root:** `/admin/kpi`
 

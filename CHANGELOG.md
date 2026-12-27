@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **La pagina dei KPI risponde a poche domande.** Quante zone vivono da sole,
+  se chi arriva comincia, se chi comincia torna, quali funzioni servono, se
+  qualcuno la sta rovinando: ogni domanda dice a quale decisione serve. I
+  numeri si calcolano dalle partite, dalle prove e dalle iscrizioni con la
+  loro data, quindi la storia c'è già dal primo giorno. Spariscono i vecchi
+  contatori, le fotografie giornaliere, i traguardi e gli avvisi, che nessuno
+  usava. Il costo delle classifiche ha una pagina sua, «Performance» (ADR-100).
 - **Handicap in triangoli, per categoria.** Una gara con handicap ora ha un
   tipo: «concordato al tavolo», com'era, oppure «in triangoli». Nel secondo
   chi è di categoria inferiore parte da +1 per ogni livello di differenza, e

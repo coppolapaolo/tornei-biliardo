@@ -69,7 +69,7 @@ sono fatti:
 
 ### Negative
 
-- Il costo cresce con lo storico. La pagina legge al massimo un anno circa.
+- Il costo cresce con lo storico. La pagina legge circa sei mesi.
 - Chi elimina l'account sparisce anche dai mesi passati.
 - Ciò che non lascia un fatto non si misura: pagine viste, moduli abbandonati.
 

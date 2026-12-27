@@ -113,11 +113,6 @@ DOMAIN_GROUPS = {
         "billiard_hall",
         "user_location_availability",
     ],
-    "KPI & Analytics": [
-        "kpi_daily_snapshot",
-        "kpi_feature_usage",
-        "kpi_milestone",
-    ],
     "System": [
         "migrations_history",
     ],

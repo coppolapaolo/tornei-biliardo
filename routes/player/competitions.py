@@ -7,7 +7,6 @@ from flask_login import login_required, current_user
 
 from models import db, Gara, Inscription, Match
 from models.status_enum import GaraStatus
-from models.kpi import track_gara_inscription
 from utils import player_only, player_required
 from utils.analytics import AnalyticsEvent, track_event
 
@@ -75,7 +74,6 @@ def inscribe_to_gara(gara_id):
     )
 
     if inscription:
-        track_gara_inscription()  # KPI tracking
         track_event(
             AnalyticsEvent.GARA_INSCRIPTION,
             gara_id=gara_id,

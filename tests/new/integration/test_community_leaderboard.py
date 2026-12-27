@@ -96,7 +96,7 @@ class TestKpiPerformanceTab:
 
         client = app.test_client()
         _login(client, admin)
-        resp = client.get("/admin/kpi/?tab=performance")
+        resp = client.get("/admin/kpi/performance")
         assert resp.status_code == 200
         body = resp.get_data(as_text=True)
         assert "Performance" in body

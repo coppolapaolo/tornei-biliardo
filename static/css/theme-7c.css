@@ -1791,6 +1791,16 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 .c7-rows__row--wrap .c7-rows__main { flex: 1 1 60%; }
 .c7-rows__row--wrap .c7-rows__chev { margin-left: auto; }
 
+/* Una serie di settimane a barre (`components/_serie_settimane.html`). La
+   parte scura e' il valore, quella chiara il totale da cui e' presa. */
+.c7-serie { margin: 0; }
+.c7-serie__barre { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; height: 112px; }
+.c7-serie__sett { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+.c7-serie__n { font-family: var(--c7-font-mono); font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); text-align: center; }
+.c7-serie__barra { flex: 0 1 auto; min-height: 2px; display: flex; align-items: flex-end; border-radius: 4px; background: var(--c7-chart-soft); overflow: hidden; }
+.c7-serie__parte { width: 100%; background: var(--c7-accent); }
+.c7-serie__date { display: flex; justify-content: space-between; margin-top: 6px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
+
 /* Titolo di sezione, con l'azione facoltativa a destra ("Tutti", "Dettagli"). */
 /* Quando non c'è posto va a capo la riga, non il titolo: senza `wrap` il
    titolo si stringeva fino alla parola più lunga, e «Turno 2» diventava

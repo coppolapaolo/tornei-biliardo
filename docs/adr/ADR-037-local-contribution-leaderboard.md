@@ -99,7 +99,7 @@ promozione ai player col maturity-gate quando validato.
    - cache in memoria (TTL 300 s, `@cached`) su `cities_in_zone` e sul ranking
      contributo (**dati grezzi**, non oggetti ORM: si idratano gli `User`
      per-richiesta per evitare `DetachedInstanceError`);
-   - **osservabilità** nelle KPI admin (tab *Performance*):
+   - **osservabilità** nelle KPI admin (pagina *Performance*):
      `CommunityLeaderboardService.performance_stats()` espone contributori,
      città distinte, tempo di calcolo del board e una raccomandazione quando si
      superano le soglie (`PERF_CONTRIBUTORS_THRESHOLD=200`,
