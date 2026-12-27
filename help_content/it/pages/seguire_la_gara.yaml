@@ -167,8 +167,8 @@ blocks:
     title: "La gara non si è giocata"
     text: >-
       Se la gara in realtà non c'è stata, al posto del voto tocca **La gara
-      non si è giocata** e conferma. Quando lo dicono almeno due giocatori la
-      gara resta segnata come contesa. Classifica e podio non cambiano.
+      non si è giocata** e conferma. Quando lo dicono almeno due
+      giocatori, e più della metà di quelli registrati, la gara resta segnata come contesa. Classifica e podio non cambiano.
 
   - type: heading
     id: in_attesa
@@ -195,7 +195,8 @@ blocks:
       questa gara** e conferma. Lo può fare ogni iscritto, anche dopo i 7
       giorni. Da quel momento le tue partite di quella gara non contano più né
       per l'Elo né nel tuo profilo, e non spostano l'Elo dei tuoi avversari.
-      Quando lo dicono due iscritti la gara diventa **contestata**: chiunque
+      Quando lo dicono almeno due iscritti, e più della metà di quelli
+      registrati, la gara diventa **contestata**: chiunque
       la apra lo legge, e non conta per l'Elo di nessuno. La classifica della
       gara resta com'è.
 

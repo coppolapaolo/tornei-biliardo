@@ -203,3 +203,9 @@ volta, al posto del voto — ed è un fatto senza effetti.
 Il voto di chi organizza non conta più i giudizi delle gare in attesa poi
 contestate (`_gare_organizzate`): una gara finta con cinque amici che la
 votano non deve far diventare garante chi l'ha inventata.
+
+## Emendamento (2026-12-27): la soglia della contesa segue gli iscritti
+
+Due segnalazioni non bastano più: servono almeno due e più della metà dei
+registrati che erano in gara (`regole.gara_contesa`). Motivi nell'ADR-093,
+emendamento con la stessa data.

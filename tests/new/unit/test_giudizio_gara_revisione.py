@@ -136,10 +136,10 @@ def test_la_contesa_ripassata_dalla_soglia_resta_una(db_session):
     contesa resta una riga, e dal 2026-12-20 non avvisa nessuno (ADR-093)."""
     admin = _utente(db_session, UserRole.ADMIN)
     org = _utente(db_session, UserRole.DIRECTOR)
-    a, b, c, d = (_utente(db_session) for _ in range(4))
+    a, b, c = (_utente(db_session) for _ in range(3))
     gara = _gara(db_session, org)
     _partita(db_session, gara, a, b)
-    _partita(db_session, gara, c, d)
+    _partita(db_session, gara, b, c)
     db_session.commit()
 
     GiudizioService.segnala_non_giocata(gara.id, a.id)

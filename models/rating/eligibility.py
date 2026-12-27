@@ -48,7 +48,7 @@ class RatingExclusion(Enum):
     PROVA = "prova"
     #: La gara di chi non è ancora garante, nei giorni di attesa (ADR-093).
     GARANZIA_IN_ATTESA = "garanzia_in_attesa"
-    #: La gara contestata da due iscritti (ADR-093): fuori per tutti.
+    #: La gara contestata dagli iscritti (ADR-093): fuori per tutti.
     GARA_CONTESTATA = "gara_contestata"
     #: Uno dei giocatori ha detto «non ho giocato» (ADR-093).
     NON_GIOCATA = "non_giocata"

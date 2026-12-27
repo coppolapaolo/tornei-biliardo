@@ -370,6 +370,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Modificato
 
+- **Due account non bastano più a spegnere la gara di un altro.** La gara di
+  chi ha appena cominciato a organizzare smette di contare solo se dicono «non
+  ho giocato» almeno due iscritti e più della metà di quelli registrati. Prima
+  ne bastavano due qualsiasi. Ognuno toglie sempre le proprie partite da solo,
+  come prima (ADR-093).
 - **Il pari merito si mostra sempre sulla posizione più alta.** Chi è pari col
   primo è «1° pari merito», non secondo: le posizioni si leggono 1, 1, 3. Sono
   pari merito due giocatori uguali su tutti i criteri tranne il sorteggio, che

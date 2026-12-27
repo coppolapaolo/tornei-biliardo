@@ -30,7 +30,7 @@ from flask_babel import gettext as _
 from flask_babel import lazy_gettext as _l
 
 from models.base import db, utc_now
-from models.competition.models import Gara
+from models.competition.models import Gara, Inscription
 from models.exceptions import (
     ConflictError,
     NotFoundError,
@@ -46,9 +46,9 @@ from models.giudizio.models import (
 from models.giudizio.regole import (
     GIUDIZI_PER_MOSTRARE_IL_VOTO,
     ORE_PER_NON_DISPUTATA,
-    SEGNALAZIONI_PER_LA_CONTESA,
     VOTO_MASSIMO,
     VOTO_MINIMO,
+    gara_contesa,
 )
 from models.match.models import Match, TrioMatch
 from models.status_enum import EntityType, GaraStatus, MatchStatus
@@ -311,16 +311,36 @@ def da_giudicare(gara: Any, user: Any) -> bool:
     return puo_giudicare(gara, user) and giudizio_di(gara.id, user.id) is None
 
 
-def segnalazioni_di(gara_id: int) -> int:
-    """Quanti giocatori dicono che la gara non si è giocata."""
-    return int(
+def registrati_in_gara(gara: Any) -> set:
+    """Gli id di chi era in gara e può smentirla: la base della contesa.
+
+    Gli iscritti effettivi — non chi è rimasto in lista d'attesa o si è
+    ritirato prima di giocare — e chi ci ha giocato, anche se un'esclusione ne
+    ha cancellato l'iscrizione. Solo registrati, e non chi organizza o dirige.
+    """
+    ids = {i.user_id for i in Inscription.active_for_gara(gara.id)}
+    ids |= _giocatori_della_gara(gara.id)
+    utenti = db.session.execute(
+        db.select(User).where(User.id.in_(ids), User.is_placeholder.is_(False))
+    ).scalars()
+    return {u.id for u in utenti if not u.is_admin and not _dirige(u, gara)}
+
+
+def _e_contesa(gara: Any) -> bool:
+    """Se le segnalazioni raccolte bastano a rendere la gara contesa.
+
+    Segnalazioni e registrati si contano sulle stesse persone: chi era in
+    lista d'attesa toglie le proprie partite, ma non spegne la gara altrui.
+    """
+    segnalano = set(
         db.session.execute(
-            db.select(db.func.count(GiudizioGara.id)).where(
-                GiudizioGara.gara_id == gara_id, GiudizioGara.non_giocata.is_(True)
+            db.select(GiudizioGara.user_id).where(
+                GiudizioGara.gara_id == gara.id, GiudizioGara.non_giocata.is_(True)
             )
-        ).scalar()
-        or 0
+        ).scalars()
     )
+    registrati = registrati_in_gara(gara)
+    return gara_contesa(len(segnalano & registrati), len(registrati))
 
 
 def _url_del_giudizio(gara_id: int) -> str:
@@ -399,8 +419,8 @@ class GiudizioService:
     def segnala_non_giocata(gara_id: int, user_id: int) -> GiudizioGara:
         """Registra «la gara non si è giocata» — «non ho giocato».
 
-        Quando le segnalazioni arrivano a `SEGNALAZIONI_PER_LA_CONTESA` la
-        gara è contesa, e lo ricorda `GaraContesa`. Non avvisa nessuno: dal
+        Quando le segnalazioni bastano (`regole.gara_contesa`) la gara è
+        contesa, e lo ricorda `GaraContesa`. Non avvisa nessuno: dal
         2026-12-20 la contestazione agisce da sola (ADR-093, emendamento
         all'ADR-091).
 
@@ -439,7 +459,7 @@ class GiudizioService:
         db.session.add(giudizio)
         db.session.flush()
 
-        if segnalazioni_di(gara_id) >= SEGNALAZIONI_PER_LA_CONTESA:
+        if _e_contesa(gara):
             GiudizioService._apri_la_contesa(gara)
         # Sulla gara che attende la garanzia, passata l'attesa, l'ELO si
         # rigioca senza le partite tolte. Durante l'attesa non c'è niente da
@@ -524,6 +544,6 @@ __all__ = [
     "inizio_del_giudizio",
     "organizzatori_della_gara",
     "puo_giudicare",
-    "segnalazioni_di",
+    "registrati_in_gara",
     "voto_di_chi_organizza",
 ]

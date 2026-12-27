@@ -158,7 +158,8 @@ perdere gare legittime.
 ## Note Implementative
 
 - Regole e stato: `models/organizzatore/garanzia.py` (`GIORNI_DI_ATTESA`,
-  `GIUDIZI_PER_ESSERE_GARANTE`, `CONTESTAZIONI_PER_LA_GARA`).
+  `GIUDIZI_PER_ESSERE_GARANTE`); la soglia della contesa in
+  `models/giudizio/regole.py` (`gara_contesa`).
 - Migration: `migrations/20261221_garanzia_della_gara.py`.
 - ELO: `models/rating/eligibility.py`, `models/rating/calculation_service.py`
   (ordine dei ricalcoli), `models/rating/event_handlers.py`, `app.py`
@@ -172,6 +173,29 @@ perdere gare legittime.
 - Test: `tests/new/integration/test_garanzia_della_gara.py`,
   `tests/new/unit/test_specifiche_conformita.py`
   (`TestLaGaraDiChiNonEAncoraGarante`).
+
+## Emendamento (2026-12-27): serve più della metà degli iscritti registrati
+
+La soglia fissa di due contestazioni si raggiungeva con due account aperti
+apposta: pochi minuti di lavoro per spegnere una gara vera, e a rimetterci era
+chi organizzava per la prima volta. Ora servono **almeno due contestazioni e
+più della metà degli iscritti registrati**, senza chi organizza o dirige.
+
+- Segnalazioni e registrati si contano sulle **stesse persone**
+  (`registrati_in_gara`): iscritti effettivi e chi ha giocato. Chi era in lista
+  d'attesa può ancora togliere le proprie partite, ma non spegne la gara.
+- Ognuno toglie sempre le **proprie** partite da solo: una gara finta resta
+  senza effetti per chi la smentisce, anche quando la metà non si raggiunge.
+- La soglia è una sola anche per le gare dei garanti, dove la contesa resta un
+  fatto senza effetti (ADR-091).
+- Le gare già contestate restano come sono: `GaraContesa` è un fatto scritto.
+
+**Alternativa scartata**: contare solo contestazioni di persone «conosciute»,
+dentro un sistema di gradi di fiducia che toccava anche ELO e garanti. Il
+committente l'ha giudicata eccessiva per una community che deve ancora prendere
+piede: una regola si aggiunge pesando quanto costa il dispetto a chi lo fa, che
+cosa gli frutta e chi danneggia. Gonfiare il proprio ELO costa ore, frutta poco
+e si corregge con un ricalcolo; spegnere la gara di un altro costava minuti.
 
 ## Riferimenti
 

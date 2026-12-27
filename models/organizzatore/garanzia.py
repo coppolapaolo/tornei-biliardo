@@ -14,8 +14,9 @@ committente il 2026-12-20, SPECIFICHE.md «Chi organizza una gara»:
   silenzio, non la conferma;
 * un iscritto che dice «non ho giocato» toglie le sue partite di quella gara
   dal suo profilo e dall'ELO, anche dei suoi avversari in quelle partite;
-* con `CONTESTAZIONI_PER_LA_GARA` contestazioni la gara è **contestata**: non
-  conta per l'ELO di nessuno e non conta fra le gare organizzate.
+* quando contesta più della metà degli iscritti registrati, e almeno due
+  (`models.giudizio.regole.gara_contesa`), la gara è **contestata**: non conta
+  per l'ELO di nessuno e non conta fra le gare organizzate.
 
 Classifica della gara, podio e campionato non si toccano mai: qui si decide
 solo cosa entra nell'ELO, nelle statistiche e nei conti di chi organizza.
@@ -41,10 +42,7 @@ from enum import Enum
 from typing import Any, Dict, Iterable, Optional, Set, Tuple
 
 from models.base import db, utc_now
-from models.giudizio.regole import (
-    GIUDIZI_PER_MOSTRARE_IL_VOTO,
-    SEGNALAZIONI_PER_LA_CONTESA,
-)
+from models.giudizio.regole import GIUDIZI_PER_MOSTRARE_IL_VOTO
 
 logger = logging.getLogger(__name__)
 
@@ -56,10 +54,6 @@ GIORNI_DI_ATTESA = 7
 #: suo voto si vede. Una soglia sola, non due che possono divergere.
 GIUDIZI_PER_ESSERE_GARANTE = GIUDIZI_PER_MOSTRARE_IL_VOTO
 
-#: Quante contestazioni rendono la gara contestata: la soglia della contesa
-#: dell'ADR-091, che da oggi non avvisa più nessuno.
-CONTESTAZIONI_PER_LA_GARA = SEGNALAZIONI_PER_LA_CONTESA
-
 
 class StatoGaranzia(Enum):
     """A che punto è la garanzia di una gara."""
@@ -70,7 +64,7 @@ class StatoGaranzia(Enum):
     IN_ATTESA = "in_attesa"
     #: Passati i giorni senza che la gara fosse contestata.
     DEFINITIVA = "definitiva"
-    #: Contestata da `CONTESTAZIONI_PER_LA_GARA` iscritti: non conta più.
+    #: Contestata da abbastanza iscritti (`GaraContesa`): non conta più.
     CONTESTATA = "contestata"
 
     @property
@@ -509,7 +503,6 @@ def puo_contestare(gara: Any, user: Any) -> bool:
 
 
 __all__ = [
-    "CONTESTAZIONI_PER_LA_GARA",
     "GIORNI_DI_ATTESA",
     "GIUDIZI_PER_ESSERE_GARANTE",
     "IndiceGaranzia",

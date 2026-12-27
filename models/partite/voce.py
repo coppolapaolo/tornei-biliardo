@@ -84,7 +84,7 @@ class MatchEntry:
     #: livello è *In attesa* in tutti e due i casi; la riga dice perché.
     firma: Optional[str] = None
     #: La gara di chi non è ancora garante (ADR-093): ``"attesa"`` finché
-    #: l'attesa non è scaduta, ``"contestata"`` se due iscritti l'hanno
+    #: l'attesa non è scaduta, ``"contestata"`` se gli iscritti l'hanno
     #: contestata, ``None`` altrimenti. La riga lo dice, con la data.
     garanzia: Optional[str] = None
     garanzia_fino_al: Optional[datetime] = None

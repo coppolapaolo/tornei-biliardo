@@ -96,7 +96,7 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     {% if gara.attende_garanzia %}
     <button type="submit" class="btn btn-danger w-100 c7-giudizio__non-giocata"
-            onclick='return confirmSubmit(this.form, {{ _("Dire che non hai giocato questa gara? Le tue partite di questa gara non conteranno più né per l'ELO né nel tuo profilo, e non si torna indietro. Se lo dicono due iscritti, la gara non conta per nessuno.")|tojson }}, {confirmText: {{ _("Non ho giocato")|tojson }}, confirmClass: "btn-danger"})'>
+            onclick='return confirmSubmit(this.form, {{ _("Dire che non hai giocato questa gara? Le tue partite di questa gara non conteranno più né per l'ELO né nel tuo profilo, e non si torna indietro. Se lo dicono almeno due iscritti, e più della metà di quelli registrati, la gara non conta per nessuno.")|tojson }}, {confirmText: {{ _("Non ho giocato")|tojson }}, confirmClass: "btn-danger"})'>
       {{ _("Non ho giocato questa gara") }}
     </button>
     {% else %}

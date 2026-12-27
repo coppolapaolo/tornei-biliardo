@@ -15,12 +15,25 @@ VOTO_MASSIMO = 5
 #: solo voto storto deciderebbe la reputazione di chi ha appena cominciato.
 GIUDIZI_PER_MOSTRARE_IL_VOTO = 5
 
-#: Quanti giocatori devono dire «la gara non si è giocata» perché la gara sia
-#: **contesa**. Con uno solo basterebbe un giocatore indispettito. Dal
-#: 2026-12-20 la contesa non avvisa più l'amministratore: sulla gara di chi non
-#: è ancora garante agisce da sola, sulle altre è un fatto (ADR-093).
-SEGNALAZIONI_PER_LA_CONTESA = 2
+#: Quanti giocatori, come minimo, devono dire «la gara non si è giocata» perché
+#: la gara sia **contesa** (`gara_contesa`). Con uno solo basterebbe un
+#: giocatore indispettito.
+SEGNALAZIONI_MINIME_PER_LA_CONTESA = 2
 
 #: Una gara mai avviata conta come «non disputata» quando la sua data è
 #: passata da più di tante ore. Scelta da confermare col committente.
 ORE_PER_NON_DISPUTATA = 24
+
+
+def gara_contesa(segnalazioni: int, registrati: int) -> bool:
+    """Se le segnalazioni bastano a rendere la gara contesa.
+
+    Almeno `SEGNALAZIONI_MINIME_PER_LA_CONTESA`, e più della metà dei
+    ``registrati`` che erano in gara, senza chi la organizza o la dirige.
+    Fino al 2026-12-27 ne bastavano due: due account qualsiasi, in pochi
+    minuti, spegnevano la gara di chi aveva appena cominciato a organizzare.
+    """
+    return (
+        segnalazioni >= SEGNALAZIONI_MINIME_PER_LA_CONTESA
+        and 2 * segnalazioni > registrati
+    )

@@ -10,7 +10,8 @@ non è ancora garante»):
    lo stesso ELO del vivo;
 3. «non ho giocato» toglie le partite di chi lo dice dal suo profilo e
    dall'ELO, anche dei suoi avversari;
-4. con due contestazioni la gara è contestata: fuori dall'ELO di tutti e dai
+4. quando contesta più della metà degli iscritti registrati, e almeno due, la
+   gara è contestata: fuori dall'ELO di tutti e dai
    conti di chi organizza;
 5. classifica e podio non si toccano;
 6. per i direttori di oggi e per l'amministratore non cambia niente.
@@ -446,7 +447,7 @@ class TestNonHoGiocato:
 
 
 class TestLaGaraContestata:
-    def test_due_contestazioni_la_tolgono_a_tutti(self, db_session):
+    def test_piu_della_meta_la_toglie_a_tutti(self, db_session):
         org = _da_se(db_session)
         a, b, c, d = (_utente(db_session) for _ in range(4))
         gara = _gara(db_session, org, conclusa_da=timedelta(days=9))
@@ -457,13 +458,45 @@ class TestLaGaraContestata:
         garanzia.rendi_definitive()
 
         GiudizioService.segnala_non_giocata(gara.id, a.id)
-        GiudizioService.segnala_non_giocata(gara.id, c.id)
+        GiudizioService.segnala_non_giocata(gara.id, b.id)
+        # Due su quattro sono la metà, non di più: la partita degli altri resta.
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.DEFINITIVA
+        assert _storia(mab) == 0 and _storia(mcd) > 0
 
+        GiudizioService.segnala_non_giocata(gara.id, c.id)
         assert garanzia.stato_della_gara(gara) is StatoGaranzia.CONTESTATA
         assert _storia(mab) == 0 and _storia(mcd) == 0
         assert (
             RatingEligibility.exclusion_reason(mcd) is RatingExclusion.GARA_CONTESTATA
         )
+
+    def test_la_meta_si_conta_su_chi_puo_contestare(self, db_session):
+        """Fuori dal conto chi organizza e i non registrati: con loro dentro,
+        due contestazioni su due che possono farle non basterebbero."""
+        org = _da_se(db_session)
+        a, b = _utente(db_session), _utente(db_session)
+        ospiti = [_utente(db_session, is_placeholder=True) for _ in range(3)]
+        gara = _gara(db_session, org, conclusa_da=timedelta(days=2))
+        _iscrivi(db_session, gara, org, a, b, *ospiti)
+
+        GiudizioService.segnala_non_giocata(gara.id, a.id)
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.IN_ATTESA
+        GiudizioService.segnala_non_giocata(gara.id, b.id)
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.CONTESTATA
+
+    def test_chi_era_in_lista_d_attesa_non_spegne_la_gara(self, db_session):
+        org = _da_se(db_session)
+        a, b, c, d = (_utente(db_session) for _ in range(4))
+        gara = _gara(db_session, org, conclusa_da=timedelta(days=2))
+        _iscrivi(db_session, gara, a, b)
+        for u in (c, d):
+            db_session.add(Inscription(gara_id=gara.id, user_id=u.id, is_waitlist=True))
+        db_session.commit()
+
+        GiudizioService.segnala_non_giocata(gara.id, c.id)
+        GiudizioService.segnala_non_giocata(gara.id, d.id)
+
+        assert garanzia.stato_della_gara(gara) is StatoGaranzia.IN_ATTESA
 
     def test_non_conta_fra_le_gare_di_chi_organizza(self, db_session):
         org = _da_se(db_session)
