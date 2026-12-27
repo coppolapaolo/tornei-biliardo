@@ -153,6 +153,13 @@ SSLEOFError ... /envelope/` nell'error log, non provata busta per busta.
 Presidio: `tests/new/unit/test_glitchtip_no_sessions.py`, che arma l'SDK con le
 opzioni vere e guarda cosa arriva al trasporto.
 
+Gli eventi partono **senza i dati delle persone** (dal 2026-12-27):
+`include_local_variables=False` e `max_request_body_size="never"` in `app.py`,
+`hide_parameters` in `ProductionConfig`. Una registrazione rifiutata dal
+database aveva spedito nome e hash della password. Il prezzo è che su GlitchTip
+si vedono URL, traccia e istruzione SQL ma non i valori: per quelli si guarda
+il database. Presidio: `tests/new/unit/test_glitchtip_no_dati_personali.py`.
+
 ---
 
 ## GitHub Actions (`.github/workflows/ci.yml`) — 2 job, nessuno tocca la produzione

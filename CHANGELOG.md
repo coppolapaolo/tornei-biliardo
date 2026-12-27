@@ -100,6 +100,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Gli errori spediti al servizio di controllo non portano più dati delle
+  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
+  stavano scrivendo: per una registrazione, il nome e l'hash della password.
+  Ora dice quale operazione è fallita e dove, senza i valori.
 - **Un turno con una partita corretta si annulla.** Se una partita era stata
   corretta e poi azzerata, l'annullamento del turno falliva.
 - **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
