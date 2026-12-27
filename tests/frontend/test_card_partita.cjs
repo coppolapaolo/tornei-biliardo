@@ -22,6 +22,9 @@
  * 8. la pagina **non si ricarica** finche' una card ha un punteggio da salvare
  *    (gara di prova del 27/12/2026: chiudendo una partita spariva l'ultimo
  *    triangolo segnato in un'altra).
+ * 9. ogni punteggio dice da quale e' partito (`da`), e un rifiuto con `punti`
+ *    porta la card al punteggio vero: il triangolo segnato intanto da un
+ *    giocatore non si riscrive.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -68,7 +71,9 @@ function ambiente(attributi, lati, risposte) {
   w.fetch = function (url, init) {
     const campi = {};
     init.body.forEach(function (v, k) { campi[k] = v; });
-    inviati.push({ url: url, campi: campi, headers: init.headers });
+    const da = campi.da;
+    delete campi.da;
+    inviati.push({ url: url, campi: campi, da: da, headers: init.headers });
     inviati[inviati.length - 1].keepalive = init.keepalive === true;
     const r = risposte.shift() || { ok: true, json: { success: true } };
     const pronta = { ok: r.ok, json: function () { return Promise.resolve(r.json); } };
@@ -360,6 +365,42 @@ async function se_la_pagina_se_ne_va_parte_anche_il_tocco_accodato() {
   assert.ok(a.inviati.every(function (i) { return i.keepalive; }));
 }
 
+async function ogni_punteggio_dice_da_dove_parte() {
+  const volo = differita();
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: true, json: { success: true, player1_score: 2, player2_score: 1 }, quando: volo.quando },
+     { ok: true, json: { success: true, player1_score: 3, player2_score: 1 } }]);
+  const fatto = a.tocca(1, 1);
+  a.tocca(1, 1);
+  volo.sblocca();
+  await fatto;
+  assert.deepStrictEqual(a.inviati.map(function (i) { return i.da; }), ["1,1", "2,1"]);
+}
+
+async function chi_parte_dietro_una_richiesta_in_volo_lo_dice() {
+  const volo = differita();
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: true, json: { success: true, player1_score: 2, player2_score: 1 }, quando: volo.quando }]);
+  a.tocca(1, 1);
+  a.tocca(1, 1);
+  a.w.dispatchEvent(new a.w.Event("pagehide"));
+  assert.deepStrictEqual(a.inviati.map(function (i) { return i.da; }), ["1,1", "2,1"]);
+}
+
+async function il_punteggio_cambiato_nel_frattempo_non_si_riscrive() {
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: false, json: { success: false, error: "ora e' 1-2", punti: [1, 2] } },
+     { ok: true, json: { success: true, player1_score: 2, player2_score: 2 } }]);
+  let messaggio = null;
+  await a.w.CardPartita.passo(a.piu(1), 1, { errore: function (m) { messaggio = m; } });
+  assert.strictEqual(messaggio, "ora e' 1-2");
+  assert.strictEqual(a.num(1), "1");
+  assert.strictEqual(a.num(2), "2", "la card mostra il triangolo del giocatore");
+  await a.tocca(1, 1);
+  assert.deepStrictEqual(a.inviati[1].campi, { player1_score: "2", player2_score: "2" });
+  assert.strictEqual(a.inviati[1].da, "1,2");
+}
+
 function ambienteValida() {
   const dom = new JSDOM(
     '<!doctype html><body><article class="c7-partita" id="c">' +
@@ -450,6 +491,9 @@ async function la_ricarica_aspetta_la_validazione() {
     dopo_un_rifiuto_si_puo_ricaricare,
     se_la_pagina_se_ne_va_parte_anche_il_tocco_accodato,
     la_ricarica_aspetta_la_validazione,
+    ogni_punteggio_dice_da_dove_parte,
+    chi_parte_dietro_una_richiesta_in_volo_lo_dice,
+    il_punteggio_cambiato_nel_frattempo_non_si_riscrive,
     valida_aspetta_prima_di_partire,
     annulla_ferma_la_validazione,
     se_la_pagina_se_ne_va_la_validazione_parte_lo_stesso,

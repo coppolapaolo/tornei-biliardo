@@ -64,6 +64,11 @@ def ruolo_di(utente: Any, sala_id: Optional[int] = None) -> Optional[str]:
     return "direttore"
 
 
+def _punteggi(punteggi: Mapping[int, int]) -> List[str]:
+    """I punti dello spareggio come li tiene la riga `spareggio`: `id:punti`."""
+    return [f"{chi}:{punti}" for chi, punti in punteggi.items()]
+
+
 class StoriaModificheService:
     """La storia delle modifiche: scrittura unica, letture per oggetto."""
 
@@ -132,6 +137,40 @@ class StoriaModificheService:
         db.session.add(voce)
         db.session.flush()
         return voce
+
+    @staticmethod
+    def registra_turno_annullato(gara_id: int, turno: int, autore: Any) -> None:
+        """L'avvio di un turno annullato: le sue partite non ci sono più."""
+        StoriaModificheService.registra(
+            cambi={"turno_annullato": (turno, None)},
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.ANNULLA_AVVIO,
+        )
+
+    @staticmethod
+    def registra_spareggio_annullato(
+        gara_id: int, punteggi: Mapping[int, int], autore: Any
+    ) -> None:
+        """Lo spareggio annullato, con i punteggi che si cancellano."""
+        StoriaModificheService.registra(
+            cambi={"spareggio": (_punteggi(punteggi), None)},
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.ANNULLA_SPAREGGIO,
+        )
+
+    @staticmethod
+    def registra_spareggio_a_gara_conclusa(
+        gara_id: int, prima: Mapping[int, int], dopo: Mapping[int, int], autore: Any
+    ) -> None:
+        """Uno spareggio registrato dopo la chiusura, o corretto: prima e dopo."""
+        StoriaModificheService.registra(
+            cambi={"spareggio": (_punteggi(prima), _punteggi(dopo))},
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.SPAREGGIO_DOPO,
+        )
 
     @staticmethod
     def voci_della_gara(gara_id: int) -> List[SettingsChange]:

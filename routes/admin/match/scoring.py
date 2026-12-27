@@ -8,6 +8,7 @@ from flask import (
     url_for,
     flash,
     jsonify,
+    render_template,
 )
 from flask_babel import lazy_gettext as _
 from flask_login import current_user, login_required
@@ -25,6 +26,7 @@ from models.exceptions import ConflictError
 from models.match.services import RackService
 from models.status_enum import MatchStatus
 from models.live_event import emit_gara_event, emit_match_event
+from utils.card_partita import rifiuto_punteggio_superato
 from utils.route_helpers import handle_service_action, safe_json_error
 from utils.safe_redirect import safe_next_url
 
@@ -144,6 +146,11 @@ def punteggio_partita(match_id):
     consentito, motivo = AdvancedRoundManager.can_modify_match(match_id)
     if not consentito:
         return jsonify({"success": False, "error": str(motivo)}), 409
+    superato = rifiuto_punteggio_superato(
+        [corrente.player1_score, corrente.player2_score]
+    )
+    if superato is not None:
+        return superato
 
     try:
         # Gli stepper mandano un punteggio a ogni tocco: a meta' partita il
@@ -420,7 +427,9 @@ def reset_match(match_id):
 
     try:
         # Usa reset avanzato con validazione completa
-        success, message = AdvancedRoundManager.reset_match_with_validation(match_id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match_id, autore_id=current_user.id
+        )
 
         if success:
             flash("Partita resettata con successo!")
@@ -453,6 +462,29 @@ def _set_dal_form(form) -> Optional[list]:
     return sets or None
 
 
+def _mostra_anteprima(match, punteggi: dict):
+    """Che cosa cambia correggendo una gara conclusa, prima di confermare."""
+    from models.match.correzione_gara_conclusa import anteprima
+
+    esito = anteprima(match.id, corrected_by_id=current_user.id, **punteggi)
+    match = db.session.get(Match, match.id)
+    return render_template(
+        "admin/match_anteprima_correzione.html",
+        match=match,
+        gara=match.gara,
+        anteprima=esito,
+        punteggi=punteggi,
+        campi={
+            chiave: valore
+            for chiave, valore in request.form.items()
+            if chiave not in ("csrf_token", "note", "conferma")
+        },
+        nota=request.form.get("note", ""),
+        ritorno=safe_next_url(request.form.get("next"))
+        or url_for("admin.match.match_detail", match_id=match.id),
+    )
+
+
 @match_bp.route("/<int:match_id>/correct", methods=["POST"])
 @login_required
 @match_manager_required
@@ -463,8 +495,15 @@ def correct_match_result(match_id):
     di ieri non ha modo di sapere perché oggi la classifica dice un'altra
     cosa. Qui il risultato precedente resta scritto, con chi l'ha corretto e
     quando (issue #90).
+
+    A gara conclusa la classifica è già definitiva: la prima volta si mostra
+    l'anteprima di quello che cambia, e si scrive solo con `conferma`
+    (ADR-104).
     """
     from models.match.correction_service import MatchCorrectionService
+    from models.match.correzione_gara_conclusa import MotivoMancante
+
+    match = db.get_or_404(Match, match_id)
 
     try:
         # La partita a set manda i set, e i set vinti discendono da quelli.
@@ -479,17 +518,24 @@ def correct_match_result(match_id):
         flash(_("Punteggio non valido."), "error")
         return redirect(url_for("admin.match.match_detail", match_id=match_id))
     # Il trio manda anche il terzo numero; la partita a due non ce l'ha.
-    player3_score = request.form.get("player3_score", type=int)
+    punteggi = {
+        "player1_score": player1_score,
+        "player2_score": player2_score,
+        "player3_score": request.form.get("player3_score", type=int),
+        "sets": sets,
+    }
 
     try:
+        if (
+            MatchCorrectionService.perimetro(match).gara_conclusa
+            and "conferma" not in request.form
+        ):
+            return _mostra_anteprima(match, punteggi)
         MatchCorrectionService.correct_result(
             match_id=match_id,
-            player1_score=player1_score,
-            player2_score=player2_score,
-            player3_score=player3_score,
-            sets=sets,
             corrected_by_id=current_user.id,
             note=request.form.get("note"),
+            **punteggi,
         )
         # L'evento live, come le route della card: chi guarda la classifica o
         # lo schermo in sala vede il risultato corretto senza ricaricare. Parte
@@ -508,6 +554,9 @@ def correct_match_result(match_id):
             _("Risultato corretto. La correzione resta visibile sulla partita."),
             "success",
         )
+    except MotivoMancante as e:
+        flash(str(e), "error")
+        return _mostra_anteprima(match, punteggi)
     except ValueError as e:
         flash(str(e), "error")
 

@@ -3840,6 +3840,13 @@ a.c7-rows__row:hover { background: var(--c7-sunken); }
 .c7-riga-partita .c7-partita__corretto { margin-top: 0; }
 /* Ci si arriva da «corretto»: sotto la barra in alto. */
 #correzioni { scroll-margin-top: 150px; }
+/* La traccia di un risultato cambiato: pagina della partita e registro. */
+.c7-traccia { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.c7-traccia__titolo, .c7-traccia__nota, .c7-traccia__motivo { flex-basis: 100%; }
+.c7-traccia__prima { color: var(--c7-ink-muted); text-decoration: line-through; }
+.c7-traccia__freccia { font-size: calc(10 * var(--c7-tpx)); color: var(--c7-ink-faint); }
+.c7-traccia__chi, .c7-traccia__nota { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-traccia__motivo { font-size: calc(13 * var(--c7-tpx)); font-weight: 600; }
 /* La partita di chi dirige e gioca: scura, in cima. */
 .c7-partita--mia .c7-partita__lato { background: rgba(242, 248, 247, .1); }
 .c7-partita--mia .c7-partita__tu { color: var(--c7-accent-dim); }

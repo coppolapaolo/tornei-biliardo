@@ -213,6 +213,6 @@ blocks:
       - q: "I asked to become a director but nothing changed."
         a: "The request has to be approved by an administrator. Until it is, your account stays a player. Check your notifications: the answer arrives there."
       - q: "Who can correct a result that has already been entered?"
-        a: "The competition director. A player can undo the last rack while the match is still in progress, but cannot step in once the result has been closed."
+        a: "The competition director, even after the competition is over. A player can undo the last rack while the match is still in progress, but cannot step in once the result has been closed."
       - q: "How do I become a beta tester?"
         a: "You cannot ask for it: whoever administers the platform picks the people who get to try a new feature early. If the role is assigned to you, you will find it in your notifications."

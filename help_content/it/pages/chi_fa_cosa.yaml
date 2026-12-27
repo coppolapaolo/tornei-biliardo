@@ -209,6 +209,6 @@ blocks:
       - q: "Ho chiesto di diventare direttore ma non è cambiato niente."
         a: "La richiesta deve essere approvata da un amministratore. Finché non lo è, il tuo account resta giocatore. Controlla le notifiche: la risposta arriva lì."
       - q: "Chi può correggere un risultato già inserito?"
-        a: "Il direttore della gara. Un giocatore può annullare l'ultimo triangolo finché la partita è in corso, ma non può più intervenire dopo che il risultato è stato chiuso."
+        a: "Il direttore della gara, anche a gara conclusa. Un giocatore può annullare l'ultimo triangolo finché la partita è in corso, ma non può più intervenire dopo che il risultato è stato chiuso."
       - q: "Come divento beta tester?"
         a: "Non si può chiedere: è chi amministra la piattaforma a scegliere le persone a cui far provare in anticipo una funzione nuova. Se il ruolo ti viene assegnato lo trovi nelle notifiche."

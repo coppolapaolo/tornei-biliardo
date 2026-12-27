@@ -1,47 +1,35 @@
 {# templates/components/_match_corrections.html — 7c #}
-{# La storia delle correzioni di questa partita, visibile a chiunque la apra.
+{# La storia del risultato di questa partita, visibile a chiunque la apra.
 
    È la metà che conta della issue #90: correggere un risultato è facile, il
    problema è che i giocatori quel risultato l'avevano già visto. Una
    classifica che cambia da sola, senza dire perché, sembra un errore
    dell'applicazione — o un favore a qualcuno.
 
-   Il **fatto** sta nel marcatore («risultato corretto»), i particolari
-   subito sotto: chi, quando, da quale punteggio a quale, e il perché se il
-   direttore l'ha scritto. Mai il colore da solo. #}
+   Il **fatto** sta nel marcatore, i particolari subito sotto: chi, quando,
+   da quale punteggio a quale, e il perché se il direttore l'ha scritto. Mai
+   il colore da solo. #}
+{% from "components/_traccia_risultato.html" import cambio, particolari with context %}
 {% set corrections = match.corrections %}
 {% if corrections %}
 <section class="c7-card c7-stack" id="correzioni">
     <div class="c7-kicker">
         <i class="fas fa-pen"></i>
-        {{ ngettext('Risultato corretto', 'Risultato corretto %(num)s volte', corrections|length, num=corrections|length) }}
+        {% if match.is_corrected %}{{ _('Risultato corretto') }}{% else %}{{ _('Partita azzerata') }}{% endif %}
     </div>
     <div class="c7-stack" style="gap: 10px;">
         {% for correction in corrections|sort(attribute='created_at') %}
-        {# Il trio ha il terzo numero, prima e dopo. #}
-        {% set _tre = correction.new_player3_score is not none or correction.previous_player3_score is not none %}
-        <div class="c7-subrow" style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
-            <span class="c7-num" style="color: var(--c7-ink-muted); text-decoration: line-through;">
-                {{ correction.previous_player1_score if correction.previous_player1_score is not none else '—' }}–{{ correction.previous_player2_score if correction.previous_player2_score is not none else '—' }}{% if _tre %}–{{ correction.previous_player3_score if correction.previous_player3_score is not none else '—' }}{% endif %}
-            </span>
-            <i class="fas fa-arrow-right" style="font-size: calc(10 * var(--c7-tpx)); color: var(--c7-ink-faint);"></i>
-            <span class="c7-num">{{ correction.new_player1_score }}–{{ correction.new_player2_score }}{% if _tre %}–{{ correction.new_player3_score if correction.new_player3_score is not none else '—' }}{% endif %}</span>
-            <span style="font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted);">
+        <div class="c7-subrow c7-traccia">
+            {{ cambio(correction) }}
+            <span class="c7-traccia__chi">
                 {{ _('da %(chi)s il %(quando)s', chi=correction.corrected_by.username, quando=correction.created_at|datetime_local) }}
             </span>
-            {% if correction.previous_detail or correction.new_detail %}
-            {# La partita a set: i set, prima e dopo. #}
-            <div style="flex-basis: 100%; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted);">
-                {{ _('Set') }} <span class="c7-num" style="text-decoration: line-through;">{{ correction.previous_detail or '—' }}</span>
-                <i class="fas fa-arrow-right" style="font-size: calc(10 * var(--c7-tpx)); color: var(--c7-ink-faint);"></i>
-                <span class="c7-num">{{ correction.new_detail or '—' }}</span>
-            </div>
-            {% endif %}
-            {% if correction.note %}
-            <div style="flex-basis: 100%; font-size: calc(13 * var(--c7-tpx)); font-weight: 600;">{{ correction.note }}</div>
-            {% endif %}
+            {{ particolari(correction) }}
         </div>
         {% endfor %}
     </div>
+    {% if match.gara_id and feature_visible('main.registro_gara') %}
+    <a class="c7-nota" href="{{ url_for('main.registro_gara', gara_id=match.gara_id) }}">{{ _('Registro dei risultati della gara') }}</a>
+    {% endif %}
 </section>
 {% endif %}

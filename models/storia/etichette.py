@@ -140,6 +140,9 @@ ETICHETTE: Dict[str, object] = {
     # La proposta di inviti dopo una correzione della classifica.
     "inviti_ritirati": _l("Inviti ritirati"),
     "inviti_nuovi": _l("Inviti nuovi"),
+    # Gli atti che portano via dei risultati (ADR-103).
+    "turno_annullato": _l("Turno"),
+    "spareggio": _l("Punteggi dello spareggio"),
 }
 
 #: I valori del campionato si leggono come il campo della gara che propongono.
@@ -263,6 +266,9 @@ def valore(campo: str, grezzo: str | None) -> str:
         return esercizio.get_display_name() if esercizio else grezzo
     if campo == "gestore" and not grezzo:
         return _("nessuno")
+    if campo == "spareggio" and grezzo:
+        punteggi = (voce.split(":") for voce in grezzo.split(","))
+        return " · ".join(f"{valore('giocatore', chi)} {p}" for chi, p in punteggi)
     if campo in ("giocatore", "gestore") and grezzo:
         from models.base import db
         from models.user.models import User

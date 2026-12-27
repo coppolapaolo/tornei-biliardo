@@ -43,7 +43,12 @@ class SettingsChangeAction:
     """Che cosa è successo. «modifica» è il caso comune."""
 
     MODIFICA = "modifica"
+    #: La riga `turno_annullato` dice quale.
     ANNULLA_AVVIO = "annulla_avvio"
+    #: La riga `spareggio` tiene i punteggi cancellati, `id:punti`.
+    ANNULLA_SPAREGGIO = "annulla_spareggio"
+    #: Lo spareggio registrato, o corretto, a gara già conclusa (ADR-104).
+    SPAREGGIO_DOPO = "spareggio_dopo"
     RICONFERMA = "riconferma"
     PROPOSTA_ACCETTATA = "proposta_accettata"
     PROPOSTA_RIFIUTATA = "proposta_rifiutata"

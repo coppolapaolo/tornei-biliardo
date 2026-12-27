@@ -496,6 +496,32 @@ def test_il_punteggio_dalla_card_salva_e_alla_distanza_chiude(admin_client, db_s
     assert riletta.winner_id == match.player1_id
 
 
+def test_la_card_non_riscrive_il_triangolo_segnato_nel_frattempo(
+    admin_client, db_session
+):
+    """Un giocatore segna dal telefono mentre la card del direttore e' ferma al
+    punteggio di prima: il tocco del direttore non lo cancella."""
+    gara = _gara_in_gioco(db_session, distance=5)
+    match = _match(db_session, gara, 1, 2, MatchStatus.PLAYING.value, suffix="_nf")
+    match.table_assignment = "1"
+    db_session.commit()
+    url = f"/admin/match/{match.id}/punteggio"
+
+    r = admin_client.post(
+        url, data={"player1_score": 2, "player2_score": 1, "da": "1,1"}
+    )
+    assert r.status_code == 409
+    assert r.get_json()["punti"] == [1, 2]
+    riletta = db_session.get(Match, match.id)
+    assert (riletta.player1_score, riletta.player2_score) == (1, 2)
+
+    r = admin_client.post(
+        url, data={"player1_score": 2, "player2_score": 2, "da": "1,2"}
+    )
+    assert r.status_code == 200
+    assert r.get_json()["player2_score"] == 2
+
+
 def test_il_punteggio_dalla_card_non_riscrive_una_partita_chiusa(
     admin_client, db_session
 ):

@@ -141,7 +141,9 @@ def test_il_servizio_rifiuta_la_partita_fuori_dalla_gara_indicata(db_session):
     mia = _gara_in_corso(db_session)
 
     with pytest.raises(NotFoundError):
-        AdvancedRoundManager.reset_match_with_validation(match.id, gara_id=mia.id)
+        AdvancedRoundManager.reset_match_with_validation(
+            match.id, gara_id=mia.id, autore_id=mia.director_id
+        )
 
     db_session.expire_all()
     assert Rack.query.filter_by(match_id=match.id).count() == 3

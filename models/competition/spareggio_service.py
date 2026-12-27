@@ -49,7 +49,7 @@ class StatoSpareggio:
     da_sciogliere: bool = False
     #: La gara è nella fase di spareggio.
     in_corso: bool = False
-    #: I punteggi si possono ancora scrivere: la gara non è conclusa.
+    #: I punteggi si possono scrivere: in gioco, e dopo la chiusura.
     modificabile: bool = False
 
     @property
@@ -526,8 +526,13 @@ class SpareggioService:
         Prima dell'avvio non c'è una classifica, quindi nemmeno pari merito.
         """
         in_corso = gara.status == GaraStatus.AWAITING_SSR.value
-        modificabile = in_corso or gara.status == GaraStatus.PLAYING.value
-        if not modificabile and gara.status != GaraStatus.COMPLETED.value:
+        # A gara conclusa si registra e si corregge ancora (ADR-104): lo fa
+        # `correzione_gara_conclusa.registra_spareggio`, che rifà i conti.
+        modificabile = in_corso or gara.status in (
+            GaraStatus.PLAYING.value,
+            GaraStatus.COMPLETED.value,
+        )
+        if not modificabile:
             return StatoSpareggio()
         gruppi = SpareggioService.get_all_ssr_groups(gara.id)
         return StatoSpareggio(
@@ -815,8 +820,8 @@ class SpareggioService:
         )
 
     @staticmethod
-    def clear_ssr_scores(gara_id: int) -> int:
-        """Azzera i punteggi di spareggio di una gara. Restituisce le righe toccate.
+    def clear_ssr_scores(gara_id: int) -> Dict[int, int]:
+        """Azzera i punteggi di spareggio di una gara e restituisce quelli tolti.
 
         Serve all'annullamento della fase SSR: tornando a `playing` il director
         può modificare i match, quindi la classifica — e con essa chi è a pari
@@ -832,10 +837,12 @@ class SpareggioService:
         decoratori non provoca più rollback dal 2026-09-13 (ADR-061).
         """
         rows = db.session.query(GaraClassification).filter_by(gara_id=gara_id).all()
+        # Lo zero è indistinguibile da un'assenza (`has_recorded_ssr`).
+        tolti = {row.user_id: row.spot_shot_wins for row in rows if row.spot_shot_wins}
         for row in rows:
             row.spot_shot_wins = 0
             row.tiebreaker_resolved = False
-        return len(rows)
+        return tolti
 
     @staticmethod
     def has_recorded_ssr(gara_id: int) -> bool:

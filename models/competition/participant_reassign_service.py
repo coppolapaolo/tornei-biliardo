@@ -146,6 +146,9 @@ _GARA_SCOPES: Dict[str, Callable[[Table, int], Any]] = {
     # colonna utente (`added_by_id`) è configurazione del direttore ed è esclusa
     # dallo spostamento (vedi `_SKIPPED_TABLES`).
     "gara_challenge": _by_gara("gara_id"),
+    # La traccia dei risultati cambiati (ADR-103): i giocatori seguono la
+    # partita, chi ha corretto resta (`_SKIPPED_COLUMNS`).
+    "match_correction": _by_gara("gara_id"),
 }
 
 #: Righe del sorgente da **cancellare** invece che spostare, con lo stesso
@@ -170,10 +173,6 @@ _SKIPPED_TABLES: Dict[str, str] = {
         "opinione di chi usava l'account iscritto per errore (ADR-091): si " "cancella"
     ),
     "demand_signal": "segnale di disponibilità dell'utente, non un fatto della gara",
-    "match_correction": (
-        "corrected_by_id: è il direttore che ha corretto il risultato, "
-        "non chi ha giocato la partita"
-    ),
     "settings_change": (
         "author_id: è chi ha modificato le impostazioni della gara (ADR-075), "
         "non chi l'ha giocata"
@@ -184,6 +183,7 @@ _SKIPPED_TABLES: Dict[str, str] = {
 _SKIPPED_COLUMNS: Set[str] = {
     "gara.director_id",
     "gara_challenge.added_by_id",
+    "match_correction.corrected_by_id",
 }
 
 #: Metriche degli achievement che possono **scendere** dopo lo spostamento.

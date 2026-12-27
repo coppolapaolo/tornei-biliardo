@@ -22,6 +22,7 @@ from flask_babel import gettext as _
 
 from models.base import db
 from models.matchmaking.configuration import BRACKET_STRATEGIES, MatchmakingStrategy
+from models.status_enum import GaraStatus
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,8 @@ class PerimetroCorrezione:
     turno_superato: bool = False
     #: Chi ha vinto è già passato al turno dopo: si corregge solo il punteggio.
     vincitore_fissato: bool = False
+    #: La classifica è già definitiva: si passa dall'anteprima (ADR-104).
+    gara_conclusa: bool = False
 
 
 def negata(motivo: Any) -> PerimetroCorrezione:
@@ -45,6 +48,9 @@ def perimetro_correzione(gara: Any, round_number: int) -> PerimetroCorrezione:
     """Cosa si può correggere nelle partite chiuse di questo turno."""
     from models.competition.fase_finale_service import e_della_fase_finale
     from models.competition.round_manager import AdvancedRoundManager, RoundLockStatus
+
+    if gara.status == GaraStatus.COMPLETED.value:
+        return _a_gara_conclusa(gara, round_number)
 
     motivo = AdvancedRoundManager.motivo_risultati_fermi(gara)
     if motivo:
@@ -70,18 +76,48 @@ def perimetro_correzione(gara: Any, round_number: int) -> PerimetroCorrezione:
     return PerimetroCorrezione(consentita=True, turno_superato=True)
 
 
-def _fase_finale_partita(gara: Any) -> bool:
+def _a_gara_conclusa(gara: Any, round_number: int) -> PerimetroCorrezione:
+    """Come a gara in corso, con tutti i turni prima dell'ultimo superati.
+
+    Lo spareggio registrato non ferma niente: i suoi punteggi restano, e
+    contano fra chi è ancora a pari merito (`correzione_gara_conclusa`).
+    """
     from models.competition.fase_finale_service import e_della_fase_finale
+
+    nel_tabellone = (
+        gara.matchmaking_strategy in BRACKET_STRATEGIES
+        or e_della_fase_finale(gara, round_number)
+    )
+    if not nel_tabellone and _fase_finale_partita(gara):
+        return negata(
+            _(
+                "La fase finale si è giocata con i qualificati dei gironi: le "
+                "partite dei gironi non si correggono più."
+            )
+        )
+    return PerimetroCorrezione(
+        consentita=True,
+        gara_conclusa=True,
+        vincitore_fissato=nel_tabellone and round_number < _ultimo_turno(gara),
+    )
+
+
+def _ultimo_turno(gara: Any) -> int:
     from models.match.models import Match
 
-    if gara.matchmaking_strategy != MatchmakingStrategy.ROUND_ROBIN.value:
-        return False
-    ultimo = (
+    return (
         db.session.query(db.func.max(Match.round_number))
         .filter(Match.gara_id == gara.id)
         .scalar()
-    )
-    return e_della_fase_finale(gara, ultimo)
+    ) or 0
+
+
+def _fase_finale_partita(gara: Any) -> bool:
+    from models.competition.fase_finale_service import e_della_fase_finale
+
+    if gara.matchmaking_strategy != MatchmakingStrategy.ROUND_ROBIN.value:
+        return False
+    return e_della_fase_finale(gara, _ultimo_turno(gara))
 
 
 __all__ = ["PerimetroCorrezione", "negata", "perimetro_correzione"]

@@ -301,7 +301,7 @@ blocks:
 
   - type: text
     text: >-
-      Dipende da quando te ne accorgi. Le tre situazioni si risolvono in modo
+      Dipende da quando te ne accorgi. Le quattro situazioni si risolvono in modo
       diverso.
 
   - type: options
@@ -330,6 +330,17 @@ blocks:
           riavvia. Nei **tabelloni** puoi cambiare il punteggio ma non chi ha
           vinto, che è già passato al turno dopo. I **gironi** si correggono
           finché non parte la fase finale.
+      - name: "La gara è conclusa"
+        values: "si vede prima"
+        text: >-
+          Tocca la matita, scrivi il punteggio giusto e tocca **Vedi che cosa
+          cambia**. L'app mostra la classifica nuova della gara e del
+          campionato, e l'ELO, senza salvare niente: confermi tu. Se cambia
+          chi ha vinto la gara devi scrivere il perché. Chi entra, esce o
+          cambia posto sul podio riceve una notifica. Gli inviti ai playoff
+          già mandati restano: nella pagina del campionato trovi la proposta
+          per aggiornarli. Se resta un pari merito sul podio, puoi registrare
+          lo spareggio dalla pagina della gara.
 
   - type: text
     text: >-
@@ -341,7 +352,9 @@ blocks:
     text: >-
       Accanto a un risultato cambiato compare **corretto**. Chiunque può
       toccarlo per leggere chi l'ha corretto, quando, il punteggio di prima e
-      quello di dopo, e il perché se l'hai scritto.
+      quello di dopo, e il perché se l'hai scritto. Il **Registro dei
+      risultati**, in fondo alle informazioni della gara, elenca tutto in un
+      posto solo: partite corrette e azzerate, turni e spareggi annullati.
 
   - type: shot
     shot: gara-trio-correggi

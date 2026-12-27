@@ -300,7 +300,7 @@ blocks:
 
   - type: text
     text: >-
-      It depends when you notice. The three situations are resolved
+      It depends when you notice. The four situations are resolved
       differently.
 
   - type: options
@@ -329,6 +329,17 @@ blocks:
           In **brackets** you can change the score but not who won, because
           the winner has already moved on. **Groups** can be corrected until
           the final phase starts.
+      - name: "The competition is over"
+        values: "look first"
+        text: >-
+          Tap the pencil, enter the right score and tap **See what changes**.
+          The app shows the new standings of the competition and of the
+          championship, and the ELO, without saving anything: you confirm. If
+          the winner of the competition changes, you must write why. Whoever
+          enters, leaves or moves on the podium gets a notification. Playoff
+          invitations already sent stay: on the championship page you find the
+          proposal to update them. If players stay level on the podium, you can
+          record the tie-break from the competition page.
 
   - type: text
     text: >-
@@ -340,7 +351,9 @@ blocks:
     text: >-
       Next to a changed result you see **corrected**. Anyone can tap it to read
       who corrected it, when, the score before and after, and why, if you
-      wrote it.
+      wrote it. The **Results log**, at the bottom of the competition's
+      information, lists everything in one place: matches corrected or reset,
+      rounds and tiebreaks cancelled.
 
   - type: shot
     shot: gara-trio-correggi

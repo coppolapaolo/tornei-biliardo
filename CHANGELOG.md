@@ -25,6 +25,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   quando vuole. Prima decideva sempre l'amministratore, e il pulsante non
   compariva a nessuno perché chiedeva un traguardo irraggiungibile. In cambio
   ogni modifica alla scheda resta scritta: chi, quando, che cosa (ADR-102).
+- **Punti di campionato anche oltre il sedicesimo posto.** In un campionato a
+  piazzamenti il direttore tocca «Aggiungi una banda» e scrive quanto valgono
+  i posti 17°-32°, poi 33°-64° e 65°-128°. Prima il modulo si fermava al 16°,
+  e in una gara da 64 chi usciva al primo turno portava sempre zero punti. Le
+  bande nascono a zero: chi non le tocca non cambia niente (#237).
 - **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
   l'app non conosce ne scrive il nome e la città, e la gara compare subito a
   chi gioca lì vicino. Prima la sala restava spenta e senza città finché
@@ -39,6 +44,17 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   è partito, si corregge il punteggio ma non chi ha vinto. Prima, per
   sistemare un punteggio del turno 1 bisognava azzerare tutto il turno 2
   (ADR-101).
+- **Il registro dei risultati.** Ogni gara avviata ha una pagina, visibile a
+  tutti, con ogni partita corretta o azzerata e ogni avvio di turno o
+  spareggio annullato: chi, quando, il punteggio di prima e quello di dopo.
+  Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-103).
+- **Un risultato si corregge anche a gara conclusa.** Il direttore tocca la
+  matita e, prima di confermare, vede che cosa cambia: chi vince, la
+  classifica della gara e del campionato, l'ELO. Se cambia chi ha vinto deve
+  scrivere perché. Chi entra o esce dal podio riceve una notifica, e gli
+  inviti ai playoff già mandati restano finché il direttore non accetta la
+  proposta di aggiornarli. Se resta un pari merito, lo spareggio si registra
+  anche dopo (ADR-104).
 - **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
   un risultato si apre la storia delle correzioni di quella partita. Nei turni
   conclusi era solo testo.
@@ -102,6 +118,15 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
+  sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
+  una scrittura sul database; ora la aprono solo se c'è qualcosa da far
+  scadere. E l'invio di una segnalazione a GitHub, che può durare fino a 15
+  secondi, non tiene più aperta una scrittura mentre aspetta la risposta.
+- **Un turno con una partita corretta si annulla.** Se una partita era stata
+  corretta e poi azzerata, l'annullamento del turno falliva.
+- **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
+  guardava il turno, come fa quello delle altre partite.
 - **Una partita di un turno passato non si riapre più dal telefono.** Un
   giocatore poteva annullare l'ultimo triangolo di una partita confermata da
   entrambi anche a turno successivo avviato, e la classifica di quel turno
@@ -118,6 +143,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in
   triangoli non si potevano dare. Ora riga e foglio si aggiornano a ogni
   salvataggio.
+- **Il direttore non cancella più il triangolo appena segnato da un giocatore.**
+  Se un giocatore segnava dal telefono e il direttore toccava la stessa partita
+  prima che la sua pagina si aggiornasse, vinceva il punteggio vecchio. Ora il
+  tocco viene rifiutato, e la card mostra subito il punteggio vero.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.

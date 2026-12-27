@@ -635,7 +635,7 @@ hints:
   section: passo1
 - id: campionato.punti_posizione
   label: Position points
-  short: 'How many points each placing is worth in bracket competitions. You set six bands: everybody
+  short: 'How many points each placing is worth in every competition. You set them by band: everybody
     sharing one takes the same score.'
   anchor: campionato-punti-posizione
   screens:

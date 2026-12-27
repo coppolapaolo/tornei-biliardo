@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{# Che cosa cambia correggendo un risultato a gara conclusa (ADR-104) — 7c.
+   Il server ha fatto la correzione vera e l'ha annullata. Il form rimanda gli
+   stessi campi con `conferma`. Richiede `match`, `gara`, `anteprima`
+   (`correzione_gara_conclusa.Anteprima`), `campi`, `nota`, `ritorno`. #}
+{% block title %}{{ _('Che cosa cambia') }} · {{ gara.display_name }}{% endblock %}
+{% block page_title %}{{ _('Che cosa cambia') }}{% endblock %}
+{% block page_sub %}{{ gara.display_name }}{% if gara.campionato %} · {{ gara.campionato.name }}{% endif %}{% endblock %}
+
+{% macro movimento(era, adesso) %}
+{% if era is none or era.posizione == adesso.posizione %}<span class="c7-classifica__trend-eq" aria-hidden="true"></span>
+{% elif adesso.posizione < era.posizione %}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="var(--c7-ok)"/></svg>
+{% else %}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 7h16z" fill="var(--c7-err)"/></svg>{% endif %}
+{% endmacro %}
+
+{% macro classifica(righe, con_punti=false) %}
+<div class="c7-rows">
+  <div class="c7-rows__row c7-classifica__testa">
+    <span class="c7-classifica__pos"></span><span class="c7-classifica__trend"></span>
+    <span class="c7-classifica__gioc c7-label" style="padding-left:0">{{ _('Giocatore') }}</span>
+    <span class="c7-classifica__col c7-label">{{ _('Punti') if con_punti else _('Vinte') }}</span>
+    <span class="c7-classifica__col c7-classifica__col--sec c7-label">{{ _('Diff') }}</span>
+  </div>
+  {% for era, adesso in righe %}
+  <div class="c7-rows__row c7-classifica__riga">
+    <span class="c7-num c7-classifica__pos{% if adesso.posizione <= 3 %} c7-classifica__pos--podio{% endif %}">{{ adesso.posizione }}</span>
+    <span class="c7-classifica__trend">{{ movimento(era, adesso) }}</span>
+    <span class="c7-classifica__gioc c7-rows__title">{{ adesso.nome }}
+      {% if era and era.posizione != adesso.posizione %}<span class="c7-rows__sub">{{ _('era %(pos)s°', pos=era.posizione) }}</span>{% endif %}
+    </span>
+    <span class="c7-classifica__col c7-num">{{ adesso.punti|round(2) if con_punti else adesso.vinte }}</span>
+    <span class="c7-classifica__col c7-classifica__col--sec c7-num">{% if adesso.differenza > 0 %}+{% endif %}{{ adesso.differenza }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+{% set _trio = match.trio_match if match.is_trio else none %}
+{% set _prima = _trio.player_racks_list if _trio else [match.player1_score, match.player2_score] %}
+{% set _dopo = [punteggi.player1_score, punteggi.player2_score] + ([punteggi.player3_score] if _trio else []) %}
+{% set _nomi = [_trio.player1, _trio.player2, _trio.player3] if _trio else [match.player1, match.player2] %}
+<form method="POST" action="{{ url_for('admin.match.correct_match_result', match_id=match.id) }}" class="c7-stack" style="max-width:860px;gap:16px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="conferma" value="1">
+  {% for nome, valore in campi.items() %}<input type="hidden" name="{{ nome }}" value="{{ valore }}">
+  {% endfor %}
+
+  {% if anteprima.cambia_vincitore %}
+  <div class="c7-flash c7-flash--warning" id="cambiaVincitore">
+    <span class="c7-flash__ico"><i class="fas fa-trophy"></i></span>
+    <div class="c7-flash__body">
+      <div class="c7-flash__title">{{ _('Cambia chi ha vinto la gara') }}</div>
+      <div class="c7-flash__text">
+        {% if anteprima.dopo.vincitore is none %}{{ _('Vinceva %(prima)s. Ora il primo posto è a pari merito.', prima=anteprima.vincitori[0]) }}
+        {% elif anteprima.prima.vincitore is none %}{{ _('Il primo posto era a pari merito. Ora vince %(dopo)s.', dopo=anteprima.vincitori[1]) }}
+        {% else %}{{ _('Vinceva %(prima)s. Ora vince %(dopo)s.', prima=anteprima.vincitori[0], dopo=anteprima.vincitori[1]) }}{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <section class="c7-card c7-traccia">
+    <div class="c7-kicker c7-traccia__titolo">{{ _('Turno %(num)s', num=match.round_number) }}</div>
+    <div class="c7-rows__title c7-traccia__titolo">{{ _nomi|map(attribute='username')|join(' – ') }}</div>
+    <span class="c7-num c7-traccia__prima">{{ _prima|join('–') }}</span>
+    <i class="fas fa-arrow-right c7-traccia__freccia" aria-hidden="true"></i>
+    <span class="c7-num">{{ _dopo|join('–') }}</span>
+  </section>
+
+  {% for avviso in anteprima.avvisi %}
+  <div class="c7-flash c7-flash--info">
+    <span class="c7-flash__ico"><i class="fas fa-circle-info"></i></span>
+    <div class="c7-flash__body"><div class="c7-flash__text">{{ avviso }}</div></div>
+  </div>
+  {% endfor %}
+
+  <section class="c7-stack" style="gap:10px">
+    <h3 class="mb-0">{{ _('Classifica della gara') }}</h3>
+    {{ classifica(anteprima.classifica) }}
+  </section>
+
+  {% if gara.campionato_id %}
+  <section class="c7-stack" style="gap:10px">
+    <h3 class="mb-0">{{ _('Classifica del campionato') }}</h3>
+    {% if anteprima.generale %}
+    <p class="c7-nota mb-0">{{ _('Solo chi cambia posto o punteggio.') }}</p>
+    {{ classifica(anteprima.generale, con_punti=anteprima.generale|selectattr('1.punti')|list|length > 0) }}
+    {% else %}
+    <p class="c7-nota mb-0">{{ _('Non cambia.') }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if anteprima.elo %}
+  <details class="c7-card">
+    <summary class="fw-bold">{{ _('ELO che cambia (%(n)s)', n=anteprima.elo|length) }}</summary>
+    <div class="c7-stack mt-2" style="gap:6px">
+      {% for nome, era, adesso in anteprima.elo %}
+      <div class="c7-traccia"><span class="flex-grow-1">{{ nome }}</span>
+        <span class="c7-num c7-traccia__prima">{{ era if era is not none else '—' }}</span>
+        <i class="fas fa-arrow-right c7-traccia__freccia" aria-hidden="true"></i>
+        <span class="c7-num">{{ adesso if adesso is not none else '—' }}</span></div>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+
+  <div>
+    <label class="c7-label" for="nota">{{ _('Perché') if anteprima.cambia_vincitore else _('Perché (facoltativo)') }}</label>
+    <input type="text" class="form-control" id="nota" name="note" maxlength="200" value="{{ nota }}"{% if anteprima.cambia_vincitore %} required{% endif %}
+           placeholder="{{ _('punteggio invertito') }}">
+  </div>
+  <p class="c7-nota mb-0">{{ _('Gli abbinamenti giocati restano quelli. La correzione si legge sulla partita e nel registro dei risultati, e chi cambia posto sul podio riceve un avviso.') }}</p>
+  <div class="c7-stack" style="gap:10px">
+    <button type="submit" class="btn btn-primary w-100"><i class="fas fa-check"></i> {{ _('Correggi il risultato') }}</button>
+    <a href="{{ ritorno }}" class="btn btn-secondary w-100">{{ _('Lascia com\'è') }}</a>
+  </div>
+</form>
+{% endblock %}

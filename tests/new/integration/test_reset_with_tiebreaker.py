@@ -120,7 +120,9 @@ class TestResetWithTiebreakerService:
             db_session, gara, match, p1, p2, TiebreakerStatus.COMPLETED.value
         )
 
-        success, message = AdvancedRoundManager.reset_match_with_validation(match.id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match.id, autore_id=match.player1_id
+        )
 
         assert success is False
         assert "spareggio" in message.lower()
@@ -142,7 +144,9 @@ class TestResetWithTiebreakerService:
         )
 
         # First attempt blocked
-        success, _ = AdvancedRoundManager.reset_match_with_validation(match.id)
+        success, _ = AdvancedRoundManager.reset_match_with_validation(
+            match.id, autore_id=match.player1_id
+        )
         assert success is False
 
         # Director cancels the tiebreaker
@@ -150,7 +154,9 @@ class TestResetWithTiebreakerService:
         db_session.commit()
 
         # Second attempt succeeds
-        success, message = AdvancedRoundManager.reset_match_with_validation(match.id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match.id, autore_id=match.player1_id
+        )
         assert success is True, f"Reset should succeed after TB cancel: {message}"
 
 
