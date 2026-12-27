@@ -244,18 +244,21 @@ window.Polling = (function() {
      * @param {string} config.url - endpoint di poll
      * @param {string[]} config.reloadOn - tipi di evento che ricaricano
      * @param {number} [config.interval=3000]
+     * @param {function} [config.senzaRicaricare] - riceve l'evento e torna true
+     *     se la pagina lo ha già mostrato da sé: allora non si ricarica
      * @param {function} [config.ricarica] - come ricaricare (per i test)
      * @returns {Object} poller
      */
     function reloadOnEvents(config) {
         var reloadEvents = config.reloadOn || [];
         var ricarica = config.ricarica;
+        var senzaRicaricare = config.senzaRicaricare || function() { return false; };
 
         var poller = create({
             url: config.url,
             interval: config.interval,
             onEvent: function(event) {
-                if (reloadEvents.includes(event.type)) {
+                if (reloadEvents.includes(event.type) && !senzaRicaricare(event)) {
                     console.log('[Polling] ' + event.type + ', reloading...');
                     ricaricaQuandoFermo(ricarica);
                 }

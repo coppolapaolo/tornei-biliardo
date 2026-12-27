@@ -616,8 +616,12 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
         isAddingRack = true;
 
         // Disabilita i pulsanti durante la richiesta
-        const buttons = document.querySelectorAll('button[onclick^="addRackWin"]');
+        const buttons = document.querySelectorAll('button[onclick^="addRackWin"]:not(:disabled)');
         buttons.forEach(btn => btn.disabled = true);
+        function sblocca() {
+            buttons.forEach(btn => btn.disabled = false);
+            isAddingRack = false;
+        }
 
         // L'endpoint dipende dai permessi SU QUESTA GARA, non dal ruolo
         // globale: un director che gioca in una gara altrui non è un manager
@@ -642,18 +646,25 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
+                    // Col tabellone aperto non si ricarica, come nelle sfide
+                    // (issue #464): la ricarica rilascia il blocco dello
+                    // schermo e fa aspettare a ogni triangolo. Al traguardo sì:
+                    // lì non cambia un punteggio, cambia cosa c'è da fare.
+                    if (window.c7Board && window.c7Board.aperto() && data.can_add) {
+                        window.c7Board.aggiorna(data);
+                        sblocca();
+                        return;
+                    }
                     location.reload();
                 } else {
                     showError({{ _("Errore:")|tojson }} + ' ' + (data.error || {{ _("Errore sconosciuto")|tojson }}));
-    buttons.forEach(btn => btn.disabled = false);
-    isAddingRack = false;
+                    sblocca();
                 }
             })
-            .catch (error => {
-        console.error('Error:', error);
-        showError({{ _("Errore durante l'aggiornamento")| tojson }});
-    buttons.forEach(btn => btn.disabled = false);
-    isAddingRack = false;
+            .catch(error => {
+                console.error('Error:', error);
+                showError({{ _("Errore durante l'aggiornamento")|tojson }});
+                sblocca();
             });
     }
 
@@ -738,6 +749,17 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
         {# Regular match: poll match endpoint #}
         window.Polling.reloadOnEvents({
             url: '/sse/poll/match/' + {{ match.id }},
+            // Un triangolo segnato col tabellone aperto si scrive sul posto,
+            // anche il proprio: se la risposta al tocco si fosse persa, il
+            // punteggio torna giusto al primo giro.
+            senzaRicaricare: function(event) {
+                if (event.type !== 'rack_added') { return false; }
+                if (window.c7Board && window.c7Board.aperto() && event.data.can_add) {
+                    window.c7Board.aggiorna(event.data);
+                    return true;
+                }
+                return event.data.autore === {{ current_user.id if current_user.is_authenticated else 'null' }};
+            },
             reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'timer_started', 'lag_registered']
         });
         {% endif %}
