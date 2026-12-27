@@ -222,6 +222,20 @@ def form_rows(campionato=None) -> List[PointsRow]:
     return rows
 
 
+def describe_table(table: Dict[int, int]) -> str:
+    """La tabella in una riga: «1°: 30 · 2°: 18 · 3°: 15 · 4°: 12 · 5°-8°: 8».
+
+    Dice ciò che `points_for_position` paga: ogni soglia copre le posizioni
+    dopo la soglia precedente.
+    """
+    bands: List[str] = []
+    previous = 0
+    for threshold, points in sorted(table.items()):
+        bands.append(f"{_band_label(previous, threshold)}: {points}")
+        previous = threshold
+    return " · ".join(bands)
+
+
 def describe_default() -> List[str]:
     """Descrizione leggibile delle soglie di default (UI e messaggi)."""
     rows: List[str] = []
@@ -239,6 +253,7 @@ __all__ = [
     "PointsRow",
     "default_table",
     "describe_default",
+    "describe_table",
     "form_rows",
     "parse_points_table",
     "points_by_threshold",
