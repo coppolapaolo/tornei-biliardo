@@ -18,6 +18,7 @@ from models.kpi.attivita import Attivita, leggi_attivita, non_registrati, person
 from models.kpi.calendario import SETTIMANA, giorno_locale, lunedi, settimane_complete
 from models.kpi.calendario import oggi as oggi_in_italia
 from models.kpi.disturbi import Disturbi, disturbi
+from models.kpi.interventi import Interventi, leggi_interventi
 from models.kpi.misure import (
     GIORNI_PER_COMINCIARE,
     Quota,
@@ -66,6 +67,7 @@ class PaginaKpi:
     attivi: List[int]
     presenti: List[int]
     funzioni: List[UsoFunzione]
+    interventi: Interventi
     disturbi: Disturbi
     coppie: List[Tuple[User, User]]
 
@@ -111,6 +113,7 @@ def pagina_kpi(oggi: Optional[date] = None) -> PaginaKpi:
         attivi=[attivi[s] for s in settimane],
         presenti=_presenti(settimane, persone, recenti, dal),
         funzioni=uso_delle_funzioni(recenti),
+        interventi=leggi_interventi(settimane),
         disturbi=disturbi(settimane, dal),
         coppie=_con_i_nomi(
             coppie_chiuse(p for p in presenze if p.giorno >= settimane[0])

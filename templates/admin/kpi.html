@@ -27,6 +27,13 @@
   'richiesta_gara': _("Chiedere una gara in zona"),
 } %}
 
+{% set nomi_ambiti = {
+  'sale': _("Sale"),
+  'ruoli': _("Direttori e gestori di sala"),
+  'account': _("Account delle persone"),
+  'gare': _("Gare e campionati"),
+} %}
+
 {% block title %}{{ _("KPI - Admin") }}{% endblock %}
 {% block page_title %}{{ _("KPI") }}{% endblock %}
 {% block page_sub %}{{ _("Ultime %(n)s settimane, senza quella in corso", n=kpi.settimane|length) }}{% endblock %}
@@ -149,6 +156,41 @@
       </tbody>
     </table>
   </div>
+  {% endcall %}
+
+  {% call domanda(_("Si regge da sola?"), _("che cosa affidare alla community")) %}
+  <div>
+    <div class="c7-num-xl">{{ kpi.interventi.per_settimana|sum }}</div>
+    <p class="c7-rows__sub mb-0">
+      {{ _("Volte in cui è servito un amministratore: meno sono, meglio è.") }}
+      {% if kpi.interventi.dal %}
+      {{ _("Si contano dal %(giorno)s.", giorno=kpi.interventi.dal|dateformat('d MMM yyyy')) }}
+      {% else %}
+      {{ _("Finora non ne è stato registrato nessuno.") }}
+      {% endif %}
+    </p>
+  </div>
+  {% if kpi.interventi.per_settimana|sum %}
+  {{ serie(_("Interventi per settimana"), kpi.settimane, kpi.interventi.per_settimana) }}
+  <div class="c7-table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ _("Per che cosa") }}</th>
+          <th>{{ _("Interventi") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ambito, conti in kpi.interventi.per_ambito.items() %}
+        <tr>
+          <td>{{ nomi_ambiti[ambito.value] }}</td>
+          <td><span class="c7-num">{{ conti|sum }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
   {% endcall %}
 
   {% call domanda(_("Qualcuno la sta rovinando?"), _("se stringere una regola")) %}

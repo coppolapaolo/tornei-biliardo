@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **I KPI dicono se la community si regge da sola.** Da ora l'app conta le
+  volte in cui è servito un amministratore: per le sale, i ruoli, gli account,
+  le gare. Di ogni intervento resta che cosa, quando e chi l'ha fatto, mai la
+  persona a cui è servito. Del passato non c'è traccia, e la pagina scrive da
+  quando si conta (ADR-100).
 - **La pagina dei KPI risponde a poche domande.** Quante zone vivono da sole,
   se chi arriva comincia, se chi comincia torna, quali funzioni servono, se
   qualcuno la sta rovinando: ogni domanda dice a quale decisione serve. I

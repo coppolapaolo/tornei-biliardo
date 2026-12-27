@@ -1046,6 +1046,16 @@ def create_app(config_name=None, *, da_script: bool = False):
             UserSessionService.registra_attivita(current_user.id)
         return response
 
+    # Quante volte serve l'amministratore: lo chiedono i KPI (ADR-100).
+    from models.kpi.interventi import registra_intervento
+
+    @app.after_request
+    def conta_gli_interventi(response):
+        registra_intervento(
+            request.endpoint, request.method, response.status_code, current_user
+        )
+        return response
+
     # Health check endpoint
     @app.route("/health")
     def health():
