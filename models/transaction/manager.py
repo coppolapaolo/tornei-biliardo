@@ -12,12 +12,16 @@ from functools import wraps
 from dataclasses import dataclass
 from enum import Enum
 import logging
+import sqlite3
 import time
 from threading import local, Lock
 
+from flask_babel import gettext as _
+
 from ..base import db
+from ..exceptions import DatabaseBusyError
 from sqlalchemy import text
-from sqlalchemy.exc import ResourceClosedError
+from sqlalchemy.exc import OperationalError, ResourceClosedError
 from sqlalchemy.orm import SessionTransaction
 
 # Setup logging
@@ -49,32 +53,52 @@ _transaction_local = local()
 T = TypeVar("T")
 
 
-def _apri_transazione_sqlite() -> None:
-    """Apre la transazione sul database prima di un savepoint, se non c'e'.
+def _prendi_il_turno_di_scrittura() -> None:
+    """Apre la transazione SQLite già in scrittura, se non è già aperta.
 
-    Il driver `sqlite3` apre la transazione solo davanti a una scrittura: le
-    letture girano fuori da ogni transazione. Se la sessione ha soltanto letto,
-    un `SAVEPOINT` e' il primo comando della transazione per SQLite, e il suo
-    `RELEASE` equivale a un commit — un annullamento successivo non troverebbe
-    piu' niente.
+    SQLite ha un solo scrittore per volta. Una transazione che prima legge e
+    poi scrive chiede il blocco di scrittura quando ne tiene già uno di
+    lettura: se un altro sta scrivendo, il database la rifiuta **subito** con
+    «database is locked», e `busy_timeout` non si applica. Con `BEGIN
+    IMMEDIATE` il blocco si chiede all'inizio, quando non si tiene ancora
+    niente, e chi arriva secondo aspetta (ADR-106).
 
-    Dove serve davvero: `savepoint()` chiamato fuori da un `@transactional`
-    (una route, un servizio non decorato). Dentro un decoratore il caso non
-    capita, perche' il piu' esterno apre subito il proprio savepoint — con
-    SQLAlchemy 2.0 `db.session.is_active` e' vero anche senza transazione,
-    quindi prende sempre il ramo «pseudo-nested» — e SQLite e' gia' in
-    transazione. Nel ramo annidato del gestore resta come difesa, per un
-    decoratore esterno che trovasse la sessione non attiva.
-
-    Il `BEGIN` e' quello che il driver emetterebbe comunque alla prima
-    scrittura, e senza `IMMEDIATE`: i lock restano quelli di prima.
+    L'apertura esplicita serve anche ai savepoint. Il driver `sqlite3` apre la
+    transazione solo davanti a una scrittura: se la sessione ha soltanto
+    letto, un `SAVEPOINT` sarebbe il primo comando della transazione, e il suo
+    `RELEASE` equivarrebbe a un commit (ADR-061).
     """
     connessione = db.session.connection()
     if connessione.dialect.name != "sqlite":
         return
     dbapi = connessione.connection.dbapi_connection
-    if dbapi is not None and not getattr(dbapi, "in_transaction", True):
-        connessione.exec_driver_sql("BEGIN")
+    if dbapi is None or getattr(dbapi, "in_transaction", True):
+        return
+    connessione.exec_driver_sql("BEGIN IMMEDIATE")
+    _dimentica_le_letture_precedenti()
+
+
+def _dimentica_le_letture_precedenti() -> None:
+    """Fa rileggere gli oggetti caricati prima di avere il turno.
+
+    La route di solito ha già letto la partita, e SQLAlchemy riuserebbe
+    quell'oggetto: se nell'attesa un altro telefono ha segnato, il servizio
+    sommerebbe al punteggio vecchio, senza errori. Gli oggetti con modifiche
+    non ancora scritte restano com'è: rileggerli le butterebbe via.
+    """
+    con_modifiche = db.session.dirty.union(db.session.deleted)
+    for oggetto in db.session.identity_map.values():
+        if oggetto not in con_modifiche:
+            db.session.expire(oggetto)
+
+
+def _e_database_occupato(errore: BaseException) -> bool:
+    """`True` se SQLite ha rinunciato ad aspettare un'altra scrittura."""
+    if not isinstance(errore, OperationalError):
+        return False
+    codice = getattr(errore.orig, "sqlite_errorcode", None)
+    # Il byte basso è il codice primario; gli altri lo precisano.
+    return codice is not None and codice & 0xFF == sqlite3.SQLITE_BUSY
 
 
 @contextmanager
@@ -85,12 +109,12 @@ def savepoint():
     per tradurlo, senza rovinare la transazione del chiamante. Si comporta
     come ``with db.session.begin_nested():`` — rilascia all'uscita, annulla e
     propaga su un'eccezione — con in piu' l'apertura della transazione SQLite
-    (`_apri_transazione_sqlite`): dopo sole letture, il ``RELEASE`` di un
+    (`_prendi_il_turno_di_scrittura`): dopo sole letture, il ``RELEASE`` di un
     ``begin_nested`` nudo e' un commit, e l'annullamento del chiamante non
     troverebbe piu' niente (ADR-061). Presidio:
     ``tests/new/unit/test_savepoint_a_mano.py``.
     """
-    _apri_transazione_sqlite()
+    _prendi_il_turno_di_scrittura()
     with db.session.begin_nested() as transazione:
         yield transazione
 
@@ -272,11 +296,13 @@ class TransactionManager:
             if is_true_nested:
                 # Create savepoint for truly nested transaction
                 savepoint_name = savepoint_name or f"sp_{transaction_id}"
-                _apri_transazione_sqlite()
+                _prendi_il_turno_di_scrittura()
                 savepoint = db.session.begin_nested()
                 context.add_savepoint(savepoint_name)
                 logger.debug(f"Created savepoint {savepoint_name}")
             else:
+                if not read_only:
+                    _prendi_il_turno_di_scrittura()
                 # Check if there's already an active transaction (e.g., autobegin)
                 if db.session.is_active:
                     # Session has autobegin - create savepoint but remember to
@@ -433,6 +459,11 @@ class TransactionManager:
                 )
 
             context.status = TransactionStatus.ROLLED_BACK
+            if not is_true_nested and _e_database_occupato(e):
+                logger.error("Database occupato oltre l'attesa: salvataggio rifiutato")
+                raise DatabaseBusyError(
+                    _("Il sistema è occupato. Riprova fra un momento.")
+                ) from e
             raise
 
         finally:

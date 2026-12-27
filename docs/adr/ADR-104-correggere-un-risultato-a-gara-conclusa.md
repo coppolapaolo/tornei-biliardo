@@ -90,7 +90,8 @@ turno prima dell'ultimo, e i gironi di una gara con la fase finale.
   momento riceve subito «database is locked», senza aspettare il
   `busy_timeout`. Vale per ogni scrittura dell'app, qui la finestra è più
   lunga. Il rimedio è generale (`BEGIN IMMEDIATE` per chi scrive) e va deciso
-  a parte.
+  a parte. *Nota dello stesso giorno: deciso con ADR-106, ora chi arriva
+  secondo aspetta.*
 
 ## Riferimenti
 

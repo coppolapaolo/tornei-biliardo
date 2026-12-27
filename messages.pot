@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:16+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,11 +33,15 @@ msgstr ""
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1152
+#: app.py:1134
+msgid "Riprova fra un momento"
+msgstr ""
+
+#: app.py:1153
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1166
+#: app.py:1167
 msgid "Tiro non valido"
 msgstr ""
 
@@ -3250,27 +3254,27 @@ msgstr ""
 msgid "Il racconto è troppo lungo: al massimo %(max)s caratteri."
 msgstr ""
 
-#: models/feedback/sync.py:194
+#: models/feedback/sync.py:210
 msgid "La tua segnalazione è stata presa in considerazione"
 msgstr ""
 
-#: models/feedback/sync.py:196
+#: models/feedback/sync.py:212
 msgid "La tua segnalazione è stata risolta"
 msgstr ""
 
-#: models/feedback/sync.py:198
+#: models/feedback/sync.py:214
 msgid "Sulla tua segnalazione abbiamo deciso di non intervenire"
 msgstr ""
 
-#: models/feedback/sync.py:200
+#: models/feedback/sync.py:216
 msgid "Ci sono novità sulla tua segnalazione"
 msgstr ""
 
-#: models/feedback/sync.py:208
+#: models/feedback/sync.py:224
 msgid "Novità sulla tua segnalazione"
 msgstr ""
 
-#: models/feedback/sync.py:213
+#: models/feedback/sync.py:229
 msgid "Vedi le tue segnalazioni"
 msgstr ""
 
@@ -3670,8 +3674,7 @@ msgstr ""
 
 #: models/individual_match/match_lifecycle_service.py:335
 #: models/individual_match/proposal_service.py:288
-#: models/individual_match/proposal_service.py:719
-#: models/individual_match/proposal_service.py:764
+#: models/individual_match/proposal_service.py:734
 msgid "Visualizza"
 msgstr ""
 
@@ -3883,26 +3886,24 @@ msgid ""
 "quella."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:710
-#: models/individual_match/proposal_service.py:755
+#: models/individual_match/proposal_service.py:725
 msgid "Proposta scaduta"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:713
-#: models/individual_match/proposal_service.py:758
+#: models/individual_match/proposal_service.py:728
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:841
+#: models/individual_match/proposal_service.py:811
 msgid "Proposta di sfida aperta"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:849
+#: models/individual_match/proposal_service.py:819
 msgid "Proposta di sfida conclusa"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:851
+#: models/individual_match/proposal_service.py:821
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr ""
@@ -5092,47 +5093,47 @@ msgid ""
 "Scegli «Solo i playoff», dove della finale conta solo l'ordine d'arrivo."
 msgstr ""
 
-#: models/playoff/services.py:960
+#: models/playoff/services.py:970
 msgid ""
 "La finale è già cominciata: le sue regole si cambiano dalla pagina della "
 "gara."
 msgstr ""
 
-#: models/playoff/services.py:994
+#: models/playoff/services.py:1004
 msgid ""
 "Gli inviti sono già partiti: chi si qualifica non si cambia più. Si può "
 "ancora aggiungere o togliere un giocatore a mano."
 msgstr ""
 
-#: models/playoff/services.py:1186
+#: models/playoff/services.py:1196
 msgid "La scadenza degli inviti deve essere nel futuro."
 msgstr ""
 
-#: models/playoff/services.py:1188
+#: models/playoff/services.py:1198
 msgid "La data dei playoff deve essere nel futuro."
 msgstr ""
 
-#: models/playoff/services.py:1218
+#: models/playoff/services.py:1228
 msgid "La gara di playoff è già cominciata: data e scadenza non si cambiano più."
 msgstr ""
 
-#: models/playoff/services.py:1449
+#: models/playoff/services.py:1459
 #, python-format
 msgid "Invito Playoff — %(nome)s"
 msgstr ""
 
-#: models/playoff/services.py:1451
+#: models/playoff/services.py:1461
 #, python-format
 msgid ""
 "Sei stato qualificato per %(nome)s del campionato %(campionato)s. "
 "Conferma o rifiuta la partecipazione."
 msgstr ""
 
-#: models/playoff/services.py:1458 templates/individual_match/matches.html:210
+#: models/playoff/services.py:1468 templates/individual_match/matches.html:210
 msgid "Conferma o rifiuta"
 msgstr ""
 
-#: models/playoff/services.py:1669 models/playoff/services.py:1741
+#: models/playoff/services.py:1679 models/playoff/services.py:1751
 msgid "La gara di playoff è già cominciata: la lista non si modifica più."
 msgstr ""
 
@@ -6581,6 +6582,10 @@ msgstr ""
 #: templates/individual_match/tpa_referto.html:202
 #: templates/individual_match/tpa_referto.html:222
 msgid "Voce"
+msgstr ""
+
+#: models/transaction/manager.py:465
+msgid "Il sistema è occupato. Riprova fra un momento."
 msgstr ""
 
 #: models/user/attivazione.py:206

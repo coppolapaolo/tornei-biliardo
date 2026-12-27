@@ -107,6 +107,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Due salvataggi nello stesso istante riescono entrambi.** Se due persone
+  segnavano insieme, il database poteva rifiutare subito una delle due, e chi
+  aveva premuto leggeva un errore generico. Ora il secondo aspetta il primo, di
+  solito pochi millisecondi, e riparte dal punteggio appena salvato: prima
+  poteva sommare a quello vecchio. Se l'attesa supera i cinque secondi, l'app
+  dice di riprovare (ADR-106).
 - **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
   sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
   una scrittura sul database; ora la aprono solo se c'è qualcosa da far

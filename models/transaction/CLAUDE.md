@@ -148,7 +148,7 @@ comando, e il suo `RELEASE` vale un commit. Dentro un `@transactional` non
 capita — il decoratore più esterno apre subito il proprio savepoint, perché con
 SQLAlchemy 2.0 `db.session.is_active` è vero anche senza transazione — ma
 capita a un savepoint scritto a mano fuori da un decoratore. Per questo prima
-del savepoint si apre la transazione con `BEGIN` (`_apri_transazione_sqlite`).
+del savepoint si apre la transazione (`_prendi_il_turno_di_scrittura`).
 
 **Un savepoint scritto a mano** — lo schema di ADR-025, per tradurre un
 `IntegrityError` — si apre con `with savepoint():` da
@@ -168,6 +168,29 @@ def grant(...):
     except IntegrityError as exc:
         raise ConflictError("L'utente ha già questo ruolo") from exc
 ```
+
+---
+
+## Scritture contemporanee
+
+SQLite ha un solo scrittore per volta, per tutta l'app. Il `@transactional` più
+esterno prende il turno **all'inizio** (`BEGIN IMMEDIATE`, ADR-106): chi arriva
+secondo aspetta fino a `SQLITE_BUSY_TIMEOUT_MS`, poi riceve un
+`DatabaseBusyError` (503, «Riprova fra un momento»). Ne discendono tre regole:
+
+- **dentro `@transactional` niente rete e niente lavori lunghi**: finché dura,
+  nessun altro può salvare. Prima si chiede fuori, poi si scrive l'esito
+  (`FeedbackService.spedisci`);
+- **una pagina che di solito non scrive legge prima**, e apre la transazione
+  solo se c'è qualcosa da scrivere (`ProposalService.expire_old_proposals`).
+  Le letture pure stanno senza decoratore o con `@read_only`, che non prende il
+  turno;
+- **avuto il turno, gli oggetti già caricati si rileggono**, tranne quelli con
+  modifiche in sospeso. Un valore copiato in una variabile *prima* di chiamare
+  il servizio resta vecchio: al servizio si passano gli id, non i conti fatti.
+
+Presidio, con connessioni vere su file:
+`tests/new/unit/test_scritture_contemporanee.py`.
 
 ---
 

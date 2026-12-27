@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:16+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -34,11 +34,15 @@ msgstr "Not your turn yet"
 msgid "Colpo irregolare"
 msgstr "Illegal shot"
 
-#: app.py:1152
+#: app.py:1134
+msgid "Riprova fra un momento"
+msgstr "Try again in a moment"
+
+#: app.py:1153
 msgid "Operazione non consentita"
 msgstr "That shot isn't allowed."
 
-#: app.py:1166
+#: app.py:1167
 msgid "Tiro non valido"
 msgstr "Foul shot"
 
@@ -3425,27 +3429,27 @@ msgstr "The title is too long: %(max)s characters at most."
 msgid "Il racconto è troppo lungo: al massimo %(max)s caratteri."
 msgstr "Your account is too long: %(max)s characters at most."
 
-#: models/feedback/sync.py:194
+#: models/feedback/sync.py:210
 msgid "La tua segnalazione è stata presa in considerazione"
 msgstr "Your report is being considered"
 
-#: models/feedback/sync.py:196
+#: models/feedback/sync.py:212
 msgid "La tua segnalazione è stata risolta"
 msgstr "Your report has been resolved"
 
-#: models/feedback/sync.py:198
+#: models/feedback/sync.py:214
 msgid "Sulla tua segnalazione abbiamo deciso di non intervenire"
 msgstr "We decided not to act on your report"
 
-#: models/feedback/sync.py:200
+#: models/feedback/sync.py:216
 msgid "Ci sono novità sulla tua segnalazione"
 msgstr "There is news about your report"
 
-#: models/feedback/sync.py:208
+#: models/feedback/sync.py:224
 msgid "Novità sulla tua segnalazione"
 msgstr "News about your report"
 
-#: models/feedback/sync.py:213
+#: models/feedback/sync.py:229
 msgid "Vedi le tue segnalazioni"
 msgstr "See your reports"
 
@@ -3876,8 +3880,7 @@ msgstr "Your match is scheduled for %(when)s%(location)s"
 
 #: models/individual_match/match_lifecycle_service.py:335
 #: models/individual_match/proposal_service.py:288
-#: models/individual_match/proposal_service.py:719
-#: models/individual_match/proposal_service.py:764
+#: models/individual_match/proposal_service.py:734
 msgid "Visualizza"
 msgstr "View"
 
@@ -4111,26 +4114,24 @@ msgid ""
 "quella."
 msgstr "This proposal produced a match: cancel that one first to make it go away."
 
-#: models/individual_match/proposal_service.py:710
-#: models/individual_match/proposal_service.py:755
+#: models/individual_match/proposal_service.py:725
 msgid "Proposta scaduta"
 msgstr "Proposal expired"
 
-#: models/individual_match/proposal_service.py:713
-#: models/individual_match/proposal_service.py:758
+#: models/individual_match/proposal_service.py:728
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr "Your match proposal%(location)s expired without acceptances."
 
-#: models/individual_match/proposal_service.py:841
+#: models/individual_match/proposal_service.py:811
 msgid "Proposta di sfida aperta"
 msgstr "Open match proposal"
 
-#: models/individual_match/proposal_service.py:849
+#: models/individual_match/proposal_service.py:819
 msgid "Proposta di sfida conclusa"
 msgstr "Match proposal concluded"
 
-#: models/individual_match/proposal_service.py:851
+#: models/individual_match/proposal_service.py:821
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr "The match proposal '%(title)s' has been accepted by another player."
@@ -5403,7 +5404,7 @@ msgstr ""
 "Choose \"Play-offs only\", where only the finishing order of the final "
 "counts."
 
-#: models/playoff/services.py:960
+#: models/playoff/services.py:970
 msgid ""
 "La finale è già cominciata: le sue regole si cambiano dalla pagina della "
 "gara."
@@ -5411,7 +5412,7 @@ msgstr ""
 "The final has already started: its rules are changed from the competition"
 " page."
 
-#: models/playoff/services.py:994
+#: models/playoff/services.py:1004
 msgid ""
 "Gli inviti sono già partiti: chi si qualifica non si cambia più. Si può "
 "ancora aggiungere o togliere un giocatore a mano."
@@ -5419,26 +5420,26 @@ msgstr ""
 "The invitations have already been sent: who qualifies can no longer "
 "change. You can still add or remove a player by hand."
 
-#: models/playoff/services.py:1186
+#: models/playoff/services.py:1196
 msgid "La scadenza degli inviti deve essere nel futuro."
 msgstr "The invitation deadline must be in the future."
 
-#: models/playoff/services.py:1188
+#: models/playoff/services.py:1198
 msgid "La data dei playoff deve essere nel futuro."
 msgstr "The playoff date must be in the future."
 
-#: models/playoff/services.py:1218
+#: models/playoff/services.py:1228
 msgid "La gara di playoff è già cominciata: data e scadenza non si cambiano più."
 msgstr ""
 "The playoff competition has already started: the date and deadline can no"
 " longer be changed."
 
-#: models/playoff/services.py:1449
+#: models/playoff/services.py:1459
 #, python-format
 msgid "Invito Playoff — %(nome)s"
 msgstr "Playoff invitation — %(nome)s"
 
-#: models/playoff/services.py:1451
+#: models/playoff/services.py:1461
 #, python-format
 msgid ""
 "Sei stato qualificato per %(nome)s del campionato %(campionato)s. "
@@ -5447,11 +5448,11 @@ msgstr ""
 "You've qualified for %(nome)s in the championship %(campionato)s. Confirm"
 " or decline your participation."
 
-#: models/playoff/services.py:1458 templates/individual_match/matches.html:210
+#: models/playoff/services.py:1468 templates/individual_match/matches.html:210
 msgid "Conferma o rifiuta"
 msgstr "Confirm or decline"
 
-#: models/playoff/services.py:1669 models/playoff/services.py:1741
+#: models/playoff/services.py:1679 models/playoff/services.py:1751
 msgid "La gara di playoff è già cominciata: la lista non si modifica più."
 msgstr ""
 "The play-off competition has already started: the list can no longer be "
@@ -6944,6 +6945,10 @@ msgstr "done"
 #: templates/individual_match/tpa_referto.html:222
 msgid "Voce"
 msgstr "Item"
+
+#: models/transaction/manager.py:465
+msgid "Il sistema è occupato. Riprova fra un momento."
+msgstr "The system is busy. Try again in a moment."
 
 #: models/user/attivazione.py:206
 #, python-format

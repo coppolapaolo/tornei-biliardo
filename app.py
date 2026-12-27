@@ -1131,6 +1131,7 @@ def create_app(config_name=None, *, da_script: bool = False):
     _TITOLI_DOMINIO = {
         409: lambda: _("Non è il tuo turno"),
         422: lambda: _("Colpo irregolare"),
+        503: lambda: _("Riprova fra un momento"),
     }
 
     @app.errorhandler(DomainError)
