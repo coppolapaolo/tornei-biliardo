@@ -131,7 +131,6 @@ def _player(**kw):
         username=f"v_{uid}",
         email=f"v_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=True,
         **kw,
     )
     user.set_password("pw123456")

@@ -26,7 +26,7 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
 
 ## Use case 2 — Tentativo in autonomia: allenamento, non certificazione
 
-- Un player ha completato 3 drill e ha **sbloccato** gli esami.
+- Un player appena registrato apre la voce "Esami" (ADR-105: nessuna soglia).
 - Apre "Fondamentali — livello 1", vede i drill che lo compongono, il punteggio
   massimo di ciascuno e **chi sono gli esaminatori** che lo somministrano.
 - Sceglie **"Prova da solo"**.
@@ -71,8 +71,8 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
 
 ## Use case 4 — Delega: la richiesta di ruolo va a più esaminatori
 
-- Un player ha completato 20 drill: ha **sbloccato** la richiesta del ruolo.
-- **Dalle pagine dei drill** (non dal profilo) compare "Diventa Esaminatore".
+- Un player tocca "Diventa Esaminatore" nelle pagine dei drill, o la stessa
+  richiesta dalla pagina "Ruoli" del profilo (ADR-105: nessuna soglia).
 - Vede l'elenco degli esaminatori esistenti e sceglie di chiedere **a tutti**
   _(variante 1: sceglie solo due esaminatori; variante 2: non esiste ancora
   nessun esaminatore e la richiesta può andare solo ad admin)_.
@@ -88,19 +88,12 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
   ma gli esami che ha composto e **le certificazioni che ha rilasciato restano
   valide**.
 
-## Use case 5 — Percorso di sblocco e override di debug
+## Use case 5 — Chi arriva, e la scorciatoia di debug
 
-- Un player appena registrato accede: la voce "Esami" **non compare**.
-- Nella dashboard gamification, fra le funzioni bloccate, vede "Esami" con
-  "Completa altri 3 drill per sbloccare" e la barra di avanzamento a 0/3.
-- Completa i drill: alla soglia riceve il toast di sblocco e la voce compare.
-- _(variante debug)_ Lo sviluppatore, invece di completare i drill, attiva
-  `gamification_override` su quell'utente dalla scheda admin: la voce compare
-  subito.
+- Un player appena registrato accede: la voce "Esami" compare, e un esame lo può
+  provare da subito. Fino al 2026-12-27 si sbloccava con tre drill (ADR-105).
 - _(variante debug)_ Con `DEBUG_MODE=true`, dalla barra di debug usa "Diventa
-  esaminatore": si auto-concede il grant e accede all'area esaminatore. La barra
-  di debug mostra lo stato dei **due gate separati** (esaminatore sì/no,
-  override sì/no), così si vede quale dei due sta bloccando la schermata.
+  esaminatore": si auto-concede il grant e accede all'area esaminatore.
 - In produzione l'auto-concessione **non esiste**: 404, non 403.
 
 ## Use case 6 — Esame non superato, ripetizione e confini di permesso
@@ -116,9 +109,6 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
   accettato**: rifiutato.
 - Un esaminatore prova a registrare punteggi **prima che il player abbia
   accettato l'inizio**: rifiutato — e non solo nella UI: anche via POST diretta.
-- Un esaminatore che **non ha ancora sbloccato** `take_exam` apre comunque il
-  catalogo e i propri esami — il ruolo e la progressione sono gate ortogonali —
-  ma **non può sostenere** un esame.
 
 ## Use case 7 — Il profilo come storico dell'allenamento
 

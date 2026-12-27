@@ -29,7 +29,7 @@ from models.individual_match.match_models import IndividualMatch
 from models.tpa.engine import PlayerTally, total_errors, tpa_score
 from models.user.models import User
 from models.tpa.models import TpaReferto
-from models.tpa.services import FEATURE_CODE, TpaRefertoService
+from models.tpa.services import TpaRefertoService
 
 
 class TpaStatsService:
@@ -58,33 +58,6 @@ class TpaStatsService:
             .order_by(TpaReferto.created_at.desc())
             .all()
         )
-
-    @staticmethod
-    def is_visible_for(user_id: int, user=None) -> bool:
-        """Se il TPA va mostrato nel profilo di questo utente.
-
-        Due strade, e la seconda e' quella che conta davvero: si vede il TPA se
-        si e' sbloccata la funzione, **oppure** se qualcuno ha gia' tenuto il
-        referto di una tua partita. Nel secondo caso il dato esiste e ti
-        riguarda: nasconderlo perche' non hai ancora sbloccato il pulsante per
-        compilarlo sarebbe assurdo.
-        """
-        if user is None:
-            user = db.session.get(User, user_id)
-        if user is not None and user.can_access(FEATURE_CODE):
-            return True
-        return db.session.query(
-            TpaReferto.query.join(
-                IndividualMatch, TpaReferto.individual_match_id == IndividualMatch.id
-            )
-            .filter(
-                or_(
-                    IndividualMatch.player1_id == user_id,
-                    IndividualMatch.player2_id == user_id,
-                )
-            )
-            .exists()
-        ).scalar()
 
     @staticmethod
     def _numbers(tally: PlayerTally) -> Dict[str, Any]:
@@ -147,7 +120,7 @@ class TpaStatsService:
         """I numeri TPA di un giocatore, o ``None`` se non ha nessun referto.
 
         Il TPA vale ``None`` finche' non c'e' nulla da dividere: «zero su zero»
-        non e' zero, e un giocatore appena sbloccato non merita un `.000`.
+        non e' zero, e un giocatore senza referti non merita un `.000`.
         """
         referti = TpaStatsService.referti_for_user(user_id, vista)
         if not referti:
@@ -201,16 +174,13 @@ class TpaStatsService:
 
     @staticmethod
     def profile_summary(
-        user_id: int, user=None, vista: Vista = VISTA_PREDEFINITA
-    ) -> Optional[Dict[str, Any]]:
-        """Cosa mostrare nel profilo, o ``None`` se il TPA li' non ci va.
+        user_id: int, vista: Vista = VISTA_PREDEFINITA
+    ) -> Dict[str, Any]:
+        """Il TPA nel profilo.
 
-        Restituisce un riassunto anche quando i referti non ci sono ancora, ma
-        solo a chi ha sbloccato la funzione: e' il modo di dire «c'e', usala»
-        senza inventarsi un numero.
+        C'e' anche quando i referti non ci sono ancora: e' il modo di dire
+        «c'e', usala» senza inventarsi un numero.
         """
-        if not TpaStatsService.is_visible_for(user_id, user=user):
-            return None
         stats = TpaStatsService.career_stats(user_id, vista)
         if stats is None:
             return {"tpa": None, "referti": 0, "balls_potted": 0, "errors": 0}

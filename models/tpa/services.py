@@ -33,11 +33,6 @@ from models.tpa.engine import GAME_TYPE_BY_DISCIPLINE, TpaButton, TpaState
 from models.tpa.models import TpaComando, TpaReferto
 from models.transaction.manager import transactional
 
-#: Il codice feature che sblocca la funzione. Le regole vere stanno su
-#: `feature_config` e le cambia l'admin dalla gestione gamification: qui c'e'
-#: solo il nome con cui chiederle.
-FEATURE_CODE = "tpa_scoresheet"
-
 
 class TpaRefertoService:
     """Apertura, compilazione e chiusura di un referto TPA."""
@@ -700,4 +695,4 @@ class TpaRefertoService:
             match.player2_score = max(0, (match.player2_score or 0) - 1)
 
 
-__all__ = ["FEATURE_CODE", "TpaRefertoService"]
+__all__ = ["TpaRefertoService"]

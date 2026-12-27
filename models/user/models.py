@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-from typing import Any, Dict, List, Optional, TYPE_CHECKING
+from typing import Any, List, Optional, TYPE_CHECKING
 
 from flask import current_app
 from flask_login import UserMixin
@@ -156,9 +156,6 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
     # usato per l'auto-refresh dei segnali-domanda (ADR-036). Opt-out di privacy
     # non necessario: è un timestamp grezzo, non una posizione.
     last_active_at = db.Column(db.DateTime, nullable=True)
-
-    # Gamification Override
-    gamification_override = db.Column(db.Boolean, default=False, nullable=False)
 
     # Giocatore fittizio di una competizione di prova (ADR-058). Nasce con la
     # prova e muore con lei: e' l'unico `User` che si cancella fisicamente.
@@ -586,45 +583,6 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         from models.gamification.achievement_service import AchievementService
 
         return AchievementService.has_achievement(self.id, achievement_slug)
-
-    def can_access(
-        self,
-        feature_code: str,
-        context: Dict[str, Any] | None = None,
-        cache: Dict[Any, Any] | None = None,
-    ) -> bool:
-        """
-        Check if user can access a specific feature based on gamification rules.
-
-        Args:
-            feature_code: Code of the feature to check (e.g., 'create_match')
-            context: Optional context for rule evaluation (e.g., location_id)
-            cache: Optional memoization dict per le metriche, da passare SOLO
-                dai path di sola lettura (vedi UnlockProgressService, issue #9).
-
-        Returns:
-            True if feature is unlocked or overridden, False otherwise.
-        """
-        # Un giocatore non registrato non usa niente da sé (ADR-085): non entra
-        # nell'app. Chi lo interroga sono gli altri — l'elenco degli avversari,
-        # la ricerca, la proposta — e per tutti la risposta è no: non può
-        # ricevere una proposta a cui non saprebbe rispondere. L'avvio rapido
-        # lo accetta come avversario lo stesso, passando da
-        # `QuickMatchService.can_be_opponent` (emendamento del 2026-10-18).
-        if self.is_placeholder:
-            return False
-
-        if self.gamification_override:
-            return True
-
-        if self.is_admin:
-            return True
-
-        from models.gamification.unlock_engine import UnlockEngine
-
-        return UnlockEngine.check_eligibility(
-            self.id, feature_code, context, cache=cache
-        )
 
     # debug ─────────────────────────────────────────────────────────────────────
     def __repr__(self) -> str:  # pragma: no cover

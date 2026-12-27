@@ -22,9 +22,10 @@ blocks:
 
   - type: text
     text: >-
-      The role unlocks by **grinding drills**: once you have completed twenty,
-      **«Become an Examiner»** appears among the drill pages. You do not ask
-      for it from your profile, and before the threshold it appears nowhere.
+      You can ask for the role whenever you like: the drill catalogue has
+      **«Become an Examiner»**, and the same request starts from your profile,
+      under **Roles**. There is no threshold to reach first: whoever receives
+      the request decides, and sees how much you have trained.
 
   - type: shot
     shot: ruolo-richiesta
@@ -202,8 +203,6 @@ blocks:
         a: "Only if you are a co-examiner of it, or if you administer the platform. Otherwise no."
       - q: "Can I sit an exam that I administer?"
         a: "No. The request does not even start: whoever administers does not certify themselves."
-      - q: "Do I need exams unlocked to be an examiner?"
-        a: "They are two separate things. You can administer exams without having unlocked the ability to sit them: you see your exams and you certify them, but the button to sit one stays closed until you complete your own drills."
       - q: "If the role is taken away from me, what happens to the exams I certified?"
         a: "They stay valid. Revoking closes the grant, it does not undo the work: the exams you composed and the certifications you issued are untouched."
       - q: "What mark can I give?"

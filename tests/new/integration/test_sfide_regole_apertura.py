@@ -39,7 +39,6 @@ def _giocatori(db_session, quanti=2):
         # Le sfide individuali sono dietro uno sblocco della gamification:
         # senza, `QuickMatchService.start` rifiuta l'avversario e il test
         # fallirebbe per una ragione che non c'entra con le regole di apertura.
-        u.gamification_override = True
         utenti.append(u)
     db_session.add_all(utenti)
     db_session.commit()

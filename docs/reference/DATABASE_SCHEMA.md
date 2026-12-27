@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 21:53 UTC
+> Last updated: 2026-12-27 22:11 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -74,7 +74,6 @@
 | `signal_radius_km` | INTEGER | NO |  | 30 |  |
 | `signal_notified_at` | DATETIME | YES |  |  |  |
 | `last_active_at` | DATETIME | YES |  |  |  |
-| `gamification_override` | BOOLEAN | NO |  | False |  |
 | `is_fittizio` | BOOLEAN | NO |  | False |  |
 | `prova_gara_id` | INTEGER | YES |  |  |  |
 | `prova_campionato_id` | INTEGER | YES |  |  |  |
@@ -2071,19 +2070,6 @@
 - `proposed_by_id` → `user.id` (ON DELETE NO ACTION)
 - `request_id` → `exam_request.id` (ON DELETE CASCADE)
 
-### feature_config
-
-| Column | Type | Nullable | Key | Default | Description |
-|--------|------|----------|-----|---------|-------------|
-| `code` | VARCHAR(50) | NO | PK |  |  |
-| `name` | VARCHAR(100) | NO |  |  |  |
-| `description` | TEXT | YES |  |  |  |
-| `rules` | TEXT | NO |  | [] |  |
-| `is_active` | BOOLEAN | YES |  | True |  |
-| `badge_slug` | VARCHAR(100) | YES |  |  |  |
-| `created_at` | DATETIME | NO |  | func |  |
-| `updated_at` | DATETIME | NO |  | func |  |
-
 ### feedback_report
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2621,25 +2607,6 @@
 - `sheet_id` → `training_sheet.id` (ON DELETE CASCADE)
 - `user_id` → `user.id` (ON DELETE CASCADE)
 
-### user_feature_usage
-
-| Column | Type | Nullable | Key | Default | Description |
-|--------|------|----------|-----|---------|-------------|
-| `id` | INTEGER | NO | PK |  |  |
-| `user_id` | INTEGER | NO | FK→user.id |  |  |
-| `feature_code` | VARCHAR(50) | NO | FK→feature_config.code |  |  |
-| `usage_count` | INTEGER | YES |  | 0 |  |
-| `last_used_at` | DATETIME | YES |  |  |  |
-| `created_at` | DATETIME | NO |  | func |  |
-| `updated_at` | DATETIME | NO |  | func |  |
-
-**Constraints:**
-- UNIQUE(user_id, feature_code)
-
-**Foreign Keys:**
-- `feature_code` → `feature_config.code` (ON DELETE CASCADE)
-- `user_id` → `user.id` (ON DELETE CASCADE)
-
 ### user_session
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2676,5 +2643,5 @@
 
 ## Summary
 
-- **Total tables**: 111
+- **Total tables**: 109
 - **Domains**: 13

@@ -135,13 +135,13 @@ class TestChallengeRoutes:
         db.session.delete(challenge)
         db.session.commit()
 
-    def test_create_challenge_requires_director(self, client, player_user):
-        """Test that creating challenges requires director role."""
+    def test_any_player_can_create_a_challenge(self, client, player_user):
+        """Creare un esercizio è di chiunque sia registrato (ADR-105)."""
         with client.session_transaction() as sess:
             sess["_user_id"] = player_user.get_id()
 
         response = client.get("/challenges/create")
-        assert response.status_code == 302  # Redirect (user not authorized)
+        assert response.status_code == 200
 
     def test_challenge_detail(self, client, admin_user, test_challenge):
         """Test challenge detail view."""

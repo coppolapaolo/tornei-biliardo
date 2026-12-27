@@ -1,7 +1,7 @@
 # ADR-031 — Modello di gating della gamification: loop base aperto, responsabilità a metriche+ruolo, livelli come feedback
 
 **Data**: 2026-06-05
-**Stato**: Proposed (in affinamento dei dettagli)
+**Stato**: Superseded per il gating dall'[ADR-105](ADR-105-funzioni-aperte-a-tutti.md) (2026-12-27): non si sblocca più niente
 **Decisori**: Paolo Coppola
 
 ## Contesto

@@ -12,7 +12,6 @@ esaminatore». Tre cose che si possono rompere qui e solo qui:
 
 from __future__ import annotations
 
-import json
 import uuid
 
 import pytest
@@ -54,9 +53,7 @@ def _client_for(app, username: str):
 
 @pytest.fixture
 def giocatore(db_session):
-    # `gamification_override` apre i gate di progressione: qui si prova la
-    # pagina, non la soglia — quella ha il suo test più sotto.
-    user = _make_user(gamification_override=True)
+    user = _make_user()
     db_session.commit()
     return user
 
@@ -87,45 +84,14 @@ def test_il_beta_tester_compare_a_chi_ce_l_ha(app, db_session, giocatore):
     assert "Beta tester" in client.get("/player/ruoli").get_data(as_text=True)
 
 
-def test_senza_la_soglia_la_pagina_dice_che_si_apre_piu_avanti(app, db_session):
-    """Un vicolo cieco muto è peggio di un «non ancora».
-
-    Il gate va **acceso a mano**: nella suite `feature_config` è vuota, e
-    `UnlockEngine` risponde «aperto» a una feature che non trova. È la stessa
-    ragione per cui la soglia di produzione si prova sulla migration
-    (`test_istruttore_migration.py`) e non da qui.
-    """
-    from models.gamification.feature_models import FeatureConfig
-
-    db.session.add(
-        FeatureConfig(
-            code="request_instructor",
-            name="Chiedi di diventare istruttore",
-            rules=json.dumps(
-                [
-                    {
-                        "conditions": [
-                            {
-                                "type": "METRIC",
-                                "metric": "challenges_completed",
-                                "operator": "gte",
-                                "value": 5,
-                            }
-                        ]
-                    }
-                ]
-            ),
-            is_active=True,
-        )
-    )
-    novellino = _make_user()
-    db_session.commit()
-
-    client = _client_for(app, novellino.username)
+def test_chi_si_e_appena_registrato_puo_chiedere_i_ruoli(app, giocatore):
+    """Nessuna soglia prima (ADR-105): decide chi riceve la richiesta."""
+    client = _client_for(app, giocatore.username)
     pagina = client.get("/player/ruoli").get_data(as_text=True)
 
-    assert "continuando ad allenarti" in pagina
-    assert "/roles/request/instructor" not in pagina
+    assert "/roles/request/instructor" in pagina
+    assert "/roles/request/examiner" in pagina
+    assert client.get("/roles/request/instructor").status_code == 200
 
 
 def test_la_scuola_non_si_chiede_a_chi_non_insegna(app, giocatore):

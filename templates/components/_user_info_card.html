@@ -73,31 +73,6 @@
                                forma='scheda') }}
         {% endif %}
 
-        {# Gamification Override (Admin Only) #}
-        {% if current_user.is_admin %}
-        <p><strong>{{ _("Gamification") }}:</strong>
-            {% if user.gamification_override %}
-            <span class="badge bg-warning text-dark">
-                <i class="fas fa-unlock"></i> {{ _('Override Attivo') }}
-            </span>
-            {% else %}
-            <span class="badge bg-light text-muted">
-                <i class="fas fa-lock"></i> {{ _("Regole Normali") }}
-            </span>
-            {% endif %}
-        <form action="{{ url_for('admin.user.toggle_gamification_override', user_id=user.id) }}" method="POST"
-            style="display: inline; margin-left: 10px;"
-            onsubmit='return confirmSubmit(this, {{ _("%(action)s Override Gamification per %(name)s?", action=(_("Disattivare") if user.gamification_override else _("Attivare")), name=user.username)|tojson }}, {confirmText: {{ (_("Disattiva per %(name)s", name=user.username) if user.gamification_override else _("Attiva per %(name)s", name=user.username))|tojson }}, confirmClass: "btn-warning"})'>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit"
-                class="btn btn-outline-{{ 'danger' if user.gamification_override else 'warning' }} btn-sm">
-                <i class="fas fa-{{ 'lock' if user.gamification_override else 'unlock' }}"></i>
-                {{ _("Disattiva Override") if user.gamification_override else _("Attiva Override") }}
-            </button>
-        </form>
-        </p>
-        {% endif %}
-
         {# Anagrafica (Admin Only). Nome e cognome nascono come campo del
            proprio profilo (issue #156) e servono al direttore per iscrivere la
            persona giusta fra username simili: chi non compila il profilo resta

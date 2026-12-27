@@ -40,7 +40,6 @@ def _make_user(role: str = UserRole.PLAYER.value, **kwargs) -> User:
         role=role,
         is_verified=True,
         onboarding_completed=True,
-        gamification_override=True,
         **kwargs,
     )
     user.set_password(PASSWORD)

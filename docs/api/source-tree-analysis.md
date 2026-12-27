@@ -150,13 +150,7 @@ tornei-biliardo/
 │   │   ├── notification_handlers.py # Notifiche gamification
 │   │   ├── frontend_bridge.py     # Bridge eventi → flash UI (toast)
 │   │   ├── config_models.py       # Modelli configurazione
-│   │   ├── config_service.py      # GamificationConfigService
-│   │   ├── feature_models.py      # ABAC feature flags
-│   │   ├── feature_config_service.py # Gestione feature toggle
-│   │   ├── nudge_service.py       # Nudge motivazionali
-│   │   ├── unlock_engine.py       # Motore sblocco feature
-│   │   ├── unlock_progress_service.py
-│   │   └── ui_helpers.py          # Helper UI gamification
+│   │   └── config_service.py      # GamificationConfigService
 │   │
 │   ├── individual_match/           # Match casuali tra giocatori
 │   │   ├── models.py              # Re-export

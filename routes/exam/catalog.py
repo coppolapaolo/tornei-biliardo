@@ -34,28 +34,6 @@ def _int_or_none(value):
     return int(value) if value.isdigit() else None
 
 
-def require_exam_reader() -> User:
-    """Chi può **guardare** gli esami: chi li sostiene, o chi li somministra.
-
-    Il gate ``take_exam`` da solo non basta, ed è una lezione presa provando il
-    percorso a mano: un esaminatore che non ha ancora macinato i suoi drill non
-    può *sostenere* un esame, ma deve arrivare ai propri — e le pagine di
-    lettura sono l'unica strada verso l'area di gestione. Gattando sul solo
-    ``take_exam`` si ottiene un esaminatore che non raggiunge niente.
-
-    Sta qui, in un posto solo, perché la prima volta l'avevo scritta inline nel
-    catalogo e dimenticata su dettaglio e sessione — che è il modo in cui una
-    regola ripetuta smette di valere.
-
-    I due gate restano ortogonali: chi entra perché è esaminatore *vede*, ma i
-    bottoni per sostenere l'esame restano chiusi dalle loro route.
-    """
-    actor = _actor()
-    if not (actor.can_access("take_exam") or actor.is_examiner):
-        abort(403)
-    return actor
-
-
 # ────────────────────────────────────────────────────────────────────────────────
 # Catalogo e dettaglio (US-P1)
 # ────────────────────────────────────────────────────────────────────────────────
@@ -63,8 +41,6 @@ def require_exam_reader() -> User:
 @login_required
 def exam_catalog():
     """Gli esami disponibili, con i drill che li compongono."""
-    require_exam_reader()
-
     exams = ExamService.get_available_exams()
     my_exams = (
         ExamService.get_exams_for_examiner(current_user.id)
@@ -92,7 +68,7 @@ def exam_detail(exam_id: int):
     """Dettaglio: drill, punteggi massimi e **chi lo somministra** (US-P1)."""
     from models.exam.request_service import ExamRequestService
 
-    actor = require_exam_reader()
+    actor = _actor()
     exam = ExamService.get_exam(exam_id)
 
     return render_template(

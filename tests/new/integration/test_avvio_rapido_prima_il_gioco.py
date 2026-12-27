@@ -34,7 +34,6 @@ def _giocatore():
         username=f"avvio_{uid}",
         email=f"avvio_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=True,
     )
     user.set_password("pw123456")
     db.session.add(user)

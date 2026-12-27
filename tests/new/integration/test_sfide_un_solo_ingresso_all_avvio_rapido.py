@@ -29,7 +29,6 @@ def _pagina(app):
         username=f"sf740_{uid}",
         email=f"sf740_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=True,
     )
     user.set_password("pw123456")
     db.session.add(user)

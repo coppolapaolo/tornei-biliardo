@@ -330,15 +330,14 @@
 
       {# Due comandi affiancati solo quando sono due: da sola, la foto prende
          tutta la riga invece di lasciare mezzo schermo vuoto. #}
-      {% set can_draw = current_user.can_access('use_drill_builder') and (
-           (is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram'))
-           or (mode == 'create' and feature_visible('challenge.diagram_builder'))) %}
+      {% set can_draw = (is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram'))
+           or (mode == 'create' and feature_visible('challenge.diagram_builder')) %}
       <div class="{{ 'c7-duo' if can_draw else 'd-grid' }}">
-        {% if is_edit and challenge.diagram_scene and current_user.can_access('use_drill_builder') and feature_visible('challenge.edit_diagram') %}
+        {% if is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram') %}
         <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}" class="btn btn-secondary" data-help="drill-modifica-disegno">
           <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Modifica il disegno") }}
         </a>
-        {% elif mode == 'create' and current_user.can_access('use_drill_builder') and feature_visible('challenge.diagram_builder') %}
+        {% elif mode == 'create' and feature_visible('challenge.diagram_builder') %}
         <a href="{{ url_for('challenge.diagram_builder') }}" id="goToBuilder" class="btn btn-secondary" data-help="drill-disegna">
           <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Disegna l'esercizio") }}
         </a>
@@ -376,7 +375,7 @@
       <i class="fas fa-check"></i>&nbsp;
       {%- if is_edit %}{{ _("Salva le modifiche") }}{% elif is_copy %}{{ _("Crea la copia") }}{% else %}{{ _("Crea l'esercizio") }}{% endif %}
     </button>
-    {% if is_copy and source.diagram_scene and current_user.can_access('use_drill_builder') and feature_visible('challenge.edit_diagram') %}
+    {% if is_copy and source.diagram_scene and feature_visible('challenge.edit_diagram') %}
     {# La copia serve quasi sempre a spostare una bilia: si va dritti al disegno. #}
     <button type="submit" form="challengeForm" class="btn btn-secondary w-100" data-then="diagram">
       <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Crea la copia e apri il disegno") }}

@@ -195,10 +195,7 @@ class QuickMatchService:
         registrati (ADR-085). Non l'admin, che non gioca, né i giocatori
         fittizi delle competizioni di prova.
 
-        Fino al 2026-11-12 un registrato doveva aver **sbloccato** le sfide
-        individuali. Ma lo sblocco dice chi può *avviare* una sfida, non chi
-        può *esserci dentro*: chi aveva giocato dieci tornei non si trovava,
-        mentre chi non aveva nemmeno un account sì (issue #601). Chi viene
+        Chi viene
         scelto conferma o rifiuta il risultato come ogni avversario.
         """
         if user is None or getattr(user, "deleted_at", None) is not None:

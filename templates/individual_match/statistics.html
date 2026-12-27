@@ -24,9 +24,7 @@
   {# ---------- TPA ----------
      Sta in cima e fuori dal controllo su `played`: il referto vive anche su
      una partita ancora in corso, che nelle statistiche dei match non c'e'
-     ancora. `tpa` e' None quando la funzione non e' sbloccata e nessuno ha
-     mai tenuto un referto per questo giocatore. #}
-  {% if tpa %}
+     ancora. #}
   <section class="c7-stack">
     <div class="c7-sechead">
       <h2>{{ _("TPA") }}</h2>
@@ -123,7 +121,6 @@
     {% endif %}
     {% endif %}
   </section>
-  {% endif %}
 
   {% if not played %}
   <div class="c7-empty">

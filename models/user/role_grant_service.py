@@ -49,18 +49,15 @@ class GrantPolicy:
 
     #: True se un titolare del ruolo può concederlo a sua volta.
     self_propagating: bool
-    #: Codice ``FeatureConfig`` che sblocca la *richiesta* del ruolo (layer L2).
-    #: ``None`` per i ruoli che **non si chiedono**: il beta tester lo si
-    #: riceve perche' qualcuno ha deciso di farti provare qualcosa, non
-    #: perche' hai raggiunto un traguardo. Un codice fasullo l'avrebbe reso
-    #: richiedibile da chiunque sbloccasse quella feature.
-    request_feature_code: Optional[str]
+    #: Se il ruolo si chiede. Il beta tester no: lo si riceve perche' qualcuno
+    #: ha deciso di farti provare qualcosa.
+    si_puo_chiedere: bool
 
 
 GRANT_POLICY: Dict[GrantableRole, GrantPolicy] = {
     GrantableRole.EXAMINER: GrantPolicy(
         self_propagating=True,  # un esaminatore concede esaminatore
-        request_feature_code="request_examiner",
+        si_puo_chiedere=True,
     ),
     GrantableRole.INSTRUCTOR: GrantPolicy(
         # Propagante come l'esaminatore, e per una ragione in più: chi insegna
@@ -70,7 +67,7 @@ GRANT_POLICY: Dict[GrantableRole, GrantPolicy] = {
         # vedono, questo non concede niente: rende trovabili, e ogni sguardo
         # dentro una scheda lo apre l'allievo, una scheda per volta (ADR-069).
         self_propagating=True,
-        request_feature_code="request_instructor",
+        si_puo_chiedere=True,
     ),
     GrantableRole.BETA_TESTER: GrantPolicy(
         # **Non** propagante, al contrario dell'esaminatore. La differenza non
@@ -81,7 +78,7 @@ GRANT_POLICY: Dict[GrantableRole, GrantPolicy] = {
         # sempre dopo.
         self_propagating=False,
         # Non si chiede: lo assegna un amministratore.
-        request_feature_code=None,
+        si_puo_chiedere=False,
     ),
 }
 
@@ -402,15 +399,9 @@ class RoleGrantService:
         if RoleGrantService.has_role(user_id, role):
             raise ConflictError("Hai già questo ruolo")
 
-        # Enforcement server-side del gate L2: non basta nascondere il bottone,
-        # la richiesta deve essere rifiutata anche via POST diretto.
-        if policy.request_feature_code is None:
+        if not policy.si_puo_chiedere:
             raise PermissionDeniedError(
                 "Questo ruolo non si richiede: lo assegna un amministratore"
-            )
-        if not user.can_access(policy.request_feature_code):
-            raise PermissionDeniedError(
-                "Non hai ancora sbloccato la richiesta di questo ruolo"
             )
 
         if RoleGrantService.get_pending_request(user_id, role) is not None:

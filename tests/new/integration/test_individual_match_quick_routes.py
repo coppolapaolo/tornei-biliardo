@@ -22,13 +22,12 @@ def _ctx(app, db_session):
         yield
 
 
-def _player(override=True):
+def _player():
     uid = str(uuid.uuid4())[:8]
     user = User(
         username=f"q_{uid}",
         email=f"q_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=override,
     )
     user.set_password("pw123456")
     db.session.add(user)

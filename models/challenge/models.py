@@ -332,6 +332,10 @@ class Challenge(BaseModel):
             .first()
         )
 
+    def modificabile_da(self, user) -> bool:
+        """Chi corregge, duplica o toglie l'esercizio: chi l'ha creato, e l'admin."""
+        return bool(user.is_admin or self.created_by_id == user.id)
+
     def can_be_used_for_x_replacement(self) -> bool:
         """
         Verifica Idoneità per Sostituzione X nei Campionati

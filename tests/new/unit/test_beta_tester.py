@@ -182,5 +182,5 @@ def test_il_ruolo_non_si_puo_chiedere(app):
     from models.user.role_grant_service import RoleGrantService
 
     policy = RoleGrantService.get_policy(GrantableRole.BETA_TESTER)
-    assert policy.request_feature_code is None
+    assert policy.si_puo_chiedere is False
     assert policy.self_propagating is False

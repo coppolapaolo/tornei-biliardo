@@ -9,7 +9,6 @@ nemmeno annullando.
 
 from __future__ import annotations
 
-import json
 import uuid
 
 import pytest
@@ -19,7 +18,7 @@ from models.base import utc_now
 from models.exceptions import ConflictError, PermissionDeniedError, ValidationError
 from models.individual_match.models import IndividualMatch, IndividualRack
 from models.status_enum import Discipline, MatchStatus
-from models.tpa.services import FEATURE_CODE, TpaRefertoService
+from models.tpa.services import TpaRefertoService
 from models.user.models import User
 from models.user.role_enum import UserRole
 from datetime import timedelta
@@ -930,130 +929,36 @@ class TestRotte:
             assert state["current"]["annotation"]["break_potted"] == 2
 
 
-class TestSblocco:
-    """Il gate della gamification."""
+class TestChiPrendeIlReferto:
+    """Il referto si prende dalla prima partita (ADR-105)."""
 
-    @staticmethod
-    def _gate_chiuso() -> None:
-        """Configura `tpa_scoresheet` con una regola che nessuno soddisfa."""
-        from models.gamification.feature_models import FeatureConfig
-
-        db.session.add(
-            FeatureConfig(
-                code=FEATURE_CODE,
-                name="Referto TPA",
-                description="",
-                is_active=True,
-                rules=json.dumps(
-                    [
-                        {
-                            "description": "Veterano",
-                            "conditions": [
-                                {
-                                    "type": "METRIC",
-                                    "metric": "exams_certified",
-                                    "operator": "gte",
-                                    "value": 1,
-                                }
-                            ],
-                        }
-                    ]
-                ),
-            )
-        )
-        db.session.commit()
-
-    def test_senza_i_requisiti_la_funzione_non_si_raggiunge(self, app, players):
-        """Chi non l'ha sbloccata, indovinando l'URL, non entra.
-
-        La pagina rimbalza sul cruscotto (e' il gestore 403 del blueprint), le
-        chiamate JSON rispondono 403: in nessuno dei due casi si annota.
-        """
+    def test_alla_prima_partita_si_prende(self, app, players):
         with app.app_context():
             one, two = players
             match = _match(one, two)
-            self._gate_chiuso()
-
             client = TestRotte._client(app, one)
 
-            # La pagina che propone il referto rimbalza sul cruscotto.
-            page = client.get(f"/match/matches/{match.id}/tpa")
-            assert page.status_code == 302
-            assert "/match/" in page.headers["Location"]
-
-            # E il referto non si prende: e' *quello* il gesto da sbloccare.
+            assert client.get(f"/match/matches/{match.id}/tpa").status_code == 200
             client.post(f"/match/matches/{match.id}/tpa/open")
-            assert TpaRefertoService.get_for_match(match.id) is None
+            referto = TpaRefertoService.get_for_match(match.id)
+            assert referto is not None and referto.compiler_id == one.id
 
-    def test_chi_non_ha_sbloccato_puo_comunque_guardare_il_referto(self, app, players):
-        """Il gate sta sull'apertura, non sulla lettura.
-
-        Il referto di una tua partita ti riguarda anche se la funzione non l'hai
-        sbloccata tu: e' la stessa regola del TPA nel profilo. Vietarne la
-        lettura renderebbe falsa la promessa dell'interfaccia — «l'altro
-        giocatore lo vede aggiornarsi».
-        """
+    def test_l_altro_guarda_e_non_scrive(self, app, players):
+        """Il referto riguarda tutti e due, ma lo tiene uno solo."""
         with app.app_context():
             one, two = players
             match = _match(one, two)
-            # Il referto lo apre `one` mentre la funzione e' ancora aperta...
             referto = TpaRefertoService.open_referto(match.id, one.id)
             TpaRefertoService.press(referto.id, one.id, "2")
-            # ...e solo dopo il gate si chiude per tutti.
-            self._gate_chiuso()
-
             client = TestRotte._client(app, two)
 
             assert client.get(f"/match/matches/{match.id}/tpa").status_code == 200
             stato = client.get(f"/match/matches/{match.id}/tpa/state")
-            assert stato.status_code == 200
             assert stato.get_json()["state"]["can_write"] is False
-
-    def test_guardare_non_vuol_dire_scrivere(self, app, players):
-        """Chi guarda resta chi guarda, gate o non gate."""
-        with app.app_context():
-            one, two = players
-            match = _match(one, two)
-            TpaRefertoService.open_referto(match.id, one.id)
-            self._gate_chiuso()
-
-            risposta = TestRotte._client(app, two).post(
+            risposta = client.post(
                 f"/match/matches/{match.id}/tpa/press", json={"command": "1"}
             )
             assert risposta.status_code == 403
-
-    def test_il_compilatore_continua_a_scrivere_anche_se_le_regole_cambiano(
-        self, app, players
-    ):
-        """Un referto a meta' non si abbandona.
-
-        Se l'admin irrigidisse le regole a partita in corso e il gate valesse
-        anche in scrittura, il compilatore resterebbe chiuso fuori: referto a
-        meta', segnapunti normale nascosto, nessun modo di segnare i rack.
-        """
-        with app.app_context():
-            one, two = players
-            match = _match(one, two)
-            referto = TpaRefertoService.open_referto(match.id, one.id)
-            self._gate_chiuso()
-
-            risposta = TestRotte._client(app, one).post(
-                f"/match/matches/{match.id}/tpa/press", json={"command": "1"}
-            )
-            assert risposta.status_code == 200
-            assert risposta.get_json()["state"]["can_write"] is True
-            assert referto.id  # il referto e' ancora quello di prima
-
-    def test_senza_referto_la_presentazione_resta_riservata(self, app, players):
-        """La pagina che *propone* di prendere il referto e' la funzione da
-        sbloccare, e resta dietro il gate."""
-        with app.app_context():
-            one, two = players
-            match = _match(one, two)
-            self._gate_chiuso()
-
-            pagina = TestRotte._client(app, one).get(f"/match/matches/{match.id}/tpa")
-            assert pagina.status_code == 302
 
 
 class TestStatisticheDiCarriera:
@@ -1066,81 +971,6 @@ class TestStatisticheDiCarriera:
         for comando in comandi:
             TpaRefertoService.press(referto.id, one.id, comando)
         return _confermata(match)
-
-    def test_senza_referti_e_senza_sblocco_il_tpa_non_si_mostra(self, app, players):
-        """La condizione che decide se il TPA compare o no."""
-        with app.app_context():
-            from models.gamification.feature_models import FeatureConfig
-            from models.tpa.stats_service import TpaStatsService
-
-            one, _ = players
-            # Feature configurata e non raggiunta: senza referti, niente TPA.
-            db.session.add(
-                FeatureConfig(
-                    code=FEATURE_CODE,
-                    name="Referto TPA",
-                    description="",
-                    is_active=True,
-                    rules=json.dumps(
-                        [
-                            {
-                                "description": "Veterano",
-                                "conditions": [
-                                    {
-                                        "type": "METRIC",
-                                        "metric": "exams_certified",
-                                        "operator": "gte",
-                                        "value": 1,
-                                    }
-                                ],
-                            }
-                        ]
-                    ),
-                )
-            )
-            db.session.commit()
-
-            assert TpaStatsService.is_visible_for(one.id, user=one) is False
-            assert TpaStatsService.profile_summary(one.id, user=one) is None
-
-    def test_un_referto_tenuto_dall_avversario_basta_a_mostrarlo(self, app, players):
-        """Il caso che conta: il dato esiste e ti riguarda, anche se non hai
-        sbloccato tu la funzione."""
-        with app.app_context():
-            from models.gamification.feature_models import FeatureConfig
-            from models.tpa.stats_service import TpaStatsService
-
-            one, two = players
-            db.session.add(
-                FeatureConfig(
-                    code=FEATURE_CODE,
-                    name="Referto TPA",
-                    description="",
-                    is_active=True,
-                    rules=json.dumps(
-                        [
-                            {
-                                "description": "Veterano",
-                                "conditions": [
-                                    {
-                                        "type": "METRIC",
-                                        "metric": "exams_certified",
-                                        "operator": "gte",
-                                        "value": 1,
-                                    }
-                                ],
-                            }
-                        ]
-                    ),
-                )
-            )
-            db.session.commit()
-
-            # Il referto lo tiene `one`; e' `two` a non averlo sbloccato.
-            self._referto_giocato(one, two, ["1", "3", "M", "end"])
-
-            assert TpaStatsService.is_visible_for(two.id, user=two) is True
-            assert TpaStatsService.profile_summary(two.id, user=two) is not None
 
     def test_il_tpa_di_carriera_somma_bilie_ed_errori(self, app, players):
         """Non e' la media dei TPA di partita: si somma e si divide una volta.
@@ -1186,19 +1016,14 @@ class TestStatisticheDiCarriera:
             assert theirs["balls_potted"] == 2
             assert theirs["errors_by_kind"]["position"] == 1
 
-    def test_sbloccato_ma_senza_referti_il_riassunto_e_vuoto_non_zero(
-        self, app, players
-    ):
-        """«Nessun dato» non e' «.000»: chi ha appena sbloccato non ha un TPA."""
+    def test_senza_referti_il_riassunto_e_vuoto_non_zero(self, app, players):
+        """«Nessun dato» non e' «.000»: chi comincia non ha un TPA."""
         with app.app_context():
             from models.tpa.stats_service import TpaStatsService
 
             one, _ = players
-            # Nessuna FeatureConfig: la feature e' aperta (fail-open), quindi
-            # e' visibile ma non c'e' ancora niente da mostrare.
-            summary = TpaStatsService.profile_summary(one.id, user=one)
+            summary = TpaStatsService.profile_summary(one.id)
 
-            assert summary is not None
             assert summary["tpa"] is None
             assert summary["referti"] == 0
 

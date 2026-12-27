@@ -37,7 +37,6 @@ from . import (  # noqa: E402,F401
     dashboard,
     admin,
     config,
-    features,
 )
 
 __all__ = ["gamification_bp"]

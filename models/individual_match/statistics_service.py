@@ -339,11 +339,10 @@ class IndividualMatchStatisticsService:
 
     @staticmethod
     def get_eligible_opponents(user_id: int) -> List[User]:
-        """Get all unique opponents who have unlocked individual matches.
+        """Get all unique opponents who can receive a proposal.
 
-        Uses can_access("create_match_direct") for consistency with menu visibility.
-        This ensures that users who see the menu also appear in opponent lists,
-        and users who don't have access to individual matches won't appear.
+        Chi non è ancora registrato (ADR-085) resta fuori: a una proposta non
+        saprebbe rispondere.
 
         Includes opponents from:
         - Individual matches (completed/validated)
@@ -355,7 +354,7 @@ class IndividualMatchStatisticsService:
             user_id: The user to find opponents for
 
         Returns:
-            List of User objects who have unlocked individual matches,
+            List of registered User objects,
             ordered alphabetically by username
         """
         opponent_ids = avversari_di(user_id)
@@ -363,7 +362,6 @@ class IndividualMatchStatisticsService:
         if not opponent_ids:
             return []
 
-        # Fetch users and filter by feature access
         users = (
             User.query.filter(
                 User.id.in_(list(opponent_ids)),
@@ -373,5 +371,4 @@ class IndividualMatchStatisticsService:
             .all()
         )
 
-        # Filter by feature access (consistent with menu visibility)
-        return [u for u in users if u.can_access("create_match_direct")]
+        return [u for u in users if not u.is_placeholder]

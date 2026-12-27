@@ -23,7 +23,6 @@ from config import config  # noqa: E402
 from models import db, User  # noqa: E402
 from utils import create_admin_if_not_exists, UserPermissions  # noqa: E402
 from utils.database_utils import get_database_stats, get_quick_login_users  # noqa: E402
-from models.gamification.ui_helpers import GamificationUIHelper  # noqa: E402
 
 from utils.status_ui import register_status_filters  # noqa: E402
 
@@ -396,17 +395,8 @@ def create_app(config_name=None, *, da_script: bool = False):
                         if current_user.is_authenticated
                         else False
                     ),
-                    # I due gate che decidono cosa si vede dell'area esami
-                    # (US-D1): il ruolo concedibile (L1) e l'override della
-                    # progressione (L2). Mostrarli qui evita di andare a
-                    # indovinare quale dei due sta bloccando la schermata.
                     "is_examiner": (
                         current_user.is_examiner
-                        if current_user.is_authenticated
-                        else False
-                    ),
-                    "gamification_override": (
-                        bool(current_user.gamification_override)
                         if current_user.is_authenticated
                         else False
                     ),
@@ -449,7 +439,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             "is_admin": current_user.is_authenticated and current_user.is_admin,
             "unread_notifications_count": unread_count,
             "get_locale": get_locale,
-            "can_view_ratings": GamificationUIHelper.can_view_ratings(current_user),
+            "can_view_ratings": current_user.is_authenticated,
         }
 
     # Context processor per gamification

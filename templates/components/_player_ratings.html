@@ -1,6 +1,6 @@
 {# templates/components/_player_ratings.html — 7c
 
-   Rating del giocatore: Elo e, per chi ce l'ha, TPA — in ognuna delle tre
+   Rating del giocatore: Elo e TPA — in ognuna delle tre
    viste di certificazione (ADR-083). Un blocco per vista, `data-vista`; quale
    si vede lo decide il selettore in testa al profilo
    (`_vista_certificazione.html`).
@@ -9,9 +9,7 @@
    - viste: i numeri delle tre viste, da `_numeri_per_vista` in
      `routes/player/profile.py`. Per ognuna `elo` (un pool per vista: tornei →
      competitivo, confermate → globale, tutte → ELO_ALL; `None` se il pool non
-     ha ancora un valore) e `tpa`, il riassunto TPA oppure `None` se qui il
-     TPA non va mostrato (vedi `TpaStatsService.profile_summary`). Quando
-     manca, l'Elo occupa tutta la riga invece di lasciare mezza card vuota.
+     ha ancora un valore) e `tpa`, il riassunto di `TpaStatsService.profile_summary`.
 
    Nella vista *Tornei* il TPA non c'è: il referto esiste solo nelle sfide.
    Si scrive una lineetta e si dice perché, invece di sembrare un dato perso.
@@ -19,13 +17,12 @@
 <section class="c7-stack">
   <div class="c7-sechead">
     <h2 data-help="profilo-rating">{{ _("Rating") }}</h2>
-    <span class="c7-sechead__note">{{ _("Lv. 6+") }}</span>
   </div>
 
   {% for v in viste %}
   {% set tpa = v.tpa %}
   <div class="c7-stack" data-vista="{{ v.valore }}">
-    <div class="c7-grid" style="grid-template-columns:{{ '1fr 1fr' if tpa else '1fr' }}">
+    <div class="c7-grid" style="grid-template-columns:1fr 1fr">
       <div class="c7-card">
         <div class="c7-num-lg" data-stat="elo">
           {%- if v.elo is not none %}{{ v.elo }}{% else %}<span style="color:var(--c7-ink-faint)">—</span>{% endif -%}
@@ -33,7 +30,6 @@
         <div class="c7-rows__sub">Elo</div>
       </div>
 
-      {% if tpa %}
       <div class="c7-card">
         <div class="c7-num-lg" data-stat="tpa">
           {%- if tpa.tpa is not none -%}
@@ -50,7 +46,6 @@
           {%- endif %}
         </div>
       </div>
-      {% endif %}
     </div>
 
     {# Due paragrafi e non uno: sono due spiegazioni di due numeri diversi, e
@@ -66,7 +61,6 @@
       {{ _("L'Elo che conta anche le sfide firmate da uno solo, in attesa dell'altro.") }}
       {%- endif -%}
     </p>
-    {% if tpa %}
     <p class="c7-rows__sub" style="margin:0">
       {%- if v.valore == 'tornei' -%}
       {{ _("Il TPA esiste solo nelle sfide: il referto si compila durante una sfida, non in una partita di torneo.") }}
@@ -77,7 +71,6 @@
       {{ _("Il TPA compare dopo il primo referto compilato durante una partita.") }}
       {%- endif -%}
     </p>
-    {% endif %}
   </div>
   {% endfor %}
 </section>

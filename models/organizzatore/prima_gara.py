@@ -133,12 +133,6 @@ def puo_creare_un_campionato(user: Optional[User]) -> bool:
     chiedevano il ruolo e basta, e chi si era appena fatto direttore apriva un
     campionato sfuggendo ai limiti della prima gara.
 
-    Per lui servono **entrambe**: le tre gare organizzate, contate qui e
-    non affidate alla voce `create_campionato` delle funzioni sbloccabili —
-    se quella voce manca, il motore apre a tutti, e nel database di sviluppo
-    manca davvero — e la voce stessa, così l'amministratore può ancora
-    stringere da `/admin/features`.
-
     Chi passa come oggi, senza contare niente: l'amministratore e il
     direttore che ha avuto il ruolo da un amministratore. Così la regola non
     toglie il campionato a nessun direttore esistente: i direttori da sé
@@ -152,11 +146,7 @@ def puo_creare_un_campionato(user: Optional[User]) -> bool:
         return False
     if user.self_promoted_director_at is None:
         return True
-    if gare_organizzate(user.id) < GARE_PER_IL_CAMPIONATO:
-        return False
-    from models.user.permissions import PermissionChecker
-
-    return PermissionChecker.can_create_campionato(user)
+    return gare_organizzate(user.id) >= GARE_PER_IL_CAMPIONATO
 
 
 def _esente(user: User) -> bool:

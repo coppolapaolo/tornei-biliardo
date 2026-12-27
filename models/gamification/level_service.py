@@ -38,7 +38,6 @@ class LevelService:
     Primary Methods:
     - award_xp(): Award XP with automatic level up detection
     - get_level_progress(): Get UI display data for level progress
-    - check_unlock_eligibility(): Check if feature is unlocked
     """
 
     @staticmethod
@@ -306,24 +305,6 @@ class LevelService:
             "progress_percentage": round(progress_percentage, 1),
             "next_unlock": ConfigService.get_next_unlock(user_level.current_level),
         }
-
-    @staticmethod
-    def check_unlock_eligibility(user_id: int, feature: str) -> bool:
-        """
-        Check if user has unlocked a specific feature.
-
-        Used for permission checks (e.g., can user create tournaments?).
-
-        Args:
-            user_id: User ID
-            feature: Feature identifier (e.g., "tournament_creation")
-
-        Returns:
-            True if feature is unlocked, False otherwise
-        """
-        from models.gamification.unlock_engine import UnlockEngine
-
-        return UnlockEngine.check_eligibility(user_id, feature)
 
     @staticmethod
     def get_user_level_stats(user_id: int) -> Dict[str, Any]:

@@ -161,11 +161,6 @@ def login():
                     },
                 )
 
-                # Check for feature nudges (unused unlocked features)
-                from models.gamification.nudge_service import NudgeService
-
-                NudgeService.check_login_nudges(user.id)
-
             except Exception as e:
                 import logging
 

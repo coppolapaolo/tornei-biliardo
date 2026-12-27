@@ -19,7 +19,6 @@ from models.exam.services import ExamService
 from models.exam.session_view import OUTCOME, StepState, build_focus
 from models.status_enum import ExamAttemptMode, ExamAttemptStatus
 from models.user.models import User
-from utils import feature_required
 from utils.route_helpers import handle_service_action
 
 from . import exam_bp
@@ -57,14 +56,8 @@ def session_detail(attempt_id: int):
     La stessa schermata per entrambi: cambia chi può agire, non cosa si vede —
     il candidato deve poter seguire i punteggi mentre gli vengono registrati.
 
-    Il gate di lettura è quello condiviso (``require_exam_reader``), non il solo
-    ``take_exam``: l'esaminatore che sta *conducendo* la sessione deve poterla
-    aprire anche se non ha mai sostenuto un esame. Chi è ammesso a *questa*
-    sessione lo decide comunque il controllo qui sotto.
+    La aprono solo loro due, e l'admin.
     """
-    from .catalog import require_exam_reader
-
-    require_exam_reader()
     attempt = _attempt_or_404(attempt_id)
     actor = _actor()
 
@@ -109,7 +102,6 @@ def session_detail(attempt_id: int):
 # ────────────────────────────────────────────────────────────────────────────────
 @exam_bp.route("/<int:exam_id>/practice", methods=["POST"])
 @login_required
-@feature_required("take_exam")
 def start_self_practice(exam_id: int):
     """Apre (o riprende) un tentativo di allenamento. Non certifica mai."""
     actor = _actor()

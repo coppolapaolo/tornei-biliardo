@@ -2,16 +2,7 @@
 
 Una pagina e sette azioni.
 
-**Il gate della gamification sta sull'apertura, non sulla lettura.** Sbloccare
-la funzione vuol dire poter *prendere* un referto; una volta che il referto
-esiste, riguarda tutti e due i giocatori — e chi non ha sbloccato niente lo
-vede comunque, in sola lettura. E' la stessa regola del TPA nel profilo
-(ADR-044): il dato esiste e ti riguarda, nasconderlo sarebbe assurdo.
-
-Tenere il gate anche sulla scrittura sarebbe peggio che inutile: se l'admin
-irrigidisse le regole a partita in corso, il compilatore resterebbe chiuso
-fuori da un referto a meta', con il segnapunti normale nascosto e nessun modo
-di segnare i rack.
+Leggere un referto e' di chiunque giochi quella partita.
 
 Chi puo' *scrivere* resta una cosa sola: il compilatore. Quel controllo sta nel
 servizio, non qui, cosi' vale anche per una POST arrivata per conto suo.
@@ -25,17 +16,16 @@ from __future__ import annotations
 
 import logging
 
-from flask import abort, jsonify, redirect, render_template, request, url_for, flash
+from flask import jsonify, redirect, render_template, request, url_for, flash
 from flask_babel import gettext as _
 from flask_login import current_user
 
 from models import IndividualMatch
 from models.base import db
 from models.exceptions import DomainError, http_status_for_exception
-from models.tpa.services import FEATURE_CODE, TpaRefertoService
+from models.tpa.services import TpaRefertoService
 from models.user.permissions import RoleRequirement
 from models.live_event import emit_individual_match_event
-from utils.permissions import feature_required
 
 from . import individual_match_bp
 from .scored import player_director_or_scorer
@@ -55,18 +45,6 @@ def _load(match_id: int):
     if not TpaRefertoService.can_read(match, current_user):
         return match, None, False
     return match, TpaRefertoService.get_for_match(match_id), True
-
-
-def _may_read(referto) -> bool:
-    """Se l'utente corrente puo' *guardare* il referto.
-
-    Basta che il referto esista: e' una partita sua, e chi l'ha annotata ha
-    annotato anche lui. Chi non ha ancora un referto vede invece la pagina di
-    presentazione, e quella si', e' riservata a chi ha sbloccato la funzione.
-    """
-    if referto is not None:
-        return True
-    return bool(current_user.is_authenticated and current_user.can_access(FEATURE_CODE))
 
 
 def _state_response(referto):
@@ -140,8 +118,6 @@ def tpa_referto(match_id: int):
     if not is_player:
         flash(_("Accesso negato a questa sfida."), "danger")
         return redirect(url_for("individual_match.match_list"))
-    if not _may_read(referto):
-        abort(403)
 
     state = None
     summary = None
@@ -170,7 +146,6 @@ def tpa_referto(match_id: int):
 
 @individual_match_bp.route("/matches/<int:match_id>/tpa/open", methods=["POST"])
 @RoleRequirement.player_or_director_required
-@feature_required(FEATURE_CODE)
 def tpa_open(match_id: int):
     """Apre il referto e ne fa compilatore chi ha premuto."""
     try:

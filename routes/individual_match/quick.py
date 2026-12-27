@@ -17,7 +17,6 @@ from models.individual_match.pending_confirmation import PendingConfirmationErro
 from models.individual_match.quick_match_service import QuickMatchService
 from models.status_enum import MatchStatus
 from models.tpa.engine import GAME_TYPE_BY_DISCIPLINE
-from models.tpa.services import FEATURE_CODE as TPA_FEATURE
 from models.user.permissions import RoleRequirement
 
 from . import individual_match_bp
@@ -179,7 +178,6 @@ def _quick_match_form():
         # Chi può aggiungere un avversario non registrato (ADR-085): direttori
         # e istruttori. Gli altri lo trovano nella ricerca, se c'è già.
         puo_creare_avversario=QuickMatchService.can_create_opponent(current_user),
-        tpa_disponibile=current_user.can_access(TPA_FEATURE),
         tpa_discipline=sorted(GAME_TYPE_BY_DISCIPLINE),
     )
 

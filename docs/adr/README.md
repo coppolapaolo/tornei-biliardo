@@ -44,7 +44,7 @@ Crea un ADR quando:
 | ADR-028 | [Production Endpoint Allowlist](ADR-028-production-endpoint-allowlist.md) | Accepted | 2026-05-09 |
 | ADR-029 | [Amalfi: garanzia zero-rematch nel caso pari](ADR-029-amalfi-zero-rematch-guarantee.md) | Accepted | 2026-05-10 |
 | ADR-030 | [`Campionato.is_active` non implica "in corso"](ADR-030-campionato-is-active-vs-derived-status.md) | Accepted | 2026-05-12 |
-| ADR-031 | [Modello di gating della gamification](ADR-031-gamification-gating-model.md) | Proposed | 2026-06-05 |
+| ADR-031 | [Modello di gating della gamification](ADR-031-gamification-gating-model.md) | Sostituito dall'ADR-105 per il gating | 2026-06-05 |
 | ADR-032 | [Consolidamento della superficie di disponibilità](ADR-032-availability-surface-consolidation.md) | Accepted | 2026-06-06 |
 | ADR-033 | [Rimozione della disponibilità "località" a testo libero](ADR-033-remove-free-text-locality-availability.md) | Accepted | 2026-06 |
 | ADR-034 | [Modello geografico / di prossimità](ADR-034-geo-proximity-model.md) | Accepted | 2026-06 |

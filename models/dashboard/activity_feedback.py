@@ -316,11 +316,6 @@ def _tpa_window(user_id: int, user: Any = None) -> Optional[Dict[str, Any]]:
     """
     from models.tpa.stats_service import TpaStatsService
 
-    # Stessa porta del profilo: il TPA si mostra a chi ha sbloccato la funzione
-    # o a chi ha gia' un referto compilato su una sua partita.
-    if not TpaStatsService.is_visible_for(user_id, user=user):
-        return None
-
     # La vista *Tutte* (ADR-083): questo è il riscontro della propria attività,
     # e una sfida che hai firmato tu l'hai giocata anche se l'avversario non
     # l'ha ancora confermata. Il profilo, che altri leggono, sceglie la sua.
@@ -771,16 +766,12 @@ def _level_row(user_id: int) -> List[Dict[str, Any]]:
         return []
     level = progress.get("current_level") or 1
     pct = int(round(progress.get("progress_percentage") or 0))
-    unlock = progress.get("next_unlock") or {}
-    subtitle = unlock.get("description") or _(
-        "Continua a giocare per salire di livello"
-    )
     return [
         {
             "icon": None,
             "color_role": "accent",
             "title": _("Livello %(level)s al %(pct)s%%", level=level + 1, pct=pct),
-            "subtitle": subtitle,
+            "subtitle": _("Continua a giocare per salire di livello"),
             "value": None,
             "ring_pct": pct,
         }

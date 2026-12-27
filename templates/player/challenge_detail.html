@@ -182,7 +182,7 @@
     {# ---------- Correggere, duplicare, leggere i numeri: stessa regola delle route ----------
        Righe e non pulsanti affiancati, come l'artboard «La scheda di un
        esercizio»: sono tre gesti diversi, e ognuno vuole la sua frase. #}
-    {% if current_user.is_admin or (current_user.is_director and challenge.created_by_id == current_user.id) %}
+    {% if challenge.modificabile_da(current_user) %}
     <section class="c7-rows">
       {% if feature_visible('challenge.edit_challenge') %}
       <a href="{{ url_for('challenge.edit_challenge', challenge_id=challenge.id) }}" class="c7-rows__row c7-rows__row--btn" style="color:inherit;text-decoration:none">
@@ -236,8 +236,7 @@
    ha niente da riaprire, e offrirlo lì vorrebbe dire spacciare per «modifica»
    un ridisegno da zero. #}
 {% if challenge.diagram_scene
-      and (current_user.is_admin or (current_user.is_director and challenge.created_by_id == current_user.id))
-      and current_user.can_access('use_drill_builder')
+      and challenge.modificabile_da(current_user)
       and feature_visible('challenge.edit_diagram') %}
 <div class="c7-actionbar">
   <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}"

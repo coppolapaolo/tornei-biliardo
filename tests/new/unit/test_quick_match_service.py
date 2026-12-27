@@ -133,7 +133,6 @@ class TestStart:
 
     def test_parte_subito_senza_proposta(self, app, db_session, isolated_players):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         prima = utc_now()
@@ -152,7 +151,6 @@ class TestStart:
         self, app, db_session, isolated_players
     ):
         player1, player2, player3 = isolated_players[:3]
-        player3.gamification_override = True
         db_session.commit()
         _played_match(player1, player2)
 
@@ -167,7 +165,6 @@ class TestStart:
         self, app, db_session, isolated_players
     ):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
         _played_match(player1, player2)
 
@@ -182,7 +179,6 @@ class TestStart:
 
     def test_multi_set_apre_il_primo_set(self, app, db_session, isolated_players):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         match = QuickMatchService.start(
@@ -198,7 +194,6 @@ class TestStart:
 
     def test_formato_libero_azzera_la_distanza(self, app, db_session, isolated_players):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         match = QuickMatchService.start(
@@ -213,8 +208,6 @@ class TestStart:
     ):
         """Due partite in corso fra le stesse due persone non esistono."""
         player1, player2 = isolated_players[:2]
-        player1.gamification_override = True
-        player2.gamification_override = True
         db_session.commit()
 
         primo = QuickMatchService.start(player1.id, player2.id)
@@ -245,7 +238,6 @@ class TestStart:
         issue #601, non il codice sotto la regola.
         """
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = False
         db_session.commit()
 
         match = QuickMatchService.start(player1.id, player2.id)
@@ -264,7 +256,6 @@ class TestStart:
 
     def test_disciplina_ignota_rifiutata(self, app, db_session, isolated_players):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         with pytest.raises(ValidationError):
@@ -274,7 +265,6 @@ class TestStart:
 
     def test_distanza_a_zero_rifiutata(self, app, db_session, isolated_players):
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         with pytest.raises(ValidationError):
@@ -284,7 +274,6 @@ class TestStart:
         from models.location.models import BilliardHall
 
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         hall = BilliardHall(name="Sala Centrale", city="Trieste")
         db_session.add(hall)
         db_session.commit()
@@ -306,7 +295,6 @@ class TestStart:
         (``RatingEventHandlers.handle_individual_match_completed``).
         """
         player1, player2 = isolated_players[:2]
-        player2.gamification_override = True
         db_session.commit()
 
         match = QuickMatchService.start(player1.id, player2.id, {"distance": 2})

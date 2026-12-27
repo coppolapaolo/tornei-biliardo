@@ -201,7 +201,7 @@ senza accettazione.
   partita fra i due è in corso e `user_id` non l'ha firmata, restituisce quella.
   `opponent_id` può essere un `NuovoGiocatore` (nome e cognome): nasce lì un
   non registrato (ADR-085, emendamento 2026-10-18)
-- `can_be_opponent(user)` - chi ha sbloccato le sfide **o** è non registrato;
+- `can_be_opponent(user)` - ogni giocatore, anche non registrato, non l'admin;
   `can_create_opponent(user)` - direttori e istruttori, mai l'admin
 - l'avversario non registrato non firma: `IndividualMatch.firma_d_ufficio`
   passa la firma alla distanza a chi ha aperto la sfida, e

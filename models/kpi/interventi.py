@@ -52,7 +52,6 @@ INTERVENTI: Mapping[str, Ambito] = {
     "admin.user.resend_verification": Ambito.ACCOUNT,
     "admin.user.set_user_password": Ambito.ACCOUNT,
     "admin.user.update_anagrafica": Ambito.ACCOUNT,
-    "admin.user.toggle_gamification_override": Ambito.ACCOUNT,
     "admin.campionato.soft_delete_campionato": Ambito.GARE,
     "admin.competition.soft_delete_gara": Ambito.GARE,
     "admin.competition.create_new_challenge": Ambito.GARE,

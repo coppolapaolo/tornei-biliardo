@@ -32,6 +32,9 @@ dell'arte da cui si parte, non un requisito da reinventare.
 
 ### Il referto è una **funzione da sbloccare**, non un'opzione nel form
 
+> _Emendamento del 2026-12-27 (ADR-105): non più. Il referto lo tiene chiunque
+> giochi, dalla prima partita; il paragrafo resta come storia._
+
 Il referto TPA non è più difficile da capire di un segnapunti: è più difficile
 da **compilare mentre si gioca**. Chiede di distinguere un tiro sbagliato da una
 difesa, un kick da un miss, e di deciderlo in due secondi con la stecca in mano.

@@ -38,44 +38,6 @@ def _tasti_segnapunti(pagina: str) -> list[str]:
     return re.findall(r"<button[^>]*c7-rackpad__btn[^>]*>", pagina)
 
 
-def _chiudi_il_gate_del_referto() -> None:
-    """`tpa_scoresheet` con una regola che nessuno dei giocatori soddisfa.
-
-    Calco di `TestSblocco._gate_chiuso` in
-    `tests/new/integration/test_tpa_referto.py`: il gate vero, non un finto.
-    """
-    import json
-
-    from models.base import db
-    from models.gamification.feature_models import FeatureConfig
-    from models.tpa.services import FEATURE_CODE
-
-    db.session.add(
-        FeatureConfig(
-            code=FEATURE_CODE,
-            name="Referto TPA",
-            description="",
-            is_active=True,
-            rules=json.dumps(
-                [
-                    {
-                        "description": "Veterano",
-                        "conditions": [
-                            {
-                                "type": "METRIC",
-                                "metric": "exams_certified",
-                                "operator": "gte",
-                                "value": 1,
-                            }
-                        ],
-                    }
-                ]
-            ),
-        )
-    )
-    db.session.commit()
-
-
 def _c_e_il_tabellone(pagina: str) -> bool:
     """Il tabellone orizzontale (issue #170), che segna dagli stessi endpoint."""
     return 'id="matchBoard"' in pagina
@@ -576,37 +538,6 @@ class TestIlRefertoSiSceglieAncheQuandoLaSfidaEraConcordata:
         match_id, _avversario = self._sfida_concordata(
             sfida, match_format="multi", distance="3"
         )
-
-        assert 'name="tpa_referto"' not in sfida.pagina(match_id)
-
-        assert sfida.avvia(match_id, tpa_referto="true").status_code == 200
-        assert sfida.stato(match_id) == MatchStatus.IN_PROGRESS
-        assert sfida.referto(match_id) is None
-
-    def test_a_chi_non_ha_sbloccato_la_funzione_non_si_chiede(self, sfida: SfidaDriver):
-        """Sarebbe una porta dipinta sul muro.
-
-        E non basta nasconderla: il gate sta sull'*apertura*, quindi la spunta
-        mandata lo stesso non deve aprire niente.
-
-        Il gate è quello vero — una regola su `feature_config` che il giocatore
-        non soddisfa, come in `TestSblocco`. Senza configurazione in tabella
-        `UnlockEngine` apre a tutti (`check_eligibility` torna `True` quando il
-        codice non c'è), quindi un giocatore «non sbloccato» non basterebbe a
-        chiudere niente: il test passerebbe per il motivo sbagliato.
-        """
-        # `gamification_override` scavalca ogni regola (`User.can_access`), e
-        # `crea_giocatori` lo mette a tutti: qui l'avversario — quello che
-        # accetta, e quindi quello che avvia — deve passare dal gate vero.
-        io_ = sfida.crea_giocatore()
-        avversario = sfida.crea_giocatore(sbloccato=False)
-        sfida.entra(io_)
-        proposta_id = sfida.proponi([avversario])
-        sfida.esci()
-        sfida.entra(avversario)
-        match_id = sfida.accetta_proposta(proposta_id)
-
-        _chiudi_il_gate_del_referto()
 
         assert 'name="tpa_referto"' not in sfida.pagina(match_id)
 

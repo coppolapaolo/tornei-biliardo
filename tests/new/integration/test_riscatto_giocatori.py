@@ -45,7 +45,6 @@ def _user(role: str = UserRole.PLAYER.value, **campi) -> User:
         username=f"rs_{uid}",
         email=f"rs_{uid}@test.com",
         role=role,
-        gamification_override=True,
         **campi,
     )
     user.set_password("pw123456")

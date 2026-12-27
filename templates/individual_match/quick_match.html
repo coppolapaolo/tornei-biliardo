@@ -236,11 +236,8 @@
        referto no: va aperto **prima del primo triangolo**
        (ADR-044) e l'avvio rapido porta dritti al segnapunti, dove la prima
        cosa che si fa è segnare. Nascosto qui dentro, la domanda arriverebbe
-       sempre troppo tardi — che è esattamente com'è andata.
-
-       Compare solo a chi ha sbloccato la funzione: a tutti gli altri sarebbe
-       una porta dipinta sul muro. #}
-    {% if tpa_disponibile and feature_visible('individual_match.tpa_referto') %}
+       sempre troppo tardi — che è esattamente com'è andata. #}
+    {% if feature_visible('individual_match.tpa_referto') %}
     <div id="tpaChoice">
       {{ toggle('tpa_referto', _("Tengo il referto TPA"),
                 _("Si annota turno per turno e il punteggio viene da lì: niente «+1» a mano.")) }}

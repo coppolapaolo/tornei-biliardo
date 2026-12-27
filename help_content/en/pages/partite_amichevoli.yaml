@@ -60,8 +60,7 @@ blocks:
           it. You can fix it later too.
       - title: "Decide whether to keep the TPA scoresheet"
         text: >-
-          If you have unlocked the scoresheet, **I'll keep the TPA scoresheet**
-          sits above the button. It is the one thing that has to be decided now:
+          **I'll keep the TPA scoresheet** sits above the button. It is the one thing that has to be decided now:
           the scoresheet must be started before the first rack, so afterwards it
           is no longer possible. If you are not interested, leave it and score
           as usual.
@@ -439,7 +438,7 @@ blocks:
   - type: faq
     items:
       - q: "I cannot see the Matches section."
-        a: "It is a feature that unlocks as you use the platform. If it is not there yet, play a few more competitions and it will appear."
+        a: "It appears once you are signed in with your own account. The administrator does not see it, because they do not play."
       - q: "My opponent does not confirm the result."
         a: "The match stays pending: it is not on the dashboard, but you will find it among your matches. Nudge them: without both confirmations the result does not go into the statistics. Until they confirm, they cannot start or accept other matches; you can, even against them. If they never confirm it, you can withdraw it: open the match and tap Withdraw the match."
       - q: "Why can't I start or accept a match?"

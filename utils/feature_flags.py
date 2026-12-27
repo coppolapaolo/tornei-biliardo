@@ -481,7 +481,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # Gamification: director-only at the moment. Player and anonymous viewers
     # do NOT see gamification UI/toasts/notifications in production until the
     # feature stabilises. Admin bypasses the matrix as usual.
-    # NB: feature_visible() in templates and the nudge/event filters in
+    # NB: feature_visible() in templates and the event filters in
     # models/gamification/frontend_bridge.py automatically hide buttons and
     # suppress toasts for any role not listed here — no code changes elsewhere
     # are required to flip visibility.
@@ -495,9 +495,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "gamification.api_achievements": {"director"},
     "gamification.api_streaks": {"director"},
     # === Match individuali (casual matches) — ADR-028 ===
-    # Feature sbloccata per player/director (la visibilità del menu è inoltre
-    # gated dal gate gamification can_access('create_match_direct')). La
-    # vera autorizzazione resta nei decoratori @RoleRequirement.
+    # Aperti a player/director. La vera autorizzazione resta nei decoratori
+    # @RoleRequirement.
     "individual_match.dashboard": {"player", "director"},
     "individual_match.user_statistics": {"player", "director"},
     "individual_match.match_list": {"player", "director"},
@@ -543,9 +542,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # Chi l'ha segnata riapre la partita rifiutata per correggerla
     # (2026-10-18); il permesso vero è `scorer_id`.
     "individual_match.reopen_scored_match": {"player", "director"},
-    # Referto TPA (ADR-044). Visibile a player/director come il resto del
-    # match individuale; a *sbloccarlo* e' pero' il gate gamification
-    # 'tpa_scoresheet', applicato sulle route con @feature_required.
+    # Referto TPA (ADR-044): player/director, come il resto del match
+    # individuale.
     "individual_match.tpa_referto": {"player", "director"},
     "individual_match.tpa_open": {"player", "director"},
     "individual_match.tpa_press": {"player", "director"},
@@ -554,9 +552,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "individual_match.tpa_restart": {"player", "director"},
     "individual_match.tpa_state": {"player", "director"},
     "individual_match.tpa_close": {"player", "director"},
-    # Availability: visibile a player/director. La visibilità del menu è
-    # comunque gated dal gate gamification 'manage_availability' (venue
-    # manager / veterano di sala). Superficie consolidata su sala
+    # Availability: visibile a player/director. Superficie consolidata su sala
     # (UserLocationAvailability) — ADR-032/033: il vecchio modello a testo
     # libero PlayerAvailability è stato rimosso.
     "individual_match.manage_availability": {"player", "director"},
@@ -572,10 +568,6 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # di menu non compariva (base.html la gatta con feature_visible) e chi
     # arrivava per URL prendeva 404. Si accende ora che il flusso di
     # allenamento è completo (schermata /challenges/<id>/train).
-    #
-    # Il gate di progressione `can_access('do_challenge')` è **ortogonale** e
-    # resta dov'è: questo layer dice solo se l'endpoint esiste in produzione,
-    # non se l'utente ha sbloccato la funzione.
     #
     # Allenamento: lo percorre anche un director, dirigere non toglie il
     # diritto di allenarsi.
@@ -681,29 +673,22 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # (ADR-089): e' solo l'elenco degli esercizi offribili per la X.
     "admin.competition.x_challenges_json": {"player", "director"},
     "challenge.complete_x_replacement": {"player", "director"},
-    # Autorialità e statistiche: portano @director_required, quindi la matrice
-    # non deve prometterle a un player — vedrebbe il pulsante e si prenderebbe
-    # un 403.
-    "challenge.create_challenge": {"director"},
-    "challenge.edit_challenge": {"director"},
+    # Autorialità: un esercizio lo crea chiunque sia registrato (ADR-105); lo
+    # corregge, duplica o toglie chi l'ha creato (`Challenge.modificabile_da`).
+    "challenge.create_challenge": {"player", "director"},
+    "challenge.edit_challenge": {"player", "director"},
     # Stessa porta della modifica: si duplica ciò che si potrebbe correggere.
-    "challenge.duplicate_challenge": {"director"},
-    "challenge.delete_challenge": {"director"},
+    "challenge.duplicate_challenge": {"player", "director"},
+    "challenge.delete_challenge": {"player", "director"},
+    # Porta @director_required: la matrice non deve prometterla a un player.
     "challenge.challenge_statistics": {"director"},
-    # Il builder dei drill sta con l'autorialità per la stessa ragione: chi
-    # disegna un drill lo fa per tutti gli altri. Il gate di progressione
-    # (`use_drill_builder`) è un'altra cosa e sta sul decoratore — questa
-    # matrice dice solo *chi può vedere l'endpoint in produzione*.
-    "challenge.diagram_builder": {"director"},
-    "challenge.edit_diagram": {"director"},
+    "challenge.diagram_builder": {"player", "director"},
+    "challenge.edit_diagram": {"player", "director"},
     # === Ruoli concedibili e delega (ADR-041) ===
     # APERTO IN FASE 5 insieme al catalogo esami: il ruolo di esaminatore serve
     # a somministrare esami, e ora gli esami esistono. Fino alla Fase 4 questa
     # superficie era tutta a `set()` — un "Diventa esaminatore" che non portava
     # da nessuna parte sarebbe stato peggio di nessun bottone.
-    #
-    # Il gate di progressione (`can_access('request_examiner')`) è **ortogonale**
-    # e verificato da route e service: questo layer governa solo la visibilità.
     # === Segnalazioni (issue #255) ===
     # Chi usa l'app deve poter dire che qualcosa non va, e questo è il canale.
     # Fuori dalla matrice sarebbe admin-only in produzione (ADR-028): la voce

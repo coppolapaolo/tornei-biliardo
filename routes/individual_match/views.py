@@ -50,11 +50,10 @@ def user_statistics():
         stats = IndividualMatchService.get_user_statistics(current_user.id)
 
         # Il TPA sta accanto alle statistiche dei match perche' e' la stessa
-        # partita raccontata piu' da vicino. `None` quando qui non ci va: vedi
-        # `TpaStatsService.profile_summary`.
+        # partita raccontata piu' da vicino.
         from models.tpa.stats_service import TpaStatsService
 
-        tpa = TpaStatsService.profile_summary(current_user.id, user=current_user)
+        tpa = TpaStatsService.profile_summary(current_user.id)
 
         if request.is_json:
             return jsonify({"success": True, "statistics": stats, "tpa": tpa})

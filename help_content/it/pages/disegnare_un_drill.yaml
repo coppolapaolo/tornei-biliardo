@@ -1,7 +1,7 @@
 title: "Disegnare un esercizio"
 section: giocare
 kind: tutorial
-audience: [direttore]
+audience: [giocatore, direttore]
 minutes: 6
 summary: "Se la foto del tavolo non ce l'hai, l'esercizio si disegna: bilie, tiri, linee e scritte su un tavolo vuoto. L'immagine del catalogo la genera il disegno."
 screens: [challenge.diagram_builder, challenge.edit_diagram]
@@ -23,15 +23,6 @@ blocks:
       Chi la foto ce l'ha continua a caricarla: il tavolo vero resta la cosa
       più chiara per chi deve riprodurre la disposizione. Il disegno serve a
       chi la foto non ce l'ha.
-
-  - type: note
-    tone: info
-    title: "Si sblocca con l'uso"
-    text: >-
-      «Disegna l'esercizio» compare ai direttori di gara che hanno già
-      **completato trenta esercizi**, come le altre funzioni che si sbloccano
-      giocando. Il motivo: un esercizio disegnato male lo eseguono poi tutti gli
-      altri, e per disegnarne uno buono conviene averne provati parecchi.
 
   - type: heading
     id: aprire
@@ -505,8 +496,6 @@ blocks:
 
   - type: faq
     items:
-      - q: "Non vedo «Disegna l'esercizio» nel modulo di creazione."
-        a: "È un comando da direttore di gara, e si sblocca dopo trenta esercizi completati. Finché non compare, l'esercizio si crea caricando la foto: è il modo normale, non un ripiego."
       - q: "Posso disegnare l'esercizio dal telefono?"
         a: "Sì, tutto funziona: il tavolo resta in cima e gli strumenti sono la striscia sotto, che scorre di lato. Ma il tavolo è piccolo e si punta con meno precisione: se hai un computer a portata, usalo."
       - q: "Che differenza c'è fra il bersaglio a cerchi e quello a riquadro?"

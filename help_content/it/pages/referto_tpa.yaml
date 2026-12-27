@@ -23,15 +23,6 @@ blocks:
       buon fine. È lo stesso conto che si usa nel biliardo americano
       professionistico.
 
-  - type: note
-    tone: info
-    title: "Si sblocca con l'esperienza"
-    text: >-
-      Il referto non compare subito. Si sblocca quando hai già giocato gare,
-      campionati, partite amichevoli, esercizi ed esami: non perché sia
-      difficile da capire, ma perché va compilato **mentre giochi**, e conviene
-      arrivarci quando l'app la conosci già bene.
-
   - type: heading
     id: aprire
     title: "Aprire il referto"
@@ -50,8 +41,7 @@ blocks:
     items:
       - title: "Nel modulo, spunta «Tengo il referto TPA»"
         text: >-
-          È sopra il pulsante «Inizia a segnare», e compare solo se hai
-          sbloccato la funzione. L'avvio rapido porta dritti al segnapunti,
+          È sopra il pulsante «Inizia a segnare». L'avvio rapido porta dritti al segnapunti,
           dove la prima cosa che si fa è segnare: se non lo chiedi lì, dopo il
           primo triangolo è tardi.
       - title: "Tocca «Inizia a segnare»"
@@ -66,8 +56,7 @@ blocks:
     items:
       - title: "Apri la partita e spunta «Tengo il referto TPA»"
         text: >-
-          La spunta è sopra il pulsante «Inizia la sfida», e compare solo se
-          hai sbloccato la funzione. Anche qui la domanda si fa adesso: appena
+          La spunta è sopra il pulsante «Inizia la sfida». Anche qui la domanda si fa adesso: appena
           la partita parte sei sul segnapunti, e al primo triangolo il referto
           non si apre più.
       - title: "Tocca «Inizia la sfida»"
@@ -118,10 +107,9 @@ blocks:
     tone: info
     title: "Se lo apre l'avversario, lo vedi comunque"
     text: >-
-      Da sbloccare c'è solo la mossa di **prendere** il referto. Guardarne uno
-      no: se lo ha aperto il tuo avversario, la partita è anche tua, e il
-      pulsante «Guarda il referto TPA» ti compare anche se tu non hai sbloccato
-      niente.
+      Il referto lo tiene uno solo, ma la partita è di tutti e due: se lo ha
+      aperto il tuo avversario, a te compare il pulsante «Guarda il referto
+      TPA».
 
   - type: note
     tone: tip
@@ -484,7 +472,7 @@ blocks:
   - type: faq
     items:
       - q: "Non vedo il pulsante del referto."
-        a: "Sia la spunta «Tengo il referto TPA» sia il pulsante «Prendi il referto TPA» compaiono solo se hai sbloccato la funzione — servono gare, campionati, partite amichevoli, esercizi ed esami già fatti — e solo in una partita a palla 8, palla 9 o palla 10 senza set. Il pulsante, in più, si vede solo a partita iniziata e prima che sia segnato il primo triangolo. Se avete già segnato, il pulsante sparisce: è la risposta più comune, e il motivo lo trovi scritto per esteso aprendo la pagina del referto. Se invece il referto lo ha già aperto il tuo avversario, il pulsante «Guarda il referto TPA» ti compare comunque, che tu abbia sbloccato o no."
+        a: "Sia la spunta «Tengo il referto TPA» sia il pulsante «Prendi il referto TPA» compaiono solo in una partita a palla 8, palla 9 o palla 10 senza set. Il pulsante, in più, si vede solo a partita iniziata e prima che sia segnato il primo triangolo. Se avete già segnato, il pulsante sparisce: è la risposta più comune, e il motivo lo trovi scritto per esteso aprendo la pagina del referto. Se invece il referto lo ha già aperto il tuo avversario, il pulsante «Guarda il referto TPA» ti compare comunque."
       - q: "Posso aprirlo a partita già cominciata?"
         a: "Sì, ma solo finché il punteggio è fermo a zero a zero: il referto racconta la partita dall'inizio. Se avete già segnato dei triangoli, per quella partita non si può più. Se sai in anticipo di volerlo tenere, spunta «Tengo il referto TPA» prima di far partire la partita — la spunta c'è sia nell'avvio rapido sia nella partita nata da una proposta."
       - q: "Ho spuntato «Tengo il referto TPA» ma la partita è partita senza."

@@ -10,8 +10,7 @@ TPA = bilie imbucate / (bilie imbucate + errori)
 ```
 
 È il metodo Accu-Stats, quello usato nel biliardo americano professionistico.
-Vive sui match individuali ed è una funzione **da sbloccare** (feature
-gamification `tpa_scoresheet`).
+Vive sui match individuali, e lo può tenere chiunque giochi (ADR-105).
 
 Decisioni e alternative scartate: **`docs/adr/ADR-044-tpa-scoresheet.md`**.
 
@@ -88,13 +87,9 @@ Sono le lettere del referto cartaceo, più due comandi che pulsanti non sono.
 ```python
 from models.tpa.stats_service import TpaStatsService
 
-# Va mostrato il TPA nel profilo di questo utente?
-TpaStatsService.is_visible_for(user_id, user=user)
-
-# Riassunto per profilo e statistiche: None se qui il TPA non ci va,
-# un riassunto vuoto (`tpa: None`) se la funzione e' sbloccata ma non c'e'
-# ancora nessun referto.
-TpaStatsService.profile_summary(user_id, user=user)
+# Riassunto per profilo e statistiche: vuoto (`tpa: None`) se non c'e' ancora
+# nessun referto.
+TpaStatsService.profile_summary(user_id)
 
 # Tutti i numeri, referto per referto
 TpaStatsService.career_stats(user_id)
@@ -102,17 +97,12 @@ TpaStatsService.career_stats(user_id)
 # Per vista di certificazione (ADR-083): contano solo i referti di sfide
 # confermate, o anche in attesa con `Vista.TUTTE`. Predefinita: CONFERMATE.
 from models.certificazione import Vista
-TpaStatsService.profile_summary(user_id, user=user, vista=Vista.TUTTE)
+TpaStatsService.profile_summary(user_id, vista=Vista.TUTTE)
 ```
 
 **Il TPA di carriera non e' la media dei TPA di partita.** Si sommano bilie ed
 errori di tutti i referti e si divide una volta sola: una partita da quaranta
 bilie deve pesare piu' di una da quattro.
-
-**Quando compare.** Due strade: si e' sbloccata la funzione, **oppure**
-qualcuno ha gia' tenuto il referto di una tua partita. La seconda e' quella che
-conta: il dato esiste e ti riguarda, e nasconderlo perche' non hai ancora
-sbloccato il pulsante per compilarlo sarebbe assurdo.
 
 ---
 
@@ -162,10 +152,6 @@ del dominio (`routes/individual_match/matches.py`).
   è quello che impedisce a un client fuori sincrono di sporcare il referto.
 - **Non fare polling a orologio dalla pagina.** C'e' `window.Polling` sul
   canale del match: si rilegge quando e' successo qualcosa, non ogni N secondi.
-- **Non rimettere `@feature_required` sulle route di lettura o di scrittura.**
-  Sta solo su `tpa_open`: prendere un referto è la funzione da sbloccare,
-  leggerne uno che ti riguarda no, e il compilatore non va chiuso fuori da un
-  referto a metà se le regole cambiano a partita in corso.
 - **Non far segnare i rack a mano** su un match con referto aperto: il punteggio
   discende dal referto (`_sync_match_score`), e due segnapunti si
   contraddicono. Il template del match nasconde il segnapunti normale.
@@ -207,7 +193,6 @@ lì significa che il motore Python ha cambiato idea su una regola.
 ## Rimandi
 
 - `models/individual_match/CLAUDE.md` — il match su cui il referto vive
-- `models/gamification/CLAUDE.md` — il gate che lo sblocca
 - `docs/adr/ADR-044-tpa-scoresheet.md` — le decisioni
 
 ---

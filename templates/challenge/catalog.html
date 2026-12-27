@@ -36,10 +36,10 @@
        istruttore non l'avrebbe trovata da nessuna parte (em. del 20/09). #}
     {% if (current_user.is_examiner or current_user.is_instructor) and feature_visible('roles.role_requests') %}
     <a href="{{ url_for('roles.role_requests') }}" class="btn btn-outline-info btn-sm">{{ _("Richieste di ruolo") }}</a>
-    {% elif current_user.can_access('request_examiner') and feature_visible('roles.request_role_form') %}
+    {% elif feature_visible('roles.request_role_form') %}
     <a href="{{ url_for('roles.request_role_form', role='examiner') }}" class="btn btn-outline-primary btn-sm">{{ _("Diventa Esaminatore") }}</a>
     {% endif %}
-    {% if current_user.can_access('create_challenge') and feature_visible('challenge.create_challenge') %}
+    {% if feature_visible('challenge.create_challenge') %}
     <a href="{{ url_for('challenge.create_challenge') }}" class="btn btn-success btn-sm">{{ _("Nuovo esercizio") }}</a>
     {% endif %}
 {% endblock %}
@@ -56,7 +56,7 @@
   {# ── Tutti · I miei · Preferiti ────────────────────────────────────── #}
   <nav class="c7-seg" aria-label="{{ _('Quali esercizi') }}">
     <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'tutti' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista=none)) }}">{{ _("Tutti") }}&nbsp;<span class="c7-num">{{ catalog.counts['tutti'] }}</span></a>
-    {% if current_user.can_access('create_challenge') and feature_visible('challenge.create_challenge') %}
+    {% if feature_visible('challenge.create_challenge') %}
     <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'miei' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista='miei')) }}">{{ _("I miei") }}&nbsp;<span class="c7-num">{{ catalog.counts['miei'] }}</span></a>
     {% endif %}
     <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'preferiti' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista='preferiti')) }}">{{ _("Preferiti") }}&nbsp;<span class="c7-num">{{ catalog.counts['preferiti'] }}</span></a>
