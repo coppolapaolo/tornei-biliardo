@@ -557,7 +557,7 @@ hints:
 
   - id: campionato.punti_posizione
     label: "Punti per posizione"
-    short: "Quanti punti vale ogni piazzamento nelle gare a tabellone. Si indicano sei bande: chi le condivide prende lo stesso punteggio."
+    short: "Quanti punti vale ogni piazzamento nelle gare. Si indicano per bande: chi ne condivide una prende lo stesso punteggio."
     anchor: campionato-punti-posizione
     screens: [admin.campionato.edit_campionato, admin.campionato.wizard_step2]
     page: creare_un_campionato

@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Punti di campionato anche oltre il sedicesimo posto.** In un campionato a
+  piazzamenti il direttore tocca «Aggiungi una banda» e scrive quanto valgono
+  i posti 17°-32°, poi 33°-64° e 65°-128°. Prima il modulo si fermava al 16°,
+  e in una gara da 64 chi usciva al primo turno portava sempre zero punti. Le
+  bande nascono a zero: chi non le tocca non cambia niente (#237).
 - **Una sala nuova si usa subito.** Chi organizza una gara in una sala che
   l'app non conosce ne scrive il nome e la città, e la gara compare subito a
   chi gioca lì vicino. Prima la sala restava spenta e senza città finché

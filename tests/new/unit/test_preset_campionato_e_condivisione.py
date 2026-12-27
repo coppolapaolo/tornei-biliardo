@@ -199,7 +199,7 @@ class TestAndataERitornoDelCampionato:
         assert coppie["default_catena_turno"] == "scontri_diretti,sorteggio"
         assert coppie["catena_generale"] == ""
 
-    def test_i_punti_per_posizione_tornano_nelle_sei_caselle(self):
+    def test_i_punti_per_posizione_tornano_nelle_loro_caselle(self):
         from models.classification.position_points import DEFAULT_POSITION_POINTS
 
         coppie = dict(
@@ -220,6 +220,14 @@ class TestAndataERitornoDelCampionato:
         )
         for soglia, default in DEFAULT_POSITION_POINTS:
             assert coppie[f"position_points_{soglia}"] == default
+        assert coppie["position_points_32"] == 0
+
+    def test_le_bande_aggiunte_entrano_nel_preset(self):
+        coppie = dict(
+            formato.valori_per_il_modulo({"position_points": '{"32": 2}'}, CAMPIONATO)
+        )
+        assert coppie["position_points_32"] == 2
+        assert coppie["position_points_64"] == 0
 
     def test_l_handicap_del_campionato_e_una_casella(self):
         coppie = dict(formato.valori_per_il_modulo({"has_handicap": True}, CAMPIONATO))
