@@ -49,7 +49,7 @@ class StatoSpareggio:
     da_sciogliere: bool = False
     #: La gara è nella fase di spareggio.
     in_corso: bool = False
-    #: I punteggi si possono ancora scrivere: la gara non è conclusa.
+    #: I punteggi si possono scrivere: in gioco, e dopo la chiusura.
     modificabile: bool = False
 
     @property
@@ -526,8 +526,13 @@ class SpareggioService:
         Prima dell'avvio non c'è una classifica, quindi nemmeno pari merito.
         """
         in_corso = gara.status == GaraStatus.AWAITING_SSR.value
-        modificabile = in_corso or gara.status == GaraStatus.PLAYING.value
-        if not modificabile and gara.status != GaraStatus.COMPLETED.value:
+        # A gara conclusa si registra e si corregge ancora (ADR-104): lo fa
+        # `correzione_gara_conclusa.registra_spareggio`, che rifà i conti.
+        modificabile = in_corso or gara.status in (
+            GaraStatus.PLAYING.value,
+            GaraStatus.COMPLETED.value,
+        )
+        if not modificabile:
             return StatoSpareggio()
         gruppi = SpareggioService.get_all_ssr_groups(gara.id)
         return StatoSpareggio(

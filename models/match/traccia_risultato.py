@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Iterable, Optional, Tuple
 
 from models.base import db
+from models.status_enum import GaraStatus
 
 from .models import Match, MatchCorrection, MatchCorrectionKind
 
@@ -61,6 +62,9 @@ def lascia_traccia(
         new_player2_score=dopo[1],
         new_player3_score=dopo[2] if len(dopo) > 2 else None,
         new_detail=dettaglio_dopo,
+        a_gara_conclusa=(
+            match.gara is not None and match.gara.status == GaraStatus.COMPLETED.value
+        ),
         note=(note or "").strip() or None,
     )
     db.session.add(traccia)

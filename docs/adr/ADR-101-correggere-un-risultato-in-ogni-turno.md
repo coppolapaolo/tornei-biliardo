@@ -38,7 +38,8 @@ Il blocco nasceva da una domanda sola usata per due azioni diverse.
    risultato secco e quello che toglie un triangolo la riscrivevano senza
    traccia, anche in un turno superato.
 
-Spareggio in corso e gara conclusa restano fermi come prima (ADR-026).
+Lo spareggio in corso ferma i risultati come prima (ADR-026). A gara conclusa
+si passa dall'anteprima (ADR-104).
 
 ## Alternative Considerate
 
@@ -72,14 +73,14 @@ Spareggio in corso e gara conclusa restano fermi come prima (ADR-026).
 
 - Gli abbinamenti dei turni dopo possono non corrispondere alla classifica
   corretta. L'avviso lo dice.
-- L'ELO corretto in un turno superato è approssimato, perché dipende
-  dall'ordine delle partite. In una prova con otto giocatori lo scarto massimo
-  dal ricalcolo completo era di 3,9 punti. È già così con la formula casuale;
-  `recalc_elo` lo rimette esatto.
+- L'ELO corretto in un turno superato era approssimato, perché dipende
+  dall'ordine delle partite. **Risolto lo stesso giorno** (ADR-104): si
+  riavvolge fino a quella partita e si rigioca il resto.
 
 ### Rischi
 
-- «Azzera» e l'annullamento di un turno non lasciano ancora traccia.
+- «Azzera» e l'annullamento di un turno non lasciavano traccia: la lasciano
+  dall'ADR-103.
 
 ## Riferimenti
 

@@ -12,6 +12,9 @@ from __future__ import annotations
 import functools
 import json
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Any, Callable, Dict, TypeVar
 
 from flask import flash, has_request_context
@@ -43,6 +46,21 @@ class GamificationEventType:
 
 logger = logging.getLogger(__name__)
 
+#: Vero mentre si esegue un'azione che poi si annulla: i toast stanno nella
+#: sessione del browser, che l'annullamento della transazione non riavvolge.
+_SPENTE: ContextVar[bool] = ContextVar("animazioni_spente", default=False)
+
+
+@contextmanager
+def senza_animazioni() -> Iterator[None]:
+    """Dentro il blocco nessun evento diventa un toast per chi sta guardando."""
+    gettone = _SPENTE.set(True)
+    try:
+        yield
+    finally:
+        _SPENTE.reset(gettone)
+
+
 _Handler = TypeVar("_Handler", bound=Callable[..., None])
 
 
@@ -65,7 +83,7 @@ def _only_in_request(handler: _Handler) -> _Handler:
 
     @functools.wraps(handler)
     def wrapper(*args: Any, **kwargs: Any) -> None:
-        if not has_request_context():
+        if not has_request_context() or _SPENTE.get():
             return None
         return handler(*args, **kwargs)
 

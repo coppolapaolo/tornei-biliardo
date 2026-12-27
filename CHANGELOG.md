@@ -37,6 +37,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   tutti, con ogni partita corretta o azzerata e ogni avvio di turno o
   spareggio annullato: chi, quando, il punteggio di prima e quello di dopo.
   Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-103).
+- **Un risultato si corregge anche a gara conclusa.** Il direttore tocca la
+  matita e, prima di confermare, vede che cosa cambia: chi vince, la
+  classifica della gara e del campionato, l'ELO. Se cambia chi ha vinto deve
+  scrivere perché. Chi entra o esce dal podio riceve una notifica, e gli
+  inviti ai playoff già mandati restano finché il direttore non accetta la
+  proposta di aggiornarli. Se resta un pari merito, lo spareggio si registra
+  anche dopo (ADR-104).
 - **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
   un risultato si apre la storia delle correzioni di quella partita. Nei turni
   conclusi era solo testo.
