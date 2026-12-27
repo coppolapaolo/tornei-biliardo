@@ -125,6 +125,33 @@ class StoriaModificheService:
         return voce
 
     @staticmethod
+    def registra_turno_annullato(gara_id: int, turno: int, autore: Any) -> None:
+        """L'avvio di un turno annullato: le sue partite non ci sono più."""
+        StoriaModificheService.registra(
+            cambi={"turno_annullato": (turno, None)},
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.ANNULLA_AVVIO,
+        )
+
+    @staticmethod
+    def registra_spareggio_annullato(
+        gara_id: int, punteggi: Mapping[int, int], autore: Any
+    ) -> None:
+        """Lo spareggio annullato, con i punteggi che si cancellano."""
+        StoriaModificheService.registra(
+            cambi={
+                "spareggio": (
+                    [f"{chi}:{punti}" for chi, punti in punteggi.items()],
+                    None,
+                )
+            },
+            gara_id=gara_id,
+            autore=autore,
+            azione=SettingsChangeAction.ANNULLA_SPAREGGIO,
+        )
+
+    @staticmethod
     def voci_della_gara(gara_id: int) -> List[SettingsChange]:
         """La storia di una gara, dalla voce più recente."""
         return (

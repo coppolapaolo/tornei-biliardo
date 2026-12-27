@@ -815,8 +815,8 @@ class SpareggioService:
         )
 
     @staticmethod
-    def clear_ssr_scores(gara_id: int) -> int:
-        """Azzera i punteggi di spareggio di una gara. Restituisce le righe toccate.
+    def clear_ssr_scores(gara_id: int) -> Dict[int, int]:
+        """Azzera i punteggi di spareggio di una gara e restituisce quelli tolti.
 
         Serve all'annullamento della fase SSR: tornando a `playing` il director
         può modificare i match, quindi la classifica — e con essa chi è a pari
@@ -832,10 +832,12 @@ class SpareggioService:
         decoratori non provoca più rollback dal 2026-09-13 (ADR-061).
         """
         rows = db.session.query(GaraClassification).filter_by(gara_id=gara_id).all()
+        # Lo zero è indistinguibile da un'assenza (`has_recorded_ssr`).
+        tolti = {row.user_id: row.spot_shot_wins for row in rows if row.spot_shot_wins}
         for row in rows:
             row.spot_shot_wins = 0
             row.tiebreaker_resolved = False
-        return len(rows)
+        return tolti
 
     @staticmethod
     def has_recorded_ssr(gara_id: int) -> bool:

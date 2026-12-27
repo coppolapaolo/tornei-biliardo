@@ -41,7 +41,10 @@ class SettingsChangeAction:
     """Che cosa è successo. «modifica» è il caso comune."""
 
     MODIFICA = "modifica"
+    #: La riga `turno_annullato` dice quale.
     ANNULLA_AVVIO = "annulla_avvio"
+    #: La riga `spareggio` tiene i punteggi cancellati, `id:punti`.
+    ANNULLA_SPAREGGIO = "annulla_spareggio"
     RICONFERMA = "riconferma"
     PROPOSTA_ACCETTATA = "proposta_accettata"
     PROPOSTA_RIFIUTATA = "proposta_rifiutata"

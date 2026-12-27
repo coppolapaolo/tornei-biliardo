@@ -1,0 +1,32 @@
+{# templates/components/_traccia_risultato.html — Design System 7c
+   Il cambio di un risultato (`MatchCorrection`): il punteggio di prima, quello
+   di dopo o «azzerata», i set se ci sono, e il perché. La usano la pagina
+   della partita e il registro della gara. Va importata `with context`. #}
+{% macro _punteggio(p1, p2, p3, tre) -%}
+{{ p1 if p1 is not none else '—' }}–{{ p2 if p2 is not none else '—' }}{% if tre %}–{{ p3 if p3 is not none else '—' }}{% endif %}
+{%- endmacro %}
+
+{% macro cambio(traccia) %}
+{% set _tre = traccia.player3_id is not none or traccia.previous_player3_score is not none %}
+<span class="c7-num c7-traccia__prima">{{ _punteggio(traccia.previous_player1_score, traccia.previous_player2_score, traccia.previous_player3_score, _tre) }}</span>
+<i class="fas fa-arrow-right c7-traccia__freccia" aria-hidden="true"></i>
+{% if traccia.azzerata %}
+<span class="fw-bold">{{ _('azzerata') }}</span>
+{% else %}
+<span class="c7-num">{{ _punteggio(traccia.new_player1_score, traccia.new_player2_score, traccia.new_player3_score, _tre) }}</span>
+{% endif %}
+{% endmacro %}
+
+{% macro particolari(traccia) %}
+{% if traccia.previous_detail or traccia.new_detail %}
+{# La partita a set: i set, prima e dopo. #}
+<div class="c7-traccia__nota">
+  {{ _('Set') }} <span class="c7-num c7-traccia__prima">{{ traccia.previous_detail or '—' }}</span>
+  {% if not traccia.azzerata %}<i class="fas fa-arrow-right c7-traccia__freccia" aria-hidden="true"></i>
+  <span class="c7-num">{{ traccia.new_detail or '—' }}</span>{% endif %}
+</div>
+{% endif %}
+{% if traccia.note %}
+<div class="c7-traccia__motivo">{{ traccia.note }}</div>
+{% endif %}
+{% endmacro %}

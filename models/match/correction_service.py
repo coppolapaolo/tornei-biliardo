@@ -50,7 +50,7 @@ restare uguali mentre cambia un set.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterable, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Optional, Sequence, Tuple
 
 from flask_babel import lazy_gettext as _
 
@@ -61,6 +61,7 @@ from models.transaction.manager import transactional
 
 from .handicap_triangoli import verifica_punteggio
 from .models import Match, MatchCorrection, Rack
+from .traccia_risultato import dettaglio_set, lascia_traccia
 
 if TYPE_CHECKING:
     from models.competition.correzione_turni import PerimetroCorrezione
@@ -140,17 +141,9 @@ class MatchCorrectionService:
         MatchCorrectionService._validate_score(match, player1_score, player2_score)
         MatchCorrectionService._verifica_vincitore(match, player1_score, player2_score)
 
-        traccia = MatchCorrection(
-            match_id=match.id,
-            corrected_by_id=corrected_by_id,
-            previous_player1_score=match.player1_score,
-            previous_player2_score=match.player2_score,
-            previous_status=match.status,
-            new_player1_score=player1_score,
-            new_player2_score=player2_score,
-            note=(note or "").strip() or None,
+        traccia = lascia_traccia(
+            match, corrected_by_id, note=note, dopo=(player1_score, player2_score)
         )
-        db.session.add(traccia)
 
         # Riapertura: annulla i delta Elo già applicati. Una partita mai
         # chiusa (PENDING) non ha nulla da annullare e resta dov'è.
@@ -235,20 +228,7 @@ class MatchCorrectionService:
             config, terna, [trio.get_player_index(r.winner_id) for r in attivi]
         )
 
-        prima = trio.player_racks_list
-        traccia = MatchCorrection(
-            match_id=match.id,
-            corrected_by_id=corrected_by_id,
-            previous_player1_score=prima[0],
-            previous_player2_score=prima[1],
-            previous_player3_score=prima[2],
-            previous_status=match.status,
-            new_player1_score=terna[0],
-            new_player2_score=terna[1],
-            new_player3_score=terna[2],
-            note=(note or "").strip() or None,
-        )
-        db.session.add(traccia)
+        traccia = lascia_traccia(match, corrected_by_id, note=note, dopo=terna)
 
         if MatchStatus.is_finished(match.status):
             MatchStateService.to_playing(match.id)
@@ -333,21 +313,13 @@ class MatchCorrectionService:
         )
         MatchCorrectionService._verifica_vincitore(match, vinti1, vinti2)
 
-        traccia = MatchCorrection(
-            match_id=match.id,
-            corrected_by_id=corrected_by_id,
-            previous_player1_score=match.player1_score,
-            previous_player2_score=match.player2_score,
-            previous_status=match.status,
-            previous_detail=_dettaglio_set(
-                (s.player1_racks, s.player2_racks) for s in esistenti
-            ),
-            new_player1_score=vinti1,
-            new_player2_score=vinti2,
-            new_detail=_dettaglio_set(nuovi),
-            note=(note or "").strip() or None,
+        traccia = lascia_traccia(
+            match,
+            corrected_by_id,
+            note=note,
+            dopo=(vinti1, vinti2),
+            dettaglio_dopo=dettaglio_set(nuovi),
         )
-        db.session.add(traccia)
 
         if MatchStatus.is_finished(match.status):
             MatchStateService.to_playing(match.id)
@@ -600,12 +572,6 @@ class MatchCorrectionService:
         if p2 > p1:
             return match.player2_id
         return None
-
-
-def _dettaglio_set(coppie: Iterable[Tuple[int, int]]) -> Optional[str]:
-    """I set come si leggono: «4–1 · 2–4 · 1–4». Nessun set, nessun dettaglio."""
-    testo = " · ".join(f"{a}–{b}" for a, b in coppie)
-    return testo or None
 
 
 __all__ = ["MatchCorrectionService"]

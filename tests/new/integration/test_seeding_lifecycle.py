@@ -190,7 +190,9 @@ class TestSeedingLifecycle:
             gara_id=gara.id, round_number=1, is_bye=False
         ).first()
         assert target is not None
-        success, message = AdvancedRoundManager.reset_match_with_validation(target.id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            target.id, autore_id=target.player1_id
+        )
         assert success, message
         db_session.flush()
         assert (

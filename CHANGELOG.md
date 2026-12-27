@@ -33,6 +33,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   è partito, si corregge il punteggio ma non chi ha vinto. Prima, per
   sistemare un punteggio del turno 1 bisognava azzerare tutto il turno 2
   (ADR-101).
+- **Il registro dei risultati.** Ogni gara avviata ha una pagina, visibile a
+  tutti, con ogni partita corretta o azzerata e ogni avvio di turno o
+  spareggio annullato: chi, quando, il punteggio di prima e quello di dopo.
+  Prima gli azzeramenti e gli annullamenti non lasciavano traccia (ADR-103).
 - **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
   un risultato si apre la storia delle correzioni di quella partita. Nei turni
   conclusi era solo testo.
@@ -96,6 +100,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Un turno con una partita corretta si annulla.** Se una partita era stata
+  corretta e poi azzerata, l'annullamento del turno falliva.
+- **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
+  guardava il turno, come fa quello delle altre partite.
 - **Una partita di un turno passato non si riapre più dal telefono.** Un
   giocatore poteva annullare l'ultimo triangolo di una partita confermata da
   entrambi anche a turno successivo avviato, e la classifica di quel turno

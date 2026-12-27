@@ -117,8 +117,7 @@ def trio_forfeit(trio_id):
 def trio_reset(trio_id):
     """Reset completo trio"""
     try:
-        # Usa il service layer invece del direct database access
-        TrioMatchService.reset_trio(trio_id)
+        TrioMatchService.reset_trio(trio_id, autore_id=current_user.id)
         return jsonify({"success": True, "message": _("Trio resettato con successo")})
 
     except ValueError as ve:

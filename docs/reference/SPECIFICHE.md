@@ -287,6 +287,7 @@ Una volta che tutti i match del turno sono terminati, è possibile modificare la
 - Ogni correzione è **tracciata e visibile a tutti** sulla partita: chi, quando, punteggio di prima e di dopo, motivo facoltativo.
 - **Azzerare** una partita, che la riapre, si può solo nel turno corrente. Nemmeno i giocatori riaprono una partita confermata da tutti se il turno dopo è partito.
 - Con uno **spareggio** in corso, o a gara **conclusa**, i risultati sono fermi.
+- Il **registro dei risultati** di una gara, pubblico, elenca dal più recente ogni partita corretta o azzerata, con il punteggio cancellato, e ogni avvio di turno o spareggio annullato: chi, quando, che cosa. Resta anche quando le partite del turno annullato non ci sono più.
 
 _Regola nuova del 2026-12-27, decisa dall'utente: «deve sempre essere possibile correggere perché altrimenti si rischia di avere dati sbagliati. L'importante è che le correzioni siano tutte tracciate e visibili» (ADR-101). Fino a questa data la specifica non diceva niente, e l'app fermava le correzioni all'avvio del turno successivo._
 

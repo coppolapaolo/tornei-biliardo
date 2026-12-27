@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 19:53+0000\n"
+"POT-Creation-Date: 2026-12-27 20:15+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -1109,7 +1109,7 @@ msgstr ""
 msgid "Non restano criteri da aggiungere."
 msgstr ""
 
-#: models/classification/ordinamento.py:716 models/storia/etichette.py:187
+#: models/classification/ordinamento.py:716 models/storia/etichette.py:190
 #: templates/admin/campionato_wizard_step2.html:30
 #: templates/components/_classification_mobile.html:35
 #: templates/components/_classification_mobile.html:72
@@ -1132,7 +1132,7 @@ msgstr ""
 msgid "Triangoli vinti"
 msgstr ""
 
-#: models/classification/ordinamento.py:718 models/storia/etichette.py:191
+#: models/classification/ordinamento.py:718 models/storia/etichette.py:194
 #: templates/admin/campionato_wizard_step2.html:32
 #: templates/components/_campionato_general_classification.html:53
 #: templates/components/_campionato_general_classification.html:55
@@ -1375,15 +1375,15 @@ msgid ""
 "i gironi."
 msgstr ""
 
-#: models/competition/gironi_service.py:151 models/storia/etichette.py:207
+#: models/competition/gironi_service.py:151 models/storia/etichette.py:210
 msgid "per ELO"
 msgstr ""
 
-#: models/competition/gironi_service.py:153 models/storia/etichette.py:208
+#: models/competition/gironi_service.py:153 models/storia/etichette.py:211
 msgid "per categoria"
 msgstr ""
 
-#: models/competition/gironi_service.py:154 models/storia/etichette.py:206
+#: models/competition/gironi_service.py:154 models/storia/etichette.py:209
 msgid "a sorteggio"
 msgstr ""
 
@@ -1448,7 +1448,7 @@ msgstr ""
 
 #: models/competition/gironi_service.py:263
 #: models/competition/showcase_view.py:201
-#: models/competition/showcase_view.py:207 models/storia/etichette.py:270
+#: models/competition/showcase_view.py:207 models/storia/etichette.py:276
 #: templates/direttore/_card_partita.html:307
 #: templates/public/regolamento_gara.html:20
 #, python-format
@@ -1605,11 +1605,11 @@ msgstr ""
 #: models/competition/inscription_service.py:984
 #: models/competition/inscription_service.py:1028
 #: models/competition/participant_reassign_service.py:374
-#: models/competition/round_cancellation.py:33
-#: models/competition/round_cancellation.py:154
+#: models/competition/round_cancellation.py:36
+#: models/competition/round_cancellation.py:159
 #: models/competition/round_creation.py:439
 #: models/competition/round_creation.py:478
-#: models/competition/round_manager.py:50
+#: models/competition/round_manager.py:52
 #: models/competition/round_service.py:71 models/competition/services.py:363
 #: models/competition/services.py:901 models/competition/services.py:936
 #: models/competition/services.py:952 models/competition/services.py:1193
@@ -1783,27 +1783,27 @@ msgstr ""
 msgid "Invito non trovato"
 msgstr ""
 
-#: models/competition/round_cancellation.py:38
+#: models/competition/round_cancellation.py:41
 msgid "Questa operazione è valida solo per il primo turno"
 msgstr ""
 
-#: models/competition/round_cancellation.py:52
+#: models/competition/round_cancellation.py:55
 msgid "Impossibile cancellare l'avvio: ci sono già dei risultati inseriti"
 msgstr ""
 
-#: models/competition/round_cancellation.py:158
+#: models/competition/round_cancellation.py:163
 msgid "La gara deve essere in corso"
 msgstr ""
 
-#: models/competition/round_cancellation.py:162
+#: models/competition/round_cancellation.py:167
 msgid "Non c'è un turno corrente da cancellare"
 msgstr ""
 
-#: models/competition/round_cancellation.py:170
+#: models/competition/round_cancellation.py:175
 msgid "Non ci sono partite del turno corrente da cancellare"
 msgstr ""
 
-#: models/competition/round_cancellation.py:179
+#: models/competition/round_cancellation.py:184
 msgid ""
 "Impossibile cancellare l'avvio: sono già stati inseriti risultati (anche "
 "parziali)"
@@ -1829,107 +1829,108 @@ msgid ""
 " nessun turno da avviare"
 msgstr ""
 
-#: models/competition/round_manager.py:93
+#: models/competition/round_manager.py:95
 msgid ""
 "Il turno successivo è già iniziato: questa partita non si riapre più. Se "
 "il punteggio è sbagliato, il direttore lo cambia con «Correggi il "
 "risultato»."
 msgstr ""
 
-#: models/competition/round_manager.py:129
-#: models/competition/round_manager.py:270
+#: models/competition/round_manager.py:131
+#: models/competition/round_manager.py:275
 #: models/individual_match/scored_match_service.py:221
-#: models/match/correction_service.py:77
+#: models/match/correction_service.py:78
 #: models/match/trio_scoring_service.py:384 models/tpa/services.py:210
-#: routes/admin/competition/matches.py:199 routes/admin/match/scoring.py:133
+#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:133
 #: routes/admin/match/scoring.py:166 routes/admin/match/scoring.py:293
 msgid "Partita non trovata"
 msgstr ""
 
-#: models/competition/round_manager.py:137
-#: models/competition/round_manager.py:306
-#: models/competition/round_manager.py:434
+#: models/competition/round_manager.py:139
+#: models/competition/round_manager.py:316
+#: models/competition/round_manager.py:446
 #: models/competition/spareggio_service.py:667
 #: models/competition/spareggio_service.py:735
-#: models/competition/spareggio_service.py:939
+#: models/competition/spareggio_service.py:941
 #: models/competition/withdraw_policy_service.py:96
 #: models/giudizio/service.py:371 models/giudizio/service.py:441
 #: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr ""
 
-#: models/competition/round_manager.py:168
+#: models/competition/round_manager.py:170
 msgid ""
 "Gara certificata da spareggio: annulla prima lo spareggio per modificare "
 "le partite"
 msgstr ""
 
-#: models/competition/round_manager.py:194
+#: models/competition/round_manager.py:196
 msgid ""
 "Gara in fase di spareggio (SSR): concludi lo spareggio prima di "
 "modificare i risultati"
 msgstr ""
 
-#: models/competition/round_manager.py:199
+#: models/competition/round_manager.py:201
 msgid "La gara è già completata"
 msgstr ""
 
-#: models/competition/round_manager.py:201
+#: models/competition/round_manager.py:203
 msgid "La gara è ancora in fase di iscrizione"
 msgstr ""
 
-#: models/competition/round_manager.py:202
+#: models/competition/round_manager.py:204
 #, python-format
 msgid "La gara non è in corso (stato: %(status)s)"
 msgstr ""
 
-#: models/competition/round_manager.py:272
+#: models/competition/round_manager.py:277
 msgid "Partita non trovata in questa gara"
 msgstr ""
 
-#: models/competition/round_manager.py:288
+#: models/competition/round_manager.py:296
+#: templates/components/_match_corrections.html:18
 msgid "Partita azzerata"
 msgstr ""
 
-#: models/competition/round_manager.py:324
+#: models/competition/round_manager.py:334
 msgid ""
 "Gara certificata da spareggio: annulla prima lo spareggio per cancellare "
 "il turno"
 msgstr ""
 
-#: models/competition/round_manager.py:333
+#: models/competition/round_manager.py:343
 msgid "Non puoi cancellare un turno precedente a quello corrente"
 msgstr ""
 
-#: models/competition/round_manager.py:343
+#: models/competition/round_manager.py:353
 #, python-format
 msgid "Nessuna partita nel turno %(turno)s"
 msgstr ""
 
-#: models/competition/round_manager.py:376
+#: models/competition/round_manager.py:386
 msgid ""
 "Alcune partite hanno già risultati parziali: azzerale prima di cancellare"
 " il turno."
 msgstr ""
 
-#: models/competition/round_manager.py:424
+#: models/competition/round_manager.py:436
 #, python-format
 msgid "Turno %(turno)s cancellato"
 msgstr ""
 
-#: models/competition/round_manager.py:459
+#: models/competition/round_manager.py:471
 #, python-format
 msgid "Nessuna partita conclusa nel turno %(turno)s"
 msgstr ""
 
-#: models/competition/round_manager.py:503
+#: models/competition/round_manager.py:515
 #, python-format
 msgid "%(num)d partita azzerata."
 msgid_plural "Tutte le %(num)d partite azzerate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/competition/round_manager.py:509
+#: models/competition/round_manager.py:521
 #, python-format
 msgid "%(num)d partita azzerata, errori: %(errori)d."
 msgid_plural "%(num)d partite azzerate, errori: %(errori)d."
@@ -2247,84 +2248,84 @@ msgstr ""
 msgid "Punteggi SSR per posizione %(posizione)s salvati"
 msgstr ""
 
-#: models/competition/spareggio_service.py:1015
+#: models/competition/spareggio_service.py:1017
 msgid "Classifica finale aggiornata"
 msgstr ""
 
-#: models/competition/state_service.py:50
+#: models/competition/state_service.py:52
 #, python-format
 msgid ""
 "È la prima gara di chi la organizza: si gioca con almeno %(minimo)s "
 "iscritti, e per ora sono %(iscritti)s."
 msgstr ""
 
-#: models/competition/state_service.py:58
+#: models/competition/state_service.py:60
 #, python-format
 msgid ""
 "Servono almeno %(minimo)s iscritti per avviare la gara, e per ora sono "
 "%(iscritti)s."
 msgstr ""
 
-#: models/competition/state_service.py:72
+#: models/competition/state_service.py:74
 #, python-format
 msgid "Transizione non ammessa: la gara è «%(attuale)s», serve «%(richiesto)s»."
 msgstr ""
 
-#: models/competition/state_service.py:95
+#: models/competition/state_service.py:97
 msgid "Al playoff si entra accettando l'invito: non ci sono iscrizioni da aprire."
 msgstr ""
 
-#: models/competition/state_service.py:102
+#: models/competition/state_service.py:104
 msgid "Date di iscrizione non impostate"
 msgstr ""
 
-#: models/competition/state_service.py:141
+#: models/competition/state_service.py:143
 #, python-format
 msgid ""
 "Giocatori insufficienti per iniziare la gara (minimo: %(minimo)s, "
 "iscritti: %(iscritti)s)"
 msgstr ""
 
-#: models/competition/state_service.py:194
-#: models/competition/state_service.py:274
+#: models/competition/state_service.py:196
+#: models/competition/state_service.py:278
 msgid "Partite ancora in corso"
 msgstr ""
 
-#: models/competition/state_service.py:244
+#: models/competition/state_service.py:248
 #, python-format
 msgid ""
 "Transizione non ammessa: la gara è «%(attuale)s», serve uno fra "
 "%(ammessi)s."
 msgstr ""
 
-#: models/competition/trio_service.py:52 models/competition/trio_service.py:139
-#: models/competition/trio_service.py:158
-#: models/competition/trio_service.py:241
-#: models/competition/trio_service.py:291
-#: models/competition/trio_service.py:351
-#: models/competition/trio_service.py:419 routes/player/matches.py:33
+#: models/competition/trio_service.py:53 models/competition/trio_service.py:141
+#: models/competition/trio_service.py:161
+#: models/competition/trio_service.py:244
+#: models/competition/trio_service.py:294
+#: models/competition/trio_service.py:354
+#: models/competition/trio_service.py:422 routes/player/matches.py:33
 #: routes/player/matches.py:69 routes/player/matches.py:96
 #: routes/player/matches.py:121
 msgid "Partita a tre non trovata"
 msgstr ""
 
-#: models/competition/trio_service.py:56
+#: models/competition/trio_service.py:57
 msgid "Vincitore non valido per questa partita a tre"
 msgstr ""
 
-#: models/competition/trio_service.py:165
+#: models/competition/trio_service.py:168
 msgid "Nessun triangolo da rimuovere"
 msgstr ""
 
-#: models/competition/trio_service.py:360
+#: models/competition/trio_service.py:363
 msgid "Impossibile registrare il forfait"
 msgstr ""
 
-#: models/competition/trio_service.py:431
+#: models/competition/trio_service.py:434
 msgid "I punteggi non possono essere negativi"
 msgstr ""
 
-#: models/competition/trio_service.py:435
+#: models/competition/trio_service.py:438
 #, python-format
 msgid "Punteggio massimo per giocatore: %(massimo)s (distanza %(distanza)s)"
 msgstr ""
@@ -4281,68 +4282,68 @@ msgstr ""
 msgid "La partita non è ancora cominciata: aspetta il tavolo."
 msgstr ""
 
-#: models/match/correction_service.py:87
+#: models/match/correction_service.py:88
 msgid "La X a tavolino non ha un risultato da correggere"
 msgstr ""
 
-#: models/match/correction_service.py:89
+#: models/match/correction_service.py:90
 msgid "Questa partita non appartiene a una gara"
 msgstr ""
 
-#: models/match/correction_service.py:189
+#: models/match/correction_service.py:182
 msgid "È pari: nel tabellone qualcuno deve passare."
 msgstr ""
 
-#: models/match/correction_service.py:229
+#: models/match/correction_service.py:222
 msgid "Nel trio servono i triangoli di tutti e tre i giocatori"
 msgstr ""
 
-#: models/match/correction_service.py:319
+#: models/match/correction_service.py:299
 msgid "Nella partita a set servono i punteggi dei set"
 msgstr ""
 
-#: models/match/correction_service.py:404
+#: models/match/correction_service.py:376
 msgid "Serve almeno un set"
 msgstr ""
 
-#: models/match/correction_service.py:410
-#: models/match/correction_service.py:473
-#: models/match/correction_service.py:512
+#: models/match/correction_service.py:382
+#: models/match/correction_service.py:445
+#: models/match/correction_service.py:484
 msgid "I triangoli non possono essere negativi"
 msgstr ""
 
-#: models/match/correction_service.py:415
+#: models/match/correction_service.py:387
 #: templates/direttore/_scripts.html:1689
 #, python-format
 msgid "La partita è decisa al set %(num)s: i set dopo non si giocano"
 msgstr ""
 
-#: models/match/correction_service.py:426
+#: models/match/correction_service.py:398
 #, python-format
 msgid "Il set %(num)s non è finito: si gioca al %(n)s"
 msgstr ""
 
-#: models/match/correction_service.py:436
+#: models/match/correction_service.py:408
 #, python-format
 msgid ""
 "Il set %(num)s non è finito: si giocano esattamente %(n)s triangoli, e "
 "uno deve vincerne di più"
 msgstr ""
 
-#: models/match/correction_service.py:452
+#: models/match/correction_service.py:424
 #: templates/direttore/_scripts.html:1702
 #, python-format
 msgid "Nessuno arriva a %(n)s set: la partita non è finita"
 msgstr ""
 
-#: models/match/correction_service.py:458
+#: models/match/correction_service.py:430
 #: templates/direttore/_scripts.html:1586
 #: templates/direttore/_scripts.html:1705
 #, python-format
 msgid "Si giocano esattamente %(n)s set"
 msgstr ""
 
-#: models/match/correction_service.py:479
+#: models/match/correction_service.py:451
 #: templates/direttore/_scripts.html:1568
 #, python-format
 msgid ""
@@ -4350,45 +4351,45 @@ msgid ""
 "%(n)s"
 msgstr ""
 
-#: models/match/correction_service.py:490
+#: models/match/correction_service.py:462
 #: models/match/trio_scoring_service.py:398
 #, python-format
 msgid "Nel trio ognuno gioca %(n)s triangoli: non se ne vincono di più."
 msgstr ""
 
-#: models/match/correction_service.py:499
+#: models/match/correction_service.py:471
 msgid "Questo punteggio non torna con l'ordine delle sfide."
 msgstr ""
 
-#: models/match/correction_service.py:526
+#: models/match/correction_service.py:498
 #, python-format
 msgid ""
 "Interrotta a tempo: nessuno può superare %(n)s triangoli, e uno solo può "
 "arrivarci"
 msgstr ""
 
-#: models/match/correction_service.py:536
+#: models/match/correction_service.py:508
 #, python-format
 msgid "Interrotta a tempo: si giocano al massimo %(n)s triangoli"
 msgstr ""
 
-#: models/match/correction_service.py:550
+#: models/match/correction_service.py:522
 #, python-format
 msgid "In una partita al %(n)s la vince chi arriva a %(n)s triangoli"
 msgstr ""
 
-#: models/match/correction_service.py:558
+#: models/match/correction_service.py:530
 msgid "Non possono arrivarci tutti e due: uno solo vince"
 msgstr ""
 
-#: models/match/correction_service.py:568
+#: models/match/correction_service.py:540
 #, python-format
 msgid ""
 "Si giocano esattamente %(n)s triangoli: la somma dei due punteggi deve "
 "fare %(somma)s"
 msgstr ""
 
-#: models/match/correction_service.py:588
+#: models/match/correction_service.py:560
 msgid ""
 "Il turno dopo è già partito con chi ha vinto questa partita: si corregge "
 "il punteggio, non il vincitore. Per cambiare chi passa, annulla prima il "
@@ -4495,9 +4496,9 @@ msgstr ""
 msgid "Il set non è in corso: inizia il prossimo."
 msgstr ""
 
-#: models/match/match_service.py:828 routes/admin/competition/matches.py:208
+#: models/match/match_service.py:828 routes/admin/competition/matches.py:207
 #: routes/admin/match/multi_set.py:212 routes/admin/match/scoring.py:125
-#: routes/admin/match/scoring.py:485
+#: routes/admin/match/scoring.py:487
 msgid "Punteggio non valido."
 msgstr ""
 
@@ -4506,7 +4507,7 @@ msgstr ""
 msgid "Il set si gioca al %(n)s: il punteggio va oltre."
 msgstr ""
 
-#: models/match/models.py:492
+#: models/match/models.py:501
 msgid ""
 "Questa partita non si riapre più: per correggere il risultato serve il "
 "direttore di gara."
@@ -4642,12 +4643,12 @@ msgid ""
 " fra il primo e il secondo giocatore, il secondo fra il primo e il terzo."
 msgstr ""
 
-#: models/matchmaking/configuration.py:46 models/storia/etichette.py:169
+#: models/matchmaking/configuration.py:46 models/storia/etichette.py:172
 msgid "Amalfi"
 msgstr ""
 
-#: models/matchmaking/configuration.py:47 models/storia/etichette.py:170
-#: models/storia/etichette.py:182
+#: models/matchmaking/configuration.py:47 models/storia/etichette.py:173
+#: models/storia/etichette.py:185
 #: templates/admin/gara_create_standalone.html:371
 #: templates/components/_campo_primo_abbinamento_proposto.html:7
 #: templates/components/_gara_edit_form.html:231
@@ -4655,18 +4656,18 @@ msgstr ""
 msgid "Casuale"
 msgstr ""
 
-#: models/matchmaking/configuration.py:48 models/storia/etichette.py:171
+#: models/matchmaking/configuration.py:48 models/storia/etichette.py:174
 #: templates/admin/_gara_modulo_semplice.html:57
 #: templates/components/_trio_rack_input.html:55
 msgid "Girone all'italiana"
 msgstr ""
 
-#: models/matchmaking/configuration.py:49 models/storia/etichette.py:172
+#: models/matchmaking/configuration.py:49 models/storia/etichette.py:175
 #: templates/admin/_gara_modulo_semplice.html:60
 msgid "Eliminazione diretta"
 msgstr ""
 
-#: models/matchmaking/configuration.py:50 models/storia/etichette.py:173
+#: models/matchmaking/configuration.py:50 models/storia/etichette.py:176
 msgid "Doppio KO"
 msgstr ""
 
@@ -5749,7 +5750,7 @@ msgstr ""
 msgid "Limite di tempo proposto"
 msgstr ""
 
-#: models/storia/etichette.py:108 models/storia/etichette.py:190
+#: models/storia/etichette.py:108 models/storia/etichette.py:193
 #: templates/components/_position_points.html:27
 msgid "Punti per posizione"
 msgstr ""
@@ -5828,13 +5829,32 @@ msgstr ""
 msgid "Inviti nuovi"
 msgstr ""
 
-#: models/storia/etichette.py:162 templates/direttore/_menu_turno.html:21
+#: models/storia/etichette.py:126 templates/components/_bye_challenges.html:25
+#: templates/components/_guest_info.html:29
+#: templates/components/_match_header.html:71
+#: templates/components/_match_info.html:19
+#: templates/components/_match_info.html:41
+#: templates/components/_match_scoreboard.html:240
+#: templates/components/_round_navigation.html:22
+#: templates/components/_round_navigation.html:34
+#: templates/components/_tessera_gara.html:186
+#: templates/components/_tessera_gara.html:202
+#: templates/public/garas_list.html:14 templates/public/garas_list.html:45
+#: templates/public/schermo_sala.html:50
+msgid "Turno"
+msgstr ""
+
+#: models/storia/etichette.py:127
+msgid "Punteggi dello spareggio"
+msgstr ""
+
+#: models/storia/etichette.py:165 templates/direttore/_menu_turno.html:21
 #: templates/public/regolamento_gara.html:55
 #, python-format
 msgid "Turno %(n)s"
 msgstr ""
 
-#: models/storia/etichette.py:176
+#: models/storia/etichette.py:179
 #: templates/components/_gara_lista_attesa.html:17
 #: templates/components/_tessera_gara.html:125
 #: templates/components/_tessera_playoff.html:47
@@ -5842,33 +5862,33 @@ msgstr ""
 msgid "Lista d'attesa"
 msgstr ""
 
-#: models/storia/etichette.py:177
+#: models/storia/etichette.py:180
 #: templates/individual_match/statistics.html:206
 #: templates/individual_match/statistics.html:213
 msgid "X"
 msgstr ""
 
-#: models/storia/etichette.py:178
+#: models/storia/etichette.py:181
 msgid "X con esercizio"
 msgstr ""
 
-#: models/storia/etichette.py:179 templates/components/_match_card.html:32
+#: models/storia/etichette.py:182 templates/components/_match_card.html:32
 #: templates/components/_match_result_row.html:21
 msgid "Trio"
 msgstr ""
 
-#: models/storia/etichette.py:183
+#: models/storia/etichette.py:186
 #: templates/components/_campo_primo_abbinamento_proposto.html:8
 #: templates/components/_gara_edit_form.html:232
 msgid "Basato su rating"
 msgstr ""
 
-#: models/storia/etichette.py:184
+#: models/storia/etichette.py:187
 #: templates/components/_campo_primo_abbinamento_proposto.html:9
 msgid "Basato sulla classifica del campionato"
 msgstr ""
 
-#: models/storia/etichette.py:188 models/storia/etichette.py:189
+#: models/storia/etichette.py:191 models/storia/etichette.py:192
 #: templates/components/_campionato_general_classification.html:46
 #: templates/components/_unified_rack_history.html:82
 #: templates/direttore/preparazione/_turni.html:91
@@ -5877,107 +5897,107 @@ msgstr ""
 msgid "Triangoli"
 msgstr ""
 
-#: models/storia/etichette.py:194
+#: models/storia/etichette.py:197
 #: templates/components/_playoff_scoring_form.html:14
 msgid "Campionato + gara di playoff"
 msgstr ""
 
-#: models/storia/etichette.py:195
+#: models/storia/etichette.py:198
 #: templates/components/_playoff_scoring_form.html:17
 msgid "Solo i playoff"
 msgstr ""
 
-#: models/storia/etichette.py:198
+#: models/storia/etichette.py:201
 msgid "ha accettato"
 msgstr ""
 
-#: models/storia/etichette.py:199
+#: models/storia/etichette.py:202
 msgid "ha rifiutato"
 msgstr ""
 
-#: models/storia/etichette.py:202
+#: models/storia/etichette.py:205
 msgid "concordato al tavolo"
 msgstr ""
 
-#: models/storia/etichette.py:203
+#: models/storia/etichette.py:206
 msgid "in triangoli, per categoria"
 msgstr ""
 
-#: models/storia/etichette.py:211 templates/challenge/form.html:136
+#: models/storia/etichette.py:214 templates/challenge/form.html:136
 #: templates/challenge/form.html:187
 msgid "nessuna"
 msgstr ""
 
-#: models/storia/etichette.py:212
+#: models/storia/etichette.py:215
 msgid "tabellone fra i primi di ogni girone"
 msgstr ""
 
-#: models/storia/etichette.py:213
+#: models/storia/etichette.py:216
 msgid "finali per piazzamento"
 msgstr ""
 
-#: models/storia/etichette.py:216
+#: models/storia/etichette.py:219
 msgid "Perde a tavolino le partite restanti"
 msgstr ""
 
-#: models/storia/etichette.py:217 templates/direttore/_regola_ritiro.html:9
+#: models/storia/etichette.py:220 templates/direttore/_regola_ritiro.html:9
 msgid "Esce dalla gara"
 msgstr ""
 
-#: models/storia/etichette.py:227
+#: models/storia/etichette.py:230
 msgid "come la gara"
 msgstr ""
 
-#: models/storia/etichette.py:232 models/storia/etichette.py:292
+#: models/storia/etichette.py:235 models/storia/etichette.py:298
 msgid "come l'app"
 msgstr ""
 
-#: models/storia/etichette.py:255 models/storia/etichette.py:266
+#: models/storia/etichette.py:261 models/storia/etichette.py:272
 msgid "come i gironi"
 msgstr ""
 
-#: models/storia/etichette.py:260 models/storia/etichette.py:268
+#: models/storia/etichette.py:266 models/storia/etichette.py:274
 msgid "come la fase finale"
 msgstr ""
 
-#: models/storia/etichette.py:274 templates/components/_bracket_options.html:79
+#: models/storia/etichette.py:280 templates/components/_bracket_options.html:79
 msgid "Nessuna — un tabellone solo"
 msgstr ""
 
-#: models/storia/etichette.py:277
+#: models/storia/etichette.py:283
 #, python-format
 msgid "gironi da %(n)s"
 msgstr ""
 
-#: models/storia/etichette.py:290
+#: models/storia/etichette.py:296
 msgid "come il campionato"
 msgstr ""
 
-#: models/storia/etichette.py:309
+#: models/storia/etichette.py:315
 msgid "girone unico"
 msgstr ""
 
-#: models/storia/etichette.py:310
+#: models/storia/etichette.py:316
 #, python-format
 msgid "fino a %(n)s"
 msgstr ""
 
-#: models/storia/etichette.py:317 templates/components/_gara_info.html:52
+#: models/storia/etichette.py:323 templates/components/_gara_info.html:52
 #: templates/components/_open_inscriptions_modal.html:37
 msgid "senza limite"
 msgstr ""
 
-#: models/storia/etichette.py:318 models/training_sheet/measure.py:263
+#: models/storia/etichette.py:324 models/training_sheet/measure.py:263
 #, python-format
 msgid "%(n)s minuti"
 msgstr ""
 
-#: models/storia/etichette.py:320 templates/base.html:591
+#: models/storia/etichette.py:326 templates/base.html:591
 #: templates/base.html:594
 msgid "sì"
 msgstr ""
 
-#: models/storia/etichette.py:320 models/training_sheet/summary_view.py:48
+#: models/storia/etichette.py:326 models/training_sheet/summary_view.py:48
 #: templates/base.html:591 templates/base.html:594
 #: templates/exam/session.html:42
 msgid "no"
@@ -8122,12 +8142,12 @@ msgstr ""
 msgid "Giocatore non indicato."
 msgstr ""
 
-#: routes/admin/competition/matches.py:122
+#: routes/admin/competition/matches.py:121
 msgid "Trio resettato con successo"
 msgstr ""
 
-#: routes/admin/competition/matches.py:153
-#: routes/admin/competition/matches.py:213
+#: routes/admin/competition/matches.py:152
+#: routes/admin/competition/matches.py:212
 msgid "La partita è chiusa: per cambiarla azzerala dal segnapunti."
 msgstr ""
 
@@ -8227,8 +8247,8 @@ msgstr ""
 #: routes/admin/competition/rounds.py:358
 #: routes/admin/competition/rounds.py:408
 #: routes/admin/competition/rounds.py:895
-#: routes/admin/competition/rounds.py:924
-#: routes/admin/competition/rounds.py:947 routes/individual_match/matches.py:54
+#: routes/admin/competition/rounds.py:926
+#: routes/admin/competition/rounds.py:949 routes/individual_match/matches.py:54
 #: routes/individual_match/matches.py:114
 #: routes/individual_match/proposals.py:43
 #: routes/individual_match/proposals.py:71
@@ -8398,33 +8418,33 @@ msgstr ""
 msgid "Tavoli assegnati: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1089
+#: routes/admin/competition/rounds.py:1091
 #, python-format
 msgid ""
 "Il limite di tempo del turno è un numero intero di minuti, da 0 a "
 "%(max)s: 0 vuol dire senza limite, vuoto come la gara."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1155
+#: routes/admin/competition/rounds.py:1157
 #, python-format
 msgid "Turno %(turno)s non valido per questa gara."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1182
+#: routes/admin/competition/rounds.py:1184
 msgid ""
 "Sul tabellone si gioca sempre a chi arriva prima: il numero esatto di "
 "triangoli non è ammesso, nemmeno per un singolo turno."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1274
+#: routes/admin/competition/rounds.py:1276
 msgid "Il punteggio deve essere un numero."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1300
+#: routes/admin/competition/rounds.py:1302
 msgid "Prova convalidata: il punteggio è in classifica."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1347
+#: routes/admin/competition/rounds.py:1349
 msgid "Prova azzerata: il turno torna a valere zero."
 msgstr ""
 
@@ -8543,7 +8563,7 @@ msgstr ""
 msgid "La partita è chiusa: il ritiro non si registra più."
 msgstr ""
 
-#: routes/admin/match/scoring.py:514
+#: routes/admin/match/scoring.py:516
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr ""
 
@@ -9931,6 +9951,7 @@ msgstr ""
 #: templates/direttore/impostazioni.html:18
 #: templates/direttore/preparazione.html:24 templates/gara_bracket.html:10
 #: templates/player/gara_challenge_detail.html:10
+#: templates/public/registro_gara.html:13
 #: templates/public/regolamento_gara.html:13
 msgid "Torna alla gara"
 msgstr ""
@@ -16575,21 +16596,6 @@ msgstr ""
 msgid "Hai un esercizio da giocare"
 msgstr ""
 
-#: templates/components/_bye_challenges.html:25
-#: templates/components/_guest_info.html:29
-#: templates/components/_match_header.html:71
-#: templates/components/_match_info.html:19
-#: templates/components/_match_info.html:41
-#: templates/components/_match_scoreboard.html:240
-#: templates/components/_round_navigation.html:22
-#: templates/components/_round_navigation.html:34
-#: templates/components/_tessera_gara.html:186
-#: templates/components/_tessera_gara.html:202
-#: templates/public/garas_list.html:14 templates/public/garas_list.html:45
-#: templates/public/schermo_sala.html:50
-msgid "Turno"
-msgstr ""
-
 #: templates/components/_bye_challenges.html:32
 #: templates/individual_match/match_detail.html:299
 msgid "Iniziato"
@@ -18191,11 +18197,17 @@ msgid "Dopo ogni turno"
 msgstr ""
 
 #: templates/components/_gara_info.html:129
+#: templates/public/registro_gara.html:57
 #: templates/public/regolamento_campionato.html:44
 #: templates/public/regolamento_gara.html:8
 #: templates/public/regolamento_gara.html:9
 #: templates/public/vetrina_gara.html:206
 msgid "Regolamento di gara"
+msgstr ""
+
+#: templates/components/_gara_info.html:134
+#: templates/public/registro_gara.html:8 templates/public/registro_gara.html:9
+msgid "Registro dei risultati"
 msgstr ""
 
 #: templates/components/_gara_inscriptions.html:50
@@ -18406,6 +18418,7 @@ msgstr ""
 #: templates/direttore/_partite.html:32 templates/direttore/_partite.html:89
 #: templates/direttore/preparazione/_turni.html:46
 #: templates/direttore/preparazione/_turni.html:72
+#: templates/public/registro_gara.html:46
 #: templates/public/schermo_sala.html:317
 #: templates/public/schermo_sala.html:325
 #, python-format
@@ -19290,25 +19303,17 @@ msgstr ""
 msgid "Errore di rete: il tentativo non è stato registrato."
 msgstr ""
 
-#: templates/components/_match_corrections.html:17
-#, python-format
+#: templates/components/_match_corrections.html:18
 msgid "Risultato corretto"
-msgid_plural "Risultato corretto %(num)s volte"
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
-#: templates/components/_match_corrections.html:30
+#: templates/components/_match_corrections.html:25
 #, python-format
 msgid "da %(chi)s il %(quando)s"
 msgstr ""
 
-#: templates/components/_match_corrections.html:35
-#: templates/components/_multi_set_score_display.html:21
-#: templates/components/_multi_set_score_display.html:60
-#: templates/components/_unified_rack_input.html:146
-#: templates/components/_unified_rack_input.html:188
-#: templates/direttore/preparazione/_turni.html:135
-msgid "Set"
+#: templates/components/_match_corrections.html:32
+msgid "Registro dei risultati della gara"
 msgstr ""
 
 #: templates/components/_match_header.html:42
@@ -19596,6 +19601,15 @@ msgstr ""
 
 #: templates/components/_modify_dates_modal.html:31
 msgid "Salva le date"
+msgstr ""
+
+#: templates/components/_multi_set_score_display.html:21
+#: templates/components/_multi_set_score_display.html:60
+#: templates/components/_traccia_risultato.html:24
+#: templates/components/_unified_rack_input.html:146
+#: templates/components/_unified_rack_input.html:188
+#: templates/direttore/preparazione/_turni.html:135
+msgid "Set"
 msgstr ""
 
 #: templates/components/_multi_set_score_display.html:27
@@ -20907,34 +20921,39 @@ msgid "Avvio annullato"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:24
-msgid "Giocatore aggiunto a mano"
+#: templates/public/registro_gara.html:38
+msgid "Spareggio annullato"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:26
-msgid "Giocatore tolto a mano"
+msgid "Giocatore aggiunto a mano"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:28
-msgid "Risposta registrata per conto del giocatore"
+msgid "Giocatore tolto a mano"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:30
-msgid "Iscrizione riconfermata per conto del giocatore"
+msgid "Risposta registrata per conto del giocatore"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:32
-msgid "Correzione a gara finita: la classifica è stata ricalcolata"
+msgid "Iscrizione riconfermata per conto del giocatore"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:34
-msgid "Proposta di inviti accettata"
+msgid "Correzione a gara finita: la classifica è stata ricalcolata"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:36
+msgid "Proposta di inviti accettata"
+msgstr ""
+
+#: templates/components/_storia_modifiche.html:38
 msgid "Proposta di inviti rifiutata: gli inviti restano come sono"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:56
+#: templates/components/_storia_modifiche.html:58
 msgid "Nessuna modifica registrata."
 msgstr ""
 
@@ -21587,6 +21606,10 @@ msgstr ""
 
 #: templates/components/_tessera_playoff.html:108
 msgid "Non rientri fra i giocatori che questo playoff può chiamare."
+msgstr ""
+
+#: templates/components/_traccia_risultato.html:14
+msgid "azzerata"
 msgstr ""
 
 #: templates/components/_trio_rack_input.html:23
@@ -30522,6 +30545,25 @@ msgstr ""
 
 #: templates/public/invite_not_found.html:26
 msgid "Vedi le gare"
+msgstr ""
+
+#: templates/public/registro_gara.html:19
+msgid ""
+"Ogni risultato cambiato dopo la chiusura resta scritto qui: chi, quando e"
+" che cosa. Lo vedono tutti."
+msgstr ""
+
+#: templates/public/registro_gara.html:39
+#, python-format
+msgid "Avvio del turno %(n)s annullato"
+msgstr ""
+
+#: templates/public/registro_gara.html:53
+msgid "Nessun risultato è stato cambiato dopo la chiusura."
+msgstr ""
+
+#: templates/public/registro_gara.html:57
+msgid "Le modifiche alle impostazioni stanno nel"
 msgstr ""
 
 #: templates/public/regolamento_campionato.html:19
