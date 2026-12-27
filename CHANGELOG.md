@@ -74,6 +74,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Con l'handicap in triangoli i parziali tornano col punteggio.** Nella
+  pagina della partita l'elenco «Triangoli giocati» contava da 0–0 anche per
+  chi parte in vantaggio, quindi l'ultimo parziale non era il punteggio scritto
+  in alto. Ora parte dal vantaggio.
 - **Acchito e runout anche senza girare il telefono.** Chi segnava dalla pagina
   della partita non incontrava le domande dell'acchito, quindi nessun suo
   triangolo poteva risultare break and run. Ora le due domande compaiono al
