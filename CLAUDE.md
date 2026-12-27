@@ -606,6 +606,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [097](docs/adr/ADR-097-la-classifica-di-turno-la-scrive-chi-cambia-il-risultato.md) | le righe di un turno esistono **se e solo se il turno è chiuso**: le scrive chi cambia un risultato, con `aggiorna_classifiche` nella stessa transazione (non un evento: il bus ingoia gli errori); pagine e schermo in sala leggono `classifica_corrente` |
 | [098](docs/adr/ADR-098-utenti-ed-esercizi-non-conoscono-le-gare.md) | `models/user` e `models/challenge` **non importano** torneo e sfide (`test_confini_dei_moduli.py`, senza eccezioni); unione, riscatto ed eliminazione degli account stanno in `models/identita/`, sopra tutti i domini |
 | [099](docs/adr/ADR-099-la-pagina-della-gara-la-compone-un-pacchetto-di-sola-lettura.md) | la pagina della gara la compone `models/pagina_gara/`, che legge soltanto: due pagine fatte di **sezioni** (dataclass i cui campi sono i nomi dei template), chi legge è un `Lettore`; una variabile nuova è un campo di una sezione, e un campo che nessun template legge fa fallire un test |
+| [100](docs/adr/ADR-100-i-kpi-si-calcolano-dai-fatti.md) | i KPI si **calcolano dai fatti** con la loro data, mai da contatori nelle route né da fotografie: una funzione nuova è una voce di `models/kpi/attivita.py`; misure pure in `misure.py` e `zone.py`; una quota porta sempre «7 su 12» |
 
 ---
 
