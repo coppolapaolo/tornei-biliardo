@@ -90,11 +90,11 @@ def test_every_copy_is_anchored_for_pybabel(app):
     """Le copy passate a ``_()`` come variabile non sono estraibili.
 
     Servono ripetute come literal nell'ancora, altrimenti restano in italiano
-    anche in EN: stesso motivo, e stesso rimedio, di ``_NUDGE_COPY``.
+    anche in EN.
     """
     import inspect
 
-    anchor = inspect.getsource(bridge_module._i18n_nudge_anchor)
+    anchor = inspect.getsource(bridge_module._i18n_role_granted_anchor)
     for copy in GamificationFrontendBridge._ROLE_GRANTED_COPY.values():
         for text in (copy["name"], copy["description"]):
             # L'ancora può spezzare il literal su più righe: si confronta

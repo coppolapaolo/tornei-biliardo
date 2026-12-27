@@ -178,9 +178,8 @@ blocks:
       Chi segue l'allenamento di altri. Anche questo si aggiunge agli altri, e
       **non apre niente da solo**: rende trovabili da chi cerca un istruttore a
       cui aprire una scheda. Ogni sguardo dentro una scheda lo apre l'allievo,
-      una scheda per volta. Si chiede dal profilo, alla voce **Ruoli**, dopo
-      cinque esercizi completati — vedi [Diventare
-      istruttore](/aiuto/insegnare/diventare_istruttore).
+      una scheda per volta. Si chiede dal profilo, alla voce **Ruoli** — vedi
+      [Diventare istruttore](/aiuto/insegnare/diventare_istruttore).
 
   - type: heading
     id: beta_tester

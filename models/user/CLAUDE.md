@@ -102,7 +102,8 @@ Venue manager assignment.
 
 ### PermissionChecker
 Permissions that need only the role and the assignments: `can_manage_campionato`,
-`can_create_campionato`, `can_create_standalone_gara`. Whoever manages a gara or
+`can_create_standalone_gara`. Chi può creare un campionato lo dice
+`puo_creare_un_campionato` (`models/organizzatore/prima_gara.py`). Whoever manages a gara or
 the score of a match is asked to those domains: `puo_gestire_gara`
 (`models/competition/direzione.py`), `puo_gestire_punteggio`
 (`models/match/permessi.py`).

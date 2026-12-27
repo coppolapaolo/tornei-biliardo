@@ -5,7 +5,7 @@
 The Gamification domain implements a comprehensive engagement system to create habits and encourage community participation through XP, levels, achievements, streaks, quests, and leaderboards.
 
 **Core Responsibilities:**
-- XP and level progression with tangible unlocks
+- XP and level progression (feedback only: no feature is locked, ADR-105)
 - Achievement system with 20+ categorized badges
 - Weekly streak tracking with freeze mechanics
 - Multiple leaderboards with caching
@@ -484,8 +484,7 @@ routes/gamification/
 ├── __init__.py              # Blueprint
 ├── admin.py                 # Admin routes (below)
 ├── config.py                # Admin configuration (XP, levels, streaks)
-├── dashboard.py             # User pages
-└── features.py              # Feature unlock management
+└── dashboard.py             # User pages
 
 templates/gamification/
 ├── dashboard.html           # User dashboard

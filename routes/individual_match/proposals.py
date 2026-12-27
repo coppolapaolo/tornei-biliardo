@@ -81,8 +81,9 @@ def search_players():
         q: Search query (min 2 chars)
         limit: Max results (default 10)
 
-    Returns JSON array of matching players who have unlocked individual matches.
-    Excludes current user and uses can_access("create_match_direct") for consistency.
+    Returns JSON array of matching players: a chi non è ancora
+    registrato (ADR-085) una proposta non si manda.
+    Excludes the current user.
     """
     query = request.args.get("q", "").strip()
     limit = request.args.get("limit", 10, type=int)
@@ -103,7 +104,6 @@ def search_players():
         .all()
     )
 
-    # Filter by feature access (consistent with menu visibility and opponent list).
     # Per la partita di altri due no (ADR-084): i giocatori non l'hanno chiesta,
     # e chi segna sceglie chi ha davanti al tavolo.
     from models.individual_match.scored_match_service import ScoredMatchService
@@ -123,11 +123,7 @@ def search_players():
             :limit
         ]
     else:
-        eligible_users = [
-            u
-            for u in users
-            if not u.is_placeholder and u.can_access("create_match_direct")
-        ][:limit]
+        eligible_users = [u for u in users if not u.is_placeholder][:limit]
 
     return jsonify(
         [
@@ -148,7 +144,6 @@ def get_opponents():
     """Get all players the current user has played against.
 
     Includes opponents from individual matches, gare, and campionati.
-    Filters by can_access("create_match_direct") for consistency with menu visibility.
     Returns players ordered alphabetically by username.
 
     Returns JSON array for use in TomSelect dropdown.

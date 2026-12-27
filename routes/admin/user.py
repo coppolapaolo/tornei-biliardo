@@ -230,22 +230,6 @@ def promote_director(user_id):
     )
 
 
-@user_bp.route("/user/<int:user_id>/toggle_gamification_override", methods=["POST"])
-@admin_required
-def toggle_gamification_override(user_id):
-    """Toggle gamification_override for a user (admin bypass)"""
-    from flask_babel import _
-
-    return handle_service_action(
-        action=lambda: UserService.toggle_gamification_override(user_id),
-        redirect_url=url_for("admin.user.user_detail", user_id=user_id),
-        success_message=_(
-            "Override della gamification aggiornato per %(username)s.",
-            username=_username(user_id),
-        ),
-    )
-
-
 @user_bp.route("/user/<int:user_id>/anonymize", methods=["POST"])
 @admin_required
 def anonymize_user(user_id: int):

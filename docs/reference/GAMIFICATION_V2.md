@@ -10,28 +10,13 @@ The Gamification V2 system introduces key RPG elements to increase user retentio
 - XP & Leveling
 - Achievements & Badges
 - Streaks & Activity tracking
-- **Dynamic Feature Unlocking (ABAC)**
-- **Smart Nudges**
 
 ---
 
-## 2. Feature Unlocking (ABAC) & Nudges
+## 2. Feature Unlocking (rimosso)
 
-### Unlock Engine
-We moved from simple Level-based unlocks to a flexible Attribute-Based Access Control (ABAC) system.
-Features are defined in `FeatureConfig` with JSON-based rules.
-
-**Example Rule (Create Championship):**
-- **Condition Set 1**: User Role = `DIRECTOR` AND Tournaments Organized >= 3
-- **Condition Set 2**: User Level >= 50 (Legacy "Legend" status)
-
-This allows features to be unlocked via **Skill/Activity** (Metrics) OR **Status** (Level/Role).
-
-### Nudge System
-The system tracks when you *unlock* a feature vs when you *actually use it*.
-- on Login, `NudgeService` checks for **Unlocked but Unused** features.
-- If found, it triggers a "Quest-like" toast: _"Nuova possibilità! Hai sbloccato 'Tornei Diretti'. Provala subito!"_
-- Once the user performs the action, it is marked as used and the nudge stops.
+Dal 2026-12-27 nessuna funzione si sblocca: vedi
+[ADR-105](../adr/ADR-105-funzioni-aperte-a-tutti.md).
 
 ---
 

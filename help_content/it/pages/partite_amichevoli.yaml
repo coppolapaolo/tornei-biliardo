@@ -61,7 +61,7 @@ blocks:
           descrizione** e scrivilo. Si corregge anche dopo.
       - title: "Decidi se tenere il referto TPA"
         text: >-
-          Se hai sbloccato il referto, sopra il pulsante c'è **Tengo il referto
+          Sopra il pulsante c'è **Tengo il referto
           TPA**. È l'unica cosa che va decisa adesso: il referto va aperto prima
           del primo triangolo, quindi dopo non si può più. Se non ti interessa,
           lascia stare e si segna come sempre.
@@ -460,7 +460,7 @@ blocks:
   - type: faq
     items:
       - q: "Non vedo la sezione Sfide."
-        a: "È una funzione che si sblocca con l'uso della piattaforma. Se non compare, continua a giocare qualche gara: comparirà."
+        a: "Compare a chi è entrato col proprio account. L'amministratore non la vede, perché non gioca."
       - q: "L'avversario non conferma il risultato."
         a: "La partita resta in attesa: non è in dashboard, ma la trovi fra le sfide. Sollecitalo: senza la conferma di entrambi il risultato non entra nelle statistiche. Finché non conferma, lui non può lanciare né accettare altre sfide; tu sì, anche contro di lui. Se non la conferma mai, puoi ritirarla: apri la sfida e tocca Ritira la sfida."
       - q: "Perché non riesco a lanciare o accettare una sfida?"

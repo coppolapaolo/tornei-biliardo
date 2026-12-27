@@ -181,43 +181,8 @@ def test_the_metric_is_per_user(app, db_session, player, examiner):
     assert _metric(other) == 0
 
 
-def test_the_metric_has_a_label_everywhere_it_is_shown(app):
-    """Senza label l'admin vede ``exams_certified`` grezzo nella console ABAC.
-
-    Due posti, entrambi obbligatori: il dropdown delle metriche in
-    ``routes/gamification/features.py`` e la frase «cosa ti manca» di
-    ``UnlockProgressService``.
-    """
-    from models.gamification.unlock_progress_service import UnlockProgressService
-
-    progress = UnlockProgressService._evaluate_condition(
-        1,
-        {
-            "type": "METRIC",
-            "metric": "exams_certified",
-            "operator": "gte",
-            "value": 1,
-        },
-    )
-    assert "exams_certified" not in progress["description"]
-
-    hint = UnlockProgressService._get_action_hint(
-        {
-            "type": "METRIC",
-            "metric": "exams_certified",
-            "current_value": 0,
-            "required_value": 2,
-        }
-    )
-    assert "exams_certified" not in hint
-
-
 def test_the_challenge_metric_is_unaffected(app, db_session, player, examiner):
-    """Un esame non è un drill: non deve inquinare ``challenges_completed``.
-
-    È il gate di ``take_exam``/``request_examiner``, quindi una contaminazione
-    qui sposterebbe le soglie di sblocco senza che nessuno se ne accorga.
-    """
+    """Un esame non è un drill: non deve inquinare ``challenges_completed``."""
     challenge = Challenge(
         description=f"Drill {uuid.uuid4().hex[:6]}",
         image_path="challenges/placeholder.png",

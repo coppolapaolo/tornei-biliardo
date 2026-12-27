@@ -1,37 +1,22 @@
 """Chi arriva dove, nelle route dell'esame (Fase 5).
 
-I due gate sono **ortogonali** e vanno tenuti distinti:
+Un esame lo sostiene chiunque sia registrato (ADR-105); **somministrarlo**
+chiede il ruolo di esaminatore.
 
-- ``take_exam`` (progressione, L2) dice se puoi *sostenere* un esame;
-- il ruolo esaminatore (L1) dice se puoi *somministrarlo*.
-
-Il caso che li mette alla prova è l'esaminatore che non ha ancora macinato i
-suoi drill: non può sostenere esami, ma deve raggiungere i propri. Gattando il
-catalogo sul solo ``take_exam`` si otteneva un esaminatore che non raggiungeva
-niente — trovato provando il percorso a mano, non dai test.
-
-⚠️ Due note di harness, entrambe imparate a caro prezzo:
-
-1. **Si autentica con una POST vera a ``/auth/login``**, non falsificando la
-   sessione: dopo una fixture che passa da un servizio ``@transactional``, una
-   sessione scritta a mano non viene riconosciuta e la route risponde con un
-   redirect al login — il test fallisce per una ragione che non c'entra niente
-   con ciò che verifica. È lo stesso approccio di ``test_role_request_flow.py``.
-2. **La feature va seminata.** ``UnlockEngine`` è fail-open sui codici non
-   configurati: senza seminare ``take_exam`` il gate lascia passare tutti, e il
-   test verificherebbe il nulla credendo di verificare una porta chiusa.
+⚠️ Si autentica con una POST vera a ``/auth/login``, non falsificando la
+sessione: dopo una fixture che passa da un servizio ``@transactional``, una
+sessione scritta a mano non viene riconosciuta e la route risponde con un
+redirect al login. È lo stesso approccio di ``test_role_request_flow.py``.
 """
 
 from __future__ import annotations
 
-import json
 import uuid
 
 import pytest
 
 from models.base import db
 from models.exam.models import Exam
-from models.gamification.feature_models import FeatureConfig
 from models.user.models import User
 from models.user.role_enum import GrantableRole, UserRole
 from models.user.role_grant_service import RoleGrantService
@@ -53,36 +38,6 @@ def _make_user(role: str = UserRole.PLAYER.value, **kwargs) -> User:
     return user
 
 
-def _seed_take_exam() -> None:
-    """Semina la regola ABAC di ``take_exam``: 3 drill completati."""
-    if db.session.get(FeatureConfig, "take_exam") is not None:
-        return
-    db.session.add(
-        FeatureConfig(
-            code="take_exam",
-            name="Sostieni un esame",
-            description="",
-            rules=json.dumps(
-                [
-                    {
-                        "description": "3+ drill completati",
-                        "conditions": [
-                            {
-                                "type": "METRIC",
-                                "metric": "challenges_completed",
-                                "operator": "gte",
-                                "value": 3,
-                            }
-                        ],
-                    }
-                ]
-            ),
-            is_active=True,
-        )
-    )
-    db.session.commit()
-
-
 def _client_for(app, username: str):
     """Un client fresco, autenticato con una POST vera al login."""
     db.session.commit()
@@ -98,7 +53,7 @@ def _client_for(app, username: str):
 
 @pytest.fixture
 def examiner(db_session) -> User:
-    """Ha il ruolo, **non** ha sbloccato ``take_exam``: zero drill."""
+    """Ha il ruolo."""
     admin = _make_user(role=UserRole.ADMIN.value)
     user = _make_user()
     RoleGrantService.grant(user.id, GrantableRole.EXAMINER, granted_by=admin)
@@ -119,43 +74,22 @@ def exam(db_session, examiner) -> Exam:
     return exam
 
 
-class TestTheTwoGatesAreOrthogonal:
-    def test_an_examiner_without_drills_reaches_the_catalog(
-        self, app, db_session, examiner
-    ):
-        """Altrimenti chi ha il ruolo non raggiunge nessuna porta."""
-        _seed_take_exam()
-        client = _client_for(app, examiner.username)
+class TestChiArrivaDove:
+    def test_chi_si_e_appena_registrato_vede_il_catalogo(self, app, db_session):
+        """Nessuna soglia di esercizi da raggiungere prima (ADR-105)."""
+        client = _client_for(app, _make_user().username)
         assert client.get("/exam/").status_code == 200
 
-    def test_an_examiner_without_drills_reaches_his_management_area(
-        self, app, db_session, examiner
-    ):
-        _seed_take_exam()
+    def test_e_sostiene_un_esame(self, app, db_session, exam):
+        client = _client_for(app, _make_user().username)
+        assert client.post(f"/exam/{exam.id}/practice").status_code != 403
+
+    def test_un_esaminatore_raggiunge_la_sua_gestione(self, app, db_session, examiner):
         client = _client_for(app, examiner.username)
         assert client.get("/exam/manage").status_code == 200
 
-    def test_but_he_still_cannot_sit_an_exam(self, app, db_session, examiner, exam):
-        """Il ruolo apre la porta della gestione, non quella dell'esame."""
-        _seed_take_exam()
-        client = _client_for(app, examiner.username)
-        assert client.post(f"/exam/{exam.id}/practice").status_code == 403
-
-    def test_a_player_without_drills_is_refused_at_the_door(self, app, db_session):
-        _seed_take_exam()
+    def test_senza_il_ruolo_gli_esami_non_si_gestiscono(self, app, db_session):
         client = _client_for(app, _make_user().username)
-        assert client.get("/exam/").status_code == 403
-
-    def test_a_player_with_the_override_gets_in(self, app, db_session):
-        """È la via di debug prevista (US-D1), e deve continuare a funzionare."""
-        _seed_take_exam()
-        client = _client_for(app, _make_user(gamification_override=True).username)
-        assert client.get("/exam/").status_code == 200
-
-    def test_a_plain_player_cannot_manage_exams(self, app, db_session):
-        """L'override apre la progressione, non concede il ruolo."""
-        _seed_take_exam()
-        client = _client_for(app, _make_user(gamification_override=True).username)
         assert client.get("/exam/manage").status_code == 403
 
 

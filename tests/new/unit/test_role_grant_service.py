@@ -58,7 +58,7 @@ def test_policy_declares_examiner_as_self_propagating(app):
     with app.app_context():
         policy = RoleGrantService.get_policy(EXAMINER)
         assert policy.self_propagating is True
-        assert policy.request_feature_code == "request_examiner"
+        assert policy.si_puo_chiedere is True
 
 
 def test_get_policy_rejects_unknown_role(app):
@@ -101,7 +101,7 @@ def test_non_propagating_role_never_grants(app, admin, player, monkeypatch):
             EXAMINER,
             type(policy)(
                 self_propagating=False,
-                request_feature_code=policy.request_feature_code,
+                si_puo_chiedere=policy.si_puo_chiedere,
             ),
         )
         assert RoleGrantService.can_grant(player, EXAMINER) is False

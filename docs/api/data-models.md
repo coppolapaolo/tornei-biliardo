@@ -69,13 +69,12 @@
 | role | String(20) | `admin\|director\|player` |
 | language | String(5) | Lingua preferita |
 | is_verified | Boolean | Verifica email |
-| gamification_override | Boolean | Bypass unlock checks |
 | deleted_at | DateTime | Soft delete (SoftDeleteMixin) |
 | previous_username | String(80) | Pre-anonimizzazione |
 
 **Relazioni**: `→ DirectorAssignment, VenueManagement, Inscription, Match, UserLevel, Notification, PrivacySettings`
 
-**Metodi chiave**: `anonymize()`, `can_manage_campionato()`, `can_access(feature_code)`, `has_unlocked_achievement()`
+**Metodi chiave**: `anonymize()`, `can_manage_campionato()`, `has_unlocked_achievement()`
 
 ### DirectorAssignment
 **Tabella**: `director_assignment` | **PK composita**: `(user_id, entity_type, entity_id)`

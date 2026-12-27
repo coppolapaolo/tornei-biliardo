@@ -36,7 +36,6 @@ from utils import (
 from models.challenge.services import ChallengeService
 from models.competition.prova_della_x import ProvaDellaXService
 from utils.feature_flags import is_endpoint_visible
-from utils.permissions import feature_required
 from utils.route_helpers import (
     ajax_error,
     handle_ajax_service_action,
@@ -350,13 +349,6 @@ def lascia_obiettivo(goal_id):
     )
 
 
-def _can_author(challenge) -> bool:
-    """Chi corregge o duplica un esercizio: l'admin, o il direttore che l'ha creato."""
-    return current_user.is_admin or (
-        current_user.is_director and challenge.created_by_id == current_user.id
-    )
-
-
 def _render_challenge_form(
     mode, *, challenge=None, source=None, draft=None, decision=None
 ):
@@ -547,16 +539,16 @@ def _save_challenge_form(mode, *, challenge=None, source=None):
 
 
 @challenge_bp.route("/create", methods=["GET", "POST"])
-@director_required
+@login_required
 def create_challenge():
-    """Un esercizio nuovo (direttori)."""
+    """Un esercizio nuovo: lo crea chiunque sia registrato (ADR-105)."""
     if request.method == "GET":
         return _render_challenge_form("create")
     return _save_challenge_form("create")
 
 
 @challenge_bp.route("/<int:challenge_id>/duplicate", methods=["GET", "POST"])
-@director_required
+@login_required
 def duplicate_challenge(challenge_id):
     """Un esercizio nuovo a partire da uno che c'è (#253).
 
@@ -565,7 +557,7 @@ def duplicate_challenge(challenge_id):
     un file nuovo — e, se l'originale è disegnato, la sua scena.
     """
     source = db.get_or_404(Challenge, challenge_id)
-    if not _can_author(source):
+    if not source.modificabile_da(current_user):
         abort(403)
     if request.method == "GET":
         return _render_challenge_form("duplicate", source=source)
@@ -573,16 +565,12 @@ def duplicate_challenge(challenge_id):
 
 
 @challenge_bp.route("/<int:challenge_id>/delete", methods=["POST"])
-@director_required
+@login_required
 def delete_challenge(challenge_id):
     """Delete challenge (soft delete - mark as inactive)."""
     challenge = db.get_or_404(Challenge, challenge_id)
 
-    # Check if user can delete (admin can delete all, directors can delete their own)
-    can_delete = current_user.is_admin or (
-        current_user.is_director and challenge.created_by_id == current_user.id
-    )
-    if not can_delete:
+    if not challenge.modificabile_da(current_user):
         abort(403)
 
     def action():
@@ -831,8 +819,7 @@ def _refuse_meaning_change_from_builder(
 
 
 @challenge_bp.route("/builder", methods=["GET", "POST"])
-@director_required
-@feature_required("use_drill_builder")
+@login_required
 def diagram_builder():
     """Disegna un drill nuovo invece di fotografarlo.
 
@@ -866,8 +853,7 @@ def diagram_builder():
 
 
 @challenge_bp.route("/<int:challenge_id>/builder", methods=["GET", "POST"])
-@director_required
-@feature_required("use_drill_builder")
+@login_required
 def edit_diagram(challenge_id):
     """Riapre il disegno di un drill costruito.
 
@@ -877,10 +863,7 @@ def edit_diagram(challenge_id):
     """
     challenge = db.get_or_404(Challenge, challenge_id)
 
-    can_edit = current_user.is_admin or (
-        current_user.is_director and challenge.created_by_id == current_user.id
-    )
-    if not can_edit:
+    if not challenge.modificabile_da(current_user):
         abort(403)
 
     if not challenge.diagram_scene:
@@ -1862,11 +1845,11 @@ def complete_x_replacement(attempt_id):
 
 
 @challenge_bp.route("/<int:challenge_id>/edit", methods=["GET", "POST"])
-@director_required
+@login_required
 def edit_challenge(challenge_id):
     """Correggere un esercizio: lo stesso modulo con cui è nato (#252)."""
     challenge = db.get_or_404(Challenge, challenge_id)
-    if not _can_author(challenge):
+    if not challenge.modificabile_da(current_user):
         abort(403)
     if request.method == "GET":
         return _render_challenge_form("edit", challenge=challenge)

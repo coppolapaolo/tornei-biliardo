@@ -22,15 +22,6 @@ blocks:
       that three times out of four what you did at the table worked. It is the same figure used in
       professional American pool.
 
-  - type: note
-    tone: info
-    title: "It unlocks with experience"
-    text: >-
-      The scoresheet does not show up straight away. It unlocks once you have
-      played competitions, championships, friendly matches, drills and exams —
-      not because it is hard to understand, but because you fill it in **while
-      you play**, and it is better to get there knowing the app well.
-
   - type: heading
     id: aprire
     title: "Starting the scoresheet"
@@ -49,8 +40,7 @@ blocks:
     items:
       - title: "In the form, tick «I'll keep the TPA scoresheet»"
         text: >-
-          It sits above the «Start scoring» button, and only appears if you
-          have unlocked the feature. A quick match takes you straight to the
+          It sits above the «Start scoring» button. A quick match takes you straight to the
           scoreboard, where the first thing you do is score: if you do not ask
           for it there, after the first rack it is too late.
       - title: "Tap «Start scoring»"
@@ -65,8 +55,7 @@ blocks:
     items:
       - title: "Open the match and tick «I'll keep the TPA scoresheet»"
         text: >-
-          The tick sits above the «Start the match» button, and only appears
-          if you have unlocked the feature. Here too the question is asked
+          The tick sits above the «Start the match» button. Here too the question is asked
           now: as soon as the match starts you are on the scoreboard, and
           after the first rack the scoresheet can no longer be opened.
       - title: "Tap «Start the match»"
@@ -117,10 +106,9 @@ blocks:
     tone: info
     title: "If your opponent starts it, you see it anyway"
     text: >-
-      Only **starting** a scoresheet has to be unlocked. Watching one does not:
-      if your opponent started it, the match is yours too, and the «View the
-      TPA scoresheet» button shows up for you as well, even if you have
-      unlocked nothing.
+      Only one of you keeps the scoresheet, but the match belongs to both: if
+      your opponent started it, the «View the TPA scoresheet» button shows up
+      for you.
 
   - type: note
     tone: tip
@@ -483,7 +471,7 @@ blocks:
   - type: faq
     items:
       - q: "I cannot see the scoresheet button."
-        a: "Both the «I'll keep the TPA scoresheet» tick and the «Keep the TPA scoresheet» button only show up if you have unlocked the feature — it needs competitions, championships, friendly matches, drills and exams already played — and only in an 8-ball, 9-ball or 10-ball match without sets. The button, on top of that, only appears with the match under way and before the first rack is recorded. Once you have scored, the button disappears: that is the most common answer, and the reason is spelled out on the scoresheet page. If your opponent has already started the scoresheet, the «View the TPA scoresheet» button shows up for you anyway, unlocked or not."
+        a: "Both the «I'll keep the TPA scoresheet» tick and the «Keep the TPA scoresheet» button only show up in an 8-ball, 9-ball or 10-ball match without sets. The button, on top of that, only appears with the match under way and before the first rack is recorded. Once you have scored, the button disappears: that is the most common answer, and the reason is spelled out on the scoresheet page. If your opponent has already started the scoresheet, the «View the TPA scoresheet» button shows up for you anyway."
       - q: "Can I start it once the match is under way?"
         a: "Yes, but only while the score is still nil-nil: the scoresheet tells the match from the start. If racks have already been recorded, that match can no longer have one. If you know in advance that you want to keep it, tick «I'll keep the TPA scoresheet» before starting the match — the tick is there both in the quick start and in a match born from a proposal."
       - q: "I ticked «I'll keep the TPA scoresheet» but the match started without one."

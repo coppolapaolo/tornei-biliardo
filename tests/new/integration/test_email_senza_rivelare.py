@@ -63,7 +63,7 @@ def _user(role: str = UserRole.PLAYER.value, **campi) -> User:
     uid = _uid()
     campi.setdefault("onboarding_completed", True)
     campi.setdefault("email", f"es_{uid}@test.com")
-    user = User(username=f"es_{uid}", role=role, gamification_override=True, **campi)
+    user = User(username=f"es_{uid}", role=role, **campi)
     user.set_password("pw123456")
     user.is_verified = True
     db.session.add(user)

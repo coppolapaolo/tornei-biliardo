@@ -236,8 +236,6 @@ blocks:
 
   - type: faq
     items:
-      - q: "I cannot see the Exams section."
-        a: "It unlocks once you have completed three drills. Until then the entry does not appear: you will find it on the progress page among the features still closed, with how many you have left."
       - q: "Can I sit the same exam more than once?"
         a: "Yes. On your own whenever you like; certified, by opening a new appointment each time."
       - q: "Can I ask for an exam that I administer myself?"

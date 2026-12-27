@@ -266,20 +266,6 @@ class UserService:
 
     @staticmethod
     @transactional(domain="user")
-    def toggle_gamification_override(user_id: int) -> User:
-        """Toggle gamification_override flag for a user.
-
-        Raises:
-            ValueError: If user not found.
-        """
-        user = db.session.get(User, user_id)
-        if not user:
-            raise ValueError("Utente non trovato")
-        user.gamification_override = not user.gamification_override
-        return user
-
-    @staticmethod
-    @transactional(domain="user")
     def remember_timezone(user_id: int, name: Optional[str]) -> bool:
         """Registra il fuso orario dedotto dal browser. True se è cambiato.
 

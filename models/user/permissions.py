@@ -76,32 +76,6 @@ class PermissionChecker:
             return False
         return bool(user.is_player and getattr(user, "onboarding_completed", False))
 
-    @staticmethod
-    def can_create_campionato(user) -> bool:
-        """
-        Check if user can create new campionati.
-
-        Args:
-            user: User instance or None
-
-        Returns:
-            bool: True if user can create campionati
-        """
-        if (
-            not user
-            or not hasattr(user, "is_authenticated")
-            or not user.is_authenticated
-        ):
-            return False
-
-        # Use ABAC system (Gamification V2)
-        # This evaluates: Role (Director/Admin) OR Level (Legend) OR Metrics (Veteran)
-        if hasattr(user, "can_access"):
-            return user.can_access("create_campionato")
-
-        # Fallback if method missing
-        return user.is_admin or user.is_director
-
 
 # Chi scrive una route importa da qui permessi e decoratori insieme.
 from .role_decorators import RoleRequirement  # noqa: E402, F401

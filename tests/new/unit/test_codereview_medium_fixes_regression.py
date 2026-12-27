@@ -4,7 +4,6 @@ Copre:
 - scoring_service.forfeit (modalità esatto numero rack) — invariante p1+p2==racks
 - match_service.apply_batch_corrections — tipo sconosciuto → overall_success False
 - inscription_service.can_start_with_current_inscriptions — esclude is_withdrawn
-- level_service.check_unlock_eligibility — metodo ripristinato (no AttributeError)
 - quest_service — nessun ZeroDivisionError con target_progress=0 (record legacy)
 """
 
@@ -182,24 +181,6 @@ class TestCanStartExcludesWithdrawn:
 
         # Prima del fix: contava anche il ritirato (3) → True erroneamente
         assert InscriptionService.can_start_with_current_inscriptions(gara.id) is False
-
-
-# ---------------------------------------------------------------------------
-# level_service: check_unlock_eligibility ripristinato come metodo
-# ---------------------------------------------------------------------------
-class TestCheckUnlockEligibilityRestored:
-    def test_method_exists_and_callable(self, db_session):
-        from models.gamification.level_service import LevelService
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _user(suffix, "ce")
-        db_session.add(user)
-        db_session.flush()
-
-        # Prima del fix il `def` era sparito → AttributeError
-        assert hasattr(LevelService, "check_unlock_eligibility")
-        result = LevelService.check_unlock_eligibility(user.id, "tournament_creation")
-        assert isinstance(result, bool)
 
 
 # ---------------------------------------------------------------------------

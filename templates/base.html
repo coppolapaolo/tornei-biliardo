@@ -168,16 +168,10 @@
     ============================================================ #}
 {% set nav_dashboard = current_user.is_authenticated %}
 {% set nav_venues    = feature_visible('admin.venue.venues_list') %}
-{% set nav_challenge = current_user.is_authenticated and current_user.can_access('do_challenge') and feature_visible('challenge.today') %}
-{% set nav_matches   = current_user.is_authenticated and not current_user.is_admin and current_user.can_access('create_match_direct') and feature_visible('individual_match.dashboard') %}
-{# Esami (ADR-042): due gate ortogonali, entrambi necessari — la progressione
-   (`take_exam`) e la visibilità in produzione (ADR-028). #}
-{# Un esaminatore entra anche senza aver sbloccato `take_exam`: non può
-   sostenere esami, ma deve raggiungere i propri. Senza questo `or`, chi ha il
-   ruolo ma non i drill non vede nessuna porta. #}
-{% set nav_exam      = current_user.is_authenticated and (current_user.can_access('take_exam') or current_user.is_examiner) and feature_visible('exam.exam_catalog') %}
-{# Schede di allenamento (ADR-067): stesso gate degli esercizi — è l'altra
-   porta della stessa stanza, e chi non si allena non ne ha bisogno. Solo
+{% set nav_challenge = current_user.is_authenticated and feature_visible('challenge.today') %}
+{% set nav_matches   = current_user.is_authenticated and not current_user.is_admin and feature_visible('individual_match.dashboard') %}
+{% set nav_exam      = current_user.is_authenticated and feature_visible('exam.exam_catalog') %}
+{# Schede di allenamento (ADR-067): l'altra porta della stanza degli esercizi. Solo
    nella barra laterale: la nav flottante del telefono è già a sei voci, e da
    lì alle schede si arriva da «Oggi». #}
 {% set nav_sheet     = nav_challenge and feature_visible('sheet.index') %}
@@ -582,16 +576,10 @@
                         <strong>{{ _('User ID:') }}</strong>
                         <span class="debug-value">{{ debug_info.current_user_info.id or 'N/A' }}</span>
                     </div>
-                    {# I due gate dell'area esami, mostrati separati perché sono
-                       ortogonali: il ruolo (L1) e la progressione (L2). Se la
-                       sezione non compare, qui si vede quale dei due manca. #}
                     <div class="debug-item">
                         <strong>{{ _('Esami:') }}</strong>
                         <span class="badge {{ 'bg-success' if debug_info.current_user_info.is_examiner else 'bg-secondary' }}">
                             {{ _('esaminatore') }} {{ _('sì') if debug_info.current_user_info.is_examiner else _('no') }}
-                        </span>
-                        <span class="badge {{ 'bg-success' if debug_info.current_user_info.gamification_override else 'bg-secondary' }}">
-                            {{ _('override') }} {{ _('sì') if debug_info.current_user_info.gamification_override else _('no') }}
                         </span>
                         {% if current_user.is_authenticated and not debug_info.current_user_info.is_examiner %}
                         <form method="POST" action="{{ url_for('roles.debug_self_grant', role='examiner') }}"

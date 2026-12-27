@@ -148,22 +148,7 @@ class TestScenaDaUnClient:
 
 
 class TestLeRotteDelBuilder:
-    """La pagina e il salvataggio, con i due gate che le stanno davanti."""
-
-    @pytest.fixture(autouse=True)
-    def sblocca(self, app, director):
-        """`use_drill_builder` è un gate di progressione: qui lo si scavalca.
-
-        Si usa `gamification_override`, che è la via prevista per il debug e i
-        test (US-D1), invece di seminare metriche finte: quelle mimerebbero il
-        motore ABAC in un secondo posto destinato a divergere.
-        """
-        with app.app_context():
-            user = db.session.get(User, director.id)
-            assert user is not None
-            user.gamification_override = True
-            db.session.commit()
-        yield
+    """La pagina e il salvataggio."""
 
     def test_la_pagina_si_apre(self, client, director):
         with client.session_transaction() as sess:
@@ -174,8 +159,8 @@ class TestLeRotteDelBuilder:
         assert response.status_code == 200
         assert b"drill-builder" in response.data
 
-    def test_un_player_non_disegna(self, app, client):
-        """Disegnare un drill è autorialità: lo fa chi dirige, non chi gioca."""
+    def test_disegna_anche_un_giocatore(self, app, client):
+        """Un esercizio lo crea chiunque sia registrato (ADR-105)."""
         with app.app_context():
             player = User(
                 username="builder_player",
@@ -192,7 +177,26 @@ class TestLeRotteDelBuilder:
 
         response = client.get("/challenges/builder")
 
-        assert response.status_code in (302, 403)
+        assert response.status_code == 200
+
+    def test_il_disegno_di_un_altro_non_si_tocca(self, app, client, drill_disegnato):
+        with app.app_context():
+            player = User(
+                username="builder_altro",
+                email="builder_altro@example.com",
+                password_hash="x",
+                role=UserRole.PLAYER.value,
+            )
+            db.session.add(player)
+            db.session.commit()
+            sessione = player.get_id()
+
+        with client.session_transaction() as sess:
+            sess["_user_id"] = sessione
+
+        response = client.get(f"/challenges/{drill_disegnato.id}/builder")
+
+        assert b"drill-builder" not in response.data
 
     def test_modificare_un_drill_fotografato_non_si_puo(
         self, client, director, drill_fotografato

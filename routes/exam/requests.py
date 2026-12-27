@@ -18,7 +18,6 @@ from models.exam.request_service import ExamRequestService
 from models.exam.services import ExamService
 from models.status_enum import ExamRequestStatus
 from models.user.models import User
-from utils import feature_required
 from utils.local_time import parse_local_datetime
 from utils.route_helpers import handle_service_action
 
@@ -137,7 +136,6 @@ def request_detail(request_id: int):
 # ────────────────────────────────────────────────────────────────────────────────
 @exam_bp.route("/<int:exam_id>/request", methods=["GET"])
 @login_required
-@feature_required("take_exam")
 def request_form(exam_id: int):
     """A chi chiedere, e quando: gli esaminatori con le loro disponibilità."""
     exam = ExamService.get_exam(exam_id)
@@ -154,7 +152,6 @@ def request_form(exam_id: int):
 
 @exam_bp.route("/<int:exam_id>/request", methods=["POST"])
 @login_required
-@feature_required("take_exam")
 def create_request(exam_id: int):
     """Invia la richiesta. Nessun destinatario scelto = a tutti gli esaminatori."""
     actor = _actor()

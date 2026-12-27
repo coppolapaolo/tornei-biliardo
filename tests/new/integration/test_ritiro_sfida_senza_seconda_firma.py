@@ -48,7 +48,6 @@ def _player() -> User:
         username=f"rt_{uid}",
         email=f"rt_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=True,
     )
     user.set_password("pw123456")
     db.session.add(user)

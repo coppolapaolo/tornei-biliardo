@@ -85,7 +85,6 @@ def match_detail(match_id):
 
         from flask import render_template
         from models.tpa.services import (
-            FEATURE_CODE as TPA_FEATURE,
             TpaRefertoService,
         )
 
@@ -94,8 +93,7 @@ def match_detail(match_id):
         #
         # `tpa_alla_partenza` e' l'altra domanda: la spunta nel modulo di avvio,
         # che si offre a partita ancora da cominciare. Le condizioni sono le
-        # stesse meno lo stato — piu' lo sblocco, che il servizio non guarda
-        # perche' il gate della gamification sta sull'apertura.
+        # stesse meno lo stato.
         from .revisione import CONTESTA_TUTTE, RICONOSCI_TUTTE
 
         return render_template(
@@ -103,9 +101,8 @@ def match_detail(match_id):
             match=match,
             revisione_azioni={"riconosci": RICONOSCI_TUTTE, "contesta": CONTESTA_TUTTE},
             tpa_can_open=TpaRefertoService.can_open(match, current_user.id),
-            tpa_alla_partenza=(
-                TpaRefertoService.can_open_once_started(match, current_user.id)
-                and current_user.can_access(TPA_FEATURE)
+            tpa_alla_partenza=TpaRefertoService.can_open_once_started(
+                match, current_user.id
             ),
         )
 

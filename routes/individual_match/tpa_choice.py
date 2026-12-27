@@ -16,7 +16,7 @@ import logging
 from flask_login import current_user
 
 from models.exceptions import DomainError
-from models.tpa.services import FEATURE_CODE as TPA_FEATURE, TpaRefertoService
+from models.tpa.services import TpaRefertoService
 
 logger = logging.getLogger(__name__)
 
@@ -48,12 +48,8 @@ def open_tpa_referto(match, wanted: bool) -> bool:
     una disciplina che il referto non copre voleva comunque giocare. Si gioca,
     senza referto, e il perché sta scritto per esteso sulla pagina del referto
     (`blocking_reason`).
-
-    Lo sblocco lo si controlla qui e non nel servizio perché il gate della
-    gamification, per il referto, sta sull'*apertura*: è la stessa regola di
-    `@feature_required` su `tpa_open`.
     """
-    if not wanted or not current_user.can_access(TPA_FEATURE):
+    if not wanted:
         return False
     try:
         TpaRefertoService.open_referto(match.id, current_user.id)

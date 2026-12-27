@@ -205,7 +205,6 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/admin/director_requests/<int:req_id>/process` | POST | `admin.user.process_director_request` | `@admin_required` | action | Processa richiesta (fallback) |
 | `/admin/user/<int:user_id>/demote_director` | POST | `admin.user.demote_director` | `@admin_required` | action | Revoca ruolo director |
 | `/admin/user/<int:user_id>/promote_director` | POST | `admin.user.promote_director` | `@admin_required` | action | Promuove a director |
-| `/admin/user/<int:user_id>/toggle_gamification_override` | POST | `admin.user.toggle_gamification_override` | `@admin_required` | action | Attiva/disattiva gamification override |
 
 **Endpoint root:** `/admin/user`
 
@@ -242,13 +241,13 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 |-----------|--------|----------|-----------|------|-------------|
 | `/challenges/` | GET | `challenge.today` | `@login_required` | UI page | «Oggi»: porta d'ingresso degli esercizi (riprendi, preferiti, più provati) |
 | `/challenges/catalog` | GET | `challenge.challenge_catalog` | `@login_required` | UI page | Catalogo che si filtra per abilità, gesto, livello, voto |
-| `/challenges/create` | GET, POST | `challenge.create_challenge` | `@director_required` | UI page + action | Crea nuova challenge (directors) |
+| `/challenges/create` | GET, POST | `challenge.create_challenge` | `@login_required` | UI page + action | Crea nuova challenge |
 | `/challenges/<int:challenge_id>` | GET | `challenge.challenge_detail` | `@login_required` | UI page | Dettaglio challenge |
-| `/challenges/<int:challenge_id>/edit` | GET, POST | `challenge.edit_challenge` | `@director_required` | UI page + action | Modifica challenge |
-| `/challenges/<int:challenge_id>/duplicate` | GET, POST | `challenge.duplicate_challenge` | `@director_required` | UI page + action | Duplica un esercizio (modulo unico) |
-| `/challenges/<int:challenge_id>/delete` | POST | `challenge.delete_challenge` | `@director_required` | action | Soft delete challenge |
-| `/challenges/builder` | GET, POST | `challenge.diagram_builder` | `@director_required` + `@feature_required('use_drill_builder')` | UI page + action | Disegna un drill invece di fotografarlo: salva immagine **e** scena |
-| `/challenges/<int:challenge_id>/builder` | GET, POST | `challenge.edit_diagram` | `@director_required` + `@feature_required('use_drill_builder')` | UI page + action | Riapre il disegno di un drill costruito (solo se ha una scena) |
+| `/challenges/<int:challenge_id>/edit` | GET, POST | `challenge.edit_challenge` | `@login_required` | UI page + action | Modifica challenge |
+| `/challenges/<int:challenge_id>/duplicate` | GET, POST | `challenge.duplicate_challenge` | `@login_required` | UI page + action | Duplica un esercizio (modulo unico) |
+| `/challenges/<int:challenge_id>/delete` | POST | `challenge.delete_challenge` | `@login_required` | action | Soft delete challenge |
+| `/challenges/builder` | GET, POST | `challenge.diagram_builder` | `@login_required` | UI page + action | Disegna un drill invece di fotografarlo: salva immagine **e** scena |
+| `/challenges/<int:challenge_id>/builder` | GET, POST | `challenge.edit_diagram` | `@login_required` | UI page + action | Riapre il disegno di un drill costruito (solo se ha una scena) |
 | `/challenges/<int:challenge_id>/train` | GET, POST | `challenge.training_session` | `@login_required` | UI page + action | Allenamento: registra una prova dopo l'altra sulla stessa schermata |
 | `/challenges/<int:challenge_id>/attempt` | GET, POST | `challenge.start_attempt` | `@login_required` | UI page + action | Inizia tentativo challenge (percorso gara: drill al posto del bye) |
 | `/challenges/attempt/<int:attempt_id>` | GET | `challenge.attempt_detail` | `@login_required` | UI page | Dettaglio tentativo |
@@ -266,9 +265,10 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 nella matrice, quindi per deny-by-default l'intero catalogo dei drill era
 **admin-only** (voce di menu assente, 404 per URL diretto). Ora: allenamento
 (catalogo, dettaglio, `train`, tentativo, preferiti, X-replacement) a
-`{"player", "director"}`; autorialità e statistiche (`create`, `edit`,
-`delete`, `statistics`, tutte `@director_required`) a `{"director"}`. Il gate
-di progressione `can_access('do_challenge')` resta ortogonale e invariato.
+`{"player", "director"}`; dal 2026-12-27 anche l'autorialità (`create`, `edit`,
+`duplicate`, `delete`, `builder`), che è di chiunque sia registrato, ciascuno
+sui propri esercizi (ADR-105). Le statistiche (`@director_required`) restano a
+`{"director"}`.
 
 ---
 
@@ -338,16 +338,6 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | `/gamification/admin/config/streaks/milestone/<int:milestone_id>/edit` | POST | `gamification.admin_edit_streak_milestone` | `@admin_required` | action | Modifica milestone |
 | `/gamification/admin/config/streaks/milestone/<int:milestone_id>/delete` | POST | `gamification.admin_delete_streak_milestone` | `@admin_required` | action | Elimina milestone |
 
-**Features (ABAC):**
-
-| Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
-|-----------|--------|----------|-----------|------|-------------|
-| `/gamification/admin/features` | GET | `gamification.admin_features` | `@admin_required` | UI page | Gestione feature flags ABAC |
-| `/gamification/admin/features/<code>` | GET | `gamification.admin_feature_detail` | `@admin_required` | UI page | Dettaglio feature |
-| `/gamification/admin/features/<code>/update` | POST | `gamification.admin_update_feature` | `@admin_required` | action | Modifica feature ABAC rules |
-| `/gamification/admin/features/<code>/preview` | GET | `gamification.admin_feature_preview` | `@admin_required` | UI page | Preview chi ha accesso feature |
-| `/gamification/admin/features/create` | GET, POST | `gamification.admin_create_feature` | `@admin_required` | UI page + action | Crea feature flag |
-
 **Endpoint root:** `/gamification`
 
 ---
@@ -379,7 +369,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | `/match/matches/<int:match_id>/update-times` | POST | `individual_match.update_match_times` | `@login_required` | action | Modifica orari |
 | `/match/matches/<int:match_id>/forfeit` | POST | `individual_match.forfeit_match` | `@login_required` | action | Registra forfeit |
 | `/match/matches/<int:match_id>/tpa` | GET | `individual_match.tpa_referto` | `@player_or_director_required` | UI page | Referto TPA: si compila o si guarda (ADR-044) |
-| `/match/matches/<int:match_id>/tpa/open` | POST | `individual_match.tpa_open` | `@player_or_director_required` + `@feature_required('tpa_scoresheet')` | action | Prende il referto — **unica** route col gate gamification |
+| `/match/matches/<int:match_id>/tpa/open` | POST | `individual_match.tpa_open` | `@player_or_director_required` | action | Prende il referto |
 | `/match/matches/<int:match_id>/tpa/press` | POST | `individual_match.tpa_press` | `@player_or_director_required` | action (JSON) | Un tocco sul tastierino; scrive solo il compilatore |
 | `/match/matches/<int:match_id>/tpa/undo` | POST | `individual_match.tpa_undo` | `@player_or_director_required` | action (JSON) | Annulla l'ultimo tocco |
 | `/match/matches/<int:match_id>/tpa/state` | GET | `individual_match.tpa_state` | `@player_or_director_required` | API JSON | Stato del referto, per chi lo guarda in sola lettura |
@@ -575,8 +565,8 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 
 1. **Dashboard** - `url_for('dashboard.dashboard')` - Sempre visibile per utenti autenticati
 2. **Sale Biliardo** - `url_for('admin.venue.venues_list')` - Sempre visibile per utenti autenticati (directory pubblica)
-3. **Challenge** - `url_for('challenge.challenge_catalog')` - Visibile solo se `current_user.can_access('do_challenge')` (feature flag ABAC)
-4. **Match Individuali** - `url_for('individual_match.dashboard')` - Visibile solo se `current_user.can_access('create_match_direct')` (feature flag ABAC)
+3. **Challenge** - `url_for('challenge.challenge_catalog')` - Visibile a chi è entrato (ADR-105)
+4. **Match Individuali** - `url_for('individual_match.dashboard')` - Visibile a chi è entrato, tranne l'admin (ADR-105)
 
 **Admin-Only Section (if `current_user.is_admin`):**
 
@@ -821,7 +811,6 @@ PLAYER = "player"
 - Gestisce quests, achievements, XP
 - Configura level progression
 - Configura streak system
-- Gestisce feature flags ABAC
 - Assegna XP/freeze manualmente
 - Reset XP players
 
@@ -866,7 +855,6 @@ Plus custom decorators:
 - `can_manage_competition(user, gara_id)` - Admin o DirectorAssignment gara/campionato
 - `can_inscribe_to_competition(user, gara_id)` - Non admin, non gara che gestisce
 - `can_insert_match_results(user, match_id)` - Admin, director gara, o player nel match
-- `can_create_campionato(user)` - ABAC check (director/admin/legend level/veteran metrics)
 - Etc.
 
 ---
@@ -1055,28 +1043,6 @@ But routes sono sparce:
 
 ---
 
-#### 12. **Feature Flags (ABAC) vs. Role-Based Permissions Mixing**
-
-**Location:** `/models/user/permissions.py:275-281`
-
-```python
-@staticmethod
-def can_create_campionato(user) -> bool:
-    # Use ABAC system (Gamification V2)
-    # This evaluates: Role (Director/Admin) OR Level (Legend) OR Metrics (Veteran)
-    if hasattr(user, "can_access"):
-         return user.can_access("create_campionato")
-    # Fallback if method missing
-    return user.is_admin or user.is_director
-```
-
-**Indizio WIP:**
-- Dual system: fallback role-based + nuovo ABAC gamification system
-- Hasattr check suggests transizione non completa (legacy fallback)
-- Possibile inconsistenze se ABAC config non inizializzata
-
----
-
 ### Riassunto Indicatori WIP
 
 | Feature | Indizio | Gravità |
@@ -1092,7 +1058,6 @@ def can_create_campionato(user) -> bool:
 | Trio vs. Individual Match | Due sistemi match, routing inconsistente | Alta (user confusion risk) |
 | Playoff Invitation | Route exists, template possibile incomplete | Media (core UX incomplete) |
 | GDPR Export | Background job logic non visibile | Media (async logic hidden) |
-| ABAC vs. Role-Based Mix | Fallback legacy system + new ABAC | Alta (permission logic fragile) |
 
 ---
 

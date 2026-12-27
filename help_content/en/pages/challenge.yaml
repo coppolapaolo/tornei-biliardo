@@ -412,11 +412,11 @@ blocks:
 
   - type: heading
     id: crearle
-    title: "Creating new ones, fixing them, duplicating them (directors)"
+    title: "Creating new ones, fixing them, duplicating them"
 
   - type: text
     text: >-
-      A competition director can add drills to the catalogue. There is **one
+      Anyone with an account can add drills to the catalogue. There is **one
       form**: it creates a new drill, fixes one of yours («Edit drill», on its
       page) and makes a copy of one («Duplicate»).
 
@@ -570,8 +570,7 @@ blocks:
       At the bottom of the form, in the **«The layout»** section, next to «Use
       a photo» there is the button **«Draw the drill»**: it opens an
       empty table where you place the balls and draw the shots, and the picture
-      for the catalogue comes from the drawing. It is a competition director's
-      feature, and it unlocks after thirty drills completed.
+      for the catalogue comes from the drawing.
 
   - type: text
     text: >-
@@ -591,10 +590,6 @@ blocks:
 
   - type: faq
     items:
-      - q: "I cannot see the Challenges section."
-        a: "It is a feature that unlocks as you use the platform, like the Matches section. If it is not there yet, it will be."
-      - q: "I cannot see «Draw the drill» on the creation form."
-        a: "It is a competition director's command, and it unlocks after thirty drills completed. Until it shows up, a challenge is created by uploading the photo: that is the normal way, not a fallback."
       - q: "Can I repeat the same challenge?"
         a: "Yes, and that is exactly what the practice screen is for: you record one attempt after another without leaving. Inside a competition it is different: there the number of attempts is set by the director, and inside an exam it is set by whoever composed it — it can ask you for several attempts at the same drill, and the best one counts."
       - q: "What is the difference between a challenge and an exam?"

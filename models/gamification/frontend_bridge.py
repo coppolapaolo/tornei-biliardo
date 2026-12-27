@@ -198,20 +198,7 @@ class GamificationFrontendBridge:
     @_only_in_request
     def handle_level_up(event: LevelUpEvent) -> None:
         """Send level up event to frontend."""
-        # B21: include total XP and unlocks summary so the toast is
-        # self-contained. ADR-031: i LevelUnlock sono *feedback/ricompense* di
-        # livello, non i gate reali (quelli sono FeatureConfig/ABAC, con codici
-        # distinti). Evitiamo quindi "funzioni sbloccate", che sovra-prometteva
-        # accesso a capacità non necessariamente concesse dal livello.
-        unlock_count = len(event.unlocks) if event.unlocks else 0
-        if unlock_count > 0:
-            subtitle = _(
-                "Hai accumulato %(xp)d XP totali — %(n)d nuove ricompense di livello!",
-                xp=event.total_xp,
-                n=unlock_count,
-            )
-        else:
-            subtitle = _("Hai accumulato %(xp)d XP totali", xp=event.total_xp)
+        subtitle = _("Hai accumulato %(xp)d XP totali", xp=event.total_xp)
 
         GamificationFrontendBridge._flash_gamification_event(
             "levelup",
@@ -304,112 +291,7 @@ class GamificationFrontendBridge:
             event.user_id,
         )
 
-    # B10: per-feature narrative copy for nudge toasts. The DB stores the
-    # English code/name; we translate at toast-emission time so the user sees
-    # an actionable Italian message ("vai alla classifica" rather than
-    # "View Other Profiles").
-    _NUDGE_COPY: Dict[str, Dict[str, str]] = {
-        "view_other_profiles": {
-            "name": "Scopri gli altri giocatori",
-            "description": (
-                "Ora puoi sbirciare i profili degli altri. "
-                "Vai alla classifica per cominciare!"
-            ),
-        },
-        "view_global_stats": {
-            "name": "Statistiche globali",
-            "description": "Confronta le tue performance con quelle della community.",
-        },
-        "create_match_direct": {
-            "name": "Crea una partita diretta",
-            "description": "Sfida un avversario specifico — proponi luogo e data.",
-        },
-        "create_match_community": {
-            "name": "Proponi una partita aperta",
-            "description": (
-                "Lancia una proposta alla community e aspetta che "
-                "qualcuno si faccia avanti."
-            ),
-        },
-        "manage_availability": {
-            "name": "Imposta la tua disponibilità",
-            "description": (
-                "Fai sapere quando sei libero così altri " "possono proporti partite."
-            ),
-        },
-        "create_gara": {
-            "name": "Organizza una gara",
-            "description": "Sei pronto: puoi creare la tua prima gara standalone.",
-        },
-        "create_campionato": {
-            "name": "Organizza un campionato",
-            "description": "Crea una serie di gare e gestisci una stagione completa.",
-        },
-        "do_challenge": {
-            "name": "Prova gli esercizi",
-            "description": (
-                "Allenati con esercizi mirati: "
-                "ogni completamento conta per la classifica."
-            ),
-        },
-        "take_exam": {
-            "name": "Sostieni un esame",
-            "description": (
-                "Più esercizi in fila, in un colpo solo. "
-                "Da solo per allenarti, o davanti a un esaminatore per farlo valere."
-            ),
-        },
-        "request_examiner": {
-            "name": "Diventa esaminatore",
-            "description": (
-                "Hai macinato abbastanza esercizi: "
-                "puoi chiedere di comporre esami e certificarli tu."
-            ),
-        },
-        "request_instructor": {
-            "name": "Diventa istruttore",
-            "description": (
-                "Se insegni, puoi farti riconoscere: "
-                "i tuoi allievi potranno farti leggere le loro schede."
-            ),
-        },
-    }
-
-    @staticmethod
-    @_only_in_request
-    def handle_nudge_event(user_id: int, feature_config: Any) -> None:
-        """
-        Send nudge event to frontend.
-        feature_config is expected to be a FeatureConfig model instance.
-        """
-        # ADR-028 alignment: don't promote a feature whose primary endpoint
-        # is hidden by the production allowlist for the current user.
-        from models.gamification.feature_endpoint_map import feature_visible_to_user
-
-        if not feature_visible_to_user(feature_config.code, current_user):
-            return
-
-        # B10: prefer per-feature narrative copy over the raw DB strings
-        # (which are English code names), wrapped in _() for i18n.
-        copy = GamificationFrontendBridge._NUDGE_COPY.get(feature_config.code)
-        name = _(copy["name"]) if copy else feature_config.name
-        description = _(copy["description"]) if copy else feature_config.description
-
-        GamificationFrontendBridge._flash_gamification_event(
-            "nudge",
-            {
-                "code": feature_config.code,
-                "name": name,
-                "description": description,
-                "badge": feature_config.badge_slug,
-            },
-            user_id,
-        )
-
-    #: Copy dei ruoli concedibili (ADR-041). Dizionario separato da
-    #: ``_NUDGE_COPY`` di proposito: quello è indicizzato per **codice feature**,
-    #: e un ruolo concesso non è una feature sbloccata. Le chiavi sono i valori
-    #: di ``GrantableRole``.
+    #: Copy dei ruoli concedibili (ADR-041), per valore di ``GrantableRole``.
     _ROLE_GRANTED_COPY: Dict[str, Dict[str, str]] = {
         "examiner": {
             "name": "Sei un esaminatore",
@@ -432,15 +314,7 @@ class GamificationFrontendBridge:
     def handle_role_granted_event(user_id: int, role: Any) -> None:
         """Toast di sblocco quando a qualcuno viene concesso un ruolo.
 
-        Perché non riusare ``handle_feature_unlock_event``: la sua firma vuole
-        una ``FeatureConfig``, e un ruolo **non è** una feature sbloccata.
-        Costruirne una fittizia per far tornare i conti significherebbe
-        inventare un codice che non esiste in ``feature_config`` — e quel codice
-        finirebbe nel payload del toast, dove il frontend lo usa per
-        identificare la feature.
-
-        Il toast è dello stesso tipo (``unlock``, 🔓): per chi lo riceve è la
-        stessa cosa, una porta che si apre.
+        Il tipo è ``unlock`` (🔓): per chi lo riceve è una porta che si apre.
         """
         role_value = getattr(role, "value", role)
         copy = GamificationFrontendBridge._ROLE_GRANTED_COPY.get(role_value)
@@ -460,80 +334,14 @@ class GamificationFrontendBridge:
             user_id,
         )
 
-    @staticmethod
-    @_only_in_request
-    def handle_feature_unlock_event(user_id: int, feature_config: Any) -> None:
-        """
-        Send feature unlock event to frontend.
-        Typically triggered via manual flash or specific domain event.
-        """
-        # ADR-028 alignment: stay silent for features whose endpoint isn't
-        # in the allowlist — celebrating an unlock the user can't act on
-        # would be misleading.
-        from models.gamification.feature_endpoint_map import feature_visible_to_user
 
-        if not feature_visible_to_user(feature_config.code, current_user):
-            return
+def _i18n_role_granted_anchor() -> None:
+    """Ancora di estrazione i18n per ``_ROLE_GRANTED_COPY`` — **mai chiamata**.
 
-        # B10: same narrative copy as the nudge — see _NUDGE_COPY above.
-        copy = GamificationFrontendBridge._NUDGE_COPY.get(feature_config.code)
-        name = _(copy["name"]) if copy else feature_config.name
-        description = _(copy["description"]) if copy else feature_config.description
-
-        GamificationFrontendBridge._flash_gamification_event(
-            "unlock",
-            {
-                "code": feature_config.code,
-                "name": name,
-                "description": description,
-                "icon": "🔓",
-            },
-            user_id,
-        )
-
-
-def _i18n_nudge_anchor() -> None:
-    """Ancora di estrazione i18n per ``_NUDGE_COPY`` — **mai chiamata**.
-
-    Le copy dei nudge vengono tradotte a emission-time con ``_(copy["name"])`` /
-    ``_(copy["description"])``: passando una *variabile* a ``_()``, pybabel non
-    riesce a estrarle staticamente, quindi senza questa ancora resterebbero in
-    italiano anche in EN. Qui ripetiamo i literal (identici ai valori
-    concatenati in ``_NUDGE_COPY``) dentro ``_()`` solo perché l'estrazione
-    statica li includa nel catalogo. Non viene mai eseguita.
+    Il testo si traduce quando parte il toast, con ``_(copy["name"])``: da una
+    variabile pybabel non estrae niente, e senza questa ancora resterebbe in
+    italiano anche in inglese.
     """
-    _("Scopri gli altri giocatori")
-    _("Ora puoi sbirciare i profili degli altri. Vai alla classifica per cominciare!")
-    _("Statistiche globali")
-    _("Confronta le tue performance con quelle della community.")
-    _("Crea una partita diretta")
-    _("Sfida un avversario specifico — proponi luogo e data.")
-    _("Proponi una partita aperta")
-    _("Lancia una proposta alla community e aspetta che qualcuno si faccia avanti.")
-    _("Imposta la tua disponibilità")
-    _("Fai sapere quando sei libero così altri possono proporti partite.")
-    _("Organizza una gara")
-    _("Sei pronto: puoi creare la tua prima gara standalone.")
-    _("Organizza un campionato")
-    _("Crea una serie di gare e gestisci una stagione completa.")
-    _("Prova gli esercizi")
-    _("Allenati con esercizi mirati: ogni completamento conta per la classifica.")
-    _("Sostieni un esame")
-    _(
-        "Più esercizi in fila, in un colpo solo. "
-        "Da solo per allenarti, o davanti a un esaminatore per farlo valere."
-    )
-    _("Diventa esaminatore")
-    _(
-        "Hai macinato abbastanza esercizi: "
-        "puoi chiedere di comporre esami e certificarli tu."
-    )
-    _("Diventa istruttore")
-    _(
-        "Se insegni, puoi farti riconoscere: "
-        "i tuoi allievi potranno farti leggere le loro schede."
-    )
-    # _ROLE_GRANTED_COPY (ADR-041): stessa ragione, stessa ancora.
     _("Sei un esaminatore")
     _(
         "Ora puoi comporre esami e certificarli di persona. "

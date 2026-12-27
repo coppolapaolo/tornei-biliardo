@@ -19,7 +19,7 @@ Vedi ``docs/adr/ADR-044-tpa-scoresheet.md``.
 """
 
 from models.tpa.models import TpaComando, TpaReferto  # noqa: F401
-from models.tpa.services import FEATURE_CODE, TpaRefertoService  # noqa: F401
+from models.tpa.services import TpaRefertoService  # noqa: F401
 from models.tpa.engine import (  # noqa: F401
     ERROR_KINDS,
     TpaAnnotation,
@@ -32,7 +32,6 @@ from models.tpa.engine import (  # noqa: F401
 )
 
 __all__ = [
-    "FEATURE_CODE",
     "TpaComando",
     "TpaReferto",
     "TpaRefertoService",

@@ -99,7 +99,7 @@ def test_il_ruolo_istruttore_si_chiede_come_quello_di_esaminatore(app):
     """Stesso meccanismo dell'esaminatore: richiesta, approvazione, grant."""
     with app.app_context():
         policy = RoleGrantService.get_policy(ISTRUTTORE)
-        assert policy.request_feature_code == "request_instructor"
+        assert policy.si_puo_chiedere is True
         assert ISTRUTTORE in GRANT_POLICY
 
 

@@ -36,44 +36,11 @@ class TestPermissionChecker:
         assert puo_gestire_gara(admin, 1) is True
         assert puo_gestire_gara(admin, 999) is True
 
-        assert PermissionChecker.can_create_campionato(admin) is True
-
-    def test_director_permissions(self, db_session):
-        """Test director permissions."""
-        unique_id = str(uuid.uuid4())[:8]
-        director = User(
-            username=f"director_{unique_id}",
-            email=f"director_{unique_id}@test.com",
-            role=UserRole.DIRECTOR.value,
-        )
-        director.set_password("testpass123")
-        db_session.add(director)
-        db_session.commit()
-
-        # Director should be able to create campionato
-        assert PermissionChecker.can_create_campionato(director) is True
-
-    def test_player_permissions(self, db_session):
-        """Test player permissions."""
-        unique_id = str(uuid.uuid4())[:8]
-        player = User(
-            username=f"player_{unique_id}",
-            email=f"player_{unique_id}@test.com",
-            role=UserRole.PLAYER.value,
-        )
-        player.set_password("testpass123")
-        db_session.add(player)
-        db_session.commit()
-
-        # Player should not have management permissions
-        assert PermissionChecker.can_create_campionato(player) is False
-
     def test_unauthenticated_user_permissions(self, db_session):
         """Test permissions for unauthenticated user."""
         # Test with None user
         assert PermissionChecker.can_manage_campionato(None, 1) is False
         assert puo_gestire_gara(None, 1) is False
-        assert PermissionChecker.can_create_campionato(None) is False
 
     def test_campionato_management_permissions(self, db_session):
         """Test campionato management permissions."""

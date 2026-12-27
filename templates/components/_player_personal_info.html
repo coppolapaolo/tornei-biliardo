@@ -56,8 +56,7 @@
             data-bs-target="#changePasswordModal">
             <i class="fas fa-key"></i> {{ _("Cambia password") }}
         </button>
-        {% if current_user.role == 'player' and not current_user.director_request and
-        current_user.can_access('request_director') %}
+        {% if current_user.role == 'player' and not current_user.director_request %}
         <form action="{{ url_for('player.request_director') }}" method="POST" style="display: inline;">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-sm btn-outline-success">

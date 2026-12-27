@@ -40,12 +40,6 @@ blocks:
 
   - type: steps
     items:
-      - title: "Allenati un po'"
-        text: >-
-          La richiesta si apre dopo **cinque esercizi completati**. Non è un
-          esame: è il minimo per sapere di cosa si parla. Finché non ci sei, al
-          posto del collegamento la riga dice *«Si apre continuando ad
-          allenarti»*.
       - title: "Tocca «Chiedi di diventare istruttore»"
         text: >-
           Si apre il modulo: puoi scegliere a chi inoltrare la richiesta fra
@@ -119,12 +113,6 @@ blocks:
         a: >-
           No, sono due cose indipendenti. Un istruttore può essere un giocatore
           qualunque, e un direttore può non insegnare a nessuno.
-      - q: "Perché la soglia è di cinque esercizi e non venti come per l'esaminatore?"
-        a: >-
-          Perché sono due mestieri diversi. L'esaminatore certifica dentro
-          l'app, e la soglia misura quanto la conosce; l'istruttore insegna in
-          sala, e quello che sa non si misura qui. I cinque esercizi servono
-          solo a sapere di cosa si sta parlando.
       - q: "Se divento istruttore, i miei allievi vedono chi mi ha nominato?"
         a: >-
           No. La catena delle nomine la leggono chi amministra e gli altri

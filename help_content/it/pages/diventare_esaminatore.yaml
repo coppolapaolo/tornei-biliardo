@@ -22,9 +22,10 @@ blocks:
 
   - type: text
     text: >-
-      Il ruolo si sblocca **macinando esercizi**: quando ne hai completati venti,
-      fra le pagine degli esercizi compare **«Diventa Esaminatore»**. Non si chiede
-      dal profilo, e prima della soglia non compare da nessuna parte.
+      Il ruolo si chiede quando vuoi: nel catalogo degli esercizi c'è
+      **«Diventa Esaminatore»**, e la stessa richiesta parte dal profilo, alla
+      voce **Ruoli**. Non ci sono soglie da raggiungere prima: decide chi
+      riceve la richiesta, e vede quanto ti sei allenato.
 
   - type: shot
     shot: ruolo-richiesta
@@ -200,8 +201,6 @@ blocks:
         a: "Solo se ne sei co-esaminatore, oppure se amministri la piattaforma. Altrimenti no."
       - q: "Posso sostenere un esame che somministro io?"
         a: "No. La richiesta non nasce nemmeno: chi somministra non si certifica da solo."
-      - q: "Devo aver sbloccato gli esami per fare l'esaminatore?"
-        a: "Sono due cose separate. Puoi somministrare esami senza aver sbloccato la possibilità di sostenerne: vedi i tuoi esami e li certifichi, ma il pulsante per sostenerli resta chiuso finché non completi i tuoi esercizi."
       - q: "Se mi tolgono il ruolo, cosa succede agli esami che ho certificato?"
         a: "Restano validi. La revoca chiude la concessione, non cancella il lavoro fatto: gli esami che hai composto e le certificazioni che hai rilasciato non si toccano."
       - q: "Che voto posso dare?"

@@ -53,10 +53,6 @@
         {{ _("Chiedi di diventare %(ruolo)s", ruolo=riga.nome|lower) }}
       </a>
     </div>
-    {% elif riga.in_arrivo %}
-    <div class="c7-rows__row c7-rows__row--sub">
-      <div class="c7-rows__sub">{{ _("Si apre continuando ad allenarti.") }}</div>
-    </div>
     {% endif %}
     {% endfor %}
   </section>

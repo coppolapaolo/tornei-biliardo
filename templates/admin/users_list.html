@@ -240,9 +240,6 @@
                             {% if is_beta and not user.is_admin %}
                             <span class="badge bg-info text-dark"><i class="fas fa-flask"></i> {{ _("Beta") }}</span>
                             {% endif %}
-                            {% if user.gamification_override %}
-                            <span class="badge bg-warning text-dark" title="{{ _('Bypass completo delle regole gamification') }}"><i class="fas fa-unlock"></i> {{ _("Override") }}</span>
-                            {% endif %}
                             </span>
                         </td>
                         <td data-label="{{ _("Verificato") }}" class="c7-col-largo" data-sort-value="{{ '1' if user.is_verified else '0' }}">

@@ -15,11 +15,8 @@ Il test tiene due cose distinte:
    per questo blueprint. Vale nei due sensi — un endpoint nuovo senza entry
    fallisce, e una entry per un endpoint che non esiste più pure.
 2. **La ripartizione**: le superfici dell'allenamento le percorre chi si
-   allena, quelle di autorialità solo chi dirige (``@director_required``).
-
-Nota su cosa **non** verifica: questo è il layer L0 (maturità). Il gate di
-progressione ``can_access('do_challenge')`` è ortogonale e resta dov'è —
-accendere l'endpoint non lo aggira, e va bene così.
+   allena, quelle di autorialità chiunque sia registrato (ADR-105), le
+   statistiche solo chi dirige (``@director_required``).
 """
 
 from __future__ import annotations
@@ -65,21 +62,19 @@ TRAINING_ENDPOINTS = (
     "challenge.complete_x_replacement",
 )
 
-#: Autorialità e statistiche: portano ``@director_required``, quindi a un
-#: player la matrice non deve prometterle.
+#: Autorialità: un esercizio lo crea chiunque sia registrato, e lo corregge chi
+#: l'ha creato.
 AUTHORING_ENDPOINTS = (
     "challenge.create_challenge",
     "challenge.edit_challenge",
     "challenge.duplicate_challenge",
     "challenge.delete_challenge",
-    "challenge.challenge_statistics",
-    # Il builder: disegnare un drill è autorialità come crearlo da una foto —
-    # lo eseguiranno tutti gli altri. Sopra `@director_required` c'è anche il
-    # gate di progressione `use_drill_builder`, che è un'altra cosa e questo
-    # test non lo tocca (vedi la nota sul layer L0 in testa al file).
     "challenge.diagram_builder",
     "challenge.edit_diagram",
 )
+
+#: Porta ``@director_required``: la matrice non deve prometterla a un player.
+DIRECTOR_ENDPOINTS = ("challenge.challenge_statistics",)
 
 
 class _FakeUser:
@@ -115,7 +110,9 @@ def test_every_challenge_endpoint_is_classified(app):
         for rule in app.url_map.iter_rules()
         if rule.endpoint.startswith("challenge.")
     }
-    declared = set(TRAINING_ENDPOINTS) | set(AUTHORING_ENDPOINTS)
+    declared = (
+        set(TRAINING_ENDPOINTS) | set(AUTHORING_ENDPOINTS) | set(DIRECTOR_ENDPOINTS)
+    )
 
     assert real == declared, (
         "il blueprint challenge e le liste di questo test divergono: "
@@ -139,18 +136,25 @@ def test_a_director_trains_too(production, endpoint):
 
 
 @pytest.mark.parametrize("endpoint", AUTHORING_ENDPOINTS)
-def test_a_player_does_not_author_drills(production, endpoint):
+def test_a_player_authors_drills(production, endpoint):
+    assert is_endpoint_visible(endpoint, _FakeUser())
+
+
+@pytest.mark.parametrize("endpoint", DIRECTOR_ENDPOINTS)
+def test_a_player_does_not_reach_the_statistics(production, endpoint):
     """La matrice non deve promettere ciò che ``@director_required`` nega:
     altrimenti il pulsante compare e la POST risponde 403."""
     assert not is_endpoint_visible(endpoint, _FakeUser())
 
 
-@pytest.mark.parametrize("endpoint", AUTHORING_ENDPOINTS)
+@pytest.mark.parametrize("endpoint", AUTHORING_ENDPOINTS + DIRECTOR_ENDPOINTS)
 def test_a_director_authors_drills(production, endpoint):
     assert is_endpoint_visible(endpoint, _FakeUser(is_director=True))
 
 
-@pytest.mark.parametrize("endpoint", TRAINING_ENDPOINTS + AUTHORING_ENDPOINTS)
+@pytest.mark.parametrize(
+    "endpoint", TRAINING_ENDPOINTS + AUTHORING_ENDPOINTS + DIRECTOR_ENDPOINTS
+)
 def test_an_anonymous_visitor_sees_nothing(production, endpoint):
     """I drill stanno dietro il login: nessuna voce è pubblica."""
     assert not is_endpoint_visible(endpoint, _FakeUser(is_authenticated=False))
@@ -197,14 +201,9 @@ class TestTheRealRequest:
         client = self._login(app)
         assert self._get(app, client, "/challenges/").status_code == 200
 
-    def test_a_player_is_not_offered_the_authoring_page(self, app, db_session):
-        """Non è un 404 secco: il blueprint ha un errorhandler(404) che
-        rimbalza al catalogo con un flash. Quello che conta è che la pagina
-        di creazione non venga **servita**."""
+    def test_a_player_opens_the_authoring_page(self, app, db_session):
         client = self._login(app)
-        response = self._get(app, client, "/challenges/create")
-        assert response.status_code != 200
-        assert response.headers.get("Location", "").endswith("/challenges/")
+        assert self._get(app, client, "/challenges/create").status_code == 200
 
     def test_a_director_opens_the_authoring_page(self, app, db_session):
         client = self._login(app, role=UserRole.DIRECTOR.value)

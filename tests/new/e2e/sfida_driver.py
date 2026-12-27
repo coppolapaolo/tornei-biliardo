@@ -57,19 +57,13 @@ class SfidaDriver:
 
     # ── Allestimento ────────────────────────────────────────────────
 
-    def crea_giocatore(self, sbloccato: bool = True) -> Giocatore:
-        """Un giocatore che ha già sbloccato le sfide individuali.
-
-        `gamification_override` e non un livello finto: il gate
-        (`can_access("create_match_direct")`) è quello vero, e qui non è la
-        cosa in prova. Ha i suoi test.
-        """
+    def crea_giocatore(self) -> Giocatore:
+        """Un giocatore appena registrato."""
         sigla = uuid.uuid4().hex[:8]
         user = User(
             username=f"sfidante_{sigla}",
             email=f"sfidante_{sigla}@example.test",
             role=UserRole.PLAYER.value,
-            gamification_override=sbloccato,
         )
         user.set_password(PASSWORD)
         db.session.add(user)
@@ -343,12 +337,7 @@ class SfidaDriver:
     # ── Il referto TPA (ADR-044) ────────────────────────────────────
 
     def pagina_referto(self, match_id: int) -> Any:
-        """La pagina del referto. Restituisce la **risposta**, non l'HTML.
-
-        Qui il codice di stato è parte di quello che si osserva: chi non ha
-        sbloccato la funzione e non ha un referto da guardare prende 403, e
-        quel 403 è un fatto della journey quanto il testo della pagina.
-        """
+        """La pagina del referto. Restituisce la **risposta**, non l'HTML."""
         return self.client.get(f"/match/matches/{match_id}/tpa")
 
     def html_referto(self, match_id: int) -> str:

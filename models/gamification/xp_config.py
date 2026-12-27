@@ -103,8 +103,8 @@ def get_level_from_total_xp(total_xp: int) -> int:
 # Feature Unlocks (level-up FEEDBACK)
 # ========================================
 #
-# Gli "sblocchi per livello" sono **feedback/celebrazione** (ADR-031: i livelli
-# sono feedback, non barriera; il gating reale è FeatureConfig/ABAC). La fonte
+# Gli "sblocchi per livello" non aprono niente: ogni funzione è di tutti
+# (ADR-105). Restano per la console, fino alla rimozione dei livelli. La fonte
 # unica è `LevelUnlock` (DB) via `GamificationConfigService`, con seed in
 # `config_models.DEFAULT_LEVEL_UNLOCKS`. Il vecchio dict hardcoded `LEVEL_UNLOCKS`
 # e le funzioni `get_next_unlock`/`is_feature_unlocked` qui erano duplicati morti

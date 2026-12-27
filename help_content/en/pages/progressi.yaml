@@ -12,9 +12,9 @@ blocks:
   - type: text
     text: >-
       Alongside sporting results the app keeps a second count, unrelated to the
-      standings: how much you **use** the platform. It serves two purposes —
-      giving regular players something extra, and unlocking a few features for
-      people who have found their feet.
+      standings: how much you **use** the platform. It gives
+      regular players something extra, and it neither opens nor closes any
+      feature: those are everyone's from day one.
 
   - type: shot
     shot: progressi
@@ -109,17 +109,6 @@ blocks:
       than everyone else. The two are deliberately separate: anyone wanting to
       measure themselves at the table looks at the competition standings and at
       the rating in their profile.
-
-  - type: heading
-    id: sblocchi
-    title: "Features that unlock"
-
-  - type: text
-    text: >-
-      Some parts of the app only appear after a bit of activity: friendly
-      matches and challenges, for instance. It is not a punishment for being
-      new — it is so that someone opening the app for the first time is not
-      faced with a menu of fifteen items they do not need.
 
   - type: faq
     items:

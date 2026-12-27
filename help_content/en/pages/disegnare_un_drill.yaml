@@ -1,7 +1,7 @@
 title: "Drawing a drill"
 section: giocare
 kind: tutorial
-audience: [direttore]
+audience: [giocatore, direttore]
 minutes: 6
 summary: "If you have no photo of the table, the drill can be drawn: balls, shots, lines and labels on an empty table. The catalogue picture comes from the drawing."
 screens: [challenge.diagram_builder, challenge.edit_diagram]
@@ -23,15 +23,6 @@ blocks:
       Anyone who has a photo goes on uploading it: the real table stays the
       clearest thing for whoever has to reproduce the layout. Drawing is for
       those without a photo.
-
-  - type: note
-    tone: info
-    title: "It unlocks as you use it"
-    text: >-
-      «Draw the drill» appears to competition directors who have already
-      **completed thirty drills**, like the other features that unlock through
-      playing. The reason: a badly drawn drill is then played by everyone else,
-      and to draw a good one it helps to have tried plenty.
 
   - type: heading
     id: aprire
@@ -501,8 +492,6 @@ blocks:
 
   - type: faq
     items:
-      - q: "I cannot see «Draw the drill» on the creation form."
-        a: "It is a competition director's command, and it unlocks after thirty drills completed. Until it shows up, a challenge is created by uploading the photo: that is the normal way, not a fallback."
       - q: "Can I draw the drill from my phone?"
         a: "Yes, everything works: the table stays at the top and the tools are the strip below it, which scrolls sideways. But the table is small and pointing is less precise: if a computer is within reach, use it."
       - q: "What is the difference between the ring target and the box one?"

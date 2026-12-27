@@ -27,7 +27,7 @@ from models.user.permission_service import UserPermissionService
 from models.player.runout_stats import runout_summary
 from models.player.visibility_service import PlayerVisibilityService
 from models.certificazione import Vista
-from utils import feature_required, player_only
+from utils import player_only
 from utils.route_helpers import handle_service_action
 
 from . import player_bp
@@ -88,7 +88,7 @@ def _numeri_per_vista(user: User, voci: list) -> list:
 
     viste = []
     for vista in Vista:
-        tpa = TpaStatsService.profile_summary(user.id, user=user, vista=vista)
+        tpa = TpaStatsService.profile_summary(user.id, vista=vista)
         viste.append(
             {
                 "valore": vista.value,
@@ -233,9 +233,7 @@ def profile():
 
     privacy = PrivacyService.get_privacy_settings(current_user.id)
 
-    # ELO, vittorie, sconfitte, pareggi, TPA e runout nelle tre viste. Il TPA
-    # compare a chi ha sbloccato il referto oppure a chi ha già giocato una
-    # partita in cui qualcun altro lo teneva (`None` = qui non ci va); il
+    # ELO, vittorie, sconfitte, pareggi, TPA e runout nelle tre viste. Il
     # runout unisce il trattino sul tabellone e il tally del referto TPA, che
     # non convivono mai sulla stessa partita (ADR-056).
     viste = _numeri_per_vista(current_user, voci)
@@ -574,7 +572,6 @@ def change_password():
 @player_bp.route("/request_director", methods=["POST"])
 @login_required
 @player_only
-@feature_required("request_director")
 def request_director():
     """Richiede la promozione a direttore di gara"""
     return handle_service_action(

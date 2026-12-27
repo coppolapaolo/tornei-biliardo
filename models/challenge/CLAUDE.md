@@ -115,10 +115,9 @@ Le chiavi sconosciute della scena **si conservano**: il builder è un file che
 cambia, e scartare ciò che oggi non riconosciamo farebbe perdere pezzi a un
 drill riaperto domani, in silenzio.
 
-**Due gate, non uno.** `@director_required` dice *chi* (è autorialità: il drill
-lo eseguiranno tutti gli altri) e `@feature_required("use_drill_builder")` dice
-*da quando* — soglia più severa di `create_challenge`, e su sola metrica come
-vuole ADR-031.
+**Chi può.** Disegnare e creare è di chiunque sia registrato (ADR-105);
+cambiare, duplicare e togliere solo di chi l'ha creato e dell'admin:
+`Challenge.modificabile_da(user)`.
 
 ⚠️ Il CSS e il JS vengono dal tool autonomo e stanno in
 `static/css/drill-builder.css` e `static/js/drill-builder.js`. Il foglio è

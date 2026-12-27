@@ -55,7 +55,6 @@ from .permissions import (  # noqa: F401  (re-export di compatibilita', vedi sop
     rack_manager_required,
     trio_manager_required,
     # Gamification progression (layer L2)
-    feature_required,
     # Player access
     player_only,
     player_required,

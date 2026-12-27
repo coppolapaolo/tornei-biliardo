@@ -48,9 +48,6 @@ class RigaRuolo:
     #: Valorizzato solo sui ruoli che l'utente **ha**: è la chiave con cui la
     #: pagina offre la catena delle nomine, che vedono i titolari.
     ruolo_posseduto: Optional[GrantableRole] = None
-    #: True quando manca solo la progressione: la pagina lo dice invece di
-    #: tacere, altrimenti la riga sembrerebbe un vicolo cieco.
-    in_arrivo: bool = False
 
 
 def _riga_primaria(user: User) -> RigaRuolo:
@@ -124,18 +121,15 @@ def _riga_concedibile(user: User, ruolo: GrantableRole) -> Optional[RigaRuolo]:
             dal=richiesta.requested_at,
         )
 
-    codice = RoleGrantService.get_policy(ruolo).request_feature_code
-    if codice is None:
+    if not RoleGrantService.get_policy(ruolo).si_puo_chiedere:
         # Non si chiede e non ce l'hai: la riga non esiste.
         return None
-    if user.can_access(codice):
-        return RigaRuolo(
-            **comune,
-            stato=_("puoi chiederlo"),
-            tono="muted",
-            ruolo_da_chiedere=ruolo,
-        )
-    return RigaRuolo(**comune, stato=_("più avanti"), tono="muted", in_arrivo=True)
+    return RigaRuolo(
+        **comune,
+        stato=_("puoi chiederlo"),
+        tono="muted",
+        ruolo_da_chiedere=ruolo,
+    )
 
 
 def build_roles_view(user: User) -> List[RigaRuolo]:

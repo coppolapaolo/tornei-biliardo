@@ -137,57 +137,6 @@ class TestLevelServiceLevelUp:
         assert user_level.total_xp == xp_for_level_2 + 17
 
 
-class TestLevelServiceUnlocks:
-    """Test feature unlock eligibility."""
-
-    def test_check_unlock_eligibility_returns_false_below_threshold(
-        self, db_session, isolated_players
-    ):
-        """Should return False when below unlock level."""
-        from models.gamification.unlock_engine import UnlockEngine
-
-        player = isolated_players[0]
-
-        # Award some XP (stays at level 1)
-        LevelService.award_xp(
-            user_id=player.id,
-            xp_amount=50,
-            transaction_type=XPTransactionType.MATCH_WIN,
-        )
-
-        # Check unlock for tournament_creation (level 10 required)
-        is_eligible = UnlockEngine.check_eligibility(
-            user_id=player.id, feature_code="tournament_creation"
-        )
-
-        assert is_eligible is False
-
-    def test_check_unlock_eligibility_returns_true_at_threshold(
-        self, db_session, isolated_players
-    ):
-        """Should return True when at or above unlock level."""
-        from models.gamification.unlock_engine import UnlockEngine
-
-        player = isolated_players[0]
-
-        # Award enough XP to reach level 10+
-        # Level 10 requires ~3162 total XP (100 * 10^1.5)
-        xp_for_level_10 = get_xp_for_level(10)
-
-        LevelService.award_xp(
-            user_id=player.id,
-            xp_amount=xp_for_level_10 + 100,  # Extra buffer
-            transaction_type=XPTransactionType.ADMIN_ADJUSTMENT,
-        )
-
-        # Check unlock for tournament_creation (level 10)
-        is_eligible = UnlockEngine.check_eligibility(
-            user_id=player.id, feature_code="tournament_creation"
-        )
-
-        assert is_eligible is True
-
-
 class TestLevelServiceUIHelpers:
     """Test UI helper methods."""
 

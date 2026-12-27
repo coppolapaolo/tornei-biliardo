@@ -5,6 +5,9 @@
 **Decisore**: Paolo Coppola
 **ADR collegato**: [ADR-031](../adr/ADR-031-gamification-gating-model.md)
 
+> **Superato il 2026-12-27 per la parte sul gating** ([ADR-105](../adr/ADR-105-funzioni-aperte-a-tutti.md)):
+> non si sblocca più niente. Il resto è storia.
+
 Documento di design della revisione del sistema di gamification. Sostituisce
 l'impostazione descritta in `GAMIFICATION_V2.md` dove in conflitto. Nessuna
 modifica di codice è ancora stata fatta: questo è il "capire bene" condiviso da

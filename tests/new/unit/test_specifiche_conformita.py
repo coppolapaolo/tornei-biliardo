@@ -4111,14 +4111,25 @@ class TestGiocatoriNonRegistrati:
         delle sfide individuali e non si sfida con l'avvio rapido», e questo
         test lo difendeva: è cambiata la regola, non il codice sotto la regola.
         """
+        from datetime import timedelta
+
+        from models.base import utc_now
+        from models.exceptions import ValidationError
+        from models.individual_match.proposal_service import ProposalService
         from models.individual_match.quick_match_service import QuickMatchService
         from models.user.services import UserService
 
+        direttore = self._direttore(db_session)
         giocatore = UserService.create_placeholder(
-            "Sara", f"Gialli{uuid.uuid4().hex[:4]}", self._direttore(db_session)
+            "Sara", f"Gialli{uuid.uuid4().hex[:4]}", direttore
         )
-        giocatore.gamification_override = True
-        assert giocatore.can_access("create_match_direct") is False
+        with pytest.raises(ValidationError):
+            ProposalService.create_direct_proposal(
+                proposer_id=direttore.id,
+                invited_user_ids=[giocatore.id],
+                location="Sala",
+                scheduled_at=utc_now() + timedelta(days=1),
+            )
         assert QuickMatchService.can_be_opponent(giocatore) is True
 
 
@@ -4134,7 +4145,6 @@ class TestAvversarioNonRegistrato:
             username=f"avv_{s}",
             email=f"avv_{s}@test.com",
             role=role,
-            gamification_override=True,
         )
         u.set_password("test1234")
         db_session.add(u)

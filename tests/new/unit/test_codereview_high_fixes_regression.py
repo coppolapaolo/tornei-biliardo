@@ -33,60 +33,6 @@ def _make_user(suffix: str, name: str) -> User:
     return u
 
 
-def _make_feature(code: str):
-    """FeatureConfig minimo (feature_code è FK a feature_config.code)."""
-    from models.gamification.feature_models import FeatureConfig
-
-    return FeatureConfig(code=code, name=code, rules="[]", is_active=True)
-
-
-# ---------------------------------------------------------------------------
-# Bug 1 — nudge_service: usage_count None al primo uso
-# ---------------------------------------------------------------------------
-class TestNudgeUsageCountFirstUse:
-    def test_mark_feature_used_first_time_does_not_raise(self, db_session):
-        """Primo uso assoluto di una feature: usage_count parte da 0, non None."""
-        from models.gamification.nudge_service import NudgeService
-        from models.gamification.feature_models import UserFeatureUsage
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _make_user(suffix, "nudge")
-        db_session.add(user)
-        feature_code = f"feat_{suffix}"
-        db_session.add(_make_feature(feature_code))
-        db_session.flush()
-
-        # Non deve sollevare TypeError: NoneType + int
-        NudgeService.mark_feature_used(user.id, feature_code)
-        db_session.flush()
-
-        usage = UserFeatureUsage.query.filter_by(
-            user_id=user.id, feature_code=feature_code
-        ).first()
-        assert usage is not None
-        assert usage.usage_count == 1
-
-    def test_mark_feature_used_increments_on_second_use(self, db_session):
-        from models.gamification.nudge_service import NudgeService
-        from models.gamification.feature_models import UserFeatureUsage
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _make_user(suffix, "nudge2")
-        db_session.add(user)
-        feature_code = f"feat_{suffix}"
-        db_session.add(_make_feature(feature_code))
-        db_session.flush()
-
-        NudgeService.mark_feature_used(user.id, feature_code)
-        NudgeService.mark_feature_used(user.id, feature_code)
-        db_session.flush()
-
-        usage = UserFeatureUsage.query.filter_by(
-            user_id=user.id, feature_code=feature_code
-        ).first()
-        assert usage.usage_count == 2
-
-
 # ---------------------------------------------------------------------------
 # Bug 2 — leaderboard_service: STREAK_LONGEST senza score → IntegrityError
 # ---------------------------------------------------------------------------

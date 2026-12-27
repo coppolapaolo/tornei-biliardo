@@ -15,7 +15,7 @@
 {% block page_title %}{{ _("Esercizi") }}{% endblock %}
 {% block page_sub %}{{ today_label }}{% endblock %}
 {% block page_actions %}
-{% if current_user.can_access('create_challenge') and feature_visible('challenge.create_challenge') %}
+{% if feature_visible('challenge.create_challenge') %}
 <a href="{{ url_for('challenge.create_challenge') }}" class="btn btn-success btn-sm">{{ _("Nuovo esercizio") }}</a>
 {% endif %}
 {% endblock %}

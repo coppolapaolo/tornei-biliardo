@@ -78,7 +78,7 @@ def exam(db_session, examiner):
 @pytest.fixture
 def player(db_session):
     # Con l'override il gate `take_exam` non c'entra: qui si prova la lettura.
-    user = _make_user(gamification_override=True)
+    user = _make_user()
     db_session.commit()
     return user
 

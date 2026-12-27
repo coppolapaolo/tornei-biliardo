@@ -152,7 +152,7 @@ def test_the_migration_is_idempotent(tmp_path):
 
 
 def test_a_threshold_tuned_from_the_console_is_not_overwritten(tmp_path):
-    """Le soglie si tarano da ``/gamification/admin/features``, senza deploy.
+    """Le soglie si taravano dalla console, senza deploy (fino all'ADR-105).
 
     Se la migration rigirasse sovrascrivendo, quella taratura sparirebbe al
     primo ``auto_deploy`` — ed è il motivo per cui non usa INSERT OR REPLACE.

@@ -538,13 +538,12 @@ class TestDopoLaPartita:
 
 @pytest.mark.e2e
 class TestChiPuoGiocare:
-    def test_con_l_avvio_rapido_si_sfida_anche_chi_non_ha_sbloccato_le_sfide(
+    def test_con_l_avvio_rapido_si_sfida_chi_si_e_appena_registrato(
         self, sfida: SfidaDriver
     ):
-        """Issue #601, regola del 2026-11-12: lo sblocco serve per avviare una
-        sfida, non per esserne l'avversario. Prima la risposta era 409."""
+        """Issue #601: prima dell'11/2026 la risposta era 409."""
         io_ = sfida.crea_giocatore()
-        novellino = sfida.crea_giocatore(sbloccato=False)
+        novellino = sfida.crea_giocatore()
         sfida.entra(io_)
 
         risposta = sfida.avvio_rapido(novellino)
@@ -552,19 +551,17 @@ class TestChiPuoGiocare:
         assert risposta.status_code < 400
         assert sfida.quante_partite() == 1
 
-    def test_il_novellino_non_compare_fra_chi_riceve_una_proposta(
-        self, sfida: SfidaDriver
-    ):
-        """La proposta per una data si accetta dalle sfide: resta a chi le ha."""
+    def test_il_novellino_compare_fra_chi_riceve_una_proposta(self, sfida: SfidaDriver):
+        """Le sfide sono aperte a chi è registrato (ADR-105)."""
         io_ = sfida.crea_giocatore()
-        novellino = sfida.crea_giocatore(sbloccato=False)
+        novellino = sfida.crea_giocatore()
         sfida.entra(io_)
 
         trovati = sfida.client.get(
             "/match/players/search", query_string={"q": novellino.username[:6]}
         ).get_json()
 
-        assert all(t["username"] != novellino.username for t in trovati)
+        assert any(t["username"] == novellino.username for t in trovati)
 
     def test_togliere_un_triangolo_dentro_il_set(self, sfida: SfidaDriver):
         """L'annulla al meglio dei set agisce sul **set**, non sui set vinti."""

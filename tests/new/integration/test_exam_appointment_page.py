@@ -99,7 +99,7 @@ def exam(db_session, examiner, second_examiner):
 
 @pytest.fixture
 def player(db_session):
-    user = _make_user(gamification_override=True)
+    user = _make_user()
     db_session.commit()
     return user
 

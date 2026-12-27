@@ -162,7 +162,6 @@
 | POST | `/director_requests/<id>/process` | admin | Processa richiesta |
 | POST | `/user/<id>/promote_director` | admin | Promuovi a director |
 | POST | `/user/<id>/demote_director` | admin | Rimuovi ruolo director |
-| POST | `/user/<id>/toggle_gamification_override` | admin | Toggle override gamification |
 | POST | `/user/<id>/set-password` | admin | Imposta password utente |
 
 ---
@@ -361,10 +360,6 @@
 | POST | `/admin/config/levels/*` | admin | Gestione unlock livelli |
 | GET | `/admin/config/streaks` | admin | Configurazione streak |
 | POST | `/admin/config/streaks/*` | admin | Gestione milestone streak |
-| GET | `/admin/features` | admin | Feature flags |
-| GET, POST | `/admin/features/create` | admin | Crea feature |
-| GET | `/admin/features/<code>` | admin | Dettaglio feature |
-| POST | `/admin/features/<code>/update` | admin | Aggiorna feature |
 
 ---
 

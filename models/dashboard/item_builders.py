@@ -229,11 +229,7 @@ def caps_for(user: User) -> CapabilityVM:
     is_admin = _role_truthy(user, "is_admin")
     is_director = _role_truthy(user, "is_director")
     is_player = _role_truthy(user, "is_player")
-    can_create_campionato = False
-    if hasattr(user, "can_access"):
-        can_create_campionato = user.can_access("create_campionato")
-    else:
-        can_create_campionato = is_admin or is_director
+    can_create_campionato = is_admin or is_director
     # Il direttore che il ruolo l'ha preso da sé (ADR-089) vede il pulsante
     # solo quando il server glielo lascerebbe usare. Per tutti gli altri la
     # risposta è quella di prima: la seconda condizione per loro è vera.

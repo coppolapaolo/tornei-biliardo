@@ -370,11 +370,11 @@ blocks:
 
   - type: heading
     id: crearle
-    title: "Crearne di nuovi, correggerli, duplicarli (direttori)"
+    title: "Crearne di nuovi, correggerli, duplicarli"
 
   - type: text
     text: >-
-      Un direttore di gara può aggiungere esercizi al catalogo. Il modulo è
+      Chiunque abbia un account può aggiungere esercizi al catalogo. Il modulo è
       **uno solo**: serve a crearne uno nuovo, a correggere uno dei tuoi
       («Modifica l'esercizio», nella sua scheda) e a farne una copia («Duplica»).
 
@@ -528,8 +528,7 @@ blocks:
       In fondo al modulo, nella sezione **«La disposizione»**, accanto a «Usa
       una foto» c'è il pulsante **«Disegna l'esercizio»**: apre un tavolo vuoto
       su cui disponi le bilie e tracci i tiri, e l'immagine del catalogo la
-      genera il disegno. È una funzione da direttore di gara, e si sblocca
-      dopo trenta esercizi completati.
+      genera il disegno.
 
   - type: text
     text: >-
@@ -590,10 +589,6 @@ blocks:
 
   - type: faq
     items:
-      - q: "Non vedo la sezione Esercizi."
-        a: "È una funzione che si sblocca con l'uso della piattaforma, come la sezione Sfide. Se non compare ancora, comparirà."
-      - q: "Non vedo «Disegna l'esercizio» nel modulo di creazione."
-        a: "È un comando da direttore di gara, e si sblocca dopo trenta esercizi completati. Finché non compare, l'esercizio si crea caricando la foto: è il modo normale, non un ripiego."
       - q: "Posso rifare la stesso esercizio più volte?"
         a: "Sì, ed è proprio il senso della schermata di allenamento: registri una prova dopo l'altra senza uscire. Dentro una gara è diverso: lì il numero di tentativi lo stabilisce il direttore, e dentro un esame lo stabilisce chi l'ha composto — può chiederti più prove dello stesso esercizio, e conta la migliore."
       - q: "Che differenza c'è fra un esercizio e un esame?"

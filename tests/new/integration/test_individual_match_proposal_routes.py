@@ -37,14 +37,12 @@ def _ctx(app, db_session):
         yield
 
 
-def _player(override=True):
-    """Player con gamification_override → bypassa i gate feature (can_access)."""
+def _player():
     uid = str(uuid.uuid4())[:8]
     u = User(
         username=f"p_{uid}",
         email=f"p_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        gamification_override=override,
     )
     u.set_password("pw123456")
     db.session.add(u)
@@ -223,7 +221,7 @@ class TestPlayerDiscoveryRoutes:
         assert resp.get_json() == []
 
     def test_search_players_finds_eligible(self, app):
-        target = _player(override=True)
+        target = _player()
         target_id, target_name = target.id, target.username
         client = _client_for(app, _player())
         resp = _get(client, f"/match/players/search?q={target_name[:5]}")

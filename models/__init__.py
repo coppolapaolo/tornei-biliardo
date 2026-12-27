@@ -166,10 +166,6 @@ from .gamification.models import (
     QuestStatus,
     LeaderboardType,
 )
-from .gamification.feature_models import (
-    FeatureConfig,
-    UserFeatureUsage,
-)
 
 # Shared operation result value objects (formerly under orchestration/)
 from .shared.operation_result import OperationResult, OperationType
@@ -334,9 +330,6 @@ __all__ = [
     "QuestType",
     "QuestStatus",
     "LeaderboardType",
-    # Gamification ABAC models (Phase 4.5)
-    "FeatureConfig",
-    "UserFeatureUsage",
     # Shared operation result value objects (formerly under orchestration/)
     "OperationResult",
     "OperationType",

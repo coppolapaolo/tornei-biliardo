@@ -12,9 +12,9 @@ blocks:
   - type: text
     text: >-
       Accanto ai risultati sportivi l'app tiene un secondo conto, che non
-      c'entra con le classifiche: quanto **usi** la piattaforma. Serve a due
-      cose — dare una soddisfazione in più a chi gioca spesso, e sbloccare
-      qualche funzione a chi ha preso confidenza.
+      c'entra con le classifiche: quanto **usi** la piattaforma. Serve a
+      dare una soddisfazione in più a chi gioca spesso, e non apre né chiude
+      nessuna funzione: quelle sono di tutti dal primo giorno.
 
   - type: shot
     shot: progressi
@@ -107,17 +107,6 @@ blocks:
       Stare in alto qui significa **usare molto l'app**, non giocare meglio
       degli altri. Le due cose sono volutamente separate: chi vuole misurarsi
       sul tavolo guarda la classifica della gara e il rating nel profilo.
-
-  - type: heading
-    id: sblocchi
-    title: "Funzioni che si sbloccano"
-
-  - type: text
-    text: >-
-      Alcune parti dell'app compaiono solo dopo un po' di attività: le partite
-      amichevoli e gli esercizi, per esempio. Non è una punizione per chi è
-      nuovo — è per non mettere davanti a chi entra la prima volta un menu con
-      quindici voci di cui non ha bisogno.
 
   - type: faq
     items:

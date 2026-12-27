@@ -40,12 +40,6 @@ blocks:
 
   - type: steps
     items:
-      - title: "Train a little first"
-        text: >-
-          The request opens after **five completed exercises**. It is not an
-          exam: it is the minimum needed to know what is being talked about.
-          Until then, in place of the link the row says *«It opens as you keep
-          training»*.
       - title: "Tap «Ask to become an instructor»"
         text: >-
           The form opens: you can pick who to send the request to among the
@@ -119,12 +113,6 @@ blocks:
         a: >-
           No, the two are independent. An instructor can be any player, and a
           director may teach nobody.
-      - q: "Why is the bar five exercises and not twenty as for the examiner?"
-        a: >-
-          Because they are two different jobs. An examiner certifies inside the
-          app, and the bar measures how well they know it; an instructor
-          teaches in the hall, and what they know is not measured here. The
-          five exercises only serve to know what is being talked about.
       - q: "If I become an instructor, do my students see who appointed me?"
         a: >-
           No. The chain of appointments is read by whoever administers and by
