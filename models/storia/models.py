@@ -1,4 +1,5 @@
-"""La storia delle modifiche alle impostazioni di gare, campionati e playoff.
+"""La storia delle modifiche: impostazioni di gare, campionati e playoff, e
+schede delle sale (ADR-102).
 
 ADR-075: il direttore può correggere quasi tutto, quasi sempre, e in cambio
 ogni correzione resta scritta. Due tabelle:
@@ -17,7 +18,7 @@ lettura, nella lingua di chi legge. Una stringa già tradotta sarebbe nella
 lingua di chi ha premuto il pulsante (ADR-062).
 
 La storia appartiene a ciò che descrive: `ON DELETE CASCADE` sulla gara, sul
-campionato e sulla configurazione dei playoff. Se la gara sparisce
+campionato, sulla configurazione dei playoff e sulla sala. Se la gara sparisce
 fisicamente (competizione di prova, ADR-058) la sua storia va con lei; la
 cancellazione normale è soft e non tocca niente.
 """
@@ -33,6 +34,7 @@ class SettingsChangeSource:
     GARA = "gara"
     CAMPIONATO = "campionato"
     PLAYOFF = "playoff"
+    SALA = "sala"
     #: Uno script di correzione dei dati (`scripts/set_gara_*.py`).
     SCRIPT = "script"
 
@@ -41,7 +43,12 @@ class SettingsChangeAction:
     """Che cosa è successo. «modifica» è il caso comune."""
 
     MODIFICA = "modifica"
+    #: La riga `turno_annullato` dice quale.
     ANNULLA_AVVIO = "annulla_avvio"
+    #: La riga `spareggio` tiene i punteggi cancellati, `id:punti`.
+    ANNULLA_SPAREGGIO = "annulla_spareggio"
+    #: Lo spareggio registrato, o corretto, a gara già conclusa (ADR-104).
+    SPAREGGIO_DOPO = "spareggio_dopo"
     RICONFERMA = "riconferma"
     PROPOSTA_ACCETTATA = "proposta_accettata"
     PROPOSTA_RIFIUTATA = "proposta_rifiutata"
@@ -53,6 +60,8 @@ class SettingsChangeAction:
     #: Una correzione di quanto conta una gara già finita (peso, punti per
     #: posizione): la classifica si ricalcola, e la pagina lo segnala.
     RICALCOLO = "ricalcolo"
+    #: Una foto nuova sulla scheda di una sala.
+    FOTO = "foto"
 
 
 class SettingsChange(BaseModel):
@@ -72,6 +81,11 @@ class SettingsChange(BaseModel):
     playoff_config_id = db.Column(
         db.Integer,
         db.ForeignKey("playoff_configuration.id", ondelete="CASCADE"),
+        nullable=True,
+    )
+    billiard_hall_id = db.Column(
+        db.Integer,
+        db.ForeignKey("billiard_hall.id", ondelete="CASCADE"),
         nullable=True,
     )
     #: Chi ha agito. NULL per uno script senza utente, o se l'utente sparisse:
@@ -105,6 +119,7 @@ class SettingsChange(BaseModel):
         db.Index("ix_settings_change_gara_id", "gara_id"),
         db.Index("ix_settings_change_campionato_id", "campionato_id"),
         db.Index("ix_settings_change_playoff_config_id", "playoff_config_id"),
+        db.Index("ix_settings_change_billiard_hall_id", "billiard_hall_id"),
     )
 
 

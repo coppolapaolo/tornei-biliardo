@@ -1,69 +1,43 @@
-"""Correggere il risultato di una partita in una gara già conclusa.
+"""Ciò che discende da un risultato, rifatto a gara già conclusa (ADR-104).
 
-Nell'app non si può, ed è una scelta (issue #90): un risultato si corregge
-solo a gara in corso, e con Amalfi solo finché il turno dopo non è partito.
-Questo modulo esiste per il caso raro in cui l'errore si scopre a gara chiusa
-e va sistemato lo stesso: lo usa `scripts/correggi_risultato_gara_conclusa.py`,
-da console, con la web app su Disabled. Nessuna route lo chiama.
+La partita la corregge `MatchCorrectionService`, come a gara in corso. A gara
+conclusa la chiusura ha però già tirato le somme, e vanno rifatte: classifiche
+di turno, di gara e di campionato, posizioni finali, esperienza di vittoria e
+di podio, traguardi. Lo fa `conti_rifatti`, nella stessa transazione della
+correzione: o tutto o niente.
 
-**Cosa cambia, e cosa no.** Gli abbinamenti dei turni dopo restano quelli
-giocati: si sono fatti sulla classifica sbagliata, ma sono storia. Cambia
-tutto ciò che *discende* dal risultato, ed è qui che non si può lasciare
-niente a metà:
+Gli abbinamenti dei turni dopo restano quelli giocati. L'esperienza della
+**partita** resta a chi l'ha ricevuta alla prima chiusura, come per ogni
+correzione. Gli inviti ai playoff già partiti non si toccano: la proposta la fa
+`models/playoff/proposta_inviti.py` e decide il direttore.
 
-* la partita — punteggio, vincitore, i triangoli il cui vincitore cambia, e
-  la traccia `MatchCorrection` che mostra a tutti il risultato di prima;
-* le classifiche di ogni turno, quella della gara (con le posizioni condivise
-  di `apply_final_positions`, che è ciò che fa la chiusura: un pari merito
-  che si apre a gara chiusa resta pari, non si spareggia) e le righe del
-  campionato, se esistono;
-* l'ELO, rigiocato per intero: è path-dependent;
-* il podio nella gamification: l'XP di podio si toglie a chi ne esce e si dà a
-  chi ci entra, poi si ricalcolano livelli e traguardi. L'XP della **partita**
-  invece resta dov'è, per la regola che l'app applica già a ogni correzione:
-  si dà alla prima chiusura e non si sposta
-  (`_xp_di_partita_gia_dati` in `gamification/event_handlers.py`).
+**Lo spareggio.** I punteggi restano e contano solo fra chi è ancora a pari
+merito. Se a quel posto arriva chi non ha tirato con loro, non decidono più
+niente: si tolgono, con la loro traccia, e il pari resta finché il direttore
+non registra lo spareggio nuovo (`registra_spareggio`).
 
-**Niente stati a metà.** Tutto avviene in una transazione sola: se qualcosa va
-storto non resta scritto niente. E prima di toccare il risultato il modulo
-**rifà i conti sui dati invariati**: classifiche, ELO e podi ricalcolati
-devono coincidere esattamente con quelli salvati. Se non coincidono si ferma
-e dice dove: vorrebbe dire che lo stato salvato non è quello che il codice di
-oggi produrrebbe, e una correzione fatta sopra mescolerebbe due cambiamenti
-— quello voluto e uno che nessuno ha guardato. Alla fine verifica che
-punteggio, triangoli e vincitore si dicano la stessa cosa.
+**I premi si spostano, non si rifanno.** Si confronta chi li merita sulla
+classifica di prima e su quella di dopo, e si muove solo la differenza: un
+registro già disallineato per altre ragioni non viene toccato.
 
-**I triangoli si girano, non si riscrivono.** La correzione dell'app li
-cancella e li riscrive dal punteggio, perdendo chi ha aperto e i runout. Qui
-il numero di triangoli non cambia — si sbaglia di chi è il triangolo, non
-quanti se ne sono giocati — e se ne gira il vincitore al minimo indispensabile:
-uno, per un 3-2 che era un 2-3. Si sceglie l'ultimo triangolo del giocatore
-che ne perde, preferendo quelli senza runout; se il triangolo girato aveva un
-runout, il runout si toglie, perché era di chi l'aveva vinto.
-
-**Lo spareggio a gara conclusa** (`registra_ssr`). Un pari merito che la
-correzione apre resta pari; se i giocatori lo spareggiano dopo, qui si
-registra con le regole dell'app e con gli stessi controlli: le posizioni si
-separano, l'XP di podio resta solo a chi è ancora sul podio, l'ELO non si
-muove (nessuna partita cambia).
-
-**Cosa resta fuori, e viene rifiutato.** Gare non concluse (si corregge
-dall'app), trio, partite a set, la X, partite con un numero di triangoli
-diverso da quello giocato, gare con uno spareggio registrato, campionati con
-inviti ai playoff già partiti, e la correzione che cambierebbe il vincitore
-della gara. Ognuno di questi casi avrebbe bisogno di regole sue.
+`anteprima` esegue la correzione vera e poi la annulla, così non può dire una
+cosa diversa da quella che succederà.
 """
 
 from __future__ import annotations
 
 import json
-from collections import Counter
-from datetime import date, datetime
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
-from models.base import db, utc_now
-from models.exceptions import DomainError
-from models.status_enum import GaraStatus, MatchStatus
+from flask_babel import gettext as _
+from flask_babel import lazy_gettext
+
+from models.base import db
+from models.exceptions import ConflictError, DomainError, NotFoundError, ValidationError
+from models.status_enum import GaraStatus
 from models.transaction.manager import transactional
 
 #: Le metriche dei traguardi che una correzione può togliere a qualcuno.
@@ -71,551 +45,285 @@ METRICHE_TOCCATE: Tuple[str, ...] = (
     "match_wins",
     "win_streak",
     "tournament_podium",
+    "tournament_wins",
 )
 
 
-class CorrezioneRifiutata(DomainError):
-    """La correzione non si può fare: il motivo è nel messaggio.
-
-    `DomainError`, non un guasto: il gestore delle transazioni scrive il
-    rollback a INFO, senza traceback (`_registra_rollback`). Fino al
-    2026-11-19 la console di produzione mostrava un traceback sopra il
-    motivo, e il rifiuto sembrava un errore dello script.
-    """
+class MotivoMancante(ValidationError):
+    """La correzione cambia chi ha vinto la gara, e non dice perché."""
 
 
-class _SoloProva(DomainError):
-    """Porta fuori il rapporto della prova, annullando la transazione.
-
-    `DomainError` per la stessa ragione: l'annullamento è voluto, e il
-    traceback in cima al rapporto lo faceva sembrare un guasto.
-    """
-
-    def __init__(self, rapporto: Dict[str, Any]):
-        super().__init__("prova")
-        self.rapporto = rapporto
+# ---------------------------------------------------------------- fotografia
 
 
-def correggi(
-    match_id: int,
-    player1_score: int,
-    player2_score: int,
-    corrected_by_id: int,
-    note: Optional[str] = None,
-    *,
-    scrivi: bool = False,
-) -> Dict[str, Any]:
-    """Corregge il risultato e restituisce il rapporto di prima e dopo.
-
-    Con `scrivi=False` fa tutto, controlli compresi, e poi annulla: il
-    rapporto dice cosa succederebbe, e sul database non resta niente.
-
-    Raises:
-        CorrezioneRifiutata: se la correzione non è ammessa, o se un
-            controllo di coerenza fallisce. Non resta scritto niente.
-    """
-    try:
-        return _esegui(
-            match_id, player1_score, player2_score, corrected_by_id, note, scrivi
-        )
-    except _SoloProva as prova:
-        return prova.rapporto
+@dataclass(frozen=True)
+class RigaClassifica:
+    posizione: int
+    user_id: int
+    nome: str
+    vinte: int
+    differenza: int
+    punti: Optional[float] = None
 
 
-@transactional(domain="match")
-def _esegui(
-    match_id: int,
-    player1_score: int,
-    player2_score: int,
-    corrected_by_id: int,
-    note: Optional[str],
-    scrivi: bool,
-) -> Dict[str, Any]:
-    from models.competition.models import Gara
-    from models.match.models import Match, MatchCorrection
-    from models.user.models import User
+@dataclass(frozen=True)
+class Fotografia:
+    """La gara come la si legge, prima o dopo una correzione."""
 
-    match = db.session.get(Match, match_id)
-    if match is None:
-        raise CorrezioneRifiutata(f"Partita {match_id} non trovata")
-    gara = db.session.get(Gara, match.gara_id) if match.gara_id else None
-    autore = db.session.get(User, corrected_by_id)
-    _verifica_ammissibile(match, gara, autore, player1_score, player2_score)
-    assert gara is not None
+    classifica: Tuple[RigaClassifica, ...]
+    generale: Tuple[RigaClassifica, ...]
+    vincitore: Optional[int]
+    podio: FrozenSet[int]
+    #: Chi ha tirato insieme uno spareggio registrato.
+    spareggi: Tuple[FrozenSet[int], ...]
+    elo: Dict[int, Optional[int]]
 
-    # 1. Fedeltà: sui dati invariati il ricalcolo deve rifare lo stato salvato.
-    prima = _verifica_fedelta(gara)
-    vincitore_gara = _vincitore_gara(gara)
+    @classmethod
+    def di(cls, gara) -> "Fotografia":
+        from models.user.models import User
 
-    # 2. La partita.
-    vincitore_prima = match.winner_id
-    girati = _gira_triangoli(match, player1_score, player2_score)
-    db.session.add(
-        MatchCorrection(
-            match_id=match.id,
-            corrected_by_id=corrected_by_id,
-            previous_player1_score=match.player1_score,
-            previous_player2_score=match.player2_score,
-            previous_status=match.status,
-            new_player1_score=player1_score,
-            new_player2_score=player2_score,
-            note=(note or "").strip() or None,
-        )
-    )
-    match.player1_score = player1_score
-    match.player2_score = player2_score
-    match.winner_id = _vincitore(match, player1_score, player2_score)
-    # Come la correzione dell'app: le conferme dei giocatori erano per il
-    # risultato sbagliato, e la partita la chiude chi l'ha corretta.
-    match.reset_confirmations()
-    match.status = MatchStatus.CLOSED_UNILATERALLY.value
-    db.session.add(match)
-    db.session.flush()
-
-    # 3. Ciò che ne discende.
-    _ricalcola(gara)
-    if _vincitore_gara(gara) != vincitore_gara:
-        raise CorrezioneRifiutata(
-            "La correzione cambierebbe il vincitore della gara: questo modulo "
-            "non lo gestisce"
-        )
-    podio = _sposta_podio(gara, prima["podi"])
-    traguardi = _riallinea_traguardi(
-        perdono={vincitore_prima} | podio["tolti"],
-        guadagnano={match.winner_id} | podio["dati"],
-    )
-
-    # 4. Le tre cose che devono dirsi la stessa cosa.
-    _verifica_coerenza(match)
-    dopo = _fotografia(gara)
-    if dopo["podi"] != _podio_atteso(gara):
-        raise CorrezioneRifiutata("Dopo la correzione il podio non torna")
-
-    rapporto = {
-        "match_id": match.id,
-        "gara": _intestazione(gara),
-        "giocatori": {
-            "player1": _nome(match.player1_id),
-            "player2": _nome(match.player2_id),
-        },
-        "punteggio_prima": (
-            prima["partita"][match.id]["player1_score"],
-            prima["partita"][match.id]["player2_score"],
-        ),
-        "punteggio_dopo": (player1_score, player2_score),
-        "vincitore_prima": _nome(vincitore_prima),
-        "vincitore_dopo": _nome(match.winner_id),
-        "triangoli_girati": girati,
-        "classifica_gara_prima": _leggibile_gara(prima),
-        "classifica_gara_dopo": _leggibile_gara(dopo),
-        "classifica_campionato_prima": prima["generale"],
-        "classifica_campionato_dopo": dopo["generale"],
-        "elo": _differenze_elo(prima, dopo),
-        "podio": {
-            "tolto_a": sorted(_nome(u) for u in podio["tolti"]),
-            "dato_a": sorted(_nome(u) for u in podio["dati"]),
-        },
-        "traguardi": traguardi,
-        "avvisi": _avvisi(gara),
-        "scritto": scrivi,
-    }
-    if not scrivi:
-        raise _SoloProva(rapporto)
-    return rapporto
-
-
-# ---------------------------------------------------------------- spareggio
-
-
-def registra_ssr(
-    gara_id: int, punteggi: Dict[int, int], *, scrivi: bool = False
-) -> Dict[str, Any]:
-    """Registra lo spareggio SSR di un pari merito, a gara già conclusa.
-
-    Il caso è quello della Ronin Cup 2, gara 3: la correzione di un risultato
-    apre un pari merito sul terzo posto quando la gara è già chiusa, e i due
-    lo spareggiano la volta dopo. Nell'app lo spareggio si registra solo a gara
-    in corso (`save_ssr_group`); qui si registra con le **stesse** regole —
-    `save_ssr_scores_for_group` valida i punteggi e l'appartenenza al gruppo —
-    e poi si rifà ciò che ne discende: posizioni, classifica del campionato,
-    podio della gamification.
-
-    `punteggi` va da user_id a punteggio SSR, e deve nominare **tutti e soli**
-    i giocatori di un gruppo di pari merito. Gli stessi controlli della
-    correzione: lo stato salvato deve essere quello che il codice ricalcola,
-    tutto in una transazione, e con `scrivi=False` si annulla alla fine.
-
-    Raises:
-        CorrezioneRifiutata: se lo spareggio non è ammesso, o se un controllo
-            di coerenza fallisce. Non resta scritto niente.
-    """
-    try:
-        return _esegui_ssr(gara_id, punteggi, scrivi)
-    except _SoloProva as prova:
-        return prova.rapporto
-
-
-def gruppi_da_spareggiare(gara) -> List[Dict[str, Any]]:
-    """I pari merito che lo spareggio della gara deciderebbe, per l'elenco."""
-    from models.competition.spareggio_service import SpareggioService
-
-    return [dict(g) for g in SpareggioService.get_all_ssr_groups(gara.id)]
-
-
-@transactional(domain="competition")
-def _esegui_ssr(gara_id: int, punteggi: Dict[int, int], scrivi: bool) -> Dict[str, Any]:
-    from models.competition.models import Gara
-    from models.competition.spareggio_service import SpareggioService
-
-    gara = db.session.get(Gara, gara_id)
-    if gara is None:
-        raise CorrezioneRifiutata(f"Gara {gara_id} non trovata")
-    if gara.status != GaraStatus.COMPLETED.value:
-        raise CorrezioneRifiutata(
-            "La gara non è conclusa: lo spareggio si registra dall'app"
-        )
-    if SpareggioService.has_recorded_ssr(gara.id):
-        raise CorrezioneRifiutata("La gara ha già uno spareggio registrato")
-    if gara.campionato_id and _inviti_playoff(gara.campionato_id):
-        raise CorrezioneRifiutata(
-            "Il campionato ha già inviti ai playoff, fatti sulla classifica di prima"
+        db.session.flush()
+        classifica = _classifica(gara)
+        primi = [r.user_id for r in classifica if r.posizione == 1]
+        vincitore = primi[0] if len(primi) == 1 else None
+        return cls(
+            classifica=classifica,
+            generale=_generale(gara),
+            vincitore=vincitore,
+            podio=frozenset(
+                r.user_id
+                for r in classifica
+                if r.posizione <= 3 and r.user_id != vincitore
+            ),
+            spareggi=_spareggi_registrati(gara),
+            elo=dict(db.session.query(User.id, User.elo_rating).tuples()),
         )
 
-    prima = _verifica_fedelta(gara)
-    vincitore_gara = _vincitore_gara(gara)
-    gruppo = _gruppo_dei_punteggi(gara, punteggi)
-
-    salvato, messaggio = SpareggioService.save_ssr_scores_for_group(
-        gara.id, gruppo["position"], punteggi
-    )
-    if not salvato:
-        raise CorrezioneRifiutata(str(messaggio))
-
-    _ricalcola(gara)
-    if _vincitore_gara(gara) != vincitore_gara:
-        raise CorrezioneRifiutata("Lo spareggio cambierebbe il vincitore della gara")
-    if any(
-        g["position"] == gruppo["position"]
-        for g in SpareggioService.detect_tiebreakers(gara.id)
-    ):
-        raise CorrezioneRifiutata("Questi punteggi non sciolgono il pari merito")
-
-    podio = _sposta_podio(gara, prima["podi"])
-    traguardi = _riallinea_traguardi(perdono=podio["tolti"], guadagnano=podio["dati"])
-
-    dopo = _fotografia(gara)
-    if dopo["podi"] != _podio_atteso(gara):
-        raise CorrezioneRifiutata("Dopo lo spareggio il podio non torna")
-    # Lo spareggio ordina dei pari: nessuna partita cambia, e l'ELO, che
-    # nasce dalle partite, deve restare identico. Se si muove, qualcosa
-    # d'altro è cambiato.
-    for chiave in ("elo_utenti", "rating", "storia_rating"):
-        if prima[chiave] != dopo[chiave]:
-            raise CorrezioneRifiutata(f"Lo spareggio ha toccato l'ELO ({chiave})")
-
-    rapporto = {
-        "gara": _intestazione(gara),
-        "posizione": gruppo["position"],
-        "punteggi": sorted(
-            ((_nome(u), p) for u, p in punteggi.items()), key=lambda x: -x[1]
-        ),
-        "classifica_gara_prima": _leggibile_gara(prima),
-        "classifica_gara_dopo": _leggibile_gara(dopo),
-        "classifica_campionato_prima": prima["generale"],
-        "classifica_campionato_dopo": dopo["generale"],
-        "podio": {
-            "tolto_a": sorted(_nome(u) for u in podio["tolti"]),
-            "dato_a": sorted(_nome(u) for u in podio["dati"]),
-        },
-        "traguardi": traguardi,
-        "avvisi": _avvisi(gara)[2:],
-        "scritto": scrivi,
-    }
-    if not scrivi:
-        raise _SoloProva(rapporto)
-    return rapporto
-
-
-def _gruppo_dei_punteggi(gara, punteggi: Dict[int, int]) -> Dict[str, Any]:
-    """Il gruppo di pari merito di cui i punteggi nominano tutti i giocatori."""
-    gruppi = gruppi_da_spareggiare(gara)
-    if not gruppi:
-        raise CorrezioneRifiutata(
-            "In questa gara non c'è un pari merito da spareggiare"
-        )
-    for gruppo in gruppi:
-        if {p["user_id"] for p in gruppo["players"]} == set(punteggi):
-            return gruppo
-    elenco = "; ".join(
-        f"{g['position']}º posto: "
-        + ", ".join(f"{p['username']} (id {p['user_id']})" for p in g["players"])
-        for g in gruppi
-    )
-    raise CorrezioneRifiutata(
-        "I punteggi devono nominare tutti e soli i giocatori di un pari merito. "
-        f"Quelli della gara: {elenco}"
-    )
-
-
-# ---------------------------------------------------------------- controlli
-
-
-def _verifica_fedelta(gara) -> Dict[str, Any]:
-    """Rifà i conti sui dati invariati e si ferma se non tornano.
-
-    Restituisce la fotografia dello stato salvato. L'XP di podio deve essere
-    quello della chiusura (le prime tre righe, `_podio_della_chiusura`) o
-    quello che lascia una correzione già fatta (tutti i pari, `_podio_atteso`):
-    i due coincidono quando non c'è un pari merito a cavallo del terzo posto.
-    """
-    prima = _fotografia(gara)
-    _ricalcola(gara)
-    differenze = _differenze(prima, _fotografia(gara))
-    if differenze:
-        raise CorrezioneRifiutata(
-            "Lo stato salvato non coincide con quello che il codice ricalcola "
-            "sui dati invariati, quindi la correzione non parte.\n  "
-            + "\n  ".join(differenze)
-        )
-    ammessi = (_podio_della_chiusura(gara), _podio_atteso(gara))
-    if prima["podi"] not in ammessi:
-        raise CorrezioneRifiutata(
-            "L'XP di podio della gara non corrisponde alla classifica salvata: "
-            f"registro {sorted(prima['podi'])}, "
-            f"classifica {sorted(ammessi[0])}"
-        )
-    if _vincitore_gara(gara) is None:
-        raise CorrezioneRifiutata("Il primo posto è a pari merito: non gestito")
-    return prima
-
-
-def _intestazione(gara) -> Dict[str, Any]:
-    return {
-        "id": gara.id,
-        "name": gara.display_name,
-        "campionato_id": gara.campionato_id,
-    }
-
-
-def _verifica_ammissibile(match, gara, autore, p1: int, p2: int) -> None:
-    from models.competition.spareggio_service import SpareggioService
-    from models.match.correction_service import MatchCorrectionService
-
-    if gara is None:
-        raise CorrezioneRifiutata("La partita non appartiene a una gara")
-    if gara.status != GaraStatus.COMPLETED.value:
-        raise CorrezioneRifiutata(
-            "La gara non è conclusa: il risultato si corregge dall'app"
-        )
-    if autore is None:
-        raise CorrezioneRifiutata("Chi corregge non esiste")
-    if match.is_bye:
-        raise CorrezioneRifiutata("La X non ha un risultato da correggere")
-    if match.is_trio or match.is_multi_set:
-        raise CorrezioneRifiutata("Trio e partite a set non sono gestiti")
-    if not MatchStatus.is_finished(match.status):
-        raise CorrezioneRifiutata("La partita non risulta chiusa")
-    if (p1, p2) == (match.player1_score, match.player2_score):
-        raise CorrezioneRifiutata("Il punteggio è già questo")
-    if p1 + p2 != (match.player1_score or 0) + (match.player2_score or 0):
-        raise CorrezioneRifiutata(
-            "Il numero di triangoli cambierebbe: qui si corregge solo di chi "
-            "sono, non quanti se ne sono giocati"
-        )
-    MatchCorrectionService._validate_score(match, p1, p2)
-    if SpareggioService.has_recorded_ssr(gara.id):
-        raise CorrezioneRifiutata("La gara ha uno spareggio registrato")
-    if gara.campionato_id and _inviti_playoff(gara.campionato_id):
-        raise CorrezioneRifiutata(
-            "Il campionato ha già inviti ai playoff, fatti sulla classifica di prima"
-        )
-    vinti = _triangoli_per_giocatore(match)
-    if (
-        vinti.get(match.player1_id, 0),
-        vinti.get(match.player2_id, 0),
-    ) != match.racks_won:
-        raise CorrezioneRifiutata(
-            "I triangoli registrati non tornano col punteggio salvato"
+    def posizione(self, user_id: int) -> Optional[int]:
+        return next(
+            (r.posizione for r in self.classifica if r.user_id == user_id), None
         )
 
 
-def _verifica_coerenza(match) -> None:
-    vinti = _triangoli_per_giocatore(match)
-    if (
-        vinti.get(match.player1_id, 0),
-        vinti.get(match.player2_id, 0),
-    ) != match.racks_won:
-        raise CorrezioneRifiutata("Dopo la correzione i triangoli non tornano")
-    if match.winner_id != _vincitore(match, match.player1_score, match.player2_score):
-        raise CorrezioneRifiutata("Dopo la correzione il vincitore non torna")
+def _classifica(gara) -> Tuple[RigaClassifica, ...]:
+    from models.classification.models import GaraClassification
 
-
-def _inviti_playoff(campionato_id: int) -> bool:
-    from models.playoff.models import PlayoffConfiguration, PlayoffQualification
-
-    return (
-        db.session.query(PlayoffQualification.id)
-        .join(
-            PlayoffConfiguration,
-            PlayoffConfiguration.id == PlayoffQualification.configuration_id,
-        )
-        .filter(PlayoffConfiguration.campionato_id == campionato_id)
-        .first()
-        is not None
-    )
-
-
-def _avvisi(gara) -> List[str]:
-    """Ciò che la correzione non può sistemare, detto e non taciuto."""
-    from models.competition.models import Gara
-
-    avvisi = [
-        "Gli abbinamenti dei turni dopo restano quelli giocati.",
-        "L'XP della partita resta dov'è: l'app lo dà alla prima chiusura.",
-    ]
-    if gara.campionato_id:
-        dopo = (
-            Gara.query.filter(
-                Gara.campionato_id == gara.campionato_id,
-                Gara.number > (gara.number or 0),
-                Gara.status.notin_(
-                    [GaraStatus.SETUP.value, GaraStatus.INSCRIPTION.value]
-                ),
-            )
-            .order_by(Gara.number)
-            .all()
-        )
-        for g in dopo:
-            avvisi.append(
-                f"La gara {g.number} «{g.name}» è già partita: se il primo turno "
-                "era seminato sulla classifica del campionato, lo è stato su "
-                "quella di prima."
-            )
-    return avvisi
-
-
-# ---------------------------------------------------------------- partita
-
-
-def _vincitore(match, p1: int, p2: int) -> Optional[int]:
-    if p1 > p2:
-        return match.player1_id
-    if p2 > p1:
-        return match.player2_id
-    return None
-
-
-def _triangoli_attivi(match) -> List[Any]:
-    from models.match.models import Rack
-
-    return (
-        Rack.query.filter(Rack.match_id == match.id, Rack.is_deleted.is_(False))
-        .order_by(Rack.rack_number)
+    righe = (
+        GaraClassification.query.filter_by(gara_id=gara.id)
+        .order_by(GaraClassification.position, GaraClassification.user_id)
         .all()
     )
-
-
-def _triangoli_per_giocatore(match) -> Counter:
-    return Counter(r.winner_id for r in _triangoli_attivi(match))
-
-
-def _gira_triangoli(match, p1: int, p2: int) -> List[Dict[str, Any]]:
-    """Gira il vincitore del minimo numero di triangoli. Restituisce quali."""
-    da_girare = p1 - (match.player1_score or 0)
-    if da_girare > 0:
-        da, a = match.player2_id, match.player1_id
-    else:
-        da, a = match.player1_id, match.player2_id
-    quanti = abs(da_girare)
-
-    candidati = [r for r in _triangoli_attivi(match) if r.winner_id == da]
-    # Prima quelli senza runout, poi dall'ultimo: un runout girato andrebbe
-    # tolto, e un fatto in meno è meglio di uno in più.
-    candidati.sort(key=lambda r: (bool(r.is_run_out), -r.rack_number))
-    if len(candidati) < quanti:
-        raise CorrezioneRifiutata("Non ci sono abbastanza triangoli da girare")
-
-    oggi = utc_now().strftime("%Y-%m-%d")
-    girati = []
-    for rack in candidati[:quanti]:
-        aveva_runout = bool(rack.is_run_out)
-        rack.winner_id = a
-        rack.is_run_out = False
-        nota = f"Vincitore corretto il {oggi}: era {_nome(da)}."
-        rack.admin_note = (
-            f"{rack.admin_note} {nota}".strip() if rack.admin_note else nota
+    return tuple(
+        RigaClassifica(
+            posizione=r.shown_position or r.position,
+            user_id=r.user_id,
+            nome=_nome(r.user_id),
+            vinte=r.matches_won or 0,
+            differenza=r.rack_difference or 0,
         )
-        db.session.add(rack)
-        girati.append(
-            {
-                "rack_number": rack.rack_number,
-                "da": _nome(da),
-                "a": _nome(a),
-                "runout_tolto": aveva_runout,
-            }
-        )
-    return girati
-
-
-# ---------------------------------------------------------------- ricalcolo
-
-
-def _ricalcola(gara) -> None:
-    """Rifà tutto ciò che discende dai risultati, come lo farebbe la chiusura."""
-    from models.classification.campionato_classification import (
-        ClassificationService,
+        for r in righe
+        if r.position is not None
     )
+
+
+def _generale(gara) -> Tuple[RigaClassifica, ...]:
+    from models.campionato.statistics_service import TournamentStatisticsService
+
+    if not gara.campionato_id:
+        return ()
+    return tuple(
+        RigaClassifica(
+            posizione=dati.get("shown_position", posizione),
+            user_id=dati["user_id"],
+            nome=_nome(dati["user_id"]),
+            vinte=dati.get("total_matches_won") or 0,
+            differenza=dati.get("total_rack_difference") or 0,
+            punti=dati.get("total_points"),
+        )
+        for posizione, dati in TournamentStatisticsService().classifica_generale(
+            gara.campionato_id
+        )
+    )
+
+
+def _spareggi_registrati(gara) -> Tuple[FrozenSet[int], ...]:
+    from models.competition.spareggio_service import SpareggioService
+
+    return tuple(
+        frozenset(p["user_id"] for p in gruppo["players"])
+        for gruppo in SpareggioService.get_all_ssr_groups(gara.id)
+        if any(p["current_ssr_score"] for p in gruppo["players"])
+    )
+
+
+def _nome(user_id: Optional[int]) -> str:
+    from models.user.models import User
+
+    utente = db.session.get(User, user_id) if user_id else None
+    return utente.username if utente else "—"
+
+
+# ---------------------------------------------------------------- i conti
+
+
+@contextmanager
+def conti_rifatti(
+    gara, autore_id: int, note: Optional[str], giocatori: Sequence[int]
+) -> Iterator[None]:
+    """Dentro il blocco si corregge un risultato; all'uscita tornano i conti.
+
+    `giocatori` sono quelli della partita corretta: le vittorie di una partita
+    contano per i traguardi. Il chiamante ha già la sua transazione.
+
+    Raises:
+        MotivoMancante: se cambia chi ha vinto la gara e `note` è vuota.
+    """
+    prima = Fotografia.di(gara)
+
+    yield
+
+    _ricalcola_turni(gara)
+    _togli_spareggi_superati(gara, prima.spareggi, autore_id)
+    _chiudi(gara)
+    dopo = Fotografia.di(gara)
+    if dopo.vincitore != prima.vincitore and not (note or "").strip():
+        raise MotivoMancante(
+            _("Cambia chi ha vinto la gara: scrivi perché correggi il risultato.")
+        )
+    premiati = _sposta_premi(gara, prima, dopo)
+    _riallinea_traguardi(set(giocatori) | premiati)
+    _avvisa_il_podio(gara, prima, dopo, autore_id, note)
+
+
+def _ricalcola_turni(gara) -> None:
     from models.classification.gara_classification import (
         StrategyBasedClassificationService,
     )
-    from models.classification.models import Classification
-    from models.competition.spareggio_service import SpareggioService
     from models.match.models import Match
-    from models.rating.calculation_service import RatingCalculationService
 
     db.session.flush()
-    turni = sorted(
-        {
-            riga[0]
-            for riga in db.session.query(Match.round_number)
-            .filter(Match.gara_id == gara.id, Match.round_number.isnot(None))
-            .distinct()
-        }
-    )
+    turni = [
+        numero
+        for (numero,) in db.session.query(Match.round_number)
+        .filter(Match.gara_id == gara.id, Match.round_number.isnot(None))
+        .distinct()
+        .order_by(Match.round_number)
+    ]
     servizio = StrategyBasedClassificationService()
     for turno in turni:
         servizio.calculate_round_classification(gara.id, turno)
     if turni:
         servizio.calculate_gara_classification(gara.id)
-    # È il passo con cui la chiusura scrive le posizioni (StateService.complete):
-    # chi resta pari dopo la catena condivide la posizione.
+
+
+def _chiudi(gara) -> None:
+    """Le posizioni come le scrive la chiusura, e la copia del campionato."""
+    from models.classification.models import Classification
+    from models.competition.spareggio_service import SpareggioService
+    from models.storia.ricalcolo import ricalcola_campionato
+
     SpareggioService.apply_final_positions(gara.id)
-
+    db.session.flush()
     # Le righe del campionato sono una copia (ADR-073): si rinfrescano se ci
-    # sono, e non si creano se non ci sono — stessa regola dell'ADR-048.
-    if gara.campionato_id and (
-        db.session.query(Classification.id)
-        .filter(Classification.campionato_id == gara.campionato_id)
-        .first()
-        is not None
+    # sono, e non si creano se non ci sono (ADR-048).
+    if (
+        gara.campionato_id
+        and Classification.query.filter_by(campionato_id=gara.campionato_id).first()
     ):
-        ClassificationService.update_campionato_classification(gara.campionato_id)
-
-    RatingCalculationService.recalculate_all_pools()
+        ricalcola_campionato(gara.campionato_id)
     db.session.flush()
 
 
-# ---------------------------------------------------------------- podio
+def _togli_spareggi_superati(
+    gara, registrati: Tuple[FrozenSet[int], ...], autore_id: int
+) -> None:
+    """Toglie i punteggi dove sono a pari giocatori che non hanno tirato insieme."""
+    from models.classification.models import GaraClassification
+    from models.competition.spareggio_service import SpareggioService
+    from models.storia.service import StoriaModificheService
+    from models.user.models import User
+
+    db.session.flush()
+    for gruppo in SpareggioService.get_all_ssr_groups(gara.id):
+        punteggi = {p["user_id"]: p["current_ssr_score"] for p in gruppo["players"]}
+        if not any(punteggi.values()) or _hanno_tirato_insieme(punteggi, registrati):
+            continue
+        GaraClassification.query.filter(
+            GaraClassification.gara_id == gara.id,
+            GaraClassification.user_id.in_(punteggi),
+        ).update({"spot_shot_wins": 0}, synchronize_session="fetch")
+        StoriaModificheService.registra_spareggio_annullato(
+            gara.id,
+            {chi: punti for chi, punti in punteggi.items() if punti},
+            db.session.get(User, autore_id),
+        )
 
 
-def _transazioni_podio(gara_id: int) -> List[Any]:
-    from models.gamification.models import XPTransaction, XPTransactionType
+def _hanno_tirato_insieme(
+    punteggi: Dict[int, Optional[int]], registrati: Tuple[FrozenSet[int], ...]
+) -> bool:
+    """Se i punteggi di chi è a pari vengono dallo stesso spareggio.
 
-    righe = XPTransaction.query.filter(
-        XPTransaction.transaction_type == XPTransactionType.TOURNAMENT_PODIUM
-    ).all()
+    Una correzione può separare due giocatori che avevano tirato e un'altra
+    rimetterli a pari: i punteggi sono ancora lì, e tornano a valere.
+    """
+    chi = frozenset(punteggi)
+    if any(chi <= gruppo for gruppo in registrati):
+        return True
+    return all(punteggi.values()) and not any(chi & gruppo for gruppo in registrati)
+
+
+# ---------------------------------------------------------------- i premi
+
+
+def _sposta_premi(gara, prima: Fotografia, dopo: Fotografia) -> Set[int]:
+    """Vittoria e podio passano a chi li merita ora. Restituisce chi è toccato.
+
+    La riga di chi perde il premio si **cancella**: i traguardi contano le
+    righe, e un movimento negativo dello stesso tipo varrebbe come un premio
+    in più. La traccia della correzione è `MatchCorrection`.
+    """
+    from models.gamification.config_service import GamificationConfigService
+    from models.gamification.level_service import LevelService
+    from models.gamification.models import XPTransactionType
+
+    if gara.is_prova:
+        return set()
+    toccati: Set[int] = set()
+    for tipo, avevano, hanno in (
+        (
+            XPTransactionType.TOURNAMENT_WIN,
+            {prima.vincitore} - {None},
+            {dopo.vincitore} - {None},
+        ),
+        (XPTransactionType.TOURNAMENT_PODIUM, set(prima.podio), set(dopo.podio)),
+    ):
+        righe = _premi_della_gara(gara.id, tipo)
+        for riga in righe:
+            if riga.user_id in avevano - hanno:
+                db.session.delete(riga)
+                toccati.add(riga.user_id)
+        db.session.flush()
+        gia_premiati = {riga.user_id for riga in righe}
+        for user_id in sorted(hanno - avevano - gia_premiati):
+            posizione = dopo.posizione(user_id)
+            LevelService.award_xp(
+                user_id=user_id,
+                xp_amount=GamificationConfigService.get_xp_rate(tipo),
+                transaction_type=tipo,
+                reason=f"Finished {posizione} in tournament {gara.id}",
+                related_entities={"gara_id": gara.id, "position": posizione},
+            )
+            toccati.add(user_id)
+    db.session.flush()
+    return toccati
+
+
+def _premi_della_gara(gara_id: int, tipo) -> List[Any]:
+    from models.gamification.models import XPTransaction
+
     risultato = []
-    for riga in righe:
+    for riga in XPTransaction.query.filter_by(transaction_type=tipo):
         try:
             legati = json.loads(riga.related_entities or "{}")
         except (ValueError, TypeError):
@@ -625,307 +333,339 @@ def _transazioni_podio(gara_id: int) -> List[Any]:
     return risultato
 
 
-def _podi_registrati(gara_id: int) -> Set[int]:
-    return {t.user_id for t in _transazioni_podio(gara_id)}
-
-
-def _vincitore_gara(gara) -> Optional[int]:
-    from models.classification.models import GaraClassification
-
-    primi = GaraClassification.query.filter_by(gara_id=gara.id, position=1).all()
-    return primi[0].user_id if len(primi) == 1 else None
-
-
-def _podio_della_chiusura(gara) -> Set[int]:
-    """Chi ha ricevuto l'XP di podio alla chiusura, secondo la regola di allora.
-
-    `StateService.complete` passa all'handler le righe di
-    `RoundClassification.ordered_for_display` dell'ultimo turno, e l'handler
-    premia le **prime tre**, vincitore escluso: con un pari merito a cavallo
-    del terzo posto qualcuno dei pari resta fuori, e decide l'ordine di
-    elencazione. Serve al controllo di fedeltà, che deve confrontare il
-    registro con la regola che l'ha scritto.
-    """
-    from models.classification.models import RoundClassification
-    from models.competition.spareggio_service import SpareggioService
-    from models.user.models import User
-
-    righe = RoundClassification.ordered_for_display(
-        gara.id, SpareggioService.effective_final_round(gara)
-    )
-    if not righe:
-        return set()
-    vincitore = righe[0].user_id
-    premiati = set()
-    for riga in righe[:3]:
-        if riga.user_id == vincitore:
-            continue
-        utente = db.session.get(User, riga.user_id)
-        if utente is not None and not utente.is_admin:
-            premiati.add(riga.user_id)
-    return premiati
-
-
-def _podio_atteso(gara) -> Set[int]:
-    """Chi deve avere l'XP di podio dopo la correzione: sul podio, vincitore escluso.
-
-    Il vincitore ha `TOURNAMENT_WIN`, non il podio. A pari merito sul terzo
-    posto il podio è di **tutti** i pari: «3° pari merito» è un terzo posto.
-    È una decisione dell'utente del 2026-11-19, presa per questa correzione,
-    e diverge apposta da `_podio_della_chiusura`, che premia le prime tre
-    righe. Gli admin non ricevono XP (`LevelService.award_xp`).
-    """
-    from models.classification.models import GaraClassification
-    from models.user.models import User
-
-    vincitore = _vincitore_gara(gara)
-    righe = GaraClassification.query.filter(
-        GaraClassification.gara_id == gara.id, GaraClassification.position <= 3
-    ).all()
-    attesi = set()
-    for riga in righe:
-        if riga.user_id == vincitore:
-            continue
-        utente = db.session.get(User, riga.user_id)
-        if utente is not None and not utente.is_admin:
-            attesi.add(riga.user_id)
-    return attesi
-
-
-def _sposta_podio(gara, registrati: Set[int]) -> Dict[str, Set[int]]:
-    """Toglie l'XP di podio a chi non è più sul podio e lo dà a chi c'è entrato.
-
-    La riga di chi esce si **cancella**, non si compensa: il traguardo «podio»
-    conta le righe `TOURNAMENT_PODIUM` (`AchievementMetrics`), e un movimento
-    negativo dello stesso tipo varrebbe come un podio in più. La traccia della
-    correzione resta su `MatchCorrection`. Chi entra riceve l'XP da
-    `LevelService.award_xp`, come alla chiusura.
-    """
-    from models.classification.models import GaraClassification
-    from models.gamification.config_service import GamificationConfigService
-    from models.gamification.level_service import LevelService
-    from models.gamification.models import XPTransactionType
-
-    attesi = _podio_atteso(gara)
-    tolti = registrati - attesi
-    dati = attesi - registrati
-
-    for riga in _transazioni_podio(gara.id):
-        if riga.user_id in tolti:
-            db.session.delete(riga)
-    db.session.flush()
-
-    xp = GamificationConfigService.get_xp_rate(XPTransactionType.TOURNAMENT_PODIUM)
-    for user_id in sorted(dati):
-        riga = GaraClassification.query.filter_by(
-            gara_id=gara.id, user_id=user_id
-        ).first()
-        posizione = riga.position if riga else None
-        LevelService.award_xp(
-            user_id=user_id,
-            xp_amount=xp,
-            transaction_type=XPTransactionType.TOURNAMENT_PODIUM,
-            reason=f"Finished {posizione} in tournament {gara.id}",
-            related_entities={"gara_id": gara.id, "position": posizione},
-        )
-    db.session.flush()
-    return {"tolti": tolti, "dati": dati}
-
-
-def _riallinea_traguardi(
-    perdono: Iterable[Optional[int]], guadagnano: Iterable[Optional[int]]
-) -> Dict[str, Any]:
+def _riallinea_traguardi(giocatori: Set[int]) -> None:
     """Livelli e traguardi di chi la correzione ha toccato.
 
-    Prima la revoca (che restituisce l'XP del traguardo con un movimento), poi
-    il livello dal registro, poi lo sblocco: è l'ordine dell'ADR-048.
+    Prima la revoca, che restituisce l'esperienza del traguardo con un
+    movimento, poi il livello dal registro, poi lo sblocco: è l'ordine
+    dell'ADR-048.
     """
     from models.gamification.achievement_service import AchievementService
     from models.gamification.recalc_service import GamificationRecalcService
+    from models.user.models import User
 
-    tolti: Dict[str, List[str]] = {}
-    sbloccati: Dict[str, List[str]] = {}
-    toccati = {u for u in list(perdono) + list(guadagnano) if u}
-    for user_id in sorted(u for u in set(perdono) if u):
-        revocati = AchievementService.revoke_no_longer_earned(user_id, METRICHE_TOCCATE)
-        if revocati:
-            tolti[_nome(user_id)] = revocati
-    db.session.flush()
-    for user_id in sorted(toccati):
+    for user_id in sorted(giocatori):
+        utente = db.session.get(User, user_id)
+        if utente is None or utente.is_admin:
+            continue
+        AchievementService.revoke_no_longer_earned(user_id, METRICHE_TOCCATE)
+        db.session.flush()
         GamificationRecalcService._rebuild_level(user_id)
-        nuovi = AchievementService.reconcile_achievements(user_id)
-        if nuovi:
-            sbloccati[_nome(user_id)] = nuovi
+        AchievementService.reconcile_achievements(user_id)
     db.session.flush()
-    return {"tolti": tolti, "sbloccati": sbloccati}
 
 
-# ---------------------------------------------------------------- fotografie
+# ---------------------------------------------------------------- gli avvisi
 
 
-#: Le posizioni mostrate vuote valgono la posizione (`PosizioneMostrataMixin`):
-#: sulle righe scritte prima del 2026-10-11 sono NULL, e un ricalcolo le
-#: riempie con lo stesso numero. Non è una differenza.
-_RIPIEGHI = {
-    "shown_position": "position",
-    "shown_group_position": "group_position",
-    "shown_previous_position": "previous_position",
-}
+def _avvisa_il_podio(
+    gara,
+    prima: Fotografia,
+    dopo: Fotografia,
+    autore_id: int,
+    note: Optional[str] = None,
+    spareggio: bool = False,
+) -> None:
+    """Una notifica a chi entra, esce o cambia posto sul podio.
 
+    `spareggio` dice che cosa è successo: uno spareggio registrato, invece di
+    un risultato corretto.
+    """
+    from models.notification.models import NotificationType
+    from models.notification.services import NotificationService
 
-#: Annotazioni di `GaraClassification` che nessuno legge: le scrive solo
-#: `calculate_gara_classification` (chi era pari con chi, se lo spareggio l'ha
-#: sciolto), e né pagine, né servizi, né export le usano — le posizioni e i
-#: punteggi SSR stanno in colonne loro, che restano nel confronto. Una gara
-#: chiusa senza passare da quel calcolo le ha ai valori di default: in
-#: produzione, Ronin Cup 2 gara 3, il 2026-11-19. Non è uno stato diverso.
-_ANNOTAZIONI = {"tied_with_player_ids", "tiebreaker_resolved"}
-
-
-def _riga(oggetto) -> Tuple:
-    """Una riga come tupla confrontabile: niente id, date, né annotazioni."""
-    valori = {}
-    for colonna in oggetto.__table__.columns:
-        nome = colonna.name
-        if nome == "id" or nome in _ANNOTAZIONI:
+    perche = (note or "").strip()
+    for user_id in sorted({r.user_id for r in dopo.classifica}):
+        era, adesso = prima.posizione(user_id), dopo.posizione(user_id)
+        if era == adesso or user_id == autore_id:
             continue
-        valore = getattr(oggetto, colonna.key)
-        if isinstance(valore, (datetime, date)):
+        if min(p for p in (era, adesso) if p is not None) > 3:
             continue
-        if isinstance(valore, float):
-            valore = round(valore, 6)
-        if hasattr(valore, "value"):
-            valore = valore.value
-        if isinstance(valore, (list, dict)):
-            valore = json.dumps(valore, sort_keys=True)
-        valori[nome] = valore
-    for mostrata, base in _RIPIEGHI.items():
-        if mostrata in valori and valori[mostrata] is None:
-            valori[mostrata] = valori.get(base)
-    return tuple(sorted(valori.items()))
-
-
-def _fotografia(gara) -> Dict[str, Any]:
-    from models.campionato.statistics_service import TournamentStatisticsService
-    from models.classification.models import (
-        Classification,
-        GaraClassification,
-        RoundClassification,
-    )
-    from models.match.models import Match
-    from models.rating.models import MatchRatingHistory, PlayerRating
-    from models.user.models import User
-
-    db.session.flush()
-    db.session.expire_all()
-
-    def multiinsieme(righe):
-        return Counter(_riga(r) for r in righe)
-
-    generale: List[Tuple[Any, ...]] = []
-    if gara.campionato_id:
-        for posizione, dati in TournamentStatisticsService().classifica_generale(
-            gara.campionato_id
-        ):
-            generale.append(
-                (
-                    dati.get("shown_position", posizione),
-                    _nome(dati["user_id"]),
-                    dati.get("total_matches_won"),
-                    dati.get("total_rack_difference"),
-                    dati.get("total_points"),
-                )
+        dati = {
+            "gara": gara.display_name,
+            "chi": _nome(autore_id),
+            "adesso": adesso,
+            "era": era,
+        }
+        if spareggio:
+            testo = lazy_gettext(
+                "%(chi)s ha registrato lo spareggio di %(gara)s: ora sei "
+                "%(adesso)s°, eri %(era)s°.",
+                **dati,
             )
-
-    partite = Match.query.filter_by(gara_id=gara.id).all()
-    return {
-        "partita": {
-            m.id: {"player1_score": m.player1_score, "player2_score": m.player2_score}
-            for m in partite
-        },
-        "gara": multiinsieme(GaraClassification.query.filter_by(gara_id=gara.id)),
-        "turni": multiinsieme(RoundClassification.query.filter_by(gara_id=gara.id)),
-        "campionato": multiinsieme(
-            Classification.query.filter_by(campionato_id=gara.campionato_id)
-            if gara.campionato_id
-            else []
-        ),
-        "elo_utenti": {u.id: u.elo_rating for u in User.query.all()},
-        "rating": multiinsieme(PlayerRating.query.all()),
-        "storia_rating": multiinsieme(MatchRatingHistory.query.all()),
-        "podi": _podi_registrati(gara.id),
-        "righe_gara": [
-            (
-                r.shown_position or r.position,
-                _nome(r.user_id),
-                r.matches_won,
-                r.rack_difference,
+        elif era is not None:
+            testo = lazy_gettext(
+                "%(chi)s ha corretto un risultato di %(gara)s: ora sei "
+                "%(adesso)s°, eri %(era)s°.",
+                **dati,
             )
-            for r in GaraClassification.query.filter_by(gara_id=gara.id).order_by(
-                GaraClassification.position, GaraClassification.user_id
-            )
-        ],
-        "generale": generale,
-    }
-
-
-_CONFRONTATE = (
-    "gara",
-    "turni",
-    "campionato",
-    "elo_utenti",
-    "rating",
-    "storia_rating",
-)
-
-
-def _differenze(prima: Dict[str, Any], dopo: Dict[str, Any]) -> List[str]:
-    """Dove due fotografie divergono, in righe leggibili da una console."""
-    diverse = []
-    for chiave in _CONFRONTATE:
-        if prima[chiave] == dopo[chiave]:
-            continue
-        if isinstance(prima[chiave], Counter):
-            in_meno = list((prima[chiave] - dopo[chiave]).elements())
-            in_piu = list((dopo[chiave] - prima[chiave]).elements())
-            riga = f"{chiave}: {len(in_meno)} righe salvate diverse dal ricalcolo"
-            if len(in_meno) != len(in_piu):
-                riga += f" (salvate {len(in_meno)}, ricalcolate {len(in_piu)})"
-            if in_meno and in_piu:
-                a, b = dict(in_meno[0]), dict(in_piu[0])
-                campi = [k for k in a if a.get(k) != b.get(k)]
-                esempio = ", ".join(f"{k} {a.get(k)} → {b.get(k)}" for k in campi[:4])
-                riga += f"; per esempio {esempio}"
-            diverse.append(riga)
         else:
-            cambiati = [
-                k for k in prima[chiave] if prima[chiave].get(k) != dopo[chiave].get(k)
-            ]
-            esempi = ", ".join(
-                f"{_nome(k)} {prima[chiave].get(k)} → {dopo[chiave].get(k)}"
-                for k in cambiati[:5]
+            testo = lazy_gettext(
+                "%(chi)s ha corretto un risultato di %(gara)s: ora sei %(adesso)s°.",
+                **dati,
             )
-            diverse.append(f"{chiave}: {len(cambiati)} valori diversi ({esempi})")
-    return diverse
+        NotificationService.create_notification(
+            user_id=user_id,
+            notification_type=NotificationType.TOURNAMENT_RESULTS,
+            title=lazy_gettext("La classifica finale è cambiata"),
+            message=lambda testo=testo: f"{testo} «{perche}»" if perche else str(testo),
+            related_entities={"gara_id": gara.id},
+            action_url=f"/gara/{gara.id}/registro",
+            action_text=lazy_gettext("Guarda che cosa è cambiato"),
+        )
 
 
-def _differenze_elo(prima: Dict[str, Any], dopo: Dict[str, Any]) -> List[Tuple]:
-    cambiati = []
-    for user_id, valore in prima["elo_utenti"].items():
-        nuovo = dopo["elo_utenti"].get(user_id)
-        if nuovo != valore:
-            cambiati.append((_nome(user_id), valore, nuovo))
-    return sorted(cambiati)
+# ---------------------------------------------------------------- l'anteprima
 
 
-def _leggibile_gara(foto: Dict[str, Any]) -> List[Tuple]:
-    return foto["righe_gara"]
+@dataclass(frozen=True)
+class Anteprima:
+    """Cosa cambia se la correzione si fa davvero."""
+
+    prima: Fotografia
+    dopo: Fotografia
+    avvisi: List[str] = field(default_factory=list)
+
+    @property
+    def cambia_vincitore(self) -> bool:
+        return self.prima.vincitore != self.dopo.vincitore
+
+    @property
+    def vincitori(self) -> Tuple[str, str]:
+        return _nome(self.prima.vincitore), _nome(self.dopo.vincitore)
+
+    @property
+    def classifica(self) -> List[Tuple[Optional[RigaClassifica], RigaClassifica]]:
+        """La classifica nuova, ogni riga con quella che era."""
+        return _accoppiate(self.prima.classifica, self.dopo.classifica)
+
+    @property
+    def generale(self) -> List[Tuple[Optional[RigaClassifica], RigaClassifica]]:
+        """Le sole righe della classifica del campionato che cambiano."""
+        return [
+            (era, adesso)
+            for era, adesso in _accoppiate(self.prima.generale, self.dopo.generale)
+            if era != adesso
+        ]
+
+    @property
+    def elo(self) -> List[Tuple[str, Optional[int], Optional[int]]]:
+        cambiati = (
+            (_nome(chi), valore, self.dopo.elo.get(chi))
+            for chi, valore in self.prima.elo.items()
+        )
+        return sorted(c for c in cambiati if c[1] != c[2])
 
 
-def _nome(user_id: Optional[int]) -> str:
-    from models.user.models import User
+def _accoppiate(
+    prima: Tuple[RigaClassifica, ...], dopo: Tuple[RigaClassifica, ...]
+) -> List[Tuple[Optional[RigaClassifica], RigaClassifica]]:
+    era = {r.user_id: r for r in prima}
+    return [(era.get(r.user_id), r) for r in dopo]
 
-    if not user_id:
-        return "—"
-    utente = db.session.get(User, user_id)
-    return utente.username if utente else f"#{user_id}"
+
+class _SoloProva(DomainError):
+    """Porta fuori l'anteprima annullando la transazione.
+
+    `DomainError`, così l'annullamento voluto non finisce nel log come guasto.
+    """
+
+    def __init__(self, esito: Anteprima):
+        super().__init__("anteprima")
+        self.esito = esito
+
+
+def anteprima(
+    match_id: int,
+    player1_score: int,
+    player2_score: int,
+    corrected_by_id: int,
+    player3_score: Optional[int] = None,
+    sets: Optional[Sequence[Tuple[int, int]]] = None,
+) -> Anteprima:
+    """Cosa succederebbe correggendo: la correzione vera, poi annullata.
+
+    Raises:
+        ValueError: se la correzione non è ammessa, con lo stesso motivo.
+    """
+    from models.gamification.frontend_bridge import senza_animazioni
+
+    try:
+        with senza_animazioni():
+            _prova(
+                match_id=match_id,
+                player1_score=player1_score,
+                player2_score=player2_score,
+                player3_score=player3_score,
+                sets=sets,
+                corrected_by_id=corrected_by_id,
+            )
+    except _SoloProva as prova:
+        return prova.esito
+    raise AssertionError("l'anteprima finisce sempre annullando la transazione")
+
+
+@transactional(domain="match")
+def _prova(match_id: int, **punteggi: Any) -> None:
+    from models.match.correction_service import MatchCorrectionService
+    from models.match.models import Match
+
+    match = db.session.get(Match, match_id)
+    if match is None or match.gara is None:
+        raise NotFoundError(_("Partita non trovata"))
+    gara = match.gara
+    prima = Fotografia.di(gara)
+    avvisi = _avvisi_prima(gara)
+    # Il motivo lo si chiede guardando l'anteprima: qui basta che ci sia.
+    MatchCorrectionService.correct_result(match_id, note="—", **punteggi)
+    dopo = Fotografia.di(gara)
+    raise _SoloProva(Anteprima(prima, dopo, avvisi + _avvisi_dopo(gara, prima)))
+
+
+def _avvisi_prima(gara) -> List[str]:
+    """Se la classifica salvata non è quella che i risultati di oggi danno."""
+    salvata = _classifica(gara)
+    _ricalcola_turni(gara)
+    _chiudi(gara)
+    if _classifica(gara) == salvata:
+        return []
+    return [
+        _(
+            "La classifica di questa gara è stata calcolata con regole più "
+            "vecchie: una parte delle differenze non dipende dalla correzione."
+        )
+    ]
+
+
+def _avvisi_dopo(gara, prima: Fotografia) -> List[str]:
+    avvisi = []
+    if any(_da_registrare(gara)) and prima.spareggi != _spareggi_registrati(gara):
+        avvisi.append(
+            _(
+                "Lo spareggio già registrato non decide più: resta un pari "
+                "merito, finché non registri lo spareggio nuovo."
+            )
+        )
+    elif any(_da_registrare(gara)):
+        avvisi.append(
+            _("Resta un pari merito sul podio: puoi registrare lo spareggio dopo.")
+        )
+    if gara.campionato_id:
+        avvisi += _avvisi_del_campionato(gara)
+    return avvisi
+
+
+def _da_registrare(gara) -> List[Any]:
+    from models.competition.spareggio_service import SpareggioService
+
+    if not SpareggioService.tiebreakers_apply_to(gara):
+        return []
+    return list(SpareggioService.detect_tiebreakers(gara.id))
+
+
+def _avvisi_del_campionato(gara) -> List[str]:
+    from models.competition.models import Gara
+    from models.playoff.models import PlayoffConfiguration
+    from models.playoff.proposta_inviti import proposta_inviti
+
+    avvisi = []
+    configurazioni = PlayoffConfiguration.query.filter_by(
+        campionato_id=gara.campionato_id
+    )
+    if any(proposta_inviti(c.id) is not None for c in configurazioni):
+        avvisi.append(
+            _(
+                "Gli inviti ai playoff restano quelli mandati. Nella pagina del "
+                "campionato trovi la proposta per aggiornarli."
+            )
+        )
+    gia_partite = (
+        Gara.query.filter(
+            Gara.campionato_id == gara.campionato_id,
+            Gara.number > (gara.number or 0),
+            Gara.status.notin_(
+                [
+                    GaraStatus.SETUP.value,
+                    GaraStatus.INSCRIPTION.value,
+                    GaraStatus.CANCELLED.value,
+                ]
+            ),
+        )
+        .order_by(Gara.number)
+        .all()
+    )
+    for altra in gia_partite:
+        avvisi.append(
+            _(
+                "%(gara)s è già partita: i suoi abbinamenti restano quelli.",
+                gara=altra.display_name,
+            )
+        )
+    return avvisi
+
+
+# ---------------------------------------------------------------- spareggio
+
+
+@transactional(domain="competition")
+def registra_spareggio(
+    gara_id: int, posizione: int, punteggi: Dict[int, int], autore: Any
+) -> None:
+    """Registra, o corregge, lo spareggio di un pari merito a gara conclusa.
+
+    Le regole sui punteggi sono quelle di sempre (`save_ssr_scores_for_group`).
+    Nessuna partita cambia, quindi l'ELO non si muove.
+
+    Raises:
+        ConflictError: se la gara non è conclusa.
+        ValidationError: se i punteggi non sciolgono quel pari merito.
+    """
+    from models.competition.models import Gara
+    from models.competition.spareggio_service import SpareggioService
+    from models.storia.service import StoriaModificheService
+
+    gara = db.session.get(Gara, gara_id)
+    if gara is None:
+        raise NotFoundError(_("Gara non trovata"))
+    if gara.status != GaraStatus.COMPLETED.value:
+        raise ConflictError(_("La gara non è conclusa"))
+
+    prima = Fotografia.di(gara)
+    gruppi = SpareggioService.get_all_ssr_groups(gara.id)
+    di_prima = {
+        p["user_id"]: p["current_ssr_score"]
+        for gruppo in gruppi
+        if gruppo["position"] == posizione
+        for p in gruppo["players"]
+        if p["current_ssr_score"] is not None
+    }
+    if not any(di_prima.values()):
+        di_prima = {}  # tutti a zero: lo spareggio non si era giocato
+    salvato, messaggio = SpareggioService.save_ssr_scores_for_group(
+        gara.id, posizione, punteggi
+    )
+    if not salvato:
+        raise ValidationError(str(messaggio))
+    _chiudi(gara)
+    if any(
+        g["position"] == posizione for g in SpareggioService.detect_tiebreakers(gara.id)
+    ):
+        raise ValidationError(_("Questi punteggi non sciolgono il pari merito"))
+
+    StoriaModificheService.registra_spareggio_a_gara_conclusa(
+        gara.id, di_prima, punteggi, autore
+    )
+    dopo = Fotografia.di(gara)
+    _riallinea_traguardi(_sposta_premi(gara, prima, dopo))
+    _avvisa_il_podio(gara, prima, dopo, autore.id, spareggio=True)
+
+
+__all__ = [
+    "Anteprima",
+    "Fotografia",
+    "MotivoMancante",
+    "RigaClassifica",
+    "anteprima",
+    "conti_rifatti",
+    "registra_spareggio",
+]

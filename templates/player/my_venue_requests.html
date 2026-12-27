@@ -30,10 +30,7 @@
             {% for request in requests %}
             <tr>
                 <td>
-                    <strong>{{ request.venue.name }}</strong>
-                    {% if request.is_contested %}
-                    <div style="margin-top: 4px;"><span class="c7-state c7-state--warn">{{ _("Contesa") }}</span></div>
-                    {% endif %}
+                    <a href="{{ url_for('admin.venue.venue_detail', venue_id=request.venue_id) }}"><strong>{{ request.venue.name }}</strong></a>
                 </td>
                 <td class="text-muted"><span class="c7-num">{{ request.requested_at|datetime_local }}</span></td>
                 <td>
@@ -56,7 +53,7 @@
                     {% endif %}
                 </td>
                 <td class="text-muted" style="font-weight: 600;">
-                    {% if request.notes %}{{ request.notes }}{% else %}<span style="color: var(--c7-ink-faint);">—</span>{% endif %}
+                    {% if request.admin_notes %}{{ request.admin_notes }}{% elif request.notes %}{{ request.notes }}{% else %}<span style="color: var(--c7-ink-faint);">—</span>{% endif %}
                 </td>
                 <td class="c7-cell-actions">
                     {% if request.status == "pending" %}

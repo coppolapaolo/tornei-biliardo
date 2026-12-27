@@ -31,7 +31,6 @@ from models.user.role_enum import UserRole
 # These imports are used for service composition and delegation
 from .profile_service import UserProfileService  # noqa: F401
 from .permission_service import UserPermissionService  # noqa: F401
-from .venue_manager_service import VenueManagerService  # noqa: F401
 
 
 class UserServiceCore:
@@ -51,7 +50,6 @@ class UserService:
     This class now delegates to specialized services while keeping back-compat:
     - UserProfileService: User CRUD and authentication
     - UserPermissionService: Roles and director requests
-    - VenueManagerService: Venue management workflow
 
     All methods delegate to the appropriate specialized service.
     """
@@ -474,40 +472,3 @@ class UserDeletionService:
         """
         user.soft_delete()
         # Transaction managed by @transactional decorator
-
-
-# REMOVED: VenueManagerRequestService - functionality moved to VenueManagerService
-# All methods now available in venue_manager_service.py with improved implementation
-
-
-class VenueManagementService:
-    """Service facade for venue management operations.
-
-    This class provides backward compatibility by delegating to VenueManagerService.
-    All new development should use VenueManagerService directly.
-    """
-
-    @staticmethod
-    def assign_venue_manager(user_id: int, venue_id: int, assigned_by: User):
-        """Delegate to VenueManagerService for venue manager assignment."""
-        return VenueManagerService.assign_venue_manager(user_id, venue_id, assigned_by)
-
-    @staticmethod
-    def revoke_venue_manager(assignment_id: int, revoked_by: User):
-        """Delegate to VenueManagerService for venue manager revocation."""
-        return VenueManagerService.revoke_venue_manager(assignment_id, revoked_by)
-
-    @staticmethod
-    def get_venue_assignments(venue_id: int):
-        """Delegate to VenueManagerService for venue assignments."""
-        return VenueManagerService.get_venue_assignments(venue_id)
-
-    @staticmethod
-    def get_venue_manager(venue_id: int):
-        """Delegate to VenueManagerService for venue manager lookup."""
-        return VenueManagerService.get_venue_manager(venue_id)
-
-    @staticmethod
-    def get_user_venues(user_id: int):
-        """Delegate to VenueManagerService for user managed venues."""
-        return VenueManagerService.get_managed_venues(user_id)

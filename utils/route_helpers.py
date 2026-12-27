@@ -8,13 +8,13 @@ Reduces boilerplate for common patterns:
 """
 
 import logging
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Union
 
 from flask import abort, flash, jsonify, make_response, redirect, request
 from flask_babel import gettext as _
 
 from models.base import db
-from models.exceptions import http_status_for_exception
+from models.exceptions import DatabaseBusyError, http_status_for_exception
 
 logger = logging.getLogger(__name__)
 
@@ -122,7 +122,7 @@ def handle_ajax_service_action(
 def handle_service_action(
     action: Callable[[], Any],
     redirect_url: str,
-    success_message: Optional[str],
+    success_message: Union[str, Callable[[Any], str], None],
     error_prefix: Optional[str] = "Errore",
 ):
     """Execute a service action with standard error handling and redirect.
@@ -134,7 +134,8 @@ def handle_service_action(
         action: Callable to execute (typically a service method call).
         redirect_url: URL to redirect to after success or error.
         success_message: Flash message on success. Use None when the page
-            itself shows the result and a toast would only be noise.
+            itself shows the result and a toast would only be noise. A
+            callable receives what the action returned.
         error_prefix: Prefix for business error messages.
             Use None to flash the raw error message without prefix.
 
@@ -146,7 +147,9 @@ def handle_service_action(
         )
     """
     try:
-        action()
+        esito = action()
+        if callable(success_message):
+            success_message = success_message(esito)
         if success_message:
             flash(success_message, "success")
     except (ValueError, PermissionError) as e:
@@ -171,6 +174,11 @@ def safe_json_error(e: Exception, context: str = "") -> tuple[Any, int]:
         except Exception as e:
             return safe_json_error(e, "adding rack")
     """
+    if isinstance(e, DatabaseBusyError):
+        # Non è un guasto, e il gestore delle transazioni l'ha già annotato:
+        # chi ha premuto deve sapere che basta riprovare.
+        return jsonify({"error": str(e)}), http_status_for_exception(e)
+
     log_msg = f"Unexpected error{f' ({context})' if context else ''}: {e}"
     logger.error(log_msg, exc_info=True)
     return jsonify({"error": _errore_generico()}), 500

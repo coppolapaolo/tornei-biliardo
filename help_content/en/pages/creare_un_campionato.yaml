@@ -202,8 +202,8 @@ blocks:
 
   - type: text
     text: >-
-      You do not fill in sixteen boxes: you set **six thresholds**, that is the
-      placing bands a bracket actually produces — 1st, 2nd, 3rd, 4th, 5th-8th
+      You do not fill in a box for every place: you set the **bands**, the
+      placings a bracket actually produces — 1st, 2nd, 3rd, 4th, 5th-8th
       and 9th-16th. Everybody sharing a band takes the same score: the four
       quarter-finalists are all fifth, and all take the points for fifth.
 
@@ -216,6 +216,13 @@ blocks:
       - "**4th** — 12 points"
       - "**5th-8th** — 8 points"
       - "**9th-16th** — 4 points"
+
+  - type: text
+    text: >-
+      If your competitions have more than sixteen players, tap **«Add a
+      band»**: the 17°-32° box appears, then 33°-64° and finally 65°-128°. It
+      starts at zero, and you write the points. **«Remove the last band»**
+      takes it away, and those places go back to being worth zero.
 
   - type: note
     tone: tip

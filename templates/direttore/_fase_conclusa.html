@@ -6,7 +6,8 @@
    telefono in una card accento sotto). La classifica finale ha le medaglie,
    la freccia rispetto al turno prima e la pastiglia SSR dove lo spareggio
    ha deciso. «Dopo la gara» dice dove sono finiti i punti; le partite
-   restano in pagina, in righe (scelta 5S); in fondo cosa non si tocca piu'.
+   restano in pagina, in righe (scelta 5S), e si correggono con la matita
+   passando dall'anteprima (ADR-104); in fondo cosa non si tocca piu'.
    Una gara annullata e' finita quanto una conclusa, e lo dice. #}
 
 {% set annullata = gara.status == GaraStatus.CANCELLED.value %}
@@ -72,7 +73,7 @@
       <span class="c7-flash__ico"><i class="fas fa-check"></i></span>
       <div class="c7-flash__body">
         <div class="c7-flash__title">{{ _('Gara conclusa') }}</div>
-        <div class="c7-flash__text">{{ d.punti_campionato(campionato_ctx) }} {{ _('I punteggi non si modificano più.') }}</div>
+        <div class="c7-flash__text">{{ d.punti_campionato(campionato_ctx) }} {{ _('Se correggi un risultato si ricalcola, con la traccia.') }}</div>
       </div>
     </div>
     {% endif %}
@@ -112,7 +113,6 @@
     <div>
       {{ d.sezione(_('Resta bloccato')) }}
       <div class="c7-rows" style="margin-top:10px">
-        {{ d.riga('fa-lock', _('Punteggi'), _('non si modificano a gara conclusa'), tone='locked') }}
         {{ d.riga('fa-users', _('Iscritti'),
                   ngettext('elenco definitivo · %(n)d', 'elenco definitivo · %(n)d', gara.get_active_inscriptions_count(), n=gara.get_active_inscriptions_count()),
                   tone='locked',

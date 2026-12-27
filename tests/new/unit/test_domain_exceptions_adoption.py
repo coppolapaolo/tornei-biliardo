@@ -12,12 +12,7 @@ via ``http_status_for_exception``.
 
 import pytest
 
-from models import db
-from models.user.models import User
-from models.user.role_enum import UserRole
-from models.user.venue_manager_service import VenueManagerService
 from models.competition.inscription_service import InscriptionService
-from models.location.models import BilliardHall
 from models.exceptions import (
     DomainError,
     NotFoundError,
@@ -57,68 +52,6 @@ class TestHttpStatusMapping:
             InvalidTransitionError,
         ):
             assert issubclass(cls, ValueError)
-
-
-class TestVenueManagerServiceExceptions:
-    """VenueManagerService raises specific domain exceptions."""
-
-    @pytest.fixture
-    def venue(self, app, db_session):
-        with app.app_context():
-            v = BilliardHall(name="Hall", address="addr", city="city", postal_code="1")
-            db.session.add(v)
-            db.session.commit()
-            yield v
-
-    @pytest.fixture
-    def player(self, app, db_session):
-        with app.app_context():
-            u = User(
-                username="vm_player",
-                email="vm_player@example.com",
-                role=UserRole.PLAYER.value,
-            )
-            u.set_password("secure123")
-            db.session.add(u)
-            db.session.commit()
-            yield u
-
-    def test_create_request_missing_user_raises_not_found(self, app, db_session, venue):
-        with app.app_context():
-            with pytest.raises(NotFoundError):
-                VenueManagerService.create_venue_manager_request(
-                    user_id=999999, venue_id=venue.id, notes="please"
-                )
-
-    def test_create_request_empty_notes_raises_validation(
-        self, app, db_session, venue, player
-    ):
-        with app.app_context():
-            with pytest.raises(ValidationError):
-                VenueManagerService.create_venue_manager_request(
-                    user_id=player.id, venue_id=venue.id, notes="   "
-                )
-
-    def test_create_request_duplicate_raises_conflict(
-        self, app, db_session, venue, player
-    ):
-        with app.app_context():
-            VenueManagerService.create_venue_manager_request(
-                user_id=player.id, venue_id=venue.id, notes="first"
-            )
-            with pytest.raises(ConflictError):
-                VenueManagerService.create_venue_manager_request(
-                    user_id=player.id, venue_id=venue.id, notes="second"
-                )
-
-    def test_process_request_by_non_admin_raises_permission_denied(
-        self, app, db_session, player
-    ):
-        with app.app_context():
-            with pytest.raises(PermissionDeniedError):
-                VenueManagerService.process_venue_manager_request(
-                    request_id=1, admin_user=player, approve=True
-                )
 
 
 class TestInscriptionServiceExceptions:

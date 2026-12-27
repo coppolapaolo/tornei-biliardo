@@ -479,6 +479,15 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
 
         return AdvancedRoundManager.can_modify_match(self.id)[0]
 
+    @property
+    def is_corrected(self) -> bool:
+        """Se il risultato è stato corretto dopo la chiusura.
+
+        Un azzeramento da solo non basta: la partita si è rigiocata, e il
+        risultato che si legge è quello del tavolo.
+        """
+        return any(not traccia.azzerata for traccia in self.corrections)
+
     def ensure_score_can_change(self) -> None:
         """Solleva `ConflictError` se il punteggio è fermo (`score_can_change`)."""
         if self.score_can_change:
@@ -1456,8 +1465,15 @@ class TrioRack(db.Model):
         )
 
 
+class MatchCorrectionKind:
+    """Che cosa è successo al risultato. Stringhe in colonna, nomi nel codice."""
+
+    CORREZIONE = "correzione"
+    AZZERAMENTO = "azzeramento"
+
+
 class MatchCorrection(TimestampMixin, db.Model):
-    """La traccia di un risultato corretto dal direttore dopo la chiusura.
+    """La traccia di un risultato cambiato dal direttore: corretto o azzerato.
 
     Nasce da una domanda pratica (issue #90): il direttore inserisce un
     punteggio sbagliato, se ne accorge, e vuole rimetterlo a posto. Fin qui
@@ -1466,24 +1482,37 @@ class MatchCorrection(TimestampMixin, db.Model):
     senza dire perché, sembra un errore dell'applicazione — o peggio, un
     favore a qualcuno.
 
-    Da qui la riga: chi ha corretto, quando, da quale punteggio a quale, e
-    una nota facoltativa. Non è un registro amministrativo da consultare in
-    una pagina di log: è il dato che la pagina della partita mostra accanto
-    al risultato, a chiunque la apra.
+    Da qui la riga: chi, quando, da quale punteggio a quale, e una nota
+    facoltativa. La mostrano la pagina della partita e il registro della gara
+    (`models/storia/registro.py`), a chiunque.
 
-    Ha `match_id` e non l'id della gara: una correzione appartiene alla
-    partita, e con la partita se ne va (`ondelete="CASCADE"`).
+    **Vale da sola** (ADR-103): porta gara, turno e giocatori, perché
+    annullare l'avvio di un turno cancella le partite e la traccia deve
+    restare (`ondelete="SET NULL"`). La scrive `traccia_risultato`.
     """
 
     __tablename__ = "match_correction"
 
     id = db.Column(db.Integer, primary_key=True)
+    kind = db.Column(
+        db.String(20), nullable=False, default=MatchCorrectionKind.CORREZIONE
+    )
     match_id = db.Column(
         db.Integer,
-        db.ForeignKey("match.id", ondelete="CASCADE"),
-        nullable=False,
+        db.ForeignKey("match.id", ondelete="SET NULL"),
+        nullable=True,
         index=True,
     )
+    gara_id = db.Column(
+        db.Integer,
+        db.ForeignKey("gara.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+    round_number = db.Column(db.Integer, nullable=True)
+    player1_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
+    player2_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
+    player3_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
     corrected_by_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
 
     #: Com'era prima. Lo stato serve a distinguere una correzione su una
@@ -1495,13 +1524,12 @@ class MatchCorrection(TimestampMixin, db.Model):
 
     #: Com'è dopo. Ridondante rispetto al match — finché non arriva la
     #: correzione successiva, che sposterebbe il punto di arrivo di questa e
-    #: renderebbe illeggibile la catena.
-    new_player1_score = db.Column(db.Integer, nullable=False)
-    new_player2_score = db.Column(db.Integer, nullable=False)
+    #: renderebbe illeggibile la catena. Vuoto in un azzeramento.
+    new_player1_score = db.Column(db.Integer, nullable=True)
+    new_player2_score = db.Column(db.Integer, nullable=True)
 
     #: Il terzo giocatore del trio, prima e dopo. Vuoti nella partita a due:
-    #: il trio si corregge dal 2026-09-13, e sul match i suoi triangoli non ci
-    #: stanno, quindi la traccia deve tenerli da sé.
+    #: sul match i suoi triangoli non ci stanno, quindi li tiene la traccia.
     previous_player3_score = db.Column(db.Integer, nullable=True)
     new_player3_score = db.Column(db.Integer, nullable=True)
 
@@ -1511,13 +1539,33 @@ class MatchCorrection(TimestampMixin, db.Model):
     previous_detail = db.Column(db.String(120), nullable=True)
     new_detail = db.Column(db.String(120), nullable=True)
 
+    #: A gara conclusa (ADR-104): la classifica era già definitiva, e la pagina
+    #: del campionato lo dice.
+    a_gara_conclusa = db.Column(
+        db.Boolean, nullable=False, default=False, server_default=db.text("0")
+    )
+
     #: Il perché, scritto dal direttore. Facoltativo: obbligarlo produrrebbe
     #: «errore» ripetuto mille volte, che non spiega niente più del fatto in
-    #: sé — e il fatto è già scritto qui sopra.
+    #: sé — e il fatto è già scritto qui sopra. Si chiede solo quando cambia
+    #: chi ha vinto la gara.
     note = db.Column(db.String(200), nullable=True)
 
     match = db.relationship("Match", backref=db.backref("corrections", lazy="select"))
     corrected_by = db.relationship("User", foreign_keys=[corrected_by_id])
+    player1 = db.relationship("User", foreign_keys=[player1_id])
+    player2 = db.relationship("User", foreign_keys=[player2_id])
+    player3 = db.relationship("User", foreign_keys=[player3_id])
+
+    @property
+    def azzerata(self) -> bool:
+        """Se la partita è stata azzerata, e quindi non c'è un punteggio nuovo."""
+        return self.kind == MatchCorrectionKind.AZZERAMENTO
+
+    @property
+    def giocatori(self) -> list:
+        """Chi giocava la partita, nell'ordine dei punteggi."""
+        return [g for g in (self.player1, self.player2, self.player3) if g]
 
     def __repr__(self):
         return (

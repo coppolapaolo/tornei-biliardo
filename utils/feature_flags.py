@@ -178,8 +178,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # prendeva 404. Stessa dinamica del catalogo esercizi (#114) e delle gare
     # vicine (#129): il nome del blueprint diceva "admin", il decoratore no.
     #
-    # Il resto del blueprint (create/delete/verify/assign-manager e la coda
-    # delle richieste) resta fuori dalla matrice, cioè admin-only: lì il
+    # Il resto del blueprint (create/delete/toggle e la coda delle richieste)
+    # resta fuori dalla matrice, cioè admin-only: lì il
     # decoratore è `@admin_required` e la matrice non deve contraddirlo.
     "admin.venue.venues_list": {"player", "director"},
     "admin.venue.venue_detail": {"player", "director"},
@@ -191,6 +191,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.venue.edit_venue": {"player", "director"},
     "admin.venue.update_table_numbers": {"player", "director"},
     "admin.venue.upload_photo": {"player", "director"},
+    # Il gestore risponde a chi chiede la sua sala, e può lasciarla (ADR-102).
+    "admin.venue.process_venue_manager_request": {"player", "director"},
+    "admin.venue.revoke_venue_manager": {"player", "director"},
     # Chiedere di gestire una sala, e seguire la richiesta: il form parte dalla
     # scheda della sala, quindi condivide lo stesso destino.
     "player.request_venue_manager": {"player", "director"},
@@ -282,6 +285,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.competition.invia_avviso_modifiche": {"director"},
     # Il Regolamento di gara (ADR-075): pubblico, come la pagina della gara.
     "main.regolamento_gara": {"anonimo", "player", "director"},
+    # Il registro dei risultati (ADR-103): chi ha cambiato cosa, per tutti.
+    "main.registro_gara": {"anonimo", "player", "director"},
     "main.regolamento_campionato": {"anonimo", "player", "director"},
     "admin.competition.riconferma_per_conto": {"director"},
     "admin.campionato.playoff_riconferma_per_conto": {"director"},

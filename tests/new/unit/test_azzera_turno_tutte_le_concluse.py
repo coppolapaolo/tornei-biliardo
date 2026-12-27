@@ -95,7 +95,7 @@ def test_azzera_anche_le_partite_chiuse_dai_due_giocatori(db_session, isolated_p
     db_session.commit()
 
     riuscito, _messaggio, conti = AdvancedRoundManager.bulk_reset_round_matches(
-        gara.id, 1
+        gara.id, 1, autore_id=isolated_players[0].id
     )
 
     assert riuscito is True
@@ -116,7 +116,7 @@ def test_un_turno_misto_si_azzera_per_intero(db_session, isolated_players):
     db_session.commit()
 
     riuscito, _messaggio, conti = AdvancedRoundManager.bulk_reset_round_matches(
-        gara.id, 1
+        gara.id, 1, autore_id=isolated_players[0].id
     )
 
     assert riuscito is True
@@ -132,7 +132,7 @@ def test_la_x_non_e_un_errore_e_resta_com_e(db_session, isolated_players):
     db_session.commit()
 
     riuscito, _messaggio, conti = AdvancedRoundManager.bulk_reset_round_matches(
-        gara.id, 1
+        gara.id, 1, autore_id=isolated_players[0].id
     )
 
     assert riuscito is True, "la X non deve far dire «errori: 1»"
@@ -152,7 +152,7 @@ def test_con_la_sola_x_non_c_e_niente_da_azzerare(db_session, isolated_players):
     db_session.commit()
 
     riuscito, _messaggio, conti = AdvancedRoundManager.bulk_reset_round_matches(
-        gara.id, 1
+        gara.id, 1, autore_id=isolated_players[0].id
     )
 
     assert riuscito is False

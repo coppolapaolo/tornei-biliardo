@@ -9,9 +9,19 @@ from __future__ import annotations
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
+from flask_babel import gettext as _
+
 from ..base import db
+from ..exceptions import NotFoundError
 from ..transaction.manager import transactional
 from .models import BilliardHall, UserLocationAvailability, DayOfWeek
+
+
+def _sala_o_errore(venue_id: int) -> BilliardHall:
+    sala = db.session.get(BilliardHall, venue_id)
+    if sala is None:
+        raise NotFoundError(_("Sala non trovata"))
+    return sala
 
 
 class LocationService:
@@ -251,103 +261,68 @@ class LocationService:
 
     @staticmethod
     @transactional(domain="location")
-    def update_billiard_hall(hall_id: int, **kwargs) -> BilliardHall:
-        """Update billiard hall information."""
+    def update_billiard_hall(
+        hall_id: int, *, autore: Any = None, **campi: Any
+    ) -> BilliardHall:
+        """Corregge la scheda e lo scrive nella sua storia (ADR-102).
 
-        hall = db.session.get(BilliardHall, hall_id)
-        if hall is None:
-            raise ValueError("Sala biliardo non trovata")
-
+        ``campi`` sono colonne della scheda, più ``table_types`` e ``servizi``
+        che sono liste. Ciò che non è nominato non cambia; None lo svuota.
+        """
         from .sale import verifica_nome_e_citta
+        from .scheda import COLONNE, modifica_tracciata
 
+        hall = _sala_o_errore(hall_id)
         verifica_nome_e_citta(
-            kwargs.get("name", hall.name), kwargs.get("city", hall.city), hall
+            campi.get("name", hall.name), campi.get("city", hall.city), hall
         )
 
-        # Update simple fields
-        simple_fields = [
-            "name",
-            "address",
-            "city",
-            "postal_code",
-            "country",
-            "phone",
-            "email",
-            "website",
-            "number_of_tables",
-            "hourly_rate",
-            "is_active",
-            "verified",
-            "latitude",
-            "longitude",
-        ]
-
-        for field in simple_fields:
-            if field in kwargs:
-                setattr(hall, field, kwargs[field])
-
-        # Update complex fields
-        if "table_types" in kwargs:
-            hall.set_table_types(kwargs["table_types"])
-
-        if "amenities" in kwargs:
-            hall.set_amenities(kwargs["amenities"])
-
-        if "business_hours" in kwargs:
-            hall.set_business_hours(kwargs["business_hours"])
-
+        with modifica_tracciata(hall, autore):
+            for colonna in (*COLONNE, "business_hours"):
+                if colonna in campi:
+                    setattr(hall, colonna, campi[colonna])
+            if "table_types" in campi:
+                hall.set_table_types(campi["table_types"])
+            if "servizi" in campi:
+                hall.set_servizi(campi["servizi"])
         return hall
 
     @staticmethod
+    def set_venue_active(venue_id: int, active: bool, autore: Any) -> BilliardHall:
+        """Accende o spegne una sala."""
+        return LocationService.update_billiard_hall(
+            venue_id, autore=autore, is_active=active
+        )
+
+    @staticmethod
+    def set_venue_verified(venue_id: int, verified: bool, autore: Any) -> BilliardHall:
+        """Segna una sala come verificata, o no."""
+        return LocationService.update_billiard_hall(
+            venue_id, autore=autore, verified=verified
+        )
+
+    @staticmethod
     @transactional(domain="location")
-    def set_venue_active(venue_id: int, active: bool) -> BilliardHall:
-        """Activate or deactivate a venue."""
-        venue = db.session.get(BilliardHall, venue_id)
-        if not venue:
-            raise ValueError(f"Sala con id {venue_id} non trovata")
-        venue.is_active = active
+    def update_venue_table_numbers(
+        venue_id: int, table_numbers: str, autore: Any
+    ) -> BilliardHall:
+        """Cambia la numerazione dei tavoli scritta sulla scheda."""
+        from .scheda import modifica_tracciata
+
+        venue = _sala_o_errore(venue_id)
+        with modifica_tracciata(venue, autore):
+            venue.set_numeri_tavoli(table_numbers)
         return venue
 
     @staticmethod
     @transactional(domain="location")
-    def set_venue_verified(venue_id: int, verified: bool) -> BilliardHall:
-        """Set venue verification status."""
-        venue = db.session.get(BilliardHall, venue_id)
-        if not venue:
-            raise ValueError(f"Sala con id {venue_id} non trovata")
-        venue.verified = verified
-        return venue
+    def update_venue_photo(
+        venue_id: int, photo_db_path: str, autore: Any
+    ) -> BilliardHall:
+        """Mette una foto nuova sulla scheda."""
+        from .scheda import registra_foto
 
-    @staticmethod
-    @transactional(domain="location")
-    def update_venue_table_numbers(venue_id: int, table_numbers: str) -> BilliardHall:
-        """Update venue table numbers stored in amenities."""
-        venue = db.session.get(BilliardHall, venue_id)
-        if not venue:
-            raise ValueError(f"Sala con id {venue_id} non trovata")
-
-        current_amenities = venue.get_amenities()
-        # Remove existing table number entries
-        current_amenities = [
-            a for a in current_amenities if not a.startswith("Tavoli:")
-        ]
-        # Add new table numbers
-        if table_numbers.strip():
-            current_amenities.append(f"Tavoli: {table_numbers}")
-        venue.set_amenities(current_amenities)
-        return venue
-
-    @staticmethod
-    @transactional(domain="location")
-    def update_venue_photo(venue_id: int, photo_db_path: str) -> BilliardHall:
-        """Update venue photo path in amenities."""
-        venue = db.session.get(BilliardHall, venue_id)
-        if not venue:
-            raise ValueError(f"Sala con id {venue_id} non trovata")
-
-        current_amenities = venue.get_amenities()
-        # Remove existing photo entries
-        current_amenities = [a for a in current_amenities if not a.startswith("Foto:")]
-        current_amenities.append(f"Foto: {photo_db_path}")
-        venue.set_amenities(current_amenities)
+        venue = _sala_o_errore(venue_id)
+        venue.set_foto(photo_db_path)
+        registra_foto(venue, autore)
         return venue

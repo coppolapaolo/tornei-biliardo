@@ -1,11 +1,16 @@
 {# templates/components/_position_points.html — 7c
 
-   Punti di campionato per posizione nelle gare a tabellone (US-17).
+   Punti di campionato per posizione, nei campionati a piazzamenti (US-17).
 
-   Si chiedono le **soglie**, non le sedici posizioni: 1°, 2°, 3°, 4°, poi
+   Si chiedono le **soglie**, non le singole posizioni: 1°, 2°, 3°, 4°, poi
    5°-8° e 9°-16°. È la forma in cui la tabella è scritta nella spec, e
    `points_for_position` risolve già una posizione scoperta con la prima soglia
-   che la contiene — quindi sei caselle bastano a dire tutto.
+   che la contiene.
+
+   Per le gare più grandi si aggiungono le bande successive (17°-32°, 33°-64°,
+   65°-128°). Le caselle ci sono già tutte, nascoste e a zero: il pulsante le
+   scopre (`static/js/punti_per_posizione.js`), così le etichette restano una
+   cosa sola, scritta dal server.
 
    I pari merito di una banda prendono lo stesso punteggio, perché la banda
    **è** la posizione: quattro quartifinalisti sono tutti quinti.
@@ -26,18 +31,27 @@
   <div class="c7-card" style="background:var(--c7-bg)">
     <div class="c7-kicker mb-2" data-help="campionato-punti-posizione">{{ _('Punti per posizione') }}</div>
     <div class="form-text mb-3">
-      {{ _('Quanti punti di campionato vale ciascun piazzamento nelle gare a tabellone. I pari merito di una banda prendono lo stesso punteggio: i quattro quartifinalisti sono tutti quinti.') }}
+      {{ _('Quanti punti di campionato vale ciascun piazzamento nelle gare. I pari merito di una banda prendono lo stesso punteggio: i quattro quartifinalisti sono tutti quinti.') }}
     </div>
 
     <div class="d-flex gap-2 flex-wrap">
-      {% for threshold, label, value in righe %}
-      <div style="width:104px">
-        <label for="position_points_{{ threshold }}" class="form-label">{{ label }}</label>
+      {% for riga in righe %}
+      <div style="width:104px" {% if riga.addable %}data-banda-aggiungibile{% endif %} {% if not riga.shown %}hidden{% endif %}>
+        <label for="position_points_{{ riga.threshold }}" class="form-label">{{ riga.label }}</label>
         <input type="number" class="form-control" min="0" max="9999"
-               id="position_points_{{ threshold }}" name="position_points_{{ threshold }}"
-               value="{{ value }}">
+               id="position_points_{{ riga.threshold }}" name="position_points_{{ riga.threshold }}"
+               value="{{ riga.points }}">
       </div>
       {% endfor %}
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap mt-3">
+      <button type="button" class="btn btn-outline-secondary" data-banda-aggiungi>
+        <i class="fas fa-plus"></i> {{ _('Aggiungi una banda') }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary" data-banda-togli>
+        <i class="fas fa-minus"></i> {{ _("Togli l'ultima banda") }}
+      </button>
     </div>
 
     <div class="form-text mt-2">
@@ -45,3 +59,4 @@
     </div>
   </div>
 </div>
+<script src="{{ url_for('static', filename='js/punti_per_posizione.js') }}?v={{ config.ASSET_VERSION }}" defer></script>

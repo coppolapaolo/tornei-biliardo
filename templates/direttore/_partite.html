@@ -21,7 +21,7 @@
 <div class="c7-rows__row c7-riga-partita{% if _stato == 'x' %} c7-riga-partita--x{% endif %}"
      data-match-id="{{ match.id }}" data-p1="{{ match.player1_score }}" data-p2="{{ match.player2_score }}"
      data-p1-name="{{ match.player1.username }}" data-p2-name="{{ match.player2.username if match.player2 else '' }}"
-     {% if correzione and correzione.turno_superato %}data-turno-superato="1" {% if correzione.vincitore_fissato %}data-vincitore="{{ 1 if match.winner_id == match.player1_id else 2 }}"{% endif %}{% endif %}
+     {% if correzione and correzione.turno_superato %}data-turno-superato="1" {% endif %}{% if correzione and correzione.vincitore_fissato %}data-vincitore="{{ 1 if match.winner_id == match.player1_id else 2 }}"{% endif %}
      data-max="{{ match.score_limit }}" data-min="{{ match.start_scores|join(',') }}" data-race-to="{{ '1' if match.effective_is_race_to else '0' }}"
      {% if match.is_trio and match.trio_match %}{% set _cfg = match.trio_match.trio_config %}data-correzione="trio" data-punti-trio="{{ match.trio_match.player_racks_list|join(',') }}"
      data-p3-name="{{ match.trio_match.player3.username }}" data-totale="{{ _cfg.total_played_racks }}" data-massimo="{{ _cfg.racks_played_per_player }}"
@@ -50,12 +50,12 @@
     {% set _girone_partita = match.bracket_group is not none and gara.matchmaking_strategy == MatchmakingStrategy.ROUND_ROBIN.value %}
     {# Le finali per piazzamento (ADR-081): quale finale è. #}
     {% set _nome_finale = nomi_partite_finali.get(match.id) if nomi_partite_finali is defined and nomi_partite_finali else none %}
-    {% if _girone_partita or _nome_finale or (_finita and match.corrections) %}
+    {% if _girone_partita or _nome_finale or (_finita and match.is_corrected) %}
     <div class="c7-rows__sub">
       {% if _girone_partita %}{{ _('Girone %(nome)s', nome=nome_del_girone(match.bracket_group)) }}{% endif %}
       {% if _nome_finale %}{{ t.nome_partita(_nome_finale, match.round_number) }}{% endif %}
-      {% if (_girone_partita or _nome_finale) and _finita and match.corrections %} · {% endif %}
-      {% if _finita and match.corrections %}<a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}" class="c7-partita__corretto"
+      {% if (_girone_partita or _nome_finale) and _finita and match.is_corrected %} · {% endif %}
+      {% if _finita and match.is_corrected %}<a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}" class="c7-partita__corretto"
          title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}"><i class="fas fa-pen"></i> {{ _('corretto') }}</a>{% endif %}
     </div>
     {% endif %}

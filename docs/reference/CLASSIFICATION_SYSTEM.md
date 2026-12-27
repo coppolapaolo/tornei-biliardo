@@ -448,6 +448,8 @@ prima solo con gare a eliminazione):
   5°-8° = 8 punti
   9°-16° = 4 punti
   ```
+- Il direttore può aggiungere le bande successive — 17°-32°, 33°-64°, 65°-128° —
+  che nascono a zero (2026-12-27, issue #237).
 
 Per gare standalone:
 - Non servono punti.

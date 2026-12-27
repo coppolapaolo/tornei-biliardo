@@ -30,7 +30,7 @@ def _utente(db_session, role: UserRole) -> User:
 
 @pytest.mark.unit
 def test_la_revoca_non_aggiunge_un_motivo_scritto_a_mano(db_session):
-    from models.user.venue_manager_service import VenueManagerService
+    from models.location.gestione import togli_gestore
 
     admin = _utente(db_session, UserRole.ADMIN)
     gestore = _utente(db_session, UserRole.PLAYER)
@@ -43,7 +43,7 @@ def test_la_revoca_non_aggiunge_un_motivo_scritto_a_mano(db_session):
     db_session.add(incarico)
     db_session.commit()
 
-    VenueManagerService.revoke_venue_manager(incarico.id, revoked_by=admin)
+    togli_gestore(sala.id, admin)
 
     avviso = (
         Notification.query.filter_by(user_id=gestore.id)

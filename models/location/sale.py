@@ -23,6 +23,7 @@ from flask_babel import gettext as _
 from models.base import db
 from models.location.models import BilliardHall
 from models.location.services import LocationService
+from models.user.models import User
 from utils.geo import normalizza_nome_citta
 
 
@@ -161,7 +162,9 @@ def trova_o_aggiungi(
     sala = trova_sala(pulito, citta)
     if sala is not None:
         if citta and not sala.city:
-            LocationService.update_billiard_hall(sala.id, city=citta)
+            LocationService.update_billiard_hall(
+                sala.id, autore=db.session.get(User, autore_id), city=citta
+            )
         return SalaIndicata(sala)
 
     from models.competition.models import Gara

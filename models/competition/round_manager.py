@@ -13,9 +13,11 @@ from flask_babel import lazy_gettext as _, ngettext
 from models.base import db
 from models.competition.models import Gara
 from models.exceptions import NotFoundError
-from models.match.models import Match
+from models.match.models import Match, MatchCorrectionKind
+from models.match.traccia_risultato import lascia_traccia
 from models.status_enum import GaraStatus, MatchStatus
 from models.classification.models import RoundClassification
+from models.storia.service import StoriaModificheService
 from models.tiebreaker.models import Tiebreaker, TiebreakerStatus
 from models.transaction.manager import transactional
 
@@ -240,13 +242,16 @@ class AdvancedRoundManager:
     @staticmethod
     @transactional(domain="competition")
     def reset_match_with_validation(
-        match_id: int, gara_id: Optional[int] = None
+        match_id: int, gara_id: Optional[int] = None, *, autore_id: int
     ) -> Tuple[bool, str]:
         """Reset a match with validation, classification updates and round progression.
 
         ``gara_id``: la gara su cui chi chiama ha verificato il permesso. Se è
         indicata, la partita deve appartenerle: altrimenti è «non trovata»
         (``NotFoundError``), come per un id inesistente.
+
+        ``autore_id``: chi azzera. Se la partita aveva un punteggio, resta
+        scritto nella traccia insieme al suo nome (ADR-103).
 
         Business Rules:
         - Validates round locking: blocked if subsequent rounds exist
@@ -276,6 +281,9 @@ class AdvancedRoundManager:
         if not can_modify:
             return False, reason
 
+        if match.has_scored_racks or MatchStatus.is_finished(match.status):
+            lascia_traccia(match, autore_id, tipo=MatchCorrectionKind.AZZERAMENTO)
+
         # Reset the match (e la classifica del suo turno, ADR-097)
         RackService.reset_match_complete(match_id)
 
@@ -289,7 +297,9 @@ class AdvancedRoundManager:
 
     @staticmethod
     @transactional(domain="competition")
-    def cancel_round(gara_id: int, round_number: int) -> Tuple[bool, str]:
+    def cancel_round(
+        gara_id: int, round_number: int, autore: Any = None
+    ) -> Tuple[bool, str]:
         """Cancel an entire round with proper validation.
 
         Business Rules:
@@ -379,6 +389,8 @@ class AdvancedRoundManager:
                 ),
             )
 
+        StoriaModificheService.registra_turno_annullato(gara_id, round_number, autore)
+
         # Delete all matches in the round
         from models.match.state_service import MatchStateService
 
@@ -426,7 +438,7 @@ class AdvancedRoundManager:
     @staticmethod
     @transactional(domain="competition")
     def bulk_reset_round_matches(
-        gara_id: int, round_number: int
+        gara_id: int, round_number: int, *, autore_id: int
     ) -> Tuple[bool, str, Dict[str, int]]:
         """Reset all matches in a round with statistics."""
         gara = db.session.get(Gara, gara_id)
@@ -470,7 +482,7 @@ class AdvancedRoundManager:
         for match in completed_matches:
             try:
                 success, message = AdvancedRoundManager.reset_match_with_validation(
-                    match.id
+                    match.id, autore_id=autore_id
                 )
                 if success:
                     reset_count += 1

@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, NamedTuple, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +41,25 @@ DEFAULT_POSITION_POINTS: Tuple[Tuple[int, int], ...] = (
 
 # Oltre l'ultima soglia si è comunque partecipato, ma non si porta punti.
 DEFAULT_POINTS_BEYOND = 0
+
+# Le bande che il direttore può aggiungere: il tabellone raddoppia, e la serie
+# con lui. Ci si ferma a 128: il motore non ha un tetto, ma una gara di
+# biliardo con più iscritti non esiste.
+ADDABLE_THRESHOLDS: Tuple[int, ...] = (32, 64, 128)
+
+
+class PointsRow(NamedTuple):
+    """Una casella del form "punti per posizione"."""
+
+    threshold: int
+    label: str
+    points: int
+    #: False per una banda che il direttore non ha ancora aggiunto.
+    shown: bool
+
+    @property
+    def addable(self) -> bool:
+        return self.threshold in ADDABLE_THRESHOLDS
 
 
 def points_for_position(
@@ -127,28 +146,78 @@ def points_table_for_campionato(campionato) -> Optional[Dict[int, int]]:
     return parse_points_table(getattr(campionato, "position_points", None))
 
 
-def form_rows(campionato=None) -> List[Tuple[int, str, int]]:
-    """Righe del form "punti per posizione": ``(soglia, etichetta, valore)``.
+def points_by_threshold(
+    table: Optional[Dict[int, int]] = None,
+) -> List[Tuple[int, int]]:
+    """Quanto vale ogni soglia del form, comprese le bande non aggiunte.
 
-    Si espongono le **soglie** e non le sedici posizioni: sei caselle dicono
-    già tutto, perché `points_for_position` risolve una posizione scoperta con
-    la prima soglia che la contiene. L'etichetta è la banda che quella soglia
-    copre — ``1°``, ``5°-8°``, ``9°-16°`` — cioè esattamente il pari merito
-    che riceverà quei punti.
+    Una soglia di default che la tabella non dichiara vale il default. Una
+    banda aggiungibile vale ciò che `points_for_position` paga davvero: zero,
+    finché nessuno l'ha aggiunta.
+    """
+    table = table or {}
+    points = [
+        (threshold, table.get(threshold, default))
+        for threshold, default in DEFAULT_POSITION_POINTS
+    ]
+    points += [
+        (threshold, points_for_position(threshold, table))
+        for threshold in ADDABLE_THRESHOLDS
+    ]
+    return points
+
+
+def table_to_save(table: Dict[int, int]) -> Optional[Dict[int, int]]:
+    """La tabella senza ciò che il default dice già, o None se non resta altro.
+
+    Una banda aggiunta in coda e lasciata a zero non dice niente di nuovo:
+    salvarla congelerebbe il default per un pulsante premuto e basta. Uno zero
+    seguito da una banda che vale punti resta invece scritto, perché senza la
+    sua soglia quelle posizioni prenderebbero i punti della banda dopo.
+    """
+    essential = dict(table)
+    for threshold in reversed(ADDABLE_THRESHOLDS):
+        if essential.get(threshold, DEFAULT_POINTS_BEYOND) != DEFAULT_POINTS_BEYOND:
+            break
+        essential.pop(threshold, None)
+    return None if essential == dict(DEFAULT_POSITION_POINTS) else essential
+
+
+def _band_label(previous: int, threshold: int) -> str:
+    """La banda che una soglia copre: ``1°``, ``5°-8°``, ``17°-32°``."""
+    first = previous + 1
+    return f"{threshold}°" if threshold == first else f"{first}°-{threshold}°"
+
+
+def form_rows(campionato=None) -> List[PointsRow]:
+    """Righe del form "punti per posizione", una per soglia.
+
+    Si espongono le **soglie** e non le singole posizioni, perché
+    `points_for_position` risolve una posizione scoperta con la prima soglia
+    che la contiene. L'etichetta è la banda che quella soglia copre, cioè
+    esattamente il pari merito che riceverà quei punti.
 
     Il valore è quello configurato sul campionato, o il default se non lo è
-    (compreso il caso `campionato=None`, cioè la creazione).
+    (compreso il caso `campionato=None`, cioè la creazione). Le bande oltre la
+    sedicesima ci sono sempre, ma si mostrano solo fino all'ultima che vale
+    punti: le altre le scopre il pulsante della pagina.
     """
-    configured = points_table_for_campionato(campionato) or {}
-    rows: List[Tuple[int, str, int]] = []
+    values = points_by_threshold(points_table_for_campionato(campionato))
+    last_default = DEFAULT_POSITION_POINTS[-1][0]
+    last_shown = max(
+        [last_default] + [threshold for threshold, points in values if points]
+    )
+    rows: List[PointsRow] = []
     previous = 0
-    for threshold, points in DEFAULT_POSITION_POINTS:
-        label = (
-            f"{threshold}°"
-            if threshold == previous + 1
-            else f"{previous + 1}°-{threshold}°"
+    for threshold, points in values:
+        rows.append(
+            PointsRow(
+                threshold,
+                _band_label(previous, threshold),
+                points,
+                threshold <= last_shown,
+            )
         )
-        rows.append((threshold, label, configured.get(threshold, points)))
         previous = threshold
     return rows
 
@@ -158,22 +227,23 @@ def describe_default() -> List[str]:
     rows: List[str] = []
     previous = 0
     for threshold, points in DEFAULT_POSITION_POINTS:
-        if threshold == previous + 1:
-            rows.append(f"{threshold}° = {points} punti")
-        else:
-            rows.append(f"{previous + 1}°-{threshold}° = {points} punti")
+        rows.append(f"{_band_label(previous, threshold)} = {points} punti")
         previous = threshold
     return rows
 
 
 __all__ = [
+    "ADDABLE_THRESHOLDS",
     "DEFAULT_POINTS_BEYOND",
     "DEFAULT_POSITION_POINTS",
+    "PointsRow",
     "default_table",
     "describe_default",
     "form_rows",
     "parse_points_table",
+    "points_by_threshold",
     "points_for_position",
     "points_table_for_campionato",
     "serialize_points_table",
+    "table_to_save",
 ]

@@ -43,9 +43,7 @@
                             {% set venue = venue_data.venue %}
                             {% set stats = venue_data.stats %}
                             {% set manager = venue_data.manager %}
-                            {% set manager_assignment = venue_data.manager_assignment %}
                             {% set pending_requests = venue_data.pending_requests %}
-                            {% set is_current_user_manager = venue_data.is_current_user_manager %}
                             <tr>
                                 <td>
                                     <strong>{{ venue.name }}</strong>
@@ -107,11 +105,7 @@
                                         <div class="btn-group" role="group">
                                             <a href="{{ url_for('admin.venue.venue_detail', venue_id=venue.id) }}"
                                                class="btn btn-sm btn-primary">
-                                                {% if is_current_user_manager %}
-                                                    <i class="fas fa-cog"></i> {{ _("Gestisci") }}
-                                                {% else %}
-                                                    <i class="fas fa-eye"></i> {{ _("Dettagli") }}
-                                                {% endif %}
+                                                <i class="fas fa-eye"></i> {{ _("Dettagli") }}
                                             </a>
                                             <a href="{{ url_for('admin.venue.edit_venue', venue_id=venue.id) }}"
                                                class="btn btn-sm btn-outline-primary">
@@ -176,9 +170,9 @@
                                         {% endif %}
 
                                         <!-- Azione per revocare gestore esistente -->
-                                        {% if manager and manager_assignment %}
+                                        {% if manager %}
                                         <div class="btn-group mt-1" role="group">
-                                            <form action="{{ url_for('admin.venue.revoke_venue_manager', assignment_id=manager_assignment.id) }}"
+                                            <form action="{{ url_for('admin.venue.revoke_venue_manager', venue_id=venue.id) }}"
                                                   method="POST" style="display: inline;"
                                                   onsubmit='return confirmSubmit(this, {{ _("Revocare la gestione di %(venue)s a %(username)s?", venue=venue.name, username=manager.username)|tojson }})'>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

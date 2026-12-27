@@ -568,12 +568,13 @@ def _valori_del_campionato(campi: Mapping[str, Any]) -> List[Tuple[str, Any]]:
     """I campi del preset tradotti nei campi HTML del modulo del campionato.
 
     Qui l'handicap è una casella (nella gara un menu a tre voci), e i punti
-    per posizione sono sei caselle, una per soglia: una tabella mancante le
-    riporta al default, come il modulo le propone.
+    per posizione sono una casella per soglia, comprese le bande che il
+    direttore può aggiungere: una tabella mancante le riporta al default, come
+    il modulo le propone.
     """
     from models.classification.position_points import (
-        DEFAULT_POSITION_POINTS,
         parse_points_table,
+        points_by_threshold,
     )
 
     coppie: List[Tuple[str, Any]] = []
@@ -586,11 +587,10 @@ def _valori_del_campionato(campi: Mapping[str, Any]) -> List[Tuple[str, Any]]:
             coppie.append((campo, valore if valore else ""))
         elif campo == "position_points":
             testo = valore if isinstance(valore, str) else None
-            tabella = parse_points_table(testo) or {}
-            for soglia, default in DEFAULT_POSITION_POINTS:
-                coppie.append(
-                    (f"position_points_{soglia}", tabella.get(soglia, default))
-                )
+            coppie += [
+                (f"position_points_{soglia}", punti)
+                for soglia, punti in points_by_threshold(parse_points_table(testo))
+            ]
         else:
             coppie.append((campo, "" if valore is None else valore))
     return coppie

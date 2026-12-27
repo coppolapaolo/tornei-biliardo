@@ -213,7 +213,9 @@
             </div>
           </div>
           <button type="submit" class="btn btn-primary w-100" id="correggiInvia">
-            <i class="fas fa-check"></i> {{ _('Correggi il risultato') }}
+            {# A gara conclusa si passa dall'anteprima (ADR-104). #}
+            {% if gara.status == GaraStatus.COMPLETED.value %}<i class="fas fa-eye"></i> {{ _('Vedi che cosa cambia') }}
+            {% else %}<i class="fas fa-check"></i> {{ _('Correggi il risultato') }}{% endif %}
           </button>
         </div>
       </form>

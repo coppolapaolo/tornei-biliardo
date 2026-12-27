@@ -1,0 +1,15 @@
+{# templates/components/_storia_scheda_sala.html — Design System 7c
+   Chi ha toccato la scheda della sala (ADR-102). Tutti vedono l'ultima
+   modifica; la storia intera, con i valori di prima, solo chi può correggerla.
+   Richiede `ultima_modifica` e `storia` (None per chi non la vede). #}
+{% if storia is not none %}
+<div class="mb-4">{% include "components/_storia_modifiche.html" %}</div>
+{% elif ultima_modifica %}
+<p class="c7-nota">
+    {%- if ultima_modifica.author -%}
+    {{ _("Scheda aggiornata il %(quando)s da %(nome)s.", quando=ultima_modifica.created_at|datetime_local, nome=ultima_modifica.author.username) }}
+    {%- else -%}
+    {{ _("Scheda aggiornata il %(quando)s.", quando=ultima_modifica.created_at|datetime_local) }}
+    {%- endif -%}
+</p>
+{% endif %}

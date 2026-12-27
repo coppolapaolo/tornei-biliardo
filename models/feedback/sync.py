@@ -121,13 +121,30 @@ class FeedbackSync:
             # sono segnalazioni di nessuno: si riconoscono da questa chiave.
             if isinstance(dato, dict) and "pull_request" not in dato
         ]
-        aggiornate, notificate = FeedbackSync._applica(cliente, issue)
+        note = FeedbackSync._note_pubbliche(cliente, issue)
+        aggiornate, notificate = FeedbackSync._applica(issue, note)
         FeedbackSync._segna_giro_riuscito(stato, inizio_giro, esito.etag)
         return aggiornate, notificate, None
 
     @staticmethod
+    def _note_pubbliche(
+        cliente: GitHubClient, issue: List[IssueRemota]
+    ) -> Dict[int, Optional[str]]:
+        """La nota di ogni issue che è una nostra segnalazione, per numero.
+
+        Si chiedono **prima** di aprire la transazione: è una chiamata di rete
+        per issue, e nel frattempo nessun altro potrebbe salvare.
+        """
+        nostre = FeedbackService.per_numero_issue([i.numero for i in issue])
+        return {
+            remota.numero: FeedbackSync._nota_se_serve(cliente, remota)
+            for remota in issue
+            if remota.numero in nostre
+        }
+
+    @staticmethod
     @transactional(domain="feedback")
-    def _applica(cliente: GitHubClient, issue: List[IssueRemota]):
+    def _applica(issue: List[IssueRemota], note: Dict[int, Optional[str]]):
         """Scrive gli stati nuovi e crea le notifiche. Una transazione sola.
 
         `@transactional` sta **qui** e non nei metodi chiamati: sono decine di
@@ -144,11 +161,10 @@ class FeedbackSync:
                 # scritta un umano a mano. Non è un errore, non è roba nostra.
                 continue
 
-            nota = FeedbackSync._nota_se_serve(cliente, remota)
             stato_cambiato, nota_cambiata = FeedbackService.applica_aggiornamento(
                 segnalazione,
                 FeedbackService.stato_da_issue(remota),
-                nota,
+                note.get(remota.numero),
             )
             if not (stato_cambiato or nota_cambiata):
                 continue

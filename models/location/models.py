@@ -8,7 +8,7 @@ Data Structures: BilliardHall, UserLocationAvailability
 from __future__ import annotations
 
 import json
-from datetime import datetime, time
+from datetime import datetime
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 from enum import Enum
 
@@ -59,7 +59,7 @@ class BilliardHall(BaseModel):
     amenities = db.Column(db.Text, nullable=True)  # JSON string
 
     # Business hours (JSON format for flexibility)
-    business_hours = db.Column(db.Text, nullable=True)  # JSON string
+    business_hours = db.Column(db.Text, nullable=True)  # testo libero: `orari`
 
     # Pricing
     hourly_rate = db.Column(db.Numeric(10, 2), nullable=True)
@@ -83,6 +83,11 @@ class BilliardHall(BaseModel):
         back_populates="billiard_hall",
         cascade="all, delete-orphan",
     )
+
+    #: Numerazione dei tavoli e foto stanno nella colonna dei servizi, con un
+    #: prefisso: chi mostra i servizi legge `servizi`, non `get_amenities`.
+    PREFISSO_TAVOLI = "Tavoli:"
+    PREFISSO_FOTO = "Foto:"
 
     def get_table_types(self) -> List[str]:
         """Get table types as list."""
@@ -138,50 +143,66 @@ class BilliardHall(BaseModel):
         """Set amenities as JSON."""
         self.amenities = json.dumps(amenities) if amenities else None
 
-    def get_business_hours(self) -> Dict[str, Dict[str, str]]:
-        """Get business hours as structured data."""
-        if not self.business_hours:
-            return {}
-        try:
-            return json.loads(self.business_hours)
-        except (json.JSONDecodeError, TypeError):
-            return {}
+    def _note_tecniche(self) -> List[str]:
+        """Le voci che stanno fra i servizi ma non lo sono: tavoli e foto."""
+        return [
+            v
+            for v in self.get_amenities()
+            if v.startswith((self.PREFISSO_TAVOLI, self.PREFISSO_FOTO))
+        ]
 
-    def set_business_hours(self, hours: Dict[str, Dict[str, str]]) -> None:
-        """Set business hours as JSON.
+    def _nota_tecnica(self, prefisso: str) -> Optional[str]:
+        for voce in self._note_tecniche():
+            if voce.startswith(prefisso):
+                return voce.removeprefix(prefisso).strip() or None
+        return None
 
-        Format: {
-            "monday": {"open": "09:00", "close": "23:00", "closed": false},
-            "tuesday": {"open": "09:00", "close": "23:00", "closed": false},
-            ...
-        }
+    def _set_nota_tecnica(self, prefisso: str, valore: Optional[str]) -> None:
+        voci = [v for v in self.get_amenities() if not v.startswith(prefisso)]
+        if valore and valore.strip():
+            voci.append(f"{prefisso} {valore.strip()}")
+        self.set_amenities(voci)
+
+    @property
+    def servizi(self) -> List[str]:
+        """I servizi della sala, senza le note tecniche salvate con loro."""
+        tecniche = self._note_tecniche()
+        return [v for v in self.get_amenities() if v not in tecniche]
+
+    def set_servizi(self, servizi: List[str]) -> None:
+        """Cambia i servizi e lascia stare numerazione dei tavoli e foto."""
+        self.set_amenities([*servizi, *self._note_tecniche()])
+
+    @property
+    def numeri_tavoli(self) -> Optional[str]:
+        return self._nota_tecnica(self.PREFISSO_TAVOLI)
+
+    def set_numeri_tavoli(self, numeri: Optional[str]) -> None:
+        self._set_nota_tecnica(self.PREFISSO_TAVOLI, numeri)
+
+    @property
+    def foto(self) -> Optional[str]:
+        """Il percorso della foto, relativo a `static/`."""
+        percorso = self._nota_tecnica(self.PREFISSO_FOTO)
+        return percorso.removeprefix("static/") if percorso else None
+
+    def set_foto(self, percorso: str) -> None:
+        self._set_nota_tecnica(self.PREFISSO_FOTO, percorso)
+
+    @property
+    def orari(self) -> Optional[str]:
+        """Gli orari come li ha scritti chi cura la scheda: testo libero.
+
+        Fino al 2026-12-28 ogni salvataggio della scheda li avvolgeva in una
+        stringa JSON in più: qui si tolgono tutti gli involucri.
         """
-        self.business_hours = json.dumps(hours) if hours else None
-
-    def is_open_at(self, day: DayOfWeek, time_check: time) -> bool:
-        """Check if hall is open at specific day and time."""
-        hours = self.get_business_hours()
-        day_name = day.name.lower()
-
-        if day_name not in hours:
-            return False
-
-        day_hours = hours[day_name]
-        if day_hours.get("closed", False):
-            return False
-
-        try:
-            open_time = datetime.strptime(day_hours["open"], "%H:%M").time()
-            close_time = datetime.strptime(day_hours["close"], "%H:%M").time()
-
-            if open_time <= close_time:
-                # Normal day (e.g., 09:00 - 23:00)
-                return open_time <= time_check <= close_time
-            else:
-                # Overnight (e.g., 18:00 - 02:00)
-                return time_check >= open_time or time_check <= close_time
-        except (ValueError, KeyError):
-            return False
+        testo = self.business_hours
+        while testo and testo.startswith('"'):
+            try:
+                testo = json.loads(testo)
+            except json.JSONDecodeError:
+                break
+        return testo or None
 
     def get_available_users(self, day: Optional[DayOfWeek] = None) -> List["User"]:
         """Get users available at this location."""

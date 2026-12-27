@@ -5,7 +5,7 @@ Bug (code review 2026-06-09, HIGH correttezza) —
 
 handle_venue_manager_request_processed aveva solo due rami:
 `if event.status == "approved"` e un `else` etichettato "rejected".
-VenueManagerService.revoke_venue_manager pubblica però status="revoked":
+`gestione.togli_gestore` pubblica però status="revoked":
 cadendo nell'else, al gestore arrivava un fuorviante "Richiesta Gestore '...'
 Rifiutata" / "la tua richiesta ... è stata rifiutata" invece di un messaggio
 di revoca.

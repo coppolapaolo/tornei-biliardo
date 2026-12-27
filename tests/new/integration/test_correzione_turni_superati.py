@@ -100,15 +100,15 @@ class TestAmalfi:
         gara, _direttore = _al_turno(db_session, 2, giocatori=4)
 
         riuscito, motivo = AdvancedRoundManager.reset_match_with_validation(
-            _partite(gara.id, 1)[0].id
+            _partite(gara.id, 1)[0].id, autore_id=_direttore.id
         )
 
         assert not riuscito
         assert "Correggi il risultato" in motivo
 
-    def test_a_gara_conclusa_no(self, db_session):
+    def test_durante_lo_spareggio_no(self, db_session):
         gara, _direttore = _al_turno(db_session, 2, giocatori=4)
-        gara.status = GaraStatus.COMPLETED.value
+        gara.status = GaraStatus.AWAITING_SSR.value
         db_session.commit()
 
         assert not MatchCorrectionService.can_correct(_partite(gara.id, 1)[0].id)[0]

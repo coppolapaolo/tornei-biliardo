@@ -227,3 +227,32 @@ class TestLaPropostaDiInviti:
             configuration_id=cfg.id, user_id=a.id
         ).one()
         assert "corretta" in ritirata.qualification_reason
+
+    def test_la_propone_anche_la_correzione_di_un_risultato(self, stagione):
+        """Gli inviti mandati restano finché il direttore non decide (ADR-104)."""
+        from models.match.correction_service import MatchCorrectionService
+        from models.match.correzione_gara_conclusa import anteprima
+
+        _a, b, _c, d = stagione["abcd"]
+        cfg, admin = stagione["cfg"], stagione["admin"]
+        partita = Match.query.filter_by(
+            gara_id=stagione["gare"][1].id, player1_id=d.id
+        ).one()
+
+        esito = anteprima(partita.id, 0, 5, admin.id)
+        assert any("inviti" in avviso for avviso in esito.avvisi)
+        assert proposta_inviti.proposta_inviti(cfg.id) is None
+
+        MatchCorrectionService.correct_result(
+            partita.id, 0, 5, admin.id, note="Punteggio invertito"
+        )
+
+        invitati = {
+            q.user_id
+            for q in PlayoffQualification.query.filter_by(configuration_id=cfg.id)
+        }
+        assert d.id in invitati and b.id not in invitati
+        piano = proposta_inviti.proposta_inviti(cfg.id)
+        assert piano is not None
+        assert [r.user_id for r in piano.da_ritirare] == [d.id]
+        assert [i.user_id for i in piano.da_invitare] == [b.id]

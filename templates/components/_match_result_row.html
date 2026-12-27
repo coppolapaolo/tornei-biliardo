@@ -84,7 +84,7 @@
            punteggio si legge: chi aveva visto l'altro deve poter capire
            perché è cambiato, e i particolari stanno sulla pagina della
            partita (issue #90). #}
-        {% if match.corrections %}
+        {% if match.is_corrected %}
         <a href="{{ url_for('admin.match.match_detail', match_id=match.id, _anchor='correzioni') }}"
            style="font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); white-space: nowrap;"
            title="{{ _('Chi ha corretto il risultato, quando e da cosa a cosa') }}">

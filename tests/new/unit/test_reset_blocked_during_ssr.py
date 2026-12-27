@@ -161,7 +161,7 @@ class TestSingleMatchResetDuringSsr:
         db_session.commit()
 
         success, message, stats = AdvancedRoundManager.bulk_reset_round_matches(
-            gara.id, 1
+            gara.id, 1, autore_id=p1.id
         )
 
         assert success is False

@@ -93,9 +93,9 @@ class VenueManagerRequestCreatedEvent(DomainEvent):
     username: str
     venue_id: int
     venue_name: str
-    motivation: str
-    admin_user_ids: list[int]
-    is_contested: bool = False
+    motivation: Optional[str]
+    #: Chi gestisce la sala adesso, e deve rispondere (ADR-102).
+    manager_id: int
 
     def __post_init__(self):
         super().__post_init__()
@@ -112,8 +112,7 @@ class VenueManagerRequestCreatedEvent(DomainEvent):
             "venue_id": self.venue_id,
             "venue_name": self.venue_name,
             "motivation": self.motivation,
-            "admin_user_ids": self.admin_user_ids,
-            "is_contested": self.is_contested,
+            "manager_id": self.manager_id,
         }
 
 
@@ -126,7 +125,7 @@ class VenueManagerRequestProcessedEvent(DomainEvent):
     username: str
     venue_id: int
     venue_name: str
-    status: str  # 'approved' or 'rejected'
+    status: str  # 'approved', 'rejected' o 'revoked'
     processed_by_id: int
     notes: Optional[str] = None
 

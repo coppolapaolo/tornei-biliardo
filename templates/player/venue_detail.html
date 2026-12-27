@@ -117,15 +117,9 @@
                     </div>
                     <div class="col-md-6">
                         <p><strong>{{ _("Servizi") }}:</strong></p>
-                        {% set filtered_amenities = [] %}
-                        {% for amenity in stats.amenities %}
-                        {% if not amenity.startswith("Tavoli:") and not amenity.startswith("Foto:") %}
-                        {% set _void = filtered_amenities.append(amenity) %}
-                        {% endif %}
-                        {% endfor %}
-                        {% if filtered_amenities %}
+                        {% if venue.servizi %}
                         <ul class="list-unstyled">
-                            {% for amenity in filtered_amenities %}
+                            {% for amenity in venue.servizi %}
                             <li><i class="fas fa-check text-success"></i> {{ amenity }}</li>
                             {% endfor %}
                         </ul>
@@ -136,57 +130,13 @@
                 </div>
             </div>
         </div>
+
+        {% include "components/_storia_scheda_sala.html" %}
     </div>
 
     <!-- Sidebar con Statistiche -->
     <div class="col-lg-4">
-        <!-- Gestione -->
-        {% if manager %}
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5><i class="fas fa-user-cog"></i> {{ _("Gestione") }}</h5>
-            </div>
-            <div class="card-body">
-                <div class="text-center">
-                    <i class="fas fa-user-circle fa-3x text-primary mb-2"></i>
-                    <h6>{{ manager.username }}</h6>
-                    <small class="text-muted">{{ _("Gestore della Sala") }}</small>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-
-        <!-- Richiesta Gestione -->
-        {% if not current_user.is_admin and not manager and
-        current_user.can_access('request_venue_manager') %}
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5><i class="fas fa-hand-paper"></i> {{ _("Diventa Gestore") }}</h5>
-            </div>
-            <div class="card-body">
-                <p class="text-muted small">{{ _("Vuoi gestire questa sala? I gestori possono modificare informazioni, servizi e dettagli della sala.") }}</p>
-                <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal"
-                    data-bs-target="#venueManagerRequestModal">
-                    <i class="fas fa-hand-paper"></i> {{ _("Richiedi Gestione") }}
-                </button>
-            </div>
-        </div>
-        {% endif %}
-
-        <!-- Stato Richieste -->
-        {% if not current_user.is_admin and has_pending_requests %}
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5><i class="fas fa-clock"></i> {{ _("Richieste in Corso") }}</h5>
-            </div>
-            <div class="card-body">
-                <p class="text-muted small">{{ _("Hai richieste di gestione sala in attesa.") }}</p>
-                <a href="{{ url_for('player.my_venue_requests') }}" class="btn btn-outline-warning btn-sm w-100">
-                    <i class="fas fa-list"></i> {{ _("Vedi le mie Richieste") }}
-                </a>
-            </div>
-        </div>
-        {% endif %}
+        {% include "components/_gestione_sala.html" %}
 
         <!-- Statistiche -->
         <div class="card mb-4">
@@ -211,21 +161,9 @@
                 <h5><i class="fas fa-camera"></i> {{ _("Foto") }}</h5>
             </div>
             <div class="card-body">
-                {% set photos = [] %}
-                {% for amenity in venue.get_amenities() %}
-                {% if amenity.startswith("Foto:") %}
-                {% set _void = photos.append(amenity) %}
-                {% endif %}
-                {% endfor %}
-                {% if photos %}
-                {% for photo in photos %}
-                {% set photo_path = photo.replace("Foto: ", "") %}
-                {# Remove static/ prefix since it's already in the path #}
-                {% set clean_path = photo_path.replace("static/", "", 1) if photo_path.startswith("static/") else
-                photo_path %}
-                <img src="{{ url_for('static', filename=clean_path) }}" alt="{{ _('Foto %(name)s', name=venue.name) }}"
+                {% if venue.foto %}
+                <img src="{{ url_for('static', filename=venue.foto) }}" alt="{{ _('Foto %(name)s', name=venue.name) }}"
                     class="img-fluid mb-2 rounded">
-                {% endfor %}
                 {% else %}
                 <p class="text-muted text-center">{{ _("Nessuna foto disponibile") }}</p>
                 {% endif %}
@@ -233,65 +171,4 @@
         </div>
     </div>
 </div>
-
-<!-- Modal per richiesta gestore sala -->
-{% if not current_user.is_admin and not manager and current_user.can_access('request_venue_manager')
-%}
-<div class="modal fade" id="venueManagerRequestModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="fas fa-hand-paper"></i> {{ _("Richiesta Gestione per %(name)s", name=venue.name) }}
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <form method="POST" action="{{ url_for('player.request_venue_manager') }}">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="hidden" name="venue_id" value="{{ venue.id }}">
-                <div class="modal-body">
-                    {# Un msgid solo, non «Vuoi diventare gestore di» + il nome:
-                       spezzata, la frase e' intraducibile (in altre lingue il
-                       nome non sta in fondo). Il nome e' escapato a mano prima
-                       di |safe — e' contenuto scritto dagli utenti. #}
-                    {% set nome_sala = '<strong>' ~ venue.name|e ~ '</strong>' %}
-                    <p>{{ _("Vuoi diventare gestore di %(name)s?", name=nome_sala)|safe }}</p>
-                    {% if manager %}
-                    <div class="alert alert-warning">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <strong>{{ _("Attenzione") }}:</strong> {{ _("Questa sala ha già un gestore (%(name)s).", name=manager.username) }}
-                        {{ _("La tua richiesta aprirà un contenzioso che sarà valutato dall'amministratore.") }}
-                    </div>
-                    {% endif %}
-                    <p>{{ _("I gestori sala possono:") }}</p>
-                    <ul>
-                        <li>{{ _("Modificare le informazioni della sala") }}</li>
-                        <li>{{ _("Aggiornare servizi e dettagli") }}</li>
-                        <li>{{ _("Caricare foto della sala") }}</li>
-                        <li>{{ _("Gestire la numerazione dei tavoli") }}</li>
-                    </ul>
-                    <p class="text-muted">
-                        <i class="fas fa-info-circle"></i>
-                        {{ _("L'amministratore valuterà la tua richiesta specifica per questa sala.") }}
-                    </p>
-
-                    <div class="mb-3">
-                        <label for="notes" class="form-label">{{ _("Motivazione") }}{% if manager %} ({{ _("importante per contenzioso") }}){%
-                            else %} ({{ _("opzionale") }}){% endif %}</label>
-                        <textarea class="form-control" name="notes" id="notes" rows="3"
-                            placeholder="{% if manager %}{{ _('Spiega perché dovresti gestire questa sala invece dell\'attuale gestore...') }}{% else %}{{ _('Perché vuoi gestire questa sala? Hai esperienza con sale biliardo?') }}{% endif %}"
-                            {% if manager %}required{% endif %}></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Annulla") }}</button>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> {{ _("Invia Richiesta") }}
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-{% endif %}
 {% endblock %}

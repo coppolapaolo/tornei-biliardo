@@ -61,8 +61,10 @@ Impostazioni particolari:
 
 ### Correzioni a gara finita
 
-A gara finita **come si è giocato** non si tocca. Si può invece correggere
-**quanto conta la gara** nel campionato:
+A gara finita le regole di **come si è giocato** non si toccano. Un
+**risultato** sbagliato invece si corregge, vedendo prima che cosa cambia
+_(dal 2026-12-27, ADR-104)_. E si può correggere **quanto conta la gara** nel
+campionato:
 
 - il **peso** della gara;
 - i **punti per posizione** del campionato.

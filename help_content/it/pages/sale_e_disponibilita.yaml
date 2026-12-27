@@ -39,9 +39,9 @@ blocks:
       Si aggiunge da sola la prima volta che qualcuno ci [organizza una
       gara](/aiuto/organizzare/creare_una_gara): si scrivono il nome e la
       città, e da quel momento la può scegliere chiunque. Fra le sale vicine
-      compare quando ci si è giocato. Se sei tu a gestire il circolo, puoi
-      anche chiedere di curarne la scheda: vedi [Diventare
-      direttore o gestore di sala](/aiuto/account/diventare_direttore).
+      compare quando ci si è giocato. Se sei tu a gestire il circolo, apri
+      la scheda e premi **Gestisco io questa sala**: vedi [Gestire una
+      sala](/aiuto/account/diventare_direttore).
 
   - type: heading
     id: disponibilita

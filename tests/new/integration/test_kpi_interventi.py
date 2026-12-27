@@ -106,7 +106,12 @@ def test_ogni_azione_riservata_all_amministratore_ha_il_suo_ambito(app):
         and getattr(app.view_functions[regola.endpoint], "_richiede_admin", False)
         and not regola.endpoint.startswith("gamification.")
     }
-    assert azioni == set(INTERVENTI)
+    # Le fa di norma il gestore della sala: contano quando deve farle l'admin.
+    anche_del_gestore = {
+        "admin.venue.process_venue_manager_request",
+        "admin.venue.revoke_venue_manager",
+    }
+    assert azioni == set(INTERVENTI) - anche_del_gestore
 
 
 def test_la_migration_si_puo_ripetere(tmp_path):

@@ -12,7 +12,7 @@ blocks:
     text: >-
       Every account starts as a **player**. There are two extra roles:
       competition director, which you take yourself by organising a
-      competition, and venue manager, which you ask for. They add to what you
+      competition, and venue manager, which you take from the venue's page. They add to what you
       already do, they do not replace it.
 
   - type: heading
@@ -77,37 +77,40 @@ blocks:
 
   - type: heading
     id: gestore
-    title: "Asking to manage a venue"
+    title: "Managing a venue"
 
   - type: text
     text: >-
       You need this if you are the one running a club and want to keep its page
-      up to date: address, number of tables, contacts, opening hours. It gives
-      no power over competitions.
+      up to date: address, number of tables, contacts, opening hours, photo. It
+      gives no power over competitions.
 
   - type: steps
     items:
       - title: "Open the venue"
-        text: "From the **Venues** section find yours and open its page."
+        text: >-
+          From the **Venues** section find yours and open its page. If it is
+          not there yet, it is added the first time someone runs a competition
+          in it. Until it has a manager, whoever added it can correct its page.
         shot: sala-dettaglio
-      - title: "Ask to manage it"
+      - title: "If nobody manages it, you manage it straight away"
         text: >-
-          The button is on the venue's page. If the venue is not there yet, it
-          is added the first time someone runs a competition in it. Until it
-          has a manager, whoever added it can correct its page.
-      - title: "Track your request"
+          Press **I manage this venue**: nobody has to approve it.
+      - title: "If it already has a manager, you ask them"
         text: >-
-          From your profile, under «My venue manager requests», you can see
-          whether it is pending, accepted or declined. While pending you can
-          withdraw it.
+          Write why and press **Ask to manage it**. The manager gets a notice
+          and decides whether to hand it over. Your requests are in your
+          profile, under «My venue manager requests»: while one is pending you
+          can withdraw it.
         shot: richieste-gestore
 
   - type: note
     tone: info
     text: >-
-      This request is normally checked outside the app — a phone call to the
-      club — because anyone could ask to manage any venue. If it takes a few
-      days, that is normal.
+      Every change to the page stays written, with who made it and when:
+      everyone sees the latest one, whoever looks after the page sees the whole
+      history. If someone took a venue that is not theirs, write to an
+      administrator, who can take it away from them.
 
   - type: heading
     id: cosa_cambia
@@ -127,8 +130,9 @@ blocks:
           rights to. Competitions are unaffected.
       - name: "If you change your mind"
         text: >-
-          Both roles can be revoked: ask an administrator. The competitions you
-          have already created stay where they are.
+          You leave a venue yourself, from its page, with **I no longer manage
+          it**. For the director role ask an administrator. The competitions
+          you have already created stay where they are.
 
   - type: note
     tone: tip

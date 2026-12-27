@@ -238,6 +238,12 @@ class ProductionConfig(Config):
     SESSION_COOKIE_SECURE = True
     SESSION_COOKIE_SAMESITE = "Lax"
 
+    # Quando una scrittura fallisce, SQLAlchemy mette nel messaggio i valori che
+    # stava scrivendo, e il messaggio finisce nell'error log e su GlitchTip: per
+    # una registrazione erano nome e hash della password. L'istruzione resta,
+    # i valori no. Solo qui: in sviluppo i dati sono finti e servono a capire.
+    SQLALCHEMY_ENGINE_OPTIONS = {"hide_parameters": True}
+
     # NB: la cache lunga sugli asset NON si imposta qui con
     # SEND_FILE_MAX_AGE_DEFAULT, perché quello varrebbe per tutto /static/,
     # incluse le cartelle i cui file sono referenziati senza cache-buster

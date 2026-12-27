@@ -404,7 +404,7 @@ class ProposalService:
             - received_proposals: Direct invitations to this user
             - open_proposals: Open proposals from others (only PENDING, not expired)
         """
-        ProposalService._expire_pending_proposals()
+        ProposalService.expire_old_proposals()
 
         # For sent and received: show all proposals (including expired) for history
         # User wants to see their full proposal history
@@ -682,65 +682,35 @@ class ProposalService:
         db.session.delete(proposal)
 
     @staticmethod
-    @transactional(domain="individual_match")
     def expire_old_proposals() -> int:
-        """Expire proposals that have passed their expiration time."""
-        from flask_babel import _
-        from ..notification.factory import NotificationFactory
-        from ..notification.models import NotificationType, NotificationPriority
+        """Expire proposals that have passed their expiration time.
 
-        expired_proposals = MatchProposal.query.filter(
+        Prima si legge: la chiamano il pannello e le pagine delle sfide a ogni
+        apertura, e quasi sempre non c'è niente da far scadere. Una pagina che
+        non scrive non deve occupare la scrittura del database.
+        """
+        if ProposalService._overdue_proposals().first() is None:
+            return 0
+        return ProposalService._expire_overdue_proposals()
+
+    @staticmethod
+    def _overdue_proposals():
+        """La query delle proposte in attesa con la scadenza alle spalle."""
+        return MatchProposal.query.filter(
             MatchProposal.status == ProposalStatus.PENDING,
             MatchProposal.expires_at <= utc_now(),
-        ).all()
-
-        count = 0
-        for proposal in expired_proposals:
-            proposal.expire()
-            count += 1
-
-            # Notify proposer that their proposal expired
-            try:
-                from flask_babel import lazy_gettext as _l
-
-                location_text = proposal.location or ""
-                NotificationFactory.create_bulk_notification(
-                    user_ids=[proposal.proposer_id],
-                    notification_type=NotificationType.MATCH_DECLINED,
-                    title=_l("Proposta scaduta"),
-                    # Composto nella lingua di chi ha proposto (ADR-062).
-                    message=lambda luogo=location_text: _(
-                        "La tua proposta di sfida%(location)s è scaduta "
-                        "senza accettazioni.",
-                        location=(" " + _("a %(loc)s", loc=luogo) if luogo else ""),
-                    ),
-                    priority=NotificationPriority.NORMAL,
-                    action_url=f"/match/proposals/{proposal.id}",
-                    action_text=_l("Visualizza"),
-                    continue_on_error=True,
-                )
-            except Exception:
-                pass  # Notification failure shouldn't block expiration
-
-        return count
+        )
 
     @staticmethod
     @transactional(domain="individual_match")
-    def _expire_pending_proposals() -> int:
-        """Mark expired pending proposals as expired."""
+    def _expire_overdue_proposals() -> int:
+        """Le fa scadere e avvisa chi le ha proposte."""
         from flask_babel import _
         from ..notification.factory import NotificationFactory
         from ..notification.models import NotificationType, NotificationPriority
 
-        now = utc_now()
-
-        expired_proposals = MatchProposal.query.filter(
-            MatchProposal.status == ProposalStatus.PENDING,
-            MatchProposal.expires_at <= now,
-        ).all()
-
         count = 0
-        for proposal in expired_proposals:
+        for proposal in ProposalService._overdue_proposals().all():
             proposal.expire()
             count += 1
 
