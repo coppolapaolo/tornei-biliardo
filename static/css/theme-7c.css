@@ -592,6 +592,24 @@ code, kbd, pre, samp, .font-mono { font-family: var(--c7-font-mono); }
   background: var(--c7-bg);
 }
 
+/* L'indirizzo pubblico: il dominio davanti, il nome da scrivere dopo. Sul
+   telefono il dominio si prenderebbe quasi tutta la riga, quindi va sopra e al
+   nome resta la larghezza intera. */
+.c7-indirizzo { display: flex; }
+.c7-indirizzo > .form-control { flex: 1; min-width: 0; }
+@media (min-width: 992px) {
+  .c7-indirizzo > .input-group-text { border-radius: var(--c7-r-field) 0 0 var(--c7-r-field); }
+  .c7-indirizzo > .form-control { border-radius: 0 var(--c7-r-field) var(--c7-r-field) 0; }
+}
+@media (max-width: 991.98px) {
+  .c7-indirizzo { flex-direction: column; gap: 4px; }
+  .c7-indirizzo > .form-control { flex: none; }
+  .c7-indirizzo > .input-group-text {
+    height: auto; padding: 0; background: none;
+    font-size: calc(13 * var(--c7-tpx)); color: var(--c7-ink-muted);
+  }
+}
+
 /* Un livello piu' sotto: le righe-elenco dentro una card hanno gia' il fondo
    pagina (`.c7-subrow`), quindi la regola qui sopra renderebbe il campo dello
    stesso colore di cio' su cui poggia — invisibile, indistinguibile da del

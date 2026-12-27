@@ -74,6 +74,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
+  sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
+  telefono sta sopra, e il nome ha la riga intera.
 - **Con l'handicap in triangoli i parziali tornano col punteggio.** Nella
   pagina della partita l'elenco «Triangoli giocati» contava da 0–0 anche per
   chi parte in vantaggio, quindi l'ultimo parziale non era il punteggio scritto
