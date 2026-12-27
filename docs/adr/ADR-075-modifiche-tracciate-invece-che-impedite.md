@@ -74,7 +74,9 @@ sempre; ogni correzione resta scritta e visibile a tutti.
    **proposta** di inviti che il direttore accetta, rifiuta o corregge a mano.
 6. **A gara finita** si corregge solo *quanto conta* (peso, punti per
    posizione), con un segno visibile: il vecchio valore barrato nell'elenco
-   delle gare e una riga di ricalcolo sopra la classifica.
+   delle gare e una riga di ricalcolo sopra la classifica. _Emendamento del
+   2026-12-27: si correggono anche i **risultati**, passando dall'anteprima
+   (ADR-104). Le impostazioni di come si è giocato restano ferme._
 7. **Notifiche accorpate e riconferma**: le modifiche ravvicinate partono in
    una sola notifica (stato di partenza contro stato attuale); data, ora oltre
    un'ora, sala e quota in aumento chiedono la riconferma. Chi non riconferma

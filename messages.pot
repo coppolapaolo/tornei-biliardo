@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 20:36+0000\n"
+"POT-Creation-Date: 2026-12-27 20:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -801,8 +801,8 @@ msgid "Colpo %(n)s di %(tot)s"
 msgstr ""
 
 #: models/challenge/run_view.py:103
-#: templates/components/_campionato_general_classification.html:178
-#: templates/components/_campionato_general_classification.html:179
+#: templates/components/_campionato_general_classification.html:194
+#: templates/components/_campionato_general_classification.html:195
 #, python-format
 msgid "%(n)s punti"
 msgstr ""
@@ -1133,6 +1133,7 @@ msgstr ""
 
 #: models/classification/ordinamento.py:718 models/storia/etichette.py:194
 #: templates/admin/campionato_wizard_step2.html:32
+#: templates/admin/match_anteprima_correzione.html:21
 #: templates/components/_campionato_general_classification.html:53
 #: templates/components/_campionato_general_classification.html:55
 #: templates/components/_classification_mobile.html:33
@@ -1304,10 +1305,16 @@ msgid ""
 " cominciate."
 msgstr ""
 
-#: models/competition/correzione_turni.py:66
+#: models/competition/correzione_turni.py:72
 msgid ""
 "La fase finale è già partita con i qualificati dei gironi. Per correggere"
 " un girone annulla prima l'avvio della fase finale."
+msgstr ""
+
+#: models/competition/correzione_turni.py:94
+msgid ""
+"La fase finale si è giocata con i qualificati dei gironi: le partite dei "
+"gironi non si correggono più."
 msgstr ""
 
 #: models/competition/gara_challenge.py:177
@@ -1838,21 +1845,23 @@ msgstr ""
 #: models/competition/round_manager.py:131
 #: models/competition/round_manager.py:275
 #: models/individual_match/scored_match_service.py:221
-#: models/match/correction_service.py:78
+#: models/match/correction_service.py:79 models/match/correction_service.py:128
+#: models/match/correzione_gara_conclusa.py:515
 #: models/match/trio_scoring_service.py:384 models/tpa/services.py:210
-#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:133
-#: routes/admin/match/scoring.py:166 routes/admin/match/scoring.py:293
+#: routes/admin/competition/matches.py:198 routes/admin/match/scoring.py:134
+#: routes/admin/match/scoring.py:167 routes/admin/match/scoring.py:294
 msgid "Partita non trovata"
 msgstr ""
 
 #: models/competition/round_manager.py:139
 #: models/competition/round_manager.py:316
 #: models/competition/round_manager.py:446
-#: models/competition/spareggio_service.py:667
-#: models/competition/spareggio_service.py:735
-#: models/competition/spareggio_service.py:941
+#: models/competition/spareggio_service.py:672
+#: models/competition/spareggio_service.py:740
+#: models/competition/spareggio_service.py:946
 #: models/competition/withdraw_policy_service.py:96
 #: models/giudizio/service.py:371 models/giudizio/service.py:441
+#: models/match/correzione_gara_conclusa.py:629
 #: models/prova/simulation_service.py:374
 msgid "Gara non trovata"
 msgstr ""
@@ -2134,8 +2143,8 @@ msgstr ""
 
 #: models/competition/showcase_view.py:449
 #: models/competition/showcase_view.py:650 routes/main.py:635
-#: templates/direttore/_fase_conclusa.html:26
-#: templates/direttore/_fase_conclusa.html:74
+#: templates/direttore/_fase_conclusa.html:27
+#: templates/direttore/_fase_conclusa.html:75
 #: templates/player/giudizio_gara.html:16
 #: templates/player/giudizio_gara.html:22
 msgid "Gara conclusa"
@@ -2192,62 +2201,62 @@ msgstr ""
 msgid "Iscrizioni aperte — %(n)s posti liberi"
 msgstr ""
 
-#: models/competition/spareggio_service.py:579
+#: models/competition/spareggio_service.py:584
 msgid "Nessun punteggio fornito"
 msgstr ""
 
-#: models/competition/spareggio_service.py:584
+#: models/competition/spareggio_service.py:589
 #: templates/direttore/_scripts.html:73
 msgid "I punteggi devono essere numeri interi non negativi"
 msgstr ""
 
-#: models/competition/spareggio_service.py:598
+#: models/competition/spareggio_service.py:603
 #: templates/direttore/_scripts.html:74
 msgid ""
 "Serve un vincitore netto: il punteggio più alto del gruppo non può essere"
 " condiviso"
 msgstr ""
 
-#: models/competition/spareggio_service.py:605
+#: models/competition/spareggio_service.py:610
 #, python-format
 msgid ""
 "I primi %(num)s punteggi devono essere diversi fra loro e più alti degli "
 "altri"
 msgstr ""
 
-#: models/competition/spareggio_service.py:625
+#: models/competition/spareggio_service.py:630
 msgid "Nessun punteggio inserito"
 msgstr ""
 
-#: models/competition/spareggio_service.py:632
+#: models/competition/spareggio_service.py:637
 msgid "Tutti i punteggi devono essere numeri interi non negativi"
 msgstr ""
 
-#: models/competition/spareggio_service.py:640
+#: models/competition/spareggio_service.py:645
 msgid "I punteggi devono essere tutti diversi per risolvere il parimerito"
 msgstr ""
 
-#: models/competition/spareggio_service.py:710
+#: models/competition/spareggio_service.py:715
 msgid "Punteggi spareggio salvati"
 msgstr ""
 
-#: models/competition/spareggio_service.py:749
+#: models/competition/spareggio_service.py:754
 #, python-format
 msgid "Gruppo di parimerito alla posizione %(posizione)s non trovato"
 msgstr ""
 
-#: models/competition/spareggio_service.py:768
+#: models/competition/spareggio_service.py:773
 #, python-format
 msgid "Il giocatore %(id)s non appartiene a questo gruppo"
 msgstr ""
 
-#: models/competition/spareggio_service.py:813
-#: routes/admin/competition/rounds.py:481
+#: models/competition/spareggio_service.py:818
+#: routes/admin/competition/rounds.py:504
 #, python-format
 msgid "Punteggi SSR per posizione %(posizione)s salvati"
 msgstr ""
 
-#: models/competition/spareggio_service.py:1017
+#: models/competition/spareggio_service.py:1022
 msgid "Classifica finale aggiornata"
 msgstr ""
 
@@ -2462,7 +2471,7 @@ msgid "invariato %(suffix)s"
 msgstr ""
 
 #: models/dashboard/activity_feedback.py:564
-#: templates/components/_campionato_general_classification.html:162
+#: templates/components/_campionato_general_classification.html:178
 #: templates/direttore/_classifica.html:30
 msgid "stabile"
 msgstr ""
@@ -2925,7 +2934,7 @@ msgstr ""
 msgid "Siete abbastanza per una gara"
 msgstr ""
 
-#: models/demand/service.py:406 models/gamification/frontend_bridge.py:497
+#: models/demand/service.py:406 models/gamification/frontend_bridge.py:515
 #: templates/components/_organizza_una_gara.html:15
 msgid "Organizza una gara"
 msgstr ""
@@ -3265,180 +3274,180 @@ msgstr ""
 msgid "Vedi le tue segnalazioni"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:164
+#: models/gamification/frontend_bridge.py:182
 msgid "Hai guadagnato XP"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:167
+#: models/gamification/frontend_bridge.py:185
 msgid "Per aver giocato la partita"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:169
+#: models/gamification/frontend_bridge.py:187
 msgid "Per aver partecipato al torneo"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:171
+#: models/gamification/frontend_bridge.py:189
 msgid "Per aver completato la quest"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:173
+#: models/gamification/frontend_bridge.py:191
 msgid "Per aver sbloccato un achievement"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:191
+#: models/gamification/frontend_bridge.py:209
 #, python-format
 msgid "Hai accumulato %(xp)d XP totali — %(n)d nuove ricompense di livello!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:196
+#: models/gamification/frontend_bridge.py:214
 #, python-format
 msgid "Hai accumulato %(xp)d XP totali"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:202
+#: models/gamification/frontend_bridge.py:220
 #, python-format
 msgid "Livello %(level)d raggiunto!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:233
+#: models/gamification/frontend_bridge.py:251
 #, python-format
 msgid "Hai giocato per %(weeks)d settimane consecutive!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:238
+#: models/gamification/frontend_bridge.py:256
 #, python-format
 msgid "Sei attivo da %(weeks)d settimane consecutive!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:242
+#: models/gamification/frontend_bridge.py:260
 msgid "Hai guadagnato un congelatore!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:265
+#: models/gamification/frontend_bridge.py:283
 #, python-format
 msgid "Hai perso una serie di %(weeks)d settimane."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:281
+#: models/gamification/frontend_bridge.py:299
 #, python-format
 msgid "Quest completata: %(name)s — +%(xp)d XP"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:487
+#: models/gamification/frontend_bridge.py:505
 msgid "Scopri gli altri giocatori"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:488
+#: models/gamification/frontend_bridge.py:506
 msgid ""
 "Ora puoi sbirciare i profili degli altri. Vai alla classifica per "
 "cominciare!"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:489
+#: models/gamification/frontend_bridge.py:507
 msgid "Statistiche globali"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:490
+#: models/gamification/frontend_bridge.py:508
 msgid "Confronta le tue performance con quelle della community."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:491
+#: models/gamification/frontend_bridge.py:509
 msgid "Crea una partita diretta"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:492
+#: models/gamification/frontend_bridge.py:510
 msgid "Sfida un avversario specifico — proponi luogo e data."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:493
+#: models/gamification/frontend_bridge.py:511
 msgid "Proponi una partita aperta"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:494
+#: models/gamification/frontend_bridge.py:512
 msgid ""
 "Lancia una proposta alla community e aspetta che qualcuno si faccia "
 "avanti."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:495
+#: models/gamification/frontend_bridge.py:513
 msgid "Imposta la tua disponibilità"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:496
+#: models/gamification/frontend_bridge.py:514
 msgid "Fai sapere quando sei libero così altri possono proporti partite."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:498
+#: models/gamification/frontend_bridge.py:516
 msgid "Sei pronto: puoi creare la tua prima gara standalone."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:499
+#: models/gamification/frontend_bridge.py:517
 msgid "Organizza un campionato"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:500
+#: models/gamification/frontend_bridge.py:518
 msgid "Crea una serie di gare e gestisci una stagione completa."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:501
+#: models/gamification/frontend_bridge.py:519
 msgid "Prova gli esercizi"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:502
+#: models/gamification/frontend_bridge.py:520
 msgid "Allenati con esercizi mirati: ogni completamento conta per la classifica."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:503
+#: models/gamification/frontend_bridge.py:521
 msgid "Sostieni un esame"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:505
+#: models/gamification/frontend_bridge.py:523
 msgid ""
 "Più esercizi in fila, in un colpo solo. Da solo per allenarti, o davanti "
 "a un esaminatore per farlo valere."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:508 templates/base.html:602
+#: models/gamification/frontend_bridge.py:526 templates/base.html:602
 msgid "Diventa esaminatore"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:510
+#: models/gamification/frontend_bridge.py:528
 msgid ""
 "Hai macinato abbastanza esercizi: puoi chiedere di comporre esami e "
 "certificarli tu."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:513
+#: models/gamification/frontend_bridge.py:531
 msgid "Diventa istruttore"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:515
+#: models/gamification/frontend_bridge.py:533
 msgid ""
 "Se insegni, puoi farti riconoscere: i tuoi allievi potranno farti leggere"
 " le loro schede."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:519
+#: models/gamification/frontend_bridge.py:537
 msgid "Sei un esaminatore"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:521
+#: models/gamification/frontend_bridge.py:539
 msgid ""
 "Ora puoi comporre esami e certificarli di persona. Dichiara le tue "
 "disponibilità per farti trovare."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:524
+#: models/gamification/frontend_bridge.py:542
 msgid "Sei un istruttore"
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:526
+#: models/gamification/frontend_bridge.py:544
 msgid ""
 "I tuoi allievi possono farti leggere le loro schede. Finché non te ne "
 "aprono una, non vedi niente di loro."
 msgstr ""
 
-#: models/gamification/frontend_bridge.py:550
+#: models/gamification/frontend_bridge.py:568
 #, python-format
 msgid "+%(xp)d XP — %(category)s"
 msgstr ""
@@ -4281,68 +4290,68 @@ msgstr ""
 msgid "La partita non è ancora cominciata: aspetta il tavolo."
 msgstr ""
 
-#: models/match/correction_service.py:88
+#: models/match/correction_service.py:89
 msgid "La X a tavolino non ha un risultato da correggere"
 msgstr ""
 
-#: models/match/correction_service.py:90
+#: models/match/correction_service.py:91
 msgid "Questa partita non appartiene a una gara"
 msgstr ""
 
-#: models/match/correction_service.py:182
+#: models/match/correction_service.py:208
 msgid "È pari: nel tabellone qualcuno deve passare."
 msgstr ""
 
-#: models/match/correction_service.py:222
+#: models/match/correction_service.py:244
 msgid "Nel trio servono i triangoli di tutti e tre i giocatori"
 msgstr ""
 
-#: models/match/correction_service.py:299
+#: models/match/correction_service.py:321
 msgid "Nella partita a set servono i punteggi dei set"
 msgstr ""
 
-#: models/match/correction_service.py:376
+#: models/match/correction_service.py:398
 msgid "Serve almeno un set"
 msgstr ""
 
-#: models/match/correction_service.py:382
-#: models/match/correction_service.py:445
-#: models/match/correction_service.py:484
+#: models/match/correction_service.py:404
+#: models/match/correction_service.py:467
+#: models/match/correction_service.py:506
 msgid "I triangoli non possono essere negativi"
 msgstr ""
 
-#: models/match/correction_service.py:387
+#: models/match/correction_service.py:409
 #: templates/direttore/_scripts.html:1689
 #, python-format
 msgid "La partita è decisa al set %(num)s: i set dopo non si giocano"
 msgstr ""
 
-#: models/match/correction_service.py:398
+#: models/match/correction_service.py:420
 #, python-format
 msgid "Il set %(num)s non è finito: si gioca al %(n)s"
 msgstr ""
 
-#: models/match/correction_service.py:408
+#: models/match/correction_service.py:430
 #, python-format
 msgid ""
 "Il set %(num)s non è finito: si giocano esattamente %(n)s triangoli, e "
 "uno deve vincerne di più"
 msgstr ""
 
-#: models/match/correction_service.py:424
+#: models/match/correction_service.py:446
 #: templates/direttore/_scripts.html:1702
 #, python-format
 msgid "Nessuno arriva a %(n)s set: la partita non è finita"
 msgstr ""
 
-#: models/match/correction_service.py:430
+#: models/match/correction_service.py:452
 #: templates/direttore/_scripts.html:1586
 #: templates/direttore/_scripts.html:1705
 #, python-format
 msgid "Si giocano esattamente %(n)s set"
 msgstr ""
 
-#: models/match/correction_service.py:451
+#: models/match/correction_service.py:473
 #: templates/direttore/_scripts.html:1568
 #, python-format
 msgid ""
@@ -4350,49 +4359,115 @@ msgid ""
 "%(n)s"
 msgstr ""
 
-#: models/match/correction_service.py:462
+#: models/match/correction_service.py:484
 #: models/match/trio_scoring_service.py:398
 #, python-format
 msgid "Nel trio ognuno gioca %(n)s triangoli: non se ne vincono di più."
 msgstr ""
 
-#: models/match/correction_service.py:471
+#: models/match/correction_service.py:493
 msgid "Questo punteggio non torna con l'ordine delle sfide."
 msgstr ""
 
-#: models/match/correction_service.py:498
+#: models/match/correction_service.py:520
 #, python-format
 msgid ""
 "Interrotta a tempo: nessuno può superare %(n)s triangoli, e uno solo può "
 "arrivarci"
 msgstr ""
 
-#: models/match/correction_service.py:508
+#: models/match/correction_service.py:530
 #, python-format
 msgid "Interrotta a tempo: si giocano al massimo %(n)s triangoli"
 msgstr ""
 
-#: models/match/correction_service.py:522
+#: models/match/correction_service.py:544
 #, python-format
 msgid "In una partita al %(n)s la vince chi arriva a %(n)s triangoli"
 msgstr ""
 
-#: models/match/correction_service.py:530
+#: models/match/correction_service.py:552
 msgid "Non possono arrivarci tutti e due: uno solo vince"
 msgstr ""
 
-#: models/match/correction_service.py:540
+#: models/match/correction_service.py:562
 #, python-format
 msgid ""
 "Si giocano esattamente %(n)s triangoli: la somma dei due punteggi deve "
 "fare %(somma)s"
 msgstr ""
 
-#: models/match/correction_service.py:560
+#: models/match/correction_service.py:582
 msgid ""
 "Il turno dopo è già partito con chi ha vinto questa partita: si corregge "
 "il punteggio, non il vincitore. Per cambiare chi passa, annulla prima il "
 "turno dopo."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:191
+msgid "Cambia chi ha vinto la gara: scrivi perché correggi il risultato."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:392
+#, python-format
+msgid ""
+"%(chi)s ha registrato lo spareggio di %(gara)s: ora sei %(adesso)s°, eri "
+"%(era)s°."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:398
+#, python-format
+msgid ""
+"%(chi)s ha corretto un risultato di %(gara)s: ora sei %(adesso)s°, eri "
+"%(era)s°."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:404
+#, python-format
+msgid "%(chi)s ha corretto un risultato di %(gara)s: ora sei %(adesso)s°."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:410
+msgid "La classifica finale è cambiata"
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:414
+msgid "Guarda che cosa è cambiato"
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:534
+msgid ""
+"La classifica di questa gara è stata calcolata con regole più vecchie: "
+"una parte delle differenze non dipende dalla correzione."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:545
+msgid ""
+"Lo spareggio già registrato non decide più: resta un pari merito, finché "
+"non registri lo spareggio nuovo."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:551
+msgid "Resta un pari merito sul podio: puoi registrare lo spareggio dopo."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:578
+msgid ""
+"Gli inviti ai playoff restano quelli mandati. Nella pagina del campionato"
+" trovi la proposta per aggiornarli."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:600
+#, python-format
+msgid "%(gara)s è già partita: i suoi abbinamenti restano quelli."
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:631
+msgid "La gara non è conclusa"
+msgstr ""
+
+#: models/match/correzione_gara_conclusa.py:653
+msgid "Questi punteggi non sciolgono il pari merito"
 msgstr ""
 
 #: models/match/distance.py:124
@@ -4496,8 +4571,8 @@ msgid "Il set non è in corso: inizia il prossimo."
 msgstr ""
 
 #: models/match/match_service.py:828 routes/admin/competition/matches.py:207
-#: routes/admin/match/multi_set.py:212 routes/admin/match/scoring.py:125
-#: routes/admin/match/scoring.py:487
+#: routes/admin/match/multi_set.py:212 routes/admin/match/scoring.py:126
+#: routes/admin/match/scoring.py:518
 msgid "Punteggio non valido."
 msgstr ""
 
@@ -5779,8 +5854,8 @@ msgstr ""
 #: templates/components/_gara_info.html:115
 #: templates/components/_tessera_campionato.html:71
 #: templates/direttore/_classifica_bande.html:19
-#: templates/direttore/_fase_conclusa.html:47
-#: templates/direttore/_fase_conclusa.html:63
+#: templates/direttore/_fase_conclusa.html:48
+#: templates/direttore/_fase_conclusa.html:64
 #: templates/public/schermo_sala.html:246
 #: templates/public/schermo_sala.html:287
 #: templates/public/vetrina_campionato.html:54
@@ -5805,6 +5880,7 @@ msgstr ""
 #: models/storia/etichette.py:120 models/user/roles_view.py:64
 #: routes/help.py:58 templates/admin/_elimina_utente.html:20
 #: templates/admin/accessi.html:86 templates/admin/accessi.html:141
+#: templates/admin/match_anteprima_correzione.html:20
 #: templates/admin/users_list.html:127 templates/admin/users_list.html:235
 #: templates/admin/venue_manager_requests.html:48
 #: templates/components/_campionato_general_classification.html:44
@@ -6173,6 +6249,7 @@ msgid "Punteggio"
 msgstr ""
 
 #: models/training_sheet/measure.py:132
+#: templates/admin/match_anteprima_correzione.html:21
 #: templates/components/_campionato_general_classification.html:58
 #: templates/direttore/_classifica.html:96
 msgid "Vinte"
@@ -7382,7 +7459,7 @@ msgstr ""
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr ""
 
-#: routes/main.py:645 templates/direttore/_fase_conclusa.html:23
+#: routes/main.py:645 templates/direttore/_fase_conclusa.html:24
 msgid "Gara annullata"
 msgstr ""
 
@@ -8245,9 +8322,9 @@ msgstr ""
 #: routes/admin/competition/rounds.py:89 routes/admin/competition/rounds.py:267
 #: routes/admin/competition/rounds.py:358
 #: routes/admin/competition/rounds.py:408
-#: routes/admin/competition/rounds.py:895
-#: routes/admin/competition/rounds.py:926
-#: routes/admin/competition/rounds.py:949 routes/individual_match/matches.py:54
+#: routes/admin/competition/rounds.py:918
+#: routes/admin/competition/rounds.py:949
+#: routes/admin/competition/rounds.py:972 routes/individual_match/matches.py:54
 #: routes/individual_match/matches.py:114
 #: routes/individual_match/proposals.py:43
 #: routes/individual_match/proposals.py:71
@@ -8264,8 +8341,8 @@ msgstr ""
 #: routes/admin/competition/rounds.py:194
 #: routes/admin/competition/rounds.py:291
 #: routes/admin/competition/rounds.py:294
-#: routes/admin/competition/rounds.py:428
-#: routes/admin/competition/rounds.py:507
+#: routes/admin/competition/rounds.py:448
+#: routes/admin/competition/rounds.py:530
 msgid "La gara non è in corso!"
 msgstr ""
 
@@ -8273,7 +8350,7 @@ msgstr ""
 #: routes/admin/competition/rounds.py:211
 #: routes/admin/competition/rounds.py:305
 #: routes/admin/competition/rounds.py:310
-#: routes/admin/competition/rounds.py:517
+#: routes/admin/competition/rounds.py:540
 msgid "Non tutti i turni sono ancora completati!"
 msgstr ""
 
@@ -8286,7 +8363,7 @@ msgid ""
 msgstr ""
 
 #: routes/admin/competition/rounds.py:253
-#: routes/admin/competition/rounds.py:567
+#: routes/admin/competition/rounds.py:590
 msgid "Gara terminata con successo!"
 msgstr ""
 
@@ -8314,136 +8391,140 @@ msgid ""
 " di nuovo i risultati."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:433
-#: routes/admin/competition/rounds.py:526
-msgid "Dati non validi"
-msgstr ""
-
-#: routes/admin/competition/rounds.py:441
-msgid "Posizione gruppo e punteggi richiesti"
+#: routes/admin/competition/rounds.py:424
+msgid "Spareggio registrato: classifica e podio sono aggiornati."
 msgstr ""
 
 #: routes/admin/competition/rounds.py:453
-#: routes/admin/competition/rounds.py:534
+#: routes/admin/competition/rounds.py:549
+msgid "Dati non validi"
+msgstr ""
+
+#: routes/admin/competition/rounds.py:461
+msgid "Posizione gruppo e punteggi richiesti"
+msgstr ""
+
+#: routes/admin/competition/rounds.py:473
+#: routes/admin/competition/rounds.py:557
 msgid "I punteggi devono essere numeri interi"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:557
+#: routes/admin/competition/rounds.py:580
 msgid "Alcuni spareggi non sono ancora risolti."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:588
+#: routes/admin/competition/rounds.py:611
 #, python-format
 msgid "Turno %(turno)s non valido per questa gara!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:600
+#: routes/admin/competition/rounds.py:623
 #, python-format
 msgid "Il turno %(turno)s non è ancora iniziato!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:611
+#: routes/admin/competition/rounds.py:634
 #, python-format
 msgid "Il turno %(turno)s non è ancora completato! Manca %(num)d partita."
 msgid_plural "Il turno %(turno)s non è ancora completato! Mancano %(num)d partite."
 msgstr[0] ""
 msgstr[1] ""
 
-#: routes/admin/competition/rounds.py:660
-#: routes/admin/competition/rounds.py:749
+#: routes/admin/competition/rounds.py:683
+#: routes/admin/competition/rounds.py:772
 #, python-format
 msgid "Turno %(turno)s non valido!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:673
-#: routes/admin/competition/rounds.py:762
+#: routes/admin/competition/rounds.py:696
+#: routes/admin/competition/rounds.py:785
 #, python-format
 msgid "Il turno %(turno)s è già stato avviato!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:683
-#: routes/admin/competition/rounds.py:772
+#: routes/admin/competition/rounds.py:706
+#: routes/admin/competition/rounds.py:795
 #, python-format
 msgid "Devi avviare prima il turno %(turno)s!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:697
+#: routes/admin/competition/rounds.py:720
 #, python-format
 msgid "Errore Amalfi: %(errori)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:787
+#: routes/admin/competition/rounds.py:810
 #, python-format
 msgid "Errore configurazione: %(errori)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:808
+#: routes/admin/competition/rounds.py:831
 #, python-format
 msgid "Turno %(n)s avviato con la formula %(formula)s!"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:812
+#: routes/admin/competition/rounds.py:835
 #, python-format
 msgid "Partite totali: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:817
+#: routes/admin/competition/rounds.py:840
 #, python-format
 msgid "Disciplina: %(d)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:822
+#: routes/admin/competition/rounds.py:845
 #, python-format
 msgid "Disciplina: %(d)s (quella della gara)"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:828
+#: routes/admin/competition/rounds.py:851
 #, python-format
 msgid "Partite normali: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:830
+#: routes/admin/competition/rounds.py:853
 #, python-format
 msgid "Partite contro la X: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:832
+#: routes/admin/competition/rounds.py:855
 #, python-format
 msgid "Partite a tre: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:834
+#: routes/admin/competition/rounds.py:857
 #, python-format
 msgid "Tavoli assegnati: %(n)s"
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1091
+#: routes/admin/competition/rounds.py:1114
 #, python-format
 msgid ""
 "Il limite di tempo del turno è un numero intero di minuti, da 0 a "
 "%(max)s: 0 vuol dire senza limite, vuoto come la gara."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1157
+#: routes/admin/competition/rounds.py:1180
 #, python-format
 msgid "Turno %(turno)s non valido per questa gara."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1184
+#: routes/admin/competition/rounds.py:1207
 msgid ""
 "Sul tabellone si gioca sempre a chi arriva prima: il numero esatto di "
 "triangoli non è ammesso, nemmeno per un singolo turno."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1276
+#: routes/admin/competition/rounds.py:1299
 msgid "Il punteggio deve essere un numero."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1302
+#: routes/admin/competition/rounds.py:1325
 msgid "Prova convalidata: il punteggio è in classifica."
 msgstr ""
 
-#: routes/admin/competition/rounds.py:1349
+#: routes/admin/competition/rounds.py:1372
 msgid "Prova azzerata: il turno torna a valere zero."
 msgstr ""
 
@@ -8537,32 +8618,32 @@ msgstr ""
 msgid "La partita è chiusa: si cambia dal segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:90 routes/admin/match/scoring.py:143
+#: routes/admin/match/scoring.py:91 routes/admin/match/scoring.py:144
 #: utils/card_partita.py:30
 msgid "La partita è chiusa: si cambia con «Correggi il risultato»."
 msgstr ""
 
-#: routes/admin/match/scoring.py:140
+#: routes/admin/match/scoring.py:141
 msgid "Questa partita si segna dal suo segnapunti."
 msgstr ""
 
-#: routes/admin/match/scoring.py:296
+#: routes/admin/match/scoring.py:297
 msgid "La X a tavolino non ha un avversario: non c'è ritiro da registrare."
 msgstr ""
 
-#: routes/admin/match/scoring.py:300
+#: routes/admin/match/scoring.py:301
 msgid "Il ritiro nella partita a tre si registra dal trio."
 msgstr ""
 
-#: routes/admin/match/scoring.py:304
+#: routes/admin/match/scoring.py:305
 msgid "Scegli uno dei due giocatori della partita."
 msgstr ""
 
-#: routes/admin/match/scoring.py:307
+#: routes/admin/match/scoring.py:308
 msgid "La partita è chiusa: il ritiro non si registra più."
 msgstr ""
 
-#: routes/admin/match/scoring.py:516
+#: routes/admin/match/scoring.py:554
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr ""
 
@@ -9936,7 +10017,7 @@ msgid "Salva"
 msgstr ""
 
 #: templates/components/_campo_gironi.html:110
-#: templates/direttore/_fase_conclusa.html:101
+#: templates/direttore/_fase_conclusa.html:102
 #: templates/direttore/_fase_gioco.html:217
 #: templates/direttore/_fase_iscrizioni.html:150
 #: templates/direttore/_fase_preparazione.html:182
@@ -9963,7 +10044,7 @@ msgstr ""
 #: templates/components/_history_matches_tab.html:57
 #: templates/components/_match_cards_mobile.html:12
 #: templates/components/_tessera_gara.html:182
-#: templates/direttore/_fase_conclusa.html:108 templates/gara_bracket.html:21
+#: templates/direttore/_fase_conclusa.html:109 templates/gara_bracket.html:21
 #: templates/individual_match/admin_overview.html:20
 #: templates/player/history.html:22
 msgid "Partite"
@@ -10044,7 +10125,7 @@ msgstr ""
 msgid "Dai il tuo giudizio a chi l'ha organizzata: basta un tocco."
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:101
+#: templates/direttore/_fase_conclusa.html:102
 #: templates/direttore/_fase_gioco.html:217
 #: templates/direttore/_tabellino.html:74 templates/gara_detail.html:174
 msgid "Il percorso della gara, turno per turno"
@@ -10138,8 +10219,8 @@ msgstr ""
 msgid "Gli esercizi sono prove tecniche che puoi completare durante la partita."
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:400
-#: templates/components/_match_admin_controls.html:442
+#: templates/components/_match_admin_controls.html:402
+#: templates/components/_match_admin_controls.html:444
 #: templates/direttore/_scripts.html:52 templates/direttore/_scripts.html:70
 #: templates/individual_match/match_detail.html:527
 #: templates/individual_match/match_detail.html:560
@@ -10164,8 +10245,8 @@ msgstr ""
 msgid "Errore:"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:400
-#: templates/components/_match_admin_controls.html:442
+#: templates/components/_match_admin_controls.html:402
+#: templates/components/_match_admin_controls.html:444
 #: templates/direttore/_scripts.html:81
 #: templates/individual_match/match_detail.html:767
 #: templates/match_detail.html:208 templates/match_detail.html:240
@@ -13345,6 +13426,123 @@ msgid ""
 "Il board \"Contributo\" costa ~(contributori × 3 query). Quando i numeri "
 "sopra superano le soglie, conviene materializzare/cachare in tabella "
 "(vedi ADR-037)."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:6
+#: templates/admin/match_anteprima_correzione.html:7
+msgid "Che cosa cambia"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:22
+#: templates/components/_campionato_general_classification.html:56
+#: templates/components/_campionato_general_classification.html:59
+#: templates/direttore/_classifica.html:97
+msgid "Diff"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:29
+#, python-format
+msgid "era %(pos)s°"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:53
+msgid "Cambia chi ha vinto la gara"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:55
+#, python-format
+msgid "Vinceva %(prima)s. Ora il primo posto è a pari merito."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:56
+#, python-format
+msgid "Il primo posto era a pari merito. Ora vince %(dopo)s."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:57
+#, python-format
+msgid "Vinceva %(prima)s. Ora vince %(dopo)s."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:64
+#: templates/components/_gara_matches.html:47
+#: templates/components/_gara_matches.html:89
+#: templates/components/_match_card.html:77
+#: templates/components/_match_cards_mobile.html:47
+#: templates/components/_match_cards_mobile.html:68
+#: templates/components/_tabellone_macros.html:34
+#: templates/components/_tabellone_macros.html:54
+#: templates/direttore/_card_partita.html:111
+#: templates/direttore/_card_partita.html:211
+#: templates/direttore/_fase_preparazione.html:95
+#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:89
+#: templates/direttore/preparazione/_turni.html:46
+#: templates/direttore/preparazione/_turni.html:72
+#: templates/public/registro_gara.html:50
+#: templates/public/schermo_sala.html:317
+#: templates/public/schermo_sala.html:325
+#, python-format
+msgid "Turno %(num)s"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:79
+msgid "Classifica della gara"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:85
+#: templates/direttore/_fase_conclusa.html:95
+msgid "Classifica del campionato"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:87
+msgid "Solo chi cambia posto o punteggio."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:90
+msgid "Non cambia."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:97
+#, python-format
+msgid "ELO che cambia (%(n)s)"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:110
+msgid "Perché"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:110
+#: templates/components/_match_admin_controls.html:200
+#: templates/direttore/_modali_gioco.html:201
+msgid "Perché (facoltativo)"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:112
+#: templates/direttore/_modali_gioco.html:202
+msgid "punteggio invertito"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:114
+msgid ""
+"Gli abbinamenti giocati restano quelli. La correzione si legge sulla "
+"partita e nel registro dei risultati, e chi cambia posto sul podio riceve"
+" un avviso."
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:116
+#: templates/components/_match_admin_controls.html:149
+#: templates/components/_match_admin_controls.html:153
+#: templates/components/_match_admin_controls.html:210
+#: templates/direttore/_menu_partita.html:23
+#: templates/direttore/_modali_gioco.html:170
+#: templates/direttore/_modali_gioco.html:218
+#: templates/direttore/_partite.html:76
+msgid "Correggi il risultato"
+msgstr ""
+
+#: templates/admin/match_anteprima_correzione.html:117
+#: templates/exam/session.html:259
+msgid "Lascia com'è"
 msgstr ""
 
 #: templates/admin/playoff_proposta_finale.html:8
@@ -16914,7 +17112,7 @@ msgid "Campione"
 msgstr ""
 
 #: templates/components/_campionato_fascia.html:63
-#: templates/direttore/_fase_conclusa.html:27
+#: templates/direttore/_fase_conclusa.html:28
 msgid "Classifica definitiva"
 msgstr ""
 
@@ -17018,12 +17216,6 @@ msgstr ""
 msgid "Posto"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:56
-#: templates/components/_campionato_general_classification.html:59
-#: templates/direttore/_classifica.html:97
-msgid "Diff"
-msgstr ""
-
 #: templates/components/_campionato_general_classification.html:87
 #: templates/public/vetrina_campionato.html:55
 msgid "definitiva"
@@ -17034,89 +17226,97 @@ msgstr ""
 msgid "dopo la gara %(num)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:103
+#: templates/components/_campionato_general_classification.html:104
+#: templates/components/_campionato_general_classification.html:119
 #, python-format
 msgid "Classifica ricalcolata il %(quando)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:104
+#: templates/components/_campionato_general_classification.html:109
+#: templates/components/_campionato_general_classification.html:124
+msgid "Nessun motivo indicato."
+msgstr ""
+
+#: templates/components/_campionato_general_classification.html:110
+#: templates/components/_gara_info.html:134
+#: templates/public/registro_gara.html:8 templates/public/registro_gara.html:9
+msgid "Registro dei risultati"
+msgstr ""
+
+#: templates/components/_campionato_general_classification.html:120
 #, python-format
 msgid "da %(prima)s a %(dopo)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:108
-msgid "Nessun motivo indicato."
-msgstr ""
-
-#: templates/components/_campionato_general_classification.html:114
+#: templates/components/_campionato_general_classification.html:130
 #: templates/direttore/_classifica.html:87
 #, python-format
 msgid "Prime %(n)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:115
+#: templates/components/_campionato_general_classification.html:131
 #: templates/direttore/_classifica.html:88
 #, python-format
 msgid "Tutti (%(n)s)"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:126
+#: templates/components/_campionato_general_classification.html:142
 #, python-format
 msgid "Zona playoff · primi %(n)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:127
+#: templates/components/_campionato_general_classification.html:143
 msgid "Zona playoff"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:128
+#: templates/components/_campionato_general_classification.html:144
 msgid "inviti partiti"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:134
+#: templates/components/_campionato_general_classification.html:150
 msgid "Fuori dai playoff"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:145
+#: templates/components/_campionato_general_classification.html:161
 msgid "Decisa dalla finale"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:146
+#: templates/components/_campionato_general_classification.html:162
 msgid "Poi l'ordine del campionato"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:162
+#: templates/components/_campionato_general_classification.html:178
 #: templates/direttore/_classifica.html:30
 msgid "primo turno"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:162
+#: templates/components/_campionato_general_classification.html:178
 #: templates/direttore/_classifica.html:30
 #, python-format
 msgid "sale di %(n)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:162
+#: templates/components/_campionato_general_classification.html:178
 #: templates/direttore/_classifica.html:30
 #, python-format
 msgid "scende di %(n)s"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:176
+#: templates/components/_campionato_general_classification.html:192
 msgid "Campionato:"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:177
+#: templates/components/_campionato_general_classification.html:193
 #, python-format
 msgid "%(n)s triangoli"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:180
+#: templates/components/_campionato_general_classification.html:196
 #, python-format
 msgid "%(n)s vinte"
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:195
+#: templates/components/_campionato_general_classification.html:211
 msgid ""
 "Le righe colorate sono in ordine di arrivo nella finale playoff: le "
 "colonne sono quelle della finale, i numeri del campionato stanno sotto il"
@@ -17124,32 +17324,32 @@ msgid ""
 " Le altre righe seguono l'ordine del campionato."
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:199
+#: templates/components/_campionato_general_classification.html:215
 msgid ""
 "Classifica generale: ordinata per triangoli totali, poi per punti "
 "spareggio (SSR)."
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:201
+#: templates/components/_campionato_general_classification.html:217
 msgid ""
 "Classifica generale: somma dei punti del piazzamento in ogni gara "
 "conclusa."
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:203
+#: templates/components/_campionato_general_classification.html:219
 #, python-format
 msgid ""
 "Classifica generale: somma dei punti delle gare (%(punti)s), moltiplicati"
 " per il peso di ciascuna gara."
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:205
+#: templates/components/_campionato_general_classification.html:221
 msgid ""
 "Classifica generale: ordinata per partite vinte, poi per differenza "
 "triangoli totale."
 msgstr ""
 
-#: templates/components/_campionato_general_classification.html:208
+#: templates/components/_campionato_general_classification.html:224
 msgid ""
 "La barra segna chi va ai playoff: prima degli inviti chi verrebbe "
 "invitato adesso, dopo chi ha un invito valido."
@@ -18196,17 +18396,12 @@ msgid "Dopo ogni turno"
 msgstr ""
 
 #: templates/components/_gara_info.html:129
-#: templates/public/registro_gara.html:57
+#: templates/public/registro_gara.html:61
 #: templates/public/regolamento_campionato.html:44
 #: templates/public/regolamento_gara.html:8
 #: templates/public/regolamento_gara.html:9
 #: templates/public/vetrina_gara.html:206
 msgid "Regolamento di gara"
-msgstr ""
-
-#: templates/components/_gara_info.html:134
-#: templates/public/registro_gara.html:8 templates/public/registro_gara.html:9
-msgid "Registro dei risultati"
 msgstr ""
 
 #: templates/components/_gara_inscriptions.html:50
@@ -18402,26 +18597,6 @@ msgstr ""
 #: templates/components/_gara_lista_attesa.html:34
 #, python-format
 msgid "Rimuove %(username)s dalla lista d’attesa"
-msgstr ""
-
-#: templates/components/_gara_matches.html:47
-#: templates/components/_gara_matches.html:89
-#: templates/components/_match_card.html:77
-#: templates/components/_match_cards_mobile.html:47
-#: templates/components/_match_cards_mobile.html:68
-#: templates/components/_tabellone_macros.html:34
-#: templates/components/_tabellone_macros.html:54
-#: templates/direttore/_card_partita.html:111
-#: templates/direttore/_card_partita.html:211
-#: templates/direttore/_fase_preparazione.html:95
-#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:89
-#: templates/direttore/preparazione/_turni.html:46
-#: templates/direttore/preparazione/_turni.html:72
-#: templates/public/registro_gara.html:46
-#: templates/public/schermo_sala.html:317
-#: templates/public/schermo_sala.html:325
-#, python-format
-msgid "Turno %(num)s"
 msgstr ""
 
 #: templates/components/_gara_matches.html:57
@@ -19042,26 +19217,16 @@ msgstr ""
 msgid "Assegna un tavolo per abilitare i controlli di punteggio"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:149
-#: templates/components/_match_admin_controls.html:152
-#: templates/components/_match_admin_controls.html:208
-#: templates/direttore/_menu_partita.html:23
-#: templates/direttore/_modali_gioco.html:170
-#: templates/direttore/_modali_gioco.html:216
-#: templates/direttore/_partite.html:76
-msgid "Correggi il risultato"
-msgstr ""
-
-#: templates/components/_match_admin_controls.html:152
+#: templates/components/_match_admin_controls.html:153
 msgid ""
 "I triangoli segnati uno per uno vengono cancellati: resta solo il "
 "punteggio finale. La correzione resterà visibile sulla partita. "
 "Procedere?"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:174
-#: templates/components/_match_admin_controls.html:177
-#: templates/components/_match_admin_controls.html:180
+#: templates/components/_match_admin_controls.html:175
+#: templates/components/_match_admin_controls.html:178
+#: templates/components/_match_admin_controls.html:181
 #: templates/direttore/_card_partita.html:223
 #: templates/direttore/_card_partita.html:306
 #: templates/direttore/_scripts.html:1607
@@ -19069,35 +19234,35 @@ msgstr ""
 msgid "Set %(num)s"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:199
-#: templates/direttore/_modali_gioco.html:201
-msgid "Perché (facoltativo)"
-msgstr ""
-
-#: templates/components/_match_admin_controls.html:201
+#: templates/components/_match_admin_controls.html:202
 msgid "Es. punteggio invertito in fase di inserimento"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:211
+#: templates/components/_match_admin_controls.html:209
+#: templates/direttore/_modali_gioco.html:217
+msgid "Vedi che cosa cambia"
+msgstr ""
+
+#: templates/components/_match_admin_controls.html:213
 msgid ""
 "La correzione resta scritta sulla partita: chi aveva visto il risultato "
 "di prima capisce perché è cambiato."
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:218
+#: templates/components/_match_admin_controls.html:220
 msgid "Il risultato non si può correggere"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:229
+#: templates/components/_match_admin_controls.html:231
 #: templates/direttore/_menu_partita.html:32
 msgid "Azzera la partita"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:238
+#: templates/components/_match_admin_controls.html:240
 msgid "Tempi Partita"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:241
+#: templates/components/_match_admin_controls.html:243
 #: templates/components/_match_info.html:58
 #: templates/components/_match_scoreboard.html:249
 #: templates/direttore/_modali_gioco.html:104
@@ -19106,7 +19271,7 @@ msgstr ""
 msgid "Inizio"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:246
+#: templates/components/_match_admin_controls.html:248
 #: templates/components/_match_info.html:62
 #: templates/direttore/_modali_gioco.html:108
 #: templates/individual_match/match_detail.html:407
@@ -19114,53 +19279,53 @@ msgstr ""
 msgid "Fine"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:252
+#: templates/components/_match_admin_controls.html:254
 msgid "Aggiorna Tempi"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:255
+#: templates/components/_match_admin_controls.html:257
 msgid "Inserisci solo orario, il giorno viene inferito dalla data della gara"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:343
+#: templates/components/_match_admin_controls.html:345
 msgid ""
 "In una partita 'al N', entrambi i giocatori non possono avere il "
 "punteggio vincente!"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:348
-#: templates/components/_match_admin_controls.html:389
+#: templates/components/_match_admin_controls.html:350
+#: templates/components/_match_admin_controls.html:391
 msgid "Confermi di voler impostare questo risultato?"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:374
+#: templates/components/_match_admin_controls.html:376
 msgid "Ogni giocatore puo' vincere al massimo"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:381
+#: templates/components/_match_admin_controls.html:383
 msgid "La somma dei triangoli deve essere"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:381
+#: templates/components/_match_admin_controls.html:383
 msgid "hai inserito"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:405
+#: templates/components/_match_admin_controls.html:407
 #: templates/direttore/_scripts.html:63
 msgid "Errore durante l'impostazione del risultato"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:421
+#: templates/components/_match_admin_controls.html:423
 #: templates/individual_match/match_detail.html:746
 msgid "Inserisci almeno un orario"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:439
+#: templates/components/_match_admin_controls.html:441
 #: templates/individual_match/match_detail.html:764
 msgid "Tempi aggiornati con successo"
 msgstr ""
 
-#: templates/components/_match_admin_controls.html:447
+#: templates/components/_match_admin_controls.html:449
 #: templates/individual_match/match_detail.html:772
 msgid "Errore durante l'aggiornamento dei tempi"
 msgstr ""
@@ -20928,39 +21093,44 @@ msgid "Avvio annullato"
 msgstr ""
 
 #: templates/components/_storia_modifiche.html:24
+#: templates/public/registro_gara.html:39
+msgid "Spareggio registrato a gara conclusa"
+msgstr ""
+
+#: templates/components/_storia_modifiche.html:26
 #: templates/public/registro_gara.html:38
 msgid "Spareggio annullato"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:26
+#: templates/components/_storia_modifiche.html:28
 msgid "Giocatore aggiunto a mano"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:28
+#: templates/components/_storia_modifiche.html:30
 msgid "Giocatore tolto a mano"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:30
+#: templates/components/_storia_modifiche.html:32
 msgid "Risposta registrata per conto del giocatore"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:32
+#: templates/components/_storia_modifiche.html:34
 msgid "Iscrizione riconfermata per conto del giocatore"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:34
+#: templates/components/_storia_modifiche.html:36
 msgid "Correzione a gara finita: la classifica è stata ricalcolata"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:36
+#: templates/components/_storia_modifiche.html:38
 msgid "Proposta di inviti accettata"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:38
+#: templates/components/_storia_modifiche.html:40
 msgid "Proposta di inviti rifiutata: gli inviti restano come sono"
 msgstr ""
 
-#: templates/components/_storia_modifiche.html:58
+#: templates/components/_storia_modifiche.html:60
 msgid "Nessuna modifica registrata."
 msgstr ""
 
@@ -21186,7 +21356,7 @@ msgstr ""
 
 #: templates/components/_tabellone_macros.html:148
 #: templates/components/_tabellone_macros.html:150
-#: templates/direttore/_fase_conclusa.html:31
+#: templates/direttore/_fase_conclusa.html:32
 #, python-format
 msgid "%(n)d turno"
 msgid_plural "%(n)d turni"
@@ -22882,80 +23052,68 @@ msgstr ""
 msgid "Esercizi fra i turni"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:24
+#: templates/direttore/_fase_conclusa.html:25
 msgid "Non si è giocata"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:27
+#: templates/direttore/_fase_conclusa.html:28
 #, python-format
 msgid "Ha vinto %(nome)s"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:29
+#: templates/direttore/_fase_conclusa.html:30
 #, python-format
 msgid "%(n)d partecipante"
 msgid_plural "%(n)d partecipanti"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_fase_conclusa.html:30
+#: templates/direttore/_fase_conclusa.html:31
 #, python-format
 msgid "%(n)d partita giocata"
 msgid_plural "%(n)d partite giocate"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_fase_conclusa.html:33
+#: templates/direttore/_fase_conclusa.html:34
 #, python-format
 msgid "spareggio per il %(pos)s° posto"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:61
+#: templates/direttore/_fase_conclusa.html:62
 #, python-format
 msgid "freccia: rispetto al turno %(n)s"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:75
-msgid "I punteggi non si modificano più."
+#: templates/direttore/_fase_conclusa.html:76
+msgid "Se correggi un risultato si ricalcola, con la traccia."
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:91
+#: templates/direttore/_fase_conclusa.html:92
 msgid "Dopo la gara"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:94
-msgid "Classifica del campionato"
-msgstr ""
-
-#: templates/direttore/_fase_conclusa.html:94
+#: templates/direttore/_fase_conclusa.html:95
 msgid "aggiornata con questa gara"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:98
+#: templates/direttore/_fase_conclusa.html:99
 msgid "Pagina pubblica"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:98
+#: templates/direttore/_fase_conclusa.html:99
 msgid "con la classifica finale"
 msgstr ""
 
-#: templates/direttore/_fase_conclusa.html:108
+#: templates/direttore/_fase_conclusa.html:109
 #, python-format
 msgid "%(n)d, tutte validate"
 msgid_plural "%(n)d, tutte validate"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/direttore/_fase_conclusa.html:113
+#: templates/direttore/_fase_conclusa.html:114
 msgid "Resta bloccato"
-msgstr ""
-
-#: templates/direttore/_fase_conclusa.html:115
-msgid "Punteggi"
-msgstr ""
-
-#: templates/direttore/_fase_conclusa.html:115
-msgid "non si modificano a gara conclusa"
 msgstr ""
 
 #: templates/direttore/_fase_conclusa.html:117
@@ -23801,10 +23959,6 @@ msgstr ""
 
 #: templates/direttore/_modali_gioco.html:194
 msgid "Aggiungi un set"
-msgstr ""
-
-#: templates/direttore/_modali_gioco.html:202
-msgid "punteggio invertito"
 msgstr ""
 
 #: templates/direttore/_modali_gioco.html:211
@@ -25668,10 +25822,6 @@ msgstr ""
 #: templates/exam/session.html:245
 #: templates/player/challenge_attempt_detail.html:19
 msgid "Registra il punteggio"
-msgstr ""
-
-#: templates/exam/session.html:259
-msgid "Lascia com'è"
 msgstr ""
 
 #: templates/exam/session.html:264
@@ -30560,16 +30710,16 @@ msgid ""
 " che cosa. Lo vedono tutti."
 msgstr ""
 
-#: templates/public/registro_gara.html:39
+#: templates/public/registro_gara.html:40
 #, python-format
 msgid "Avvio del turno %(n)s annullato"
 msgstr ""
 
-#: templates/public/registro_gara.html:53
+#: templates/public/registro_gara.html:57
 msgid "Nessun risultato è stato cambiato dopo la chiusura."
 msgstr ""
 
-#: templates/public/registro_gara.html:57
+#: templates/public/registro_gara.html:61
 msgid "Le modifiche alle impostazioni stanno nel"
 msgstr ""
 

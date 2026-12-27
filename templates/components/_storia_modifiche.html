@@ -20,6 +20,8 @@
       </div>
       {% if voce.action == 'annulla_avvio' %}
       <div class="fw-bold mt-1">{{ _('Avvio annullato') }}</div>
+      {% elif voce.action == 'spareggio_dopo' %}
+      <div class="fw-bold mt-1">{{ _('Spareggio registrato a gara conclusa') }}</div>
       {% elif voce.action == 'annulla_spareggio' %}
       <div class="fw-bold mt-1">{{ _('Spareggio annullato') }}</div>
       {% elif voce.action == 'giocatore_aggiunto' %}

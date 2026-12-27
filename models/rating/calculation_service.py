@@ -18,6 +18,12 @@ logger = logging.getLogger(__name__)
 
 ELO_K_FACTOR = 32
 
+#: I rating di un pool tenuti in memoria mentre si rigioca una storia lunga.
+#: Chi lo passa garantisce che le partite che rigioca non siano già nel pool:
+#: si saltano la lettura del rating e il controllo di idempotenza, partita per
+#: partita.
+RatingInMemoria = Dict[int, PlayerRating]
+
 
 class RatingCalculationService:
     """Service for calculating rating updates."""
@@ -45,7 +51,9 @@ class RatingCalculationService:
         return int(round(current_rating + delta))
 
     @staticmethod
-    def process_match_result(match: Match, systems=None) -> None:
+    def process_match_result(
+        match: Match, systems=None, rating: Optional[RatingInMemoria] = None
+    ) -> None:
         """
         Process the result of a completed (tournament) match and update ratings.
 
@@ -71,7 +79,7 @@ class RatingCalculationService:
             systems = [RatingSystem.ELO, RatingSystem.ELO_GLOBAL, RatingSystem.ELO_ALL]
 
         for system in systems:
-            if MatchRatingHistory.exists_for_match(match.id, system):
+            if rating is None and MatchRatingHistory.exists_for_match(match.id, system):
                 logger.info(
                     f"Match {match.id} già processato per {system.value}, skip "
                     f"(idempotenza)."
@@ -80,14 +88,16 @@ class RatingCalculationService:
 
             if match.is_trio and match.trio_match:
                 RatingCalculationService._process_trio_match(
-                    match.trio_match, match.id, system
+                    match.trio_match, match.id, system, rating
                 )
             else:
-                RatingCalculationService._process_standard_match(match, system)
+                RatingCalculationService._process_standard_match(match, system, rating)
 
     @staticmethod
     def process_individual_match_result(
-        individual_match, system: RatingSystem = RatingSystem.ELO_GLOBAL
+        individual_match,
+        system: RatingSystem = RatingSystem.ELO_GLOBAL,
+        rating: Optional[RatingInMemoria] = None,
     ) -> None:
         """Aggiorna un pool largo (ELO_GLOBAL o ELO_ALL) con una sfida individuale.
 
@@ -97,7 +107,9 @@ class RatingCalculationService:
         Idempotente per (sfida, pool): protegge da eventi ri-emessi (es.
         reject→re-conferma) e dai ricalcoli.
         """
-        if MatchRatingHistory.exists_for_individual_match(individual_match.id, system):
+        if rating is None and MatchRatingHistory.exists_for_individual_match(
+            individual_match.id, system
+        ):
             logger.info(
                 f"Casual {individual_match.id} già processato per "
                 f"{system.value}, skip (idempotenza)."
@@ -112,6 +124,7 @@ class RatingCalculationService:
             rack2,
             system,
             individual_match_id=individual_match.id,
+            rating=rating,
         )
 
     @staticmethod
@@ -171,6 +184,7 @@ class RatingCalculationService:
         matches.sort(key=_ordine)
         processed = 0
         skipped = 0
+        rating: RatingInMemoria = {}
         for match in matches:
             if not RatingEligibility.counts_for_rating(
                 match, categorie, adesso=adesso, garanzia=garanzia
@@ -179,10 +193,13 @@ class RatingCalculationService:
                 continue
             # Solo pool competitivo: il pool globale è path-dependent e va
             # ricalcolato fondendo i casual (recalculate_all_elo_global).
-            RatingCalculationService.process_match_result(
-                match, systems=[RatingSystem.ELO]
-            )
+            with db.session.no_autoflush:
+                RatingCalculationService.process_match_result(
+                    match, systems=[RatingSystem.ELO], rating=rating
+                )
             processed += 1
+
+        db.session.flush()
 
         return {"processed": processed, "skipped": skipped, "total": len(matches)}
 
@@ -304,6 +321,7 @@ class RatingCalculationService:
 
         processed = 0
         skipped = 0
+        rating: RatingInMemoria = {}
         for kind, obj in merged:
             if kind == "match":
                 if not RatingEligibility.counts_for_rating(
@@ -311,10 +329,18 @@ class RatingCalculationService:
                 ):
                     skipped += 1
                     continue
-                RatingCalculationService.process_match_result(obj, systems=[system])
-            else:
-                RatingCalculationService.process_individual_match_result(obj, system)
+            with db.session.no_autoflush:
+                if kind == "match":
+                    RatingCalculationService.process_match_result(
+                        obj, systems=[system], rating=rating
+                    )
+                else:
+                    RatingCalculationService.process_individual_match_result(
+                        obj, system, rating
+                    )
             processed += 1
+
+        db.session.flush()
 
         return {"processed": processed, "skipped": skipped, "total": len(merged)}
 
@@ -358,7 +384,9 @@ class RatingCalculationService:
 
     @staticmethod
     def _process_standard_match(
-        match: Match, rating_system: RatingSystem = RatingSystem.ELO
+        match: Match,
+        rating_system: RatingSystem = RatingSystem.ELO,
+        rating: Optional[RatingInMemoria] = None,
     ) -> None:
         """Handle standard 1v1 (tournament) match per il pool indicato."""
         rack1, rack2 = RatingCalculationService._triangoli(match)
@@ -369,6 +397,7 @@ class RatingCalculationService:
             rack2,
             rating_system,
             match_id=match.id,
+            rating=rating,
         )
 
     @staticmethod
@@ -400,6 +429,7 @@ class RatingCalculationService:
         rating_system: RatingSystem,
         match_id: Optional[int] = None,
         individual_match_id: Optional[int] = None,
+        rating: Optional[RatingInMemoria] = None,
     ) -> None:
         """Aggiornamento 1v1 a partire dai **rack**, non da chi ha vinto.
 
@@ -426,8 +456,8 @@ class RatingCalculationService:
             )
             return
 
-        obj1 = PlayerRating.get_user_rating(player1_id, rating_system)
-        obj2 = PlayerRating.get_user_rating(player2_id, rating_system)
+        obj1 = _rating_di(player1_id, rating_system, rating)
+        obj2 = _rating_di(player2_id, rating_system, rating)
         r1 = obj1.rating_value if obj1 else rack_engine.PARTENZA
         r2 = obj2.rating_value if obj2 else rack_engine.PARTENZA
         giocati1 = obj1.robustness if obj1 else 0
@@ -449,6 +479,7 @@ class RatingCalculationService:
                 match_id=match_id,
                 individual_match_id=individual_match_id,
                 robustness_increment=totale,
+                rating=rating,
             )
 
         logger.info(
@@ -465,6 +496,7 @@ class RatingCalculationService:
         trio: TrioMatch,
         match_id: int,
         rating_system: RatingSystem = RatingSystem.ELO,
+        in_memoria: Optional[RatingInMemoria] = None,
     ) -> None:
         """Il trio si scompone nei suoi tre confronti veri (ADR-052).
 
@@ -513,8 +545,7 @@ class RatingCalculationService:
 
         partecipanti = sorted({pid for coppia in scontri for pid in coppia})
         oggetti = {
-            pid: PlayerRating.get_user_rating(pid, rating_system)
-            for pid in partecipanti
+            pid: _rating_di(pid, rating_system, in_memoria) for pid in partecipanti
         }
         rating = {
             pid: (obj.rating_value if obj else rack_engine.PARTENZA)
@@ -542,6 +573,7 @@ class RatingCalculationService:
                 rating_system,
                 match_id=match_id,
                 robustness_increment=rack_del_giocatore[pid],
+                rating=in_memoria,
             )
 
         logger.info(
@@ -562,6 +594,7 @@ class RatingCalculationService:
         match_id: Optional[int] = None,
         individual_match_id: Optional[int] = None,
         robustness_increment: int = 1,
+        rating: Optional[RatingInMemoria] = None,
     ) -> None:
         """Salva il rating, registra la history e (solo ELO competitivo) sincronizza
         User.elo_rating.
@@ -580,6 +613,8 @@ class RatingCalculationService:
                 robustness=robustness_increment,
             )
             db.session.add(new_rating)
+            if rating is not None:
+                rating[user_id] = new_rating
 
         # Record history per idempotenza + revert (sorgente polimorfa)
         db.session.add(
@@ -606,3 +641,11 @@ class RatingCalculationService:
                 # su PlayerRating, qui si mostra arrotondato.
                 user.elo_rating = int(round(new_val))
                 db.session.add(user)
+
+
+def _rating_di(
+    user_id: int, system: RatingSystem, rating: Optional[RatingInMemoria]
+) -> Optional[PlayerRating]:
+    if rating is not None:
+        return rating.get(user_id)
+    return PlayerRating.get_user_rating(user_id, system)

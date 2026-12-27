@@ -114,7 +114,7 @@ un'ora, sala, quota in aumento. Nessun ritiro automatico.
 ### AdvancedRoundManager
 - `get_round_lock_status(gara_id, round_number)` - LOCKED/UNLOCKED
 - `can_modify_match(match_id)` - Riaprire: azzerare, tavolo, ritiro (solo turno corrente)
-- **Correggere** un risultato chiuso è un'altra domanda: `correzione_turni.perimetro_correzione` (ogni turno, ADR-101)
+- **Correggere** un risultato chiuso è un'altra domanda: `correzione_turni.perimetro_correzione` (ogni turno, ADR-101; a gara conclusa passando dall'anteprima, `models/match/correzione_gara_conclusa.py`, ADR-104)
 - `reset_match_with_validation(match_id)` - Respects locking
 - `cancel_round(gara_id, round_number)` - Delete round matches
 

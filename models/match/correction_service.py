@@ -10,7 +10,8 @@ risultato di ieri era un altro (issue #90).
 turno, anche superato (ADR-101). Gli abbinamenti già fatti restano e le
 classifiche si ricalcolano dal turno corretto in poi. Nel tabellone, se il
 turno dopo è partito, si corregge il punteggio ma non chi ha vinto. Con uno
-spareggio in corso o a gara conclusa no (ADR-026).
+spareggio in corso no (ADR-026). A gara conclusa sì, e quello che ne discende
+lo rifà `correzione_gara_conclusa.py` (ADR-104).
 
 Il rifiuto porta con sé il motivo e la via d'uscita: chi legge deve sapere
 cosa fare, non solo che non si può.
@@ -30,9 +31,8 @@ usciva dall'ELO.
 **L'Elo si annulla e si riapplica** senza logica nuova: la correzione passa
 per `to_playing` (che emette `MatchReopenedEvent`, cioè il revert dei delta) e
 poi per `to_completed` (che riemette `MatchCompletedEvent`). Gli stessi due
-mattoni che usa il reset. In un turno superato il risultato è approssimato,
-perché l'Elo dipende dall'ordine delle partite: lo rimette esatto
-`recalc_elo` (`RatingCalculationService.revert_match_result`).
+mattoni che usa il reset. Le partite giocate dopo si rigiocano nel loro ordine
+(`models/rating/rigioco.py`), perché l'Elo dipende da quello.
 
 **Il trio si corregge allo stesso modo** dal 2026-09-13, con tre numeri. Lì
 però il punteggio non esiste fuori dai triangoli — classifica ed Elo li
@@ -50,7 +50,8 @@ restare uguali mentre cambia un set.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Optional, Sequence, Tuple
+from contextlib import nullcontext
+from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 
 from flask_babel import lazy_gettext as _
 
@@ -114,29 +115,54 @@ class MatchCorrectionService:
         quelli vecchi, 10-7 correggendo un 5-3 in 5-4.
 
         Raises:
-            ValueError: se la partita non è correggibile o il punteggio non è
-                un risultato possibile per la distanza di quel turno.
+            ValueError: se la partita non è correggibile, se il punteggio non è
+                un risultato possibile per la distanza di quel turno, o se
+                cambia chi ha vinto la gara conclusa e `note` è vuota.
         """
-        from models.match.state_service import MatchStateService
+        from models.rating.rigioco import elo_rigiocato
 
-        consentito, motivo = MatchCorrectionService.can_correct(match_id)
-        if not consentito:
-            raise ValueError(motivo)
+        from .correzione_gara_conclusa import conti_rifatti
 
         match = db.session.get(Match, match_id)
-        assert match is not None  # can_correct l'ha già cercata
+        if match is None:
+            raise ValueError(str(_("Partita non trovata")))
+        perimetro = MatchCorrectionService.perimetro(match)
+        if not perimetro.consentita:
+            raise ValueError(perimetro.motivo)
 
-        if match.is_trio:
-            return MatchCorrectionService._correct_trio(
-                match,
-                (player1_score, player2_score, player3_score),
-                corrected_by_id,
-                note,
+        punti = (player1_score, player2_score, player3_score)
+        conclusa = (
+            conti_rifatti(match.gara, corrected_by_id, note, _giocatori(match))
+            if perimetro.gara_conclusa
+            else nullcontext()
+        )
+        with conclusa, elo_rigiocato(match):
+            if match.is_trio:
+                return MatchCorrectionService._correct_trio(
+                    match, punti, corrected_by_id, note
+                )
+            if match.is_multi_set:
+                return MatchCorrectionService._correct_sets(
+                    match, sets, corrected_by_id, note
+                )
+            return MatchCorrectionService._correct_two(
+                match, player1_score, player2_score, corrected_by_id, note
             )
-        if match.is_multi_set:
-            return MatchCorrectionService._correct_sets(
-                match, sets, corrected_by_id, note
-            )
+
+    # ------------------------------------------------------------------
+    # Interno
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _correct_two(
+        match: Match,
+        player1_score: int,
+        player2_score: int,
+        corrected_by_id: int,
+        note: Optional[str],
+    ) -> MatchCorrection:
+        """La correzione della partita a due, a un set solo."""
+        from models.match.state_service import MatchStateService
 
         MatchCorrectionService._validate_score(match, player1_score, player2_score)
         MatchCorrectionService._verifica_vincitore(match, player1_score, player2_score)
@@ -191,10 +217,6 @@ class MatchCorrectionService:
         MatchStateService.to_completed(match.id, closed_by_director=True)
 
         return traccia
-
-    # ------------------------------------------------------------------
-    # Interno
-    # ------------------------------------------------------------------
 
     @staticmethod
     def _correct_trio(
@@ -572,6 +594,12 @@ class MatchCorrectionService:
         if p2 > p1:
             return match.player2_id
         return None
+
+
+def _giocatori(match: Match) -> List[int]:
+    trio = match.trio_match if match.is_trio else None
+    chi = trio.player_ids if trio else (match.player1_id, match.player2_id)
+    return [user_id for user_id in chi if user_id is not None]
 
 
 __all__ = ["MatchCorrectionService"]

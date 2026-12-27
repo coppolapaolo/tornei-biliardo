@@ -52,7 +52,8 @@ def test_dal_pari_merito_alla_gara_conclusa(db_session):
     db.session.commit()
     stato = _stato(gara.id)
     assert len(stato.gruppi) == 2, "a gara conclusa i gruppi si vedono ancora"
-    assert not stato.modificabile
+    # Anche dopo la chiusura si registra o si corregge, con la traccia (ADR-104).
+    assert stato.modificabile
 
 
 def test_prima_dell_avvio_non_c_e_niente(db_session):

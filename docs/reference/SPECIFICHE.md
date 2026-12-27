@@ -286,10 +286,14 @@ Una volta che tutti i match del turno sono terminati, è possibile modificare la
 - **I gironi seguiti da una fase finale** si correggono finché la fase finale non è partita.
 - Ogni correzione è **tracciata e visibile a tutti** sulla partita: chi, quando, punteggio di prima e di dopo, motivo facoltativo.
 - **Azzerare** una partita, che la riapre, si può solo nel turno corrente. Nemmeno i giocatori riaprono una partita confermata da tutti se il turno dopo è partito.
-- Con uno **spareggio** in corso, o a gara **conclusa**, i risultati sono fermi.
+- Con uno **spareggio** in corso i risultati sono fermi.
+- A gara **conclusa** il direttore della gara e l'amministratore correggono ancora, senza scadenza. Prima di confermare vedono **che cosa cambia**: classifica della gara e del campionato, ELO, inviti. Nel tabellone solo l'ultimo turno può cambiare vincitore; i gironi di una gara con la fase finale sono fermi.
+  - Se cambia **chi ha vinto la gara** il motivo è obbligatorio. Vittoria e podio passano a chi li merita ora, e chi entra, esce o cambia posto sul podio lo viene a sapere.
+  - Gli **inviti ai playoff** già mandati restano: l'app propone di aggiornarli e decide il direttore. Partita la finale, i partecipanti non cambiano.
+  - I punteggi dello **spareggio** già giocato valgono solo fra chi è ancora a pari merito. Se a pari arriva qualcun altro non decidono più: il pari resta, e il direttore può registrare lo spareggio nuovo anche a gara conclusa.
 - Il **registro dei risultati** di una gara, pubblico, elenca dal più recente ogni partita corretta o azzerata, con il punteggio cancellato, e ogni avvio di turno o spareggio annullato: chi, quando, che cosa. Resta anche quando le partite del turno annullato non ci sono più.
 
-_Regola nuova del 2026-12-27, decisa dall'utente: «deve sempre essere possibile correggere perché altrimenti si rischia di avere dati sbagliati. L'importante è che le correzioni siano tutte tracciate e visibili» (ADR-101). Fino a questa data la specifica non diceva niente, e l'app fermava le correzioni all'avvio del turno successivo._
+_Regola nuova del 2026-12-27, decisa dall'utente: «deve sempre essere possibile correggere perché altrimenti si rischia di avere dati sbagliati. L'importante è che le correzioni siano tutte tracciate e visibili» (ADR-101). Fino a questa data la specifica non diceva niente, e l'app fermava le correzioni all'avvio del turno successivo. Le regole a gara conclusa sono dello stesso giorno (ADR-104)._
 
 Un tentativo di esercizio fra i turni registrato per sbaglio si può **togliere** (2026-09-13), a gara in corso e finché il turno successivo non è partito; con la strategia _casuale_ per tutta la gara. Il tentativo esce dalla classifica degli esercizi e i tentativi rimasti si rinumerano. L'XP dell'esercizio segue i tentativi rimasti, in qualunque ordine si tolgano: finché ne resta uno l'esercizio è fatto e l'XP resta, anche se si è tolto proprio il tentativo che l'aveva pagato; tolto l'ultimo, l'XP torna indietro.
 

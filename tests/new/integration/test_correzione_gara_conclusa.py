@@ -1,9 +1,5 @@
-"""Correggere un risultato in una gara già conclusa, senza stati a metà.
-
-Nato dalla Ronin Cup 2, gara 3 (18/11/2026): a gara chiusa si scopre che al
-primo turno MARCO–MAX P era 3-2 e non 2-3. L'app non lo permette (issue #90),
-e la correzione passa da `scripts/correggi_risultato_gara_conclusa.py`, che
-usa `models/match/correzione_gara_conclusa.py`.
+"""Correggere un risultato a gara conclusa (SPECIFICHE.md, «Correggere un
+risultato»; ADR-104).
 
 La gara di questi test, sei giocatori, «esattamente 5», due turni:
 
@@ -12,9 +8,6 @@ La gara di questi test, sei giocatori, «esattamente 5», due turni:
 
 Prima: A 1º; C, E, F 2º pari merito (una vinta, differenza 0); B 5º; D 6º.
 Dopo:  A 1º; D, E, F 2º pari merito; B 5º; C 6º.
-
-Il vincitore resta lo stesso, C esce dal podio e D ci entra: è il caso che
-mette alla prova tutto, XP di podio compreso.
 """
 
 from __future__ import annotations
@@ -24,7 +17,9 @@ from datetime import timedelta
 import pytest
 
 from models.base import db, utc_now
+from models.matchmaking.configuration import MatchmakingStrategy
 from models.status_enum import GaraStatus, MatchStatus
+from tests.new.integration.test_turno_aspetta_x_ed_esercizi import _login
 
 pytestmark = pytest.mark.integration
 
@@ -132,282 +127,6 @@ def _posizioni(gara_id):
     }
 
 
-def _podi(gara_id):
-    from models.match.correzione_gara_conclusa import _podi_registrati
-
-    return _podi_registrati(gara_id)
-
-
-def _correggi(gara_tuple, autore, *, scrivi):
-    from models.match.correzione_gara_conclusa import correggi
-
-    _gara, _nomi, partite = gara_tuple
-    return correggi(
-        partite[("C", "D")].id,
-        2,
-        3,
-        autore.id,
-        "segnalato dai giocatori",
-        scrivi=scrivi,
-    )
-
-
-class TestLaSituazioneDiPartenza:
-    def test_la_gara_e_quella_descritta(self, gara):
-        g, n, _ = gara
-        pos = _posizioni(g.id)
-        assert pos[n["A"].id] == 1
-        assert pos[n["C"].id] == pos[n["E"].id] == pos[n["F"].id] == 2
-        # La chiusura premia le prime tre righe, vincitore escluso: dei tre
-        # pari al secondo posto ne entrano due, scelti dall'ordine di
-        # elencazione. È la regola dell'app, e il registro la rispecchia.
-        podi = _podi(g.id)
-        assert len(podi) == 2 and podi < {n["C"].id, n["E"].id, n["F"].id}
-
-
-class TestLaProvaNonScriveNiente:
-    def test_dice_cosa_succederebbe_e_lascia_tutto_com_era(
-        self, db_session, gara, autore
-    ):
-        from models.match.models import MatchCorrection, Rack
-
-        g, n, partite = gara
-        match = partite[("C", "D")]
-        triangoli_prima = [
-            (r.rack_number, r.winner_id)
-            for r in Rack.query.filter_by(match_id=match.id).order_by(Rack.rack_number)
-        ]
-
-        podi_prima = _podi(g.id)
-
-        rapporto = _correggi(gara, autore, scrivi=False)
-
-        assert rapporto["scritto"] is False
-        assert rapporto["punteggio_dopo"] == (2, 3)
-        db_session.expire_all()
-        assert (match.player1_score, match.player2_score) == (3, 2)
-        assert match.status == MatchStatus.CONFIRMED_BY_BOTH.value
-        assert MatchCorrection.query.count() == 0
-        assert [
-            (r.rack_number, r.winner_id)
-            for r in Rack.query.filter_by(match_id=match.id).order_by(Rack.rack_number)
-        ] == triangoli_prima
-        assert _posizioni(g.id)[n["C"].id] == 2
-        assert _podi(g.id) == podi_prima
-
-
-class TestLaConsoleNonGrida:
-    def test_prova_e_rifiuto_non_scrivono_un_traceback(
-        self, db_session, gara, autore, caplog
-    ):
-        """L'annullamento della prova e un rifiuto sono voluti: niente WARNING
-        col traceback, che in console li faceva sembrare un guasto."""
-        import logging
-
-        from models.match.correzione_gara_conclusa import (
-            CorrezioneRifiutata,
-            correggi,
-        )
-
-        _g, _n, partite = gara
-        with caplog.at_level(logging.INFO, logger="models.transaction.manager"):
-            _correggi(gara, autore, scrivi=False)
-            with pytest.raises(CorrezioneRifiutata):
-                correggi(partite[("C", "D")].id, 1, 3, autore.id, scrivi=False)
-
-        gridati = [
-            r
-            for r in caplog.records
-            if r.name == "models.transaction.manager"
-            and (r.levelno >= logging.WARNING or r.exc_info)
-        ]
-        assert gridati == []
-
-
-class TestLaCorrezione:
-    def test_la_partita_cambia_e_resta_la_traccia(self, db_session, gara, autore):
-        from models.match.models import MatchCorrection
-
-        _g, n, partite = gara
-        _correggi(gara, autore, scrivi=True)
-
-        db_session.expire_all()
-        match = partite[("C", "D")]
-        assert (match.player1_score, match.player2_score) == (2, 3)
-        assert match.winner_id == n["D"].id
-        assert match.status == MatchStatus.CLOSED_UNILATERALLY.value
-        traccia = MatchCorrection.query.filter_by(match_id=match.id).one()
-        assert (traccia.previous_player1_score, traccia.previous_player2_score) == (
-            3,
-            2,
-        )
-        assert traccia.corrected_by_id == autore.id
-        assert traccia.note == "segnalato dai giocatori"
-
-    def test_si_gira_un_triangolo_solo(self, db_session, gara, autore):
-        from models.match.models import Rack
-
-        _g, n, partite = gara
-        match = partite[("C", "D")]
-        prima = {
-            r.rack_number: r.winner_id
-            for r in Rack.query.filter_by(match_id=match.id).all()
-        }
-
-        rapporto = _correggi(gara, autore, scrivi=True)
-
-        db_session.expire_all()
-        dopo = {
-            r.rack_number: r.winner_id
-            for r in Rack.query.filter_by(match_id=match.id).all()
-        }
-        cambiati = [k for k in prima if prima[k] != dopo[k]]
-        assert len(cambiati) == 1
-        assert dopo[cambiati[0]] == n["D"].id
-        assert [t["rack_number"] for t in rapporto["triangoli_girati"]] == cambiati
-
-    def test_la_classifica_tiene_il_pari_merito(self, db_session, gara, autore):
-        g, n, _ = gara
-        _correggi(gara, autore, scrivi=True)
-
-        pos = _posizioni(g.id)
-        assert pos[n["A"].id] == 1
-        assert pos[n["D"].id] == pos[n["E"].id] == pos[n["F"].id] == 2
-        assert pos[n["B"].id] == 5
-        assert pos[n["C"].id] == 6
-
-    def test_il_podio_passa_da_c_a_d(self, db_session, gara, autore):
-        from models.gamification.models import UserLevel, XPTransaction
-        from sqlalchemy import func
-
-        g, n, _ = gara
-        _correggi(gara, autore, scrivi=True)
-
-        assert _podi(g.id) == {n["D"].id, n["E"].id, n["F"].id}
-        # Il livello torna con il registro, per chi ha perso e per chi ha preso.
-        for chi in ("C", "D"):
-            uid = n[chi].id
-            somma = (
-                db.session.query(func.coalesce(func.sum(XPTransaction.xp_amount), 0))
-                .filter(XPTransaction.user_id == uid)
-                .scalar()
-            )
-            livello = db.session.get(UserLevel, uid)
-            assert (livello.total_xp if livello else 0) == max(0, somma)
-
-    def test_dopo_la_correzione_il_ricalcolo_non_cambia_niente(
-        self, db_session, gara, autore
-    ):
-        """Lo stato finale è un punto fisso: classifiche, ELO e podi sono quelli
-        che il codice produrrebbe da zero sui risultati corretti. È la
-        definizione operativa di «nessuno stato a metà»."""
-        from models.match.correzione_gara_conclusa import (
-            _differenze,
-            _fotografia,
-            _podio_atteso,
-            _ricalcola,
-        )
-
-        g, _n, _ = gara
-        _correggi(gara, autore, scrivi=True)
-
-        prima = _fotografia(g)
-        _ricalcola(g)
-        dopo = _fotografia(g)
-        assert _differenze(prima, dopo) == []
-        assert dopo["podi"] == _podio_atteso(g)
-        db_session.rollback()
-
-
-class TestQuandoSiRifiuta:
-    def _rifiuta(self, db_session, gara, autore, **kwargs):
-        from models.match.correzione_gara_conclusa import (
-            CorrezioneRifiutata,
-            correggi,
-        )
-        from models.match.models import MatchCorrection
-
-        _g, _n, partite = gara
-        argomenti = {
-            "match_id": partite[("C", "D")].id,
-            "player1_score": 2,
-            "player2_score": 3,
-            "corrected_by_id": autore.id,
-            "scrivi": True,
-        }
-        argomenti.update(kwargs)
-        with pytest.raises(CorrezioneRifiutata) as errore:
-            correggi(**argomenti)
-        db_session.expire_all()
-        assert MatchCorrection.query.count() == 0
-        assert (
-            partite[("C", "D")].player1_score,
-            partite[("C", "D")].player2_score,
-        ) == (
-            3,
-            2,
-        )
-        return str(errore.value)
-
-    def test_gara_non_conclusa(self, db_session, gara, autore):
-        g, _n, _ = gara
-        g.status = GaraStatus.PLAYING.value
-        db_session.commit()
-        assert "non è conclusa" in self._rifiuta(db_session, gara, autore)
-
-    def test_numero_di_triangoli_diverso(self, db_session, gara, autore):
-        messaggio = self._rifiuta(
-            db_session, gara, autore, player1_score=1, player2_score=3
-        )
-        assert "numero di triangoli" in messaggio
-
-    def test_vincitore_della_gara_diverso(self, db_session, gara, autore):
-        _g, _n, partite = gara
-        # A–B 5-0 diventa 0-5: B arriva a due vinte e +6, A scende.
-        messaggio = self._rifiuta(
-            db_session,
-            gara,
-            autore,
-            match_id=partite[("A", "B")].id,
-            player1_score=0,
-            player2_score=5,
-        )
-        assert "vincitore della gara" in messaggio
-
-    def test_stato_salvato_diverso_dal_ricalcolo(self, db_session, gara, autore):
-        """Se lo stato salvato non è quello che il codice rifarebbe, non si
-        corregge sopra: si mescolerebbero due cambiamenti."""
-        from models.classification.models import GaraClassification
-
-        g, n, _ = gara
-        riga = GaraClassification.query.filter_by(gara_id=g.id, user_id=n["B"].id).one()
-        riga.position = 4
-        db_session.commit()
-
-        messaggio = self._rifiuta(db_session, gara, autore)
-        assert "non coincide" in messaggio
-        db_session.expire_all()
-        assert riga.position == 4  # nemmeno il ricalcolo di prova è rimasto
-
-
-class TestLeAnnotazioniDelloSpareggioNonContano:
-    def test_righe_chiuse_senza_annotazioni_si_correggono(
-        self, db_session, gara, autore
-    ):
-        """In produzione la gara 3 della Ronin Cup aveva le annotazioni ai
-        valori di default: nessuno le legge, e non devono fermare niente."""
-        from models.classification.models import GaraClassification
-
-        g, n, _ = gara
-        for riga in GaraClassification.query.filter_by(gara_id=g.id):
-            riga.tied_with_player_ids = None
-            riga.tiebreaker_resolved = True
-        db_session.commit()
-
-        rapporto = _correggi(gara, autore, scrivi=False)
-        assert rapporto["punteggio_dopo"] == (2, 3)
-
-
 @pytest.fixture
 def gara_di_campionato(db_session, isolated_players):
     from models.campionato.models import Campionato
@@ -418,208 +137,386 @@ def gara_di_campionato(db_session, isolated_players):
     return _gara_conclusa(db_session, isolated_players, campionato)
 
 
-class TestDentroUnCampionato:
-    def test_le_righe_della_classifica_generale_seguono(
-        self, db_session, gara_di_campionato, autore
-    ):
-        from models.classification.models import Classification
+def _correggi(partita, p1, p2, autore, nota=None):
+    from models.match.correction_service import MatchCorrectionService
 
-        g, n, _ = gara_di_campionato
-
-        def vinte(chi):
-            return (
-                Classification.query.filter_by(
-                    campionato_id=g.campionato_id, user_id=n[chi].id
-                )
-                .one()
-                .total_matches_won
-            )
-
-        assert (vinte("C"), vinte("D")) == (1, 0)
-        _correggi(gara_di_campionato, autore, scrivi=True)
-        db_session.expire_all()
-        assert (vinte("C"), vinte("D")) == (0, 1)
-
-    def test_con_gli_inviti_ai_playoff_partiti_si_rifiuta(
-        self, db_session, gara_di_campionato, autore
-    ):
-        from models.match.correzione_gara_conclusa import CorrezioneRifiutata
-        from models.match.models import MatchCorrection
-        from models.playoff.models import (
-            PlayoffConfiguration,
-            PlayoffQualification,
-            PlayoffType,
-        )
-
-        g, n, _ = gara_di_campionato
-        configurazione = PlayoffConfiguration(
-            campionato_id=g.campionato_id,
-            name="Finale",
-            playoff_type=PlayoffType.TOP_N,
-            max_participants=4,
-            positions_from=1,
-            positions_to=4,
-            is_active=True,
-            auto_generate=True,
-            min_garas_played=0,
-        )
-        db_session.add(configurazione)
-        db_session.flush()
-        db_session.add(
-            PlayoffQualification(
-                configuration_id=configurazione.id,
-                user_id=n["A"].id,
-                qualifying_position=1,
-                qualification_reason="primo",
-            )
-        )
-        db_session.commit()
-
-        with pytest.raises(CorrezioneRifiutata, match="inviti ai playoff"):
-            _correggi(gara_di_campionato, autore, scrivi=True)
-        assert MatchCorrection.query.count() == 0
+    MatchCorrectionService.correct_result(partita.id, p1, p2, autore.id, note=nota)
+    db.session.expire_all()
 
 
-# ------------------------------------------------------------- lo spareggio
-#
-# Nella gara dei test, senza correzione, C, E, F sono 2º pari merito: lo
-# spareggio fino al terzo posto mette in palio il 2º e il 3º. Dopo la
-# correzione il gruppo è D, E, F.
+def _anteprima(partita, p1, p2, autore):
+    from models.match.correzione_gara_conclusa import anteprima
+
+    esito = anteprima(partita.id, p1, p2, autore.id)
+    db.session.expire_all()
+    return esito
 
 
-def _ssr(gara_tuple, punteggi, *, scrivi=True):
-    from models.match.correzione_gara_conclusa import registra_ssr
+def _premi(gara_id, tipo):
+    from models.match.correzione_gara_conclusa import _premi_della_gara
 
-    g, n, _ = gara_tuple
-    return registra_ssr(
-        g.id, {n[chi].id: punti for chi, punti in punteggi.items()}, scrivi=scrivi
+    return {riga.user_id for riga in _premi_della_gara(gara_id, tipo)}
+
+
+def _podi(gara_id):
+    from models.gamification.models import XPTransactionType
+
+    return _premi(gara_id, XPTransactionType.TOURNAMENT_PODIUM)
+
+
+def _vittorie(gara_id):
+    from models.gamification.models import XPTransactionType
+
+    return _premi(gara_id, XPTransactionType.TOURNAMENT_WIN)
+
+
+def _elo():
+    """I rating e i triangoli di tutti, in ogni pool."""
+    from models.rating.models import PlayerRating
+
+    return {
+        (r.user_id, r.rating_system.value): (round(r.rating_value, 6), r.robustness)
+        for r in PlayerRating.query.all()
+    }
+
+
+def _registro(gara_id):
+    from models.storia.registro import registro_della_gara
+
+    return registro_della_gara(gara_id)
+
+
+class TestLaSituazioneDiPartenza:
+    def test_la_gara_e_quella_descritta(self, gara):
+        g, nomi, _partite = gara
+        posizioni = _posizioni(g.id)
+
+        assert [posizioni[nomi[n].id] for n in "ABCDEF"] == [1, 5, 2, 6, 2, 2]
+        assert _vittorie(g.id) == {nomi["A"].id}
+        assert _podi(g.id) <= {nomi["C"].id, nomi["E"].id, nomi["F"].id}
+
+
+class TestLaCorrezione:
+    def test_classifica_partita_e_traccia(self, db_session, gara, autore):
+        g, nomi, partite = gara
+
+        _correggi(partite[("C", "D")], 2, 3, autore, "invertito")
+
+        partita = partite[("C", "D")]
+        assert partita.winner_id == nomi["D"].id
+        assert [r.winner_id for r in partita.racks].count(nomi["D"].id) == 3
+        posizioni = _posizioni(g.id)
+        assert [posizioni[nomi[n].id] for n in "ABCDEF"] == [1, 5, 6, 2, 2, 2]
+        (voce,) = _registro(g.id)
+        assert voce.partita is not None and voce.partita.a_gara_conclusa
+        assert voce.partita.note == "invertito"
+        assert g.status == GaraStatus.COMPLETED.value
+
+    def test_il_podio_passa_da_chi_esce_a_chi_entra(self, gara, autore):
+        g, nomi, partite = gara
+        avevano = _podi(g.id)
+
+        _correggi(partite[("C", "D")], 2, 3, autore)
+
+        assert _podi(g.id) == (avevano - {nomi["C"].id}) | {nomi["D"].id}
+        assert _vittorie(g.id) == {nomi["A"].id}
+
+    @pytest.mark.parametrize(
+        "chiave,punti", [(("C", "D"), (2, 3)), (("A", "B"), (4, 1))]
     )
-
-
-class TestLoSpareggioAGaraConclusa:
-    def test_separa_le_posizioni_e_il_podio_segue(self, db_session, gara):
-        g, n, _ = gara
-        rapporto = _ssr(gara, {"C": 1, "E": 5, "F": 3})
-
-        assert rapporto["scritto"] is True
-        pos = _posizioni(g.id)
-        assert (pos[n["E"].id], pos[n["F"].id], pos[n["C"].id]) == (2, 3, 4)
-        assert _podi(g.id) == {n["E"].id, n["F"].id}
-
-    def test_la_prova_non_scrive_niente(self, db_session, gara):
-        g, n, _ = gara
-        podi_prima = _podi(g.id)
-
-        rapporto = _ssr(gara, {"C": 1, "E": 5, "F": 3}, scrivi=False)
-
-        assert rapporto["scritto"] is False
-        db_session.expire_all()
-        pos = _posizioni(g.id)
-        assert pos[n["C"].id] == pos[n["E"].id] == pos[n["F"].id] == 2
-        assert _podi(g.id) == podi_prima
-        from models.competition.spareggio_service import SpareggioService
-
-        assert not SpareggioService.has_recorded_ssr(g.id)
-
-    def test_dopo_una_correzione_toglie_il_podio_a_chi_lo_perde(
-        self, db_session, gara, autore
+    def test_l_elo_e_quello_del_ricalcolo_da_zero(
+        self, db_session, gara, autore, chiave, punti
     ):
-        """Il caso della Ronin Cup: la correzione dà il podio a tutti i pari,
-        lo spareggio lo toglie a chi finisce fuori."""
-        from models.gamification.models import UserLevel, XPTransaction
-        from sqlalchemy import func
+        """Si rigioca solo da quella partita in poi, e il risultato è lo stesso."""
+        from models.rating.calculation_service import RatingCalculationService
 
-        g, n, _ = gara
-        _correggi(gara, autore, scrivi=True)
-        assert _podi(g.id) == {n["D"].id, n["E"].id, n["F"].id}
+        _g, _nomi, partite = gara
+        di_prima = _elo()
 
-        _ssr(gara, {"D": 2, "E": 7, "F": 4})
+        _correggi(partite[chiave], *punti, autore)
+        corretto = _elo()
+        RatingCalculationService.recalculate_all_pools()
+        db_session.flush()
 
-        pos = _posizioni(g.id)
-        assert (pos[n["E"].id], pos[n["F"].id], pos[n["D"].id]) == (2, 3, 4)
-        assert _podi(g.id) == {n["E"].id, n["F"].id}
-        uid = n["D"].id
-        somma = (
-            db.session.query(func.coalesce(func.sum(XPTransaction.xp_amount), 0))
-            .filter(XPTransaction.user_id == uid)
-            .scalar()
+        assert corretto != di_prima
+        assert corretto == _elo()
+
+    def test_correggere_e_tornare_indietro_rimette_tutto(self, gara, autore):
+        g, _nomi, partite = gara
+        posizioni, elo = _posizioni(g.id), _elo()
+
+        _correggi(partite[("C", "D")], 2, 3, autore)
+        _correggi(partite[("C", "D")], 3, 2, autore)
+
+        assert _posizioni(g.id) == posizioni
+        assert _elo() == elo
+        assert len(_registro(g.id)) == 2
+
+    def test_chi_cambia_posto_sul_podio_riceve_un_avviso(self, gara, autore):
+        from models.notification.models import Notification
+
+        g, nomi, partite = gara
+        _correggi(partite[("C", "D")], 2, 3, autore, "foglio letto male")
+
+        avvisi = {
+            n.user_id: n.message
+            for n in Notification.query.filter_by(
+                action_url=f"/gara/{g.id}/registro"
+            ).all()
+        }
+        assert set(avvisi) == {nomi["C"].id, nomi["D"].id}
+        assert "foglio letto male" in avvisi[nomi["D"].id]
+        assert "2°" in avvisi[nomi["D"].id] and "6°" in avvisi[nomi["D"].id]
+
+
+class TestCambiaChiHaVinto:
+    """A perde 0-5 con B: vince la gara B, con due vittorie."""
+
+    def test_senza_motivo_non_si_scrive_niente(self, gara, autore):
+        from models.match.correzione_gara_conclusa import MotivoMancante
+
+        g, _nomi, partite = gara
+        posizioni, elo = _posizioni(g.id), _elo()
+
+        with pytest.raises(MotivoMancante):
+            _correggi(partite[("A", "B")], 0, 5, autore, "  ")
+
+        assert _posizioni(g.id) == posizioni
+        assert _elo() == elo
+        assert partite[("A", "B")].player1_score == 5
+        assert _registro(g.id) == []
+
+    def test_col_motivo_la_vittoria_passa(self, gara, autore):
+        g, nomi, partite = gara
+
+        _correggi(partite[("A", "B")], 0, 5, autore, "invertito")
+
+        assert _posizioni(g.id)[nomi["B"].id] == 1
+        assert _vittorie(g.id) == {nomi["B"].id}
+        assert nomi["B"].id not in _podi(g.id)
+
+
+class TestLAnteprima:
+    def test_dice_quello_che_succede_e_non_scrive_niente(self, gara, autore):
+        from models.match.correzione_gara_conclusa import Fotografia
+        from models.notification.models import Notification
+
+        g, nomi, partite = gara
+        elo, podi, avvisi = _elo(), _podi(g.id), Notification.query.count()
+        foto = Fotografia.di(g)
+
+        esito = _anteprima(partite[("A", "B")], 0, 5, autore)
+
+        assert esito.cambia_vincitore
+        assert esito.vincitori == (nomi["A"].username, nomi["B"].username)
+        assert Fotografia.di(g) == foto
+        assert (_elo(), _podi(g.id)) == (elo, podi)
+        assert Notification.query.count() == avvisi
+        assert _registro(g.id) == []
+        assert partite[("A", "B")].player1_score == 5
+
+        _correggi(partite[("A", "B")], 0, 5, autore, "invertito")
+        assert Fotografia.di(g) == esito.dopo
+
+    def test_nessun_grido_nel_log(self, gara, autore, caplog):
+        _g, _nomi, partite = gara
+        with caplog.at_level("ERROR"):
+            _anteprima(partite[("C", "D")], 2, 3, autore)
+        assert [r.message for r in caplog.records] == []
+
+
+class TestLaPagina:
+    @pytest.fixture
+    def direttore(self, db_session, gara, isolated_players):
+        chi = isolated_players[11]
+        chi.role = "director"
+        chi.set_password("test1234")
+        gara[0].director_id = chi.id
+        db_session.commit()
+        return chi
+
+    def test_prima_l_anteprima_poi_la_conferma(self, client, gara, direttore):
+        g, nomi, partite = gara
+        _login(client, direttore)
+        url = f"/admin/match/{partite[('A', 'B')].id}/correct"
+        dati = {"player1_score": 0, "player2_score": 5, "next": f"/gara/{g.id}"}
+
+        pagina = client.post(url, data=dati)
+
+        testo = pagina.get_data(as_text=True)
+        assert pagina.status_code == 200
+        assert 'id="cambiaVincitore"' in testo
+        assert 'name="player2_score" value="5"' in testo
+        assert _registro(g.id) == []
+
+        # Senza motivo si resta sull'anteprima.
+        senza = client.post(url, data={**dati, "conferma": "1", "note": ""})
+        assert senza.status_code == 200
+        assert _registro(g.id) == []
+
+        fatta = client.post(url, data={**dati, "conferma": "1", "note": "invertito"})
+        assert fatta.status_code == 302
+        db.session.expire_all()
+        assert _posizioni(g.id)[nomi["B"].id] == 1
+
+    def test_la_gara_conclusa_offre_la_matita(self, client, gara, direttore):
+        g, _nomi, _partite = gara
+        _login(client, direttore)
+        testo = client.get(f"/admin/gara/{g.id}", follow_redirects=True).get_data(
+            as_text=True
         )
-        livello = db.session.get(UserLevel, uid)
-        assert (livello.total_xp if livello else 0) == max(0, somma)
+        assert 'onclick="apriCorrezione(this)"' in testo
+        assert "Vedi che cosa cambia" in testo
 
-    def test_dopo_lo_spareggio_il_ricalcolo_non_cambia_niente(self, db_session, gara):
-        from models.match.correzione_gara_conclusa import (
-            _differenze,
-            _fotografia,
-            _ricalcola,
+    def test_un_giocatore_no(self, client, gara, isolated_players):
+        g, _nomi, partite = gara
+        isolated_players[0].set_password("test1234")
+        db.session.commit()
+        _login(client, isolated_players[0])
+        risposta = client.post(
+            f"/admin/match/{partite[('A', 'B')].id}/correct",
+            data={"player1_score": 0, "player2_score": 5, "conferma": "1"},
         )
+        assert risposta.status_code == 403
 
-        g, _n, _ = gara
-        _ssr(gara, {"C": 1, "E": 5, "F": 3})
 
-        prima = _fotografia(g)
-        _ricalcola(g)
-        assert _differenze(prima, _fotografia(g)) == []
-        db_session.rollback()
+class TestLoSpareggio:
+    """C, E, F secondi a pari merito; lo spareggio mette in fila il podio."""
 
-    def test_le_righe_del_campionato_seguono(self, db_session, gara_di_campionato):
+    def _tira(self, gara, autore, **punti):
+        from models.match.correzione_gara_conclusa import registra_spareggio
+
+        g, nomi, _partite = gara
+        registra_spareggio(g.id, 2, {nomi[n].id: p for n, p in punti.items()}, autore)
+        db.session.expire_all()
+
+    def test_dopo_la_chiusura_scioglie_il_pari_e_lascia_traccia(self, gara, autore):
+        g, nomi, _partite = gara
+        elo = _elo()
+
+        self._tira(gara, autore, C=5, E=3, F=1)
+
+        posizioni = _posizioni(g.id)
+        assert [posizioni[nomi[n].id] for n in "CEF"] == [2, 3, 4]
+        assert nomi["F"].id not in _podi(g.id)
+        assert _elo() == elo
+        (voce,) = _registro(g.id)
+        assert voce.atto is not None and voce.atto.action == "spareggio_dopo"
+        # Non si era ancora tirato: non c'è un punteggio di prima da mostrare.
+        assert not voce.atto.fields[0].old_value
+
+    def test_chi_cambia_posto_sul_podio_lo_viene_a_sapere(self, gara, autore):
+        from models.notification.models import Notification
+
+        g, nomi, _partite = gara
+        self._tira(gara, autore, C=5, E=3, F=1)
+
+        avvisati = {
+            n.user_id: n.message
+            for n in Notification.query.all()
+            if "spareggio" in n.message and g.name in n.message
+        }
+        # C era 2º e lo resta: niente da dirgli.
+        assert set(avvisati) == {nomi["E"].id, nomi["F"].id}
+        assert "ora sei 4°, eri 2°" in avvisati[nomi["F"].id]
+
+    def test_punteggi_pari_si_rifiutano(self, gara, autore):
+        from models.exceptions import ValidationError
+
+        with pytest.raises(ValidationError):
+            self._tira(gara, autore, C=3, E=3, F=1)
+
+    def test_vale_ancora_fra_chi_resta_pari(self, gara, autore):
+        """C batte F 3-2 invece di perdere: sale da solo, E resta dov'era."""
+        g, nomi, partite = gara
+        self._tira(gara, autore, C=1, E=3, F=5)
+
+        _correggi(partite[("A", "B")], 4, 1, autore)
+
+        posizioni = _posizioni(g.id)
+        assert [posizioni[nomi[n].id] for n in "FEC"] == [2, 3, 4]
+
+    def test_se_arriva_chi_non_ha_tirato_non_decide_piu(self, gara, autore):
+        """D entra nel pari merito di E e F, che avevano tirato con C."""
+        g, nomi, partite = gara
+        self._tira(gara, autore, C=5, E=3, F=1)
+
+        esito = _anteprima(partite[("C", "D")], 2, 3, autore)
+        assert any("spareggio" in a for a in esito.avvisi)
+        _correggi(partite[("C", "D")], 2, 3, autore)
+
+        posizioni = _posizioni(g.id)
+        assert [posizioni[nomi[n].id] for n in "DEF"] == [2, 2, 2]
+        azioni = [v.atto.action for v in _registro(g.id) if v.atto]
+        assert "annulla_spareggio" in azioni
+
+
+class TestDentroUnCampionato:
+    def test_la_classifica_generale_segue_e_la_pagina_lo_dice(
+        self, client, gara_di_campionato, autore
+    ):
         from models.classification.models import Classification
 
-        g, n, _ = gara_di_campionato
-        _ssr(gara_di_campionato, {"C": 1, "E": 5, "F": 3})
-        db_session.expire_all()
-        righe = Classification.query.filter_by(campionato_id=g.campionato_id).count()
-        assert righe > 0
-        # Le righe sono la copia della classifica generale: lo stato finale è
-        # un punto fisso del ricalcolo, campionato compreso.
-        from models.match.correzione_gara_conclusa import (
-            _differenze,
-            _fotografia,
-            _ricalcola,
+        g, nomi, partite = gara_di_campionato
+        _correggi(partite[("C", "D")], 2, 3, autore, "foglio")
+
+        vinte = {
+            r.user_id: r.total_matches_won
+            for r in Classification.query.filter_by(campionato_id=g.campionato_id)
+        }
+        assert (vinte[nomi["C"].id], vinte[nomi["D"].id]) == (0, 1)
+        from models.storia.ricalcolo import ricalcoli_del_campionato
+
+        (traccia,) = ricalcoli_del_campionato(g.campionato).risultati
+        assert traccia.note == "foglio"
+
+
+class TestIlPerimetro:
+    """Cosa resta fermo a gara conclusa."""
+
+    def _gara(self, strategia, turni=2):
+        from models.competition.correzione_turni import perimetro_correzione
+        from models.competition.models import Gara
+        from models.match.models import Match
+
+        gara = Gara(
+            number=1,
+            name="Tabellone",
+            date=utc_now().date(),
+            time=utc_now().time(),
+            discipline="8_ball",
+            distance=5,
+            status=GaraStatus.COMPLETED.value,
+            rounds_count=turni,
+            current_round=turni,
+            matchmaking_strategy=strategia,
         )
+        db.session.add(gara)
+        db.session.flush()
+        for turno in range(1, turni + 1):
+            db.session.add(Match(gara_id=gara.id, round_number=turno))
+        db.session.flush()
+        return lambda turno: perimetro_correzione(gara, turno)
 
-        prima = _fotografia(g)
-        _ricalcola(g)
-        assert _differenze(prima, _fotografia(g)) == []
-        db_session.rollback()
+    def test_nel_tabellone_solo_la_finale_cambia_vincitore(self, db_session):
+        perimetro = self._gara(MatchmakingStrategy.DIRECT_ELIMINATION.value)
 
+        assert perimetro(1).consentita and perimetro(1).vincitore_fissato
+        assert perimetro(2).consentita and not perimetro(2).vincitore_fissato
 
-class TestQuandoLoSpareggioSiRifiuta:
-    def _rifiuta(self, db_session, gara, punteggi):
-        from models.competition.spareggio_service import SpareggioService
-        from models.match.correzione_gara_conclusa import CorrezioneRifiutata
+    def test_in_amalfi_ogni_turno_e_libero(self, db_session):
+        perimetro = self._gara("amalfi")
 
-        g, _n, _ = gara
-        with pytest.raises(CorrezioneRifiutata) as errore:
-            _ssr(gara, punteggi)
-        db_session.expire_all()
-        assert not SpareggioService.has_recorded_ssr(g.id)
-        return str(errore.value)
+        assert perimetro(1).gara_conclusa and not perimetro(1).vincitore_fissato
 
-    def test_manca_un_giocatore_del_gruppo(self, db_session, gara):
-        messaggio = self._rifiuta(db_session, gara, {"E": 5, "F": 3})
-        assert "tutti e soli" in messaggio
+    def test_giocata_la_fase_finale_i_gironi_sono_fermi(self, db_session, monkeypatch):
+        from models.competition import fase_finale_service
 
-    def test_i_punteggi_non_separano_i_posti_in_palio(self, db_session, gara):
-        # In palio 2º e 3º: i primi due punteggi devono essere diversi.
-        self._rifiuta(db_session, gara, {"C": 1, "E": 5, "F": 5})
-
-    def test_spareggio_gia_registrato(self, db_session, gara):
-        _ssr(gara, {"C": 1, "E": 5, "F": 3})
-        messaggio = self._rifiuta_dopo(db_session, gara)
-        assert "già uno spareggio" in messaggio
-
-    def _rifiuta_dopo(self, db_session, gara):
-        from models.match.correzione_gara_conclusa import CorrezioneRifiutata
-
-        with pytest.raises(CorrezioneRifiutata) as errore:
-            _ssr(gara, {"C": 5, "E": 1, "F": 3})
-        return str(errore.value)
-
-    def test_gara_non_conclusa(self, db_session, gara):
-        g, _n, _ = gara
-        g.status = GaraStatus.PLAYING.value
-        db_session.commit()
-        assert "non è conclusa" in self._rifiuta(
-            db_session, gara, {"C": 1, "E": 5, "F": 3}
+        monkeypatch.setattr(
+            fase_finale_service, "e_della_fase_finale", lambda gara, turno: turno > 1
         )
+        perimetro = self._gara(MatchmakingStrategy.ROUND_ROBIN.value)
+
+        assert not perimetro(1).consentita
+        assert "gironi" in perimetro(1).motivo
+        assert perimetro(2).consentita

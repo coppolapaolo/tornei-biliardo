@@ -171,6 +171,8 @@ blocks:
         a: "Quasi sempre c'è uno spareggio in attesa: lo dice la fascia in cima alla pagina della gara. Se non vuoi giocarlo, si può annullare e la classifica resta a pari merito."
       - q: "Posso correggere un risultato mentre lo spareggio è attivo?"
         a: "No. Va prima annullato lo spareggio: certifica implicitamente i risultati della gara."
+      - q: "Correggo un risultato a gara conclusa: che fine fa lo spareggio?"
+        a: "I punteggi restano e valgono fra chi è ancora a pari merito. Se a quel posto arriva qualcun altro non decidono più niente: il pari resta e, se si rigioca, registri i punteggi nuovi dalla pagina della gara."
       - q: "Posso cambiare la catena a gara cominciata?"
         a: "Sì. Quella della classifica finale si cambia finché lo spareggio non è cominciato. Quella della classifica di turno vale dal turno successivo: le classifiche dei turni già cominciati restano com'erano. Il cambio resta nella storia della gara."
       - q: "Quanti giocatori possono essere in uno spareggio?"
