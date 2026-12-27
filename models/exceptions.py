@@ -50,6 +50,16 @@ class InvalidTransitionError(ConflictError):
     """
 
 
+class DatabaseBusyError(DomainError):
+    """Un'altra scrittura ha occupato il database troppo a lungo (HTTP 503).
+
+    Non è un errore di chi ha premuto: la stessa richiesta, ripetuta fra un
+    momento, riesce. Sta fra i `DomainError` perché tutte le route sanno già
+    mostrarne il messaggio. La solleva solo il gestore delle transazioni
+    (ADR-106).
+    """
+
+
 # Exception type → HTTP status. DomainError (the base) must stay last so the
 # more specific subclasses win.
 _STATUS_BY_TYPE: Final[List[Tuple[Type[BaseException], int]]] = [
@@ -57,6 +67,7 @@ _STATUS_BY_TYPE: Final[List[Tuple[Type[BaseException], int]]] = [
     (PermissionDeniedError, 403),
     (ConflictError, 409),
     (ValidationError, 422),
+    (DatabaseBusyError, 503),
     (DomainError, 400),
 ]
 
@@ -64,7 +75,7 @@ _STATUS_BY_TYPE: Final[List[Tuple[Type[BaseException], int]]] = [
 def http_status_for_exception(exc: BaseException) -> int:
     """Return the HTTP status code that best represents ``exc``.
 
-    - ``DomainError`` subclasses map to their semantic code (404/403/409/422).
+    - ``DomainError`` subclasses map to their semantic code (404/403/409/422/503).
     - Builtin ``PermissionError`` → 403.
     - Any other ``ValueError`` → 400 (generic bad request).
     - Anything else → 500.
@@ -86,5 +97,6 @@ __all__ = [
     "ConflictError",
     "PermissionDeniedError",
     "InvalidTransitionError",
+    "DatabaseBusyError",
     "http_status_for_exception",
 ]

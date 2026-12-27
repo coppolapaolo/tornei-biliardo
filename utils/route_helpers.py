@@ -14,7 +14,7 @@ from flask import abort, flash, jsonify, make_response, redirect, request
 from flask_babel import gettext as _
 
 from models.base import db
-from models.exceptions import http_status_for_exception
+from models.exceptions import DatabaseBusyError, http_status_for_exception
 
 logger = logging.getLogger(__name__)
 
@@ -171,6 +171,11 @@ def safe_json_error(e: Exception, context: str = "") -> tuple[Any, int]:
         except Exception as e:
             return safe_json_error(e, "adding rack")
     """
+    if isinstance(e, DatabaseBusyError):
+        # Non è un guasto, e il gestore delle transazioni l'ha già annotato:
+        # chi ha premuto deve sapere che basta riprovare.
+        return jsonify({"error": str(e)}), http_status_for_exception(e)
+
     log_msg = f"Unexpected error{f' ({context})' if context else ''}: {e}"
     logger.error(log_msg, exc_info=True)
     return jsonify({"error": _errore_generico()}), 500

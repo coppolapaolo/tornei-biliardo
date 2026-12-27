@@ -4,6 +4,10 @@
 **Stato**: Accepted
 **Decisori**: Paolo Coppola
 
+> **Nota 2026-12-27**: `busy_timeout` da solo non bastava. Non si applica a una
+> transazione che ha già letto e poi vuole scrivere, che veniva rifiutata
+> subito. Ora il turno di scrittura si prende all'inizio (ADR-106).
+
 ## Contesto
 
 Il DB di produzione si è corrotto due volte — `database disk image is
