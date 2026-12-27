@@ -420,7 +420,9 @@ def reset_match(match_id):
 
     try:
         # Usa reset avanzato con validazione completa
-        success, message = AdvancedRoundManager.reset_match_with_validation(match_id)
+        success, message = AdvancedRoundManager.reset_match_with_validation(
+            match_id, autore_id=current_user.id
+        )
 
         if success:
             flash("Partita resettata con successo!")

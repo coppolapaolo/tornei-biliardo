@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 07:58 UTC
+> Last updated: 2026-12-27 19:00 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -2208,13 +2208,19 @@
 | Column | Type | Nullable | Key | Default | Description |
 |--------|------|----------|-----|---------|-------------|
 | `id` | INTEGER | NO | PK |  |  |
-| `match_id` | INTEGER | NO | FK→match.id |  |  |
+| `kind` | VARCHAR(20) | NO |  | correzione |  |
+| `match_id` | INTEGER | YES | FK→match.id |  |  |
+| `gara_id` | INTEGER | YES | FK→gara.id |  |  |
+| `round_number` | INTEGER | YES |  |  |  |
+| `player1_id` | INTEGER | YES | FK→user.id |  |  |
+| `player2_id` | INTEGER | YES | FK→user.id |  |  |
+| `player3_id` | INTEGER | YES | FK→user.id |  |  |
 | `corrected_by_id` | INTEGER | NO | FK→user.id |  |  |
 | `previous_player1_score` | INTEGER | YES |  |  |  |
 | `previous_player2_score` | INTEGER | YES |  |  |  |
 | `previous_status` | VARCHAR(30) | YES |  |  |  |
-| `new_player1_score` | INTEGER | NO |  |  |  |
-| `new_player2_score` | INTEGER | NO |  |  |  |
+| `new_player1_score` | INTEGER | YES |  |  |  |
+| `new_player2_score` | INTEGER | YES |  |  |  |
 | `previous_player3_score` | INTEGER | YES |  |  |  |
 | `new_player3_score` | INTEGER | YES |  |  |  |
 | `previous_detail` | VARCHAR(120) | YES |  |  |  |
@@ -2225,7 +2231,11 @@
 
 **Foreign Keys:**
 - `corrected_by_id` → `user.id` (ON DELETE NO ACTION)
-- `match_id` → `match.id` (ON DELETE CASCADE)
+- `gara_id` → `gara.id` (ON DELETE CASCADE)
+- `match_id` → `match.id` (ON DELETE SET NULL)
+- `player1_id` → `user.id` (ON DELETE NO ACTION)
+- `player2_id` → `user.id` (ON DELETE NO ACTION)
+- `player3_id` → `user.id` (ON DELETE NO ACTION)
 
 ### match_rating_history
 

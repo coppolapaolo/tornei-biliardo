@@ -6,6 +6,7 @@ while maintaining the same simple interface and behavior.
 """
 
 import logging
+from typing import Any
 
 from flask_babel import gettext as _
 
@@ -13,6 +14,7 @@ from models.base import db, transactional, utc_now
 from models.status_enum import GaraStatus
 from models.exceptions import InvalidTransitionError
 from models.competition.models import Gara
+from models.storia.service import StoriaModificheService
 
 logger = logging.getLogger(__name__)
 
@@ -205,7 +207,7 @@ class StateService:
 
     @staticmethod
     @transactional(domain="competition")
-    def cancel_ssr(gara: Gara) -> Gara:
+    def cancel_ssr(gara: Gara, autore: Any = None) -> Gara:
         """awaiting_ssr → playing
 
         Contropartita di `start_ssr`: senza di essa lo spareggio era un vicolo
@@ -221,7 +223,9 @@ class StateService:
 
         from models.competition.spareggio_service import SpareggioService
 
-        SpareggioService.clear_ssr_scores(gara.id)
+        StoriaModificheService.registra_spareggio_annullato(
+            gara.id, SpareggioService.clear_ssr_scores(gara.id), autore
+        )
 
         gara.status = GaraStatus.PLAYING.value
         db.session.add(gara)

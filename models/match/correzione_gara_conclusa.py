@@ -132,7 +132,8 @@ def _esegui(
     scrivi: bool,
 ) -> Dict[str, Any]:
     from models.competition.models import Gara
-    from models.match.models import Match, MatchCorrection
+    from models.match.models import Match
+    from models.match.traccia_risultato import lascia_traccia
     from models.user.models import User
 
     match = db.session.get(Match, match_id)
@@ -150,17 +151,8 @@ def _esegui(
     # 2. La partita.
     vincitore_prima = match.winner_id
     girati = _gira_triangoli(match, player1_score, player2_score)
-    db.session.add(
-        MatchCorrection(
-            match_id=match.id,
-            corrected_by_id=corrected_by_id,
-            previous_player1_score=match.player1_score,
-            previous_player2_score=match.player2_score,
-            previous_status=match.status,
-            new_player1_score=player1_score,
-            new_player2_score=player2_score,
-            note=(note or "").strip() or None,
-        )
+    lascia_traccia(
+        match, corrected_by_id, note=note, dopo=(player1_score, player2_score)
     )
     match.player1_score = player1_score
     match.player2_score = player2_score

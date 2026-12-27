@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{# Il registro dei risultati (ADR-102) — Design System 7c. Pagina pubblica:
+   ogni risultato corretto o azzerato, ogni avvio di turno e spareggio
+   annullato, dal più recente, con chi e quando. Richiede `gara` e `voci`
+   (`models/storia/registro.VoceDelRegistro`). #}
+{% from "components/_traccia_risultato.html" import cambio, particolari with context %}
+
+{% block title %}{{ _('Registro dei risultati') }} · {{ gara.display_name }}{% endblock %}
+{% block page_title %}{{ _('Registro dei risultati') }}{% endblock %}
+{% block page_sub %}{% if gara.campionato %}{{ gara.campionato.name }} · {% endif %}{{ gara.display_name }}{% endblock %}
+{% block page_actions %}
+<a href="{{ url_for('admin.competition.gara_detail', gara_id=gara.id) }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
+  <i class="fas fa-arrow-left"></i> {{ _('Torna alla gara') }}
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="c7-stack" style="max-width:860px;gap:16px">
+  <p class="c7-nota mb-0">{{ _('Ogni risultato cambiato dopo la chiusura resta scritto qui: chi, quando e che cosa. Lo vedono tutti.') }}</p>
+
+  {% if voci %}
+  <div class="c7-rows">
+    {% for voce in voci %}
+    <div class="c7-rows__row">
+      <div class="c7-rows__main c7-traccia">
+        {% if voce.partita %}
+        {% set _p = voce.partita %}
+        {# La partita può non esserci più: si legge la riga, e il collegamento
+           c'è solo se porta da qualche parte. #}
+        <div class="c7-rows__title c7-traccia__titolo">
+          {% set _nomi = _p.giocatori|map(attribute='username')|join(' – ') %}
+          {% if _p.match_id and feature_visible('admin.match.match_detail') %}<a href="{{ url_for('admin.match.match_detail', match_id=_p.match_id, _anchor='correzioni') }}">{{ _nomi }}</a>{% else %}{{ _nomi }}{% endif %}
+        </div>
+        {{ cambio(_p) }}
+        {{ particolari(_p) }}
+        {% else %}
+        <div class="c7-rows__title c7-traccia__titolo">
+          {% if voce.atto.action == 'annulla_spareggio' %}{{ _('Spareggio annullato') }}
+          {% else %}{{ _('Avvio del turno %(n)s annullato', n=voce.atto.fields[0].old_value) }}{% endif %}
+        </div>
+        {% if voce.atto.action == 'annulla_spareggio' and voce.atto.fields %}
+        <span class="c7-num c7-traccia__prima">{{ valore_storia('spareggio', voce.atto.fields[0].old_value) }}</span>
+        {% endif %}
+        {% endif %}
+        <div class="c7-traccia__nota">
+          {% if voce.partita and voce.partita.round_number %}{{ _('Turno %(num)s', num=voce.partita.round_number) }} · {% endif %}{% if voce.autore %}{{ voce.autore.username }} · {% endif %}{{ voce.quando|datetime_local }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="c7-card"><p class="mb-0">{{ _('Nessun risultato è stato cambiato dopo la chiusura.') }}</p></div>
+  {% endif %}
+
+  {% if feature_visible('main.regolamento_gara') %}
+  <p class="c7-nota mb-0">{{ _('Le modifiche alle impostazioni stanno nel') }} <a href="{{ url_for('main.regolamento_gara', gara_id=gara.id) }}">{{ _('Regolamento di gara') }}</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

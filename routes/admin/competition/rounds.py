@@ -125,7 +125,7 @@ def _gironi_dal_foglio(gara):
 def cancel_first_round(gara_id):
     """Cancella l'avvio del primo turno se non ci sono risultati"""
     return handle_service_action(
-        action=lambda: RoundService.cancel_first_round_startup(gara_id),
+        action=lambda: RoundService.cancel_first_round_startup(gara_id, current_user),
         redirect_url=url_for("admin.competition.gara_detail", gara_id=gara_id),
         success_message=(
             "Avvio del primo turno cancellato con successo! "
@@ -140,7 +140,7 @@ def cancel_first_round(gara_id):
 def cancel_current_round(gara_id):
     """Cancella l'avvio del turno corrente se non ci sono risultati"""
     return handle_service_action(
-        action=lambda: RoundService.cancel_current_round_startup(gara_id),
+        action=lambda: RoundService.cancel_current_round_startup(gara_id, current_user),
         redirect_url=url_for("admin.competition.gara_detail", gara_id=gara_id),
         success_message="Avvio del turno cancellato con successo!",
         error_prefix=None,
@@ -385,7 +385,7 @@ def cancel_ssr(gara_id):
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
     try:
-        StateService.cancel_ssr(gara)
+        StateService.cancel_ssr(gara, current_user)
         message = _(
             "Spareggio annullato: i punteggi SSR sono stati azzerati e "
             "puoi modificare di nuovo i risultati."
@@ -881,7 +881,7 @@ def reset_match_advanced(gara_id, match_id):
         # Il permesso è stato verificato sulla gara dell'indirizzo: il servizio
         # rifiuta la partita che non le appartiene.
         success, message = AdvancedRoundManager.reset_match_with_validation(
-            match_id, gara_id=gara_id
+            match_id, gara_id=gara_id, autore_id=current_user.id
         )
 
         if success:
@@ -913,7 +913,9 @@ def cancel_round_advanced(gara_id, round_number):
     from models.competition.round_manager import AdvancedRoundManager
 
     try:
-        success, message = AdvancedRoundManager.cancel_round(gara_id, round_number)
+        success, message = AdvancedRoundManager.cancel_round(
+            gara_id, round_number, current_user
+        )
 
         if success:
             flash(message, "success")
@@ -939,7 +941,7 @@ def bulk_reset_round_matches(gara_id, round_number):
         # Il messaggio del servizio porta già i conteggi: ripeterli qui
         # faceva leggere due volte lo stesso numero.
         success, message, _stats = AdvancedRoundManager.bulk_reset_round_matches(
-            gara_id, round_number
+            gara_id, round_number, autore_id=current_user.id
         )
         flash(message, "success" if success else "warning")
     except Exception as e:

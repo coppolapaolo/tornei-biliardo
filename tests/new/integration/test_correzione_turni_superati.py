@@ -100,7 +100,7 @@ class TestAmalfi:
         gara, _direttore = _al_turno(db_session, 2, giocatori=4)
 
         riuscito, motivo = AdvancedRoundManager.reset_match_with_validation(
-            _partite(gara.id, 1)[0].id
+            _partite(gara.id, 1)[0].id, autore_id=_direttore.id
         )
 
         assert not riuscito

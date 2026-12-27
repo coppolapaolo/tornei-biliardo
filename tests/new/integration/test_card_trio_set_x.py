@@ -228,7 +228,7 @@ def test_l_azzera_del_trio_risponde_400_a_un_rifiuto_del_dominio(
     gara = _gara(db_session, distance=4)
     _, trio = _trio(db_session, gara, isolated_players)
 
-    def rifiuta(_trio_id):
+    def rifiuta(_trio_id, *, autore_id):
         raise ValueError("non si azzera")
 
     monkeypatch.setattr(TrioMatchService, "reset_trio", staticmethod(rifiuta))

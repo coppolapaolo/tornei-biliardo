@@ -20,6 +20,8 @@
       </div>
       {% if voce.action == 'annulla_avvio' %}
       <div class="fw-bold mt-1">{{ _('Avvio annullato') }}</div>
+      {% elif voce.action == 'annulla_spareggio' %}
+      <div class="fw-bold mt-1">{{ _('Spareggio annullato') }}</div>
       {% elif voce.action == 'giocatore_aggiunto' %}
       <div class="fw-bold mt-1">{{ _('Giocatore aggiunto a mano') }}</div>
       {% elif voce.action == 'giocatore_tolto' %}
@@ -41,7 +43,7 @@
         <li>
           <span class="fw-bold">{{ etichetta_storia(riga.field) }}</span>:
           <s style="color:var(--c7-ink-muted)">{{ valore_storia(riga.field, riga.old_value) }}</s>
-          → {{ valore_storia(riga.field, riga.new_value) }}
+          {% if voce.action not in ('annulla_avvio', 'annulla_spareggio') %}→ {{ valore_storia(riga.field, riga.new_value) }}{% endif %}
         </li>
         {% endfor %}
       </ul>
