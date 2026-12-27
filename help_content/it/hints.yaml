@@ -401,7 +401,7 @@ hints:
 
   - id: gara.reset_partita
     label: "Azzera la partita"
-    short: "Riporta il punteggio a zero mantenendo la stessa coppia, che rigioca. È la correzione da usare se il risultato è sbagliato."
+    short: "Riporta il punteggio a zero mantenendo la stessa coppia, che rigioca. Per cambiare solo il punteggio usa «Correggi il risultato»."
     anchor: gara-reset-partita
     screens: [admin.competition.gara_detail, admin.match.match_detail]
     page: condurre_la_gara
@@ -409,7 +409,7 @@ hints:
 
   - id: gara.avvia_turno
     label: "Avvia il turno"
-    short: "Si accende quando tutte le partite del turno sono concluse. Avviandolo, i risultati del turno precedente si bloccano."
+    short: "Si accende quando tutte le partite del turno sono concluse. Avviandolo, le partite del turno precedente non si azzerano più, ma si correggono ancora."
     anchor: gara-avvia-turno
     screens: [admin.competition.gara_detail]
     page: condurre_la_gara

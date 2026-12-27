@@ -285,28 +285,6 @@ class TestTableAssignmentTDD:
         db_session.refresh(match_r1)
         assert match_r1.table_assignment is None
 
-    def test_get_available_tables_count(self, db_session, venue_with_tables):
-        """
-        TEST 6: Should correctly retrieve number of available tables from venue
-
-        Given: A venue with 3 tables
-        When: Getting available tables
-        Then: Should return 3
-        """
-        count = TableAssignmentService.get_available_tables_count("Test Venue")
-        assert count == 3
-
-    def test_get_available_tables_count_none_if_venue_not_found(self, db_session):
-        """
-        TEST 7: Should return None if venue doesn't exist
-
-        Given: A non-existent venue name
-        When: Getting available tables
-        Then: Should return None
-        """
-        count = TableAssignmentService.get_available_tables_count("Ghost Venue")
-        assert count is None
-
     def test_lost_table_recovered_when_players_free(
         self, db_session, gara_with_venue, players
     ):

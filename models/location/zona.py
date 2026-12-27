@@ -298,6 +298,7 @@ class ZonaService:
         nome distinto per riga.
         """
         from models.location.models import BilliardHall
+        from models.location.sale import fra_le_vicine
         from models.user.models import User
 
         ammessi = {c.id for c in solo} if solo is not None else None
@@ -326,7 +327,7 @@ class ZonaService:
         )
         sale = (
             db.session.query(BilliardHall.city, db.func.count())
-            .filter(BilliardHall.is_active.is_(True), BilliardHall.city.isnot(None))
+            .filter(fra_le_vicine(), BilliardHall.city.isnot(None))
             .group_by(BilliardHall.city)
             .all()
         )

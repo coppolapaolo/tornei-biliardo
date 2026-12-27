@@ -183,19 +183,6 @@
       input.focus();
     }
 
-    function riempiCampo(c) {
-      var campo = document.querySelector('[data-campo-citta]');
-      if (!campo) return;
-      campo.querySelector('[data-campo-nome]').value = c.nome;
-      campo.querySelector('[data-campo-id]').value = c.id;
-      var testo = campo.querySelector('[data-campo-testo]');
-      testo.textContent = c.provincia ? c.nome + ' (' + c.provincia + ')' : c.nome;
-      testo.classList.remove('is-vuoto');
-      campo.querySelector('[data-campo-togli]').hidden = false;
-      var aMano = campo.querySelector('[data-campo-a-mano]');
-      if (aMano) aMano.hidden = true;
-    }
-
     function salvaZona(c) {
       var dati = { citta_id: c.id };
       var raggio = raggioScelto();
@@ -219,7 +206,7 @@
     }
 
     function scegli(c) {
-      var evento = new CustomEvent('dovegiochi:scelta', { detail: c, cancelable: true });
+      var evento = new CustomEvent('dovegiochi:scelta', { detail: c, cancelable: true, bubbles: true });
       if (!foglio.dispatchEvent(evento)) return;
       if (foglio.dataset.modo === 'campo') {
         riempiCampo(c);
@@ -270,9 +257,17 @@
       }, function () { nonDisponibile(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
     });
 
-    foglio.addEventListener('show.bs.modal', function () {
+    // Aperto da un'altra finestra (il modulo «Nuova gara» del campionato):
+    // Bootstrap ne tiene una alla volta e chiude la prima, che si riapre qui.
+    var finestraSotto = null;
+    foglio.addEventListener('show.bs.modal', function (e) {
+      finestraSotto = e.relatedTarget ? e.relatedTarget.closest('.modal') : null;
       input.value = '';
       statoIniziale();
+    });
+    foglio.addEventListener('hidden.bs.modal', function () {
+      if (finestraSotto && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(finestraSotto).show(foglio);
+      finestraSotto = null;
     });
     // Aperto da un comando della pagina (`data-dove-apri`): cosa fare appena
     // il foglio è visibile.
@@ -296,23 +291,32 @@
     else foglio.dispatchEvent(new CustomEvent('shown.bs.modal'));
   }
 
+  // La città della pagina è una: se il campo compare due volte (modulo
+  // semplice e completo) le due viste cambiano insieme. Senza nome, si toglie.
+  function riempiCampo(c) {
+    document.querySelectorAll('[data-campo-citta]').forEach(function (campo) {
+      var nome = campo.querySelector('[data-campo-nome]');
+      var id = campo.querySelector('[data-campo-id]');
+      if (nome) nome.value = c.nome || '';
+      if (id) id.value = c.id || '';
+      var testo = campo.querySelector('[data-campo-testo]');
+      testo.textContent = !c.nome ? testo.dataset.vuoto
+        : c.provincia ? c.nome + ' (' + c.provincia + ')' : c.nome;
+      testo.classList.toggle('is-vuoto', !c.nome);
+      campo.querySelector('[data-campo-togli]').hidden = !c.nome;
+      var aMano = campo.querySelector('[data-campo-a-mano]');
+      if (aMano) aMano.hidden = true;
+    });
+  }
+
   function togliCitta(e) {
-    var togli = e.target.closest('[data-campo-togli]');
-    if (!togli) return;
-    var campo = togli.closest('[data-campo-citta]');
-    campo.querySelector('[data-campo-nome]').value = '';
-    campo.querySelector('[data-campo-id]').value = '';
-    var testo = campo.querySelector('[data-campo-testo]');
-    testo.textContent = testo.dataset.vuoto;
-    testo.classList.add('is-vuoto');
-    togli.hidden = true;
-    var aMano = campo.querySelector('[data-campo-a-mano]');
-    if (aMano) aMano.hidden = true;
+    if (e.target.closest('[data-campo-togli]')) riempiCampo({});
   }
 
   function avvia() {
     document.querySelectorAll('[data-dove-giochi]').forEach(inizia);
     document.addEventListener('click', togliCitta);
+    document.addEventListener('campocitta:imposta', function (e) { riempiCampo(e.detail); });
     document.addEventListener('click', apriDaFuori);
   }
 

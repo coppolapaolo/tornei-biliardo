@@ -465,6 +465,36 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
         return awaiting_validation(self)
 
     @property
+    def score_can_change(self) -> bool:
+        """Se il segnapunti può ancora toccare il punteggio.
+
+        In corso sì. Chiusa dalla conferma di tutti i giocatori, sì finché il
+        suo turno è quello corrente: dopo la partita non si riapre, perché un
+        turno superato resterebbe senza classifica (2026-12-27); il direttore
+        ha la correzione. Chiusa dal direttore, no: è agli atti.
+        """
+        if self.status != MatchStatus.CONFIRMED_BY_BOTH.value:
+            return MatchStatus.is_active(self.status)
+        from models.competition.round_manager import AdvancedRoundManager
+
+        return AdvancedRoundManager.can_modify_match(self.id)[0]
+
+    def ensure_score_can_change(self) -> None:
+        """Solleva `ConflictError` se il punteggio è fermo (`score_can_change`)."""
+        if self.score_can_change:
+            return
+        from flask_babel import gettext as _
+
+        from models.exceptions import ConflictError
+
+        raise ConflictError(
+            _(
+                "Questa partita non si riapre più: per correggere il risultato "
+                "serve il direttore di gara."
+            )
+        )
+
+    @property
     def is_player_validated(self) -> bool:
         """Check if all players have confirmed the result.
 

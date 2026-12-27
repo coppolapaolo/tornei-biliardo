@@ -49,6 +49,7 @@ from .permissions import (  # noqa: F401  (re-export di compatibilita', vedi sop
     campionato_manager_required,
     gara_manager_required,
     match_manager_required,
+    venue_editor_required,
     venue_manager_required,
     examiner_required,
     rack_manager_required,

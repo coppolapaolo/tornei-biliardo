@@ -461,7 +461,7 @@ hints:
   section: informazioni
 - id: gara.reset_partita
   label: Reset the match
-  short: Puts the score back to zero keeping the same pair, who replay. Use this when a result is wrong.
+  short: Puts the score back to zero keeping the same pair, who replay. To change only the score, use "Correct the result".
   anchor: gara-reset-partita
   screens:
   - admin.competition.gara_detail
@@ -470,7 +470,7 @@ hints:
   section: correggere
 - id: gara.avvia_turno
   label: Start next round
-  short: Lights up when every match in the round is finished. Starting it locks the previous round's results.
+  short: Lights up when every match in the round is finished. Once started, the previous round's matches can be corrected but no longer reset.
   anchor: gara-avvia-turno
   screens:
   - admin.competition.gara_detail

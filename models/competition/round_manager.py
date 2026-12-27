@@ -84,16 +84,15 @@ class AdvancedRoundManager:
 
     @staticmethod
     def _messaggio_turno_bloccato() -> str:
-        # Il messaggio dice anche **come uscirne**: il turno seguente si è
-        # costruito su questa classifica, quindi la strada è annullarlo e
-        # rifarlo. Senza la seconda frase chi legge sa solo di non poter
-        # fare quel che voleva, e la partita resta lì (issue #90).
+        # Il messaggio dice anche **come uscirne**: un turno superato non si
+        # riapre, ma un punteggio sbagliato si corregge (`correzione_turni`).
+        # Senza la seconda frase chi legge sa solo di non poter fare quel che
+        # voleva, e la partita resta lì (issue #90).
         return str(
             _(
-                "Il turno è bloccato perché un turno successivo è già "
-                "iniziato: quel turno si è formato su questa "
-                "classifica. Per intervenire qui, annulla prima il "
-                "turno successivo."
+                "Il turno successivo è già iniziato: questa partita non si "
+                "riapre più. Se il punteggio è sbagliato, il direttore lo "
+                "cambia con «Correggi il risultato»."
             )
         )
 
@@ -137,8 +136,8 @@ class AdvancedRoundManager:
         if not gara:
             return False, str(_("Gara non trovata"))
 
-        # Check gara status first for better error messages
-        blocked_reason = AdvancedRoundManager._status_blocks_modification(gara)
+        # Prima lo stato della gara e lo spareggio: dicono di più del turno.
+        blocked_reason = AdvancedRoundManager.motivo_risultati_fermi(gara)
         if blocked_reason:
             return False, blocked_reason
 
@@ -149,22 +148,28 @@ class AdvancedRoundManager:
         if lock_status == RoundLockStatus.LOCKED:
             return False, AdvancedRoundManager._messaggio_turno_bloccato()
 
-        # ADR-026 residuo: lo spareggio (SSR/rally/playoff) certifica
-        # implicitamente l'integrità dei match della gara. Qualsiasi
-        # tiebreaker in stato != CANCELLED blocca il reset; il director
-        # deve prima cancellare lo spareggio per modificare i match.
-        if AdvancedRoundManager._gara_has_active_tiebreaker(gara.id):
-            return (
-                False,
-                str(
-                    _(
-                        "Gara certificata da spareggio: annulla prima lo "
-                        "spareggio per modificare le partite"
-                    )
-                ),
-            )
-
         return True, ""
+
+    @staticmethod
+    def motivo_risultati_fermi(gara: Gara) -> Optional[str]:
+        """Perché nella gara non si tocca nessun risultato, o `None`.
+
+        Vale per chi azzera e per chi corregge: la gara non è in corso, o uno
+        spareggio l'ha già certificata. Qualsiasi tiebreaker in stato !=
+        CANCELLED ferma i risultati (ADR-026): il direttore deve prima
+        annullare lo spareggio.
+        """
+        motivo = AdvancedRoundManager._status_blocks_modification(gara)
+        if motivo:
+            return motivo
+        if AdvancedRoundManager._gara_has_active_tiebreaker(gara.id):
+            return str(
+                _(
+                    "Gara certificata da spareggio: annulla prima lo "
+                    "spareggio per modificare le partite"
+                )
+            )
+        return None
 
     @staticmethod
     def _status_blocks_modification(gara: Gara) -> Optional[str]:

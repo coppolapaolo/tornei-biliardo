@@ -30,6 +30,7 @@
         <input type="text" class="form-control" id="s-location" data-specchio="location"
                list="venue-suggestions" autocomplete="off"
                placeholder="{{ _('Scegli la sala o scrivine una nuova') }}">
+        {{ citta_della_sala(citta_sala, zona_proposta, specchio=True) }}
     </div>
 
     <div>

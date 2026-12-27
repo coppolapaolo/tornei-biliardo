@@ -18,6 +18,7 @@ from models.exceptions import ValidationError
 from models.individual_match.availability_service import AvailabilityService
 from models.individual_match.pending_confirmation import PendingConfirmationError
 from models.location.models import BilliardHall
+from models.location.sale import sale_attive
 from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils.geo import clamp_radius, haversine_km
@@ -56,9 +57,7 @@ def _form_day_ints(data, key: str) -> list[int]:
 def manage_availability():
     """Manage player availability (billiard-hall venues, ADR-033)."""
     preferences = AvailabilityService.get_user_availability_preferences(current_user.id)
-    active_venues = (
-        BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
-    )
+    active_venues = sale_attive()
 
     return render_template(
         "individual_match/availability.html",
@@ -142,9 +141,7 @@ def discover_players():
     near_lng = request.args.get("near_lng", type=float)
     radius_km = clamp_radius(request.args.get("radius_km"))
 
-    active_venues = (
-        BilliardHall.query.filter_by(is_active=True).order_by(BilliardHall.name).all()
-    )
+    active_venues = sale_attive()
 
     venue_groups: list = []
     placeless_groups: list = []

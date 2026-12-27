@@ -522,6 +522,24 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         ).first()
         return assignment is not None
 
+    def can_edit_venue(self, venue_id: int) -> bool:
+        """Chi corregge la scheda della sala (ADR-102).
+
+        Chi la gestisce e, finché non ha un gestore, chi l'ha aggiunta.
+        """
+        if self.can_manage_venue(venue_id):
+            return True
+
+        from ..location.models import BilliardHall
+
+        venue = db.session.get(BilliardHall, venue_id)
+        if venue is None or venue.added_by_id != self.id:
+            return False
+        return (
+            VenueManagement.query.filter_by(venue_id=venue_id, is_active=True).first()
+            is None
+        )
+
     def get_managed_venues(self) -> List["BilliardHall"]:
         """Get list of venues this user can manage."""
         if self.is_admin:
