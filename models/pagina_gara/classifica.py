@@ -10,6 +10,7 @@ from models.classification.models import RoundClassification
 from models.competition.models import Gara
 from models.competition.spareggio_service import SpareggioService, TiebreakerGroup
 from models.matchmaking.configuration import MatchmakingStrategy
+from models.status_enum import GaraStatus
 
 from .lettore import Lettore
 from .sezione import Sezione
@@ -62,6 +63,12 @@ class Spareggio(Sezione):
             has_ssr_data=bool(punteggi),
             has_unresolved_tiebreakers=stato.da_sciogliere,
             is_ssr_phase=stato.in_corso,
-            show_ssr_section=stato.in_corso or bool(punteggi),
+            show_ssr_section=stato.in_corso
+            or bool(punteggi)
+            or (
+                lettore.gestisce
+                and stato.da_sciogliere
+                and gara.status == GaraStatus.COMPLETED.value
+            ),
             can_edit_ssr=lettore.gestisce and stato.modificabile,
         )

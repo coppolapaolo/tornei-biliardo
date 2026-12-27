@@ -66,3 +66,28 @@ def test_le_righe_prendono_gara_turno_e_giocatori(tmp_path):
         assert conn.execute(
             "SELECT match_id, gara_id FROM match_correction WHERE id = 1"
         ).fetchone() == (None, 7)
+
+
+def test_a_gara_conclusa_si_ricava_dalle_date(tmp_path):
+    """Vale 1 solo per ciò che è stato corretto dopo la chiusura (ADR-104)."""
+    import importlib
+
+    percorso = str(tmp_path / "prova.db")
+    _database_di_prima(percorso)
+    _migra(percorso)
+    with sqlite3.connect(percorso) as conn:
+        conn.executescript("""
+            ALTER TABLE gara ADD COLUMN completed_at DATETIME;
+            UPDATE gara SET completed_at = '2026-12-01 20:00:00';
+            """)
+
+    migration = importlib.import_module(
+        "migrations.20261227_z_correzione_a_gara_conclusa"
+    )
+    migration.upgrade_sqlite(percorso)
+    migration.upgrade_sqlite(percorso)  # idempotente
+
+    with sqlite3.connect(percorso) as conn:
+        assert conn.execute(
+            "SELECT id, a_gara_conclusa FROM match_correction ORDER BY id"
+        ).fetchall() == [(1, 0), (2, 1)]

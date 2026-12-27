@@ -36,10 +36,14 @@
         {% else %}
         <div class="c7-rows__title c7-traccia__titolo">
           {% if voce.atto.action == 'annulla_spareggio' %}{{ _('Spareggio annullato') }}
+          {% elif voce.atto.action == 'spareggio_dopo' %}{{ _('Spareggio registrato a gara conclusa') }}
           {% else %}{{ _('Avvio del turno %(n)s annullato', n=voce.atto.fields[0].old_value) }}{% endif %}
         </div>
-        {% if voce.atto.action == 'annulla_spareggio' and voce.atto.fields %}
-        <span class="c7-num c7-traccia__prima">{{ valore_storia('spareggio', voce.atto.fields[0].old_value) }}</span>
+        {% if voce.atto.action != 'annulla_avvio' and voce.atto.fields %}
+        {% set _punti = voce.atto.fields[0] %}
+        {% if _punti.old_value %}<span class="c7-num c7-traccia__prima">{{ valore_storia('spareggio', _punti.old_value) }}</span>{% endif %}
+        {% if _punti.old_value and _punti.new_value %}<i class="fas fa-arrow-right c7-traccia__freccia" aria-hidden="true"></i>{% endif %}
+        {% if _punti.new_value %}<span class="c7-num">{{ valore_storia('spareggio', _punti.new_value) }}</span>{% endif %}
         {% endif %}
         {% endif %}
         <div class="c7-traccia__nota">

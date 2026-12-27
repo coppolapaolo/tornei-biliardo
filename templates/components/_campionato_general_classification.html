@@ -94,8 +94,24 @@
   </div>
   {# Correzioni a gare finite (ADR-075): la classifica è cambiata dopo che
      i giocatori l'avevano vista, e lo si dice sopra di lei. #}
-  {% set _ricalcoli = ricalcoli_del_campionato(campionato).voci %}
-  {% for voce in _ricalcoli %}
+  {% set _ricalcoli = ricalcoli_del_campionato(campionato) %}
+  {# I risultati corretti a gara conclusa (ADR-104), col registro a un tocco. #}
+  {% from "components/_traccia_risultato.html" import cambio with context %}
+  {% for traccia in _ricalcoli.risultati %}
+  <details class="c7-flash c7-flash--warn" style="display:block">
+    <summary class="c7-flash__text" style="cursor:pointer">
+      <i class="fas fa-rotate"></i>
+      {{ _('Classifica ricalcolata il %(quando)s', quando=traccia.created_at|date_local) }}:
+      {{ traccia.giocatori|map(attribute='username')|join(' – ') }} {{ cambio(traccia) }}
+      — {{ traccia.corrected_by.username }}
+    </summary>
+    <div class="c7-flash__text mt-1">
+      {% if traccia.note %}«{{ traccia.note }}»{% else %}{{ _('Nessun motivo indicato.') }}{% endif %}
+      <a href="{{ url_for('main.registro_gara', gara_id=traccia.gara_id) }}">{{ _('Registro dei risultati') }}</a>
+    </div>
+  </details>
+  {% endfor %}
+  {% for voce in _ricalcoli.voci %}
   {% set _gara_voce = voce.gara %}
   <details class="c7-flash c7-flash--warn" style="display:block">
     <summary class="c7-flash__text" style="cursor:pointer">

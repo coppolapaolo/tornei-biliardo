@@ -1539,9 +1539,16 @@ class MatchCorrection(TimestampMixin, db.Model):
     previous_detail = db.Column(db.String(120), nullable=True)
     new_detail = db.Column(db.String(120), nullable=True)
 
+    #: A gara conclusa (ADR-104): la classifica era già definitiva, e la pagina
+    #: del campionato lo dice.
+    a_gara_conclusa = db.Column(
+        db.Boolean, nullable=False, default=False, server_default=db.text("0")
+    )
+
     #: Il perché, scritto dal direttore. Facoltativo: obbligarlo produrrebbe
     #: «errore» ripetuto mille volte, che non spiega niente più del fatto in
-    #: sé — e il fatto è già scritto qui sopra.
+    #: sé — e il fatto è già scritto qui sopra. Si chiede solo quando cambia
+    #: chi ha vinto la gara.
     note = db.Column(db.String(200), nullable=True)
 
     match = db.relationship("Match", backref=db.backref("corrections", lazy="select"))
