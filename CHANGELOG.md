@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Le categorie si preparano prima degli iscritti.** Nel foglio «Categorie»
+  c'è «Nuova categoria». Con l'handicap in triangoli propone anche il livello
+  successivo: A, B e C scritte in quest'ordine hanno già 1, 2 e 3. Chi è senza
+  livello si vede nella riga e nell'elenco, e l'avviso prima dell'avvio dice
+  cosa fare e apre le categorie.
 - **I KPI dicono se la community si regge da sola.** Da ora l'app conta le
   volte in cui è servito un amministratore: per le sale, i ruoli, gli account,
   le gare. Di ogni intervento resta che cosa, quando e chi l'ha fatto, mai la

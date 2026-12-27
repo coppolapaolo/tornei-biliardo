@@ -52,9 +52,10 @@ blocks:
 
   - type: text
     text: >-
-      There is no list to prepare beforehand. On the competition page, under
-      each entrant, you will find the **Category** field: type the name and
-      press Enter.
+      On the competition page, next to each entrant, you will find the category
+      field: type the name and press Enter. If you would rather prepare the
+      list first, even with no entrants, open **Categories** and type the name
+      in "New category".
 
   - type: steps
     items:
@@ -105,15 +106,23 @@ blocks:
   - type: text
     text: >-
       If the competition uses the handicap **in racks, by category**, the app
-      needs to know which category is stronger. Open the **Categories** list,
-      tap an entry and write its **level**: 1 is the strongest, then 2, 3 and
-      so on. Between two players, the one with the higher number starts ahead
-      by as many racks as the difference.
+      needs to know which category is stronger. That is the **level**: 1 is the
+      strongest, then 2, 3 and so on. Between two players, the one with the
+      higher number starts ahead by as many racks as the difference.
+
+  - type: text
+    text: >-
+      In the **Categories** list every new entry already suggests the next
+      level: add A, B and C in this order and they get 1, 2 and 3. If the
+      number is not right, change it before adding. A category created by
+      typing it next to an entrant is marked **no level** instead: tap the
+      entry and write it.
 
   - type: text
     text: >-
       The round **does not start** while an entrant has no category or a
-      category in use has no level: the app tells you who and which. Like the
+      category in use has no level: the app tells you who and which, and the
+      start sheet opens the list so you can fix it. Like the
       category, a level changed once play is under way applies to the matches
       of later rounds.
 
