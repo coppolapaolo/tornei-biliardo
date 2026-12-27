@@ -373,11 +373,6 @@ class IndividualMatchService:
         return ProposalService.expire_old_proposals()
 
     @staticmethod
-    def _expire_pending_proposals() -> int:
-        """Mark expired pending proposals as expired."""
-        return ProposalService._expire_pending_proposals()
-
-    @staticmethod
     def express_interest_in_open_invitation(
         proposal_id: int, interested_player_id: int, message: Optional[str] = None
     ) -> Dict[str, Any]:

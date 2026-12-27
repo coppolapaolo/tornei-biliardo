@@ -719,36 +719,46 @@ class PlayoffService:
         ]
 
     @staticmethod
-    @transactional(domain="playoff")
     def expire_old_qualifications() -> int:
-        """Expire qualifications that have passed their deadline."""
-        expired_count = 0
-        adesso = utc_now()
+        """Expire qualifications that have passed their deadline.
 
+        Prima si legge: la chiama la pagina del campionato a ogni apertura, e
+        quasi sempre non c'è niente da far scadere. Una pagina che non scrive
+        non deve occupare la scrittura del database.
+        """
+        if not PlayoffService._inviti_scaduti():
+            return 0
+        return PlayoffService._fai_scadere_gli_inviti()
+
+    @staticmethod
+    def _inviti_scaduti() -> List[Tuple[PlayoffConfiguration, PlayoffQualification]]:
+        """Gli inviti senza risposta a scadenza passata, con il loro playoff."""
+        adesso = utc_now()
         configurations = PlayoffConfiguration.query.filter(
             PlayoffConfiguration.response_deadline <= adesso,
             PlayoffConfiguration.is_active.is_(True),
         ).all()
-
-        for config in configurations:
-            expired_qualifications = PlayoffQualification.query.filter_by(
+        return [
+            (config, invito)
+            for config in configurations
+            for invito in PlayoffQualification.query.filter_by(
                 configuration_id=config.id,
                 status=QualificationStatus.PENDING,
-            ).all()
+            )
+            # Un sostituto chiamato a scadenza generale già passata ha una
+            # scadenza sua, più avanti: si rispetta quella.
+            if invito.expires_at is None or invito.expires_at <= adesso
+        ]
 
-            for qualification in expired_qualifications:
-                # Un sostituto chiamato a scadenza generale già passata ha
-                # una scadenza sua, più avanti: si rispetta quella.
-                if (
-                    qualification.expires_at is not None
-                    and qualification.expires_at > adesso
-                ):
-                    continue
-                qualification.expire_qualification()
-                expired_count += 1
-                PlayoffService._invita_sostituto(config, qualification)
-
-        return expired_count
+    @staticmethod
+    @transactional(domain="playoff")
+    def _fai_scadere_gli_inviti() -> int:
+        """Chiude gli inviti scaduti e chiama i sostituti."""
+        scaduti = PlayoffService._inviti_scaduti()
+        for config, invito in scaduti:
+            invito.expire_qualification()
+            PlayoffService._invita_sostituto(config, invito)
+        return len(scaduti)
 
     @staticmethod
     def _scadenza_invito_sostituto(

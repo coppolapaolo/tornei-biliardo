@@ -100,6 +100,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chi non salva non fa aspettare chi salva.** Il pannello, le pagine delle
+  sfide e quella del campionato cercavano le cose scadute aprendo ogni volta
+  una scrittura sul database; ora la aprono solo se c'è qualcosa da far
+  scadere. E l'invio di una segnalazione a GitHub, che può durare fino a 15
+  secondi, non tiene più aperta una scrittura mentre aspetta la risposta.
 - **Un turno con una partita corretta si annulla.** Se una partita era stata
   corretta e poi azzerata, l'annullamento del turno falliva.
 - **Il trio di un turno passato non si azzera più.** Il suo indirizzo non
