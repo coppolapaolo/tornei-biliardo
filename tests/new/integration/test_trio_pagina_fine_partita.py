@@ -18,7 +18,7 @@ from models.campionato.models import Campionato
 from models.competition.models import Gara
 from models.match.models import Match, TrioMatch
 from models.match.trio_scoring_service import TrioScoringService
-from models.status_enum import MatchStatus
+from models.status_enum import GaraStatus, MatchStatus
 
 
 @pytest.fixture
@@ -34,6 +34,7 @@ def trio_alla_distanza(db_session, isolated_players):
         date=date.today(),
         distance=3,
         discipline="9_ball",
+        status=GaraStatus.PLAYING.value,
     )
     db_session.add(gara)
     db_session.flush()

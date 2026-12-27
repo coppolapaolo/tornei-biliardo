@@ -122,7 +122,7 @@ def _venue_required(puo: Callable[[Any, int], bool]):
 #: Permette l'accesso solo a chi gestisce la venue specificata.
 venue_manager_required = _venue_required(lambda u, vid: u.can_manage_venue(vid))
 
-#: Come sopra, più chi ha aggiunto la sala finché non ha un gestore (ADR-101).
+#: Come sopra, più chi ha aggiunto la sala finché non ha un gestore (ADR-102).
 venue_editor_required = _venue_required(lambda u, vid: u.can_edit_venue(vid))
 
 

@@ -1,4 +1,4 @@
-"""Le regole delle sale (ADR-101).
+"""Le regole delle sale (ADR-102).
 
 * Una sala nuova è attiva da subito e la possono scegliere tutti.
 * Una sala è un nome più una città: maiuscole e spazi non ne fanno un'altra.

@@ -3836,6 +3836,10 @@ a.c7-rows__row:hover { background: var(--c7-sunken); }
 .c7-partita--da_validare .c7-partita__nota { color: var(--c7-ok-ink); }
 .c7-partita__hint { margin-top: 8px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); text-align: center; }
 .c7-partita__corretto { display: inline-block; margin-top: 8px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
+/* Nella riga di un turno concluso sta sulla linea della nota. */
+.c7-riga-partita .c7-partita__corretto { margin-top: 0; }
+/* Ci si arriva da «corretto»: sotto la barra in alto. */
+#correzioni { scroll-margin-top: 150px; }
 /* La partita di chi dirige e gioca: scura, in cima. */
 .c7-partita--mia .c7-partita__lato { background: rgba(242, 248, 247, .1); }
 .c7-partita--mia .c7-partita__tu { color: var(--c7-accent-dim); }

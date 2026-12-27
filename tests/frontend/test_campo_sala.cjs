@@ -1,5 +1,5 @@
 /**
- * Headless automation per la città della sala nei moduli di gara (ADR-101).
+ * Headless automation per la città della sala nei moduli di gara (ADR-102).
  *
  * Carica i veri dove_giochi.js e campo_sala.js. Si difende: la città di una
  * sala dell'elenco è la sua, una sala nuova propone la zona di chi scrive, una

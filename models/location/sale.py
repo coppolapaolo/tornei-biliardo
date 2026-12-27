@@ -1,4 +1,4 @@
-"""Le regole delle sale, in un posto solo (ADR-101).
+"""Le regole delle sale, in un posto solo (ADR-102).
 
 Una sala nuova la aggiunge chi organizza una gara, e si usa subito: nessuno la
 deve approvare. Qui stanno le tre domande che prima ogni pagina si faceva da

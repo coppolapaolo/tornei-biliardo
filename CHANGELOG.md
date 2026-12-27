@@ -25,7 +25,17 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   l'amministratore non la verificava, e la gara non la trovava nessuno. Fra le
   sale vicine la sala compare quando ci si è giocato, e la sua scheda la
   corregge chi l'ha aggiunta. Due sale con lo stesso nome in città diverse ora
-  sono due sale (ADR-101).
+  sono due sale (ADR-102).
+- **Un risultato sbagliato si corregge in ogni turno.** A gara in corso il
+  direttore tocca la matita anche sulle partite dei turni passati. Gli
+  abbinamenti già fatti restano, le classifiche si ricalcolano da quel turno
+  in poi, e l'app lo dice prima di confermare. Nei tabelloni, se il turno dopo
+  è partito, si corregge il punteggio ma non chi ha vinto. Prima, per
+  sistemare un punteggio del turno 1 bisognava azzerare tutto il turno 2
+  (ADR-101).
+- **«corretto» dice chi, quando e che cosa.** Toccando la scritta accanto a
+  un risultato si apre la storia delle correzioni di quella partita. Nei turni
+  conclusi era solo testo.
 - **Le categorie si preparano prima degli iscritti.** Nel foglio «Categorie»
   c'è «Nuova categoria». Con l'handicap in triangoli propone anche il livello
   successivo: A, B e C scritte in quest'ordine hanno già 1, 2 e 3. Chi è senza
@@ -86,6 +96,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Una partita di un turno passato non si riapre più dal telefono.** Un
+  giocatore poteva annullare l'ultimo triangolo di una partita confermata da
+  entrambi anche a turno successivo avviato, e la classifica di quel turno
+  spariva. Ora serve il direttore, con la correzione. Una partita chiusa non si
+  riscrive più nemmeno dall'indirizzo del risultato secco, che non lasciava
+  traccia.
 - **Chiudere una partita non fa più sparire il triangolo segnato in un'altra.**
   Sulla pagina gara del direttore la ricarica partiva anche mentre un altro
   punteggio era ancora in viaggio: il triangolo era salvato, ma la pagina nuova

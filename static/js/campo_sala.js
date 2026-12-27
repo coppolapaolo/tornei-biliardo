@@ -1,4 +1,4 @@
-/* La città della sala nei moduli di gara (ADR-101).
+/* La città della sala nei moduli di gara (ADR-102).
  *
  * Una sala è un nome più una città. Scegliendo una sala dell'elenco la città
  * è la sua; scrivendo un nome nuovo si propone la zona di chi scrive, finché

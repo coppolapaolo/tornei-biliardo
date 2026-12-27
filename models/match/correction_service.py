@@ -5,19 +5,15 @@ partita è aperta non è un problema; una volta chiusa, l'unica strada era
 annullarla e reinserire — che funziona, ma non lascia detto a nessuno che il
 risultato di ieri era un altro (issue #90).
 
-**Cosa può essere corretto, e cosa no.** Il perimetro non lo decide questo
-modulo: è quello che `AdvancedRoundManager.can_modify_match` già codifica, e
-che coincide con la regola voluta — si corregge solo dentro una gara **in
-corso**, e solo dove la correzione non ricade sui turni successivi. In
-pratica: con la formula casuale, dove i turni nascono tutti insieme e nessuno
-discende dalla classifica, anche un turno passato; con Amalfi, dove il turno
-seguente si costruisce sulla classifica, solo finché quel turno non è partito;
-mai con uno spareggio in corso, che sulla classifica si è già basato
-(ADR-026).
+**Cosa può essere corretto, e cosa no.** Il perimetro lo decide
+`models/competition/correzione_turni.py`: a gara in corso si corregge in ogni
+turno, anche superato (ADR-101). Gli abbinamenti già fatti restano e le
+classifiche si ricalcolano dal turno corretto in poi. Nel tabellone, se il
+turno dopo è partito, si corregge il punteggio ma non chi ha vinto. Con uno
+spareggio in corso o a gara conclusa no (ADR-026).
 
-Quando il lucchetto scatta la via d'uscita esiste ed è esplicita — annullare
-il turno successivo e rifarlo — ma va detta a chi la deve percorrere, ed è per
-questo che il rifiuto porta con sé il motivo.
+Il rifiuto porta con sé il motivo e la via d'uscita: chi legge deve sapere
+cosa fare, non solo che non si può.
 
 **I triangoli si riscrivono.** Un punteggio corretto a mano e un elenco di
 triangoli che dice un'altra cosa sono due segnapunti che si contraddicono, ed
@@ -34,7 +30,9 @@ usciva dall'ELO.
 **L'Elo si annulla e si riapplica** senza logica nuova: la correzione passa
 per `to_playing` (che emette `MatchReopenedEvent`, cioè il revert dei delta) e
 poi per `to_completed` (che riemette `MatchCompletedEvent`). Gli stessi due
-mattoni che usa il reset.
+mattoni che usa il reset. In un turno superato il risultato è approssimato,
+perché l'Elo dipende dall'ordine delle partite: lo rimette esatto
+`recalc_elo` (`RatingCalculationService.revert_match_result`).
 
 **Il trio si corregge allo stesso modo** dal 2026-09-13, con tre numeri. Lì
 però il punteggio non esiste fuori dai triangoli — classifica ed Elo li
@@ -52,16 +50,20 @@ restare uguali mentre cambia un set.
 
 from __future__ import annotations
 
-from typing import Iterable, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Iterable, Optional, Sequence, Tuple
 
 from flask_babel import lazy_gettext as _
 
 from models.base import db
+from models.exceptions import ConflictError
 from models.status_enum import MatchStatus
 from models.transaction.manager import transactional
 
 from .handicap_triangoli import verifica_punteggio
 from .models import Match, MatchCorrection, Rack
+
+if TYPE_CHECKING:
+    from models.competition.correzione_turni import PerimetroCorrezione
 
 
 class MatchCorrectionService:
@@ -69,28 +71,23 @@ class MatchCorrectionService:
 
     @staticmethod
     def can_correct(match_id: int) -> Tuple[bool, str]:
-        """Se la partita è correggibile, e altrimenti perché no.
-
-        Il motivo è testo per l'utente: chi si vede rifiutare la correzione
-        deve sapere cosa fare, non solo che non si può.
-        """
-        from models.competition.round_manager import AdvancedRoundManager
-
+        """Se la partita è correggibile, e altrimenti perché no."""
         match = db.session.get(Match, match_id)
         if not match:
             return False, str(_("Partita non trovata"))
+        perimetro = MatchCorrectionService.perimetro(match)
+        return perimetro.consentita, perimetro.motivo
+
+    @staticmethod
+    def perimetro(match: Match) -> PerimetroCorrezione:
+        """Se la partita è correggibile e che cosa, nella correzione, resta fermo."""
+        from models.competition.correzione_turni import negata, perimetro_correzione
 
         if match.is_bye:
-            return False, str(_("La X a tavolino non ha un risultato da correggere"))
-
-        if not match.gara_id:
-            return False, str(_("Questa partita non appartiene a una gara"))
-
-        consentito, motivo = AdvancedRoundManager.can_modify_match(match_id)
-        if not consentito:
-            return False, motivo
-
-        return True, ""
+            return negata(_("La X a tavolino non ha un risultato da correggere"))
+        if match.gara is None:
+            return negata(_("Questa partita non appartiene a una gara"))
+        return perimetro_correzione(match.gara, match.round_number)
 
     @staticmethod
     @transactional(domain="match")
@@ -141,6 +138,7 @@ class MatchCorrectionService:
             )
 
         MatchCorrectionService._validate_score(match, player1_score, player2_score)
+        MatchCorrectionService._verifica_vincitore(match, player1_score, player2_score)
 
         traccia = MatchCorrection(
             match_id=match.id,
@@ -333,6 +331,7 @@ class MatchCorrectionService:
         vinti1, vinti2 = MatchCorrectionService._validate_sets(
             match, nuovi, distanza, al_traguardo
         )
+        MatchCorrectionService._verifica_vincitore(match, vinti1, vinti2)
 
         traccia = MatchCorrection(
             match_id=match.id,
@@ -381,12 +380,7 @@ class MatchCorrectionService:
 
         match.player1_score = vinti1
         match.player2_score = vinti2
-        if vinti1 > vinti2:
-            match.winner_id = match.player1_id
-        elif vinti2 > vinti1:
-            match.winner_id = match.player2_id
-        else:
-            match.winner_id = None
+        match.winner_id = MatchCorrectionService._winner_of(match, vinti1, vinti2)
         match.current_set_number = len(nuovi)
         match.reset_confirmations()
         db.session.add(match)
@@ -575,6 +569,25 @@ class MatchCorrectionService:
                         "due punteggi deve fare %(somma)s",
                         n=distanza.racks,
                         somma=distanza.score_limit,
+                    )
+                )
+            )
+
+    @staticmethod
+    def _verifica_vincitore(match: Match, p1: int, p2: int) -> None:
+        """Nel tabellone chi è già passato al turno dopo non si cambia più."""
+        if not MatchCorrectionService.perimetro(match).vincitore_fissato:
+            return
+        nuovo = MatchCorrectionService._winner_of(match, p1, p2)
+        if nuovo is None and match.closed_on_time:
+            return  # a tempo, in parità: resta chi il direttore ha fatto passare
+        if nuovo != match.winner_id:
+            raise ConflictError(
+                str(
+                    _(
+                        "Il turno dopo è già partito con chi ha vinto questa "
+                        "partita: si corregge il punteggio, non il vincitore. "
+                        "Per cambiare chi passa, annulla prima il turno dopo."
                     )
                 )
             )

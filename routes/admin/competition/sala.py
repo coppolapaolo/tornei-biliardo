@@ -1,4 +1,4 @@
-"""La sala nei moduli di gara: cosa mostrano e come si rilegge (ADR-101)."""
+"""La sala nei moduli di gara: cosa mostrano e come si rilegge (ADR-102)."""
 
 from typing import Any, Dict, Optional
 

@@ -201,6 +201,10 @@
             <label class="c7-label" for="correggiNota">{{ _('Perché (facoltativo)') }}</label>
             <input type="text" class="form-control" name="note" id="correggiNota" maxlength="200" placeholder="{{ _('punteggio invertito') }}">
           </div>
+          {# Un turno superato: `apriCorrezione` accende l'avviso che serve. #}
+          {% from "components/_avviso_correzione.html" import avviso_turno_superato with context %}
+          <div id="correggiSuperato" hidden>{{ avviso_turno_superato(false) }}</div>
+          <div id="correggiVincitoreFisso" hidden>{{ avviso_turno_superato(true) }}</div>
           <div class="c7-flash c7-flash--warning">
             <span class="c7-flash__ico"><i class="fas fa-clock"></i></span>
             <div class="c7-flash__body">

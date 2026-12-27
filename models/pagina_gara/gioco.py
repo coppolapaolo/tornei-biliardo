@@ -9,6 +9,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
+from models.competition.correzione_turni import (
+    PerimetroCorrezione,
+    perimetro_correzione,
+)
 from models.competition.direttore_view import (
     ConteggiTurno,
     ContestoCampionato,
@@ -126,8 +130,10 @@ class Turno(Sezione):
 
     #: Lo stato di ogni partita della gara: i turni chiusi restano in pagina.
     stati_partite: Dict[int, str]
-    #: Quali partite si possono ancora correggere.
+    #: Quali partite si possono ancora riaprire: tavolo, ritiro, azzeramento.
     match_can_modify: Dict[int, bool]
+    #: Per ogni turno con partite, cosa si può correggere di quelle chiuse.
+    correzioni_turni: Dict[int, PerimetroCorrezione]
     partite_turno: List[Match] = field(default_factory=list)
     schede_partite: Dict[int, SchedaPartita] = field(default_factory=dict)
     turno_concluso: bool = False
@@ -148,8 +154,16 @@ class Turno(Sezione):
         modificabili = {
             m.id: AdvancedRoundManager.can_modify_match(m.id)[0] for m in partite
         }
+        correzioni = {
+            n: perimetro_correzione(gara, n)
+            for n in sorted({m.round_number for m in partite if m.round_number})
+        }
         if gara.status != GaraStatus.PLAYING.value:
-            return cls(stati_partite=stati, match_can_modify=modificabili)
+            return cls(
+                stati_partite=stati,
+                match_can_modify=modificabili,
+                correzioni_turni=correzioni,
+            )
 
         turno = gara.display_round or 1
         del_turno = partite_del_turno(partite, turno, lettore.id)
@@ -159,6 +173,7 @@ class Turno(Sezione):
         return cls(
             stati_partite=stati,
             match_can_modify=modificabili,
+            correzioni_turni=correzioni,
             partite_turno=del_turno,
             schede_partite=schede,
             turno_concluso=concluso,

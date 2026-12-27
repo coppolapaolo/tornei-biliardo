@@ -238,6 +238,11 @@ class ScoringService:
                 )
             )
         riapri = match.status == MatchStatus.CONFIRMED_BY_BOTH.value
+        if riapri:
+            # Ma solo finché il turno è quello corrente: riaprire una partita
+            # sotto un turno già partito ne cancellava la classifica
+            # (2026-12-27).
+            match.ensure_score_can_change()
 
         # Find last non-deleted rack for this player
         last_rack = (

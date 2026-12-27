@@ -61,9 +61,8 @@ blocks:
         text: "The pair is set, the match has not started. Often waiting for a table to free up."
       - name: "Locked"
         text: >-
-          The match belongs to a round that is already closed: the result can no
-          longer be changed because the next round has started and is built on
-          it.
+          The match belongs to a round that is already closed and cannot be
+          reopened. If the result is wrong, the director can still correct it.
       - name: "X by walkover"
         text: >-
           No opponent for that round, because of an odd number of players. See

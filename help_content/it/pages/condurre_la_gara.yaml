@@ -226,7 +226,8 @@ blocks:
       - name: "Azzerare una partita sbagliata"
         text: >-
           Riporta il punteggio a zero mantenendo la stessa coppia, che rigioca.
-          È la correzione da usare quando il risultato è stato inserito male.
+          Si può solo nel turno corrente. Se devi solo cambiare il punteggio,
+          usa **Correggi**.
         hint: gara.reset_partita
 
   - type: shot
@@ -280,12 +281,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Avviare un turno blocca quello precedente"
+    title: "Controlla i punteggi prima di avviare un turno"
     text: >-
-      Appena parte il turno nuovo, le partite del turno precedente diventano
-      **Bloccate**: non sono più correggibili, perché gli abbinamenti appena
-      creati si basano su quei risultati. Controlla i punteggi **prima** di
-      premere.
+      Gli abbinamenti nuovi nascono da quei risultati. Un punteggio sbagliato
+      si può **correggere** anche dopo, ma le coppie già fatte restano quelle.
+      Le partite del turno precedente, invece, non si possono più **azzerare**.
 
   - type: text
     text: >-
@@ -319,21 +319,29 @@ blocks:
         values: "ancora facile"
         text: >-
           Le partite del turno sono righe: tocca la matita sulla riga e
-          correggi. Finché non avvii il turno dopo, i risultati sono
-          modificabili.
+          correggi. Il turno dopo si abbina sulla classifica corretta.
       - name: "Il turno successivo è già partito"
         values: "da valutare"
         text: >-
-          Le partite sono bloccate. Per correggere devi **annullare il turno
-          successivo**: le sue partite vengono eliminate e le coppie si
-          liberano. Poi correggi, e riavvii. I giocatori del turno annullato
-          dovranno rigiocare, quindi valuta se ne vale la pena.
+          Tocca la matita sulla riga e correggi, come sempre. Le classifiche
+          si ricalcolano da quel turno in poi, ma **gli abbinamenti già fatti
+          restano**. Se vuoi rifarli, e nessuno ha ancora segnato un
+          triangolo, dal menu «⋯» del turno annulla l'avvio, correggi e
+          riavvia. Nei **tabelloni** puoi cambiare il punteggio ma non chi ha
+          vinto, che è già passato al turno dopo. I **gironi** si correggono
+          finché non parte la fase finale.
 
   - type: text
     text: >-
       Trio e partite a set si correggono dallo stesso **Correggi**, con il
       foglio adatto: tre numeri per il trio, un blocco per ogni set per la
       partita a set.
+
+  - type: text
+    text: >-
+      Accanto a un risultato cambiato compare **corretto**. Chiunque può
+      toccarlo per leggere chi l'ha corretto, quando, il punteggio di prima e
+      quello di dopo, e il perché se l'hai scritto.
 
   - type: shot
     shot: gara-trio-correggi

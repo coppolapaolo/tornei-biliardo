@@ -1,4 +1,4 @@
-# [101] Le sale crescono senza l'amministratore
+# [102] Le sale crescono senza l'amministratore
 
 **Data**: 2026-12-27
 **Stato**: Accepted

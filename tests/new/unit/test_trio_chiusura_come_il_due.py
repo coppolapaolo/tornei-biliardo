@@ -24,7 +24,7 @@ from models.campionato.models import Campionato
 from models.competition.models import Gara
 from models.match.models import Match, TrioMatch
 from models.match.trio_scoring_service import TrioScoringService
-from models.status_enum import MatchStatus
+from models.status_enum import GaraStatus, MatchStatus
 
 
 def _crea_trio(db_session, isolated_players, distance: int = 3):
@@ -39,6 +39,7 @@ def _crea_trio(db_session, isolated_players, distance: int = 3):
         date=date.today(),
         distance=distance,
         discipline="9_ball",
+        status=GaraStatus.PLAYING.value,
     )
     db_session.add(gara)
     db_session.flush()

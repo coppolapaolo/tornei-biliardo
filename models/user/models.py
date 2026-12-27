@@ -523,7 +523,7 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         return assignment is not None
 
     def can_edit_venue(self, venue_id: int) -> bool:
-        """Chi corregge la scheda della sala (ADR-101).
+        """Chi corregge la scheda della sala (ADR-102).
 
         Chi la gestisce e, finché non ha un gestore, chi l'ha aggiunta.
         """

@@ -1,4 +1,4 @@
-"""La sala scritta nel modulo della gara (ADR-101), attraverso le pagine."""
+"""La sala scritta nel modulo della gara (ADR-102), attraverso le pagine."""
 
 from __future__ import annotations
 

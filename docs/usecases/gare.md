@@ -75,12 +75,12 @@
 - l'admin _(variante: director)_ cambia il risultato del match e lo conclude in modo diverso da prima
 - la cassifica del secondo turno viene ricalcolata
 - avvia il terzo turno
-- non e' piu' possibile modificare i match del primo e del secondo turno
+- non e' piu' possibile azzerare i match del primo e del secondo turno, ma il loro risultato si puo' ancora correggere _(dal 2026-12-27, ADR-101)_
 - annulla il terzo turno (perché nessun risultato, nemmeno parziale è stato ancora inserito)
-- i pulsanti di modifica per i match del secondo turno compaiono e possono essere usati, mentre quelli del primo turno non compaiono e i match non mossono essere modificati
+- i match del secondo turno si possono di nuovo azzerare, quelli del primo turno solo correggere
 - resetta tutti i match del secondo turno
 - la classifica torna quella del primo turno
 - annulla il secondo turno
-- i pulsanti per modificare i match del primo turno compaiono
+- anche i match del primo turno si possono azzerare
 - modifica il risultato di uno dei match del primo turno
 - la classifica si modifica di conseguenza

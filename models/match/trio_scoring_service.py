@@ -155,6 +155,10 @@ class TrioScoringService:
         if not last:
             return None
 
+        # Chiusa dai tre, si riapre solo finché il turno è quello corrente.
+        if trio.is_completed and match_obj is not None:
+            match_obj.ensure_score_can_change()
+
         # Soft delete
         last.soft_delete(removed_by_id)
 

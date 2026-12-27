@@ -204,7 +204,7 @@ Le iscrizioni fatte dal direttore e i giocatori non ancora registrati restano pe
 I **player** si iscrivono/disiscrivono alle **gare**, quando le iscrizioni sono aperte. ``admin`` o un utente ``director`` apre le iscrizioni definendo data di inizio e fine. La fine delle iscrizioni deve essere antecendente alla data e ora di inizio della gara. 
 Una **gara** si svolge in una **sala biliardi** con una data e ora di inizio. 
 
-> **Nota (2026-12-27, ADR-101).** Una sala che non c'è ancora la aggiunge chi organizza la gara, con la sua **città**, e da quel momento la può scegliere chiunque: non serve che l'amministratore la verifichi. Una sala è **un nome più una città**: lo stesso nome nella stessa città, a parte maiuscole e spazi, è la stessa sala. Fra le **sale vicine** una sala aggiunta così compare quando ci si è giocato, cioè dopo una gara conclusa o una sfida confermata; prima si vede solo la sua gara. Finché la sala non ha un gestore, la sua scheda la corregge chi l'ha aggiunta. Una gara di prova non aggiunge sale.
+> **Nota (2026-12-27, ADR-102).** Una sala che non c'è ancora la aggiunge chi organizza la gara, con la sua **città**, e da quel momento la può scegliere chiunque: non serve che l'amministratore la verifichi. Una sala è **un nome più una città**: lo stesso nome nella stessa città, a parte maiuscole e spazi, è la stessa sala. Fra le **sale vicine** una sala aggiunta così compare quando ci si è giocato, cioè dopo una gara conclusa o una sfida confermata; prima si vede solo la sua gara. Finché la sala non ha un gestore, la sua scheda la corregge chi l'ha aggiunta. Una gara di prova non aggiunge sale.
 
 La **gara** ha un numero minimo e massimo di iscritti (opzionali) e una quota di iscrizione in euro.
 
@@ -278,6 +278,17 @@ Una possibile **strategia di abbinamento** è **_amalfi_**. Un'altra possibile s
 Una volta che tutti i match del turno sono terminati, è possibile modificare la classifica della gara. Quindi un turno prende la classifica precedente al turno, i risultati dei match e restituisce la classifica aggiornata.
 
 **Cosa deve essere chiuso prima del turno successivo** (2026-09-13). Il turno successivo si avvia solo quando il turno precedente è chiuso davvero: tutte le sue partite concluse, **la prova giocata al posto della X convalidata dal direttore** — è come una partita non ancora validata, perché il suo punteggio è la differenza rack di quel turno — e **ogni esercizio fra i turni agganciato a quel turno registrato**, con almeno un tentativo, per ogni iscritto ancora in gara. Chi ha dato forfait non ha esercizi da registrare. Lo stesso vale per l'**ultimo turno** e la **chiusura della gara**: «Termina la gara», e lo spareggio che porta alla chiusura, non partono finché la prova della X e gli esercizi dell'ultimo turno non sono a posto — sono punteggi della classifica finale. La regola vale per le strategie che costruiscono ogni turno sulla classifica: con la strategia _casuale_, dove i turni nascono tutti all'avvio, né la prova della X né gli esercizi bloccano qualcosa, né il turno dopo né la chiusura.
+
+**Correggere un risultato** (2026-12-27). A gara in corso il direttore può correggere il risultato di una partita chiusa in **ogni turno**, anche se i turni dopo sono già partiti o giocati.
+
+- **Gli abbinamenti già fatti restano**. Le classifiche si ricalcolano dal turno corretto in poi, e il turno che deve ancora partire si abbina sulla classifica corretta.
+- **Nel tabellone** (eliminazione diretta, doppio KO, tabellone dopo i gironi), se il turno dopo è già partito, si corregge il punteggio ma **non chi ha vinto**: il vincitore è già passato. Per cambiarlo si annulla prima l'avvio del turno dopo.
+- **I gironi seguiti da una fase finale** si correggono finché la fase finale non è partita.
+- Ogni correzione è **tracciata e visibile a tutti** sulla partita: chi, quando, punteggio di prima e di dopo, motivo facoltativo.
+- **Azzerare** una partita, che la riapre, si può solo nel turno corrente. Nemmeno i giocatori riaprono una partita confermata da tutti se il turno dopo è partito.
+- Con uno **spareggio** in corso, o a gara **conclusa**, i risultati sono fermi.
+
+_Regola nuova del 2026-12-27, decisa dall'utente: «deve sempre essere possibile correggere perché altrimenti si rischia di avere dati sbagliati. L'importante è che le correzioni siano tutte tracciate e visibili» (ADR-101). Fino a questa data la specifica non diceva niente, e l'app fermava le correzioni all'avvio del turno successivo._
 
 Un tentativo di esercizio fra i turni registrato per sbaglio si può **togliere** (2026-09-13), a gara in corso e finché il turno successivo non è partito; con la strategia _casuale_ per tutta la gara. Il tentativo esce dalla classifica degli esercizi e i tentativi rimasti si rinumerano. L'XP dell'esercizio segue i tentativi rimasti, in qualunque ordine si tolgano: finché ne resta uno l'esercizio è fatto e l'XP resta, anche se si è tolto proprio il tentativo che l'aveva pagato; tolto l'ultimo, l'XP torna indietro.
 

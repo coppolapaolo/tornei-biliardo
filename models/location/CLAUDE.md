@@ -95,7 +95,7 @@ Player availability at a specific venue.
 - **Do not store JSON manually** - Use model methods for `table_names`, `business_hours`
 - **Do not query without venue context** - Always scope availability to venue
 - **Do not call `db.session.commit()`** - Services use `@transactional`
-- **Do not filter venues by hand** - `sale.py` (ADR-101) decides which venues can be chosen (`sale_attive`, `elenco_per_i_moduli`), which show among the nearby ones (`fra_le_vicine`) and which venue a text means (`trova_sala`: a venue is a name plus a city)
+- **Do not filter venues by hand** - `sale.py` (ADR-102) decides which venues can be chosen (`sale_attive`, `elenco_per_i_moduli`), which show among the nearby ones (`fra_le_vicine`) and which venue a text means (`trova_sala`: a venue is a name plus a city)
 
 ---
 
