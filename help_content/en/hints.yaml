@@ -344,7 +344,7 @@ hints:
   section: durante
 - id: gara.categoria_iscritto
   label: Category
-  short: The player's level in this competition. Type a new name and the category is created.
+  short: The player's category in this competition, for example A, B or C. Type a new name and the category is created.
   anchor: gara-categoria-iscritto
   screens:
   - admin.competition.gara_detail

@@ -14,7 +14,8 @@
  * 2. aspettare finché un dito è sullo schermo;
  * 3. aspettare la fine dell'inerzia dopo che il dito si è alzato;
  * 4. ricaricare una volta sola, anche se chiesta dieci volte;
- * 5. essere la strada di `reloadOnEvents`.
+ * 5. essere la strada di `reloadOnEvents`;
+ * 6. aspettare chi ha un salvataggio in corso (`c7:prima-di-ricaricare`).
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -99,6 +100,20 @@ async function una_volta_sola() {
   assert.strictEqual(amb.ricariche.length, 1);
 }
 
+async function aspetta_chi_sta_salvando() {
+  const amb = ambiente();
+  let salva = true;
+  amb.finestra.document.addEventListener("c7:prima-di-ricaricare", function (e) {
+    if (salva) e.preventDefault();
+  });
+  amb.finestra.Polling.ricaricaQuandoFermo(amb.ricarica);
+  await aspetta(300);
+  assert.strictEqual(amb.ricariche.length, 0, "ricaricata a salvataggio in corso");
+  salva = false;
+  await aspetta(300);
+  assert.strictEqual(amb.ricariche.length, 1);
+}
+
 async function reload_on_events_passa_da_qui() {
   const amb = ambiente();
   let giro = 0;
@@ -176,6 +191,7 @@ async function l_evento_gia_mostrato_non_ricarica() {
     col_dito_sullo_schermo_aspetta,
     aspetta_la_fine_dell_inerzia,
     una_volta_sola,
+    aspetta_chi_sta_salvando,
     reload_on_events_passa_da_qui,
     l_evento_gia_mostrato_non_ricarica,
   ];

@@ -41,6 +41,13 @@
  * - **anche «Valida il risultato» aspetta** (`attendi`), con la stessa
  *   striscia: chiude la partita quanto l'ultimo + (gara del 23/09/2026).
  *
+ * E una sulla ricarica (gara di prova del 27/12/2026): **la pagina non si
+ * ricarica finche' una card ha un punteggio da salvare**. La chiusura di una
+ * partita ricaricava mentre il triangolo di un'altra era in viaggio: la pagina
+ * nuova nasceva col punteggio di prima, e li' restava, perche' gli eventi di
+ * chi ha segnato non ricaricano. Il triangolo seguente ripartiva da quel
+ * numero e cancellava davvero quello sparito.
+ *
  * Il foglio della correzione usa le stesse funzioni sui suoi lati: `due`, o
  * `trio` senza `data-piu` e con `data-massimo` e `data-totale`, i limiti del
  * trio giocato per intero.
@@ -117,6 +124,7 @@
      prima della chiusura. */
   const stati = new WeakMap();
   const inAttesa = new Set();
+  const inViaggio = new Set();
 
   function statoDi(card) {
     let st = stati.get(card);
@@ -140,19 +148,19 @@
     return a.length === b.length && a.every(function (v, i) { return v === b[i]; });
   }
 
-  function richiesta(card, o, keepalive) {
+  /* `keepalive`: la richiesta arriva anche se intanto la pagina se ne va. */
+  function richiesta(card, o) {
     const dati = new root.FormData();
     const p = punti(card);
     String(card.dataset.campi || '').split(',').forEach(function (campo, i) {
       dati.append(campo, p[i]);
     });
-    const init = {
+    return root.fetch(card.dataset.url, {
       method: 'POST',
+      keepalive: true,
       headers: { 'X-CSRFToken': o.csrf || '', 'X-Requested-With': 'XMLHttpRequest' },
       body: dati
-    };
-    if (keepalive) init.keepalive = true;
-    return root.fetch(card.dataset.url, init);
+    });
   }
 
   function testo(o, chiave, ripiego) {
@@ -242,7 +250,7 @@
     if (!st.timer) st.prima = prima;
     fermaAttesa(card);
     st.opzioni = o;
-    st.parti = function (keepalive) { return richiesta(card, o, keepalive); };
+    st.parti = function () { return richiesta(card, o); };
     inAttesa.add(card);
     mostraAttesa(card, o, millisecondi, function () {
       const prima = st.prima;
@@ -266,7 +274,8 @@
    * ripensarci, validando no — e validare chiude quanto l'ultimo +.
    *
    * `azione(keepalive)` fa la richiesta; `keepalive` e' vero quando parte
-   * perche' la pagina se ne sta andando (`pagehide`). Durante l'attesa il
+   * perche' la pagina se ne sta andando (`pagehide`); torna una promessa,
+   * risolta quando il server ha risposto. Durante l'attesa il
    * pulsante e' spento: un secondo tocco non accoda una seconda chiusura.
    */
   function attendi(btn, azione, opzioni) {
@@ -286,7 +295,9 @@
     });
     st.timer = root.setTimeout(function () {
       fermaAttesa(card);
-      azione(false);
+      inViaggio.add(card);
+      const arrivata = function () { inViaggio.delete(card); };
+      Promise.resolve(azione(false)).then(arrivata, arrivata);
     }, millisecondi);
     return true;
   }
@@ -298,7 +309,8 @@
       st.ancora = true;
       return st.inVolo;
     }
-    const ricarica = o.ricarica || function () { root.location.reload(); };
+    const ricarica = o.ricarica || function () { root.Polling.ricaricaQuandoFermo(); };
+    st.opzioni = o;
     const spediti = punti(card);
     const trio = card.dataset.tipo === 'trio';
     if (trio) {
@@ -306,13 +318,18 @@
         .forEach(function (b) { b.disabled = true; });
     }
     card.dataset.inCorso = '1';
-    st.inVolo = richiesta(card, o, false)
+    inViaggio.add(card);
+    const arrivata = function () {
+      st.inVolo = null;
+      delete card.dataset.inCorso;
+      inViaggio.delete(card);
+    };
+    st.inVolo = richiesta(card, o)
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (esito) {
         const d = esito.d || {};
         if (!esito.ok || !d.success) throw new Error(d.error || o.messaggioErrore || '');
-        st.inVolo = null;
-        delete card.dataset.inCorso;
+        arrivata();
         const eraDaValidare = card.dataset.stato === 'da_validare';
         if (d.finished || d.set_chiuso) {
           // La card lo dice, e la pagina si ricarica un attimo dopo: senza,
@@ -340,9 +357,8 @@
         return true;
       })
       .catch(function (e) {
-        st.inVolo = null;
+        arrivata();
         st.ancora = false;
-        delete card.dataset.inCorso;
         fermaAttesa(card);
         card.dataset.punti = st.confermati.join(',');
         aggiorna(card);
@@ -352,10 +368,30 @@
     return st.inVolo;
   }
 
-  /* Se la pagina se ne va durante l'attesa — un ricaricamento dal poll, il
-     telefono che cambia app — la chiusura parte lo stesso: il tocco c'e'
-     stato, e perderlo in silenzio e' peggio di chiudere tre secondi prima. */
+  /* La pagina sta per ricaricarsi (`Polling.ricaricaQuandoFermo`): si aspetta
+     che ogni card abbia salvato. Se non c'e' niente da salvare gli stepper si
+     spengono: la pagina vecchia resta sotto il dito finche' non arriva la
+     nuova, che un tocco di questo momento non lo mostrerebbe. */
+  root.document.addEventListener('c7:prima-di-ricaricare', function (evento) {
+    if (inAttesa.size || inViaggio.size) {
+      evento.preventDefault();
+      return;
+    }
+    root.document.querySelectorAll('.c7-partita__meno[data-lato], .c7-partita__piu[data-lato]')
+      .forEach(function (b) { b.disabled = true; });
+  });
+
+  /* Se la pagina se ne va lo stesso — un link, il telefono che chiude la
+     scheda — quel che manca parte adesso: la chiusura in attesa e il
+     punteggio accodato dietro una richiesta in volo. Il tocco c'e' stato, e
+     perderlo in silenzio e' peggio di chiudere tre secondi prima. */
   root.addEventListener('pagehide', function () {
+    Array.from(inViaggio).forEach(function (card) {
+      const st = statoDi(card);
+      if (!st.ancora || st.timer) return;
+      st.ancora = false;
+      richiesta(card, st.opzioni);
+    });
     Array.from(inAttesa).forEach(function (card) {
       const parti = statoDi(card).parti;
       fermaAttesa(card);
@@ -366,7 +402,8 @@
   /**
    * Un tocco su − o +. Il numero cambia subito; ritorna una promessa, risolta
    * quando il server ha risposto (o subito, se non c'e' niente da inviare).
-   * `opzioni`: `csrf` (il token), `ricarica` (default `location.reload`),
+   * `opzioni`: `csrf` (il token), `ricarica` (default
+   * `Polling.ricaricaQuandoFermo`),
    * `errore(messaggio)`, `messaggioErrore` (il testo di ripiego),
    * `attesaChiusura` e `attesaRicarica` (millisecondi), `testi` (`chiusura`
    * con `{n}`, `annulla`, `chiusa`, `setChiuso`).

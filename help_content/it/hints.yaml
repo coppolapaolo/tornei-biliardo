@@ -301,7 +301,7 @@ hints:
 
   - id: gara.categoria_iscritto
     label: "Categoria"
-    short: "Il livello del giocatore in questa gara. Scrivi un nome nuovo e la categoria viene creata."
+    short: "La categoria del giocatore in questa gara, per esempio A, B o C. Scrivi un nome nuovo e la categoria viene creata."
     anchor: gara-categoria-iscritto
     screens: [admin.competition.gara_detail]
     page: categorie

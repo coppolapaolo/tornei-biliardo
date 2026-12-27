@@ -134,7 +134,7 @@
         'X-CSRFToken': csrfToken()}
       }).then(response => {
         if (response.ok) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           response.text().then(text => {
             showError(GARA_CONFIG.i18n.errorCancel + ' ' + text);
@@ -153,7 +153,7 @@
         'X-CSRFToken': csrfToken()}
       }).then(response => {
         if (response.ok) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           response.text().then(text => {
             showError(GARA_CONFIG.i18n.errorCancel + ' ' + text);
@@ -175,7 +175,7 @@
       }).then(response => response.json())
         .then(data => {
           if (data.success) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else if (data.needs_tiebreaker) {
             showInfo(data.message || GARA_CONFIG.i18n.infoSsrStart);
             restore();
@@ -206,7 +206,7 @@
         return response.json();
       }).then(data => {
         if (data.success) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           showError(GARA_CONFIG.i18n.errorTitle + ' ' + (data.error || data.message));
           restore();
@@ -231,7 +231,7 @@
       }).then(response => response.json())
         .then(data => {
           if (data.success) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else {
             showError(GARA_CONFIG.i18n.errorTitle + ' ' + (data.error || data.message));
             restore();
@@ -324,7 +324,7 @@
         if (data.success) {
           showSuccess(data.message);
           if (data.all_resolved) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else {
             restore();
           }
@@ -350,7 +350,7 @@
         'X-CSRFToken': csrfToken()}
       }).then(response => {
         if (response.ok) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           response.text().then(text => {
             showError(GARA_CONFIG.i18n.errorReset + ' ' + text);
@@ -490,7 +490,7 @@
     })
       .then(response => {
         if (response.ok) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           response.text().then(text => {
             showError(GARA_CONFIG.i18n.errorRound + ' ' + text);
@@ -558,7 +558,7 @@
           if (data.redirect) {
             setTimeout(() => { window.location.href = data.redirect; }, 1500);
           } else {
-            setTimeout(() => { location.reload(); }, 1500);
+            setTimeout(() => { window.Polling.ricaricaQuandoFermo(); }, 1500);
           }
         } else {
           showError(GARA_CONFIG.i18n.errorTitle + ' ' + data.error);
@@ -850,7 +850,7 @@
         })
         .then(() => {
           bootstrap.Modal.getInstance(document.getElementById('quickResultModal')).hide();
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         })
         .catch(error => {
           console.error('Error:', error);
@@ -880,7 +880,7 @@
         })
         .then(() => {
           bootstrap.Modal.getInstance(document.getElementById('quickResultModal')).hide();
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         })
         .catch(error => {
           console.error('Error:', error);
@@ -903,7 +903,7 @@
       })
         .then(response => {
           if (response.ok) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else {
             showError(GARA_CONFIG.i18n.errorResetMatch);
             restore();
@@ -927,7 +927,7 @@
       })
         .then(response => {
           if (response.ok) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else {
             response.json().then(data => {
               showError(data.error || GARA_CONFIG.i18n.errorResetTrio);
@@ -956,7 +956,7 @@
         .then(response => response.json())
         .then(data => {
           if (data.success) {
-            location.reload();
+            window.Polling.ricaricaQuandoFermo();
           } else {
             showError(GARA_CONFIG.i18n.errorTitle + ' ' + (data.error || GARA_CONFIG.i18n.infoValidateImpossible));
             restore();
@@ -1098,7 +1098,7 @@
 
           // Ricarica la pagina per aggiornare la visualizzazione
           console.log('Reloading page...');
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           console.error('Error from server:', data.message);
           showError(GARA_CONFIG.i18n.errorTitle + ' ' + data.message);
@@ -1359,7 +1359,7 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (esito) {
         if (esito.ok && esito.d && esito.d.success !== false) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           showError((esito.d && esito.d.error) || GARA_CONFIG.i18n.errorQuickResult);
           restore();
@@ -1387,7 +1387,7 @@
   function validaTrio(trioId, btn) {
     return window.CardPartita.attendi(btn, function (keepalive) {
       btn.disabled = false;
-      inviaAllaCard('/admin/gara/trio/' + trioId + '/confirm', btn, null, keepalive);
+      return inviaAllaCard('/admin/gara/trio/' + trioId + '/confirm', btn, null, keepalive);
     }, opzioniAttesa());
   }
 
@@ -1418,7 +1418,7 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.success) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           showError(GARA_CONFIG.i18n.errorTitle + ' ' + (data.error || ''));
           restore();
@@ -1435,13 +1435,13 @@
   function validaDallaCard(matchId, btn) {
     return window.CardPartita.attendi(btn, function (keepalive) {
       btn.disabled = false;
-      spedisciValidazione(matchId, btn, keepalive);
+      return spedisciValidazione(matchId, btn, keepalive);
     }, opzioniAttesa());
   }
 
   function spedisciValidazione(matchId, btn, keepalive) {
     var restore = withLoading(btn);
-    fetch('/admin/match/' + matchId + '/validate', {
+    return fetch('/admin/match/' + matchId + '/validate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': csrfToken() },
       keepalive: keepalive === true
@@ -1449,7 +1449,7 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.success) {
-          location.reload();
+          window.Polling.ricaricaQuandoFermo();
         } else {
           showError(GARA_CONFIG.i18n.errorTitle + ' ' + (data.error || GARA_CONFIG.i18n.infoValidateImpossible));
           restore();

@@ -19,6 +19,9 @@
  *    chiudendo e offre «Annulla»; se la pagina se ne va, parte lo stesso.
  * 7. «Valida il risultato» aspetta come il tocco che chiude (`attendi`),
  *    con la stessa striscia e lo stesso «Annulla» (gara del 23/09/2026).
+ * 8. la pagina **non si ricarica** finche' una card ha un punteggio da salvare
+ *    (gara di prova del 27/12/2026: chiudendo una partita spariva l'ultimo
+ *    triangolo segnato in un'altra).
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -292,6 +295,71 @@ async function se_la_pagina_se_ne_va_la_chiusura_parte_lo_stesso() {
   assert.strictEqual(a.inviati.length, 1, "e non parte una seconda volta");
 }
 
+/* La domanda che `Polling.ricaricaQuandoFermo` fa prima di ricaricare. */
+function siPuoRicaricare(w) {
+  return w.document.dispatchEvent(
+    new w.CustomEvent("c7:prima-di-ricaricare", { cancelable: true })
+  );
+}
+
+const IN_CORSO = 'data-tipo="due" data-punti="1,1" data-max="5" data-race-to="1" ' +
+  'data-url="/u" data-campi="player1_score,player2_score" data-stato="in_corso"';
+
+async function la_ricarica_aspetta_il_triangolo_in_viaggio() {
+  const volo = differita();
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: true, json: { success: true, player1_score: 2, player2_score: 1 }, quando: volo.quando }]);
+  const fatto = a.tocca(1, 1);
+  assert.strictEqual(siPuoRicaricare(a.w), false, "il triangolo non e' ancora salvato");
+  assert.strictEqual(a.piu(1).disabled, false, "nell'attesa si continua a segnare");
+  volo.sblocca();
+  await fatto;
+  assert.strictEqual(siPuoRicaricare(a.w), true);
+  assert.strictEqual(a.piu(1).disabled, true, "la pagina se ne va: un tocco andrebbe perso");
+}
+
+async function la_ricarica_aspetta_anche_il_tocco_accodato() {
+  const primo = differita();
+  const secondo = differita();
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: true, json: { success: true, player1_score: 2, player2_score: 1 }, quando: primo.quando },
+     { ok: true, json: { success: true, player1_score: 3, player2_score: 1 }, quando: secondo.quando }]);
+  const fatto = a.tocca(1, 1);
+  a.tocca(1, 1);
+  primo.sblocca();
+  await dopo(5);
+  assert.strictEqual(a.inviati.length, 2);
+  assert.strictEqual(siPuoRicaricare(a.w), false, "il secondo triangolo e' ancora in viaggio");
+  secondo.sblocca();
+  await fatto;
+  assert.strictEqual(siPuoRicaricare(a.w), true);
+}
+
+async function la_ricarica_aspetta_la_chiusura_in_attesa() {
+  const a = ambiente(IN_CORSO.replace("1,1", "4,1"), 2, []);
+  await a.tocca(1, 1);
+  assert.strictEqual(siPuoRicaricare(a.w), false, "«Annulla» e' ancora sullo schermo");
+  a.striscia().querySelector("button").click();
+  assert.strictEqual(siPuoRicaricare(a.w), true);
+}
+
+async function dopo_un_rifiuto_si_puo_ricaricare() {
+  const a = ambiente(IN_CORSO, 2, [{ ok: false, json: { success: false, error: "no" } }]);
+  await a.tocca(1, 1);
+  assert.strictEqual(siPuoRicaricare(a.w), true);
+}
+
+async function se_la_pagina_se_ne_va_parte_anche_il_tocco_accodato() {
+  const volo = differita();
+  const a = ambiente(IN_CORSO, 2,
+    [{ ok: true, json: { success: true, player1_score: 2, player2_score: 1 }, quando: volo.quando }]);
+  a.tocca(1, 1);
+  a.tocca(1, 1);
+  a.w.dispatchEvent(new a.w.Event("pagehide"));
+  assert.deepStrictEqual(a.inviati.map(function (i) { return i.campi.player1_score; }), ["2", "3"]);
+  assert.ok(a.inviati.every(function (i) { return i.keepalive; }));
+}
+
 function ambienteValida() {
   const dom = new JSDOM(
     '<!doctype html><body><article class="c7-partita" id="c">' +
@@ -348,6 +416,18 @@ async function se_la_pagina_se_ne_va_la_validazione_parte_lo_stesso() {
   assert.strictEqual(a.chiamate.length, 1, "e non parte una seconda volta");
 }
 
+async function la_ricarica_aspetta_la_validazione() {
+  const a = ambienteValida();
+  const risposta = differita();
+  a.w.CardPartita.attendi(a.btn, function () { return risposta.quando; }, { attesaChiusura: 1 });
+  assert.strictEqual(siPuoRicaricare(a.w), false);
+  await dopo(10);
+  assert.strictEqual(siPuoRicaricare(a.w), false, "la richiesta e' in viaggio");
+  risposta.sblocca();
+  await dopo(1);
+  assert.strictEqual(siPuoRicaricare(a.w), true);
+}
+
 (async function () {
   const prove = [
     la_partita_a_due_si_ferma_alla_distanza,
@@ -364,6 +444,12 @@ async function se_la_pagina_se_ne_va_la_validazione_parte_lo_stesso() {
     annulla_ferma_la_chiusura,
     il_meno_durante_l_attesa_annulla,
     se_la_pagina_se_ne_va_la_chiusura_parte_lo_stesso,
+    la_ricarica_aspetta_il_triangolo_in_viaggio,
+    la_ricarica_aspetta_anche_il_tocco_accodato,
+    la_ricarica_aspetta_la_chiusura_in_attesa,
+    dopo_un_rifiuto_si_puo_ricaricare,
+    se_la_pagina_se_ne_va_parte_anche_il_tocco_accodato,
+    la_ricarica_aspetta_la_validazione,
     valida_aspetta_prima_di_partire,
     annulla_ferma_la_validazione,
     se_la_pagina_se_ne_va_la_validazione_parte_lo_stesso,
