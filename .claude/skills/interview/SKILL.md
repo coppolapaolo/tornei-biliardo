@@ -25,7 +25,7 @@ Suggerisci questa skill quando nella conversazione:
 Obiettivo: arrivare alle specifiche del modello di output qui sotto senza
 domande aperte bloccanti. Copri il problema e il suo perché, attori e permessi,
 il percorso utente, casi limite ed errori, l'impatto su dati, notifiche,
-gamification e traduzioni — nell'ordine che la conversazione suggerisce, poche
+percorsi e traduzioni — nell'ordine che la conversazione suggerisce, poche
 domande per volta, riformulando per conferma. Le domande tipo più sotto dicono
 dove questo progetto nasconde i casi limite.
 
@@ -136,6 +136,6 @@ Prima di dichiarare le specifiche complete, verifica:
 - [ ] Comportamento errori specificato
 - [ ] Edge cases principali coperti
 - [ ] Impatto su notifiche valutato
-- [ ] Impatto su gamification valutato
+- [ ] Valutato se serve una tappa nei percorsi (ADR-107)
 - [ ] Necessità di i18n valutata
 - [ ] Nessuna domanda aperta bloccante

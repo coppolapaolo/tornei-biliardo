@@ -2,7 +2,7 @@
 """Dashboard section builder methods.
 
 Extracted from services.py for maintainability (Round 4 P3).
-Builds player, individual match, challenge, and gamification sections.
+Builds player, individual match, and challenge sections.
 """
 
 from __future__ import annotations
@@ -292,17 +292,3 @@ class DashboardSectionBuilder:
             "available_challenges": available_challenges,
             "player_challenge_progress": player_challenge_progress,
         }
-
-    @staticmethod
-    def build_gamification_stats(user_id: int) -> dict[str, Any]:
-        """Build gamification stats for dashboard widget."""
-        from ..gamification.level_service import LevelService
-        from ..gamification.streak_service import StreakService
-
-        try:
-            progress = LevelService.get_level_progress(user_id)
-            streaks = StreakService.get_all_streaks(user_id)
-
-            return {"progress": progress, "streaks": streaks}
-        except Exception:
-            return {}

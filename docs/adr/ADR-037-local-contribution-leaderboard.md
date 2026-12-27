@@ -1,6 +1,6 @@
 # ADR-037 — Leaderboard locale + contributo (riformulazione §11-bis)
 
-- **Status**: Accepted (v1; leghe e tarature come open items)
+- **Status**: Superseded da [ADR-108](ADR-108-via-punti-livelli-e-badge.md) (2026-12-27)
 - **Data**: 2026-06-06
 - **Decisore**: Paolo Coppola
 - **Correlati**: GAMIFICATION_V3 §11-bis (design), ADR-034 (geo/prossimità),
@@ -118,7 +118,7 @@ promozione ai player col maturity-gate quando validato.
   `gamification/leaderboards.html` → tab Zona + Contributo.
 
 ## Riferimenti
-- `docs/reference/GAMIFICATION_V3.md` §11-bis, §9
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md` §11-bis, §9
 - ADR-034, ADR-031, ADR-028
 - File: `models/gamification/community_leaderboard_service.py`,
   `routes/gamification/dashboard.py`, `templates/gamification/leaderboards.html`

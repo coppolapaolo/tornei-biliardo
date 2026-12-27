@@ -6,8 +6,7 @@
 **Ultima verifica contro `app.url_map`**: 2026-08-15 — path, nomi di endpoint e
 decoratori riallineati. La sezione ADMIN/COMPETITION è stata riscritta riga per
 riga ed è l'unica garantita **completa**; le altre restano lacunose (~60 route
-esistenti non ancora documentate, soprattutto campionato, venue, match admin e
-gamification API). Presidiato da
+esistenti non ancora documentate, soprattutto campionato, venue e match admin). Presidiato da
 `tests/new/unit/test_production_inventory_accuracy.py`: il test non pretende
 completezza, ma fallisce se una riga cita un endpoint o un path che non
 esistono — è così che `round_management` è finito in `ENDPOINT_ROLES` e da lì in
@@ -24,7 +23,7 @@ Questo file enumera **tutto** ciò che oggi è raggiungibile nell'app Flask:
 
 Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esplicitamente le route che vuoi visibili in produzione. Default: **non in allowlist = 404 in prod**.
 
-> **Note tecniche**: Flask 5.x con Flask-Login, SQLAlchemy, e sistema ABAC (Attribute-Based Access Control) per gamification V2.
+> **Note tecniche**: Flask 5.x con Flask-Login e SQLAlchemy.
 
 ---
 
@@ -229,7 +228,6 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
 |-----------|--------|----------|-----------|------|-------------|
 | `/admin/kpi/` | GET | `admin.kpi.index` | `@admin_required` | UI page | I KPI, calcolati dai fatti (ADR-100) |
-| `/admin/kpi/performance` | GET | `admin.kpi.performance` | `@admin_required` | UI page | Costo del calcolo delle classifiche (ADR-037) |
 
 **Endpoint root:** `/admin/kpi`
 
@@ -284,61 +282,6 @@ Le categorie oggi vivono nella competizione (`models/categoria/`) e si
 gestiscono dalla schermata della gara, sotto `admin.competition.*`. L'unica
 cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 `models/rating/eligibility.py`.
-
----
-
-### Gamification (GAMIFICATION)
-
-**Dashboard & User Routes:**
-
-| Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
-|-----------|--------|----------|-----------|------|-------------|
-| `/gamification/test` | GET | `gamification.test_gamification` | (only if DEBUG_MODE) | UI page | Test page mascotte gamification |
-| `/gamification/dashboard` | GET | `gamification.dashboard` | `@login_required` | UI page | Dashboard gamification: XP, livello, achievements, quests |
-| `/gamification/leaderboards` | GET | `gamification.leaderboards` | None (public) | UI page | Leaderboard pubblico XP, livelli, streaks |
-| `/gamification/achievements` | GET | `gamification.achievements` | None (public) | UI page | Showcase achievements sbloccati |
-| `/gamification/quests` | GET | `gamification.quests` | `@login_required` | UI page | Quests attive e completate |
-| `/gamification/streaks` | GET | `gamification.streaks` | `@login_required` | UI page | Tracking streaks |
-
-**Admin Routes:**
-
-| Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
-|-----------|--------|----------|-----------|------|-------------|
-| `/gamification/admin` | GET | `gamification.admin_dashboard` | `@admin_required` | UI page | Admin dashboard gamification |
-| `/gamification/admin/quests` | GET | `gamification.admin_quests` | `@admin_required` | UI page | Gestione quests |
-| `/gamification/admin/quests/create` | GET, POST | `gamification.admin_create_quest` | `@admin_required` | UI page + action | Crea quest |
-| `/gamification/admin/quests/<int:quest_id>/activate` | POST | `gamification.admin_activate_quest` | `@admin_required` | action | Attiva quest |
-| `/gamification/admin/quests/<int:quest_id>/expire` | POST | `gamification.admin_expire_quest` | `@admin_required` | action | Scade quest |
-| `/gamification/admin/quests/<int:quest_id>/delete` | POST | `gamification.admin_delete_quest` | `@admin_required` | action | Elimina quest |
-| `/gamification/admin/achievements` | GET | `gamification.admin_achievements` | `@admin_required` | UI page | Gestione achievements |
-| `/gamification/admin/achievements/create` | GET, POST | `gamification.admin_create_achievement` | `@admin_required` | UI page + action | Crea achievement |
-| `/gamification/admin/achievements/<int:achievement_id>/toggle_hidden` | POST | `gamification.admin_toggle_achievement_hidden` | `@admin_required` | action | Nascondi/mostra achievement |
-| `/gamification/admin/xp` | GET | `gamification.admin_xp_management` | `@admin_required` | UI page | Gestione XP |
-| `/gamification/admin/xp/grant` | POST | `gamification.admin_grant_xp` | `@admin_required` | action | Assegna XP manualmente |
-| `/gamification/admin/xp/reset/<int:user_id>` | POST | `gamification.admin_reset_user_level` | `@admin_required` | action | Reset XP player |
-| `/gamification/admin/streaks` | GET | `gamification.admin_streaks` | `@admin_required` | UI page | Gestione streaks |
-| `/gamification/admin/streaks/grant_freeze` | POST | `gamification.admin_grant_freeze` | `@admin_required` | action | Assegna freeze streak |
-| `/gamification/admin/api/user_search` | GET | `gamification.admin_api_user_search` | `@admin_required` | JSON API | Ricerca player per admin |
-
-**Config Routes:**
-
-| Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
-|-----------|--------|----------|-----------|------|-------------|
-| `/gamification/admin/config` | GET | `gamification.admin_config_dashboard` | `@admin_required` | UI page | Dashboard configurazione gamification |
-| `/gamification/admin/config/xp` | GET | `gamification.admin_xp_config` | `@admin_required` | UI page | Config XP rates |
-| `/gamification/admin/config/xp/update` | POST | `gamification.admin_update_xp_config` | `@admin_required` | action | Aggiorna XP config |
-| `/gamification/admin/config/levels` | GET | `gamification.admin_level_curve_config` | `@admin_required` | UI page | Config level progression |
-| `/gamification/admin/config/levels/update_curve` | POST | `gamification.admin_update_level_curve` | `@admin_required` | action | Aggiorna curva livelli |
-| `/gamification/admin/config/levels/unlock/add` | POST | `gamification.admin_add_level_unlock` | `@admin_required` | action | Aggiunge unlock feature |
-| `/gamification/admin/config/levels/unlock/<int:unlock_id>/edit` | POST | `gamification.admin_edit_level_unlock` | `@admin_required` | action | Modifica unlock |
-| `/gamification/admin/config/levels/unlock/<int:unlock_id>/delete` | POST | `gamification.admin_delete_level_unlock` | `@admin_required` | action | Elimina unlock |
-| `/gamification/admin/config/streaks` | GET | `gamification.admin_streak_config` | `@admin_required` | UI page | Config streaks |
-| `/gamification/admin/config/streaks/update` | POST | `gamification.admin_update_streak_config` | `@admin_required` | action | Aggiorna config streaks |
-| `/gamification/admin/config/streaks/milestone/add` | POST | `gamification.admin_add_streak_milestone` | `@admin_required` | action | Aggiunge milestone |
-| `/gamification/admin/config/streaks/milestone/<int:milestone_id>/edit` | POST | `gamification.admin_edit_streak_milestone` | `@admin_required` | action | Modifica milestone |
-| `/gamification/admin/config/streaks/milestone/<int:milestone_id>/delete` | POST | `gamification.admin_delete_streak_milestone` | `@admin_required` | action | Elimina milestone |
-
-**Endpoint root:** `/gamification`
 
 ---
 
@@ -570,13 +513,12 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 
 **Admin-Only Section (if `current_user.is_admin`):**
 
-5. **Admin Gamification** - `url_for('gamification.admin_dashboard')`
-6. **Utenti** - `url_for('admin.user.users_list')`
-7. **KPI** - `url_for('admin.kpi.index')`
+5. **Utenti** - `url_for('admin.user.users_list')`
+6. **KPI** - `url_for('admin.kpi.index')`
 
 **Debug Section (if `debug_info.debug_mode`):**
 
-8. **Reset DB** - `url_for('main.reset_database')` - Badge rosso WARNING
+7. **Reset DB** - `url_for('main.reset_database')` - Badge rosso WARNING
 
 ---
 
@@ -614,13 +556,6 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 **Logout:**
 
 11. **Logout** - `url_for('auth.logout')`
-
----
-
-### Gamification Badge (Navbar, sempre visibile se non admin)
-
-- **XP Badge** - Clicca per andare a `url_for('gamification.dashboard')`
-- Mostra Livello e XP corrente
 
 ---
 
@@ -665,7 +600,6 @@ PLAYER = "player"
 - Visualizza lista pubblica gare `/garas`
 - Visualizza dettaglio gara pubblico `/gara/<id>`
 - Visualizza leaderboard pubblico `/rating/leaderboard`
-- Visualizza achievements/quests pubblici `/gamification/achievements`
 
 **Azioni bloccate:**
 - Iscrizione gare
@@ -806,14 +740,6 @@ PLAYER = "player"
 - Accede reset database (DEBUG_MODE only)
 - Salva/carica snapshot stati database
 
-**Gamification:**
-- Accede admin gamification dashboard
-- Gestisce quests, achievements, XP
-- Configura level progression
-- Configura streak system
-- Assegna XP/freeze manualmente
-- Reset XP players
-
 **Rating:**
 - Visualizza statistiche rating system
 - Gestisce regole handicap
@@ -823,10 +749,6 @@ PLAYER = "player"
 
 **KPI:**
 - Accede dashboard KPI completo
-
-**Esclusioni Gamification:**
-- NON participa a gamification (non ha XP, livello)
-- NON accede dashboard gamification personale (reindirizzamento)
 
 ---
 
@@ -862,24 +784,6 @@ Plus custom decorators:
 ## Sezione 4: Feature Evidentemente Incomplete
 
 ### Indicatori di Work-in-Progress
-
-#### 1. **Gamification Test Page** (`/gamification/test`)
-
-**Location:** `/routes/gamification/dashboard.py:28-34`
-
-```python
-@gamification_bp.route("/test")
-def test_gamification():
-    """Test page for gamification mascot integration - debug only."""
-    from config import Config
-    if not Config.DEBUG_MODE:
-        abort(404)
-    return render_template("test_gamification.html")
-```
-
-**Indizio WIP:** Route esplicitamente denominata "test", solo in DEBUG_MODE, renderizza template "test_gamification.html" che potrebbe non essere completo.
-
----
 
 #### 2. **SSE vs. Polling Architecture Transition**
 
@@ -1047,7 +951,6 @@ But routes sono sparce:
 
 | Feature | Indizio | Gravità |
 |---------|---------|---------|
-| Gamification Test Page | Route test-only con DEBUG_MODE check | Bassa (test internal) |
 | SSE→Polling Migration | Mantenere SSE per compat, raccomanda polling | Media (arch transition) |
 | X-Replacement Challenges | Due pattern coesistenti (old + new model) | Media (refactor incomplete) |
 | Unified Gara View | Route legacy reindirizza a unificata | Bassa (shim, backwards compat) |

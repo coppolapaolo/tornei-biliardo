@@ -45,10 +45,9 @@ def format_date_local(value, tz=None) -> Markup:
 def parse_json(value):
     """Deserializza un payload JSON arrivato in un flash message.
 
-    I flash "di trasporto" (gamification, dialog modali) viaggiano come
-    stringa JSON perché la sessione va serializzata. Il bridge JavaScript li
-    passa a `JSON.parse`; questo filtro fa lo stesso lato Jinja, per i
-    payload che diventano HTML invece che animazioni.
+    I flash "di trasporto" (dialog modali, statistiche) viaggiano come
+    stringa JSON perché la sessione va serializzata. Questo filtro li legge
+    lato Jinja.
 
     Un payload illeggibile non deve rompere la pagina: restituisce None e il
     componente chiamante lo salta.

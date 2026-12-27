@@ -82,7 +82,7 @@ def test_admin_bypass_in_production(app, production_mode):
     with app.app_context():
         admin = FakeUser(is_authenticated=True, is_admin=True)
         assert is_endpoint_visible("admin.kpi.index", admin) is True
-        assert is_endpoint_visible("gamification.admin_dashboard", admin) is True
+        assert is_endpoint_visible("admin.kpi.index", admin) is True
         assert is_endpoint_visible("nonexistent.endpoint", admin) is True
 
 
@@ -156,46 +156,18 @@ def test_director_also_sees_player_endpoints(app, production_mode):
 def test_unlisted_endpoint_admin_only(app, production_mode):
     """Endpoints absent from ENDPOINT_ROLES are admin-only by default."""
     with app.app_context():
-        # gamification.admin_dashboard is NOT in the MVP matrix
-        assert "gamification.admin_dashboard" not in ENDPOINT_ROLES
+        # admin.kpi.index is NOT in the MVP matrix
+        assert "admin.kpi.index" not in ENDPOINT_ROLES
 
         anon = FakeUser()
         player = FakeUser(is_authenticated=True, is_player=True)
         director = FakeUser(is_authenticated=True, is_director=True)
         admin = FakeUser(is_authenticated=True, is_admin=True)
 
-        assert is_endpoint_visible("gamification.admin_dashboard", anon) is False
-        assert is_endpoint_visible("gamification.admin_dashboard", player) is False
-        assert is_endpoint_visible("gamification.admin_dashboard", director) is False
-        assert is_endpoint_visible("gamification.admin_dashboard", admin) is True
-
-
-def test_gamification_hidden_from_player_and_anonymous(app, production_mode):
-    """Gamification UI/API are director-only (admin bypasses). Player and
-    anonymous viewers must NOT see them in production until the feature
-    stabilises — toasts/widgets are filtered by feature_visible() and the
-    nudge/unlock dispatcher in models/gamification/frontend_bridge.py."""
-    with app.app_context():
-        anon = FakeUser()
-        player = FakeUser(is_authenticated=True, is_player=True)
-        director = FakeUser(is_authenticated=True, is_director=True)
-        admin = FakeUser(is_authenticated=True, is_admin=True)
-
-        for endpoint in (
-            "gamification.dashboard",
-            "gamification.achievements",
-            "gamification.quests",
-            "gamification.streaks",
-            "gamification.leaderboards",
-            "gamification.api_level_progress",
-            "gamification.api_user_stats",
-            "gamification.api_achievements",
-            "gamification.api_streaks",
-        ):
-            assert is_endpoint_visible(endpoint, anon) is False, endpoint
-            assert is_endpoint_visible(endpoint, player) is False, endpoint
-            assert is_endpoint_visible(endpoint, director) is True, endpoint
-            assert is_endpoint_visible(endpoint, admin) is True, endpoint
+        assert is_endpoint_visible("admin.kpi.index", anon) is False
+        assert is_endpoint_visible("admin.kpi.index", player) is False
+        assert is_endpoint_visible("admin.kpi.index", director) is False
+        assert is_endpoint_visible("admin.kpi.index", admin) is True
 
 
 def test_privacy_endpoints_visible_to_player_and_director(app, production_mode):
@@ -351,7 +323,7 @@ def test_grantable_role_is_not_probed_when_endpoint_ignores_it(app, production_m
         # Endpoint negato che non ammette concedibili: idem.
         assert is_endpoint_visible("admin.campionato.wizard_start", user) is False
         # Endpoint assente dalla matrice (admin-only): idem.
-        assert is_endpoint_visible("gamification.admin_dashboard", user) is False
+        assert is_endpoint_visible("admin.kpi.index", user) is False
 
 
 def test_grantable_role_is_probed_when_endpoint_admits_it(

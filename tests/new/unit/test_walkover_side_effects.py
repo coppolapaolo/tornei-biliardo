@@ -7,7 +7,7 @@ walkover, admin reset of walkover trio, Amalfi `_get_trio_counts` filter.
 
 All scenarios go through `create_matches_from_pairings` and assert the
 cross-cutting side effects (PlayerEncounter rows, MatchCompletedEvent emission,
-XP awards filtered by forfeit set, classification rack credits, trio matchup
+classification rack credits, trio matchup
 initialized).
 """
 
@@ -119,7 +119,7 @@ class TestWalkoverByeRouting:
 
 
 class TestWalkoverTwoPlayerForfeit:
-    """2-player forfeit (1/2 and 2/2): encounter + event + XP filter."""
+    """2-player forfeit (1/2 and 2/2): encounter + event."""
 
     def test_one_forfeit_records_encounter_and_emits_event(
         self, db_session, isolated_players, event_spy
@@ -406,8 +406,7 @@ class TestIsWalkoverProperty:
         Deferred-work.md A3 (2026-04-19): in future async dispatch the Match
         instance handed to the handler may be detached. The original
         implementation used `self.racks` lazy relationship, which would raise
-        `DetachedInstanceError` and, via the top-level except in
-        `handle_match_completed_for_xp`, silently route XP to forfeiters.
+        `DetachedInstanceError` inside the handler.
         The query-based implementation queries `Rack` by `match_id` using
         `db.session`, which stays session-scoped even when `self` is detached.
 

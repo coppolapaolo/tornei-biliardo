@@ -61,8 +61,7 @@ e poi ripulire quelle rimaste aperte da chi chiude il browser a metà.
 `record_attempt` **valida prima di creare**: `start_challenge_attempt` e
 `complete_challenge_attempt` sono due transazioni distinte, quindi un esito
 mancante scoperto solo dalla seconda lascerebbe una riga `completed=False` che
-nessuno chiude più — invisibile, ma capace di falsare il conteggio degli
-esercizi completati che apre i gate di gamification.
+nessuno chiude più.
 
 **Un tocco, non due** (dal 2026-08-18). Su un esercizio superato/non superato il
 tasto dell'esito **è** la registrazione: scegliere e poi confermare erano due
@@ -296,8 +295,8 @@ allena: due prove dello stesso esercizio devono potersi confrontare.
   regola del referto TPA, ADR-044). Il ciclo di vita della prova sta in
   `ShotRunService` (`shot_service.py`): il primo colpo la apre, l'annulla toglie
   l'ultimo, e dopo l'ultimo la si **chiude con un gesto** — da
-  `complete_challenge_attempt`, quindi XP, achievement ed eventi sono quelli di
-  ogni altra prova. Una prova aperta ha `score` a `NULL` e non conta da nessuna
+  `complete_challenge_attempt`, la stessa strada
+  di ogni altra prova. Una prova aperta ha `score` a `NULL` e non conta da nessuna
   parte.
 * **`max_score` è derivato**: N colpi per il valore più alto del bersaglio. Lo
   scrive `ChallengeAuthoringService`; nel modulo la casella del massimo sparisce
@@ -378,42 +377,11 @@ concessione: si registra con un tocco solo, col telefono appoggiato alla sponda,
 e il tasto sbagliato si preme. Senza via d'uscita l'unico rimedio sarebbe
 compensare a mano, sbagliando due volte invece di una.
 
-Cancellare **disfa quello che la prova aveva prodotto**, e lo fa
-**ricalcolando, non sottraendo**. La differenza è tutto il punto: se altri
-esercizi reggono comunque la serie o il traguardo, non cambia niente — chi si
-allena tutti i giorni non deve perdere la serie per un tocco sbagliato.
-
-| cosa | come torna indietro |
-|---|---|
-| **XP della prova** | movimento compensativo (negativo), non cancellazione di quello originale: il registro racconta cos'è successo |
-| **serie `WEEKLY_DRILL` e `WEEKLY_ACTIVITY`** | se la settimana della prova tolta resta viva per altra attività — `WEEKLY_ACTIVITY` si nutre anche di partite, sfide individuali e iscrizioni — **non si toccano**. Solo se resta vuota si ricostruiscono dalle date, e senza scendere sotto il valore di prima che quella settimana contasse: la ricostruzione non conosce i congelamenti spesi (dal 2026-11-10) |
-| **traguardi legati agli esercizi** | rivalutati sulla fonte di verità; cadono solo se il conto non li regge più, e restituiscono il loro XP |
-| **congelamenti e `milestone_*_reached`** | **non** si toccano: un congelamento speso non si rimette nel cassetto, e azzerare il flag aprirebbe un modo di guadagnarne uno nuovo |
-
-Il ricalcolo è `GamificationRecalcService.recompute_after_drill_removed`, e
-**non** è `_rebuild_streaks`: quello azzera i congelamenti perché ricostruisce
-un account dopo una fusione, qui si sta correggendo un tocco sbagliato.
+Cancellarla non lascia niente da sistemare: settimane attive, percorsi e KPI si
+calcolano dalle prove che ci sono (ADR-108).
 
 ### ChallengeFavorite
 **Fields:** `user_id`, `challenge_id` - Quick access to preferred challenges
-
----
-
-## Eventi di dominio
-
-`ChallengeAttemptCompletedEvent` (`models/challenge/events.py`) annuncia il drill
-completato. Per **assegnare** (XP, traguardi, serie) il dominio non chiama la
-gamification: pubblica il fatto, e chi vuole ascolta — stessa regola dell'esame.
-Per **disfare** invece la chiama direttamente: il ricalcolo dopo una prova
-cancellata (sopra) non è un fatto da annunciare, è una correzione.
-
-Lo pubblicano `ChallengeService.complete_challenge_attempt` (catalogo),
-`ProvaDellaXService.dichiara` (drill al posto del bye) e
-`GaraChallengeService.record_challenge_attempt` (drill di turno). L'evento porta
-`origin` e `attempt_number` perché in gara la stessa prova si ripete fino a
-`max_attempts`: chi ascolta deve distinguere un allenamento nuovo da un secondo
-tiro. Le conseguenze (XP, streak `WEEKLY_DRILL`) stanno in
-`models/gamification/CLAUDE.md`.
 
 ---
 

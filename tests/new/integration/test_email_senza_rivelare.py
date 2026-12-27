@@ -175,7 +175,7 @@ def _risposta_visibile(client, risposta) -> tuple:
         messaggi = [
             (categoria, testo)
             for categoria, testo in sess.get("_flashes", [])
-            if categoria != "gamification_event"
+            if categoria != "saluto"
         ]
     return risposta.status_code, risposta.location, messaggi
 

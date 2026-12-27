@@ -6,7 +6,6 @@ Requirements: SPECIFICHE.md - Challenge management and statistics
 
 from __future__ import annotations
 
-import logging
 from typing import List, Optional, Dict, Any
 from flask_babel import gettext as _
 from sqlalchemy import desc
@@ -14,12 +13,9 @@ from sqlalchemy import desc
 from ..base import db
 from ..exceptions import ConflictError, NotFoundError, ValidationError
 from ..transaction.manager import transactional
-from .events import DrillOrigin
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
 from .recording import RecordingMode
 from .usi import e_usato, prove_vincolate, ritira
-
-logger = logging.getLogger(__name__)
 
 
 class ChallengeService:
@@ -323,8 +319,7 @@ class ChallengeService:
         """Chiude una prova aperta col suo risultato.
 
         Una prova si chiude **una volta sola**: richiuderla ne riscriverebbe il
-        punteggio e ripubblicherebbe l'evento, cioè XP e serie pagati di nuovo
-        per la stessa prova. Chi deve correggere una prova sbagliata la toglie
+        punteggio. Chi deve correggere una prova sbagliata la toglie
         (`delete_attempt`) e la rifà.
 
         Il massimo dell'esercizio vale anche qui, e non solo in
@@ -353,27 +348,6 @@ class ChallengeService:
         attempt.complete_attempt(score=score, passed=passed)
         if notes:
             attempt.notes = notes
-
-        # Gamification: completare un drill può sbloccare achievement
-        # (challenge_master, drill_addict, perfectionist). Cross-dominio con
-        # errori isolati — un fallimento gamification non blocca il drill.
-        try:
-            from models.gamification.achievement_service import AchievementService
-
-            AchievementService.reconcile_achievements(attempt.user_id)
-        except Exception:
-            logger.exception(
-                "Achievement non riconciliati dopo la prova %s dell'utente %s",
-                attempt.id,
-                attempt.user_id,
-            )
-
-        # Una prova nata in una scheda lo dice (ADR-072): le serie la contano,
-        # l'XP no — lo paga la seduta.
-        ChallengeService.annuncia_prova_conclusa(
-            attempt,
-            DrillOrigin.SHEET if attempt.training_entry_id else DrillOrigin.CATALOG,
-        )
 
         return attempt
 
@@ -458,23 +432,6 @@ class ChallengeService:
         compensare. Vale sia per l'«annulla» della schermata di allenamento sia
         per lo storico del profilo, che sono lo stesso bisogno a due distanze.
 
-        **Perche' l'XP torna indietro.** Il completamento aveva pagato XP
-        (``handle_challenge_attempt_completed_for_xp``). Cancellare la riga
-        senza restituirlo lascerebbe un modo banale di guadagnare livelli:
-        registra, annulla, ripeti. La restituzione e' una **transazione
-        compensativa** — un movimento negativo, non la cancellazione del
-        movimento originale — cosi' il registro racconta quello che e'
-        successo davvero invece di far finta che non sia successo niente.
-
-        Due conseguenze restano volutamente in piedi:
-
-        - la **serie settimanale**: dice «questa settimana ti sei allenato», e
-          una prova annullata per un tasto sbagliato non cambia il fatto che
-          quella sera eri al tavolo;
-        - i **traguardi gia' sbloccati**: si riconciliano da soli al prossimo
-          giro, e togliere un traguardo a chi l'ha visto comparire e' una
-          punizione sproporzionata per un errore di battitura.
-
         Returns:
             L'id dell'esercizio a cui la prova apparteneva.
 
@@ -505,144 +462,8 @@ class ChallengeService:
             )
 
         challenge_id = attempt.challenge_id
-        user_id = attempt.user_id
-        # Il giorno della prova serve al ricalcolo: se quella settimana resta
-        # viva per altra attività, la serie non si tocca.
-        tolta_il = attempt.attempted_at.date() if attempt.attempted_at else None
-        ChallengeService._refund_xp_for_attempt(attempt)
         db.session.delete(attempt)
-        db.session.flush()  # la riga deve essere sparita PRIMA del ricalcolo
-        ChallengeService._recompute_after_removal(user_id, tolta_il)
         return challenge_id
-
-    @staticmethod
-    def _recompute_after_removal(user_id: int, removed_on=None) -> None:
-        """Rimette in riga serie settimanali e traguardi dopo la prova tolta.
-
-        **Ricalcola, non sottrae**: se altri esercizi reggono comunque la serie
-        o il traguardo, non cambia niente. Chi si allena tutti i giorni non deve
-        perdere la serie per un tocco sbagliato.
-
-        Best-effort come il resto del ponte con la gamification, e per la stessa
-        ragione: il dato sbagliato tolto vale piu' di un contatore perfetto. Se
-        qui esplode qualcosa, la prova resta cancellata e l'errore resta nel log.
-        """
-        try:
-            from models.gamification.recalc_service import GamificationRecalcService
-
-            GamificationRecalcService.recompute_after_drill_removed(
-                user_id, removed_on=removed_on
-            )
-        except Exception:
-            logger.warning(
-                "Ricalcolo di serie e traguardi non riuscito per l'utente %s",
-                user_id,
-                exc_info=True,
-            )
-
-    @staticmethod
-    def _refund_xp_for_attempt(attempt: ChallengeAttempt) -> None:
-        """Restituisce l'XP pagato per questa prova, se era stato pagato.
-
-        Best-effort come il resto del ponte con la gamification: se la
-        restituzione fallisce, la cancellazione va avanti lo stesso — il dato
-        sbagliato tolto vale piu' di un saldo XP perfetto, e resta nel log.
-
-        Non tutte le prove hanno pagato: in gara pagano solo le prime del
-        turno (i tentativi successivi sono lo stesso drill, riprovato). Per
-        questo si cerca il movimento invece di dedurne l'importo: se non c'e',
-        non c'e' niente da rendere.
-        """
-        try:
-            import json
-
-            from models.gamification.level_service import LevelService
-            from models.gamification.models import XPTransaction, XPTransactionType
-
-            movimenti = (
-                XPTransaction.query.filter(
-                    XPTransaction.user_id == attempt.user_id,
-                    XPTransaction.transaction_type
-                    == XPTransactionType.CHALLENGE_COMPLETION,
-                    XPTransaction.related_entities.isnot(None),
-                )
-                .order_by(XPTransaction.id.desc())
-                .limit(200)
-                .all()
-            )
-            for movimento in movimenti:
-                try:
-                    legami = json.loads(movimento.related_entities or "{}")
-                except ValueError:
-                    continue
-                if legami.get("challenge_attempt_id") != attempt.id:
-                    continue
-                # Gli id dei tentativi di gara si sovrappongono a questi: un
-                # movimento di un esercizio fra i turni — o la sua
-                # restituzione — non e' di questa prova. Fino al 2026-09-13 lo
-                # si prendeva, e una restituzione di gara faceva credere «gia'
-                # restituito» anche all'allenamento. I movimenti scritti prima
-                # della provenienza esplicita si distinguono dall'esercizio.
-                if "gara_challenge_id" in legami:
-                    continue
-                if legami.get("challenge_id") not in (None, attempt.challenge_id):
-                    continue
-                if movimento.xp_amount <= 0:
-                    return  # gia' restituito: non si rende due volte
-                LevelService.award_xp(
-                    user_id=attempt.user_id,
-                    xp_amount=-movimento.xp_amount,
-                    transaction_type=XPTransactionType.CHALLENGE_COMPLETION,
-                    reason="Prova annullata",
-                    related_entities={
-                        "challenge_id": attempt.challenge_id,
-                        "challenge_attempt_id": attempt.id,
-                        "refund_of": movimento.id,
-                    },
-                )
-                return
-        except Exception:
-            logger.warning(
-                "Restituzione XP non riuscita per la prova %s",
-                attempt.id,
-                exc_info=True,
-            )
-
-    @staticmethod
-    def annuncia_prova_conclusa(
-        attempt: ChallengeAttempt,
-        origin: "DrillOrigin",
-        attempt_number: int = 1,
-        gara_id: Optional[int] = None,
-    ) -> None:
-        """Annuncia che un drill è stato completato (XP, streak).
-
-        Best-effort come le notifiche: un ascoltatore che esplode non deve far
-        perdere il punteggio appena registrato, che è il dato importante.
-        """
-        from models.events.base import EventBus
-
-        from .events import ChallengeAttemptCompletedEvent
-
-        try:
-            challenge = attempt.challenge or db.session.get(
-                Challenge, attempt.challenge_id
-            )
-            EventBus.publish(
-                ChallengeAttemptCompletedEvent(
-                    attempt_id=attempt.id,
-                    challenge_id=attempt.challenge_id,
-                    challenge_name=(challenge.get_display_name() if challenge else ""),
-                    user_id=attempt.user_id,
-                    origin=origin.value,
-                    score=attempt.score,
-                    passed=attempt.passed,
-                    gara_id=gara_id,
-                    attempt_number=attempt_number,
-                )
-            )
-        except Exception:  # pragma: no cover - la gamification non blocca mai
-            logger.warning("Evento di drill completato non pubblicato", exc_info=True)
 
     @staticmethod
     @transactional(domain="challenge")
@@ -735,8 +556,7 @@ class ChallengeService:
         transazioni distinte, quindi un esito mancante scoperto solo dalla
         seconda lascerebbe a DB una riga ``completed=False`` che nessuno chiude
         più. Righe così non danno errore da nessuna parte: falsano in silenzio
-        il conteggio dei drill completati, che è quello che apre i gate di
-        gamification.
+        il conteggio dei drill completati.
 
         Args:
             user_id: chi ha giocato

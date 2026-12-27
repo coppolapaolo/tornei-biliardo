@@ -36,7 +36,7 @@ blocks:
         text: >-
           Accendilo per fare pratica: la gara la vedi solo tu, la riempi di
           giocatori fittizi dall'elenco degli iscritti e la elimini quando hai
-          finito. Non tocca ELO, XP né statistiche, non ha link pubblico né
+          finito. Non tocca ELO né statistiche, non ha link pubblico né
           vetrina, e sparisce da sola dopo 14 giorni. Puoi tenerne aperte
           tre alla volta.
       - name: "Disciplina"

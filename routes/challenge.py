@@ -994,9 +994,6 @@ def training_undo(challenge_id):
     Annulla **l'ultima**, non una a scelta: qui si sta giocando, e l'errore che
     si corregge col telefono in mano e' quello appena fatto. Cancellare una
     prova qualsiasi e' un gesto da scrivania, e vive nello storico del profilo.
-
-    La restituzione dell'XP la fa il servizio: senza, registra-e-annulla
-    sarebbe un modo banale di salire di livello.
     """
     # Solo fra le prove del catalogo: quelle nate in una scheda e quella della
     # X stanno sullo stesso esercizio, ma non si tolgono da qui.

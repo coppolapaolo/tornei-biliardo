@@ -25,6 +25,7 @@ from models.user.models import User
 from models.user.services import UserService
 from models.user.permission_service import UserPermissionService
 from models.player.runout_stats import runout_summary
+from models.percorsi.comunita import per_la_community
 from models.player.visibility_service import PlayerVisibilityService
 from models.certificazione import Vista
 from utils import player_only
@@ -255,6 +256,7 @@ def profile():
         is_admin=current_user.is_admin,
         is_own_profile=True,
         conto_organizzatore=_conto_organizzatore(current_user.id),
+        community=per_la_community(current_user.id),
     )
 
 
@@ -415,6 +417,7 @@ def view_profile(user_id):
         is_admin=is_admin,
         is_own_profile=is_own_profile,
         conto_organizzatore=_conto_organizzatore(user.id),
+        community=per_la_community(user.id),
     )
 
 

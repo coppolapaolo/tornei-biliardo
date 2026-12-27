@@ -255,13 +255,6 @@ filtro Jinja: `campionato_type|lower == 'amalfi'` viene segnalato come il resto.
 {{ match.created_at|datetime_local }}
 ```
 
-### Pagination Include
-
-```jinja2
-{% set pagination = some_pagination_object %}
-{% include "components/_pagination.html" %}
-```
-
 ---
 
 ## JavaScript in Templates

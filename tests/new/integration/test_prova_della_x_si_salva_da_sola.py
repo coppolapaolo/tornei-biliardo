@@ -1,26 +1,19 @@
-"""La prova della X si salva anche se l'XP non parte (2026-11-10).
+"""La prova della X si salva da sola (2026-11-10).
 
-Il difetto, trovato da una revisione il 2026-11-10:
-`ProvaDellaXService.dichiara` e
-`ProvaDellaXService.inizia` non avevano `@transactional`. Il punteggio
-dichiarato dal giocatore finiva su disco solo perché, subito dopo, l'handler
-dell'XP chiamava `LevelService.award_xp`: fuori da ogni transazione quello è
-«il più esterno» (ADR-061) e salvava l'intera sessione, prova compresa.
+`ProvaDellaXService.dichiara` e `ProvaDellaXService.inizia` non avevano
+`@transactional`: il punteggio dichiarato dal giocatore finiva su disco solo
+perché più tardi qualcun altro, nella stessa richiesta, salvava la sessione.
+Senza quel qualcun altro la route risponde «registrato» e alla fine della
+richiesta la sessione viene buttata via con la prova dentro.
 
-Il salvataggio di un dato di gara dipendeva quindi dalla buona riuscita di un
-premio. Se `award_xp` solleva — o un giorno non viene più chiamato — la route
-risponde «registrato» e alla fine della richiesta la sessione viene buttata
-via con la prova dentro.
-
-Qui si fa fallire l'XP e si butta via la sessione come fa la fine della
-richiesta: la prova deve essere rimasta.
+Qui si butta via la sessione come fa la fine della richiesta: la prova deve
+essere rimasta.
 """
 
 from __future__ import annotations
 
 import uuid
 from datetime import date, timedelta
-from unittest.mock import patch
 
 import pytest
 
@@ -116,7 +109,7 @@ def _login(client, utente):
         sess["_fresh"] = True
 
 
-def test_il_punteggio_resta_anche_se_l_xp_fallisce(client, db_session, gara_con_x):
+def test_il_punteggio_resta_a_fine_richiesta(client, db_session, gara_con_x):
     gara_id, giocatore_id = gara_con_x["gara_id"], gara_con_x["giocatore_id"]
     prova_id = ProvaDellaXService.inizia(
         user_id=giocatore_id, gara_id=gara_id, round_number=1
@@ -124,13 +117,9 @@ def test_il_punteggio_resta_anche_se_l_xp_fallisce(client, db_session, gara_con_
     db_session.commit()
     _login(client, db.session.get(User, giocatore_id))
 
-    with patch(
-        "models.gamification.level_service.LevelService.award_xp",
-        side_effect=RuntimeError("XP non disponibile"),
-    ):
-        risposta = client.post(
-            f"/challenges/x-replacement/{prova_id}/complete", json={"score": 4}
-        )
+    risposta = client.post(
+        f"/challenges/x-replacement/{prova_id}/complete", json={"score": 4}
+    )
     assert risposta.status_code == 200
     assert risposta.get_json()["success"] is True
 

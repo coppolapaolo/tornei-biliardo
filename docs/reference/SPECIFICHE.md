@@ -241,7 +241,7 @@ A gara **conclusa**, ogni giocatore registrato che ci ha giocato almeno una part
 - Il **voto di chi organizza** è la media dei voti delle gare di cui è titolare (gare singole che ha creato, gare dei campionati che dirige) e si mostra solo da **5 giudizi** in su: prima si legge quanti ne mancano. Si calcola, non si salva.
 - Quando almeno **2** giocatori, e **più della metà di quelli registrati** (nota del 2026-12-27, «La gara di chi non è ancora garante»), dicono che la gara non si è giocata, la gara è **contesa**. Nessun effetto su classifiche e podio. _Nota del 2026-12-20 (ADR-093): fino a quella data la contesa mandava una notifica all'amministratore, che poi decideva. Tolta: la contestazione agisce da sola. Sulla gara di chi non è ancora garante dirlo lo può ogni iscritto e ha gli effetti di «La gara di chi non è ancora garante»; sulle altre gare resta un fatto senza effetti._
 - Nel profilo di chi organizza compaiono le gare dirette fino alla fine, le gare **non disputate** — mai avviate (né annullate) con la data passata da più di **24 ore** *(scelta da confermare)* — e il voto. Anche le non disputate si calcolano.
-- Un giudizio non dà XP, non entra nella gamification e non tocca l'ELO.
+- Un giudizio non tocca l'ELO.
 - Si giudicano solo le gare **concluse dopo l'arrivo del giudizio** su quel database: conta il momento in cui la gara è stata conclusa, non la sua data in calendario. Una gara conclusa prima — o di cui il momento della conclusione non è registrato, come tutte quelle chiuse prima di questa funzione — non reindirizza al giudizio, non mostra il richiamo, non manda la notifica, e non accetta né voti né segnalazioni. _Nota del 2026-12-20: decisione del committente. Il confine non è una data scritta nel codice ma il momento in cui la migration porta la funzione su quel database (ADR-091)._
 
 ### Turno
@@ -299,7 +299,7 @@ Una volta che tutti i match del turno sono terminati, è possibile modificare la
 
 _Regola nuova del 2026-12-27, decisa dall'utente: «deve sempre essere possibile correggere perché altrimenti si rischia di avere dati sbagliati. L'importante è che le correzioni siano tutte tracciate e visibili» (ADR-101). Fino a questa data la specifica non diceva niente, e l'app fermava le correzioni all'avvio del turno successivo. Le regole a gara conclusa sono dello stesso giorno (ADR-104)._
 
-Un tentativo di esercizio fra i turni registrato per sbaglio si può **togliere** (2026-09-13), a gara in corso e finché il turno successivo non è partito; con la strategia _casuale_ per tutta la gara. Il tentativo esce dalla classifica degli esercizi e i tentativi rimasti si rinumerano. L'XP dell'esercizio segue i tentativi rimasti, in qualunque ordine si tolgano: finché ne resta uno l'esercizio è fatto e l'XP resta, anche se si è tolto proprio il tentativo che l'aveva pagato; tolto l'ultimo, l'XP torna indietro.
+Un tentativo di esercizio fra i turni registrato per sbaglio si può **togliere** (2026-09-13), a gara in corso e finché il turno successivo non è partito; con la strategia _casuale_ per tutta la gara. Il tentativo esce dalla classifica degli esercizi e i tentativi rimasti si rinumerano.
 
 #### Strategia di abbinamento
 
@@ -568,15 +568,19 @@ Nella sfida di un terzo il livello è **per giocatore** finché nessuno la rifiu
 
 _Regola nuova del 2026-10-17, decisa dall'utente (ADR-083). Prima i numeri mescolavano i livelli senza dirlo, e TPA e runout contavano anche partite annullate o mai firmate. Casi d'uso in `docs/usecases/sfide-e-certificazione.md`._
 
-### Quali partite contano per badge e missioni
+### Quali partite contano nei numeri di un giocatore
 
-_Regola del 2026-12-24, ADR-096._ Badge e missioni contano le **stesse partite dello storico** nella vista predefinita: le partite di gara giocate e le sfide **confermate**, a due o a tre. La **X non conta mai**, e non è un avversario.
+_Regola del 2026-12-24, ADR-096._ I numeri di un giocatore contano le **stesse partite dello storico** nella vista predefinita: le partite di gara giocate e le sfide **confermate**, a due o a tre. La **X non conta mai**, e non è un avversario.
 
-- Una partita **pari** è giocata: conta nel numero di partite, non è né vinta né persa e **interrompe la serie di vittorie**. Per serie settimanali e missioni non registra attività.
-- La serie di vittorie segue l'ordine in cui le partite sono **finite**, gara e sfide insieme.
-- Un badge già preso **resta** anche se con questa regola il conto scende sotto la soglia.
+- Una partita **pari** è giocata: conta nel numero di partite e non è né vinta né persa.
+- Nelle statistiche delle sfide il pari **interrompe la serie di vittorie**, che segue l'ordine in cui le sfide sono **finite**.
 
-> **Nota (2026-12-24).** Fino a questa data ogni conto aveva la sua regola: gli sblocchi contavano la X e non le partite confermate dai due giocatori, le missioni ricalcolate non vedevano le sfide, la serie di vittorie solo le gare.
+### Settimane attive e «Per la community»
+
+_Regola del 2026-12-27, decisa dall'utente (ADR-108)._ **XP, livelli, badge, missioni, serie di giorni e le loro classifiche non ci sono più**, con tutte le regole che li riguardavano. Classifiche delle gare ed ELO non cambiano. Al loro posto due letture dei fatti:
+
+- **Settimane attive**: quante delle ultime **12** settimane, compresa quella in corso, una persona ha giocato una partita di gara o una sfida, o si è allenata con un esercizio, una scheda o un esame. Contano anche le sfide non ancora confermate. Chi salta una settimana scende di uno e non perde altro.
+- **Per la community**, nel profilo: quanti giocatori hanno fatto la **prima gara** in una diretta da quella persona, quante **altre** persone hanno provato i suoi esercizi, quante sale che ha aggiunto sono state usate per giocare. Nessuna soglia e nessuna graduatoria; chi non ha niente da mostrare non vede la sezione.
 
 ## Rack
 
@@ -850,7 +854,7 @@ Un direttore può creare una gara singola o un campionato **di prova** (ADR-058,
 - A una prova si iscrivono **solo giocatori fittizi**, creati dalla prova stessa con nomi generici e rating iniziali fissi e diversi fra loro. Nessun utente reale, nemmeno il direttore.
 - In una prova avviata il direttore **simula i risultati**: una partita, il turno o tutta la gara. Ogni rack passa dal segnapunti vero, con l'id del fittizio che lo segna, e il punteggio rispetta la distanza effettiva del turno (ADR-027). Le partite si chiudono **in entrambi i modi**, deciso dalla parità dell'id: le **pari** con la doppia conferma dei giocatori, le **dispari** restano a distanza raggiunta in attesa che il direttore le validi. «Simula tutta la gara» chiude tutto, validando le dispari come farebbe lui. Il segnapunti vero resta usabile.
 - In un **campionato di prova** le gare ereditano il flag e i giocatori fittizi sono **del campionato**: la seconda gara riusa quelli della prima e ne crea di nuovi solo se non bastano, così la classifica generale si forma. Le date delle gare vengono proposte **nei prossimi giorni e in ordine** (domani la prima, il giorno dopo l'ultima le altre, ADR-016). Al playoff il direttore accetta o rifiuta l'invito **per ciascun fittizio**, con gli stessi servizi del giocatore, e può accettare tutti i rimanenti insieme; un rifiuto fa scattare il primo degli esclusi.
-- Le partite di una prova **non muovono alcun rating** e nessun evento di una prova assegna XP, badge o missioni a nessuno. Le statistiche del direttore (gare organizzate) ignorano le prove.
+- Le partite di una prova **non muovono alcun rating**, e non contano nelle settimane attive, nei percorsi e in «Per la community». Le statistiche del direttore (gare organizzate) ignorano le prove.
 - Le notifiche originate da una prova arrivano al direttore solo in app, con il prefisso «Prova ·».
 - Una prova si può eliminare in qualunque stato; l'eliminazione è **fisica** e include partite, iscrizioni, qualificazioni e giocatori fittizi.
 - Una prova non eliminata sparisce da sola **14 giorni** dopo la creazione; il direttore riceve un avviso in app **3 giorni** prima.

@@ -56,7 +56,6 @@ DOMAIN_GROUPS = {
         "gara_classification",
         "round_classification",
         "player_encounter",
-        "leaderboard_entry",
     ],
     "Playoff & Tiebreaker": [
         "playoff_configuration",
@@ -94,18 +93,6 @@ DOMAIN_GROUPS = {
         "handicap_rule",
         "category_handicap_rule",
         "rating_handicap_rule",
-    ],
-    "Gamification": [
-        "user_level",
-        "xp_transaction",
-        "achievement",
-        "user_achievement",
-        "streak_tracker",
-        "streak_milestone",
-        "quest",
-        "quest_participation",
-        "gamification_config",
-        "level_unlock",
     ],
     "Notification": [
         "notification",

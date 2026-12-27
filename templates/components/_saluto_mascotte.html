@@ -1,0 +1,22 @@
+{# Chalky saluta chi entra: una volta, al login, e se ne va da sola.
+   Il messaggio viaggia come flash di categoria `saluto` (routes/auth.py) e
+   base.html lo tiene fuori dai flash normali. #}
+{% for saluto in all_messages | selectattr('0', 'equalto', 'saluto') | map(attribute='1') %}
+<div class="c7-chalky" id="saluto-mascotte" role="status">
+    <img src="{{ url_for('static', filename='img/chalk9.png') }}" alt="">
+    <div class="c7-chalky__body">
+        <div class="c7-kicker">{{ saluto }}</div>
+        <div class="c7-chalky__title">{{ _('Ciao %(username)s!', username=current_user.username) }}</div>
+        <div class="c7-chalky__sub">{{ _('Tutto pronto per giocare?') }}</div>
+    </div>
+    <button type="button" class="btn-close" aria-label="{{ _('Chiudi') }}"></button>
+</div>
+<script>
+    (function () {
+        const saluto = document.getElementById('saluto-mascotte');
+        const via = () => saluto.remove();
+        saluto.querySelector('.btn-close').addEventListener('click', via);
+        setTimeout(via, 5000);
+    })();
+</script>
+{% endfor %}

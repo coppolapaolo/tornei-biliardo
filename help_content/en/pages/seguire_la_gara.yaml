@@ -159,7 +159,7 @@ blocks:
       - "Only competitions finished after this feature arrived can be reviewed: those finished earlier ask nothing."
       - "Only those who played at least one match can review. Whoever organises or directs the competition does not review it, and trial competitions are not reviewed."
       - "The organiser's rating is the average of the ratings of their competitions, and it shows on their profile only from 5 reviews up."
-      - "A review gives no experience points and does not change the Elo."
+      - "A review does not change the Elo."
 
   - type: note
     tone: warning

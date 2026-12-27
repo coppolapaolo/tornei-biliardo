@@ -149,24 +149,6 @@ from .tiebreaker.models import (
     SpotShotResult,
 )
 
-# PHASE 4: Gamification domain
-from .gamification.models import (
-    UserLevel,
-    XPTransaction,
-    Achievement,
-    UserAchievement,
-    StreakTracker,
-    Quest,
-    QuestParticipation,
-    XPTransactionType,
-    AchievementCategory,
-    AchievementDifficulty,
-    StreakType,
-    QuestType,
-    QuestStatus,
-    LeaderboardType,
-)
-
 # Shared operation result value objects (formerly under orchestration/)
 from .shared.operation_result import OperationResult, OperationType
 
@@ -315,21 +297,6 @@ __all__ = [
     "TiebreakerType",
     "TiebreakerStatus",
     "SpotShotResult",
-    # Gamification domain models (Phase 4)
-    "UserLevel",
-    "XPTransaction",
-    "Achievement",
-    "UserAchievement",
-    "StreakTracker",
-    "Quest",
-    "QuestParticipation",
-    "XPTransactionType",
-    "AchievementCategory",
-    "AchievementDifficulty",
-    "StreakType",
-    "QuestType",
-    "QuestStatus",
-    "LeaderboardType",
     # Shared operation result value objects (formerly under orchestration/)
     "OperationResult",
     "OperationType",

@@ -163,7 +163,7 @@ blocks:
       - name: "Organise competitions and championships"
         text: "If you are a competition director: you create the competition, open registrations, start the rounds, and the app does the rest."
       - name: "Follow your progress"
-        text: "Personal statistics, experience points, milestones and streaks of matches played."
+        text: "Personal statistics, rating, how your drills are going and how many of the latest weeks you played."
 
   - type: faq
     title: "Frequently asked"

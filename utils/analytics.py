@@ -7,10 +7,9 @@ Un `gtag('event')` agganciato all'`onclick` del bottone traccerebbe quindi il
 registrazioni fallite per email duplicata, rendendo il dato inutile proprio
 dove serve (capire dove gli utenti si bloccano).
 
-Questo modulo usa lo stesso meccanismo del bridge gamification
-(`models/gamification/frontend_bridge.py`): l'evento viene messo in flash e
-consumato dal template alla richiesta successiva, cioe' dopo il redirect,
-quando l'azione e' andata davvero a buon fine.
+L'evento viene messo in flash e consumato dal template alla richiesta
+successiva, cioe' dopo il redirect, quando l'azione e' andata davvero a buon
+fine.
 
 ATTENZIONE - niente PII nei parametri: username, email, nome e cognome non
 devono mai essere inviati a Google. Gli identificativi numerici di dominio

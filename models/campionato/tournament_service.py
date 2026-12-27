@@ -28,7 +28,6 @@ from models.events.base import EventBus
 from models.events.competition_events import (
     DirectorAssignmentAddedEvent,
     DirectorAssignmentRemovedEvent,
-    CampionatoCreatedEvent,
 )
 from .statistics_service import TournamentStatisticsService, compute_campionato_status
 
@@ -102,16 +101,6 @@ class TournamentService(TournamentStatisticsService):
                 assigned_by_id=director_id,  # Self-assignment for now
             )
             db.session.add(director_assignment)
-
-        # Publish creation event
-        if director_id:
-            event = CampionatoCreatedEvent(
-                campionato_id=campionato.id,
-                name=campionato.name,
-                creator_id=director_id,
-                campionato_type=campionato.campionato_type or "amalfi",
-            )
-            EventBus.publish(event)
 
         return campionato
 
@@ -245,15 +234,6 @@ class TournamentService(TournamentStatisticsService):
                 assigned_by_id=creator_user_id,
             )
             db.session.add(assignment)
-
-        # Publish creation event
-        event = CampionatoCreatedEvent(
-            campionato_id=campionato.id,
-            name=campionato.name,
-            creator_id=creator_user_id,
-            campionato_type=campionato.campionato_type or "amalfi",
-        )
-        EventBus.publish(event)
 
         return campionato
 

@@ -3,6 +3,8 @@ Test per verificare che la classificazione venga mostrata solo per i turni compl
 e non per i turni in corso.
 """
 
+import re
+
 import pytest
 from datetime import date, timedelta
 from models import db, User, Match
@@ -16,6 +18,11 @@ from models.competition.services import (
 from models.competition.state_service import StateService
 from models.classification.models import RoundClassification
 from models.base import utc_now
+
+
+def _testo(response) -> str:
+    """Quello che si legge nella pagina: il titolo sta in più elementi."""
+    return " ".join(re.sub(r"<[^>]*>", " ", response.get_data(as_text=True)).split())
 
 
 @pytest.mark.integration
@@ -101,7 +108,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should not show any classification section
             assert (
@@ -149,7 +156,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should show classification for round 1
             assert (
@@ -164,7 +171,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should still show only round 1 classification
             assert (
@@ -216,83 +223,9 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
-            # Debug: check what classification is actually shown and why
-            db.session.refresh(gara)
-            print(
-                (
-                    f"DEBUG: gara.current_round after round 2 creation: "
-                    f"{gara.current_round}"
-                )
-            )
-
-            # Check if round 2 is detected as completed
-            def is_round_completed_debug(gara_id, round_number):
-                round_matches = Match.query.filter_by(
-                    gara_id=gara_id, round_number=round_number
-                ).all()
-                if not round_matches:
-                    print(f"DEBUG: Round {round_number} has no matches")
-                    return False
-                completed = all(
-                    match.status == MatchStatus.CLOSED_UNILATERALLY.value
-                    for match in round_matches
-                )
-                n_completate = len(
-                    [
-                        m
-                        for m in round_matches
-                        if m.status == MatchStatus.CLOSED_UNILATERALLY.value
-                    ]
-                )
-                print(
-                    f"DEBUG: Round {round_number} completed: {completed} "
-                    f"({n_completate}/{len(round_matches)} matches)"
-                )
-                return completed
-
-            print(f"DEBUG: Round 1 completed: {is_round_completed_debug(gara.id, 1)}")
-            print(f"DEBUG: Round 2 completed: {is_round_completed_debug(gara.id, 2)}")
-
-            # Debug classifications
-            r1_class = RoundClassification.query.filter_by(
-                gara_id=gara.id, round_number=1
-            ).count()
-            r2_class = RoundClassification.query.filter_by(
-                gara_id=gara.id, round_number=2
-            ).count()
-            print(f"DEBUG: Round 1 classifications: {r1_class}")
-            print(f"DEBUG: Round 2 classifications: {r2_class}")
-
-            if "Classifica dopo il turno" in html_content:
-                start_pos = html_content.find("Classifica dopo il turno")
-                end_pos = html_content.find("</h5>", start_pos) + 5
-                classification_title = html_content[start_pos:end_pos]
-                print(f"DEBUG: Found classification: {classification_title}")
-            else:
-                print("DEBUG: No classification found in HTML")
-
-            # The important test: we should show some classification
-            assert (
-                "Classifica dopo il turno" in html_content
-            ), "Should show some classification after round 2 is completed"
-
-            # The specific assertion can be: should show round 2 classification (or at
-            # least not show round 1 when round 2 is complete)
-            # For now, let's make sure it shows the right one
-            if "Classifica dopo il turno 2" in html_content:
-                # Perfect! Shows round 2 as expected
-                pass
-            elif "Classifica dopo il turno 1" in html_content:
-                # This means round 2 is not being detected as completed
-                # Let's fail with more info
-                assert False, (
-                    f"Expected round 2 classification but found round 1. "
-                    f"gara.current_round={gara.current_round}"
-                )
-            else:
-                assert False, "No round classification found"
+            assert "Classifica dopo il turno 2" in html_content
 
     def test_no_classification_shown_when_no_rounds_completed(self, app, admin_user):
         """
@@ -352,7 +285,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should not show any classification
             assert (
@@ -456,7 +389,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara.id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should NOT show desktop classification
             assert (
@@ -576,7 +509,7 @@ class TestClassificationDisplay:
             response = client.get(f"/admin/gara/{gara_id}")
             assert response.status_code == 200
 
-            html_content = response.data.decode("utf-8")
+            html_content = _testo(response)
 
             # Should show classification (at least one player has scores)
             has_desktop_classification = (

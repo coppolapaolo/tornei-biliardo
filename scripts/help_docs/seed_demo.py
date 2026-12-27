@@ -2161,7 +2161,6 @@ def _create_serate_a_gironi(db, venue):
     from models.competition.round_service import RoundService
     from models.competition.services import GaraService
     from models.match.models import Match
-    from models.match.tempo import avvia_conto_alla_rovescia
     from models.prova.service import ProvaService
     from models.prova.visibility import prova_visibili
     from models.status_enum import Discipline, MatchStatus
@@ -2300,8 +2299,9 @@ def _create_serate_a_gironi(db, venue):
         db.session.commit()
         nel_tempo, scaduta = turno(sesta, 2, aperte=2)
         adesso = utc_now()
-        avvia_conto_alla_rovescia(nel_tempo, adesso - timedelta(minutes=8))
-        avvia_conto_alla_rovescia(scaduta, adesso - timedelta(minutes=34))
+        # Il cronometro è già partito con l'acchito: qui se ne sposta l'inizio.
+        nel_tempo.timer_started_at = adesso - timedelta(minutes=8)
+        scaduta.timer_started_at = adesso - timedelta(minutes=34)
         db.session.commit()
 
         # Serata 7: undici iscritti, iscrizioni aperte.

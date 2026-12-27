@@ -2,9 +2,8 @@
 
 Fa due cose e nessuna delle due si vedrebbe fallire da sola:
 
-* semina ``request_instructor`` in ``feature_config``. Una metrica scritta male
-  non solleva — ``UserMetricService`` risponde 0 a una metrica sconosciuta —
-  quindi chiuderebbe il gate per sempre, in silenzio;
+* semina ``request_instructor`` in ``feature_config``, tabella che l'app non legge
+  più (ADR-105) ma che un database nuovo attraversa comunque;
 * aggiunge ``user.organization``. SQLite non ha ``ADD COLUMN IF NOT EXISTS``, e
   una migration che solleva su una condizione permanente dell'ambiente viene
   ritentata ogni notte da ``auto_deploy`` senza mai essere marcata applicata.
@@ -19,8 +18,6 @@ import sqlite3
 from pathlib import Path
 
 import pytest
-
-from models.kpi.user_metrics import UserMetricService
 
 MIGRATION_PATH = (
     Path(__file__).resolve().parents[3] / "migrations" / "20260920_istruttore.py"
@@ -102,16 +99,6 @@ def test_la_soglia_e_quella_decisa(seminato):
     """Cinque, non venti: il filtro vero è l'approvazione (ADR-069 §6)."""
     conn, _ = seminato
     assert _regole(conn)[0]["conditions"][0]["value"] == 5
-
-
-def test_la_metrica_citata_esiste_davvero(seminato):
-    """Un nome sbagliato non solleva: risponde 0, e chiude il gate per sempre."""
-    conn, _ = seminato
-    for ruleset in _regole(conn):
-        for condizione in ruleset["conditions"]:
-            metrica = condizione.get("metric")
-            assert metrica, "una condizione METRIC senza metrica"
-            assert hasattr(UserMetricService, f"_get_{metrica}"), metrica
 
 
 def test_nessuna_condizione_sul_livello(seminato):

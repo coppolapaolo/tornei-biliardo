@@ -22,7 +22,7 @@ from models.events.competition_events import InscriptionCreatedEvent
 # Define event handler with decorator
 @EventBus.subscribe(MatchCompletedEvent)
 def handle_match_completed(event: MatchCompletedEvent):
-    # Award XP, update streaks, etc.
+    # Update the rating, notify the players, etc.
     print(f"Match {event.match_id} completed, winner: {event.winner_id}")
 
 # Or register manually
@@ -81,8 +81,8 @@ Central dispatcher using publish-subscribe pattern.
 ## Handler Registration
 
 Handlers auto-register on import, so every handler module must be imported at
-startup: see the "Register … handlers" block in `app.py` (gamification, rating,
-demand, SSE bridge, frontend bridge). `models.events.notification_handlers` is
+startup: see the "Register … handlers" block in `app.py` (rating, demand,
+SSE bridge). `models.events.notification_handlers` is
 imported by `models/events/__init__.py`.
 
 **Handler Priority:**
@@ -143,6 +143,5 @@ class MyNewEvent(DomainEvent):
 
 ## Cross-References
 
-- **Gamification**: [../gamification/CLAUDE.md](../gamification/CLAUDE.md) - XP/streak handlers
 - **Notification**: [../notification/CLAUDE.md](../notification/CLAUDE.md) - Notification handlers
 - **All Domains**: Events enable decoupled communication

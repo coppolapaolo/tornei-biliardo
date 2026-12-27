@@ -82,7 +82,7 @@ class TestCacheHeaders:
     )
     def test_asset_senza_cache_buster_non_hanno_cache_lunga(self, client, path):
         """Rilievo Copilot su PR #75: questi percorsi sono referenziati senza
-        `?v=` (es. /static/img/chalk1.png da gamification.js), quindi una
+        `?v=` (scritti a mano da un file JavaScript), quindi una
         cache lunga li renderebbe non aggiornabili per un anno."""
         assert client.get(path).headers.get("Cache-Control") != self.CACHE_LUNGA
 

@@ -105,7 +105,7 @@ class MatchStateService:
         - Records PlayerEncounter for anti-rematch logic
         - Updates the round classification (ADR-097)
         - Releases and reassigns table
-        - Emits MatchCompletedEvent for gamification
+        - Emits MatchCompletedEvent
 
         Args:
             match_id: ID of the match to complete
@@ -224,7 +224,7 @@ class MatchStateService:
 
     @staticmethod
     def _emit_completion_event(match: Match) -> None:
-        """Emit MatchCompletedEvent for gamification.
+        """Emit MatchCompletedEvent.
 
         Skips bye matches and matches without both players.
         """

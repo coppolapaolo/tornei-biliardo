@@ -95,11 +95,10 @@ sections:
     title: "Il tuo account"
     kicker: "Profilo e dati"
     icon: fa-user
-    summary: "Profilo, statistiche, notifiche, progressi, ruoli da richiedere e il controllo su ciò che gli altri vedono di te."
+    summary: "Profilo, statistiche, notifiche, ruoli da richiedere e il controllo su ciò che gli altri vedono di te."
     pages:
       - profilo_e_statistiche
       - notifiche
-      - progressi
       - diventare_direttore
       - diventare_esaminatore
       - segnalare_un_problema

@@ -225,7 +225,6 @@ blocks:
     items:
       - "L'esame compare nel tuo **profilo**, fra quelli sostenuti."
       - "Se era certificato porta il segno **«certificato da …»** con la data e la sala; se era un allenamento no."
-      - "Gli **XP di certificazione** e i traguardi legati agli esami scattano solo per quelli certificati (vedi [I tuoi progressi](/aiuto/account/progressi))."
       - "Se **non l'hai superato**, puoi chiedere di ripeterlo: si apre una richiesta nuova, come la prima volta."
 
   - type: note

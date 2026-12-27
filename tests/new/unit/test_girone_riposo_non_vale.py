@@ -254,22 +254,6 @@ class TestLAvversarioDellEsclusoVinceATavolino:
         assert all(a not in p and b not in p for p in turno)
         assert len(turno) == len(previsto) - 1
 
-    def test_il_tavolino_dell_escluso_non_da_xp_all_escluso(self, db_session):
-        """Chi è uscito dalla gara non prende i punti esperienza della sconfitta."""
-        from models.gamification.models import XPTransaction
-
-        gara, giocatori, previsto = self._escludi_fra_turno_1_e_2(6)
-        escluso, avversario = next(p for p in previsto if len(p) == 2)
-        WithdrawPolicyService.handle_forfeit(gara_id=gara.id, user_id=escluso)
-        db.session.commit()
-        prima = db.session.query(XPTransaction).filter_by(user_id=escluso).count()
-
-        RoundCreationService.create_round_with_strategy(gara.id, 2)
-        db.session.commit()
-
-        dopo = db.session.query(XPTransaction).filter_by(user_id=escluso).count()
-        assert dopo == prima
-
 
 # ══ Le formule dei dispari ammesse col girone ═════════════════════════════
 

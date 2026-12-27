@@ -18,8 +18,8 @@ def _rifiuto_se_non_gioca(gara_challenge, user_id):
 
     Chi dirige registra il tentativo **per** un giocatore, e l'id arriva nel
     payload: senza questo controllo un tentativo poteva finire su chiunque,
-    anche su chi non e' iscritto — fuori da ogni classifica, ma con l'evento
-    di gamification che gli assegna XP.
+    anche su chi non e' iscritto — fuori da ogni classifica, ma nel suo
+    storico.
     """
     from models.competition.models import Inscription
 

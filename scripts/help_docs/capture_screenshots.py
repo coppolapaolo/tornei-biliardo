@@ -147,7 +147,7 @@ html { scroll-behavior: auto !important; }
 # `.c7-exam-dock` fa lo stesso mestiere nella sessione d'esame e nella seduta
 # di una scheda: stessa regola, e senza il footer finiva tagliato a meta'.
 OVERLAY_CSS = """
-.c7-mobilenav, #chalky-container { display: none !important; }
+.c7-mobilenav, .c7-chalky { display: none !important; }
 .c7-actionbar, .c7-head, .c7-run-dock, .c7-exam-dock { position: static !important; }
 body:has(.c7-run-dock) .c7-main,
 body:has(.c7-exam-dock) .c7-main { padding-bottom: 16px !important; }

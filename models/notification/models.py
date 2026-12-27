@@ -110,7 +110,8 @@ class NotificationType(Enum):
         "demand_signal_expiring"  # Player: la tua richiesta sta per scadere
     )
 
-    # Gamification
+    # XP, livelli, serie e missioni: non si mandano più (ADR-108), restano per
+    # leggere quelle già scritte.
     ACHIEVEMENT_UNLOCKED = "achievement_unlocked"  # Achievement earned
     LEVEL_UP = "level_up"  # Level up with unlocks
     STREAK_WARNING = "streak_warning"  # Streak about to break

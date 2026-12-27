@@ -171,9 +171,6 @@ def delete_drill_attempt(attempt_id):
     togliere una prova qualsiasi: è il gesto da scrivania, per il punteggio
     inserito sbagliato che ci si accorge di avere in elenco.
 
-    Stessa primitiva, stesse conseguenze: l'XP torna indietro e serie e
-    traguardi si ricalcolano — se altri esercizi li reggono, non cambia niente.
-
     Le prove giocate **in gara** non passano di qui: hanno conseguenze in
     classifica, e non è chi le ha giocate a poterle togliere.
     """

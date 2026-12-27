@@ -24,6 +24,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca
   si prendono gli stessi punti dalle due parti. Nel riepilogo «a destra» e «a
   sinistra» sono quelle di chi ha tirato (#539).
+- **Le settimane attive e «Per la community».** La home dice in quante delle
+  ultime 12 settimane si è giocato o ci si è allenati: chi ne salta una scende
+  di uno, non riparte da zero. Il profilo dice che cosa una persona ha fatto per
+  gli altri: gli esordienti nelle sue gare, chi ha provato i suoi esercizi, le
+  sale aggiunte in cui si è giocato (ADR-108).
 - **Il prossimo passo, in home.** Una scheda con una cosa sola da provare,
   presa da cinque percorsi: Gioca, Sfida, Allenati, Organizza gare, Insegna. Tutti e
   cinque stanno in Profilo, Percorsi. Prende il posto di «Il tuo profilo è
@@ -87,7 +92,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   numeri si calcolano dalle partite, dalle prove e dalle iscrizioni con la
   loro data, quindi la storia c'è già dal primo giorno. Spariscono i vecchi
   contatori, le fotografie giornaliere, i traguardi e gli avvisi, che nessuno
-  usava. Il costo delle classifiche ha una pagina sua, «Performance» (ADR-100).
+  usava (ADR-100).
 - **Handicap in triangoli, per categoria.** Una gara con handicap ora ha un
   tipo: «concordato al tavolo», com'era, oppure «in triangoli». Nel secondo
   chi è di categoria inferiore parte da +1 per ogni livello di differenza, e
@@ -114,9 +119,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   resta; per i casi rari c'è ora `scripts/correggi_risultato_gara_conclusa.py`.
   Cambia la partita, che mostra a tutti «corretto» e il risultato di prima, e
   tutto ciò che ne discende: classifiche di turno, di gara e di campionato,
-  ELO, XP e traguardi del podio. Gli abbinamenti già giocati restano, l'XP
-  della partita resta a chi l'ha ricevuto alla prima chiusura, come per ogni
-  correzione, e un pari merito che si apre a gara chiusa resta pari merito,
+  ELO. Gli abbinamenti già giocati restano, e un pari merito che si apre a gara chiusa resta pari merito,
   con il podio a tutti i pari. Lavora in una transazione sola, si prova prima
   senza scrivere, e si rifiuta se lo stato salvato non coincide già con quello
   che il codice ricalcolerebbe: così una correzione non si mescola mai con un
@@ -125,8 +128,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   pari spareggiano a una serata successiva, lo stesso script registra lo SSR
   con `--gara … --ssr id=punti …`: stesse regole dell'app, stesse prove a
   vuoto e stessi controlli di coerenza. Le posizioni si separano, la
-  classifica del campionato segue e l'XP di podio resta solo a chi è ancora
-  sul podio; l'ELO non si muove, perché nessuna partita cambia. `--elenca`
+  classifica del campionato segue; l'ELO non si muove, perché nessuna partita cambia. `--elenca`
   mostra ora anche i pari merito da spareggiare, con gli id da usare.
 
 ### Corretto
@@ -469,6 +471,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Modificato
 
+- **Niente più XP, livelli, badge, missioni e serie.** Spariscono con le loro
+  classifiche, i messaggi a schermo e la pastiglia «Lv» in testata. Premiavano
+  la quantità, quasi nessuno li guardava, e una classifica di punti invita a
+  inventarsi le partite. Le classifiche delle gare e l'ELO non cambiano. I dati
+  vecchi restano nel database finché non li toglie una modifica a parte
+  (ADR-108).
 - **Due account non bastano più a spegnere la gara di un altro.** La gara di
   chi ha appena cominciato a organizzare smette di contare solo se dicono «non
   ho giocato» almeno due iscritti e più della metà di quelli registrati. Prima

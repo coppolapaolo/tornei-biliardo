@@ -276,14 +276,3 @@ class TestLeVieDiVisualizzazione:
 
         assert user.elo_global_rating == 1184
         assert str(user.elo_global_rating) == "1184"
-
-    def test_la_classifica_elo_non_ha_decimali(self, db_session):
-        from models.gamification.leaderboard_service import LeaderboardService
-
-        user = _user()
-        self._scrivi(user, RatingSystem.ELO, 1250.6)
-
-        voci = LeaderboardService._calculate_elo_rating()
-        mia = next((v for v in voci if v.user_id == user.id), None)
-        assert mia is not None
-        assert mia.score == 1251

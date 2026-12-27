@@ -135,7 +135,7 @@ def test_no_dynamic_includes_in_templates():
 
 
 # Libreria di macro del design system 7c: nessun template la importa ancora,
-# perche' le pagine che la useranno (gamification, challenge) non sono
+# perche' le pagine che la useranno (challenge) non sono
 # convertite. Va tolta da qui appena il primo import la rende raggiungibile —
 # o cancellata, se il redesign finisce senza averla usata.
 PENDING_ADOPTION = {"components/_form_macros.html"}

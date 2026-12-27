@@ -6,7 +6,7 @@ Entry point della documentazione del progetto. Per la guida operativa al codice 
 
 | Cartella | Contenuto |
 |---|---|
-| [`reference/`](./reference/) | Documentazione viva: specifiche, schema DB, convenzioni UI, autenticazione, gamification, classifiche, i18n, inventario produzione |
+| [`reference/`](./reference/) | Documentazione viva: specifiche, schema DB, convenzioni UI, autenticazione, classifiche, i18n, inventario produzione |
 | [`adr/`](./adr/) | Architecture Decision Records — decisioni architetturali con contesto e conseguenze |
 | [`api/`](./api/) | Documentazione auto-generata: contratti API, modelli dati, albero sorgenti |
 | [`usecases/`](./usecases/) | Use case del prodotto in stile user journey |
@@ -27,7 +27,6 @@ A livello principale:
 | [`reference/DEVELOPMENT_GUIDE.md`](./reference/DEVELOPMENT_GUIDE.md) | Setup, comandi, test, deployment, convenzioni |
 | [`reference/DATABASE_SCHEMA.md`](./reference/DATABASE_SCHEMA.md) | Schema DB auto-generato (rigenerare con `python scripts/generate_schema_docs.py`) |
 | [`reference/AUTHENTICATION.md`](./reference/AUTHENTICATION.md) | Email verification, password reset, Flask-Mail |
-| [`reference/GAMIFICATION_V2.md`](./reference/GAMIFICATION_V2.md) | Frontend bridge, toast, mascot |
 | [`reference/CLASSIFICATION_SYSTEM.md`](./reference/CLASSIFICATION_SYSTEM.md) | Sistema di classifiche multi-contesto |
 | [`reference/UI_CONVENTIONS.md`](./reference/UI_CONVENTIONS.md) | Icone, colori, layout, design decisions |
 | [`reference/INTERNATIONALIZATION.md`](./reference/INTERNATIONALIZATION.md) | Setup i18n (Flask-Babel) |
@@ -55,7 +54,7 @@ Convenzioni e dettagli specifici per ogni area del codice:
 - [`routes/CLAUDE.md`](../routes/CLAUDE.md) — route e API
 - [`templates/CLAUDE.md`](../templates/CLAUDE.md) — Jinja2 / JS
 - [`tests/CLAUDE.md`](../tests/CLAUDE.md) — strategia testing
-- Sotto-domini: `models/{gamification,competition,match,matchmaking,user,classification,notification,events,challenge,location,rating,campionato,playoff,individual_match,transaction}/CLAUDE.md`
+- Sotto-domini: `models/{competition,match,matchmaking,user,classification,notification,events,challenge,location,rating,campionato,playoff,individual_match,transaction}/CLAUDE.md`
 
 ## Use cases
 

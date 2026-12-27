@@ -33,8 +33,8 @@ Crea un ADR quando:
 | ADR-016 | [Validazione Sequenziale Date Gare](ADR-016-gara-sequential-date-validation.md) | Accepted | 2026-01 |
 | ADR-017 | [Campo Mancante racks_won nel Modello Classification](ADR-017-classification-model-missing-racks-won.md) | Accepted | 2026-01 |
 | ADR-018 | [Separazione Jinja2 e JavaScript](ADR-018-jinja2-js-separation.md) | Accepted | 2026-01-25 |
-| ADR-019 | [Gamification ABAC Migration](ADR-019-gamification-abac-migration.md) | Accepted | 2026-01 |
-| ADR-020 | [Gamification System v2](ADR-020-gamification-system-v2.md) | Accepted | 2026-01 |
+| ADR-019 | [Gamification ABAC Migration](ADR-019-gamification-abac-migration.md) | Sostituito dagli ADR-105 e 107 | 2026-01 |
+| ADR-020 | [Gamification System v2](ADR-020-gamification-system-v2.md) | Sostituito dall'ADR-108 | 2026-01 |
 | ADR-021 | [SSE to Polling Migration](ADR-021-sse-to-polling-migration.md) | Accepted | 2026-01 |
 | ADR-023 | [Match Status and Polling Fixes](ADR-023-match-status-and-polling-fixes.md) | Accepted | 2026-01 |
 | ADR-024 | [Wizard Campionato e Sistema Playoff](ADR-024-wizard-campionato-e-sistema-playoff.md) | Accepted | 2026-01-07 |
@@ -44,13 +44,13 @@ Crea un ADR quando:
 | ADR-028 | [Production Endpoint Allowlist](ADR-028-production-endpoint-allowlist.md) | Accepted | 2026-05-09 |
 | ADR-029 | [Amalfi: garanzia zero-rematch nel caso pari](ADR-029-amalfi-zero-rematch-guarantee.md) | Accepted | 2026-05-10 |
 | ADR-030 | [`Campionato.is_active` non implica "in corso"](ADR-030-campionato-is-active-vs-derived-status.md) | Accepted | 2026-05-12 |
-| ADR-031 | [Modello di gating della gamification](ADR-031-gamification-gating-model.md) | Sostituito dall'ADR-105 per il gating | 2026-06-05 |
+| ADR-031 | [Modello di gating della gamification](ADR-031-gamification-gating-model.md) | Sostituito dagli ADR-105 e 107 | 2026-06-05 |
 | ADR-032 | [Consolidamento della superficie di disponibilità](ADR-032-availability-surface-consolidation.md) | Accepted | 2026-06-06 |
 | ADR-033 | [Rimozione della disponibilità "località" a testo libero](ADR-033-remove-free-text-locality-availability.md) | Accepted | 2026-06 |
 | ADR-034 | [Modello geografico / di prossimità](ADR-034-geo-proximity-model.md) | Accepted | 2026-06 |
 | ADR-035 | [Onboarding obbligatorio + backfill](ADR-035-mandatory-onboarding.md) | Accepted | 2026-06 |
 | ADR-036 | [Segnale-domanda → director](ADR-036-demand-signal-to-director.md) | Accepted | 2026-06 |
-| ADR-037 | [Leaderboard locale + contributo](ADR-037-local-contribution-leaderboard.md) | Accepted | 2026-06 |
+| ADR-037 | [Leaderboard locale + contributo](ADR-037-local-contribution-leaderboard.md) | Sostituito dall'ADR-108 | 2026-06 |
 | ADR-038 | [Il tabellone è un dato, non una ricostruzione](ADR-038-bracket-persistence.md) | Accepted | 2026-08-15 |
 | ADR-039 | [Squadre: due livelli, e un sorteggio che rinvia i derby](ADR-039-team-separation-in-the-draw.md) | Accepted | 2026-08-15 |
 | ADR-040 | [Classifica per posizione: pari merito voluti](ADR-040-position-classification-ties.md) | Accepted | 2026-08-15 |
@@ -121,6 +121,7 @@ Crea un ADR quando:
 | ADR-105 | [Le funzioni sono aperte a chi è registrato](ADR-105-funzioni-aperte-a-tutti.md) | Accepted | 2026-12-27 |
 | ADR-106 | [Il turno di scrittura si prende all'inizio, e poi si rilegge](ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | Accepted | 2026-12-27 |
 | ADR-107 | [I percorsi di scoperta: un passo alla volta, letto dai fatti](ADR-107-percorsi-di-scoperta.md) | Accepted | 2026-12-27 |
+| ADR-108 | [Via punti, livelli e badge: al loro posto i fatti](ADR-108-via-punti-livelli-e-badge.md) | Accepted | 2026-12-27 |
 
 ## Come Creare un Nuovo ADR
 

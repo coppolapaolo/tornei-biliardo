@@ -174,11 +174,6 @@ shots:
     as: Marco Rossi
     caption: "L'elenco delle notifiche ricevute."
 
-  - id: progressi
-    route: /gamification/dashboard
-    as: Marco Rossi
-    caption: "La pagina dei progressi: livello, punti esperienza, traguardi e serie."
-
   - id: match-individuali
     route: /match/
     as: Marco Rossi
@@ -499,22 +494,6 @@ shots:
     route: /roles/requests
     as: Luca Bianchi
     caption: "Le richieste di ruolo ricevute: si approvano o si rifiutano una per una."
-
-  # --- Progressi e classifiche di piattaforma ------------------------------
-  - id: classifiche-piattaforma
-    route: /gamification/leaderboards
-    as: anonimo
-    caption: "Le classifiche di piattaforma: punti esperienza, livelli e serie di tutti i giocatori."
-
-  - id: obiettivi
-    route: /gamification/quests
-    as: Marco Rossi
-    caption: "Gli obiettivi periodici: cosa fare questa settimana e a che punto sei."
-
-  - id: serie
-    route: /gamification/streaks
-    as: Marco Rossi
-    caption: "Le serie: da quanti giorni consecutivi giochi e quando rischi di azzerarle."
 
   # --- Sale, disponibilità, statistiche ------------------------------------
   - id: sala-dettaglio

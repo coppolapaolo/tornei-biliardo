@@ -1,6 +1,6 @@
 """Un evento live: ciò che una pagina aperta deve sapere entro pochi secondi.
 
-Rack segnato, partita chiusa, turno nuovo, XP guadagnati: la pagina che sta
+Rack segnato, partita chiusa, turno nuovo, notifica arrivata: la pagina che sta
 guardando la gara, o il tabellone della partita, li chiede al server ogni tre
 secondi (`routes/sse.py`). Fra un poll e l'altro l'evento deve stare da qualche
 parte, e quel posto deve essere **condiviso fra i worker**: in produzione sono
@@ -145,8 +145,7 @@ def emit_gara_event(gara_id: int, event_type: str, data: dict) -> None:
 
 
 def emit_user_event(user_id: int, event_type: str, data: dict) -> None:
-    """Utente: notification, xp_gained, level_up, achievement,
-    my_match_completed, match_table_changed."""
+    """Utente: notification, my_match_completed, match_table_changed."""
     emit_event(EventScope.USER, user_id, event_type, data)
 
 

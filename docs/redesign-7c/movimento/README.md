@@ -42,8 +42,7 @@ ciò che esce, si chiude, torna dal tocco; `--c7-ease`; `--c7-press`. Con
 
 ## Cosa resta fuori
 
-`static/css/gamification.css` ha un lessico suo (glow, shine, wobble): è la
-parte giocosa, voluta, e non segue la scala. `main.css` e `drill-builder.css`
+`main.css` e `drill-builder.css`
 sono mondi precedenti al tema, con guard propri.
 
 ## Passi successivi
@@ -68,5 +67,4 @@ Il `location.reload()` dopo un'azione resta com'è: sostituirlo con
 `location.replace` farebbe transitare anche quel ricaricamento, ma perderebbe
 la posizione di scorrimento. Da valutare a parte, se mai.
 
-I tre fogli rimasti fuori scala (`gamification.css`, `main.css`,
-`drill-builder.css`) sono nella issue #340.
+I due fogli rimasti fuori scala (`main.css`, `drill-builder.css`) sono nella issue #340.

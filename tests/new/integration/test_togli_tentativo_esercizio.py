@@ -3,8 +3,7 @@
 `SPECIFICHE.md`, «Cosa deve essere chiuso prima del turno successivo»
 (2026-09-13): a gara in corso e finche' il turno dopo non e' partito — con la
 strategia casuale per tutta la gara — il direttore toglie un tentativo. Esce
-dalla classifica degli esercizi, i tentativi rimasti si rinumerano, e se era
-l'unico tentativo del giocatore su quell'esercizio l'XP pagato torna indietro.
+dalla classifica degli esercizi e i tentativi rimasti si rinumerano.
 
 Fino a oggi il foglio diceva «un tentativo registrato non si toglie»: un tocco
 sbagliato sul telefono restava in classifica per sempre.
@@ -12,7 +11,6 @@ sbagliato sul telefono restava in classifica per sempre.
 
 from __future__ import annotations
 
-import json
 import uuid
 from datetime import date
 
@@ -28,7 +26,6 @@ from models.competition.gara_challenge import (
 from models.competition.gara_challenge_service import GaraChallengeService
 from models.competition.models import Gara, Inscription
 from models.exceptions import ConflictError, NotFoundError
-from models.gamification.models import XPTransaction, XPTransactionType
 from models.match.models import Match
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.models import User
@@ -124,20 +121,6 @@ def _tentativi(gc_id, user_id):
     )
 
 
-def _xp_del_tentativo(user_id, attempt_id, gara_id):
-    totale = 0
-    for m in XPTransaction.query.filter_by(
-        user_id=user_id, transaction_type=XPTransactionType.CHALLENGE_COMPLETION
-    ).all():
-        legami = json.loads(m.related_entities or "{}")
-        if (
-            legami.get("challenge_attempt_id") == attempt_id
-            and legami.get("gara_id") == gara_id
-        ):
-            totale += m.xp_amount
-    return totale
-
-
 class TestIlServizio:
     def test_toglie_e_rinumera(self, db_session):
         gara, _dir, giocatori, gc = _scenario(db_session)
@@ -169,38 +152,6 @@ class TestIlServizio:
             gara_id=gara.id, user_id=anna.id
         ).one()
         assert riga.total_best_score == 4
-
-    def test_l_unico_tentativo_tolto_restituisce_l_xp(self, db_session):
-        gara, _dir, giocatori, gc = _scenario(db_session)
-        anna = giocatori[0]
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=4)
-        db_session.commit()
-        (tentativo,) = _tentativi(gc.id, anna.id)
-        pagato = _xp_del_tentativo(anna.id, tentativo.id, gara.id)
-        assert (
-            pagato > 0
-        ), "il tentativo deve aver pagato XP, o il test non prova niente"
-
-        GaraChallengeService.remove_challenge_attempt(tentativo.id)
-        db_session.commit()
-
-        assert _xp_del_tentativo(anna.id, tentativo.id, gara.id) == 0
-
-    def test_se_resta_un_tentativo_l_xp_resta(self, db_session):
-        gara, _dir, giocatori, gc = _scenario(db_session)
-        anna = giocatori[0]
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=4)
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=7)
-        db_session.commit()
-        primo = _tentativi(gc.id, anna.id)[0]
-        pagato = _xp_del_tentativo(anna.id, primo.id, gara.id)
-        assert pagato > 0
-
-        GaraChallengeService.remove_challenge_attempt(primo.id)
-        db_session.commit()
-
-        # L'esercizio l'ha fatto comunque: il drill resta pagato.
-        assert _xp_del_tentativo(anna.id, primo.id, gara.id) == pagato
 
     def test_a_turno_dopo_partito_non_si_toglie(self, db_session):
         gara, _dir, giocatori, gc = _scenario(db_session)
@@ -313,59 +264,3 @@ class TestLaPagina:
         assert f'"id": {tentativo.id}' in html
         assert "Togli il tentativo" in html
         assert "Un tentativo registrato non si toglie" not in html
-
-
-def _xp_della_gara(user_id, gara_id):
-    """L'XP degli esercizi di questa gara per il giocatore, al netto."""
-    totale = 0
-    for m in XPTransaction.query.filter_by(
-        user_id=user_id, transaction_type=XPTransactionType.CHALLENGE_COMPLETION
-    ).all():
-        if json.loads(m.related_entities or "{}").get("gara_id") == gara_id:
-            totale += m.xp_amount
-    return totale
-
-
-class TestL_XPInOgniOrdine:
-    """L'XP dell'esercizio segue i tentativi rimasti, in qualunque ordine si
-    tolgano: finche' ne resta uno l'esercizio e' fatto e l'XP resta; senza
-    tentativi torna indietro. Anche togliendo prima quello che l'aveva pagato
-    e poi l'ultimo — il caso che la prima stesura sbagliava."""
-
-    @pytest.mark.parametrize(
-        "ordine",
-        [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)],
-    )
-    def test_ogni_ordine_di_rimozione(self, db_session, ordine):
-        gara, _dir, giocatori, gc = _scenario(db_session)
-        anna = giocatori[0]
-        for punti in (4, 9, 6):
-            GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=punti)
-        db_session.commit()
-        tariffa = _xp_della_gara(anna.id, gara.id)
-        assert tariffa > 0, "il primo tentativo deve pagare, o il test non prova niente"
-        ids = [t.id for t in _tentativi(gc.id, anna.id)]
-
-        for passo, indice in enumerate(ordine, start=1):
-            GaraChallengeService.remove_challenge_attempt(ids[indice])
-            db_session.commit()
-            rimasti = len(ids) - passo
-            atteso = tariffa if rimasti else 0
-            assert _xp_della_gara(anna.id, gara.id) == atteso, (ordine, passo)
-
-    def test_tolti_tutti_e_registrato_di_nuovo_paga_una_volta(self, db_session):
-        gara, _dir, giocatori, gc = _scenario(db_session)
-        anna = giocatori[0]
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=4)
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=5)
-        db_session.commit()
-        tariffa = _xp_della_gara(anna.id, gara.id)
-        for t in _tentativi(gc.id, anna.id):
-            GaraChallengeService.remove_challenge_attempt(t.id)
-            db_session.commit()
-        assert _xp_della_gara(anna.id, gara.id) == 0
-
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=7)
-        GaraChallengeService.record_challenge_attempt(gc.id, anna.id, score=8)
-        db_session.commit()
-        assert _xp_della_gara(anna.id, gara.id) == tariffa

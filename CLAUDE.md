@@ -22,7 +22,7 @@ pytest tests/new/unit/test_specific.py -v -n auto
 # Debug single test (no parallel, with output)
 pytest tests/new/unit/test_file.py::test_name -v -s
 
-# Frontend headless tests (jsdom, Node — gamification badge/anti-invasività)
+# Frontend headless tests (jsdom, Node)
 cd tests/frontend && npm install && npm test   # run after editing JS under static/js/ that has a suite here (list: package.json `test`)
 
 # Type check (MANDATORY before commits)
@@ -389,10 +389,11 @@ Ogni invio passa da `EmailService` (`models/shared/email_service.py`) — mai SM
 a mano. Configurazione via env: `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`,
 `MAIL_PASSWORD`. Vedi `docs/reference/AUTHENTICATION.md`.
 
-### 12. Gamification Frontend Bridge
-Gli eventi di dominio diventano toast passando da
-`flash_gamification_event` (`models/gamification/frontend_bridge.py`). Tipi di
-evento e sistema di animazioni in `docs/reference/GAMIFICATION_V2.md`.
+### 12. Niente punti, livelli o badge
+Quanto uno è attivo si **legge dai fatti** (ADR-107, ADR-108): i percorsi e le
+settimane attive in `models/percorsi/`, «Per la community» nel profilo. Una
+funzione nuova non assegna niente e non tiene contatori; se merita una tappa, è
+una voce di `models/percorsi/registro.py`.
 
 ### 13. Production Endpoint Allowlist (ADR-028)
 Endpoint visibility in production is gated by an explicit role matrix in `utils/feature_flags.py`. **Endpoint not listed = admin-only in production.** In development (`DEBUG_MODE=true`) and tests (`TESTING=true`) the middleware is pass-through.
@@ -534,13 +535,12 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 - **[docs/reference/SPECIFICHE.md](docs/reference/SPECIFICHE.md)**: requisiti completi della piattaforma. **Si apre prima di toccare una regola di dominio** (vedi sezione 0)
 - **[docs/reference/DATABASE_SCHEMA.md](docs/reference/DATABASE_SCHEMA.md)**: schema DB autogenerato — si rigenera con `python scripts/generate_schema_docs.py`
 - **[docs/reference/AUTHENTICATION.md](docs/reference/AUTHENTICATION.md)**: verifica email, reset password, Flask-Mail
-- **[docs/reference/GAMIFICATION_V2.md](docs/reference/GAMIFICATION_V2.md)**: frontend bridge, toast, mascotte
 - **[docs/reference/UI_CONVENTIONS.md](docs/reference/UI_CONVENTIONS.md)**: icone, colori, decisioni di design
 - **[docs/reference/NAMING_CONVENTIONS.md](docs/reference/NAMING_CONVENTIONS.md)**: plurali italiani, split italiano/inglese, URL, test, colonne DB
 - **[docs/reference/PRODUCTION_INVENTORY.md](docs/reference/PRODUCTION_INVENTORY.md)**: inventario route/UI/permessi, base della matrice ADR-028
 - **[docs/usecases/gare.md](docs/usecases/gare.md)** · **[docs/usecases/esami.md](docs/usecases/esami.md)**: flussi di gara; i sette journey degli esami
 - **[help_content/](help_content/)**: contenuti di `/aiuto` in YAML (`it/pages/*.yaml` le pagine, `it/hints.yaml` i micro-aiuti, `screenshots.yaml` il manifest). Si aggiorna con la skill `help-docs`; le schermate si **generano**, non si ritoccano
-- **CLAUDE.md annidati** (si caricano lavorando in quella cartella): [models/](models/CLAUDE.md) · [routes/](routes/CLAUDE.md) · [tests/](tests/CLAUDE.md) · [templates/](templates/CLAUDE.md) · [models/gamification/](models/gamification/CLAUDE.md) · [models/tpa/](models/tpa/CLAUDE.md) (referto Accu-Stats) · [models/transaction/](models/transaction/CLAUDE.md)
+- **CLAUDE.md annidati** (si caricano lavorando in quella cartella): [models/](models/CLAUDE.md) · [routes/](routes/CLAUDE.md) · [tests/](tests/CLAUDE.md) · [templates/](templates/CLAUDE.md) · [models/tpa/](models/tpa/CLAUDE.md) (referto Accu-Stats) · [models/transaction/](models/transaction/CLAUDE.md)
 
 **[Architecture Decision Records](docs/adr/)** — quando serve il *perché* di una scelta:
 
@@ -615,6 +615,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [105](docs/adr/ADR-105-funzioni-aperte-a-tutti.md) | **niente si sblocca**: sfide, esercizi, schede, esami, TPA e richieste di ruolo sono di chi è registrato (`can_access` e `feature_required` non esistono più); un esercizio lo crea chiunque e lo cambia chi l'ha creato (`Challenge.modificabile_da`) |
 | [106](docs/adr/ADR-106-il-turno-di-scrittura-si-prende-all-inizio.md) | il `@transactional` più esterno prende il **turno di scrittura all'inizio** (`BEGIN IMMEDIATE`) e poi fa rileggere gli oggetti già caricati; attesa scaduta = `DatabaseBusyError`, 503 «Riprova fra un momento» |
 | [107](docs/adr/ADR-107-percorsi-di-scoperta.md) | la home propone **un passo solo** da cinque percorsi di tre tappe: una tappa è una voce di `models/percorsi/registro.py`, raggiunta quando esiste il suo fatto (nessun contatore, evento o tabella); si salva solo `User.percorsi_nascosti` |
+| [108](docs/adr/ADR-108-via-punti-livelli-e-badge.md) | **via XP, livelli, badge, missioni, serie** e le loro classifiche: al loro posto le settimane attive (N delle ultime 12) e «Per la community» nel profilo, calcolate dai fatti; le tabelle restano nel database, senza modelli, finché non le toglie una migration |
 
 ---
 

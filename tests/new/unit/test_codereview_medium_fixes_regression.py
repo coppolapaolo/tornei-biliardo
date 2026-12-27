@@ -8,7 +8,6 @@ Copre:
 """
 
 import uuid
-import json
 from datetime import date, time
 
 from models.user.models import User
@@ -186,48 +185,3 @@ class TestCanStartExcludesWithdrawn:
 # ---------------------------------------------------------------------------
 # quest_service: nessun ZeroDivisionError con target_progress legacy = 0
 # ---------------------------------------------------------------------------
-class TestQuestZeroTargetNoCrash:
-    def test_get_quest_statistics_with_zero_target(self, db_session):
-        from models.gamification.quest_service import QuestService
-        from models.gamification.models import (
-            Quest,
-            QuestParticipation,
-            QuestType,
-            QuestStatus,
-        )
-        from models.base import utc_now
-
-        suffix = uuid.uuid4().hex[:8]
-        user = _user(suffix, "q")
-        db_session.add(user)
-        db_session.flush()
-
-        quest = Quest(
-            name=f"Quest {suffix}",
-            description="x",
-            quest_type=QuestType.WEEKLY,
-            status=QuestStatus.ACTIVE,
-            start_date=utc_now(),
-            end_date=utc_now(),
-            requirements=json.dumps({"type": "matches_played", "target": 0}),
-            xp_reward=10,
-        )
-        db_session.add(quest)
-        db_session.flush()
-
-        # Partecipazione legacy con target_progress=0
-        db_session.add(
-            QuestParticipation(
-                user_id=user.id,
-                quest_id=quest.id,
-                current_progress=0,
-                target_progress=0,
-                is_completed=False,
-                xp_awarded=0,
-            )
-        )
-        db_session.flush()
-
-        # Prima del fix: ZeroDivisionError nel calcolo della percentuale
-        stats = QuestService.get_quest_statistics(quest.id)
-        assert stats is not None

@@ -1,7 +1,7 @@
 """Un errore isolato non ferma l'operazione, ma resta scritto nel log.
 
 In alcuni punti un lavoro secondario — il ricalcolo di una classifica, il
-passaggio di stato di una partita, gli achievement — è avvolto in un
+passaggio di stato di una partita — è avvolto in un
 `try/except` perché il suo fallimento non deve annullare il lavoro principale.
 È una scelta giusta, ed è sicura per i dati: dall'ADR-061 il `@transactional`
 interno chiude il proprio savepoint.
@@ -25,10 +25,7 @@ from datetime import date, datetime
 import pytest
 
 from models import Campionato
-from models.challenge.models import Challenge
-from models.challenge.services import ChallengeService
 from models.competition.models import Gara, WithdrawPolicy
-from models.individual_match import proposal_service
 from models.location.models import BilliardHall
 from models.match.models import Match
 from models.match.table_assignment_service import TableAssignmentService
@@ -151,46 +148,3 @@ def test_assegnare_il_tavolo_registra_la_partita_che_non_parte(
     errori = _errori_con_traceback(caplog, "models.match.table_assignment_service")
     assert errori, "la partita rimasta ferma non ha lasciato traccia nel log"
     assert str(match.id) in errori[0].getMessage()
-
-
-def test_chiudere_una_prova_registra_gli_achievement_falliti(
-    db_session, monkeypatch, caplog
-):
-    from models.gamification.achievement_service import AchievementService
-
-    giocatore = _utente(db_session, "prova")
-    esercizio = Challenge(
-        title=f"Esercizio {uuid.uuid4().hex[:5]}",
-        description="x",
-        image_path="t.jpg",
-        pass_fail_only=False,
-        max_score=10,
-        is_active=True,
-    )
-    db_session.add(esercizio)
-    db_session.commit()
-    monkeypatch.setattr(AchievementService, "reconcile_achievements", _esplode)
-
-    with caplog.at_level(logging.ERROR):
-        prova = ChallengeService.record_attempt(
-            user_id=giocatore.id, challenge_id=esercizio.id, score=7
-        )
-
-    assert prova.completed is True
-    assert prova.score == 7
-    errori = _errori_con_traceback(caplog, "models.challenge.services")
-    assert errori, "gli achievement falliti non hanno lasciato traccia nel log"
-    assert str(giocatore.id) in errori[0].getMessage()
-
-
-def test_le_proposte_registrano_gli_achievement_falliti(monkeypatch, caplog):
-    from models.gamification.achievement_service import AchievementService
-
-    monkeypatch.setattr(AchievementService, "reconcile_achievements", _esplode)
-
-    with caplog.at_level(logging.ERROR):
-        proposal_service._reconcile_user_achievements(4242)
-
-    errori = _errori_con_traceback(caplog, "models.individual_match.proposal_service")
-    assert errori, "gli achievement falliti non hanno lasciato traccia nel log"
-    assert "4242" in errori[0].getMessage()

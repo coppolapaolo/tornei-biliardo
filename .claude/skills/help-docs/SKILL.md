@@ -37,7 +37,7 @@ correzioni di bug che ripristinano il comportamento già documentato.
 La guida copre **tutte le funzioni e tutte le opzioni** che vedono giocatore,
 direttore di gara e ospite. Resta fuori solo ciò che è **esclusivo
 dell'amministratore**: gestione degli account, approvazione delle richieste di
-ruolo, configurazione della gamification, indicatori di piattaforma. Chi
+ruolo, indicatori di piattaforma. Chi
 amministra conosce già la piattaforma; chi gioca no, ed è per lui che la guida
 esiste.
 

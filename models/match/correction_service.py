@@ -51,7 +51,7 @@ restare uguali mentre cambia un set.
 from __future__ import annotations
 
 from contextlib import nullcontext
-from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Optional, Sequence, Tuple
 
 from flask_babel import lazy_gettext as _
 
@@ -132,7 +132,7 @@ class MatchCorrectionService:
 
         punti = (player1_score, player2_score, player3_score)
         conclusa = (
-            conti_rifatti(match.gara, corrected_by_id, note, _giocatori(match))
+            conti_rifatti(match.gara, corrected_by_id, note)
             if perimetro.gara_conclusa
             else nullcontext()
         )
@@ -594,12 +594,6 @@ class MatchCorrectionService:
         if p2 > p1:
             return match.player2_id
         return None
-
-
-def _giocatori(match: Match) -> List[int]:
-    trio = match.trio_match if match.is_trio else None
-    chi = trio.player_ids if trio else (match.player1_id, match.player2_id)
-    return [user_id for user_id in chi if user_id is not None]
 
 
 __all__ = ["MatchCorrectionService"]

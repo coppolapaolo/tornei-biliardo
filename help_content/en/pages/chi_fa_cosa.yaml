@@ -157,8 +157,8 @@ blocks:
   - type: note
     tone: info
     text: >-
-      Administrators **do not take part in the playing side**: they have no
-      experience points or levels, and do not appear in the standings. This
+      Administrators **do not take part in the playing side**: they do
+      not enter competitions and do not appear in the standings. This
       keeps whoever referees separate from whoever plays.
 
   - type: heading

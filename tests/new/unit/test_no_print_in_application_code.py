@@ -15,7 +15,7 @@ stack, e un `logger.debug(...)` si può spegnere senza toccare il codice.
 **Perché il presidio legge l'AST e non il testo.** Il `grep -rn "print("` che
 ha aperto l'issue contava dieci occorrenze, ma tre erano `Blueprint(` e una
 `auth_fingerprint(`; e altre tre erano `print()` scritti dentro i blocchi
-``Example:`` dei docstring di `models/gamification/`, cioè codice illustrativo
+``Example:`` dei docstring, cioè codice illustrativo
 che non viene eseguito e che è giusto lasciare com'è. Un criterio testuale
 sbaglia in tutte e due le direzioni. Per l'AST un docstring è una costante
 stringa — non contiene chiamate — e `Blueprint` è un altro nome: la distinzione

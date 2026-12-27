@@ -37,7 +37,7 @@ risultati dai tavoli e tiene le classifiche.
 
 - **Esami e allenamento**: esercizi a esito registrato, schede, esami certificati
 - **Rating ELO** con regole per le competizioni a handicap
-- **Gamification**: punti esperienza, traguardi, notifiche
+- **Percorsi di scoperta** e notifiche
 - **Profili giocatore** con storico partite e statistiche
 - **Vetrina pubblica** di gare e campionati, condivisibile
 - **Guida in app** (`/aiuto`) con schermate generate dall'applicazione stessa

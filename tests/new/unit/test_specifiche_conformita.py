@@ -1676,39 +1676,6 @@ class TestCosaChiudeIlTurno:
         with pytest.raises(ConflictError):
             StateService.complete(gara)
 
-    def test_l_xp_segue_i_tentativi_rimasti(self, db_session):
-        """Riga 104: finché resta un tentativo l'esercizio è fatto, senza
-        tentativi l'XP torna indietro, in qualunque ordine si tolgano."""
-        import json
-
-        from models.competition.gara_challenge_service import GaraChallengeService
-        from models.gamification.models import XPTransaction, XPTransactionType
-
-        gara, gc, a, _b = self._turno_chiuso_con_esercizio(db_session)
-        gc.max_attempts = 2
-        db_session.commit()
-
-        def xp():
-            return sum(
-                m.xp_amount
-                for m in XPTransaction.query.filter_by(
-                    user_id=a.id,
-                    transaction_type=XPTransactionType.CHALLENGE_COMPLETION,
-                )
-                if json.loads(m.related_entities or "{}").get("gara_id") == gara.id
-            )
-
-        primo = GaraChallengeService.record_challenge_attempt(gc.id, a.id, score=1)
-        secondo = GaraChallengeService.record_challenge_attempt(gc.id, a.id, score=2)
-        db_session.commit()
-        tariffa = xp()
-        GaraChallengeService.remove_challenge_attempt(primo.id)
-        db_session.commit()
-        assert xp() == tariffa
-        GaraChallengeService.remove_challenge_attempt(secondo.id)
-        db_session.commit()
-        assert xp() == 0
-
 
 # ══ Un solo sistema di classifica per campionato ═════════════════════════
 
@@ -5254,7 +5221,7 @@ class TestHandicapInTriangoli:
 
 
 class TestPartiteCheContano:
-    """SPECIFICHE.md, «Quali partite contano per badge, missioni e sblocchi».
+    """SPECIFICHE.md, «Quali partite contano nei numeri di un giocatore».
 
     La X e i conti sulle righe vere stanno in
     `tests/new/integration/test_partite_di_un_giocatore.py`.
@@ -5291,16 +5258,19 @@ class TestPartiteCheContano:
     @pytest.mark.parametrize(
         "esiti, attesa",
         [
-            (("won", "won", "tie", "won"), 2),
-            (("won", "lost", "won", "won", "won"), 3),
-            ((), 0),
+            (("won", "won", "tie", "won"), (1, "win")),
+            (("won", "lost", "won", "won"), (2, "win")),
+            (("won", "tie"), (0, None)),
+            ((), (0, None)),
         ],
     )
     def test_il_pareggio_interrompe_la_serie_di_vittorie(self, esiti, attesa):
         """
-        > **interrompe la serie di vittorie** […] segue l'ordine in cui le
-        > partite sono **finite**
+        > Nelle statistiche delle sfide il pari **interrompe la serie di
+        > vittorie**, che segue l'ordine in cui le sfide sono **finite**
         """
-        from models.partite.conteggio import serie_di_vittorie
+        from models.individual_match.statistics_service import _striscia_attuale
 
-        assert serie_di_vittorie(self._voci(*esiti)) == attesa
+        dalla_piu_recente = self._voci(*esiti)[::-1]
+
+        assert _striscia_attuale(dalla_piu_recente) == attesa

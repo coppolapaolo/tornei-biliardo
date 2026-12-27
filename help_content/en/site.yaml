@@ -96,11 +96,10 @@ sections:
     title: "Your account"
     kicker: "Profile and data"
     icon: fa-user
-    summary: "Profile, statistics, notifications, progress, roles you can ask for, and control over what others see about you."
+    summary: "Profile, statistics, notifications, roles you can ask for, and control over what others see about you."
     pages:
       - profilo_e_statistiche
       - notifiche
-      - progressi
       - diventare_direttore
       - diventare_esaminatore
       - segnalare_un_problema

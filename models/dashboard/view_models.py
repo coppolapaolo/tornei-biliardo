@@ -150,9 +150,6 @@ class DashboardVM:
     # nessuna parte (issue #221).
     bye_challenges: Optional[List[Any]] = None
 
-    # Gamification: {level, xp, next_level_xp, streaks}
-    gamification_stats: Optional[dict[str, Any]] = None
-
     # Blocco «Come stai andando» in cima alla home: feedback sull'attivita'
     # gia' svolta, calcolato da ActivityFeedbackService. None per chi non ha
     # ancora fatto niente.

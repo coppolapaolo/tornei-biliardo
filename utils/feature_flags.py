@@ -482,22 +482,6 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.user.verify_user_email": set(),
     "admin.user.resend_verification": set(),
     "admin.user.merge_users": set(),
-    # Gamification: director-only at the moment. Player and anonymous viewers
-    # do NOT see gamification UI/toasts/notifications in production until the
-    # feature stabilises. Admin bypasses the matrix as usual.
-    # NB: feature_visible() in templates and the event filters in
-    # models/gamification/frontend_bridge.py automatically hide buttons and
-    # suppress toasts for any role not listed here — no code changes elsewhere
-    # are required to flip visibility.
-    "gamification.dashboard": {"director"},
-    "gamification.achievements": {"director"},
-    "gamification.quests": {"director"},
-    "gamification.streaks": {"director"},
-    "gamification.leaderboards": {"director"},
-    "gamification.api_level_progress": {"director"},
-    "gamification.api_user_stats": {"director"},
-    "gamification.api_achievements": {"director"},
-    "gamification.api_streaks": {"director"},
     # === Match individuali (casual matches) — ADR-028 ===
     # Aperti a player/director. La vera autorizzazione resta nei decoratori
     # @RoleRequirement.

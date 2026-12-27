@@ -2,7 +2,7 @@
 
 Serve quando il direttore ha iscritto la persona sbagliata — due account con
 nomi che si somigliano — e la gara è ormai finita: iscrizione, partite, rack,
-esercizi, XP, ELO e classifica sono attribuiti a chi non ha giocato.
+esercizi, ELO e classifica sono attribuiti a chi non ha giocato.
 
     # 1. INVENTARIO (default): sola lettura, dice cosa si muoverebbe
     venv/bin/python scripts/reassign_gara_participant.py \
@@ -32,7 +32,7 @@ a rating già rigiocato.
 **Perché la prova si fa su una copia e non con un rollback.** Un
 ``@transactional`` annidato chiama ``db.session.commit()``, e da SQLAlchemy 1.4
 quel commit chiude la transazione *esterna* invece di rilasciare il savepoint:
-i ricalcoli di gamification scrivono per davvero, e un annullamento finale non
+i ricalcoli scrivono per davvero, e un annullamento finale non
 troverebbe più niente da annullare. Con SQLite la copia del file è la prova
 generale più onesta che ci sia — ed è anche il backup.
 
@@ -86,7 +86,6 @@ def _print_snapshot(label, snap, highlight):
         "Classifica di campionato", snap["campionato_classification"], highlight
     )
     print(f"\n  ELO: {snap['elo']}")
-    print(f"  Livello/XP: {snap['level']}")
 
 
 def _print_categoria(cat):
@@ -161,24 +160,7 @@ def _print_report(report):
         for key, count in sorted(report["deleted_rows"].items()):
             print(f"  {count:>4}  {key}")
 
-    xp = report["moved_xp"]
-    print(f"\nXP: {xp['count']} movimenti, {xp['xp_amount']} XP totali")
-
     _print_categoria(report["categoria"])
-
-    if not report["read_only"]:
-        gam = report["gamification"]
-        revoked = gam["source_revoked_achievements"]
-        print(
-            f"\nTRAGUARDI TOLTI a #{source_id}: "
-            f"{', '.join(revoked) if revoked else '(nessuno)'}"
-        )
-        for who, label in ((source_id, "source"), (target_id, "target")):
-            state = gam[label]
-            print(
-                f"  #{who}: livello {state['current_level']}, "
-                f"traguardi sbloccati ora {state['achievements_unlocked']}"
-            )
 
     _print_snapshot("PRIMA", report["before"], highlight)
     if not report["read_only"]:

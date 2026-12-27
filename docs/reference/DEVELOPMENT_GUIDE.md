@@ -242,14 +242,11 @@ tests/
 ├── new/                    # ★ Test attivi
 │   ├── conftest.py        # Fixture: app, db_session, client, factories
 │   ├── unit/              # ~60 file — logica pura, mock DB
-│   │   └── gamification/  # Sotto-suite gamification
 │   ├── integration/       # ~30 file — DB reale in-memory
-│   │   └── gamification/  # Sotto-suite gamification
 │   ├── refactor/          # Test TDD per refactoring
 │   │   ├── tdd/           # Red-green-refactor
 │   │   └── characterization/ # Test di caratterizzazione
 │   └── e2e/               # Test end-to-end completi
-├── unit/                   # Test extra (gamification unlock)
 └── legacy/                 # ⚠ Non mantenuti
 ```
 

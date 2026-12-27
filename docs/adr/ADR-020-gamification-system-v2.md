@@ -1,7 +1,7 @@
 # ADR-020: Comprehensive Gamification System v2 (ABAC)
 
 **Date**: 2026-01-25
-**Status**: Accepted / Production Standard
+**Status**: Superseded da [ADR-108](ADR-108-via-punti-livelli-e-badge.md) (2026-12-27)
 **Decisora**: Antigravity, User
 
 ## 1. Overview & Vision
@@ -244,5 +244,5 @@ The system uses **ADR-018: Separation of Jinja2 and JavaScript**.
 **References**:
 - [ADR-018: JS/Jinja Separation](ADR-018-jinja2-js-separation.md)
 - [ADR-019: ABAC Migration](ADR-019-gamification-abac-migration.md)
-- [GAMIFICATION_V2.md](../GAMIFICATION_V2.md): Implementation history & Context.
+- [GAMIFICATION_V2.md](../_archive/2026-12-gamification/GAMIFICATION_V2.md): Implementation history & Context.
 - [Walkthrough](../walkthrough.md): Visual proof of work and screenshots.

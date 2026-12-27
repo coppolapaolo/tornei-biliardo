@@ -91,12 +91,3 @@ def statistiche_per_vista(voci: Sequence[MatchEntry]) -> Dict[Vista, MatchStats]
         vista: statistiche([v for v in voci if vista.comprende(v.livello)])
         for vista in Vista
     }
-
-
-def serie_di_vittorie(voci: Sequence[MatchEntry]) -> int:
-    """La serie più lunga di vittorie di fila. Un pareggio la interrompe."""
-    lunga = corrente = 0
-    for voce in sorted(voci, key=lambda v: (v.ended_at, v.source, v.match_id)):
-        corrente = corrente + 1 if voce.outcome == "won" else 0
-        lunga = max(lunga, corrente)
-    return lunga

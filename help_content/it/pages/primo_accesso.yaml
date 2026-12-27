@@ -131,10 +131,12 @@ blocks:
       andando»**: due numeri (per esempio il tuo Elo con la variazione recente,
       oppure il punteggio degli esercizi), un piccolo grafico dell'andamento e la
       striscia delle ultime attività, ognuna con il risultato o il piazzamento.
-      Il pulsante in fondo — si chiama **«Tutti i tuoi numeri»** o **«Streak e
-      classifica»** a seconda di cosa hai da vedere — apre tre o quattro righe
-      in più: la serie in corso, la tua posizione in campionato, gli esercizi
-      completati, il livello. Parte sempre chiuso: si apre con un tocco.
+      Il pulsante in fondo — si chiama **«Tutti i tuoi numeri»** o **«Settimane e
+      classifica»** a seconda di cosa hai da vedere — apre qualche riga
+      in più: in quante delle ultime 12 settimane hai giocato o ti sei
+      allenato, la tua posizione in campionato, gli esercizi completati. Una
+      settimana saltata toglie uno, non azzera niente. Parte sempre chiuso: si
+      apre con un tocco.
 
   - type: note
     tone: info

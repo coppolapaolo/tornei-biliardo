@@ -16,7 +16,6 @@ from typing import List, Optional
 from flask_babel import gettext as _
 
 from ..base import db
-from ..challenge.events import DrillOrigin
 from ..challenge.models import Challenge, ChallengeAttempt
 from ..challenge.recording import RecordingMode
 from ..challenge.services import ChallengeService
@@ -176,20 +175,15 @@ class ProvaDellaXService:
     def dichiara(
         attempt_id: int, score: int, notes: Optional[str] = None
     ) -> ChallengeAttempt:
-        """Il giocatore dichiara il punteggio della prova.
-
-        La transazione è sua: il punteggio dichiarato si salva qui, e non
-        perché più sotto l'handler dell'XP salva la sessione per conto proprio.
-        """
+        """Il giocatore dichiara il punteggio della prova."""
         ponte = GaraByeChallenge.query.filter_by(
             challenge_attempt_id=attempt_id
         ).first()
         if ponte is None:
             raise ValueError(_("Tentativo non trovato"))
         attempt = db.session.get_one(ChallengeAttempt, attempt_id)
-        # Il giocatore dichiara il punteggio una volta sola: richiudere
-        # ripubblicherebbe l'evento. Chi corregge dopo è il direttore, da
-        # `convalida`.
+        # Il giocatore dichiara il punteggio una volta sola. Chi corregge dopo è
+        # il direttore, da `convalida`.
         if attempt.completed:
             raise ConflictError(_("Questa prova è già stata registrata."))
 
@@ -224,16 +218,6 @@ class ProvaDellaXService:
         # avversario che possa smentirlo — la doppia conferma, qui, non esiste
         # per costruzione. Finche' nessuno valida, la prova e' giocata e non
         # conta, che e' uno stato legittimo e non un dato mancante.
-
-        # Il drill giocato al posto di un match resta un drill: vale per
-        # l'abitudine settimanale come qualunque altro. Il bye equivalente non
-        # pubblica `MatchCompletedEvent` (il Match nasce già completed, senza
-        # passare dal servizio), quindi qui non si paga niente due volte.
-        ChallengeService.annuncia_prova_conclusa(
-            attempt,
-            DrillOrigin.GARA,
-            gara_id=ponte.gara_id,
-        )
 
         return attempt
 

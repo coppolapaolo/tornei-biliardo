@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class PlayerStatsService:
-    """Sola lettura: profilo, amministrazione e gamification chiedono da qui."""
+    """Sola lettura: profilo e amministrazione chiedono da qui."""
 
     @staticmethod
     @read_only(domain="user")

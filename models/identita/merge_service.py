@@ -4,15 +4,13 @@ User merge service.
 Merge two user accounts into one. Use case: a user forgot their password and
 re-registered, splitting their history across two accounts. The admin merges the
 **source** (the duplicate, anonymized at the end) into the **target** (the kept
-account), so the target inherits all of the source's matches, inscriptions, XP,
-etc.
+account), so the target inherits all of the source's matches, inscriptions, etc.
 
 Why a plain "UPDATE user_id everywhere" is not enough (see
 ``docs`` / the merge plan): three classes of problems are handled here:
 
-1. **UNIQUE/PK constraints that include user_id** (e.g. ``user_level`` PK,
-   ``user_achievement`` UNIQUE(user_id, achievement_id), one-to-one
-   ``user_privacy_setting``): a blind bulk UPDATE would raise IntegrityError
+1. **UNIQUE/PK constraints that include user_id** (e.g. ``training_sheet_reader``,
+   one-to-one ``user_privacy_setting``): a blind bulk UPDATE would raise IntegrityError
    when the target already has its own row. These columns are reassigned
    **per-row with a savepoint**, deleting the source row on conflict (the target
    keeps its own).
@@ -23,7 +21,7 @@ Why a plain "UPDATE user_id everywhere" is not enough (see
    ``ConflictError`` — for a "forgot password" duplicate this must never happen;
    if it does, it is a data-integrity signal for the admin to resolve manually.
 
-3. **Derived/aggregate data** (ELO, classifications, gamification) is **not
+3. **Derived/aggregate data** (ELO, classifications) is **not
    transferred** but **recomputed from scratch** after the factual records have
    been reassigned.
 
@@ -80,7 +78,7 @@ class UserMergeService:
 
         Steps: validate → detect head-to-head → reassign FK (metadata-driven,
         with per-row dedup on constrained columns) → drop source-only derived
-        rows → recompute ELO + classifications + gamification → anonymize source.
+        rows → recompute ELO + classifications → anonymize source.
 
         ``riscatto_approvato`` is the only way for a non-admin to run a merge,
         and only ``ClaimService.approve`` passes it (ADR-086): the creator of a
@@ -159,7 +157,6 @@ class UserMergeService:
         # ---- FASE 4/5: ricalcoli da zero ----
         UserMergeService._recalculate_elo()
         UserMergeService._recalculate_classifications(target_id)
-        UserMergeService._rebuild_gamification(target_id)
 
         # ---- FASE 6: anonimizza la sorgente (libera username/email unique) ----
         source = db.session.get(User, source_id)
@@ -449,9 +446,3 @@ class UserMergeService:
 
         for cid in campionato_ids:
             ClassificationService.update_campionato_classification(cid)
-
-    @staticmethod
-    def _rebuild_gamification(target_id: int) -> None:
-        from models.gamification.recalc_service import GamificationRecalcService
-
-        GamificationRecalcService.rebuild_for_user(target_id)

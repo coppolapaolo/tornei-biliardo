@@ -406,10 +406,6 @@ def main(argv=None) -> int:
                 print(f"    ✓ Elo competitivo: {esiti['elo']}")
                 print(f"    ✓ Elo globale: {esiti['elo_global']}")
                 print(f"    ✓ Elo della vista Tutte: {esiti['elo_all']}")
-                print(
-                    "\n    Ora conviene riconciliare i traguardi:\n"
-                    "        venv/bin/python scripts/reconcile_achievements.py"
-                )
             else:
                 print(
                     "    ⏭️  Saltato. Ricordati:\n"

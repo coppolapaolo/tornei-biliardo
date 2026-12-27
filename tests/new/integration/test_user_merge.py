@@ -23,7 +23,7 @@ from models.competition.models import Gara
 from models.match.models import Match
 from models.classification.models import GaraClassification, RoundClassification
 from models.status_enum import GaraStatus, MatchStatus
-from models.gamification.models import UserLevel, XPTransaction, XPTransactionType
+from models.user.privacy_models import UserPrivacySetting
 
 
 def _user(role="player"):
@@ -61,19 +61,6 @@ def _gara(director_id, status=GaraStatus.PLAYING.value):
     return gara
 
 
-def _add_xp(user_id, amount):
-    db.session.add(
-        XPTransaction(
-            user_id=user_id,
-            transaction_type=XPTransactionType.MATCH_WIN,
-            xp_amount=amount,
-            reason="test",
-            level_before=1,
-            level_after=1,
-        )
-    )
-
-
 def test_merge_reassigns_match_and_anonymizes_source(app, db_session):
     admin = _user("admin")
     source = _user()
@@ -91,7 +78,6 @@ def test_merge_reassigns_match_and_anonymizes_source(app, db_session):
         ended_at=utc_now(),
     )
     db.session.add(match)
-    _add_xp(source.id, 300)
     db.session.commit()
 
     source_id = source.id
@@ -111,32 +97,19 @@ def test_merge_reassigns_match_and_anonymizes_source(app, db_session):
     assert src.email is None
     assert src.username.startswith(f"deleted-{source_id}-")
 
-    # XP ledger moved to target → UserLevel rebuilt from the sum.
-    target_level = db_session.get(UserLevel, target.id)
-    assert target_level is not None
-    assert target_level.total_xp == 300
 
-
-def test_merge_dedup_user_level_no_integrity_error(app, db_session):
-    admin = _user("admin")
-    source = _user()
-    target = _user()
-
-    # Both have a UserLevel (PK = user_id) and some XP in the ledger.
-    db.session.add(UserLevel(user_id=source.id, total_xp=100))
-    db.session.add(UserLevel(user_id=target.id, total_xp=50))
-    _add_xp(source.id, 100)
-    _add_xp(target.id, 50)
+def test_merge_dedup_one_to_one_row_no_integrity_error(app, db_session):
+    """`user_privacy_setting` ammette una riga per utente: resta la sua."""
+    admin, source, target = _user("admin"), _user(), _user()
+    db.session.add(UserPrivacySetting(user_id=source.id, show_elo=False))
+    db.session.add(UserPrivacySetting(user_id=target.id, show_elo=True))
     db.session.commit()
+    source_id, target_id = source.id, target.id
 
-    source_id = source.id
-    UserMergeService.merge_users(source_id, target.id, admin.id)
+    UserMergeService.merge_users(source_id, target_id, admin.id)
 
-    # Source UserLevel gone, target rebuilt from combined ledger (150).
-    assert db_session.get(UserLevel, source_id) is None
-    target_level = db_session.get(UserLevel, target.id)
-    assert target_level is not None
-    assert target_level.total_xp == 150
+    righe = {r.user_id: r.show_elo for r in UserPrivacySetting.query.all()}
+    assert righe == {target_id: True}
 
 
 def test_merge_head_to_head_aborts_and_rolls_back(app, db_session):

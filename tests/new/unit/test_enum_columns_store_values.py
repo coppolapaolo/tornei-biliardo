@@ -122,9 +122,6 @@ def test_i_filtri_per_stato_continuano_a_funzionare(db_session, partita_casual):
 #: di questi enum rende illeggibili le righe già scritte, esattamente come il
 #: 2026-08-17, e va accompagnato da una migration sui dati.
 COLONNE_CHE_SALVANO_I_NOMI = {
-    "achievement.category",
-    "achievement.difficulty",
-    "leaderboard_entry.leaderboard_type",
     "match_proposal.proposal_type",
     "match_proposal.status",
     "match_rating_history.rating_system",
@@ -138,10 +135,6 @@ COLONNE_CHE_SALVANO_I_NOMI = {
     "playoff_configuration.playoff_type",
     "playoff_qualification.status",
     "proposal_invitation.status",
-    "quest.quest_type",
-    "quest.status",
-    "streak_tracker.streak_type",
-    "xp_transaction.transaction_type",
 }
 
 

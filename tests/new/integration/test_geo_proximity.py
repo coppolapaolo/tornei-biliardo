@@ -173,7 +173,7 @@ class TestGeoProximity:
         AvailabilityService.set_venue_availability(searcher.id, venue.id)
 
         # Raw insert: we exercise the proximity ranking, not create_open_proposal's
-        # notification/gamification side effects.
+        # notification side effects.
         proposal = MatchProposal(
             proposer_id=proposer.id,
             proposal_type=ProposalType.OPEN,

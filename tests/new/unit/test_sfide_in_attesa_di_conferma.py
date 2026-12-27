@@ -41,7 +41,6 @@ def _giocatore() -> User:
         username=f"att_{uid}",
         email=f"att_{uid}@test.com",
         role=UserRole.PLAYER.value,
-        # Le sfide individuali sono dietro uno sblocco della gamification.
     )
     user.set_password("pw123456")
     db.session.add(user)

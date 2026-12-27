@@ -30,8 +30,7 @@ class Ambito(enum.Enum):
     GARE = "gare"
 
 
-#: Le azioni riservate all'amministratore che valgono come interventi. La
-#: configurazione della gamification non c'è: regola l'app, non aiuta nessuno.
+#: Le azioni riservate all'amministratore che valgono come interventi.
 #: Le due sul gestore di una sala le fa di norma lui (ADR-102): qui contano le
 #: volte in cui è toccato all'amministratore.
 INTERVENTI: Mapping[str, Ambito] = {

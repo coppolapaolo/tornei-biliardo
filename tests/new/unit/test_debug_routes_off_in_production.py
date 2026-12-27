@@ -24,7 +24,6 @@ DEBUG_ROUTES = [
     "/reset",
     "/debug/login/admin",
     "/debug/create_player",
-    "/gamification/test",
 ]
 
 

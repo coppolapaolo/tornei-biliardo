@@ -6,11 +6,10 @@ alla seconda l'omonimo sbagliato, e in classifica generale compaiono due
 giocatori dove doveva essercene uno.
 
 Verifica che dopo lo spostamento (a) i fatti siano attribuiti a chi ha giocato,
-(b) le classifiche di gara e di campionato tornino a una riga sola, (c) gli XP
-della gara cambino proprietario e (d) la simulazione non salvi niente.
+(b) le classifiche di gara e di campionato tornino a una riga sola e (c) la
+simulazione non salvi niente.
 """
 
-import json
 import uuid
 from datetime import date, time, timedelta
 
@@ -34,7 +33,6 @@ from models.competition.participant_reassign_service import (
     GaraParticipantReassignService,
 )
 from models.exceptions import ConflictError, ValidationError
-from models.gamification.models import UserLevel, XPTransaction, XPTransactionType
 from models.match.models import Match
 from models.status_enum import GaraStatus, MatchStatus
 from models.user.models import User
@@ -112,21 +110,6 @@ def _played(gara, winner, loser, ended_offset_days):
     db.session.add(match)
     db.session.flush()
     return match
-
-
-def _xp(user_id, amount, related):
-    txn = XPTransaction(
-        user_id=user_id,
-        transaction_type=XPTransactionType.MATCH_WIN,
-        xp_amount=amount,
-        reason="test",
-        level_before=1,
-        level_after=1,
-    )
-    txn.related_entities = json.dumps(related)
-    db.session.add(txn)
-    db.session.flush()
-    return txn
 
 
 @pytest.fixture
@@ -287,31 +270,6 @@ def test_classifica_di_gara_attribuita_al_giocatore_giusto(scenario, db_session)
     assert giusto_id in utenti
 
 
-def test_xp_della_gara_cambiano_proprietario(scenario, db_session):
-    """Il registro XP è la fonte del livello: i movimenti vanno riattribuiti."""
-    sbagliato_id = scenario["sbagliato"].id
-    giusto_id = scenario["giusto"].id
-    gara2_id = scenario["gara2"].id
-    match2_id = scenario["match2"].id
-
-    # XP dell'omonimo sbagliato: uno legato alla gara, uno a una partita di
-    # quella gara, uno estraneo che NON deve muoversi.
-    legato_gara = _xp(sbagliato_id, 50, {"gara_id": gara2_id})
-    legato_match = _xp(sbagliato_id, 30, {"match_id": match2_id})
-    estraneo = _xp(sbagliato_id, 70, {"individual_match_id": 999})
-    db.session.commit()
-
-    _run(scenario)
-
-    assert db_session.get(XPTransaction, legato_gara.id).user_id == giusto_id
-    assert db_session.get(XPTransaction, legato_match.id).user_id == giusto_id
-    assert db_session.get(XPTransaction, estraneo.id).user_id == sbagliato_id
-
-    # Il livello si ricostruisce sommando il registro, non spostando il totale.
-    assert db_session.get(UserLevel, sbagliato_id).total_xp == 70
-    assert db_session.get(UserLevel, giusto_id).total_xp == 80
-
-
 def test_incontri_anti_rivincita_rigenerati(scenario, db_session):
     """Gli incontri portano l'ordinamento p1<p2 nella riga: si rigenerano."""
     gara2_id = scenario["gara2"].id
@@ -393,62 +351,6 @@ def test_rifiuta_esecutore_non_admin(scenario, db_session):
             target_id=scenario["giusto"].id,
             performed_by_id=scenario["avversario"].id,
         )
-
-
-def test_traguardo_non_piu_meritato_viene_tolto(scenario, db_session):
-    """Chi non ha più partecipato a nessuna gara non tiene il badge di debutto.
-
-    Lo sblocco degli achievement è monotòno per scelta di dominio: la sola
-    ricostruzione non toglie mai niente. Qui serve la revoca esplicita, e la
-    revoca è a sua volta un *ricalcolo* — se il requisito regge per altre vie,
-    il traguardo resta.
-    """
-    from models.gamification.models import (
-        Achievement,
-        AchievementCategory,
-        AchievementDifficulty,
-        UserAchievement,
-    )
-
-    sbagliato_id = scenario["sbagliato"].id
-    giusto_id = scenario["giusto"].id
-
-    debutto = Achievement(
-        slug="tournament_debut",
-        name="Debutto Torneo",
-        description="Partecipa al tuo primo torneo",
-        category=AchievementCategory.TOURNAMENT,
-        difficulty=AchievementDifficulty.COMMON,
-        requirements='{"type": "tournament_participation", "count": 1}',
-        xp_reward=100,
-        is_active=True,
-    )
-    db.session.add(debutto)
-    db.session.flush()
-    db.session.add(
-        UserAchievement(
-            user_id=sbagliato_id,
-            achievement_id=debutto.id,
-            current_progress=1,
-            is_unlocked=True,
-            unlocked_at=utc_now(),
-        )
-    )
-    db.session.commit()
-
-    report = _run(scenario)
-
-    assert "tournament_debut" in report["gamification"]["source_revoked_achievements"]
-    tolto = UserAchievement.query.filter_by(
-        user_id=sbagliato_id, achievement_id=debutto.id
-    ).first()
-    assert tolto.is_unlocked is False
-
-    # Chi ha davvero giocato lo ottiene al posto suo.
-    assegnato = UserAchievement.query.filter_by(
-        user_id=giusto_id, achievement_id=debutto.id
-    ).first()
-    assert assegnato is not None and assegnato.is_unlocked is True
 
 
 def test_non_popola_una_classifica_di_campionato_mai_scritta(scenario, db_session):

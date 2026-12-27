@@ -35,8 +35,6 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
 - Chiude il tentativo. Nel profilo compare fra gli esami sostenuti, **senza il
   badge "certificato da …"** che portano invece gli esami fatti davanti a un
   esaminatore.
-- Scattano gli XP di allenamento e la streak settimanale dei drill, **non** gli
-  achievement di certificazione.
 
 ## Use case 3 — Richiesta a più esaminatori, accordo su data e ora, certificazione
 
@@ -67,7 +65,6 @@ Vedi ADR-041 (ruoli concedibili) e ADR-042 (esame certificato).
   nessuna nota.
 - Il player riceve la notifica; nel profilo l'esame compare **marcato come
   certificato**, con il nome di chi l'ha certificato, la data e la sala.
-- Solo ora scattano gli XP di certificazione e i relativi achievement.
 
 ## Use case 4 — Delega: la richiesta di ruolo va a più esaminatori
 

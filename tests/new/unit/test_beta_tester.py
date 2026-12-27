@@ -95,7 +95,6 @@ def test_il_beta_tester_non_vede_nessuna_schermata_di_amministrazione(
     [
         "admin.user.users_list",
         "admin.user.accessi",
-        "gamification.admin_dashboard",
     ],
 )
 def test_le_schermate_che_contengono_dati_altrui_restano_chiuse(

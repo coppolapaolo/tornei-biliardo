@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "Dove sei forte e dove no, un traguardo che ti dai tu, e la proposta di cosa fare oggi."
 screens: [challenge.andamento, challenge.nuovo_obiettivo]
-related: [challenge, schede_di_allenamento, progressi]
+related: [challenge, schede_di_allenamento]
 
 blocks:
   - type: text

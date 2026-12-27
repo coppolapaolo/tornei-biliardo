@@ -8,8 +8,7 @@ Tre cose decise il 22/09/2026, ognuna col suo gruppo di test:
 * un esercizio a punteggio si fa **N volte** e la casella è la somma, la media,
   la mediana o il massimo — copiata sulla casella, come misura e «su quanto»;
 * ogni prova in scheda è un ``ChallengeAttempt``: chi ha provato, chi può
-  votare, lo storico e l'andamento la vedono senza che nessun lettore cambi. E
-  l'XP non lo paga la prova, lo paga la seduta.
+  votare, lo storico e l'andamento la vedono senza che nessun lettore cambi.
 """
 
 from __future__ import annotations
@@ -19,7 +18,6 @@ import uuid
 import pytest
 
 from models.andamento import Periodo, build_andamento
-from models.challenge.events import ChallengeAttemptCompletedEvent, DrillOrigin
 from models.challenge.models import Challenge, ChallengeAttempt, ChallengeVariant
 from models.challenge.popularity import has_tried, popularity_for
 from models.challenge.profile_service import ChallengeProfileService
@@ -27,7 +25,6 @@ from models.challenge.recording import RecordingMode
 from models.challenge.shot_service import ShotRunService
 from models.challenge.training_service import TrainingHistoryService
 from models.challenge.vocabulary import Abilita
-from models.events.base import EventBus
 from models.exceptions import ConflictError, ValidationError
 from models.training_sheet import (
     SheetItemSpec,
@@ -650,49 +647,3 @@ def test_una_casella_vecchia_senza_prove_si_legge_ancora(db_session):
 
 
 # ── 6 · l'XP lo dà la seduta ───────────────────────────────────────────────
-@pytest.fixture
-def eventi_delle_prove():
-    """Cattura gli eventi di prova completata, senza toccare gli altri ascoltatori."""
-    originali = {k: list(v) for k, v in EventBus._handlers.items()}
-    raccolti = []
-    EventBus.subscribe(ChallengeAttemptCompletedEvent)(raccolti.append)
-    yield raccolti
-    EventBus._handlers = originali
-
-
-def test_la_prova_in_scheda_annuncia_la_sua_origine(db_session, eventi_delle_prove):
-    user = _user(db_session)
-    netto = _challenge(db_session, "Netto", pass_fail=True)
-    sheet = _scheda(
-        db_session,
-        user,
-        [SheetItemSpec(challenge_id=netto.id, measure=SheetMeasure.MADE, amount=2)],
-    )
-    session = _seduta(db_session, sheet, user)
-    TrainingSessionService.record(session.id, _voce(sheet).id, user, value=1)
-    assert len(eventi_delle_prove) == 2
-    assert all(e.origin == DrillOrigin.SHEET.value for e in eventi_delle_prove)
-    assert all(e.is_from_sheet for e in eventi_delle_prove)
-
-
-def test_l_xp_non_lo_paga_la_prova_in_scheda(db_session):
-    from models.gamification.event_handlers import GamificationEventHandlers
-    from models.gamification.models import XPTransaction, XPTransactionType
-
-    user = _user(db_session)
-    evento = ChallengeAttemptCompletedEvent(
-        attempt_id=1,
-        challenge_id=1,
-        challenge_name="X",
-        user_id=user.id,
-        origin=DrillOrigin.SHEET.value,
-        passed=True,
-    )
-    GamificationEventHandlers.handle_challenge_attempt_completed_for_xp(evento)
-    db_session.flush()
-    assert (
-        XPTransaction.query.filter_by(
-            user_id=user.id, transaction_type=XPTransactionType.CHALLENGE_COMPLETION
-        ).count()
-        == 0
-    )

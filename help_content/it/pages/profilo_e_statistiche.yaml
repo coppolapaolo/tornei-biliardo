@@ -6,7 +6,7 @@ minutes: 4
 summary: "Cosa contiene il tuo profilo, come si legge il rating, cosa cambia fra Tornei, Confermate e Tutte, e dove ritrovare tutto quello che hai giocato: partite, gare, campionati, esercizi ed esami."
 screens: [player.profile, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
-related: [privacy_e_dati, progressi]
+related: [privacy_e_dati, primo_accesso]
 
 blocks:
   - type: text
@@ -212,10 +212,8 @@ blocks:
     tone: warning
     title: "Cancellare una prova"
     text: >-
-      Serve per il punteggio inserito sbagliato. Non toglie solo la riga: torna
-      indietro anche l'XP che quella prova aveva pagato, e serie e traguardi si
-      **ricalcolano**. Se altri esercizi li reggono comunque, non cambia niente
-      — cancellarne una su cento non ti fa perdere la serie. Le prove giocate
+      Serve per il punteggio inserito sbagliato. La prova esce
+      anche dall'andamento e dalle statistiche dell'esercizio. Le prove giocate
       **in gara** non si cancellano: valgono in classifica.
 
   - type: text
@@ -240,6 +238,17 @@ blocks:
       su; prima il profilo dice quanti ne mancano. Questi numeri li vede chi
       apre il profilo, anche con le statistiche nascoste: servono a chi decide
       se iscriversi alla prossima gara.
+
+  - type: heading
+    id: per_la_community
+    title: "Per la community"
+
+  - type: text
+    text: >-
+      Una sezione che compare solo a chi ha fatto qualcosa per gli altri, e
+      dice che cosa: quanti giocatori **hanno esordito** nelle sue gare, quante
+      persone **hanno provato i suoi esercizi**, in quante delle **sale** che ha
+      aggiunto ora si gioca. Sono fatti, non punti: non c'è una classifica.
 
   - type: heading
     id: profili_altrui

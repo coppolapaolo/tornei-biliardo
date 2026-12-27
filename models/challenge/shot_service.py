@@ -10,10 +10,8 @@ il ciclo di vita di quella prova:
 * finché è aperta si annulla **l'ultimo colpo**, e una prova lasciata a metà si
   **riprende**: chi chiude il browser al colpo 12 lo ritrova lì;
 * dopo l'ultimo colpo la prova si **chiude con un gesto**. Non da sola: l'errore
-  sull'ultimo tocco è probabile quanto sugli altri, e chiudendo da soli
-  l'annulla dovrebbe restituire l'XP appena dato. Chiudere passa da
-  `ChallengeService.complete_challenge_attempt`, quindi achievement ed eventi
-  sono quelli di ogni altra prova.
+  sull'ultimo tocco è probabile quanto sugli altri. Chiudere passa da
+  `ChallengeService.complete_challenge_attempt`, come ogni altra prova.
 
 Tutte le statistiche leggono `completed = True`: una prova aperta non conta da
 nessuna parte, e il suo `score` resta NULL finché non la si chiude.

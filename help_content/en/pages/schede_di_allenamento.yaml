@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "The sequence of drills you do at the table, in the order you do them: you compose it once, then record how it went."
 screens: [sheet.index, sheet.compose, sheet.detail, sheet.run, sheet.session_summary]
-related: [challenge, aprire_la_scheda_a_un_istruttore, progressi]
+related: [challenge, aprire_la_scheda_a_un_istruttore]
 
 blocks:
   - type: text

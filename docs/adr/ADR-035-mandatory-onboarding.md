@@ -137,7 +137,7 @@ e avere il dato da subito evita una seconda migrazione/seconda visita.
 
 ## Riferimenti
 
-- `docs/reference/GAMIFICATION_V3.md` §7
+- `docs/_archive/2026-12-gamification/GAMIFICATION_V3.md` §7
 - ADR-033, ADR-034, ADR-028, ADR-031
 - File: `models/user/models.py`, `routes/onboarding.py`,
   `models/user/onboarding_service.py`, `app.py`, `utils/feature_flags.py`

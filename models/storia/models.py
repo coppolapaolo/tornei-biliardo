@@ -10,7 +10,7 @@ ogni correzione resta scritta. Due tabelle:
 
 **Le righe non si cancellano e non si correggono.** Chi ha sbagliato un motivo
 aggiunge una voce nuova; è la stessa scelta del registro dei comandi del
-referto TPA (ADR-044) e dei movimenti XP negativi: il registro racconta quello
+referto TPA (ADR-044): il registro racconta quello
 che è successo, non quello che si vorrebbe fosse successo.
 
 I valori stanno **grezzi** (`lag`, `alternate`, `2026-10-10`): si traducono in

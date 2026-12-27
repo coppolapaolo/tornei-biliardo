@@ -152,24 +152,6 @@ def _anteprima(partita, p1, p2, autore):
     return esito
 
 
-def _premi(gara_id, tipo):
-    from models.match.correzione_gara_conclusa import _premi_della_gara
-
-    return {riga.user_id for riga in _premi_della_gara(gara_id, tipo)}
-
-
-def _podi(gara_id):
-    from models.gamification.models import XPTransactionType
-
-    return _premi(gara_id, XPTransactionType.TOURNAMENT_PODIUM)
-
-
-def _vittorie(gara_id):
-    from models.gamification.models import XPTransactionType
-
-    return _premi(gara_id, XPTransactionType.TOURNAMENT_WIN)
-
-
 def _elo():
     """I rating e i triangoli di tutti, in ogni pool."""
     from models.rating.models import PlayerRating
@@ -192,8 +174,6 @@ class TestLaSituazioneDiPartenza:
         posizioni = _posizioni(g.id)
 
         assert [posizioni[nomi[n].id] for n in "ABCDEF"] == [1, 5, 2, 6, 2, 2]
-        assert _vittorie(g.id) == {nomi["A"].id}
-        assert _podi(g.id) <= {nomi["C"].id, nomi["E"].id, nomi["F"].id}
 
 
 class TestLaCorrezione:
@@ -211,15 +191,6 @@ class TestLaCorrezione:
         assert voce.partita is not None and voce.partita.a_gara_conclusa
         assert voce.partita.note == "invertito"
         assert g.status == GaraStatus.COMPLETED.value
-
-    def test_il_podio_passa_da_chi_esce_a_chi_entra(self, gara, autore):
-        g, nomi, partite = gara
-        avevano = _podi(g.id)
-
-        _correggi(partite[("C", "D")], 2, 3, autore)
-
-        assert _podi(g.id) == (avevano - {nomi["C"].id}) | {nomi["D"].id}
-        assert _vittorie(g.id) == {nomi["A"].id}
 
     @pytest.mark.parametrize(
         "chiave,punti", [(("C", "D"), (2, 3)), (("A", "B"), (4, 1))]
@@ -292,8 +263,6 @@ class TestCambiaChiHaVinto:
         _correggi(partite[("A", "B")], 0, 5, autore, "invertito")
 
         assert _posizioni(g.id)[nomi["B"].id] == 1
-        assert _vittorie(g.id) == {nomi["B"].id}
-        assert nomi["B"].id not in _podi(g.id)
 
 
 class TestLAnteprima:
@@ -302,7 +271,7 @@ class TestLAnteprima:
         from models.notification.models import Notification
 
         g, nomi, partite = gara
-        elo, podi, avvisi = _elo(), _podi(g.id), Notification.query.count()
+        elo, avvisi = _elo(), Notification.query.count()
         foto = Fotografia.di(g)
 
         esito = _anteprima(partite[("A", "B")], 0, 5, autore)
@@ -310,7 +279,7 @@ class TestLAnteprima:
         assert esito.cambia_vincitore
         assert esito.vincitori == (nomi["A"].username, nomi["B"].username)
         assert Fotografia.di(g) == foto
-        assert (_elo(), _podi(g.id)) == (elo, podi)
+        assert _elo() == elo
         assert Notification.query.count() == avvisi
         assert _registro(g.id) == []
         assert partite[("A", "B")].player1_score == 5
@@ -398,7 +367,6 @@ class TestLoSpareggio:
 
         posizioni = _posizioni(g.id)
         assert [posizioni[nomi[n].id] for n in "CEF"] == [2, 3, 4]
-        assert nomi["F"].id not in _podi(g.id)
         assert _elo() == elo
         (voce,) = _registro(g.id)
         assert voce.atto is not None and voce.atto.action == "spareggio_dopo"
