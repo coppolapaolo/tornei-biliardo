@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 08:06+0000\n"
+"POT-Creation-Date: 2026-12-27 08:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,23 +21,23 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr ""
 
-#: app.py:1104 templates/errors/403.html:3
+#: app.py:1114 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr ""
 
-#: app.py:1122
+#: app.py:1132
 msgid "Non è il tuo turno"
 msgstr ""
 
-#: app.py:1123
+#: app.py:1133
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1142
+#: app.py:1152
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1156
+#: app.py:1166
 msgid "Tiro non valido"
 msgstr ""
 
@@ -9475,7 +9475,7 @@ msgstr ""
 msgid "Riscatti"
 msgstr ""
 
-#: templates/admin/kpi.html:68 templates/base.html:273
+#: templates/admin/kpi.html:75 templates/base.html:273
 msgid "Persone"
 msgstr ""
 
@@ -9593,9 +9593,10 @@ msgstr ""
 msgid "Città:"
 msgstr ""
 
-#: templates/admin/kpi.html:57 templates/admin/kpi.html:67
-#: templates/admin/venue_manager_requests.html:14 templates/base.html:536
-#: templates/components/_vicino_a_te.html:150 templates/vicino_a_te.html:198
+#: templates/admin/kpi.html:31 templates/admin/kpi.html:64
+#: templates/admin/kpi.html:74 templates/admin/venue_manager_requests.html:14
+#: templates/base.html:536 templates/components/_vicino_a_te.html:150
+#: templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr ""
 
@@ -12972,8 +12973,8 @@ msgstr ""
 msgid "Salva modifiche"
 msgstr ""
 
-#: templates/admin/kpi.html:6 templates/admin/kpi.html:69
-#: templates/admin/kpi.html:91
+#: templates/admin/kpi.html:6 templates/admin/kpi.html:76
+#: templates/admin/kpi.html:98
 #, python-format
 msgid "%(quanti)s su %(su)s"
 msgstr ""
@@ -13018,170 +13019,215 @@ msgstr ""
 msgid "Chiedere una gara in zona"
 msgstr ""
 
-#: templates/admin/kpi.html:30
+#: templates/admin/kpi.html:32
+msgid "Direttori e gestori di sala"
+msgstr ""
+
+#: templates/admin/kpi.html:33
+msgid "Account delle persone"
+msgstr ""
+
+#: templates/admin/kpi.html:34
+msgid "Gare e campionati"
+msgstr ""
+
+#: templates/admin/kpi.html:37
 msgid "KPI - Admin"
 msgstr ""
 
-#: templates/admin/kpi.html:31 templates/admin/kpi_performance.html:13
+#: templates/admin/kpi.html:38 templates/admin/kpi_performance.html:13
 msgid "KPI"
 msgstr ""
 
-#: templates/admin/kpi.html:32
+#: templates/admin/kpi.html:39
 #, python-format
 msgid "Ultime %(n)s settimane, senza quella in corso"
 msgstr ""
 
-#: templates/admin/kpi.html:35 templates/admin/kpi_performance.html:9
+#: templates/admin/kpi.html:42 templates/admin/kpi_performance.html:9
 msgid "Performance"
 msgstr ""
 
-#: templates/admin/kpi.html:42
+#: templates/admin/kpi.html:49
 msgid "Quante zone vivono da sole?"
 msgstr ""
 
-#: templates/admin/kpi.html:42
+#: templates/admin/kpi.html:49
 msgid "dove aiutare una community a partire"
 msgstr ""
 
-#: templates/admin/kpi.html:46
+#: templates/admin/kpi.html:53
 #, python-format
 msgid ""
 "Una zona è viva se ci giocano almeno %(persone)s persone in %(buone)s "
 "delle ultime %(guardate)s settimane."
 msgstr ""
 
-#: templates/admin/kpi.html:50
+#: templates/admin/kpi.html:57
 msgid "Zone vive per settimana"
 msgstr ""
 
-#: templates/admin/kpi.html:56
+#: templates/admin/kpi.html:63
 msgid "Zona"
 msgstr ""
 
-#: templates/admin/kpi.html:58
+#: templates/admin/kpi.html:65
 msgid "Persone per settimana"
 msgstr ""
 
-#: templates/admin/kpi.html:59 templates/admin/kpi.html:69
+#: templates/admin/kpi.html:66 templates/admin/kpi.html:76
 msgid "Settimane buone"
 msgstr ""
 
-#: templates/admin/kpi.html:60 templates/admin/kpi.html:70
+#: templates/admin/kpi.html:67 templates/admin/kpi.html:77
 msgid "Non registrati"
 msgstr ""
 
-#: templates/admin/kpi.html:66
+#: templates/admin/kpi.html:73
 msgid "viva"
 msgstr ""
 
-#: templates/admin/kpi.html:77
+#: templates/admin/kpi.html:84
 msgid "Nelle ultime settimane nessuno ha giocato in una sala."
 msgstr ""
 
-#: templates/admin/kpi.html:81
+#: templates/admin/kpi.html:88
 #, python-format
 msgid ""
 "Negli ultimi mesi %(quanti)s partite su %(su)s non hanno la sala, e non "
 "stanno in nessuna zona."
 msgstr ""
 
-#: templates/admin/kpi.html:87
+#: templates/admin/kpi.html:94
 msgid "Chi arriva comincia?"
 msgstr ""
 
-#: templates/admin/kpi.html:87
+#: templates/admin/kpi.html:94
 msgid "se lavorare sull'accoglienza dei nuovi"
 msgstr ""
 
-#: templates/admin/kpi.html:93
+#: templates/admin/kpi.html:100
 #, python-format
 msgid ""
 "Nuovi iscritti che hanno fatto qualcosa entro %(n)s giorni. La barra "
 "chiara è chi si è iscritto, quella scura chi ha cominciato."
 msgstr ""
 
-#: templates/admin/kpi.html:96
+#: templates/admin/kpi.html:103
 msgid "Nuovi iscritti che cominciano, per settimana di iscrizione"
 msgstr ""
 
-#: templates/admin/kpi.html:99
+#: templates/admin/kpi.html:106
 msgid "Chi comincia torna?"
 msgstr ""
 
-#: templates/admin/kpi.html:99
+#: templates/admin/kpi.html:106
 msgid "se il problema è far restare le persone o farne arrivare altre"
 msgstr ""
 
-#: templates/admin/kpi.html:105
+#: templates/admin/kpi.html:112
 msgid "Iscritti a"
 msgstr ""
 
-#: templates/admin/kpi.html:107
+#: templates/admin/kpi.html:114
 #, python-format
 msgid "Dopo %(n)s settimane"
 msgstr ""
 
-#: templates/admin/kpi.html:122
+#: templates/admin/kpi.html:129
 msgid "Negli ultimi mesi nessun nuovo iscritto ha cominciato."
 msgstr ""
 
-#: templates/admin/kpi.html:125
+#: templates/admin/kpi.html:132
 msgid "Persone attive"
 msgstr ""
 
-#: templates/admin/kpi.html:126
+#: templates/admin/kpi.html:133
 msgid "La barra chiara è chi è entrato, quella scura chi ha anche fatto qualcosa."
 msgstr ""
 
-#: templates/admin/kpi.html:128
+#: templates/admin/kpi.html:135
 msgid "Persone attive per settimana"
 msgstr ""
 
-#: templates/admin/kpi.html:131
+#: templates/admin/kpi.html:138
 msgid "Quali funzioni servono?"
 msgstr ""
 
-#: templates/admin/kpi.html:131
+#: templates/admin/kpi.html:138
 msgid "che cosa sviluppare, spiegare meglio o togliere"
 msgstr ""
 
-#: templates/admin/kpi.html:136
+#: templates/admin/kpi.html:143
 msgid "Funzione"
 msgstr ""
 
-#: templates/admin/kpi.html:137
+#: templates/admin/kpi.html:144
 msgid "L'hanno provata"
 msgstr ""
 
-#: templates/admin/kpi.html:138
+#: templates/admin/kpi.html:145
 msgid "Riusata un altro giorno"
 msgstr ""
 
-#: templates/admin/kpi.html:154
-msgid "Qualcuno la sta rovinando?"
+#: templates/admin/kpi.html:161
+msgid "Si regge da sola?"
 msgstr ""
 
-#: templates/admin/kpi.html:154
-msgid "se stringere una regola"
+#: templates/admin/kpi.html:161
+msgid "che cosa affidare alla community"
 msgstr ""
 
-#: templates/admin/kpi.html:156
-msgid "Giocatori che dicono «non ho giocato»"
+#: templates/admin/kpi.html:165
+msgid "Volte in cui è servito un amministratore: meno sono, meglio è."
 msgstr ""
 
-#: templates/admin/kpi.html:157
-msgid "Gare contestate"
+#: templates/admin/kpi.html:167
+#, python-format
+msgid "Si contano dal %(giorno)s."
 msgstr ""
 
-#: templates/admin/kpi.html:158
-msgid "Sfide contestate"
-msgstr ""
-
-#: templates/admin/kpi.html:170
-msgid "Coppie che giocano quasi solo fra loro"
+#: templates/admin/kpi.html:169
+msgid "Finora non ne è stato registrato nessuno."
 msgstr ""
 
 #: templates/admin/kpi.html:174
+msgid "Interventi per settimana"
+msgstr ""
+
+#: templates/admin/kpi.html:179
+msgid "Per che cosa"
+msgstr ""
+
+#: templates/admin/kpi.html:180
+msgid "Interventi"
+msgstr ""
+
+#: templates/admin/kpi.html:196
+msgid "Qualcuno la sta rovinando?"
+msgstr ""
+
+#: templates/admin/kpi.html:196
+msgid "se stringere una regola"
+msgstr ""
+
+#: templates/admin/kpi.html:198
+msgid "Giocatori che dicono «non ho giocato»"
+msgstr ""
+
+#: templates/admin/kpi.html:199
+msgid "Gare contestate"
+msgstr ""
+
+#: templates/admin/kpi.html:200
+msgid "Sfide contestate"
+msgstr ""
+
+#: templates/admin/kpi.html:212
+msgid "Coppie che giocano quasi solo fra loro"
+msgstr ""
+
+#: templates/admin/kpi.html:216
 msgid "Può essere una coppia di amici: è un segnale da guardare, non un'accusa."
 msgstr ""
 

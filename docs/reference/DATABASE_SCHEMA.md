@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 07:48 UTC
+> Last updated: 2026-12-27 07:58 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -9,6 +9,7 @@
 
 ## Table of Contents
 
+- [KPI](#kpi)
 - [User & Authentication](#user--authentication)
 - [Tournament & Competition](#tournament--competition)
 - [Match & Scoring](#match--scoring)
@@ -22,6 +23,23 @@
 - [Location](#location)
 - [System](#system)
 - [Other Tables](#other-tables)
+
+---
+
+## KPI
+
+### intervento_admin
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `endpoint` | VARCHAR(100) | NO |  |  |  |
+| `admin_id` | INTEGER | NO | FK→user.id |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Foreign Keys:**
+- `admin_id` → `user.id` (ON DELETE CASCADE)
 
 ---
 
@@ -2648,5 +2666,5 @@
 
 ## Summary
 
-- **Total tables**: 110
-- **Domains**: 12
+- **Total tables**: 111
+- **Domains**: 13

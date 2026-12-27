@@ -41,6 +41,14 @@ sono fatti:
 6. **Una quota porta sempre i suoi due numeri**: con pochi utenti «58%» inganna
    e «7 su 12» no.
 
+7. **Una sola eccezione: gli interventi dell'amministratore**
+   (`interventi.py`). Nessun fatto del dominio li racconta, quindi si registrano
+   in `intervento_admin`: che cosa, quando e quale amministratore, mai a chi.
+   Contano le azioni riservate all'amministratore, riuscite, elencate in
+   `INTERVENTI`; un test fallisce se ne nasce una senza ambito. Restano fuori la
+   configurazione della gamification, che regola l'app, e ciò che
+   l'amministratore fa in pagine aperte anche ad altri.
+
 ## Alternative Considerate
 
 ### Alternativa 1: correggere i contatori

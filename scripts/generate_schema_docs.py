@@ -22,6 +22,9 @@ sys.path.insert(0, str(project_root))
 
 # Domain groupings for tables
 DOMAIN_GROUPS = {
+    "KPI": [
+        "intervento_admin",
+    ],
     "User & Authentication": [
         "user",
         "director_assignment",
