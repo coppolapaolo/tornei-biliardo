@@ -13,52 +13,15 @@ Il test non guarda solo il parametro: arma l'SDK con le opzioni vere di
 cosa arriva al trasporto.
 """
 
-from unittest.mock import patch
-
 import sentry_sdk
 from flask import Flask
-from sentry_sdk.transport import Transport
 
-from app import create_app
-from config import config as config_map
-
-
-class _Registratore(Transport):
-    """Trasporto che tiene le buste invece di spedirle."""
-
-    def __init__(self, options=None):
-        super().__init__(options)
-        self.buste = []
-
-    def capture_envelope(self, envelope):
-        self.buste.append(envelope)
-
-
-def _init_kwargs_with_dsn():
-    """I kwargs con cui `create_app` chiama `sentry_sdk.init`, con DSN finto.
-
-    Stesso schema di `test_sentry_no_integration_discovery.py`: il DSN passa da
-    `environment_settings()`, che ha l'ultima parola dopo `from_object`.
-    """
-    testing = config_map["testing"]
-    con_dsn = dict(
-        testing.environment_settings(),
-        GLITCHTIP_DSN="https://fake@glitchtip.example/1",
-    )
-
-    with patch.object(
-        testing, "environment_settings", classmethod(lambda cls: dict(con_dsn))
-    ):
-        with patch("sentry_sdk.init") as mock_init:
-            create_app("testing")
-
-    assert mock_init.call_count == 1
-    return mock_init.call_args.kwargs
+from tests.new.unit.glitchtip_armato import Registratore, opzioni_sentry
 
 
 def test_una_richiesta_riuscita_non_spedisce_sessioni():
-    kwargs = _init_kwargs_with_dsn()
-    registratore = _Registratore()
+    kwargs = opzioni_sentry()
+    registratore = Registratore()
 
     web = Flask("prova_sessioni")
 

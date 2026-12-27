@@ -434,6 +434,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   faceva fallire il primo ritiro a gara in corso. Ora il form la rifiuta
   subito. In produzione non era capitato: l'interfaccia manda i valori
   giusti (#466).
+- **Gli errori spediti al servizio di controllo non portano più dati delle
+  persone.** Se un salvataggio falliva, l'avviso conteneva i valori che si
+  stavano scrivendo: per una registrazione, il nome e l'hash della password.
+  Ora dice quale operazione è fallita e dove, senza i valori.
 
 ### Modificato
 

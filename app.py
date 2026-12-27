@@ -204,6 +204,14 @@ def create_app(config_name=None, *, da_script: bool = False):
             # e ogni richiesta servita diventava una busta verso /envelope/
             # che non portava niente.
             auto_session_tracking=False,
+            # Niente dati delle persone verso un servizio esterno: variabili
+            # locali dei frame e corpo della richiesta portavano nomi, email e
+            # hash. Spenti e non filtrati per nome: un elenco di campi vietati
+            # invecchia al primo campo nuovo. Restano URL, traccia e
+            # istruzione SQL; i valori che SQLAlchemy mette nel messaggio li
+            # toglie `ProductionConfig.SQLALCHEMY_ENGINE_OPTIONS`.
+            include_local_variables=False,
+            max_request_body_size="never",
             environment=config_name,
             before_send=glitchtip_before_send,
         )
