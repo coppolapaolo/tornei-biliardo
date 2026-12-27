@@ -8,6 +8,7 @@ vantaggio conta nella differenza (SPECIFICHE.md, sezione «Match»).
 from __future__ import annotations
 
 import importlib.util
+import re
 import sqlite3
 import uuid
 from datetime import date, timedelta
@@ -527,6 +528,18 @@ class TestLeSchermate:
         pagina = risposta.get_data(as_text=True)
         assert "0 triangoli giocati" in pagina
         assert "parte da +2" in pagina
+
+    def test_i_parziali_dei_triangoli_partono_dal_vantaggio(
+        self, client, db_session, lati
+    ):
+        for vincitore in (lati.forte, lati.debole):
+            RackService.add_rack_with_score_update(lati.match.id, vincitore)
+        self._entra(client, db_session, lati.match.gara)
+        pagina = client.get(f"/admin/match/{lati.match.id}").get_data(as_text=True)
+        parziali = re.findall(r'c7-racklist__score">(\d+)–(\d+)<', pagina)
+        # Dal più recente: 3–1, 2–1. Il primo è il punteggio in testa.
+        attesi = [lati.punteggio(3, 1), lati.punteggio(2, 1)]
+        assert [(int(a), int(b)) for a, b in parziali] == attesi
 
     def test_gli_stepper_segnano_dal_vantaggio(self, client, db_session, lati):
         self._entra(client, db_session, lati.match.gara)

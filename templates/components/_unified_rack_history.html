@@ -23,9 +23,12 @@ Parametri:
 {# Lista, non tabella: quattro colonne su 390px costringevano a scorrere in
    orizzontale per leggere l'ultima. Ogni riga porta il progressivo dopo quel
    rack — com'e' andata la partita si legge scorrendo la colonna di destra.
-   L'ordine e' dal piu' recente, come nel prototipo. #}
+   L'ordine e' dal piu' recente, come nel prototipo.
+   Il progressivo parte dal vantaggio (ADR-095), come il punteggio in testa:
+   le sfide individuali non hanno `start_scores` e partono da zero. #}
+{% set partenza = match.start_scores if match.start_scores is defined else (0, 0) %}
 {% set rows = [] %}
-{% set running = namespace(p1=0, p2=0) %}
+{% set running = namespace(p1=partenza[0], p2=partenza[1]) %}
 {% for rack in active_racks|sort(attribute='rack_number') %}
     {% if rack.winner_id == p1_id %}{% set running.p1 = running.p1 + 1 %}{% else %}{% set running.p2 = running.p2 + 1 %}{% endif %}
     {% set _void = rows.append({'rack': rack, 'p1': running.p1, 'p2': running.p2}) %}
