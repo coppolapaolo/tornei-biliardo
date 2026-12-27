@@ -84,6 +84,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   categoria» finché non si ricaricava la pagina, e i livelli dell'handicap in
   triangoli non si potevano dare. Ora riga e foglio si aggiornano a ogni
   salvataggio.
+- **Il direttore non cancella più il triangolo appena segnato da un giocatore.**
+  Se un giocatore segnava dal telefono e il direttore toccava la stessa partita
+  prima che la sua pagina si aggiornasse, vinceva il punteggio vecchio. Ora il
+  tocco viene rifiutato, e la card mostra subito il punteggio vero.
 - **L'indirizzo della vetrina si scrive anche dal telefono.** Il dominio del
   sito stava sulla stessa riga del nome e gli lasciava poche lettere: ora sul
   telefono sta sopra, e il nome ha la riga intera.

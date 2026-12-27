@@ -24,6 +24,7 @@ from utils import (
 from models.match.services import RackService
 from models.status_enum import MatchStatus
 from models.live_event import emit_gara_event, emit_match_event
+from utils.card_partita import rifiuto_punteggio_superato
 from utils.route_helpers import handle_service_action, safe_json_error
 from utils.safe_redirect import safe_next_url
 
@@ -136,6 +137,11 @@ def punteggio_partita(match_id):
     consentito, motivo = AdvancedRoundManager.can_modify_match(match_id)
     if not consentito:
         return jsonify({"success": False, "error": str(motivo)}), 409
+    superato = rifiuto_punteggio_superato(
+        [corrente.player1_score, corrente.player2_score]
+    )
+    if superato is not None:
+        return superato
 
     try:
         # Gli stepper mandano un punteggio a ogni tocco: a meta' partita il
