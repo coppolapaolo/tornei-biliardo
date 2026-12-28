@@ -82,6 +82,25 @@ def _prova(chi, esercizio, quando=QUANDO) -> ChallengeAttempt:
     )
 
 
+def _gara_senza_date(uno, due) -> None:
+    """Una gara giocata, con iscrizione e partita senza alcun orario."""
+    gara = _gara()
+    iscrizione = _salva(Inscription(gara_id=gara.id, user_id=uno.id))
+    partita = _salva(
+        Match(
+            gara_id=gara.id,
+            round_number=1,
+            player1_id=uno.id,
+            player2_id=due.id,
+            status=MatchStatus.CLOSED_UNILATERALLY.value,
+        )
+    )
+    # Dopo l'inserimento: alla nascita il default metterebbe l'ora di adesso.
+    iscrizione.created_at = None
+    partita.created_at = partita.ended_at = None
+    db.session.flush()
+
+
 def _tappe(user) -> set:
     return {codice for a in avanzamenti(user.id) for codice in a.raggiunte}
 
@@ -110,6 +129,13 @@ class TestTappe:
             )
         )
         assert _tappe(io) == {"iscrizione", "gara_giocata"}
+
+    def test_senza_data_vale_il_giorno_della_gara(self, db_session):
+        """Le righe più vecchie non dicono quando sono nate."""
+        io, altro = _utente(), _utente()
+        _gara_senza_date(io, altro)
+        (gioca,) = [a for a in avanzamenti(io.id) if a.percorso.codice == "gioca"]
+        assert gioca.raggiunte == {"iscrizione": GIORNO, "gara_giocata": GIORNO}
 
     def test_una_gara_di_prova_non_conta(self, db_session):
         io = _utente()
@@ -226,6 +252,22 @@ class TestPagine:
         html = client.get("/dashboard").text
         assert "Fatto: il tuo primo esercizio" in html
         assert "Rifai un esercizio in un altro giorno" in html
+
+    @pytest.mark.parametrize(
+        "ruolo, indirizzo",
+        [
+            ("player", "/dashboard"),
+            ("player", "/player/percorsi"),
+            ("admin", "/admin/kpi/"),
+        ],
+    )
+    def test_si_apre_anche_con_righe_senza_data(
+        self, logged_in_client, ruolo, indirizzo
+    ):
+        client, user = logged_in_client(role=ruolo)
+        _gara_senza_date(user, _utente())
+        db.session.commit()
+        assert client.get(indirizzo).status_code == 200
 
     def test_ogni_comando_porta_a_una_pagina_che_si_apre(self, entrato):
         client, user = entrato

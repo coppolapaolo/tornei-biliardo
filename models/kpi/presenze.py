@@ -65,7 +65,8 @@ def presenze_in_sfida(
 def _in_gara(
     giocatore: Any, trio: bool, dal: Optional[datetime], user_id: Optional[int]
 ) -> Any:
-    fine = func.coalesce(Match.ended_at, Match.created_at)
+    # Le partite più vecchie possono non avere orari: vale il giorno della gara.
+    fine = func.coalesce(Match.ended_at, Match.created_at, Gara.date)
     query = (
         select(
             Match.id,

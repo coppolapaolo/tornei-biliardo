@@ -139,6 +139,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **I KPI e la home si aprono anche con le iscrizioni più vecchie.** Alcune non
+  hanno la data in cui sono nate, e leggere i percorsi si fermava con un errore
+  500: per l'amministratore nei KPI, per quei giocatori nella home. Ora vale il
+  giorno della gara, come già per le gare concluse senza orario.
 - **Due salvataggi nello stesso istante riescono entrambi.** Se due persone
   segnavano insieme, il database poteva rifiutare subito una delle due, e chi
   aveva premuto leggeva un errore generico. Ora il secondo aspetta il primo, di
