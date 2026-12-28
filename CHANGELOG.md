@@ -26,6 +26,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
   contano. Prende il posto delle statistiche delle sfide, che non contavano le
   gare (ADR-111).
+- **Il punteggio di un esercizio si segna con un tocco.** Al posto di «−», «+» e
+  «Registra la prova» ci sono i numeri: quello che si tocca è già registrato, e
+  «Annulla l'ultima» lo toglie. Vale nella pagina dell'esercizio, col telefono
+  in orizzontale e nelle sedute; oltre 20, o senza un massimo, la cifra si può
+  scrivere. Mentre ci si allena lo schermo del telefono resta acceso.
 - **La variante ribaltata vale anche con un bersaglio.** Un esercizio colpo per
   colpo può avere destra e sinistra da un disegno solo: scelta la parte, si
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca

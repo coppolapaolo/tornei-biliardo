@@ -11,7 +11,8 @@ e discende dalla misura e dal «quanto farne»:
   è il gesto del foglio di carta;
 * oltre dieci, tiro per tiro — trenta tiri non si contano a mente — con la
   possibilità di scrivere il totale se si è contato da sé;
-* col punteggio, il tastierino meno · cifra · più e «Registra la prova»,
+* col punteggio, una fila di tasti anche lui fin dove i numeri stanno sullo
+  schermo (`score_keys`), e oltre il tastierino con «Registra la prova»:
   tante volte quante prove dice la voce (ADR-072): la casella è
   l'aggregazione. Se l'esercizio si registra colpo per colpo, si va nella
   schermata del catalogo e la prova torna qui;
@@ -150,6 +151,13 @@ class SessionView:
         if self.item is None or self.item.challenge is None:
             return None
         return self.item.challenge.max_score
+
+    @property
+    def score_keys(self) -> Sequence[int]:
+        """I punteggi da toccare: gli stessi della schermata dell'esercizio."""
+        from ..challenge.recording import score_keys
+
+        return score_keys(self.max_score) if self.dock == "scores" else ()
 
     @property
     def progress_pct(self) -> int:

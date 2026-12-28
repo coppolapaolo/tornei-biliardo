@@ -183,15 +183,15 @@ def test_una_prova_alla_volta_e_la_casella_e_la_media(app, client):
     voce = _voce(sheet_id)
 
     pagina = client.get(f"/schede/seduta/{session_id}").get_data(as_text=True)
-    assert "data-score-save" in pagina
-    assert "Registra la prova 1 di 2" in pagina
+    assert 'data-score="10"' in pagina
+    assert "Prova 1 di 2" in pagina
 
     uno = client.post(
         f"/schede/seduta/{session_id}/prova",
         json={"item_id": voce.id, "score": 6, "at": 0},
     )
     assert uno.status_code == 200, uno.get_data(as_text=True)
-    assert "Registra la prova 2 di 2" in uno.get_json()["dock_html"]
+    assert "Prova 2 di 2" in uno.get_json()["dock_html"]
 
     due = client.post(
         f"/schede/seduta/{session_id}/prova",
@@ -213,7 +213,7 @@ def test_una_prova_alla_volta_e_la_casella_e_la_media(app, client):
         json={"item_id": voce.id, "at": 0},
     )
     assert tolta.status_code == 200
-    assert "Registra la prova 2 di 2" in tolta.get_json()["dock_html"]
+    assert "Prova 2 di 2" in tolta.get_json()["dock_html"]
 
 
 # ── colpo per colpo, dalla schermata del catalogo ──────────────────────────

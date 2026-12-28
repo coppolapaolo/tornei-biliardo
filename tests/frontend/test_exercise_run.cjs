@@ -2,7 +2,7 @@
  * Headless automation per static/js/exercise-run.js — i comandi della cornice
  * di esecuzione di un esercizio (fase 5a).
  *
- * 1. più e meno muovono la cifra dentro 0…massimo, e le barrette la seguono;
+ * 1. più e meno muovono la cifra dentro 0…massimo, e nel campo si può scrivere;
  * 2. «Registra» spedisce il punteggio, con la variante accesa;
  * 3. la risposta porta il pezzo «come sta andando» già disegnato dal server:
  *    la pagina lo sostituisce, non lo ricompone;
@@ -11,7 +11,8 @@
  * 6. l'annulla chiama la sua route e ridisegna lo stesso pezzo;
  * 7. un errore del server si mostra e non tocca la pagina;
  * 8. i due formati (verticale e tabellone) si aggiornano insieme;
- * 9. l'altezza dei comandi viene detta al CSS.
+ * 9. l'altezza dei comandi viene detta al CSS;
+ * 11. coi numeri da toccare il tocco *è* la registrazione, e uno solo.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -43,13 +44,15 @@ const LOGIN = {
   },
 };
 
-function pagina({ passFail = false, max = 3, risposte = [] } = {}) {
+function pagina({ passFail = false, tasti = false, max = 3, risposte = [] } = {}) {
   const comandi = passFail
     ? `<button data-outcome="true"></button><button data-outcome="false"></button>`
+    : tasti
+    ? [0, 1, 2, 3].map((n) => `<button data-score="${n}">${n}</button>`).join("")
     : `<button data-score-step="-1"></button>
        <span data-score-display>0</span>
        <button data-score-step="1"></button>
-       <div data-score-pips><span data-pip="0"></span><span data-pip="1"></span><span data-pip="2"></span></div>
+       <input data-score-display value="0">
        <button data-record><span data-record-label>Registra la prova</span></button>`;
   const dom = new JSDOM(
     `<div data-run data-pass-fail="${passFail}" data-max-score="${max}"
@@ -91,14 +94,14 @@ const ok = (extra) => Object.assign(
 );
 
 (async () => {
-  // 1. la cifra sta dentro 0…massimo, e le barrette la seguono
+  // 1. la cifra sta dentro 0…massimo, e il campo la segue
   {
     const p = pagina();
     p.$('[data-score-step="-1"]').click();
     assert.strictEqual(p.$("[data-score-display]").textContent, "0");
     for (let i = 0; i < 5; i++) p.$('[data-score-step="1"]').click();
     assert.strictEqual(p.$("[data-score-display]").textContent, "3");
-    assert.strictEqual(p.w.document.querySelectorAll("[data-pip].is-on").length, 3);
+    assert.strictEqual(p.$("input[data-score-display]").value, "3");
   }
 
   // senza tetto (max 0) si sale quanto si vuole
@@ -136,6 +139,38 @@ const ok = (extra) => Object.assign(
     await p.attesa();
     assert.deepStrictEqual(p.chiamate[0].body, { passed: false });
     assert.strictEqual(p.$("[data-drill-best]").textContent, "4");
+  }
+
+  // 1b. il numero scritto a mano vale quanto quello composto, tetto compreso
+  {
+    const p = pagina({ max: 90, risposte: [ok()] });
+    const campo = p.$("input[data-score-display]");
+    const scrivi = (v) => {
+      campo.value = v;
+      campo.dispatchEvent(new p.w.Event("change"));
+    };
+    scrivi("120");
+    assert.strictEqual(p.$("span[data-score-display]").textContent, "90");
+    scrivi("87");
+    p.$("[data-record]").click();
+    await p.attesa();
+    assert.deepStrictEqual(p.chiamate[0].body, { score: 87 });
+    assert.strictEqual(campo.value, "0");
+  }
+
+  // 11. i numeri da toccare: un tocco, una prova, anche con due tocchi vicini
+  {
+    const p = pagina({ tasti: true, risposte: [ok(), ok()] });
+    p.$('[data-score="2"]').click();
+    assert.strictEqual(p.$('[data-score="3"]').disabled, true, "in attesa non si tocca altro");
+    p.$('[data-score="2"]').click();
+    await p.attesa();
+    assert.strictEqual(p.chiamate.length, 1);
+    assert.deepStrictEqual(p.chiamate[0].body, { score: 2 });
+    // Lo zero è una prova come le altre, non un tasto spento.
+    p.$('[data-score="0"]').click();
+    await p.attesa();
+    assert.deepStrictEqual(p.chiamate[1].body, { score: 0 });
   }
 
   // 6. l'annulla

@@ -778,7 +778,7 @@ hints:
 
   - id: allenamento.punteggio
     label: "Il punteggio della prova"
-    short: "Più e meno compongono il punteggio, che non sale oltre il massimo dell'esercizio. «Registra la prova» lo salva e riporta la cifra a zero, pronta per la prossima."
+    short: "Tocca quanti punti hai fatto: la prova è già registrata. Se sbagli numero, «Annulla l'ultima». Oltre 20, o senza un massimo, scrivi la cifra e tocca «Registra la prova»."
     anchor: allenamento-punteggio
     screens: [challenge.training_session]
     page: challenge
