@@ -26,8 +26,6 @@
   var maxScore = parseInt(root.dataset.maxScore, 10) || 0;
   var msg = {
     recording: root.dataset.msgRecording,
-    error: root.dataset.msgError,
-    network: root.dataset.msgNetwork,
     undoError: root.dataset.msgUndoError,
     session: root.dataset.msgSession
   };
@@ -93,7 +91,15 @@
       var best = data.best_score;
       setText('[data-drill-best]', best === null || best === undefined ? '—' : best);
     }
-    all('[data-undo]').forEach(function (b) { b.disabled = !data.attempts_count; });
+    sulServer = data.attempts_count > 0;
+    accendiAnnulla();
+  }
+
+  // C'è qualcosa da annullare se una prova è sul server, o se aspetta la rete.
+  var sulServer = all('[data-undo]').some(function (b) { return !b.disabled; });
+  function accendiAnnulla() {
+    var spento = !sulServer && !window.c7Prove.quante(root.dataset.recordUrl);
+    all('[data-undo]').forEach(function (b) { b.disabled = spento; });
   }
 
   var busy = false;
@@ -136,6 +142,22 @@
     });
   }
 
+  /* Una prova passa sempre dalla coda di `prove-in-attesa.js`: se la rete manca
+     resta lì e parte da sola quando torna. Il ridisegno arriva con l'evento,
+     che la risposta sia di adesso o di una prova segnata dieci minuti fa. */
+  function mostraAttesa() {
+    var quante = window.c7Prove.quante(root.dataset.recordUrl);
+    setText('[data-run-waiting-count]', quante);
+    all('[data-run-waiting]').forEach(function (el) { el.hidden = !quante; });
+    accendiAnnulla();
+    tellDockHeight();
+  }
+  document.addEventListener('c7:prove-attesa', function () { if (!busy) mostraAttesa(); });
+  document.addEventListener('c7:prova-risposta', function (e) {
+    if (e.detail.recordUrl !== root.dataset.recordUrl) return;
+    redraw(e.detail.dati);
+  });
+
   function record(payload) {
     if (busy) return;
     lock(true);
@@ -149,18 +171,15 @@
     var variant = window.c7Variante.id();
     if (variant) payload.variant_id = variant;
 
-    function done() {
-      lock(false);
-      labels.forEach(function (pair) { pair[0].textContent = pair[1]; });
-    }
-    post(root.dataset.recordUrl, payload).then(function (data) {
-      if (!data.success) { fail(data.error || msg.error); return; }
-      redraw(data);
-      score = 0;
-      showScore();
-    }).catch(function (e) {
-      fail(e && e.sessioneScaduta && msg.session ? msg.session : msg.network);
-    }).then(done);
+    window.c7Prove.registra(root.dataset.recordUrl, root.dataset.undoUrl, payload)
+      .then(function (esito) {
+        if (esito === 'sessione') fail(msg.session);
+        score = 0;
+        showScore();
+        lock(false);
+        labels.forEach(function (pair) { pair[0].textContent = pair[1]; });
+        mostraAttesa();
+      });
   }
 
   // Superato / non superato: un tocco, una prova. Niente conferma: la via
@@ -183,6 +202,8 @@
   all('[data-undo]').forEach(function (button) {
     button.addEventListener('click', function () {
       if (busy) return;
+      // L'ultima può non essere ancora partita: allora si toglie dalla coda.
+      if (window.c7Prove.annullaInAttesa(root.dataset.recordUrl)) return;
       lock(true);
       post(root.dataset.undoUrl, null).then(function (data) {
         if (!data.success) { fail(data.error || msg.undoError); return; }
@@ -197,13 +218,12 @@
   // Sotto lg i comandi stanno fissi al posto della nav: la loro altezza vera
   // va detta al CSS, perché il contenuto possa scorrere fin sopra.
   var dock = document.querySelector('[data-run-dock]');
-  if (dock) {
-    var tell = function () {
-      document.documentElement.style.setProperty('--c7-run-dock-h', dock.offsetHeight + 'px');
-    };
-    tell();
-    window.addEventListener('resize', tell);
+  function tellDockHeight() {
+    if (!dock) return;
+    document.documentElement.style.setProperty('--c7-run-dock-h', dock.offsetHeight + 'px');
   }
+  window.addEventListener('resize', tellDockHeight);
 
   showScore();
+  mostraAttesa();
 })();

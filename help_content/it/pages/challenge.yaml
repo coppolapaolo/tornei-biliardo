@@ -150,7 +150,7 @@ blocks:
       - title: "Se sbagli tasto, «Annulla l'ultima»"
         text: "Toglie l'ultima prova registrata, in fondo alla schermata. Serve proprio perché basta un tocco per registrare: l'errore si corregge dopo, non prima."
       - title: "Riprova quante volte vuoi"
-        text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni."
+        text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni. Se manca la rete la prova resta sul telefono e parte da sola quando torna: tieni aperta la pagina, o riapri il sito più tardi."
       - title: "Quando basta, tocca «Ho finito»"
         text: "Torni a «Oggi», dove l'esercizio appena fatto ti aspetta in cima per la prossima volta. Le prove restano nel tuo storico."
 

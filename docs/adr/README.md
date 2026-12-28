@@ -123,6 +123,7 @@ Crea un ADR quando:
 | ADR-107 | [I percorsi di scoperta: un passo alla volta, letto dai fatti](ADR-107-percorsi-di-scoperta.md) | Accepted | 2026-12-27 |
 | ADR-108 | [Via punti, livelli e badge: al loro posto i fatti](ADR-108-via-punti-livelli-e-badge.md) | Accepted | 2026-12-27 |
 | ADR-109 | [«Segnala»: tre persone nascondono, chi ha scritto rimette in vista](ADR-109-segnala-un-contenuto.md) | Accepted | 2026-12-27 |
+| ADR-110 | [Le prove che aspettano la rete](ADR-110-prove-che-aspettano-la-rete.md) | Accepted | 2026-12-28 |
 
 ## Come Creare un Nuovo ADR
 
