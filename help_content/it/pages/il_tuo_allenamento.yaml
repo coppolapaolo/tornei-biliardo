@@ -12,8 +12,8 @@ blocks:
     text: >-
       Registrare le prove serve a qualcosa solo se poi qualcuno te le racconta.
       Lo fa la sezione **Allenamento** di «Le tue statistiche»: dice dove sei
-      forte, dove no, e se stai salendo. Ci arrivi anche da **Andamento**,
-      accanto a Esercizi, Schede ed Esami.
+      forte, dove no, e se stai salendo. Ci arrivi anche da **Oggi**, con
+      **«Come sto andando»**.
 
   - type: shot
     shot: andamento-radar
@@ -175,12 +175,11 @@ blocks:
 
   - type: heading
     id: per_oggi
-    title: "«Per oggi»: cosa conviene fare"
+    title: "«Per te»: cosa conviene fare"
 
   - type: text
     text: >-
-      Nella pagina **Esercizi** — la porta d'ingresso — sopra i preferiti c'è
-      **«Per oggi»**, con una o più proposte. Accanto a ognuna c'è scritto
+      In **Oggi** c'è **«Per te»**, con qualche proposta. Accanto a ognuna c'è scritto
       **perché** è lì: senza il motivo un consiglio non si segue, e non si può
       nemmeno contestare.
 
@@ -195,8 +194,8 @@ blocks:
   - type: text
     text: >-
       Un esercizio in cui sei **già al massimo** non te lo propone mai:
-      insistere lì non serve. E se nessuna delle quattro ha qualcosa da dire, la
-      sezione non compare — meglio nessun consiglio che uno a caso.
+      insistere lì non serve. E se nessuna delle quattro ha qualcosa da dire, trovi
+      gli esercizi più provati dagli altri.
 
   - type: heading
     id: difficolta_misurata

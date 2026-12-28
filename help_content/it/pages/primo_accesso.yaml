@@ -156,7 +156,7 @@ blocks:
   - type: text
     text: >-
       Su **telefono** c'è una barra in fondo allo schermo con le cinque
-      destinazioni principali: Dashboard, Sale, Sfide, Esercizi e Notifiche.
+      destinazioni principali: Dashboard, Sale, Sfide, Allenamento e Notifiche.
       La freccia in alto a sinistra torna sempre indietro di un passo.
 
   - type: shot

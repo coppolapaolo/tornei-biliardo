@@ -346,7 +346,7 @@ def test_la_seduta_aperta_sale_in_cima_a_oggi(app, client):
     session_id = _apri(client, sheet_id)
 
     pagina = client.get("/challenges/").get_data(as_text=True)
-    assert "Seduta cominciata" in pagina
+    assert "Seduta a metà" in pagina
     assert f"/schede/seduta/{session_id}" in pagina
 
 

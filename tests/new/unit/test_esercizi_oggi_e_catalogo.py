@@ -1,8 +1,7 @@
-"""«Oggi» e il catalogo che si filtra (redesign TPA ed esercizi, fase 4c).
+"""Il catalogo che si filtra (redesign TPA ed esercizi, fase 4c).
 
 La vista è di sola lettura e sta tutta in ``models/challenge/catalog_view.py``:
-qui si fissa che cosa filtra, come ordina, e che cosa propone la porta
-d'ingresso a chi ha una storia e a chi non ce l'ha.
+qui si fissa che cosa filtra e come ordina.
 """
 
 from __future__ import annotations
@@ -16,7 +15,6 @@ from models.challenge.catalog_view import (
     CatalogScope,
     CatalogSort,
     build_catalog,
-    build_today,
 )
 from models.challenge.models import Challenge, ChallengeFavorite, ChallengeRating
 from models.challenge.profile_service import ChallengeProfileService
@@ -194,28 +192,28 @@ class TestCatalogo:
         assert riga.best == 14 and riga.average_pct is None
 
 
-class TestOggi:
-    def test_chi_non_ha_storia_non_ha_niente_da_riprendere(self, db_session):
-        _esercizio(db_session, "Uno")
-        oggi = build_today(_utente(db_session).id)
-        assert oggi.resume is None
-        assert oggi.favorites == []
-        assert not oggi.is_empty
-
-    def test_si_riprende_l_ultimo_provato(self, db_session):
+class TestViste:
+    def test_per_me_e_il_mio_livello_e_quello_dopo_senza_i_saputi(self, db_session):
         u = _utente(db_session)
-        prima, dopo = _esercizio(db_session, "Prima"), _esercizio(db_session, "Dopo")
-        ChallengeService.record_attempt(u.id, prima.id, score=1)
-        ChallengeService.record_attempt(u.id, dopo.id, score=1)
-        assert build_today(u.id).resume.challenge.id == dopo.id
+        per_livello = {
+            n: _esercizio(db_session, f"Livello {n}", declared_level=n)
+            for n in (1, 2, 3, 4)
+        }
+        saputo = _esercizio(db_session, "Saputo", declared_level=2)
+        ChallengeService.record_attempt(u.id, per_livello[2].id, score=8)
+        for _n in range(3):
+            ChallengeService.record_attempt(u.id, saputo.id, score=10)
 
-    def test_niente_doppioni_fra_le_strisce(self, db_session):
+        vista = build_catalog(u.id, CatalogFilter(scope=CatalogScope.FOR_ME))
+        assert vista.livello == 2
+        assert set(_miei(vista, [*per_livello.values(), saputo])) == {
+            per_livello[2].id,
+            per_livello[3].id,
+        }
+
+    def test_mai_provati(self, db_session):
         u = _utente(db_session)
-        c = _esercizio(db_session, "Solo")
-        ChallengeService.record_attempt(u.id, c.id, score=1)
-        db_session.add(ChallengeFavorite(challenge_id=c.id, user_id=u.id))
-        db_session.flush()
-        oggi = build_today(u.id)
-        assert oggi.resume.challenge.id == c.id
-        assert c.id not in [x.challenge.id for x in oggi.favorites]
-        assert c.id not in [x.challenge.id for x in oggi.most_tried]
+        provato, mai = _esercizio(db_session, "Sì"), _esercizio(db_session, "No")
+        ChallengeService.record_attempt(u.id, provato.id, score=1)
+        vista = build_catalog(u.id, CatalogFilter(scope=CatalogScope.UNTRIED))
+        assert _miei(vista, [provato, mai]) == [mai.id]

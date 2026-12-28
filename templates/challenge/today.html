@@ -2,174 +2,119 @@
 {% import "challenge/_exercise_bits.html" as ex with context %}
 
 {# templates/challenge/today.html — 7c
-   «Oggi»: la porta d'ingresso degli esercizi (canvas «TPA ed esercizi»,
-   artboard «B · Oggi», decisione D3).
+   «Oggi»: la porta dell'allenamento (`models/challenge/oggi.py`).
 
-   Una porta, non un cruscotto: dice da dove ripartire e ha dietro il catalogo.
-   Oggi propone ciò che esiste — l'ultimo esercizio da riprendere, i preferiti,
-   i più provati. La scheda in corso (fase 6), gli obiettivi e il consiglio «per
-   oggi» (fase 7) entreranno qui, sopra, quando nasceranno: niente segnaposto
-   vuoti nel frattempo. #}
+   Una proposta sola in cima, sulla card scura: la seduta a metà, o l'ultimo
+   esercizio, o l'invito a cominciare. Catalogo, schede ed esami hanno la loro
+   linguetta: qui non si ripetono. #}
 
-{% block title %}{{ _("Esercizi") }}{% endblock %}
-{% block page_title %}{{ _("Esercizi") }}{% endblock %}
-{% block page_sub %}{{ today_label }}{% endblock %}
-{% block page_actions %}
-{% if feature_visible('challenge.create_challenge') %}
-<a href="{{ url_for('challenge.create_challenge') }}" class="btn btn-success btn-sm">{{ _("Nuovo esercizio") }}</a>
-{% endif %}
-{% endblock %}
+{% block title %}{{ _("Allenamento") }}{% endblock %}
+{% block page_title %}{{ _("Allenamento") }}{% endblock %}
+{# Non `capitalize`: in inglese abbasserebbe la maiuscola del mese. #}
+{% block page_sub %}{% set giorno = oggi.giorno|dateformat('EEEE d MMMM') %}{{ giorno[0]|upper }}{{ giorno[1:] }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px" data-exercise-list>
+<div class="c7-stack">
 
-  {% set room = 'esercizi' %}
+  {% set room = 'oggi' %}
   {% include "components/_training_rooms.html" %}
 
-  {# ── La seduta lasciata a metà, se c'è ─────────────────────────────── #}
-  {# Sta sopra tutto e prima del catalogo vuoto: chi ha una seduta aperta la
-     vuole riprendere, e il resto della pagina non c'entra. #}
-  {% if seduta_aperta and feature_visible('sheet.run') %}
-  <section class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("Seduta cominciata") }}</div>
-    <h2 style="margin:6px 0 10px;font-size:calc(20 * var(--c7-tpx));font-weight:800;letter-spacing:-.03em">
-      {{ seduta_aperta.sheet.name }}
-    </h2>
-    <p style="margin:0;font-size:calc(13 * var(--c7-tpx));font-weight:600;opacity:.85">
-      {{ _("L'hai cominciata %(quando)s.", quando=seduta_aperta.started_at|day_friendly) }}
-    </p>
-    <a href="{{ url_for('sheet.run', session_id=seduta_aperta.id) }}"
-       class="btn btn-primary w-100" style="margin-top:14px">{{ _("Riprendi la seduta") }}</a>
-  </section>
-  {% endif %}
+  <div class="c7-cols">
+    <div class="c7-stack">
 
-  {# ── Gli obiettivi aperti ──────────────────────────────────────────── #}
-  {# Sotto la seduta da riprendere e sopra tutto il resto: se uno si è dato un
-     traguardo, è il motivo per cui è qui. «Lascia» non c'è — è un comando che
-     si va a cercare, e si cerca nell'andamento. #}
-  {% if obiettivi and feature_visible('player.statistiche') %}
-  <section class="c7-card">
-    <div class="c7-sechead">
-      <h2>{{ _("I tuoi obiettivi") }}</h2>
-      <a class="c7-sechead__note" href="{{ url_for('player.statistiche', sezione='allenamento', _anchor='obiettivi') }}">{{ _("Il tuo allenamento") }}</a>
-    </div>
-    {% set obiettivi_lasciabili = false %}
-    {% include "challenge/_obiettivi.html" %}
-  </section>
-  {% endif %}
-
-  {% if today.is_empty %}
-  <div class="c7-empty">
-    <div class="c7-empty__ico"><i class="fas fa-bullseye"></i></div>
-    <h2 class="c7-empty__title">{{ _("Catalogo vuoto") }}</h2>
-    <p class="c7-empty__text">{{ _("Non ci sono ancora esercizi da provare.") }}</p>
-  </div>
-  {% else %}
-
-  {# ── Da dove ripartire ─────────────────────────────────────────────── #}
-  {% if today.resume %}
-  {% set c = today.resume.challenge %}
-  <section class="c7-card c7-card--accent" data-help="esercizi-riprendi">
-    <div class="c7-kicker">{{ _("Riprendi da qui") }}</div>
-    <h2 style="margin:6px 0 10px;font-size:calc(20 * var(--c7-tpx));font-weight:800;letter-spacing:-.03em">{{ c.get_display_name() }}</h2>
-    {{ ex.tags(c) }}
-    <p style="margin:12px 0 0;font-size:calc(13 * var(--c7-tpx));font-weight:600;opacity:.85">
-      {{ _("L'ultima volta: %(when)s.", when=today.resume.mine.last_attempted_at|day_friendly) }}
-      {{ ex.my_line(today.resume) }}.
-    </p>
-    <div class="c7-duo" style="margin-top:14px">
-      <a href="{{ url_for('challenge.training_session', challenge_id=c.id) }}" class="btn btn-primary">{{ _("Comincia") }}</a>
-      <a href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}" class="btn btn-secondary">{{ _("La scheda") }}</a>
-    </div>
-  </section>
-  {% else %}
-  <section class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("Per cominciare") }}</div>
-    <h2 style="margin:6px 0 8px;font-size:calc(20 * var(--c7-tpx));font-weight:800;letter-spacing:-.03em">{{ _("Scegli un esercizio e provalo") }}</h2>
-    <p style="margin:0;font-size:calc(13 * var(--c7-tpx));font-weight:600;opacity:.85">{{ _("Registri una prova dopo l'altra, e la prossima volta riparti da qui.") }}</p>
-    <a href="{{ url_for('challenge.challenge_catalog') }}" class="btn btn-primary w-100" style="margin-top:14px">{{ _("Apri il catalogo") }}</a>
-  </section>
-  {% endif %}
-
-  {# ── Per oggi ──────────────────────────────────────────────────────── #}
-  {# La porta smette di essere un elenco e diventa una proposta (#175).
-     Ogni consiglio porta con sé il **perché**: un consiglio che non si capisce
-     non si segue, e senza il motivo non si può nemmeno contestare.
-
-     Sta sotto «riprendi» perché chi ha lasciato qualcosa a metà vuole quello;
-     sopra i preferiti perché i preferiti sono i tre che si sanno già fare, ed
-     è il difetto che questa sezione esiste per correggere. #}
-  {% if consigli %}
-  <div class="c7-sechead" data-help="esercizi-per-oggi">
-    <h2>{{ _("Per oggi") }}</h2>
-  </div>
-  {% for consiglio in consigli %}
-  {% set c = consiglio.challenge %}
-  <section class="c7-card">
-    <div class="c7-kicker">{{ consiglio.kicker }}</div>
-    <div class="d-flex align-items-center gap-3" style="margin-top:6px">
-      <div class="flex-fill" style="min-width:0">
-        <div class="c7-rows__title">{{ c.get_display_name() }}</div>
-        <div class="c7-rows__sub">{{ consiglio.reason }}</div>
+      {% if oggi.seduta %}
+      <section class="c7-card c7-card--accent" data-help="oggi-seduta">
+        <div class="c7-kicker">{{ _("Seduta a metà") }} · {{ _("%(n)s su %(tot)s", n=oggi.seduta.fatte, tot=oggi.seduta.voci) }}</div>
+        <h2 class="c7-oggi__title">{{ oggi.seduta.nome }}</h2>
+        <p class="c7-oggi__sub">
+          {{ _("L'hai cominciata %(quando)s.", quando=oggi.seduta.cominciata|day_friendly) }}
+          {%- if oggi.seduta.restano|length > 3 %} {{ ngettext("Resta %(num)s voce.", "Restano %(num)s voci.", oggi.seduta.restano|length) }}
+          {%- elif oggi.seduta.restano %} {{ _("Da fare: %(voci)s.", voci=oggi.seduta.restano|join(', ')) }}{% endif %}
+        </p>
+        <a href="{{ url_for('sheet.run', session_id=oggi.seduta.id) }}" class="btn btn-primary w-100">{{ _("Riprendi la seduta") }}</a>
+      </section>
+      {% elif oggi.riprendi %}
+      {% set c = oggi.riprendi.challenge %}
+      <section class="c7-card c7-card--accent" data-help="esercizi-riprendi">
+        <div class="c7-kicker">{{ _("Riprendi da qui") }}</div>
+        <h2 class="c7-oggi__title">{{ c.get_display_name() }}</h2>
+        <p class="c7-oggi__sub">
+          {{ _("L'ultima volta: %(when)s.", when=oggi.riprendi.mine.last_attempted_at|day_friendly) }}
+          {{ ex.my_line(oggi.riprendi) }}.
+        </p>
+        <div class="c7-duo">
+          <a href="{{ url_for('challenge.training_session', challenge_id=c.id) }}" class="btn btn-primary">{{ _("Comincia") }}</a>
+          <a href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}" class="btn btn-secondary">{{ _("La tua storia") }}</a>
+        </div>
+      </section>
+      {% elif oggi.catalogo_vuoto %}
+      <div class="c7-empty">
+        <div class="c7-empty__ico"><i class="fas fa-bullseye"></i></div>
+        <h2 class="c7-empty__title">{{ _("Catalogo vuoto") }}</h2>
+        <p class="c7-empty__text">{{ _("Non ci sono ancora esercizi da provare.") }}</p>
       </div>
-      <a href="{{ url_for('challenge.training_session', challenge_id=c.id) }}"
-         class="btn btn-primary btn-sm" style="flex-shrink:0">{{ _("Comincia") }}</a>
+      {% else %}
+      <section class="c7-card c7-card--accent">
+        <div class="c7-kicker">{{ _("Per cominciare") }}</div>
+        <h2 class="c7-oggi__title">{{ _("Scegli un esercizio e provalo") }}</h2>
+        <p class="c7-oggi__sub">{{ _("Registri una prova dopo l'altra, e la prossima volta riparti da qui.") }}</p>
+        <a href="{{ url_for('challenge.challenge_catalog') }}" class="btn btn-primary w-100">{{ _("Vedi gli esercizi") }}</a>
+      </section>
+      {% endif %}
+
+      {# Ogni riga dice perché è lì: un consiglio senza motivo non si segue. #}
+      {% if oggi.per_te %}
+      <section data-help="esercizi-per-oggi">
+        <div class="c7-sechead"><h2>{{ _("Per te") }}</h2></div>
+        <div class="c7-perte">
+          {% for proposta in oggi.per_te %}
+          {% set c = proposta.challenge %}
+          <a class="c7-perte__uno" href="{{ url_for('challenge.training_session', challenge_id=c.id) }}">
+            {% if c.image_filename %}
+            <img class="c7-perte__img" src="{{ challenge_image_url(c) }}" alt="" onerror="this.style.visibility='hidden'">
+            {% else %}<span class="c7-perte__img"><i class="fas fa-bullseye"></i></span>{% endif %}
+            <span>
+              <span class="c7-kicker d-block">{{ proposta.kicker }}</span>
+              <span class="c7-rows__title d-block">{{ c.get_display_name() }}</span>
+              <span class="c7-rows__sub d-block">{{ proposta.reason }}</span>
+            </span>
+            <i class="fas fa-play" aria-hidden="true"></i>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
     </div>
-  </section>
-  {% endfor %}
-  {% endif %}
 
-  {% if today.favorites %}
-  <div class="c7-sechead">
-    <h2>{{ _("I tuoi preferiti") }}</h2>
-    <a class="c7-sechead__note" href="{{ url_for('challenge.challenge_catalog', vista='preferiti') }}">{{ _("Tutti") }}</a>
+    <div class="c7-stack">
+      <section class="c7-card" data-help="oggi-sette-giorni">
+        <div class="c7-sechead" style="margin:0;justify-content:space-between">
+          <h2>{{ _("Ultimi sette giorni") }}</h2>
+          {% if feature_visible('player.statistiche') %}
+          <a class="c7-sechead__note" href="{{ url_for('player.statistiche', sezione='allenamento') }}">{{ _("Come sto andando") }}</a>
+          {% endif %}
+        </div>
+        <ol class="c7-giorni" aria-label="{{ ngettext("Ti sei allenato in %(num)s giorno su sette", "Ti sei allenato in %(num)s giorni su sette", oggi.giorni_allenati) }}">
+          {% for giorno in oggi.settimana %}
+          <li class="c7-giorni__uno{{ ' is-fatto' if giorno.allenato }}{{ ' is-oggi' if giorno.oggi }}" title="{{ giorno.data|dateformat('EEEE d MMMM') }}">
+            <span class="c7-giorni__bilia"></span>{{ giorno.lettera }}
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      {% if obiettivi and feature_visible('player.statistiche') %}
+      <section class="c7-card" data-help="oggi-obiettivi">
+        <div class="c7-sechead" style="margin:0"><h2>{{ _("I tuoi obiettivi") }}</h2></div>
+        {% for obiettivo in obiettivi %}
+        <div class="c7-goal__top" style="margin-top:12px">
+          <span class="c7-goal__t">{{ obiettivo.title }}</span>
+          <span class="c7-goal__v c7-num">{{ obiettivo.current_label }} / {{ obiettivo.target }}{{ obiettivo.unit }}</span>
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </div>
   </div>
-  {% for card in today.favorites %}{{ ex.card(card) }}{% endfor %}
-  {% endif %}
-
-  {% if today.most_tried %}
-  <div class="c7-sechead">
-    <h2>{{ _("I più provati") }}</h2>
-  </div>
-  {% for card in today.most_tried %}{{ ex.card(card) }}{% endfor %}
-  {% endif %}
-
-  <a href="{{ url_for('challenge.challenge_catalog') }}" class="c7-card d-flex align-items-center gap-3"
-     style="color:inherit;text-decoration:none" data-help="esercizi-apri-catalogo">
-    <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas fa-layer-group"></i></span>
-    <span class="flex-fill">
-      <span class="c7-rows__title d-block">{{ _("Apri il catalogo") }}</span>
-      <span class="c7-rows__sub d-block">{{ ngettext("%(num)s esercizio, da filtrare per abilità, gesto, livello e voto", "%(num)s esercizi, da filtrare per abilità, gesto, livello e voto", today.total) }}</span>
-    </span>
-    <i class="fas fa-chevron-right" style="font-size:calc(11 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-  </a>
-  {% endif %}
-
-  {# Le schede sono l'altra porta dell'allenamento: qui si pesca un esercizio
-     alla volta, là si segue una sequenza decisa prima. La scheda in corso
-     salirà in cima a questa pagina quando ci sarà una seduta da riprendere
-     (fase 6c): per ora il collegamento sta dove sta il catalogo. #}
-  {% if feature_visible('sheet.index') %}
-  <a href="{{ url_for('sheet.index') }}" class="c7-card d-flex align-items-center gap-3"
-     style="color:inherit;text-decoration:none">
-    <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas fa-list-check"></i></span>
-    <span class="flex-fill">
-      <span class="c7-rows__title d-block">{{ _("Le tue schede") }}</span>
-      <span class="c7-rows__sub d-block">{{ _("La sequenza di esercizi che fai in sala, nell'ordine in cui la fai") }}</span>
-    </span>
-    <i class="fas fa-chevron-right" style="font-size:calc(11 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-  </a>
-  {% endif %}
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-  window.challengeCatalogMessages = {
-    favAdd: {{ _("Aggiungi ai preferiti")|tojson }},
-    favRemove: {{ _("Rimuovi dai preferiti")|tojson }},
-    favError: {{ _("Non è stato possibile aggiornare i preferiti.")|tojson }}
-  };
-</script>
-<script src="{{ url_for('static', filename='js/challenge-catalog.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

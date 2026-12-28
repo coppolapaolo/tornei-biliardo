@@ -19,33 +19,40 @@ blocks:
 
   - type: heading
     id: catalogo
-    title: "Da dove si comincia: «Oggi» e il catalogo"
+    title: "Da dove si comincia: «Oggi» e gli esercizi"
 
   - type: text
     text: >-
-      La sezione **Esercizi** si apre su **«Oggi»**: non un elenco, ma il punto
-      da cui ripartire. In cima c'è **«Riprendi da qui»**, l'ultimo esercizio su
-      cui ti sei allenato, con com'è andata e il pulsante **«Comincia»**. Sotto
-      trovi **«Per oggi»** — la proposta di cosa allenare, col motivo accanto —
-      poi i tuoi **preferiti** e **i più provati**. La prima volta, quando una
-      storia non ce l'hai ancora, al suo posto c'è l'invito a sceglierne uno.
-      Se ti sei dato un obiettivo, la sua barra sta in cima: ne parla
-      [Il tuo allenamento](/aiuto/giocare/il_tuo_allenamento).
+      Nel menu tocca **Allenamento**. In alto ci sono quattro linguette:
+      **Oggi**, **Esercizi**, **Schede** ed **Esami**. Si apre su **Oggi**. In
+      cima trovi una cosa sola da fare: la **seduta a metà**, se ne hai
+      lasciata una aperta, o **«Riprendi da qui»**, l'ultimo esercizio che hai
+      provato. Sotto c'è **«Per te»**: qualche esercizio, col motivo scritto
+      accanto. Poi i **sette giorni** passati, una bilia colorata per ogni
+      giorno in cui ti sei allenato, e i tuoi obiettivi. Ne parla [Il tuo
+      allenamento](/aiuto/giocare/il_tuo_allenamento).
 
   - type: shot
     shot: esercizi-oggi
-    caption: "«Oggi»: la seduta lasciata a metà, i tuoi obiettivi, l'esercizio da riprendere, «Per oggi» e i più provati."
+    caption: "«Oggi»: la seduta lasciata a metà, «Per te» coi motivi, gli ultimi sette giorni e gli obiettivi."
 
   - type: text
     text: >-
-      **«Apri il catalogo»** porta a tutti gli esercizi. In alto la casella
-      **«Cerca un esercizio»** lascia a schermo solo le prove che contengono
-      quella parola, nel titolo o nelle istruzioni. Sotto, **Tutti**, **I miei**
-      e **Preferiti**, e poi i filtri.
+      La linguetta **Esercizi** mostra tutti gli esercizi coi loro disegni.
+      Sotto il nome leggi livello, abilità e come stai andando tu. La casella
+      **«Cerca»** lascia a schermo solo gli esercizi che contengono quella
+      parola, nel titolo o nelle istruzioni. Il cuore sul disegno mette
+      l'esercizio fra i preferiti. In fondo c'è **«Nuovo esercizio»**, per
+      crearne uno tuo.
 
   - type: shot
     shot: challenge-catalogo
-    caption: "Il catalogo filtrato per un'abilità: restano solo gli esercizi che la allenano."
+    caption: "Gli esercizi filtrati per un'abilità: restano solo quelli che la allenano."
+
+  - type: list
+    items:
+      - "**Per me**: gli esercizi del tuo livello e del gradino dopo, tolti quelli che sai già fare. Il tuo livello è il più alto in cui un esercizio ti riesce almeno sette volte su dieci, o in cui prendi almeno il 70% dei punti."
+      - "**Mai provati**, **Preferiti** e **Creati da me**: quello che dice il nome."
 
   - type: options
     items:
@@ -70,9 +77,10 @@ blocks:
 
   - type: text
     text: >-
-      Tocca un asse, poi una voce: i filtri **si sommano** — Posizione, col
-      draw, di livello 2. La voce accesa, ritoccata, si spegne. Accanto al
-      conteggio scegli l'ordine: **i più provati**, **voto**, **i più nuovi**.
+      I filtri stanno dietro il pulsante **«Filtri»**. Tocca una voce: i
+      filtri **si sommano**, per esempio Posizione, col draw, di livello 2. La
+      voce accesa, ritoccata, si spegne. In fondo scegli l'ordine: **i più
+      provati**, **voto**, **i più nuovi**.
 
   - type: note
     tone: info

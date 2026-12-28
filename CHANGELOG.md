@@ -32,6 +32,16 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
   numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
   (ADR-112).
+- **Allenamento è una voce sola, e «Oggi» dice da dove cominciare.** Nel menu
+  si tocca «Allenamento» e si trovano Oggi, Esercizi, Schede ed Esami. Oggi
+  mette in cima una cosa sola: la seduta lasciata a metà, o l'ultimo esercizio.
+  Poi propone qualche esercizio col motivo scritto accanto, e mostra gli ultimi
+  sette giorni con una bilia per ogni giorno di allenamento.
+- **Gli esercizi si scelgono dal disegno.** L'elenco è una griglia di disegni,
+  con livello, abilità e come sta andando chi guarda. «Per me» tiene quelli del
+  proprio livello e del gradino dopo, «Mai provati» quelli ancora da fare; gli
+  altri filtri stanno raccolti dietro un pulsante. Sul computer le pagine usano
+  tutta la larghezza.
 - **«Ho finito» dice com'è andata.** Finito un esercizio col totale si vede la
   media di oggi contro quella di prima, una bilia per prova, il record se è
   stato battuto e a che punto è l'obiettivo. Sotto c'è l'esercizio da fare

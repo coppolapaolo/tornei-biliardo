@@ -1,11 +1,9 @@
 {# templates/components/_training_rooms.html — 7c
-   Le quattro stanze dell'allenamento: Esercizi · Schede · Esami · Andamento
-   (canvas «TPA ed esercizi», `kit.area_tabs`).
+   Le quattro stanze dell'allenamento: Oggi · Esercizi · Schede · Esami.
 
-   Per chi usa l'app «esercizi» comprende schede ed esami: è la lezione del
-   primo giro del canvas, e questa striscia è il modo in cui l'app lo dice. La
-   quarta stanza è nata con l'andamento (fase 7a); fino ad allora le linguette
-   non c'erano perché metà delle stanze non c'erano.
+   Il menu ha una voce sola, «Allenamento»: questa striscia è l'unico modo di
+   passare dall'una all'altra, quindi sta in cima a tutte e quattro. Come si sta
+   andando non è una stanza: è in «Le tue statistiche».
 
    **Sono collegamenti, non viste**: quattro pagine diverse, quindi `<a>` e non
    i `<button>` di `.c7-vtabs`, che commuta sezioni dentro la stessa pagina. E
@@ -24,11 +22,13 @@
    Attesa dal chiamante: `room` col nome della stanza corrente. #}
 
 {% set stanze = [
-     ('esercizi', _("Esercizi"), 'challenge.today'),
+     ('oggi', _("Oggi"), 'challenge.today'),
+     ('esercizi', _("Esercizi"), 'challenge.challenge_catalog'),
      ('schede', _("Schede"), 'sheet.index'),
      ('esami', _("Esami"), 'exam.exam_catalog'),
-     ('andamento', _("Andamento"), 'challenge.andamento'),
    ] %}
+{# L'amministratore non si allena: «Oggi» lo manderebbe al catalogo. #}
+{% if current_user.is_admin %}{% set stanze = stanze[1:] %}{% endif %}
 {% set quante = namespace(n=0) %}
 {% for _chiave, _etichetta, endpoint in stanze %}
   {% if feature_visible(endpoint) %}{% set quante.n = quante.n + 1 %}{% endif %}

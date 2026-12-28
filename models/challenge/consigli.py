@@ -1,4 +1,4 @@
-"""«Per oggi»: che cosa conviene allenare, e perché (#175).
+"""«Per te»: che cosa conviene allenare, e perché (#175).
 
 Il catalogo lascia scegliere, e chi sceglie prende i tre esercizi che sa già
 fare. Questo modulo propone — e **dice sempre il motivo**, che non è un
@@ -31,7 +31,7 @@ from typing import Dict, List, Optional, Sequence
 from flask_babel import gettext as _
 
 from ..base import utc_now
-from .catalog_view import CatalogFilter, ExerciseCard, build_catalog
+from .catalog_view import SI_SALE, CatalogFilter, ExerciseCard, build_catalog
 from .difficulty import expected_for, measure_many
 from .models import Challenge
 from .vocabulary import CategoryAxis
@@ -51,14 +51,8 @@ DI_RECENTE = 7
 PORTATA_MIN = 35
 PORTATA_MAX = 80
 
-#: Sopra questa quota, su abbastanza prove, un esercizio è saputo: insistere non
-#: serve.
-SAPUTO = 90
-SAPUTO_PROVE = 3
-
-#: Finito un esercizio, quanto deve essere andato bene o male per cambiare
-#: gradino: sopra si propone il livello dopo, sotto quello prima.
-SI_SALE = 70
+#: Finito un esercizio, sotto questa quota si propone il livello prima; quello
+#: dopo da `SI_SALE` in su.
 SI_SCENDE = 40
 
 
@@ -75,25 +69,13 @@ class Advice:
         return self.card.challenge
 
 
-def _gia_saputo(card: ExerciseCard) -> bool:
-    """Se su questo esercizio non c'è più niente da prendere."""
-    mine = card.mine
-    if mine.attempts < SAPUTO_PROVE:
-        return False
-    quota = mine.recent_pct if mine.recent_pct is not None else mine.average_pct
-    if quota is not None and quota >= SAPUTO:
-        return True
-    massimo = card.challenge.max_score
-    return bool(massimo and mine.best is not None and mine.best >= massimo)
-
-
 def _giorni_fa(card: ExerciseCard) -> Optional[int]:
     quando = card.mine.last_attempted_at
     return (utc_now() - quando).days if quando else None
 
 
 def _proponibili(cards: Sequence[ExerciseCard]) -> List[ExerciseCard]:
-    return [c for c in cards if not _gia_saputo(c)]
+    return [c for c in cards if not c.saputo]
 
 
 # ────────────────────────────────────────────────────────────────────────
@@ -244,7 +226,7 @@ def prossimo_esercizio(
 
     La stessa abilità un gradino sopra se è andata bene, uno sotto se è andata
     male. Nel mezzo, senza un livello dichiarato o senza un esercizio adatto,
-    vale il primo consiglio di «Per oggi»; se tace anche quello, un altro
+    vale il primo consiglio di «Per te»; se tace anche quello, un altro
     esercizio della stessa abilità.
     """
     cards = [
@@ -359,6 +341,4 @@ __all__ = [
     "PORTATA_MAX",
     "PORTATA_MIN",
     "QUANTI",
-    "SAPUTO",
-    "SAPUTO_PROVE",
 ]

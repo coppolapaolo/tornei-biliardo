@@ -100,9 +100,11 @@ def test_i_tasti_larghi_del_referto_hanno_l_altezza_di_tocco():
     assert "var(--c7-touch)" in regola.group(1)
 
 
-def test_gli_esami_hanno_una_porta_anche_nella_nav_del_telefono():
+def test_gli_esami_hanno_una_porta_anche_dal_telefono():
+    """La voce «Allenamento» del menu, e da lì la linguetta."""
     text = BASE.read_text(encoding="utf-8")
     start = text.index('<nav class="c7-mobilenav">')
     nav = text[start : text.index("</nav>", start)]
-    assert "exam.exam_catalog" in nav
-    assert "nav_exam" in nav
+    assert "challenge.today" in nav
+    stanze = BASE.parent / "components" / "_training_rooms.html"
+    assert "exam.exam_catalog" in stanze.read_text(encoding="utf-8")

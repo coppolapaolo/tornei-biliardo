@@ -58,77 +58,27 @@ delete_challenge_image = ImagePathManager.delete_challenge_image
 @challenge_bp.route("/")
 @login_required
 def today():
-    """«Oggi»: la porta d'ingresso degli esercizi (D3).
+    """«Oggi»: la porta d'ingresso dell'allenamento (D3).
 
-    Dice da dove ripartire — l'ultimo esercizio, i preferiti, i più provati — e
-    ha dietro il catalogo. L'amministratore non si allena: va dritto al
-    catalogo, che per lui è uno strumento di gestione.
+    Dice da dove ripartire e che cosa conviene fare. L'amministratore non si
+    allena: va dritto al catalogo, che per lui è uno strumento di gestione.
     """
     if current_user.is_admin:
         return redirect(url_for("challenge.challenge_catalog"))
 
-    from datetime import timezone
-
-    from babel.dates import format_date
-    from flask_babel import get_locale
-
-    from models.base import utc_now
-    from models.challenge.catalog_view import build_today
+    from models.challenge.oggi import build_oggi
     from utils.local_time import resolve_timezone
 
     try:
-        oggi = utc_now().replace(tzinfo=timezone.utc).astimezone(resolve_timezone())
-        today_label = format_date(
-            oggi, format="EEEE d MMMM", locale=str(get_locale() or "it")
-        ).capitalize()
         return render_template(
             "challenge/today.html",
-            today=build_today(current_user.id),
-            today_label=today_label,
-            # La seduta lasciata a metà sale in cima a «Oggi»: è la cosa più
-            # probabile che chi apre l'app stia per fare (ADR-067, fase 6c).
-            seduta_aperta=_seduta_da_riprendere(current_user.id),
-            # E sotto, se uno si è dato un traguardo, il motivo per cui è qui.
+            oggi=build_oggi(current_user.id, resolve_timezone()),
             obiettivi=obiettivi_aperti(current_user.id),
-            # «Per oggi»: la porta smette di essere un elenco e diventa una
-            # proposta (#175). Ogni consiglio porta con sé il perché.
-            consigli=_consigli_per_oggi(current_user.id),
         )
     except Exception:
         current_app.logger.exception("«Oggi» degli esercizi non caricata")
         flash(_("Non è stato possibile caricare gli esercizi."), "danger")
         return redirect(url_for("dashboard.dashboard"))
-
-
-def _consigli_per_oggi(user_id):
-    """I consigli, o niente se nessuna regola ha presa.
-
-    Best-effort: un consiglio è un di più, e un errore nel calcolarlo non deve
-    portarsi via la porta d'ingresso degli esercizi.
-    """
-    from models.challenge.consigli import build_advice
-
-    try:
-        return build_advice(user_id)
-    except Exception:  # pragma: no cover - i consigli non bloccano «Oggi»
-        current_app.logger.warning("Consigli per oggi non calcolati", exc_info=True)
-        return []
-
-
-def _seduta_da_riprendere(user_id):
-    """La seduta di scheda lasciata aperta, se ce n'è una (ADR-067).
-
-    Una sola, la più recente: due sedute aperte su due schede diverse sono
-    possibili, ma «riprendi» è un invito, non un elenco — e chi ne ha due le
-    trova entrambe nella stanza delle schede.
-    """
-    from models.training_sheet.models import TrainingSession
-
-    return (
-        TrainingSession.query.filter_by(user_id=user_id, ended_at=None)
-        .order_by(TrainingSession.started_at.desc())
-        .first()
-    )
 
 
 @challenge_bp.route("/catalog")

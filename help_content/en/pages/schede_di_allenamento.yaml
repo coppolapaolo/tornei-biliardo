@@ -26,7 +26,7 @@ blocks:
 
   - type: text
     text: >-
-      **Sheets** sits next to **Drills**. Give the sheet a name and press
+      **Sheets** is a tab of **Training**. Give the sheet a name and press
       **«Create and compose»**: the form opens, and from there you add drills
       with **«Add a drill»**. The order matters — the warm-up goes first — and
       you change it by dragging an item from the handle on the left. The same
