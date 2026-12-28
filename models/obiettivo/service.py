@@ -12,7 +12,7 @@ l'obiettivo è stato raggiunto è un fatto, e i fatti non si tolgono (#184).
 from __future__ import annotations
 
 from datetime import timedelta
-from typing import List, Optional, Sequence
+from typing import List, Optional
 
 from flask_babel import gettext as _
 
@@ -33,6 +33,8 @@ from .kinds import (
 )
 from .models import TrainingGoal
 from .progress import (
+    GoalProgress,
+    build_all,
     valore_abilita,
     valore_corrente,
     valore_costanza,
@@ -241,8 +243,14 @@ def _prepara_costanza(
     goal.baseline = int(partenza) if partenza is not None else None
 
 
-def goals_for(user_id: int) -> Sequence[TrainingGoal]:
-    return TrainingGoalService.active(user_id)
+def obiettivi_aperti(user_id: int) -> List[GoalProgress]:
+    """Gli obiettivi aperti, già timbrati quelli raggiunti nel frattempo.
+
+    È la lettura delle pagine che li mostrano, e contiene una scrittura:
+    vedi ``TrainingGoalService.refresh``.
+    """
+    TrainingGoalService.refresh(user_id)
+    return build_all(TrainingGoalService.active(user_id))
 
 
-__all__ = ["TrainingGoalService", "goals_for"]
+__all__ = ["TrainingGoalService", "obiettivi_aperti"]

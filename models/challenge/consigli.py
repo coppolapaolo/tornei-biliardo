@@ -239,7 +239,7 @@ def build_advice(user_id: int, limit: int = QUANTI) -> List[Advice]:
     giocatore su cui nessuna regola ha presa. Meglio niente che un consiglio a
     caso: è il motivo per cui ogni regola può restituire ``None``.
     """
-    from ..andamento.view import Periodo, build_andamento
+    from ..andamento import UN_MESE, Finestra, build_andamento
     from ..challenge.vocabulary import CategoryAxis
     from ..obiettivo.service import TrainingGoalService
 
@@ -247,7 +247,9 @@ def build_advice(user_id: int, limit: int = QUANTI) -> List[Advice]:
     if not cards:
         return []
 
-    andamento = build_andamento(user_id, Periodo.MESE, CategoryAxis.ABILITA)
+    andamento = build_andamento(
+        user_id, Finestra.ultimi_giorni(UN_MESE), CategoryAxis.ABILITA
+    )
     obiettivi = TrainingGoalService.active(user_id)
 
     proposte: List[Optional[Advice]] = []

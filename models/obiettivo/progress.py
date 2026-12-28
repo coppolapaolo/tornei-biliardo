@@ -12,8 +12,8 @@ distinzione accademica:
   «Arrivare a 8 su 10 su Spot Shot Rally» parla della scala di quell'esercizio,
   e una casella di scheda è tarata altrimenti (ADR-067);
 * un obiettivo **su un'abilità** guarda l'andamento, dove catalogo e schede
-  entrano insieme sulla quota di ciò che era ottenibile (ADR-068). Lì la
-  domanda non è «quanto vale questo esercizio» ma «quanto bene tiro»;
+  entrano insieme sulla quota di ciò che era ottenibile (ADR-068), e il
+  progresso si misura sugli stessi esercizi di quando è nato (ADR-112);
 * la **costanza** conta i giorni, non le registrazioni: dieci tiri in una sera
   sono una volta sola.
 """
@@ -26,7 +26,15 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from flask_babel import gettext as _
 
-from ..andamento.view import Periodo, build_andamento, training_days
+from ..andamento import (
+    UN_MESE,
+    Finestra,
+    Osservazione,
+    confronta,
+    livello,
+    osservazioni_di,
+    training_days,
+)
 from ..base import utc_now
 from ..challenge.vocabulary import Abilita, CategoryAxis, Gesto
 from .kinds import FINESTRA_MEDIA, GoalKind, GoalRule
@@ -121,18 +129,47 @@ def valore_esercizio(
     return sum(ultime) / len(ultime)
 
 
-def valore_abilita(user_id: int, asse: CategoryAxis, valore: str) -> Optional[float]:
-    """La percentuale di una categoria, come la mostra l'andamento.
+def _della_categoria(
+    user_id: int, asse: CategoryAxis, valore: str
+) -> List[Osservazione]:
+    tutte, _senza_scala = osservazioni_di(user_id)
+    return [
+        o
+        for o in tutte
+        if valore in {voce.value for voce in _voci_di(o.challenge, asse)}
+    ]
 
-    Sulla finestra di un mese, la stessa su cui si apre la pagina: un obiettivo
-    che si misurasse su «Sempre» si muoverebbe sempre più piano man mano che lo
-    storico cresce, cioè punirebbe chi si allena da più tempo.
+
+def _voci_di(challenge: Any, asse: CategoryAxis) -> List[Any]:
+    return challenge.abilita if asse is CategoryAxis.ABILITA else challenge.gesti
+
+
+def valore_abilita(user_id: int, asse: CategoryAxis, valore: str) -> Optional[float]:
+    """La percentuale di una categoria nell'ultimo mese: da dove si parte.
+
+    Su un mese e non su «Sempre»: altrimenti si muoverebbe sempre più piano man
+    mano che lo storico cresce, cioè punirebbe chi si allena da più tempo.
     """
-    andamento = build_andamento(user_id, Periodo.MESE, asse)
-    for riga in andamento.radar_rows:
-        if riga.value.value == valore:
-            return float(riga.pct)
-    return None
+    sue = _della_categoria(user_id, asse, valore)
+    return livello(Finestra.ultimi_giorni(UN_MESE).fra(sue))
+
+
+def _abilita_da_quando_l_ho_posto(
+    goal: TrainingGoal, asse: CategoryAxis, valore: str
+) -> Optional[float]:
+    """Il punto di partenza, più il cambiamento **sugli stessi esercizi**.
+
+    Si confronta l'ultimo mese col mese che precedeva l'obiettivo (ADR-112):
+    un traguardo raggiunto passando a esercizi più facili non è raggiunto. Chi
+    nel mese ha fatto solo esercizi nuovi resta alla partenza: di lui non si sa
+    ancora se è cambiato.
+    """
+    sue = _della_categoria(goal.user_id, asse, valore)
+    adesso = Finestra.ultimi_giorni(UN_MESE).fra(sue)
+    if goal.baseline is None or not adesso:
+        return livello(adesso)
+    allora = Finestra.ultimi_giorni(UN_MESE, al=goal.created_at).fra(sue)
+    return max(0, min(goal.baseline + (confronta(adesso, allora).delta or 0), 100))
 
 
 def _settimana(giorno: date) -> tuple:
@@ -177,7 +214,7 @@ def valore_corrente(goal: TrainingGoal) -> Optional[float]:
         return valore_esercizio(goal.user_id, goal.challenge_id, goal.rule_enum)
     if kind is GoalKind.ABILITA and goal.axis and goal.axis_value:
         asse = CategoryAxis(goal.axis)
-        return valore_abilita(goal.user_id, asse, goal.axis_value)
+        return _abilita_da_quando_l_ho_posto(goal, asse, goal.axis_value)
     if kind is GoalKind.COSTANZA and goal.per_week:
         return valore_costanza(goal.user_id, goal.per_week)
     return None

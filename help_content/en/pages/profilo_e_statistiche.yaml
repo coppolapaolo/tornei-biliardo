@@ -196,6 +196,12 @@ blocks:
       - "**Podiums** and **Latest competitions** — tap a competition to open it."
       - "**In competitions and individual matches** — how many matches you win in each."
 
+  - type: text
+    text: >-
+      The fourth section, **Training**, says how much you changed on the same
+      drills and where you are strong: the page
+      [Your training](/aiuto/giocare/il_tuo_allenamento) tells you all about it.
+
   - type: note
     tone: info
     title: "With only a few matches"

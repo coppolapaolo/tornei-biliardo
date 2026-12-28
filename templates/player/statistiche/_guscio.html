@@ -25,7 +25,7 @@
     <input type="hidden" name="sezione" value="{{ sezione }}">
     <input type="hidden" name="periodo" value="{{ domanda.periodo.value }}">
     <nav class="c7-seg" aria-label="{{ _('Sezioni') }}">
-      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite")), ('gare', _("Gare"))] %}
+      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite")), ('gare', _("Gare")), ('allenamento', _("Allenamento"))] %}
       <a class="c7-seg__item{{ ' is-on' if chiave == sezione }}" href="{{ indirizzo(sezione=chiave) }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
@@ -33,6 +33,7 @@
       {% for periodo in periodi %}
       <a class="c7-chip{{ ' is-on' if periodo == domanda.periodo }}" href="{{ indirizzo(periodo=periodo) }}"{% if periodo == domanda.periodo %} aria-current="true"{% endif %}>{{ periodo.nome }}</a>
       {% endfor %}
+      {% block filtro_vista %}
       {% set nomi_viste = {'tornei': _("Solo tornei"), 'confermate': _("Tornei e sfide confermate"), 'tutte': _("Anche in attesa di conferma")} %}
       <label class="c7-chip">
         <select name="vista" onchange="this.form.submit()" aria-label="{{ _('Quali partite contano nei numeri') }}">
@@ -42,6 +43,7 @@
         </select>
         <i class="fas fa-chevron-down c7-chip__caret" aria-hidden="true"></i>
       </label>
+      {% endblock %}
     </div>
   </form>
 
@@ -67,6 +69,7 @@
   {% else %}
   <div class="c7-stat">{% block sezione %}{% endblock %}</div>
   {% endif %}
+  {% block sempre %}{% endblock %}
 </div>
 {% endblock %}
 

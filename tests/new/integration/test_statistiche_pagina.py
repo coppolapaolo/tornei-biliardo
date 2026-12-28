@@ -9,6 +9,9 @@ import pytest
 
 from models.base import db, utc_now
 from models.certificazione import Vista
+from models.challenge.models import Challenge, ChallengeAttempt
+from models.challenge.profile_service import ChallengeProfileService
+from models.challenge.vocabulary import Abilita, CategoryAxis
 from models.classification.models import GaraClassification, RoundClassification
 from models.competition.models import Gara
 from models.dashboard.gara_cards import is_conclusa
@@ -18,7 +21,12 @@ from models.match.models import Match
 from models.rating.models import MatchRatingHistory, RatingSystem
 from models.rating.storia import storia_di
 from models.statistiche.domanda import Domanda, Periodo
-from models.statistiche.pagina import pagina_gare, pagina_panoramica, pagina_partite
+from models.statistiche.pagina import (
+    pagina_allenamento,
+    pagina_gare,
+    pagina_panoramica,
+    pagina_partite,
+)
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.training_sheet.models import TrainingSession, TrainingSheet
 from models.user.models import User
@@ -283,8 +291,100 @@ class TestGare:
         assert len(self._arrivi(app, due)) == 1
 
 
+def _esercizio(titolo="Serie", massimo=10, abilita=(), **campi) -> Challenge:
+    esercizio = Challenge(
+        title=titolo,
+        description="…",
+        image_path="/static/challenges/x.png",
+        max_score=massimo,
+        **campi,
+    )
+    db.session.add(esercizio)
+    db.session.flush()
+    if abilita:
+        ChallengeProfileService.set_profile(
+            esercizio.id, abilita=[a.value for a in abilita], gesti=[]
+        )
+    return esercizio
+
+
+def _prova(user, esercizio, giorni_fa, **esito) -> None:
+    db.session.add(
+        ChallengeAttempt(
+            challenge_id=esercizio.id,
+            user_id=user.id,
+            completed=True,
+            attempted_at=utc_now() - timedelta(days=giorni_fa),
+            **esito,
+        )
+    )
+    db.session.flush()
+
+
+class TestAllenamento:
+    @staticmethod
+    def _sezione(app, user, periodo=Periodo.TRE_MESI):
+        with app.test_request_context():
+            domanda = Domanda.di(user.id, periodo, Vista.TUTTE)
+            return pagina_allenamento(domanda, CategoryAxis.ABILITA).allenamento
+
+    def test_un_record_batte_tutti_i_punteggi_di_prima(self, app, db_session):
+        user = _utente()
+        serie, prima_volta = _esercizio("Serie"), _esercizio("Mai fatto")
+        for giorni_fa, punti in ((200, 7), (150, 5), (20, 6), (10, 8), (5, 8)):
+            _prova(user, serie, giorni_fa, score=punti)
+        _prova(user, prima_volta, 3, score=9)
+
+        (record,) = self._sezione(app, user).record
+
+        assert (record.nome, record.cifra, record.prima_era) == ("Serie", "8", 7)
+
+    def test_un_record_di_prima_del_periodo_non_compare(self, app, db_session):
+        user = _utente()
+        serie = _esercizio()
+        for giorni_fa, punti in ((300, 5), (200, 9), (10, 6)):
+            _prova(user, serie, giorni_fa, score=punti)
+        assert self._sezione(app, user).record == []
+
+    def test_le_salite_parlano_nella_misura_dell_esercizio(self, app, db_session):
+        user = _utente()
+        punti = _esercizio("Punti", massimo=15)
+        esito = _esercizio("Esito", massimo=None, pass_fail_only=True)
+        _prova(user, punti, 100, score=6)
+        _prova(user, punti, 10, score=9)
+        _prova(user, esito, 100, passed=False)
+        _prova(user, esito, 10, passed=True)
+
+        salite = self._sezione(app, user).salite
+
+        assert [s.frase for s in salite] == [
+            "riesce il 100% delle volte, prima il 0%",
+            "da 6 a 9 su 15",
+        ]
+
+    def test_le_ore_sono_delle_sedute_chiuse_e_non_dimenticate(self, app, db_session):
+        user = _utente()
+        scheda = TrainingSheet(name="S", owner_id=user.id)
+        db.session.add(scheda)
+        db.session.flush()
+        inizio = utc_now() - timedelta(days=2)
+        for durata in (timedelta(hours=2), timedelta(hours=20), None):
+            db.session.add(
+                TrainingSession(
+                    user_id=user.id,
+                    sheet_id=scheda.id,
+                    started_at=inizio,
+                    ended_at=inizio + durata if durata else None,
+                )
+            )
+        db.session.flush()
+        assert self._sezione(app, user).ore == 2
+
+
 class TestRotta:
-    @pytest.mark.parametrize("sezione", ["panoramica", "partite", "gare", "inventata"])
+    @pytest.mark.parametrize(
+        "sezione", ["panoramica", "partite", "gare", "allenamento", "inventata"]
+    )
     def test_senza_partite_si_apre_e_dice_cosa_fare(self, logged_in_client, sezione):
         client, _user = logged_in_client()
         risposta = client.get(f"/player/statistiche?sezione={sezione}")
@@ -330,6 +430,37 @@ class TestRotta:
         for pezzo in ("c7-scala__punto--1", "c7-pos--1", "c7-anelli", gara.name):
             assert pezzo in pagina, pezzo
         assert "I tuoi piazzamenti" in pagina
+
+    def test_la_sezione_allenamento_mostra_confronto_radar_e_obiettivi(
+        self, logged_in_client
+    ):
+        client, user = logged_in_client()
+        for abilita in (Abilita.TIRO, Abilita.DIFESA, Abilita.SPONDE):
+            esercizio = _esercizio(abilita.value, abilita=[abilita])
+            _prova(user, esercizio, 100, score=4)
+            for _volta in range(5):
+                _prova(user, esercizio, 10, score=7)
+        db.session.commit()
+
+        pagina = client.get(
+            "/player/statistiche?sezione=allenamento&periodo=3m"
+        ).get_data(as_text=True)
+
+        for pezzo in (
+            "+30",
+            "c7-radar__adesso",
+            "c7-radar__prima",
+            "c7-pendenza",
+            "I tuoi obiettivi",
+        ):
+            assert pezzo in pagina, pezzo
+
+    def test_il_vecchio_indirizzo_dell_andamento_porta_qui(self, logged_in_client):
+        client, _user = logged_in_client()
+        risposta = client.get("/challenges/andamento?asse=gesto")
+        assert risposta.status_code == 302
+        assert "sezione=allenamento" in risposta.location
+        assert "asse=gesto" in risposta.location
 
     def test_chi_non_e_entrato_va_al_login(self, app):
         risposta = app.test_client().get("/player/statistiche")

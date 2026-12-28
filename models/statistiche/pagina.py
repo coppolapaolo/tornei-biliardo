@@ -5,12 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
+from models.challenge.vocabulary import CategoryAxis
 from models.grafici.anno import Quadrante, quadrante
 from models.partite.conteggio import Esiti
 from models.partite.lettura import partite_di
 from models.partite.voce import MatchEntry
 from models.percorsi.settimane import istanti_di_allenamento
 from models.rating.storia import SISTEMA_DELLA_VISTA, Passo, storia_di
+from models.statistiche.allenamento import Allenamento, sezione_allenamento
 from models.statistiche.domanda import Domanda
 from models.statistiche.elo import CurvaElo, curva_elo
 from models.statistiche.fatti import FattoInCifre, fatti
@@ -53,6 +55,15 @@ class PaginaGare:
         return not self.gare.piazzamenti
 
 
+@dataclass(frozen=True)
+class PaginaAllenamento:
+    allenamento: Allenamento
+
+    @property
+    def vuota(self) -> bool:
+        return not self.allenamento.giorni
+
+
 def pagina_panoramica(domanda: Domanda) -> PaginaPanoramica:
     tutte, voci, storia, passi = _partite_e_storia(domanda)
     allenamenti = {
@@ -90,6 +101,10 @@ def pagina_gare(domanda: Domanda) -> PaginaGare:
             voci, classifiche_finali(giocate), domanda.user_id, domanda.giorno_di
         )
     )
+
+
+def pagina_allenamento(domanda: Domanda, asse: CategoryAxis) -> PaginaAllenamento:
+    return PaginaAllenamento(sezione_allenamento(domanda, asse))
 
 
 def _nel_periodo(domanda: Domanda, voci: List[MatchEntry]) -> List[MatchEntry]:

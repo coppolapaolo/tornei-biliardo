@@ -764,19 +764,18 @@ shots:
     full_page: true
 
   # --- Il tuo allenamento: andamento, obiettivi, consigli (fase 7) --------
-  # Il radar vuole prove su due mesi per disegnare **due** poligoni: le mette
-  # `_andamento_e_obiettivo` nel seed. Con uno solo la figura mostrerebbe metà
-  # di quello che il testo accanto spiega.
+  # Il confronto vuole prove anche nei tre mesi prima: le mette
+  # `_un_anno_di_esercizi` nel seed.
   - id: andamento-radar
-    route: /challenges/andamento
-    as: Marco Rossi
-    caption: "«Il tuo allenamento» per abilità: adesso e il mese prima, il radar con i due poligoni, e una riga per categoria con la banda e quante prove la reggono."
+    route: /player/statistiche?sezione=allenamento&periodo=3m
+    as: Silvia Riva
+    caption: "Le tue statistiche, Allenamento: quanto sei cambiato sugli stessi esercizi, i record e il radar per abilità."
     full_page: true
 
   - id: andamento-gesto
-    route: /challenges/andamento?asse=gesto
-    as: Marco Rossi
-    caption: "Lo stesso andamento sull'altro vocabolario: i gesti. I radar sono due perché sono due le categorizzazioni."
+    route: /player/statistiche?sezione=allenamento&periodo=3m&asse=gesto
+    as: Silvia Riva
+    caption: "La stessa sezione col radar dei gesti."
     full_page: true
 
   - id: obiettivo-nuovo

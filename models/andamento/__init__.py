@@ -5,25 +5,23 @@ caselle delle schede — e non può stare dentro nessuno dei due senza importare
 l'altro (ADR-068).
 """
 
-from .radar import RadarShape, build_radar
-from .view import (
-    MIN_OSSERVAZIONI,
-    SOGLIA_CRESCITA,
-    SOGLIA_SOLIDO,
-    Andamento,
-    AxisRow,
-    Periodo,
-    build_andamento,
-)
+from .confronto import Cambio, Confronto, confronta, livello
+from .finestra import UN_MESE, Finestra
+from .osservazioni import Osservazione, osservazioni_di, training_days
+from .view import MIN_OSSERVAZIONI, Andamento, AxisRow, build_andamento
 
 __all__ = [
     "Andamento",
     "AxisRow",
-    "Periodo",
-    "RadarShape",
+    "Cambio",
+    "Confronto",
+    "Finestra",
+    "Osservazione",
+    "UN_MESE",
     "build_andamento",
-    "build_radar",
+    "confronta",
+    "livello",
+    "osservazioni_di",
+    "training_days",
     "MIN_OSSERVAZIONI",
-    "SOGLIA_CRESCITA",
-    "SOGLIA_SOLIDO",
 ]

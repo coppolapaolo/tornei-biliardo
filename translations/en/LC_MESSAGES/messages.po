@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:17+0000\n"
+"POT-Creation-Date: 2026-12-28 13:18+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -78,43 +78,15 @@ msgstr "Bank Pool"
 msgid "Rotation"
 msgstr "Rotation"
 
-#: models/andamento/view.py:67
-msgid "Ultimi 30 giorni"
-msgstr "Last 30 days"
-
-#: models/andamento/view.py:68 models/statistiche/domanda.py:37
-msgid "3 mesi"
-msgstr "3 months"
-
-#: models/andamento/view.py:69 models/statistiche/domanda.py:39
-msgid "Sempre"
-msgstr "All time"
-
-#: models/andamento/view.py:76
-msgid "Il mese prima"
-msgstr "The month before"
-
-#: models/andamento/view.py:77
-msgid "I tre mesi prima"
-msgstr "The three months before"
-
-#: models/andamento/view.py:91 templates/challenge/andamento.html:68
-msgid "Per abilità"
-msgstr "By skill"
-
-#: models/andamento/view.py:92 templates/challenge/andamento.html:68
-msgid "Per gesto"
-msgstr "By stroke"
-
-#: models/andamento/view.py:288
+#: models/andamento/view.py:65
 msgid "solido"
 msgstr "solid"
 
-#: models/andamento/view.py:290 models/training_sheet/register_view.py:242
+#: models/andamento/view.py:67 models/training_sheet/register_view.py:242
 msgid "in crescita"
 msgstr "trending up"
 
-#: models/andamento/view.py:291
+#: models/andamento/view.py:68
 msgid "da costruire"
 msgstr "to build"
 
@@ -2595,7 +2567,7 @@ msgstr "%(gara)s, place %(pos)s of %(total)s"
 msgid "%(gara)s, %(pos)s°"
 msgstr "%(gara)s, place %(pos)s"
 
-#: models/dashboard/activity_feedback.py:204 models/obiettivo/progress.py:198
+#: models/dashboard/activity_feedback.py:204 models/obiettivo/progress.py:235
 #: templates/direttore/preparazione/_esercizi.html:73
 #: templates/sheet/proposta.html:100
 msgid "Esercizio"
@@ -4988,84 +4960,84 @@ msgstr "Three months"
 msgid "Senza scadenza"
 msgstr "No deadline"
 
-#: models/obiettivo/progress.py:202
+#: models/obiettivo/progress.py:239
 #, python-format
 msgid "%(nome)s a %(t)s su %(max)s"
 msgstr "%(nome)s at %(t)s out of %(max)s"
 
-#: models/obiettivo/progress.py:204
+#: models/obiettivo/progress.py:241
 #, python-format
 msgid "%(nome)s a %(t)s"
 msgstr "%(nome)s at %(t)s"
 
-#: models/obiettivo/progress.py:208
+#: models/obiettivo/progress.py:245
 #, python-format
 msgid "%(nome)s al %(t)s%%"
 msgstr "%(nome)s at %(t)s%%"
 
-#: models/obiettivo/progress.py:210
+#: models/obiettivo/progress.py:247
 #, python-format
 msgid "%(n)s volte a settimana, per %(s)s settimane"
 msgstr "%(n)s times a week, for %(s)s weeks"
 
-#: models/obiettivo/progress.py:221
+#: models/obiettivo/progress.py:258
 msgid "settimane"
 msgstr "weeks"
 
-#: models/obiettivo/service.py:99
+#: models/obiettivo/service.py:101
 msgid "Obiettivo non trovato."
 msgstr "Goal not found."
 
-#: models/obiettivo/service.py:101
+#: models/obiettivo/service.py:103
 msgid "Questo obiettivo è già concluso."
 msgstr "This goal is already over."
 
-#: models/obiettivo/service.py:121
+#: models/obiettivo/service.py:123
 msgid "Scegli che cosa vuoi ottenere."
 msgstr "Choose what you want to achieve."
 
-#: models/obiettivo/service.py:125
+#: models/obiettivo/service.py:127
 #, python-format
 msgid ""
 "Hai già %(n)s obiettivi aperti: lasciane uno prima di aggiungerne un "
 "altro."
 msgstr "You already have %(n)s open goals: leave one before adding another."
 
-#: models/obiettivo/service.py:131
+#: models/obiettivo/service.py:133
 msgid "Scegli dove vuoi arrivare."
 msgstr "Choose where you want to get to."
 
-#: models/obiettivo/service.py:165
+#: models/obiettivo/service.py:167
 msgid "Ci sei già: scegli un traguardo più alto di dove sei adesso."
 msgstr "You are already there: pick a target above where you are now."
 
-#: models/obiettivo/service.py:178
+#: models/obiettivo/service.py:180
 msgid "Scegli su quale esercizio."
 msgstr "Choose which drill."
 
-#: models/obiettivo/service.py:182
+#: models/obiettivo/service.py:184
 msgid "Questo esercizio è superato o no: non ha un punteggio a cui arrivare."
 msgstr "This drill is pass-or-fail: there is no score to reach."
 
-#: models/obiettivo/service.py:189
+#: models/obiettivo/service.py:191
 #, python-format
 msgid "Il traguardo deve stare fra 1 e %(max)s."
 msgstr "The target has to be between 1 and %(max)s."
 
-#: models/obiettivo/service.py:206
+#: models/obiettivo/service.py:208
 msgid "Scegli su quale categoria."
 msgstr "Choose which category."
 
-#: models/obiettivo/service.py:208
+#: models/obiettivo/service.py:210
 msgid "Il traguardo è una percentuale, fra 1 e 100."
 msgstr "The target is a percentage, between 1 and 100."
 
-#: models/obiettivo/service.py:222
+#: models/obiettivo/service.py:224
 #, python-format
 msgid "Quante volte a settimana? Fra %(min)s e %(max)s."
 msgstr "How many times a week? Between %(min)s and %(max)s."
 
-#: models/obiettivo/service.py:230
+#: models/obiettivo/service.py:232
 #, python-format
 msgid "Per quante settimane? Fra %(min)s e %(max)s."
 msgstr "For how many weeks? Between %(min)s and %(max)s."
@@ -5315,8 +5287,9 @@ msgstr "Get someone to try your drill"
 msgid "È nel catalogo: mostralo a chi si allena con te."
 msgstr "It is in the catalogue: show it to the people you train with."
 
-#: models/percorsi/registro.py:207 templates/challenge/andamento.html:56
-#: templates/challenge/today.html:90 templates/challenge/today.html:141
+#: models/percorsi/registro.py:207 templates/challenge/today.html:90
+#: templates/challenge/today.html:141
+#: templates/player/statistiche/allenamento.html:21
 msgid "Apri il catalogo"
 msgstr "Open the catalogue"
 
@@ -5805,9 +5778,55 @@ msgstr ""
 msgid "Puoi cambiare solo la squadra della tua iscrizione"
 msgstr "You can only change the team of your own registration"
 
+#: models/statistiche/allenamento.py:101
+#: templates/challenge/_exercise_bits.html:47
+#: templates/challenge/obiettivo.html:62
+#: templates/player/challenge_detail.html:94
+#: templates/player/statistiche/allenamento.html:100
+#, python-format
+msgid "%(num)s prova"
+msgid_plural "%(num)s prove"
+msgstr[0] "%(num)s attempt"
+msgstr[1] "%(num)s attempts"
+
+#: models/statistiche/allenamento.py:104
+#, python-format
+msgid "%(voce)s: %(prove)s, ancora poche per un numero"
+msgstr "%(voce)s: %(prove)s, still too few for a number"
+
+#: models/statistiche/allenamento.py:110
+#, python-format
+msgid "%(delta)s sugli stessi esercizi"
+msgstr "%(delta)s on the same drills"
+
+#: models/statistiche/allenamento.py:114
+#, python-format
+msgid "%(num)s da una scheda"
+msgid_plural "%(num)s dalle schede"
+msgstr[0] "%(num)s from a sheet"
+msgstr[1] "%(num)s from sheets"
+
+#: models/statistiche/allenamento.py:124
+#, python-format
+msgid "da %(prima)s a %(adesso)s su %(massimo)s"
+msgstr "from %(prima)s to %(adesso)s out of %(massimo)s"
+
+#: models/statistiche/allenamento.py:131
+#, python-format
+msgid "riesce il %(adesso)s%% delle volte, prima il %(prima)s%%"
+msgstr "works %(adesso)s%% of the time, was %(prima)s%%"
+
+#: models/statistiche/domanda.py:37
+msgid "3 mesi"
+msgstr "3 months"
+
 #: models/statistiche/domanda.py:38
 msgid "12 mesi"
 msgstr "12 months"
+
+#: models/statistiche/domanda.py:39
+msgid "Sempre"
+msgstr "All time"
 
 #: models/statistiche/elo.py:74 templates/admin/_elimina_utente.html:50
 #: templates/player/statistiche/partite.html:19
@@ -7685,64 +7704,60 @@ msgstr ""
 "Account activated! Log in with the username and password you chose: your "
 "matches are waiting for you."
 
-#: routes/challenge.py:98 routes/challenge.py:163
+#: routes/challenge.py:99 routes/challenge.py:164
 #: templates/direttore/preparazione/_esercizi.html:117
 msgid "Non è stato possibile caricare gli esercizi."
 msgstr "The drills could not be loaded."
 
-#: routes/challenge.py:199
-msgid "Non è stato possibile caricare l'andamento."
-msgstr "Your training trends could not be loaded."
-
-#: routes/challenge.py:262
+#: routes/challenge.py:224
 msgid "Obiettivo salvato."
 msgstr "Goal saved."
 
-#: routes/challenge.py:269
+#: routes/challenge.py:235
 msgid "Non è stato possibile salvare l'obiettivo."
 msgstr "The goal could not be saved."
 
-#: routes/challenge.py:348
+#: routes/challenge.py:313
 msgid "Obiettivo lasciato."
 msgstr "Goal left."
 
-#: routes/challenge.py:424
+#: routes/challenge.py:391
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr "The photo is not a readable image"
 
-#: routes/challenge.py:456
+#: routes/challenge.py:423
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr "I created a copy with your changes: the original is untouched."
 
-#: routes/challenge.py:460
+#: routes/challenge.py:427
 msgid "Esercizio aggiornato."
 msgstr "Drill updated."
 
-#: routes/challenge.py:475
+#: routes/challenge.py:442
 msgid "Serve la foto della disposizione"
 msgstr "A photo of the layout is required"
 
-#: routes/challenge.py:483
+#: routes/challenge.py:450
 msgid "Copia creata."
 msgstr "Copy created."
 
-#: routes/challenge.py:483 routes/challenge.py:851
+#: routes/challenge.py:450 routes/challenge.py:818
 msgid "Esercizio creato."
 msgstr "Drill created."
 
-#: routes/challenge.py:636 routes/challenge.py:917 routes/challenge.py:920
+#: routes/challenge.py:603 routes/challenge.py:884 routes/challenge.py:887
 msgid "Questo esercizio non è più disponibile."
 msgstr "This drill is no longer available."
 
-#: routes/challenge.py:641
+#: routes/challenge.py:608
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr "Administrators cannot attempt drills."
 
-#: routes/challenge.py:667
+#: routes/challenge.py:634
 msgid "Tentativo iniziato."
 msgstr "Attempt started."
 
-#: routes/challenge.py:781
+#: routes/challenge.py:748
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
@@ -7750,7 +7765,7 @@ msgstr ""
 "This exercise is recorded shot by shot: the target is needed. To remove "
 "it, change «How it is recorded» first."
 
-#: routes/challenge.py:816
+#: routes/challenge.py:783
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
@@ -7758,68 +7773,68 @@ msgstr ""
 "This drill already has attempts: change instructions and scoring from "
 "“Edit drill”; here, save the diagram only."
 
-#: routes/challenge.py:872
+#: routes/challenge.py:839
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr "This drill comes from a photo: there is no drawing to edit."
 
-#: routes/challenge.py:891
+#: routes/challenge.py:858
 msgid "Disegno aggiornato."
 msgstr "Drawing updated."
 
-#: routes/challenge.py:924
+#: routes/challenge.py:891
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:986 routes/challenge.py:1394
+#: routes/challenge.py:953 routes/challenge.py:1361
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1022
+#: routes/challenge.py:989
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1045 routes/challenge.py:1326
+#: routes/challenge.py:1012 routes/challenge.py:1293
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1199
+#: routes/challenge.py:1166
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1359
+#: routes/challenge.py:1326
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1451 routes/sheet/run.py:274
+#: routes/challenge.py:1418 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1664
+#: routes/challenge.py:1631
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1708 templates/challenge/catalog.html:140
+#: routes/challenge.py:1675 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1745
+#: routes/challenge.py:1712
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1808
+#: routes/challenge.py:1775
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1854
+#: routes/challenge.py:1821
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1890
+#: routes/challenge.py:1857
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1900
+#: routes/challenge.py:1867
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -9036,7 +9051,7 @@ msgstr "Rounds"
 #: templates/components/_history_campionati_tab.html:95
 #: templates/components/_history_campionati_tab.html:96
 #: templates/components/_player_challenge_statistics.html:13
-#: templates/components/_training_rooms.html:25
+#: templates/components/_training_rooms.html:27
 #: templates/components/_unified_cards.html:51
 #: templates/player/challenge_detail.html:3 templates/player/history.html:31
 msgid "Esercizi"
@@ -10101,13 +10116,13 @@ msgstr "Dashboard"
 msgid "Sale Biliardo"
 msgstr "Billiard Halls"
 
-#: templates/base.html:222 templates/components/_training_rooms.html:26
+#: templates/base.html:222 templates/components/_training_rooms.html:28
 #: templates/sheet/index.html:15
 msgid "Schede"
 msgstr "Sheets"
 
 #: templates/base.html:227 templates/base.html:515
-#: templates/components/_training_rooms.html:27 templates/exam/catalog.html:10
+#: templates/components/_training_rooms.html:29 templates/exam/catalog.html:10
 #: templates/exam/catalog.html:12 templates/player/history.html:34
 msgid "Esami"
 msgstr "Exams"
@@ -15333,16 +15348,6 @@ msgid_plural "Il tuo record %(best)s · %(num)s prove"
 msgstr[0] "Your best %(best)s · %(num)s attempt"
 msgstr[1] "Your best %(best)s · %(num)s attempts"
 
-#: templates/challenge/_exercise_bits.html:47
-#: templates/challenge/andamento.html:30 templates/challenge/andamento.html:134
-#: templates/challenge/obiettivo.html:62
-#: templates/player/challenge_detail.html:94
-#, python-format
-msgid "%(num)s prova"
-msgid_plural "%(num)s prove"
-msgstr[0] "%(num)s attempt"
-msgstr[1] "%(num)s attempts"
-
 #: templates/challenge/_exercise_bits.html:54
 #: templates/challenge/catalog.html:139 templates/challenge/today.html:170
 msgid "Rimuovi dai preferiti"
@@ -15531,6 +15536,7 @@ msgstr "Passed"
 #: templates/challenge/_training_board.html:57
 #: templates/components/_player_training.html:58
 #: templates/player/challenge_detail.html:48
+#: templates/player/statistiche/allenamento.html:60
 msgid "Record"
 msgstr "Best"
 
@@ -15557,95 +15563,6 @@ msgstr "Record"
 #: templates/challenge/training.html:184
 msgid "Prove da spedire:"
 msgstr "Attempts to send:"
-
-#: templates/challenge/andamento.html:23 templates/challenge/andamento.html:28
-#: templates/challenge/obiettivo.html:28 templates/challenge/today.html:54
-msgid "Il tuo allenamento"
-msgstr "Your training"
-
-#: templates/challenge/andamento.html:26 templates/challenge/catalog.html:25
-msgid "Torna a Esercizi"
-msgstr "Back to Drills"
-
-#: templates/challenge/andamento.html:31 templates/challenge/catalog.html:29
-#: templates/challenge/catalog.html:102 templates/istruttore/dai_scheda.html:81
-#: templates/istruttore/scheda_gruppo.html:121 templates/sheet/proposta.html:36
-#, python-format
-msgid "%(num)s esercizio"
-msgid_plural "%(num)s esercizi"
-msgstr[0] "%(num)s drill"
-msgstr[1] "%(num)s drills"
-
-#: templates/challenge/andamento.html:51
-msgid "Ancora niente da misurare"
-msgstr "Nothing to measure yet"
-
-#: templates/challenge/andamento.html:53
-msgid ""
-"Qui compare come stai andando, abilità per abilità, appena registri "
-"qualche prova con un punteggio."
-msgstr ""
-"This is where you'll see how you're doing, skill by skill, as soon as you"
-" record a few scored attempts."
-
-#: templates/challenge/andamento.html:64
-msgid "Su quale vocabolario"
-msgstr "Which vocabulary"
-
-#: templates/challenge/andamento.html:80 templates/challenge/andamento.html:116
-msgid "Adesso"
-msgstr "Now"
-
-#: templates/challenge/andamento.html:95
-msgid "Radar delle tue percentuali, un raggio per categoria"
-msgstr "Radar of your percentages, one spoke per category"
-
-#: templates/challenge/andamento.html:136
-#, python-format
-msgid "%(num)s da una scheda"
-msgid_plural "%(num)s dalle schede"
-msgstr[0] "%(num)s from a sheet"
-msgstr[1] "%(num)s from sheets"
-
-#: templates/challenge/andamento.html:156
-#, python-format
-msgid ""
-"%(voci)s ha meno di %(n)s prove: sul grafico c'è, ma il numero non dice "
-"ancora niente."
-msgid_plural ""
-"%(voci)s hanno meno di %(n)s prove: sul grafico ci sono, ma il numero non"
-" dice ancora niente."
-msgstr[0] ""
-"%(voci)s has fewer than %(n)s attempts: it is on the chart, but the "
-"number does not say anything yet."
-msgstr[1] ""
-"%(voci)s have fewer than %(n)s attempts: they are on the chart, but the "
-"numbers do not say anything yet."
-
-#: templates/challenge/andamento.html:166
-#, python-format
-msgid ""
-"%(num)s registrazione non entra in questi numeri: non ha un massimo con "
-"cui fare una percentuale — un esercizio senza tetto dichiarato, dei "
-"minuti, una spunta."
-msgid_plural ""
-"%(num)s registrazioni non entrano in questi numeri: non hanno un massimo "
-"con cui fare una percentuale — esercizi senza tetto dichiarato, minuti, "
-"spunte."
-msgstr[0] ""
-"%(num)s record is not in these numbers: it has no maximum to turn into a "
-"percentage — a drill with no declared cap, some minutes, a tick."
-msgstr[1] ""
-"%(num)s records are not in these numbers: they have no maximum to turn "
-"into a percentage — drills with no declared cap, minutes, ticks."
-
-#: templates/challenge/andamento.html:180 templates/challenge/today.html:53
-msgid "I tuoi obiettivi"
-msgstr "Your goals"
-
-#: templates/challenge/andamento.html:187
-msgid "Aggiungi un obiettivo"
-msgstr "Add a goal"
 
 #: templates/challenge/builder.html:19 templates/challenge/builder.html:34
 #: templates/challenge/form.html:342
@@ -16356,10 +16273,23 @@ msgstr "The drill could not be saved. Try again."
 msgid "Catalogo degli esercizi"
 msgstr "Drill catalogue"
 
+#: templates/challenge/catalog.html:25
+msgid "Torna a Esercizi"
+msgstr "Back to Drills"
+
 #: templates/challenge/catalog.html:27
 #: templates/player/challenge_detail.html:21
 msgid "Catalogo"
 msgstr "Catalogue"
+
+#: templates/challenge/catalog.html:29 templates/challenge/catalog.html:102
+#: templates/istruttore/dai_scheda.html:81
+#: templates/istruttore/scheda_gruppo.html:121 templates/sheet/proposta.html:36
+#, python-format
+msgid "%(num)s esercizio"
+msgid_plural "%(num)s esercizi"
+msgstr[0] "%(num)s drill"
+msgstr[1] "%(num)s drills"
 
 #: templates/challenge/catalog.html:30
 #, python-format
@@ -16808,6 +16738,10 @@ msgstr "Back to your training"
 msgid "Nuovo obiettivo"
 msgstr "New goal"
 
+#: templates/challenge/obiettivo.html:28 templates/challenge/today.html:54
+msgid "Il tuo allenamento"
+msgstr "Your training"
+
 #: templates/challenge/obiettivo.html:35
 msgid "Che cosa vuoi ottenere"
 msgstr "What do you want to achieve"
@@ -17040,6 +16974,11 @@ msgstr "You started it %(quando)s."
 msgid "Riprendi la seduta"
 msgstr "Pick the session back up"
 
+#: templates/challenge/today.html:53
+#: templates/player/statistiche/allenamento.html:135
+msgid "I tuoi obiettivi"
+msgstr "Your goals"
+
 #: templates/challenge/today.html:73
 msgid "Riprendi da qui"
 msgstr "Pick up from here"
@@ -17095,7 +17034,8 @@ msgstr "The drills you do at the table, in the order you do them"
 
 #: templates/challenge/training.html:29
 #: templates/components/_player_training.html:26
-#: templates/components/_training_rooms.html:36
+#: templates/components/_training_rooms.html:38
+#: templates/player/statistiche/_guscio.html:28
 #: templates/player/statistiche/panoramica.html:63
 msgid "Allenamento"
 msgstr "Training"
@@ -18531,7 +18471,7 @@ msgstr "Take part"
 
 #: templates/components/_director_dashboard_content.html:53
 #: templates/components/_player_dashboard_content.html:62
-#: templates/player/statistiche/_guscio.html:63
+#: templates/player/statistiche/_guscio.html:65
 msgid "Proponi una sfida"
 msgstr "Propose a match"
 
@@ -19589,6 +19529,7 @@ msgstr[0] "%(num)s day"
 msgstr[1] "%(num)s days"
 
 #: templates/components/_grafici.html:60
+#: templates/player/statistiche/allenamento.html:52
 msgid "giorno"
 msgid_plural "giorni"
 msgstr[0] "day"
@@ -21273,7 +21214,7 @@ msgid "Mai superato"
 msgstr "Never passed"
 
 #: templates/components/_player_training.html:68
-#: templates/components/_training_rooms.html:28
+#: templates/components/_training_rooms.html:30
 msgid "Andamento"
 msgstr "Trends"
 
@@ -23318,7 +23259,7 @@ msgid "Mappa di %(citta)s: %(n)s sale entro %(km)s km"
 msgstr "Map of %(citta)s: %(n)s halls within %(km)s km"
 
 #: templates/components/_vista_certificazione.html:24
-#: templates/player/statistiche/_guscio.html:38
+#: templates/player/statistiche/_guscio.html:39
 msgid "Quali partite contano nei numeri"
 msgstr "Which matches count in the numbers"
 
@@ -30651,23 +30592,23 @@ msgstr "When venues are added you will find them here."
 msgid "Sezioni"
 msgstr "Sections"
 
-#: templates/player/statistiche/_guscio.html:36
+#: templates/player/statistiche/_guscio.html:37
 msgid "Solo tornei"
 msgstr "Competitions only"
 
-#: templates/player/statistiche/_guscio.html:36
+#: templates/player/statistiche/_guscio.html:37
 msgid "Tornei e sfide confermate"
 msgstr "Competitions and confirmed matches"
 
-#: templates/player/statistiche/_guscio.html:36
+#: templates/player/statistiche/_guscio.html:37
 msgid "Anche in attesa di conferma"
 msgstr "Awaiting confirmation too"
 
-#: templates/player/statistiche/_guscio.html:51
+#: templates/player/statistiche/_guscio.html:53
 msgid "Ancora niente da raccontare"
 msgstr "Nothing to tell yet"
 
-#: templates/player/statistiche/_guscio.html:55
+#: templates/player/statistiche/_guscio.html:57
 msgid ""
 "In questo periodo non ci sono partite. Prova con un periodo più lungo, o "
 "gioca la prossima."
@@ -30675,13 +30616,141 @@ msgstr ""
 "There are no matches in this period. Try a longer one, or play your next "
 "match."
 
-#: templates/player/statistiche/_guscio.html:57
+#: templates/player/statistiche/_guscio.html:59
 msgid ""
 "Le statistiche nascono dalla prima partita conclusa, in gara o in una "
 "sfida."
 msgstr ""
 "Statistics start with your first finished match, in a competition or an "
 "individual match."
+
+#: templates/player/statistiche/allenamento.html:8
+msgid "Rispetto ai 3 mesi prima"
+msgstr "Compared with the 3 months before"
+
+#: templates/player/statistiche/allenamento.html:8
+msgid "Rispetto ai 12 mesi prima"
+msgstr "Compared with the 12 months before"
+
+#: templates/player/statistiche/allenamento.html:14
+msgid "In questo periodo non ti sei allenato. Prova con un periodo più lungo."
+msgstr "You did not train in this period. Try a longer one."
+
+#: templates/player/statistiche/allenamento.html:16
+msgid ""
+"Qui compare come stai andando, abilità per abilità, appena registri "
+"qualche prova."
+msgstr ""
+"How you are doing, skill by skill, appears here as soon as you record a "
+"few attempts."
+
+#: templates/player/statistiche/allenamento.html:40
+#, python-format
+msgid "punti su cento, sullo stesso esercizio."
+msgid_plural "punti su cento in media, sugli stessi %(num)s esercizi."
+msgstr[0] "points out of a hundred, on the same drill."
+msgstr[1] "points out of a hundred on average, on the same %(num)s drills."
+
+#: templates/player/statistiche/allenamento.html:42
+#, python-format
+msgid "Saliti %(saliti)s, scesi %(scesi)s, uguali %(uguali)s."
+msgstr "Up %(saliti)s, down %(scesi)s, unchanged %(uguali)s."
+
+#: templates/player/statistiche/allenamento.html:46
+msgid ""
+"Nessun esercizio fatto in tutti e due i periodi: il confronto compare "
+"quando ne ripeti uno."
+msgstr "No drill done in both periods: the comparison appears when you repeat one."
+
+#: templates/player/statistiche/allenamento.html:49
+msgid "Da quando hai cominciato"
+msgstr "Since you started"
+
+#: templates/player/statistiche/allenamento.html:53
+msgid "prova"
+msgid_plural "prove"
+msgstr[0] "attempt"
+msgstr[1] "attempts"
+
+#: templates/player/statistiche/allenamento.html:54
+msgid "ora con le schede"
+msgid_plural "ore con le schede"
+msgstr[0] "hour with sheets"
+msgstr[1] "hours with sheets"
+
+#: templates/player/statistiche/allenamento.html:62
+#, python-format
+msgid "%(giorno)s, prima era %(record)s"
+msgstr "%(giorno)s, was %(record)s"
+
+#: templates/player/statistiche/allenamento.html:62
+#, python-format
+msgid "Esame superato il %(giorno)s"
+msgstr "Exam passed on %(giorno)s"
+
+#: templates/player/statistiche/allenamento.html:82
+msgid "Su quale vocabolario"
+msgstr "Which vocabulary"
+
+#: templates/player/statistiche/allenamento.html:83
+msgid "Per abilità"
+msgstr "By skill"
+
+#: templates/player/statistiche/allenamento.html:83
+msgid "Per gesto"
+msgstr "By stroke"
+
+#: templates/player/statistiche/allenamento.html:89
+msgid ""
+"Quanto prendi, su cento, di quello che si poteva prendere. Tocca una voce"
+" per leggerla."
+msgstr ""
+"How much you get, out of a hundred, of what there was to get. Tap an "
+"entry to read it."
+
+#: templates/player/statistiche/allenamento.html:90
+msgid "Come vai, voce per voce"
+msgstr "How you are doing, entry by entry"
+
+#: templates/player/statistiche/allenamento.html:93
+msgid "Adesso"
+msgstr "Now"
+
+#: templates/player/statistiche/allenamento.html:94
+msgid "Prima, sugli stessi esercizi"
+msgstr "Before, on the same drills"
+
+#: templates/player/statistiche/allenamento.html:104
+msgid "Il radar compare da tre voci in su."
+msgstr "The radar appears from three entries up."
+
+#: templates/player/statistiche/allenamento.html:106
+msgid "Gli esercizi che hai fatto non dicono ancora che cosa allenano."
+msgstr "The drills you did do not say yet what they train."
+
+#: templates/player/statistiche/allenamento.html:109
+#, python-format
+msgid "Senza numero le voci con poche prove: %(voci)s."
+msgstr "Entries with few attempts have no number: %(voci)s."
+
+#: templates/player/statistiche/allenamento.html:112
+#, python-format
+msgid ""
+"%(num)s registrazione resta fuori: non ha un massimo con cui fare una "
+"percentuale."
+msgid_plural ""
+"%(num)s registrazioni restano fuori: non hanno un massimo con cui fare "
+"una percentuale."
+msgstr[0] "%(num)s record stays out: it has no maximum to make a percentage from."
+msgstr[1] "%(num)s records stay out: they have no maximum to make a percentage from."
+
+#: templates/player/statistiche/allenamento.html:119
+msgid "Esercizi che salgono"
+msgstr "Drills on the rise"
+
+#: templates/player/statistiche/allenamento.html:140
+msgid "Aggiungi un obiettivo"
+msgstr "Add a goal"
 
 #: templates/player/statistiche/gare.html:8
 msgid "In questo periodo non hai gare concluse. Prova con un periodo più lungo."
@@ -30771,7 +30840,6 @@ msgid "Ultime gare"
 msgstr "Latest competitions"
 
 #: templates/player/statistiche/gare.html:72
-#, python-format
 msgid "In gara e nelle sfide"
 msgstr "In competitions and individual matches"
 

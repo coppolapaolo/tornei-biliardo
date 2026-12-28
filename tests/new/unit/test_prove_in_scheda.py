@@ -17,7 +17,8 @@ import uuid
 
 import pytest
 
-from models.andamento import Periodo, build_andamento
+from models.andamento import UN_MESE, Finestra, build_andamento
+from models.challenge.vocabulary import CategoryAxis
 from models.challenge.models import Challenge, ChallengeAttempt, ChallengeVariant
 from models.challenge.popularity import has_tried, popularity_for
 from models.challenge.profile_service import ChallengeProfileService
@@ -610,7 +611,9 @@ def test_l_andamento_conta_le_prove_e_non_anche_la_casella(db_session):
     TrainingSessionService.close(session.id, user)
     db_session.flush()
 
-    andamento = build_andamento(user.id, Periodo.MESE)
+    andamento = build_andamento(
+        user.id, Finestra.ultimi_giorni(UN_MESE), CategoryAxis.ABILITA
+    )
     assert andamento.attempts == 5
     assert andamento.sheet_attempts == 5
     assert andamento.pct == 80
@@ -641,7 +644,9 @@ def test_una_casella_vecchia_senza_prove_si_legge_ancora(db_session):
     TrainingSessionService.close(session.id, user)
     db_session.flush()
 
-    andamento = build_andamento(user.id, Periodo.MESE)
+    andamento = build_andamento(
+        user.id, Finestra.ultimi_giorni(UN_MESE), CategoryAxis.ABILITA
+    )
     assert andamento.attempts == 1
     assert andamento.sheet_attempts == 1
 

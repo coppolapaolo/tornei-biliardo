@@ -106,6 +106,10 @@ restano quindi disegnati, e una riga sotto il grafico li nomina.
 
 ### 6. Il confronto è con la finestra di **pari durata** subito prima
 
+> **Emendata il 2026-12-28** dall'[ADR-112](ADR-112-l-allenamento-si-confronta-sugli-stessi-esercizi.md):
+> il confronto si fa solo sugli esercizi fatti in tutte e due le finestre, e il
+> secondo contorno del radar si disegna anche con dei buchi.
+
 Trenta giorni contro i trenta prima, novanta contro novanta. Con «Sempre» un
 prima non c'è, e sparisce invece di essere inventato tagliando lo storico a
 metà.

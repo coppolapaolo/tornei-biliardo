@@ -1,0 +1,143 @@
+{# templates/player/statistiche/allenamento.html — 7c. `pagina` è una
+   `PaginaAllenamento` (models/statistiche/pagina.py). Il confronto è sempre
+   sugli stessi esercizi (ADR-112). Gli obiettivi stanno anche sotto una pagina
+   vuota: quello di costanza ha senso prima della prima prova. #}
+{% extends "player/statistiche/_guscio.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% set prima = {'3m': _("Rispetto ai 3 mesi prima"), '12m': _("Rispetto ai 12 mesi prima")} %}
+
+{% block filtro_vista %}<input type="hidden" name="vista" value="{{ domanda.vista.value }}">{% endblock %}
+
+{% block vuota_testo %}
+{% if domanda.dal %}
+{{ _("In questo periodo non ti sei allenato. Prova con un periodo più lungo.") }}
+{% else %}
+{{ _("Qui compare come stai andando, abilità per abilità, appena registri qualche prova.") }}
+{% endif %}
+{% endblock %}
+{% block vuota_azione %}
+{% if feature_visible('challenge.challenge_catalog') %}
+<a href="{{ url_for('challenge.challenge_catalog') }}" class="btn btn-primary">{{ _("Apri il catalogo") }}</a>
+{% endif %}
+{% endblock %}
+
+{% macro conto(cifra, nome) %}
+<div><span class="c7-num-lg">{{ cifra }}</span><span class="c7-stat__nota">{{ nome }}</span></div>
+{% endmacro %}
+
+{% block sezione %}
+{% set s = pagina.allenamento %}
+{% set a = s.andamento %}
+{% set confronto = a.confronto %}
+<div class="c7-stat__colonna c7-stat--5">
+  <section class="c7-card c7-card--accent">
+    {% if domanda.dal %}
+    <p class="c7-stat__nota">{{ prima[domanda.periodo.value] }}</p>
+    {% if confronto.delta is not none %}
+    <div class="c7-stat__elo">{{ "%+d"|format(confronto.delta) if confronto.delta else "=" }}</div>
+    <p class="c7-stat__frase">
+      {{ ngettext("punti su cento, sullo stesso esercizio.", "punti su cento in media, sugli stessi %(num)s esercizi.", confronto.cambi|length) }}
+      {% if confronto.cambi|length > 1 %}
+      {{ _("Saliti %(saliti)s, scesi %(scesi)s, uguali %(uguali)s.", saliti=confronto.saliti|length, scesi=confronto.scesi|length, uguali=confronto.uguali|length) }}
+      {% endif %}
+    </p>
+    {% else %}
+    <p class="c7-stat__frase">{{ _("Nessun esercizio fatto in tutti e due i periodi: il confronto compare quando ne ripeti uno.") }}</p>
+    {% endif %}
+    {% else %}
+    <p class="c7-stat__nota">{{ _("Da quando hai cominciato") }}</p>
+    {% endif %}
+    <div class="c7-stat__tre">
+      {{ conto(s.giorni, ngettext("giorno", "giorni", s.giorni)) }}
+      {{ conto(s.prove, ngettext("prova", "prove", s.prove)) }}
+      {% if s.ore %}{{ conto(s.ore, ngettext("ora con le schede", "ore con le schede", s.ore)) }}{% endif %}
+    </div>
+  </section>
+
+  {% if s.record %}
+  <section class="c7-card">
+    <h2>{{ _("Record") }}</h2>
+    {% for r in s.record %}
+    {% set nota = _("%(giorno)s, prima era %(record)s", giorno=r.giorno|dateformat('d MMM y'), record=r.prima_era) if r.challenge_id else _("Esame superato il %(giorno)s", giorno=r.giorno|dateformat('d MMM y')) %}
+    {% if r.challenge_id %}
+    <a class="c7-stat__riga" href="{{ url_for('challenge.challenge_detail', challenge_id=r.challenge_id) }}">
+      <span class="c7-stat__chi"><b>{{ r.nome }}</b><span class="c7-stat__nota">{{ nota }}</span></span>
+      <span class="c7-stat__saldo">{{ r.cifra }}</span>
+    </a>
+    {% else %}
+    <div class="c7-stat__riga">
+      <span class="c7-stat__chi"><b>{{ r.nome }}</b><span class="c7-stat__nota">{{ nota }}</span></span>
+      <span class="c7-stat__saldo">{{ r.cifra }}</span>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+
+<div class="c7-stat__colonna c7-stat--7">
+  {% if not a.is_empty %}
+  <section class="c7-card" id="abilita" data-grafico>
+    <nav class="c7-seg c7-stat__assi" data-help="andamento-assi" aria-label="{{ _('Su quale vocabolario') }}">
+      {% for asse, nome in [('abilita', _("Per abilità")), ('gesto', _("Per gesto"))] %}
+      <a class="c7-seg__item{{ ' is-on' if asse == a.asse.value }}"{% if asse == a.asse.value %} aria-current="true"{% endif %}
+         href="{{ url_for('player.statistiche', sezione='allenamento', periodo=domanda.periodo.value, vista=domanda.vista.value, asse=asse, _anchor='abilita') }}">{{ nome }}</a>
+      {% endfor %}
+    </nav>
+    {% if s.radar %}
+    <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Quanto prendi, su cento, di quello che si poteva prendere. Tocca una voce per leggerla.") }}</p>
+    {{ g.radar(s.radar, _("Come vai, voce per voce")) }}
+    {% if s.radar.prima %}
+    <div class="c7-legend c7-stat__legenda">
+      <span><i class="c7-radar__chiave"></i>{{ _("Adesso") }}</span>
+      <span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("Prima, sugli stessi esercizi") }}</span>
+    </div>
+    {% endif %}
+    {% elif a.radar_rows %}
+    {% for riga in a.radar_rows %}
+    <div class="c7-stat__riga">
+      <span class="c7-stat__chi"><b>{{ riga.label }}</b><span class="c7-stat__nota">{{ ngettext("%(num)s prova", "%(num)s prove", riga.count) }}</span></span>
+      <span class="c7-stat__saldo">{{ "–" if riga.is_thin else riga.pct ~ "%" }}</span>
+    </div>
+    {% endfor %}
+    <p class="c7-stat__nota">{{ _("Il radar compare da tre voci in su.") }}</p>
+    {% else %}
+    <p class="c7-stat__nota">{{ _("Gli esercizi che hai fatto non dicono ancora che cosa allenano.") }}</p>
+    {% endif %}
+    {% if a.thin %}
+    <p class="c7-stat__nota">{{ _("Senza numero le voci con poche prove: %(voci)s.", voci=a.thin|map(attribute='label')|join(', ')) }}</p>
+    {% endif %}
+    {% if a.senza_scala %}
+    <p class="c7-stat__nota">{{ ngettext("%(num)s registrazione resta fuori: non ha un massimo con cui fare una percentuale.", "%(num)s registrazioni restano fuori: non hanno un massimo con cui fare una percentuale.", a.senza_scala) }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if s.salite %}
+  <section class="c7-card">
+    <h2>{{ _("Esercizi che salgono") }}</h2>
+    {% for salita in s.salite %}
+    <a class="c7-stat__riga" href="{{ url_for('challenge.challenge_detail', challenge_id=salita.cambio.challenge.id) }}">
+      <span class="c7-stat__chi"><b>{{ salita.cambio.challenge.get_display_name() }}</b><span class="c7-stat__nota">{{ salita.frase }}</span></span>
+      {{ g.pendenza(salita.disegno) }}
+      <span class="c7-stat__saldo">{{ "%+d"|format(salita.cambio.delta) }}</span>
+    </a>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block sempre %}
+<section class="c7-card" id="obiettivi" data-help="andamento-obiettivi">
+  <div class="c7-sechead">
+    <h2>{{ _("I tuoi obiettivi") }}</h2>
+    <span class="c7-sechead__note c7-num">{{ obiettivi|length }} / {{ max_obiettivi }}</span>
+  </div>
+  {% include "challenge/_obiettivi.html" %}
+  {% if obiettivi|length < max_obiettivi and feature_visible('challenge.nuovo_obiettivo') %}
+  <a href="{{ url_for('challenge.nuovo_obiettivo') }}" class="btn btn-secondary btn-sm w-100" style="margin-top:14px"><i class="fas fa-plus"></i> {{ _("Aggiungi un obiettivo") }}</a>
+  {% endif %}
+</section>
+{% endblock %}

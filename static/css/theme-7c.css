@@ -5111,10 +5111,6 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
      Somiglia a `.c7-vtabs` (e viene dallo stesso `vtab` del canvas) ma non e'
      la stessa cosa: quelle commutano sezioni dentro una pagina e spariscono da
      lg, queste sono quattro pagine e restano a ogni larghezza.
-   - `.c7-radar`: il radar per abilita' e per gesto. La geometria la calcola
-     `models/andamento/radar.py`; qui ci sono solo i colori e i tratti.
-   - `.c7-delta`: di quanto e' salito o sceso un asse. Distinto da `.c7-trend`,
-     che e' la spezzata del dettaglio giocatore.
    -------------------------------------------------------------------------- */
 
 .c7-rooms { display: flex; gap: 6px; }
@@ -5133,35 +5129,6 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
   background: var(--c7-accent); color: var(--c7-accent-ink);
 }
 
-/* Il radar sta al centro e non si allarga oltre il leggibile: a tutta
-   larghezza su un desktop le etichette finirebbero lontane dal disegno. */
-.c7-radar { max-width: 300px; margin: 6px auto 0; }
-/* I due numeri: in riga sopra il disegno sul telefono, in colonna di fianco da
-   lg. Il radar ha un lato suo, e in una card larga resterebbe in mezzo al
-   vuoto. */
-.c7-radarbox__nums { display: flex; align-items: flex-start; gap: 12px; }
-.c7-radarbox__nums > * { flex: 1; min-width: 0; }
-.c7-radarbox__was { text-align: right; }
-@media (min-width: 992px) {
-  .c7-radarbox { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: center; }
-  .c7-radarbox__nums { flex-direction: column; gap: 18px; }
-  .c7-radarbox__was { text-align: left; }
-}
-.c7-radar__ring, .c7-radar__spoke { fill: none; stroke: var(--c7-line); stroke-width: 1; }
-/* Il periodo precedente: tratteggiato e smorzato, perche' e' il termine di
-   paragone e non il dato. */
-.c7-radar__before {
-  fill: var(--c7-ink-faint); fill-opacity: .22;
-  stroke: var(--c7-ink-faint); stroke-width: 1.6; stroke-dasharray: 5 4;
-}
-.c7-radar__now {
-  fill: var(--c7-accent); fill-opacity: .28;
-  stroke: var(--c7-accent); stroke-width: 2.4; stroke-linejoin: round;
-}
-.c7-radar__label {
-  text-anchor: middle; font-size: calc(11 * var(--c7-tpx)); font-weight: 800; fill: var(--c7-ink-soft);
-}
-
 /* La legenda dei due poligoni: compare solo quando i poligoni sono due. */
 .c7-legend {
   display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px;
@@ -5169,14 +5136,6 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 }
 .c7-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .c7-legend i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-
-.c7-delta {
-  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-  font-size: calc(12 * var(--c7-tpx)); font-weight: 800; color: var(--c7-ink-muted);
-}
-.c7-delta i { font-size: calc(11 * var(--c7-tpx)); }
-.c7-delta--ok { color: var(--c7-ok); }
-.c7-delta--err { color: var(--c7-err); }
 
 /* --- Gli obiettivi di allenamento (fase 7b, #316) ------------------------ */
 /* Titolo a sinistra, «dove sei / dove vuoi arrivare» a destra, e sotto la
@@ -5934,6 +5893,23 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-bilia__disco { fill: #fff; }
 .c7-bilia text { text-anchor: middle; font-size: calc(17 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-ink); }
 
+.c7-radar { display: block; width: 100%; max-width: 460px; height: auto; margin: 8px auto 0; }
+.c7-radar__anello, .c7-radar__raggio { fill: none; stroke: var(--c7-line); stroke-width: 1; }
+.c7-radar__adesso { fill: var(--c7-accent-bright); fill-opacity: .45; stroke: var(--c7-accent); stroke-width: 2.5; stroke-linejoin: round; }
+.c7-radar__prima { fill: none; stroke: var(--c7-ink-soft); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.c7-radar__spicchio { fill: transparent; }
+.c7-radar .is-on .c7-radar__spicchio { fill: var(--c7-ink); fill-opacity: .06; }
+.c7-radar circle { fill: var(--c7-accent); stroke: var(--c7-card); stroke-width: 2; }
+.c7-radar text { font-size: calc(13 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink-soft); }
+.c7-radar .c7-radar__cifra { font-family: var(--c7-font-mono); font-size: calc(14 * var(--c7-tpx)); font-weight: 800; fill: var(--c7-ink); }
+.c7-legend .c7-radar__chiave { width: 16px; height: 0; border-radius: 0; border-top: 3px solid var(--c7-accent); }
+.c7-legend .c7-radar__chiave--prima { border-top: 2px dashed var(--c7-ink-soft); }
+
+.c7-pendenza { flex: none; width: 104px; height: 48px; }
+.c7-pendenza path { stroke: var(--c7-accent); stroke-width: 3; stroke-linecap: round; }
+.c7-pendenza circle { fill: var(--c7-accent); stroke: var(--c7-card); stroke-width: 2; }
+.c7-pendenza .c7-pendenza__prima { fill: var(--c7-card); stroke: var(--c7-accent); stroke-width: 2.5; }
+
 .c7-anelli { display: block; width: 100%; max-width: 190px; margin: 14px auto 0; }
 .c7-anelli circle { fill: none; stroke-width: 11; }
 .c7-anelli__giro { stroke: var(--c7-chart-soft); }
@@ -5946,6 +5922,8 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-stat, .c7-stat__colonna { display: flex; flex-direction: column; gap: var(--c7-gap); min-width: 0; }
 .c7-stat h2 { margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
 .c7-stat-barra { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+/* Quattro linguette in 360px: ognuna è larga quanto la sua parola. */
+.c7-stat-barra .c7-seg__item { flex: 1 1 auto; padding-inline: 6px; }
 .c7-stat__nota { display: block; margin: 2px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-muted); }
 .c7-card--accent .c7-stat__nota { color: var(--c7-accent-dim); }
 .c7-linea + .c7-stat__nota { margin-top: 8px; }
@@ -5953,6 +5931,8 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-stat__testa .c7-num-xl { white-space: nowrap; }
 .c7-stat__elo { font-family: var(--c7-font-mono); font-size: calc(54 * var(--c7-tpx-lento)); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; }
 .c7-stat__delta { align-self: flex-end; padding: 5px 11px; border-radius: var(--c7-r-pill); background: color-mix(in srgb, var(--c7-on-ink) 14%, transparent); font-size: calc(12 * var(--c7-tpx)); font-weight: 800; }
+.c7-stat__frase { margin: 8px 0 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; line-height: 1.45; }
+.c7-stat__assi { margin-bottom: 10px; }
 .c7-stat__legenda { justify-content: center; margin-top: 10px; }
 .c7-stat__fatto { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 13px 0; }
 .c7-stat__fatto + .c7-stat__fatto { border-top: 1px solid var(--c7-line); }
@@ -5993,7 +5973,7 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
   .c7-stat--5 { grid-column: span 5; }
   .c7-stat--4 { grid-column: span 4; }
   .c7-stat-barra { flex-direction: row; align-items: center; justify-content: space-between; }
-  .c7-stat-barra .c7-seg { min-width: 320px; }
+  .c7-stat-barra .c7-seg { min-width: 430px; }
   .c7-stat__fatti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .c7-stat__fatto + .c7-stat__fatto { border-top: 0; }
   .c7-stat--7 .c7-linea__campo { height: 280px; }

@@ -13,6 +13,8 @@ from models.grafici.linea import Campione, linea
 from models.grafici.scala import MEDIA_DI, Segno, scala
 from models.grafici.tempo import PASSO_ETICHETTE
 from models.grafici.polare import GIRO, punto
+from models.grafici.pendenza import pendenza
+from models.grafici.radar import Voce, radar
 from models.grafici.rosa import rosa
 from models.grafici.sciame import COLONNE, Fatto, sciame
 
@@ -207,3 +209,44 @@ class TestFilo:
 
     def test_una_vittoria_sola_non_arriva_in_cima(self):
         assert filo([1]).fine[1] > filo([1, 1, 1]).fine[1]
+
+
+def _voci(*coppie):
+    return [Voce(str(i), adesso, prima) for i, (adesso, prima) in enumerate(coppie)]
+
+
+class TestRadar:
+    def test_sotto_tre_voci_non_c_e_una_figura(self):
+        assert radar(_voci((50, None), (60, None))) is None
+
+    def test_la_prima_voce_sta_in_cima(self):
+        disegno = radar(_voci(*[(100, None)] * 4))
+        assert disegno is not None
+        prima = disegno.vertici[0]
+        assert prima.x == pytest.approx(disegno.centro[0])
+        assert prima.y < disegno.centro[1]
+
+    def test_una_voce_senza_prima_lascia_un_buco_e_non_vale_zero(self):
+        """Su quattro lati ne restano due: quelli che non toccano la voce."""
+        disegno = radar(_voci((50, 40), (60, None), (70, 60), (80, 70)))
+        assert disegno is not None
+        assert disegno.prima.count("M") == 2
+
+    def test_senza_nessun_prima_non_c_e_il_secondo_contorno(self):
+        disegno = radar(_voci(*[(50, None)] * 3))
+        assert disegno is not None and disegno.prima == ""
+
+    def test_oltre_cento_non_esce_dall_anello(self):
+        disegno = radar(_voci((140, None), (50, None), (50, None)))
+        assert disegno is not None
+        assert (disegno.vertici[0].x, disegno.vertici[0].y) == disegno.raggi[0]
+
+
+class TestPendenza:
+    def test_chi_sale_finisce_piu_in_alto(self):
+        p = pendenza(20, 80)
+        assert p.a < p.da
+
+    def test_resta_nel_riquadro(self):
+        p = pendenza(0, 100)
+        assert 0 < p.a < p.da < p.altezza

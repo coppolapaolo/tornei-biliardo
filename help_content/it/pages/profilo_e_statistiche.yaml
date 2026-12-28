@@ -195,6 +195,12 @@ blocks:
       - "**Podi** e **Ultime gare** — toccando una gara la apri."
       - "**In gara e nelle sfide** — quante partite vinci di qua e di là."
 
+  - type: text
+    text: >-
+      La quarta sezione, **Allenamento**, dice quanto sei cambiato sugli stessi
+      esercizi e dove sei forte: la racconta la pagina
+      [Il tuo allenamento](/aiuto/giocare/il_tuo_allenamento).
+
   - type: note
     tone: info
     title: "Con poche partite"

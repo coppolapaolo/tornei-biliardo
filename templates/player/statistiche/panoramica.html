@@ -60,5 +60,5 @@
 {% endmacro %}
 {{ porta(_("Partite"), pagina.esiti.vinte ~ "–" ~ pagina.esiti.perse, _("vinte e perse"), indirizzo(sezione='partite')) }}
 {{ porta(_("Gare"), pagina.gare, ngettext("gara giocata", "gare giocate", pagina.gare), indirizzo(sezione='gare')) }}
-{{ porta(_("Allenamento"), pagina.giorni_di_allenamento, ngettext("giorno di allenamento", "giorni di allenamento", pagina.giorni_di_allenamento), url_for('challenge.andamento')) }}
+{{ porta(_("Allenamento"), pagina.giorni_di_allenamento, ngettext("giorno di allenamento", "giorni di allenamento", pagina.giorni_di_allenamento), indirizzo(sezione='allenamento')) }}
 {% endblock %}

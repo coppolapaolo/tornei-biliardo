@@ -17,7 +17,7 @@ from .kinds import (
 )
 from .models import TrainingGoal
 from .progress import GoalProgress, build_all, build_progress
-from .service import TrainingGoalService
+from .service import TrainingGoalService, obiettivi_aperti
 
 __all__ = [
     # Modello
@@ -37,4 +37,5 @@ __all__ = [
     "TrainingGoalService",
     "build_all",
     "build_progress",
+    "obiettivi_aperti",
 ]

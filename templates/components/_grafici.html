@@ -149,3 +149,34 @@
   {% endfor %}
 </svg>
 {% endmacro %}
+
+
+{# Il radar a due contorni: pieno adesso, tratteggiato prima. Accanto a ogni
+   voce c'è la sua cifra, e toccando lo spicchio si legge il resto. #}
+{% macro radar(r, etichetta) %}
+<svg class="c7-radar" viewBox="0 0 {{ r.larghezza }} {{ '%.0f'|format(r.altezza) }}" role="img"
+     aria-label="{{ etichetta }}: {% for v in r.vertici %}{{ v.voce.testo }}{{ '; ' if not loop.last }}{% endfor %}">
+  {% for anello in r.anelli %}<polygon class="c7-radar__anello" points="{{ anello }}"/>{% endfor %}
+  {% for x, y in r.raggi %}<path class="c7-radar__raggio" d="M{{ r.centro[0] }} {{ r.centro[1] }}L{{ '%.1f'|format(x) }} {{ '%.1f'|format(y) }}"/>{% endfor %}
+  <polygon class="c7-radar__adesso" points="{{ r.adesso }}"/>
+  {% if r.prima %}<path class="c7-radar__prima" d="{{ r.prima }}"/>{% endif %}
+  {% for v in r.vertici %}
+  <g data-dice="{{ v.voce.testo }}">
+    <polygon class="c7-radar__spicchio" points="{{ v.spicchio }}"/>
+    <circle cx="{{ '%.1f'|format(v.x) }}" cy="{{ '%.1f'|format(v.y) }}" r="4.5"/>
+    <text x="{{ '%.1f'|format(v.nome_x) }}" y="{{ '%.1f'|format(v.nome_y) }}" text-anchor="{{ v.ancora }}">{{ v.voce.nome }}</text>
+    {% if v.voce.cifra %}<text class="c7-radar__cifra" x="{{ '%.1f'|format(v.nome_x) }}" y="{{ '%.1f'|format(v.nome_y + 16) }}" text-anchor="{{ v.ancora }}">{{ v.voce.cifra }}</text>{% endif %}
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+
+{# Da un valore a un altro: il cerchio vuoto è prima, quello pieno adesso. #}
+{% macro pendenza(p) %}
+<svg class="c7-pendenza" viewBox="0 0 {{ p.larghezza }} {{ p.altezza }}" aria-hidden="true">
+  <path d="M{{ p.x_da }} {{ '%.1f'|format(p.da) }}L{{ p.x_a }} {{ '%.1f'|format(p.a) }}"/>
+  <circle class="c7-pendenza__prima" cx="{{ p.x_da }}" cy="{{ '%.1f'|format(p.da) }}" r="4.5"/>
+  <circle cx="{{ p.x_a }}" cy="{{ '%.1f'|format(p.a) }}" r="5"/>
+</svg>
+{% endmacro %}

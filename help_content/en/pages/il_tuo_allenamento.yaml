@@ -4,20 +4,38 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "Where you are strong and where you are not, a target you set yourself, and a suggestion of what to do today."
-screens: [challenge.andamento, challenge.nuovo_obiettivo]
+screens: [challenge.nuovo_obiettivo]
 related: [challenge, schede_di_allenamento]
 
 blocks:
   - type: text
     text: >-
       Recording attempts is only worth it if something tells you the story
-      afterwards. **Trends** is the fourth room of training, next to Drills,
-      Sheets and Exams: it says where you are strong, where you are not, and
-      whether you are climbing.
+      afterwards. The **Training** section of «Your statistics» does: it says
+      where you are strong, where you are not, and whether you are climbing. You
+      also get there from **Trends**, next to Drills, Sheets and Exams.
 
   - type: shot
     shot: andamento-radar
-    caption: "«Your training»: now, the month before, and the radar of your categories."
+    caption: "The Training section: how much you changed, your records and the radar."
+
+  - type: heading
+    id: stessi_esercizi
+    title: "How much you changed, on the same drills"
+
+  - type: text
+    text: >-
+      The number at the top says how many points you changed compared with the
+      period before: three months against the three before, twelve against
+      twelve. It looks **only at the drills you did in both periods**, one by
+      one, and then averages them. So moving to easier drills does not look like
+      progress, and starting a hard one does not look like a step back.
+
+  - type: text
+    text: >-
+      Every drill weighs one, however many attempts you made. If the two periods
+      have no drill in common, the number does not appear: repeating one is
+      enough. With **All time** there is no «before».
 
   - type: heading
     id: una_scala_sola
@@ -35,8 +53,8 @@ blocks:
       That is why attempts made **from the catalogue** and cells filled in
       **inside a sheet** come in together: the question on this page is not «how
       much is this drill worth», it is «how well do I draw» — and the answer
-      does not change depending on where you wrote the number. Under each
-      category you also see how many attempts come from sheets.
+      does not change depending on where you wrote the number. Tap an entry of
+      the radar to also read how many attempts come from sheets.
 
   - type: note
     tone: info
@@ -44,7 +62,7 @@ blocks:
     text: >-
       Only what has a **maximum** comes in. A drill with no declared cap,
       minutes and «done» ticks cannot be turned into a percentage: they stay
-      out, and the bottom of the page says how many records those are. They do
+      out, and a line under the radar says how many records those are. They do
       not disappear: they just do not average.
 
   - type: heading
@@ -60,41 +78,42 @@ blocks:
 
   - type: shot
     shot: andamento-gesto
-    caption: "The same trends, on the other vocabulary."
+    caption: "The same radar, on the other vocabulary."
 
   - type: text
     text: >-
-      Two numbers sit at the top: **Now** and **The month before**. The
-      comparison is always with the window of equal length right before — thirty
-      days against the thirty before, three months against the three before.
-      With **All time** there is no «before», and indeed none is shown.
+      The **solid** outline is now, the **dashed** one is before, on the same
+      drills: between the two you only see progress. The entries are always in
+      the same order, so the shape can be compared over time.
 
   - type: note
     tone: tip
-    title: "Why sometimes there are two shapes and sometimes one"
+    title: "Why the dashed line sometimes has a gap"
     text: >-
-      The pale shape — the period before — is only drawn when **every** category
-      on the chart has numbers back then too. A category you had not trained
-      last month is not worth zero: it is worth «I had not trained it», which is
-      something else. In that case one shape remains, and you read the
-      comparison in the rows below, category by category.
+      An entry with no drill in common with the period before is not worth zero:
+      it is worth «we do not know». The dashed line stops there.
+
+  - type: text
+    text: >-
+      Entries with **fewer than five attempts** stay on the radar, but without a
+      number: on two attempts it would mean nothing. The radar appears from three
+      entries up.
 
   - type: heading
-    id: le_righe
-    title: "The rows under the chart"
+    id: record
+    title: "Records and drills on the rise"
 
   - type: text
     text: >-
-      Every category you have trained enough gets a row: the **band** («solid»,
-      «trending up», «to build»), how many attempts back it up, how much you
-      went up or down, and the percentage.
+      A **record** is a score higher than all the ones you had made before on
+      that drill; the first attempt is not one, because it beat nothing. Exams
+      you passed are listed there too. **Drills on the rise** shows the three
+      where you improved the most, from where to where.
 
   - type: text
     text: >-
-      Categories with **fewer than five attempts** stay on the chart — the shape
-      reads as a whole — but do not get a row, and a notice tells you so. It is
-      not a flaw: a number built on two attempts is noise drawn nicely, and
-      showing it would be worse than staying quiet.
+      The **hours** are those of the sheet sessions you closed. For loose
+      attempts the duration is not known.
 
   - type: heading
     id: obiettivi
@@ -123,7 +142,9 @@ blocks:
         values: "a percentage on a category"
         text: >-
           Choose a category — a skill or a stroke — and the percentage you want
-          to reach. Next to every entry it says where you are today.
+          to reach. Next to every entry it says where you are today. From there
+          the number moves **on the same drills** as when you started: easier
+          drills do not bring the target closer.
       - name: "Consistency"
         values: "how many times a week"
         text: >-
@@ -167,7 +188,7 @@ blocks:
     title: "The four things the app looks at, in this order"
     items:
       - "**Your goal.** If you set one, that is the thing to do."
-      - "**Where you are behind.** The category with the lowest band among those it can speak about."
+      - "**Where you are behind.** The category with the lowest percentage among those it can speak about."
       - "**Untouched for a while.** Something you used to do and have not tried for a month."
       - "**Never tried, and within reach.** Neither trivial nor a wall, measured on those who really tried it."
 
