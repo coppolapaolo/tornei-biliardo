@@ -121,6 +121,11 @@ blocks:
           «Quanti su 5?»: tocchi **4** e la casella è scritta. Non c'è nessun
           «conferma»: se hai sbagliato, tocchi il numero giusto e il primo
           sparisce.
+      - title: "Se la voce è a minuti, avvia il cronometro"
+        text: >-
+          **«Avvia»** e i minuti si contano da soli, anche se cambi voce o chiudi
+          la pagina. **«Pausa»** lo ferma, e «Segna» registra il numero: se
+          serve, prima lo correggi.
       - title: "Passa alla voce dopo"
         text: >-
           Il pulsante in basso a destra porta alla voce successiva. Puoi anche

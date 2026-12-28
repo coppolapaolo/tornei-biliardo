@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:02+0000\n"
+"POT-Creation-Date: 2026-12-28 13:17+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -6516,7 +6516,7 @@ msgstr ""
 
 #: models/training_sheet/measure.py:129 routes/feedback.py:145
 #: templates/base.html:414 templates/components/_sequence_editor.html:141
-#: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:140
+#: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:155
 #: templates/sheet/compose.html:260
 msgid "Fatto"
 msgstr ""
@@ -6632,7 +6632,7 @@ msgstr ""
 msgid "fuori dalla soglia: non è a riusciti"
 msgstr ""
 
-#: models/training_sheet/run_view.py:173
+#: models/training_sheet/run_view.py:178
 #: templates/istruttore/dai_scheda.html:83
 #: templates/istruttore/scheda_gruppo.html:123 templates/sheet/detail.html:26
 #: templates/sheet/index.html:22 templates/sheet/proposta.html:40
@@ -14752,7 +14752,7 @@ msgstr ""
 #: templates/challenge/_run_shots_dock.html:59
 #: templates/challenge/_training_board.html:105
 #: templates/challenge/summary.html:124 templates/challenge/training.html:194
-#: templates/sheet/_run_dock.html:173 templates/sheet/summary.html:142
+#: templates/sheet/_run_dock.html:188 templates/sheet/summary.html:142
 msgid "Ho finito"
 msgstr ""
 
@@ -16174,13 +16174,13 @@ msgid "Torna agli esercizi"
 msgstr ""
 
 #: templates/challenge/summary.html:27 templates/challenge/training.html:170
-#: templates/sheet/_run_dock.html:105
+#: templates/sheet/_run_dock.html:120
 msgid "Punteggio della prova"
 msgstr ""
 
 #: templates/challenge/summary.html:30 templates/challenge/training.html:40
 #: templates/challenge/training.html:171 templates/exam/session.html:238
-#: templates/sheet/_run_dock.html:76 templates/sheet/_run_dock.html:106
+#: templates/sheet/_run_dock.html:91 templates/sheet/_run_dock.html:121
 #, python-format
 msgid "su %(n)s"
 msgstr ""
@@ -16342,13 +16342,13 @@ msgid "Quanti su %(n)s? Un tocco registra"
 msgstr ""
 
 #: templates/challenge/training.html:166 templates/exam/session.html:231
-#: templates/sheet/_run_dock.html:71 templates/sheet/_run_dock.html:102
+#: templates/sheet/_run_dock.html:86 templates/sheet/_run_dock.html:117
 #: templates/sheet/run.html:93
 msgid "Uno in meno"
 msgstr ""
 
 #: templates/challenge/training.html:174 templates/exam/session.html:240
-#: templates/sheet/_run_dock.html:79 templates/sheet/_run_dock.html:109
+#: templates/sheet/_run_dock.html:94 templates/sheet/_run_dock.html:124
 #: templates/sheet/run.html:100
 msgid "Uno in più"
 msgstr ""
@@ -16361,8 +16361,8 @@ msgstr ""
 msgid "Partono da sole quando torna la rete."
 msgstr ""
 
-#: templates/challenge/training.html:192 templates/sheet/_run_dock.html:96
-#: templates/sheet/_run_dock.html:118
+#: templates/challenge/training.html:192 templates/sheet/_run_dock.html:111
+#: templates/sheet/_run_dock.html:133
 msgid "Annulla l'ultima"
 msgstr ""
 
@@ -19237,7 +19237,7 @@ msgstr ""
 #: templates/components/_match_card.html:158
 #: templates/components/_match_card.html:228
 #: templates/components/_match_card.html:232
-#: templates/public/campionatos_list.html:35
+#: templates/public/campionatos_list.html:35 templates/sheet/_run_dock.html:76
 msgid "Azzera"
 msgstr ""
 
@@ -30317,44 +30317,52 @@ msgstr ""
 msgid "Scrivi il totale"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:81 templates/sheet/run.html:103
+#: templates/sheet/_run_dock.html:79
+msgid "Avvia"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:80
+msgid "Pausa"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:96 templates/sheet/run.html:103
 msgid "Segna"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:85 templates/sheet/_run_dock.html:113
+#: templates/sheet/_run_dock.html:100 templates/sheet/_run_dock.html:128
 msgid "Prove fatte"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:86
+#: templates/sheet/_run_dock.html:101
 #, python-format
 msgid "Prova %(n)s di %(tot)s: un tocco registra"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:114
+#: templates/sheet/_run_dock.html:129
 #, python-format
 msgid "Registra la prova %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:123
+#: templates/sheet/_run_dock.html:138
 msgid "Prove fatte: passa alla voce dopo."
 msgstr ""
 
-#: templates/sheet/_run_dock.html:128
+#: templates/sheet/_run_dock.html:143
 #, python-format
 msgid "Fai la prova %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:131
+#: templates/sheet/_run_dock.html:146
 msgid ""
 "Si gioca colpo per colpo nella schermata dell'esercizio, e torna qui da "
 "sola."
 msgstr ""
 
-#: templates/sheet/_run_dock.html:138
+#: templates/sheet/_run_dock.html:153
 msgid "Non fatto"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:152
+#: templates/sheet/_run_dock.html:167
 #, python-format
 msgid "%(n)s su %(tot)s finora"
 msgstr ""

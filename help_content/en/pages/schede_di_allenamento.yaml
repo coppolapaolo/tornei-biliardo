@@ -115,6 +115,11 @@ blocks:
           «How many out of 5?»: you tap **4** and the box is written. There is no
           «confirm»: if you got it wrong, tap the right number and the first one
           is gone.
+      - title: "If the item is in minutes, start the stopwatch"
+        text: >-
+          Tap **«Start»** and the minutes count themselves, even if you change
+          item or close the page. **«Pause»** stops it, and «Record» saves the
+          number: correct it first if you need to.
       - title: "Move to the next item"
         text: >-
           The button at the bottom right takes you to the next item. You can also

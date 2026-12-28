@@ -4608,6 +4608,12 @@ button[data-categorie-vivo] > * { pointer-events: none; }
   text-decoration: underline;
 }
 .c7-sheetdock__meter { display: grid; gap: 6px; }
+/* Il cronometro delle voci a minuti: al traguardo il tempo diventa verde. */
+.c7-stopwatch { display: flex; align-items: center; gap: 8px; }
+.c7-stopwatch__time { flex: 1; font-size: calc(26 * var(--c7-tpx-lento)); font-weight: 800; }
+.c7-stopwatch.is-done .c7-stopwatch__time { color: var(--c7-ok); }
+.c7-stopwatch button.c7-exam-dock__alt { width: auto; padding: 0 16px; background: var(--c7-card); }
+.c7-stopwatch [hidden] { display: none; }
 
 /* La fila di tasti «quanti su N?»: un tocco per casella, ed è il gesto del
    foglio di carta. Si dispone da sé su più righe quando i numeri sono molti,

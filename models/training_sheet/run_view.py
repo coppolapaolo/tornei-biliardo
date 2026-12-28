@@ -16,7 +16,7 @@ e discende dalla misura e dal «quanto farne»:
   tante volte quante prove dice la voce (ADR-072): la casella è
   l'aggregazione. Se l'esercizio si registra colpo per colpo, si va nella
   schermata del catalogo e la prova torna qui;
-* coi minuti, il tastierino e basta;
+* coi minuti, il tastierino, e un cronometro che lo riempie;
 * con «fatto», due tasti.
 """
 
@@ -131,6 +131,11 @@ class SessionView:
         if self.item is None or self.item.amount is None:
             return ""
         return amount_label(self.measure, self.item.amount)
+
+    @property
+    def has_stopwatch(self) -> bool:
+        """Se la voce si misura in minuti: li conta l'app, non chi tira."""
+        return self.dock == "pad" and self.measure is SheetMeasure.MINUTES
 
     @property
     def buttons(self) -> Sequence[int]:
