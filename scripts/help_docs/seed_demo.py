@@ -2838,12 +2838,22 @@ def _un_anno_di_statistiche(db) -> None:
     from models.status_enum import Discipline, MatchStatus
     from models.tpa.services import TpaRefertoService
     from models.training_sheet.models import TrainingSession, TrainingSheet
+    from models.user.privacy_service import PrivacyService
 
     protagonista = _utente_demo(*DEMO_STATISTICHE)
     rivali = [(_utente_demo(nome, email), f) for nome, email, f in DEMO_RIVALI]
     scheda = TrainingSheet(name="Riscaldamento", owner_id=protagonista.id)
     db.session.add(scheda)
     db.session.commit()
+
+    # Mostra tutto: il suo è anche il profilo di un altro giocatore nella guida.
+    PrivacyService.update_privacy_settings(
+        protagonista.id,
+        show_statistics=True,
+        show_recent_matches=True,
+        show_classifications=True,
+        show_challenge_stats=True,
+    )
 
     caso = random.Random(SEED)
     discipline = [Discipline.EIGHT_BALL, Discipline.NINE_BALL, Discipline.TEN_BALL]

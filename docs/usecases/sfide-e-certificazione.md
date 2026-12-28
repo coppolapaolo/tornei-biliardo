@@ -29,9 +29,8 @@ Personaggi:
 
 Stato: UC1 è realizzato (PR #696), UC2 e UC3 con l'emendamento all'ADR-051.
 UC4, UC5, UC7, UC8 e UC9 sono realizzati lato dominio con l'ADR-083
-(PR #698). UC6, il selettore nel profilo, è realizzato con la PR del
-selettore di certificazione (`test_profilo_selettore_certificazione.py` e
-`tests/frontend/test_vista_certificazione.cjs`).
+(PR #698). UC6, riscritto il 2026-12-28 con «Le tue statistiche», è in
+`test_statistiche_pagina.py` e `test_profilo_pubblico.py`.
 UC10, il ritiro di una sfida rimasta senza seconda firma, è realizzato con la
 PR del ritiro (`test_ritiro_sfida_senza_seconda_firma.py`, unitario e di
 integrazione).
@@ -118,30 +117,22 @@ integrazione, lo stesso e2e).
 - _(variante: Paolo toglie tutti i triangoli e annulla la sfida → sparisce del
   tutto)_
 
-## Use case 6 — Il profilo con il selettore di certificazione
+## Use case 6 — Quali partite contano nelle statistiche
 
-- Paolo apre il proprio profilo. In testa c'è il selettore **Tornei ·
-  Confermate · Tutte**, già sulla vista che aveva scelto l'ultima volta. La
-  prima volta è su *Confermate*.
-- Tocca *Tutte*. Cambiano **insieme** ELO, vittorie, sconfitte, pareggi, TPA e
-  runout. Fra le partite recenti compaiono quelle in attesa, con il loro
-  segno.
-- Tocca *Tornei*: ELO competitivo e statistiche delle sole gare. Il TPA mostra
-  «—» e spiega che esiste solo nelle sfide.
-- Ricarica la pagina: la vista resta *Tornei*.
-- Apre il profilo di Gianni: è anche lui in vista *Tornei*.
-  _(nota del 2026-10-17: la prima stesura chiudeva con «apre la classifica
-  ELO, ordinata sulla stessa vista». È stata tolta perché quella pagina non
-  esiste: le classifiche globali, ELO compresa, sono uscite dall'interfaccia
-  con l'ADR-037, che le ha sostituite con «La tua zona» e «Contributo». Il
-  selettore non è un motivo per riportarle, e l'utente ha deciso di lasciare
-  l'ADR-037 com'è. Il selettore vale per il profilo.)_
-- _(variante: il profilo di un giocatore che ha solo sfide, in vista *Tornei* →
-  la frase «Nessuna partita di torneo», non una fila di zeri)_
-- _(variante: Luca, da ospite, o un browser che non conserva le preferenze →
-  vista *Confermate*; il selettore funziona ma non ricorda)_
-- _(variante: telefono a 500px → il selettore sta su una riga sola, senza
-  scorrimento orizzontale)_
+_(riscritto il 2026-12-28, ADR-111: prima il selettore stava in cima al
+profilo.)_
+
+- Paolo apre «Le tue statistiche». In alto ci sono il periodo e **Tornei ·
+  Confermate · Tutte**, con le scelte dell'ultima volta. La prima volta sono 12
+  mesi e *Confermate*.
+- Sceglie *Tutte*. Cambiano **insieme** ELO, vittorie, sconfitte, pareggi, TPA e
+  runout.
+- Sceglie *Tornei*: ELO competitivo e sole gare. Il TPA non c'è, perché esiste
+  solo nelle sfide.
+- Apre il profilo di Gianni: trova la stessa scelta, su *Confermate*, e solo le
+  carte che Gianni mostra. Con *Tutte* fra le partite recenti compaiono quelle
+  in attesa, con il loro segno.
+- _(variante: Luca, da ospite → vede quello che Gianni mostra, tranne l'ELO)_
 
 ## Use case 7 — Il forfait
 

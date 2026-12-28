@@ -7,7 +7,7 @@ per farlo bisogna sapere se il giocatore c'era (ADR-098).
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Set
+from typing import Dict, Set
 
 from models.base import db
 from models.campionato.models import Campionato
@@ -264,50 +264,15 @@ class PlayerVisibilityService:
         )
 
     @staticmethod
-    def filter_visible_inscriptions(
-        user_id: int,
-        viewer_id: Optional[int],
-        inscriptions: List["Inscription"],
-        is_admin: bool = False,
-    ) -> List["Inscription"]:
-        """Filter inscriptions to only those visible to the viewer.
+    def gare_nascoste(user_id: int) -> Set[int]:
+        """Le gare di cui l'utente ha nascosto l'iscrizione.
 
-        Args:
-            user_id: User whose profile is being viewed
-            viewer_id: User viewing the profile (None for guest)
-            inscriptions: List of inscriptions to filter
-            is_admin: If True, bypass hiding (show all)
-
-        Returns:
-            Filtered list of visible inscriptions
+        I campionati nascosti non servono qui: tolgono già le loro partite, e
+        una gara senza partite in vista non ha un piazzamento da mostrare.
         """
-        # Admin sees everything
-        if is_admin:
-            return inscriptions
-
-        # Owner sees everything
-        if viewer_id == user_id:
-            return inscriptions
-
-        # Get hidden IDs
-        hidden_ids = PlayerVisibilityService.get_hidden_ids(user_id)
-        hidden_inscription_ids = hidden_ids["inscriptions"]
-        hidden_campionato_ids = hidden_ids["campionati"]
-
-        # Filter out hidden inscriptions
-        visible = []
-        for inscription in inscriptions:
-            # Skip if inscription is directly hidden
-            if inscription.id in hidden_inscription_ids:
-                continue
-
-            # Skip if inscription belongs to hidden campionato
-            if (
-                inscription.gara
-                and inscription.gara.campionato_id in hidden_campionato_ids
-            ):
-                continue
-
-            visible.append(inscription)
-
-        return visible
+        righe = (
+            db.session.query(Inscription.gara_id)
+            .join(HiddenInscription, HiddenInscription.inscription_id == Inscription.id)
+            .filter(HiddenInscription.user_id == user_id)
+        )
+        return {gara_id for (gara_id,) in righe}

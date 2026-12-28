@@ -61,9 +61,9 @@ La predefinita è *Confermate*, che è anche quella che si vedeva prima.
 - **Storico e statistiche**: `get_unified_match_history(vista=…)`. Le voci
   portano il loro `livello`. `stats_per_vista` dà le tre viste a partire
   dalle stesse voci, e `MatchStats.tied_matches` conta i pareggi.
-- **TPA**: `career_stats` / `profile_summary`, entrambi con `vista`. Nella
+- **TPA**: `career_stats`, con `vista`. Nella
   vista *Tornei* il TPA non c'è.
-- **Runout**: `runout_summary(…, vista=…)`.
+- **Runout**: `runout_di(utente, voci)`, sulle partite della vista già lette.
 - **ELO**: un pool per vista. `ELO` per *Tornei*, `ELO_GLOBAL` per
   *Confermate*, `ELO_ALL` (nuovo) per *Tutte*.
 
@@ -150,8 +150,6 @@ profilo, con al più una cache per processo.
   completo del pool dentro la richiesta. Con i volumi attuali (centinaia di
   partite) sono frazioni di secondo; va riguardato se lo storico cresce di
   ordini di grandezza.
-- Nel profilo, fino al selettore della vista (PR successiva), si vede
-  *Confermate*. Chi ha solo sfide in attesa non vede ancora il proprio TPA.
 
 ### Rischi
 
@@ -161,6 +159,14 @@ profilo, con al più una cache per processo.
      (`test_unique_constraints_toctou.py`);
   2. un errore del rating finisce nel log senza far perdere l'azione
      (`test_se_il_rating_fallisce_la_firma_resta`).
+
+## Emendamento del 2026-12-28: la vista è un filtro della pagina
+
+Il selettore stava in cima al profilo: il server calcolava le tre viste e il
+browser ne mostrava una, ricordandola. Ora la vista è un parametro
+dell'indirizzo, accanto al periodo, in «Le tue statistiche» e nel profilo di un
+altro giocatore (ADR-111). Si calcola solo quella chiesta. Le tre viste, i
+livelli e i pool dell'ELO non cambiano.
 
 ## Note Implementative
 

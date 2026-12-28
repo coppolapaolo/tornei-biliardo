@@ -26,6 +26,11 @@ class HistoryFilters:
     #: selezionano UNA competizione: qui si sceglie il *tipo* di provenienza.
     context: Optional[str] = None
 
+    @property
+    def in_uso(self) -> bool:
+        """Vero se chi legge ha ristretto l'elenco."""
+        return self != HistoryFilters()
+
     @classmethod
     def from_request(cls, request_args: Any) -> "HistoryFilters":
         """Create filters from Flask request args."""

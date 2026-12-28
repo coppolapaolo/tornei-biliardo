@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from flask_babel import format_decimal
 from flask_babel import gettext as _
@@ -69,17 +69,17 @@ def sezione_allenamento(domanda: Domanda, asse: CategoryAxis) -> Allenamento:
         radar=radar([_voce(riga) for riga in andamento.radar_rows]),
         salite=[_salita(c) for c in andamento.confronto.saliti[:IN_SALITA]],
         record=_record(domanda, prove),
-        giorni=len(
-            {
-                domanda.giorno(istante)
-                for istante in istanti_di_allenamento(
-                    domanda.user_id, domanda.dal_istante
-                )
-            }
-        ),
+        giorni=len(giorni_di_allenamento(domanda)),
         prove=sum(_nel_periodo(domanda, voce["attempted_at"]) for voce in prove),
         ore=_ore(domanda),
     )
+
+
+def giorni_di_allenamento(domanda: Domanda) -> Set[date]:
+    return {
+        domanda.giorno(istante)
+        for istante in istanti_di_allenamento(domanda.user_id, domanda.dal_istante)
+    }
 
 
 def _nel_periodo(domanda: Domanda, quando: Optional[datetime]) -> bool:

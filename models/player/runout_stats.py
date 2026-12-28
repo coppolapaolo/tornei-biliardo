@@ -22,11 +22,9 @@ quelli **senza** spaccata. Il totale è `run_outs + break_and_runs`: chi
 leggesse `tally.run_outs` e lo stampasse come «runout totali» mostrerebbe 17
 invece di 26.
 
-**Contano solo i triangoli delle partite certificate** nella vista che si sta
-guardando (ADR-083): quelli di una partita di torneo conclusa, e quelli di una
-sfida confermata o — nella vista *Tutte* — firmata da uno solo. Fino
-all'ADR-083 contava ogni triangolo non cancellato, anche di una sfida annullata
-o di una partita ancora in corso.
+**Contano solo i triangoli delle partite che si stanno guardando**: chi chiede
+passa le voci di `models/partite/`, già scelte per certificazione, periodo e
+visibilità. Qui non c'è una seconda regola su quali partite valgano.
 
 I **triangoli perfetti** restano fuori di proposito: contarli vuol dire contare
 gli errori, e il tabellone gli errori non li vede. Continuano a vivere nella
@@ -35,128 +33,82 @@ pagina del referto.
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
-
-from sqlalchemy import case, func
+from dataclasses import dataclass
+from typing import Any, List, Mapping, Optional, Sequence, Tuple
 
 from models.base import db
-from models.certificazione import (
-    VISTA_PREDEFINITA,
-    Vista,
-    partite_della_vista,
-    sfide_della_vista,
-)
+from models.partite.voce import MatchEntry
 
-__all__ = ["runout_summary"]
+__all__ = ["Runout", "runout_di"]
 
 
-def runout_summary(
+@dataclass(frozen=True)
+class Runout:
+    totale: int
+    #: La parte di quelli che ha anche aperto chi li ha chiusi.
+    break_and_run: int
+
+
+def runout_di(
     user_id: int,
-    tpa_stats: Optional[Dict[str, Any]] = None,
-    vista: Vista = VISTA_PREDEFINITA,
-) -> Dict[str, int]:
-    """``{"total": n, "break_and_runs": m}`` per questo giocatore.
+    voci: Sequence[MatchEntry],
+    tpa: Optional[Mapping[str, Any]] = None,
+) -> Runout:
+    """I runout di ``user_id`` nelle partite ``voci``.
 
-    Args:
-        user_id: il giocatore.
-        tpa_stats: il riassunto TPA già calcolato dalla pagina, se c'è. Il
-            profilo lo chiede comunque (`TpaStatsService.profile_summary`), e
-            ricalcolarlo qui vorrebbe dire rigiocare ogni referto una seconda
-            volta. Passandolo si paga una volta sola. Va chiesto nella
-            **stessa** ``vista``.
-        vista: quanto certificate devono essere le partite (ADR-083).
+    ``tpa`` sono i numeri di `TpaStatsService.career_stats` sulle stesse
+    partite: la pagina li ha già, e ricalcolarli vorrebbe dire rigiocare ogni
+    referto una seconda volta.
     """
-    dal_tabellone = _dai_triangoli(user_id, vista)
-    dal_referto = _dal_referto(tpa_stats)
-
-    return {
-        "total": dal_tabellone["total"] + dal_referto["total"],
-        "break_and_runs": (
-            dal_tabellone["break_and_runs"] + dal_referto["break_and_runs"]
-        ),
-    }
+    dal_tabellone = _dai_triangoli(user_id, voci)
+    dal_referto = _dal_referto(tpa)
+    return Runout(
+        totale=dal_tabellone.totale + dal_referto.totale,
+        break_and_run=dal_tabellone.break_and_run + dal_referto.break_and_run,
+    )
 
 
-def _dai_triangoli(user_id: int, vista: Vista) -> Dict[str, int]:
+def _dai_triangoli(user_id: int, voci: Sequence[MatchEntry]) -> Runout:
     """I triangoli marcati col trattino, sulle due tabelle dei triangoli.
 
     Il break and run non è un secondo flag: è un runout che ha aperto chi l'ha
-    vinto. Si deduce qui come si deduce ovunque — è la stessa condizione di
-    `Rack.is_break_and_run` e di `check_break_and_run()` nel motore TPA.
+    vinto, come in `Rack.is_break_and_run` e nel motore TPA.
 
-    `break_player_id IS NULL` non conta come break and run, ed è la risposta
+    Un ``break_player_id`` vuoto non conta come break and run, ed è la risposta
     onesta: sui triangoli scritti prima dell'ADR-056, e su quelli nati da un
     risultato inserito in blocco dal direttore, chi ha aperto non lo sa
     nessuno.
     """
-    from models.individual_match.match_models import IndividualMatch, IndividualRack
-    from models.match.models import Match, Rack
+    from models.individual_match.match_models import IndividualRack
+    from models.match.models import Rack
 
-    # La partita di ogni tabella dei triangoli, e quando la vista la comprende.
-    sorgenti = [
-        (
-            IndividualRack,
-            IndividualMatch,
-            IndividualRack.match_id == IndividualMatch.id,
-            sfide_della_vista(vista, user_id=user_id),
-        )
-    ]
-    # Le partite di torneo della vista: di norma tutte le concluse nelle viste
-    # che comprendono il livello *Torneo*; la gara che attende la garanzia e
-    # quella contestata da chi guarda le decide la stessa regola dello
-    # storico (ADR-093).
-    sorgenti.append(
-        (
-            Rack,
-            Match,
-            Rack.match_id == Match.id,
-            partite_della_vista(vista, user_id),
-        )
-    )
-
-    totale = 0
-    con_spaccata = 0
-    for modello, partita, legame, certificata in sorgenti:
-        riga = (
-            db.session.query(
-                func.count(modello.id),
-                func.coalesce(
-                    func.sum(
-                        case(
-                            (modello.break_player_id == modello.winner_id, 1),
-                            else_=0,
-                        )
-                    ),
-                    0,
-                ),
-            )
-            .join(partita, legame)
+    guardate = {(voce.source, voce.match_id) for voce in voci}
+    chi_apriva: List[Optional[int]] = []
+    for provenienza, modello in (("tournament", Rack), ("individual", IndividualRack)):
+        marcati: List[Tuple[int, Optional[int]]] = (
+            db.session.query(modello.match_id, modello.break_player_id)
             .filter(
                 modello.winner_id == user_id,
                 modello.is_run_out.is_(True),
                 modello.is_deleted.is_(False),
-                certificata,
             )
-            .one()
+            .all()
         )
-        totale += int(riga[0] or 0)
-        con_spaccata += int(riga[1] or 0)
+        chi_apriva += [
+            apriva
+            for match_id, apriva in marcati
+            if (provenienza, match_id) in guardate
+        ]
+    return Runout(len(chi_apriva), chi_apriva.count(user_id))
 
-    return {"total": totale, "break_and_runs": con_spaccata}
 
-
-def _dal_referto(tpa_stats: Optional[Dict[str, Any]]) -> Dict[str, int]:
+def _dal_referto(tpa: Optional[Mapping[str, Any]]) -> Runout:
     """I runout riconosciuti dal motore TPA, rimessi insieme.
 
     `run_outs + break_and_runs` e non `run_outs`: vedi la trappola in cima al
     modulo.
     """
-    if not tpa_stats:
-        return {"total": 0, "break_and_runs": 0}
-
-    senza_spaccata = int(tpa_stats.get("run_outs") or 0)
-    con_spaccata = int(tpa_stats.get("break_and_runs") or 0)
-    return {
-        "total": senza_spaccata + con_spaccata,
-        "break_and_runs": con_spaccata,
-    }
+    if not tpa:
+        return Runout(0, 0)
+    con_spaccata = tpa["break_and_runs"]
+    return Runout(tpa["run_outs"] + con_spaccata, con_spaccata)

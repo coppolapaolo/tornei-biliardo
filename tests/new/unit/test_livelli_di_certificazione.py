@@ -23,7 +23,6 @@ from models.certificazione import (
 )
 from models.individual_match.match_models import IndividualMatch
 from models.match.models import Match
-from models.partite.conteggio import statistiche_per_vista
 from models.player.history_service import HistoryFilters, PlayerHistoryService
 from models.status_enum import Discipline, MatchStatus
 
@@ -203,16 +202,6 @@ class TestStoricoPerVista:
         )
 
         assert stats.total_matches == 0
-
-    def test_le_tre_viste_dalle_stesse_voci(self, storico):
-        paolo = storico[0]
-        pagina, _ = PlayerHistoryService.get_unified_match_history(
-            paolo.id, HistoryFilters(), per_page=100, vista=Vista.TUTTE
-        )
-
-        per_vista = statistiche_per_vista(pagina.items)
-
-        assert [per_vista[v].total_matches for v in Vista] == [0, 2, 3]
 
     def test_per_l_avversario_la_sfida_in_attesa_e_persa(self, storico):
         _, pietro, _, _, in_attesa = storico
@@ -457,7 +446,8 @@ class TestRunoutPerVista:
         db.session.commit()
 
     def test_seguono_la_firma(self, app, db_session, isolated_players):
-        from models.player.runout_stats import runout_summary
+        from models.partite.lettura import partite_di
+        from models.player.runout_stats import runout_di
 
         paolo, pietro = isolated_players[:2]
         senza_firme = _pronta(paolo, pietro)
@@ -467,6 +457,8 @@ class TestRunoutPerVista:
         )
         self._runout(in_attesa, paolo)
 
-        conti = {v: runout_summary(paolo.id, vista=v)["total"] for v in Vista}
+        conti = {
+            v: runout_di(paolo.id, partite_di(paolo.id, vista=v)).totale for v in Vista
+        }
 
         assert conti == {Vista.TORNEI: 0, Vista.CONFERMATE: 0, Vista.TUTTE: 1}

@@ -448,7 +448,7 @@ La **regola di apertura** dice come il tiro di apertura passa da un rack al succ
 - **"a turno ogni due"** (`alternate_two`): due rack a testa, poi si cambia;
 - **"spacca chi ha perso"** (`loser_breaks`): apre chi ha perso il rack precedente.
 
-Un rack chiuso in **una sola visita** è un **run-out**; se a quel rack l'apertura era di chi l'ha vinto è un **break and run**. Non si sceglie: si deduce da chi apriva. Nel profilo del giocatore i due numeri si mostrano come insieme e sottoinsieme («Runout: 26, di cui 9 break and run»).
+Un rack chiuso in **una sola visita** è un **run-out**; se a quel rack l'apertura era di chi l'ha vinto è un **break and run**. Non si sceglie: si deduce da chi apriva. Nelle statistiche del giocatore i due numeri si mostrano come insieme e sottoinsieme («Runout: 26, di cui 9 break and run»).
 
 > **Nota del 2026-08-28 (ADR-056).** Questo paragrafo emenda la versione precedente, che diceva: «Il match ha una regola di inizio che può essere "primo giocatore" oppure "acchitto". Si gioca con "break continuo" o "break alternato". Entrambi questi valori hanno un default che dipende da quello che è impostato nella gara a cui appartiene il match.» Quattro cose non tornavano.
 > 1. La specifica prevedeva **due** modalità di apertura; il codice ne aveva già **tre** (`alternate`, `winner_breaks`, `loser_breaks`), sulle sole sfide individuali. «A turno ogni due» è **nuova**.
@@ -832,6 +832,7 @@ Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-1
 - **Quanto si è cambiati in allenamento** si misura **sugli stessi esercizi**: quelli fatti nel periodo e in quello di pari durata subito prima. Si fa la differenza per ciascuno, in punti su cento di quello che si poteva prendere, e poi la media: **ogni esercizio pesa uno**, quante che siano le prove (ADR-112). Con «Sempre» il confronto non c'è.
 - Un **obiettivo su un'abilità** parte da dove si era e si muove con lo stesso cambiamento, fra l'ultimo mese e il mese prima dell'obiettivo.
 - Un **record** è un punteggio più alto di tutti quelli prima: la prima prova di un esercizio non lo è.
+- Il **profilo di un altro** mostra le stesse misure, con le stesse regole, e **solo ciò che la persona ha scelto**: «Statistiche» le partite e i loro giorni, «Classifiche» i piazzamenti, «Partite recenti» le ultime 10, «Statistiche esercizi» l'allenamento. L'Elo si vede con «Statistiche» ed «Elo» accesi, e solo a chi è entrato. Una partita o una gara **nascosta** non entra in nessun numero. L'amministratore vede tutto.
 - Le **ore** sono quelle delle sedute chiuse. Una seduta più lunga di **8 ore** è stata dimenticata aperta e non conta.
 - **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
 

@@ -1,38 +1,10 @@
 {# templates/player/statistiche/panoramica.html — 7c. `pagina` è una
    `PaginaPanoramica` (models/statistiche/pagina.py). #}
 {% extends "player/statistiche/_guscio.html" %}
-{% import "components/_grafici.html" as g with context %}
 
 {% block sezione %}
-{% if pagina.elo %}
-<section class="c7-card c7-card--accent c7-stat--7" data-grafico>
-  <div class="c7-stat__testa">
-    <div>
-      <p class="c7-stat__nota">{{ _("Il tuo Elo") }}</p>
-      <div class="c7-stat__elo">{{ pagina.elo.adesso }}</div>
-    </div>
-    {% if pagina.elo.variazione is not none %}
-    <span class="c7-stat__delta">{{ _("%(delta)s nel periodo", delta="%+d"|format(pagina.elo.variazione)) }}</span>
-    {% endif %}
-  </div>
-  {% if pagina.elo.linea %}
-  {% call(valore) g.linea(pagina.elo.linea, _("Elo nel tempo")) %}{{ valore|round|int }}{% endcall %}
-  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Tocca la linea per vedere un giorno.") }}</p>
-  {% else %}
-  <p class="c7-stat__nota">{{ _("La linea compare quando avrai giocato in almeno tre giorni diversi del periodo.") }}</p>
-  {% endif %}
-</section>
-{% endif %}
-
-<section class="c7-card {{ 'c7-stat--5' if pagina.elo else 'c7-stat--12' }}" data-grafico>
-  <h2>{{ _("Il tuo anno al tavolo") }}</h2>
-  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Una tacca è un giorno. Tocca una settimana per leggerla.") }}</p>
-  {{ g.anno(pagina.anno) }}
-  <div class="c7-legend c7-stat__legenda">
-    <span><i style="background:var(--c7-accent)"></i>{{ _("partite, fuori") }}</span>
-    <span><i style="background:var(--c7-accent-bright)"></i>{{ _("allenamento, dentro") }}</span>
-  </div>
-</section>
+{% if pagina.elo %}{{ carte.elo(pagina.elo, _("Il tuo Elo"), 'c7-stat--7') }}{% endif %}
+{{ carte.anno(pagina.anno, _("Il tuo anno al tavolo"), 'c7-stat--5' if pagina.elo else 'c7-stat--12') }}
 
 {% if pagina.fatti %}
 <section class="c7-card c7-stat--12">

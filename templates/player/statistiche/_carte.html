@@ -1,0 +1,104 @@
+{# templates/player/statistiche/_carte.html — 7c
+   Le carte che stanno sia in «Le tue statistiche» sia nel profilo di un altro
+   giocatore. Il titolo lo passa chi chiama: cambia la persona a cui si parla. #}
+{% import "components/_grafici.html" as g with context %}
+
+{# Periodo e vista. `indirizzo` è una macro che riceve `periodo=`; il `select`
+   sta nella `<form>` di chi chiama. #}
+{% macro filtri(domanda, periodi, viste, indirizzo, con_vista=true) %}
+<div class="c7-chips">
+  {% for periodo in periodi %}
+  <a class="c7-chip{{ ' is-on' if periodo == domanda.periodo }}" href="{{ indirizzo(periodo=periodo) }}"{% if periodo == domanda.periodo %} aria-current="true"{% endif %}>{{ periodo.nome }}</a>
+  {% endfor %}
+  {% if con_vista %}
+  {% set nomi_viste = {'tornei': _("Solo tornei"), 'confermate': _("Tornei e sfide confermate"), 'tutte': _("Anche in attesa di conferma")} %}
+  <label class="c7-chip">
+    <select name="vista" onchange="this.form.submit()" aria-label="{{ _('Quali partite contano nei numeri') }}">
+      {% for vista in viste %}
+      <option value="{{ vista.value }}"{{ ' selected' if vista == domanda.vista }}>{{ nomi_viste[vista.value] }}</option>
+      {% endfor %}
+    </select>
+    <i class="fas fa-chevron-down c7-chip__caret" aria-hidden="true"></i>
+  </label>
+  {% else %}
+  <input type="hidden" name="vista" value="{{ domanda.vista.value }}">
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro elo(curva, titolo, larga) %}
+<section class="c7-card c7-card--accent {{ larga }}" data-grafico data-help="statistiche-elo">
+  <div class="c7-stat__testa">
+    <div>
+      <p class="c7-stat__nota">{{ titolo }}</p>
+      <div class="c7-stat__elo">{{ curva.adesso }}</div>
+    </div>
+    {% if curva.variazione is not none %}
+    <span class="c7-stat__delta">{{ _("%(delta)s nel periodo", delta="%+d"|format(curva.variazione)) }}</span>
+    {% endif %}
+  </div>
+  {% if curva.linea %}
+  {% call(valore) g.linea(curva.linea, _("Elo nel tempo")) %}{{ valore|round|int }}{% endcall %}
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Tocca la linea per vedere un giorno.") }}</p>
+  {% else %}
+  <p class="c7-stat__nota">{{ _("La linea compare con partite in almeno tre giorni diversi del periodo.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro anno(quadrante, titolo, larga, partite=true, allenamento=true) %}
+<section class="c7-card {{ larga }}" data-grafico>
+  <h2>{{ titolo }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Una tacca è un giorno. Tocca una settimana per leggerla.") }}</p>
+  {{ g.anno(quadrante) }}
+  <div class="c7-legend c7-stat__legenda">
+    {% if partite %}<span><i style="background:var(--c7-accent)"></i>{{ _("partite, fuori") }}</span>{% endif %}
+    {% if allenamento %}<span><i style="background:var(--c7-accent-bright)"></i>{{ _("allenamento, dentro") }}</span>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro posto(p) -%}
+{% if p.pari_merito %}{{ _("%(posto)s° pari merito su %(giocatori)s", posto=p.posto, giocatori=p.giocatori) }}{% else %}{{ _("%(posto)s° su %(giocatori)s", posto=p.posto, giocatori=p.giocatori) }}{% endif %}
+{%- endmacro %}
+
+{% macro arrivi(gare, titolo, larga) %}
+<section class="c7-card {{ larga }}" data-grafico>
+  <h2>{{ titolo }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">
+    {%- if gare.scala.media -%}
+    {{ _("Un punto è una gara, in alto le migliori. La linea è la media delle ultime cinque.") }}
+    {%- else -%}
+    {{ _("Un punto è una gara, in alto le migliori.") }}
+    {%- endif -%}
+  </p>
+  {{ g.scala(gare.scala, _("Piazzamento in ogni gara"), _("primo"), _("a metà"), _("ultimo")) }}
+</section>
+{% endmacro %}
+
+{% macro podi(gare, larga) %}
+<section class="c7-card {{ larga }}">
+  <h2>{{ _("Podi") }}</h2>
+  <p class="c7-stat__nota">{{ ngettext("%(num)s gara conclusa", "%(num)s gare concluse", gare.piazzamenti|length) }}</p>
+  <div class="c7-stat__tre c7-stat__podi">
+    {% for numero, quanti in gare.podi.items() %}
+    <div><span class="c7-pos c7-pos--lg c7-pos--{{ numero }}">{{ numero }}°</span><span class="c7-num-xl">{{ quanti }}</span></div>
+    {% endfor %}
+  </div>
+  <a class="c7-stat__riga c7-stat__migliore" href="{{ url_for('admin.competition.gara_detail', gara_id=gare.migliore.gara_id) }}">
+    <span class="c7-stat__chi"><span class="c7-stat__nota">{{ _("La migliore") }}</span><b>{{ gare.migliore.nome }}</b><span class="c7-stat__nota">{{ posto(gare.migliore) }} · {{ gare.migliore.giorno|dateformat('d MMM y') }}</span></span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+</section>
+{% endmacro %}
+
+{% macro radar(disegno) %}
+<p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Quanto si prende, su cento, di quello che si poteva prendere. Tocca una voce per leggerla.") }}</p>
+{{ g.radar(disegno, _("Come va, voce per voce")) }}
+{% if disegno.prima %}
+<div class="c7-legend c7-stat__legenda">
+  <span><i class="c7-radar__chiave"></i>{{ _("Adesso") }}</span>
+  <span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("Prima, sugli stessi esercizi") }}</span>
+</div>
+{% endif %}
+{% endmacro %}

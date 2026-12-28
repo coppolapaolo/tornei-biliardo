@@ -18,7 +18,6 @@ la divergenza da cui il bug è nato.
 from __future__ import annotations
 
 import uuid
-from datetime import timedelta
 
 import pytest
 
@@ -244,50 +243,6 @@ class TestTheShapeThatBrokeTheTemplate:
         assert entry["challenge_name"]
 
 
-class TestDrillSummary:
-    def test_the_best_score_wins_over_the_last(self, db_session, player):
-        challenge = _challenge()
-        now = utc_now()
-        _catalog_attempt(player, challenge, score=12, when=now - timedelta(days=2))
-        _catalog_attempt(player, challenge, score=4, when=now)
-
-        summary = TrainingHistoryService.get_drill_summary(player.id)
-        assert len(summary) == 1
-        assert summary[0]["best_score"] == 12
-        assert summary[0]["attempts_count"] == 2
-
-    def test_a_pass_fail_drill_has_no_best_score(self, db_session, player):
-        """«Miglior punteggio» su un pass/fail non vuol dire niente."""
-        challenge = _challenge(pass_fail=True)
-        _catalog_attempt(player, challenge, passed=False)
-        _catalog_attempt(player, challenge, passed=True)
-
-        row = TrainingHistoryService.get_drill_summary(player.id)[0]
-        assert row["is_pass_fail"] is True
-        assert row["best_passed"] is True
-
-    def test_the_attempts_are_chronological_for_the_chart(self, db_session, player):
-        """Un grafico dell'andamento si legge da sinistra: ordine crescente."""
-        challenge = _challenge()
-        now = utc_now()
-        _catalog_attempt(player, challenge, score=3, when=now - timedelta(days=5))
-        _catalog_attempt(player, challenge, score=7, when=now - timedelta(days=1))
-
-        attempts = TrainingHistoryService.get_drill_summary(player.id)[0]["attempts"]
-        assert [a["score"] for a in attempts] == [3, 7]
-
-    def test_the_same_drill_from_both_sources_is_one_row(self, db_session, player):
-        """Lo stesso drill, in gara e dal catalogo, resta un drill solo."""
-        challenge = _challenge()
-        _catalog_attempt(player, challenge, score=8)
-        _gara_attempt(player, challenge, score=5)
-
-        summary = TrainingHistoryService.get_drill_summary(player.id)
-        assert len(summary) == 1
-        assert summary[0]["attempts_count"] == 2
-        assert summary[0]["best_score"] == 8
-
-
 class TestExamHistory:
     def test_a_certified_exam_carries_who_certified_it(
         self, db_session, player, examiner
@@ -344,96 +299,26 @@ class TestExamHistory:
         assert TrainingHistoryService.get_exam_history(player.id) == []
 
 
-class TestStatistics:
-    def test_no_attempts_no_statistics(self, db_session, player):
-        assert TrainingHistoryService.get_training_overview(player.id)["stats"] is None
+class TestLAllenamentoNelProfiloDiUnAltro:
+    def _pagina(self, client, player):
+        risposta = client.get(f"/player/profile/{player.id}")
+        assert risposta.status_code == 200
+        return risposta.get_data(as_text=True)
 
-    def test_the_average_ignores_the_pass_fail_drills(self, db_session, player):
-        """Mediare un pass/fail con un punteggio su 15 darebbe un numero falso."""
-        _catalog_attempt(player, _challenge(), score=10)
-        _catalog_attempt(player, _challenge(pass_fail=True), passed=True)
-
-        stats = TrainingHistoryService.get_training_overview(player.id)["stats"]
-        assert stats["avg_score"] == 10.0
-        assert stats["pass_rate"] == 100.0
-        assert stats["total_attempts"] == 2
-
-
-class TestBothProfileViewsAgree:
-    """La divergenza da cui è nato il bug: stessa sezione, due forme diverse."""
-
-    def test_own_and_public_profile_render_the_same_history(
-        self, client, db_session, player
-    ):
-        _catalog_attempt(player, _challenge(), score=8)
-        _gara_attempt(player, _challenge(), score=5)
-
-        from models.challenge.training_service import TrainingHistoryService as svc
-
-        own = svc.get_training_overview(player.id)
-        public = svc.get_training_overview(player.id)
-        assert own["history"] == public["history"]
-        assert own["stats"] == public["stats"]
-
-    def test_the_public_profile_shows_the_drill_when_privacy_allows(
-        self, client, db_session, player
-    ):
-        """Il drill del catalogo arriva fino al markup, non solo al servizio."""
-        from models.user.privacy_service import PrivacyService
-
-        challenge = _challenge()
-        _catalog_attempt(player, challenge, score=8)
-        PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
-        db.session.commit()
-
-        response = client.get(f"/player/profile/{player.id}")
-        assert response.status_code == 200
-        assert challenge.get_display_name() in response.get_data(as_text=True)
-
-    def test_the_drill_stays_hidden_when_privacy_says_so(
-        self, client, db_session, player
-    ):
-        """Il default è «non mostrare»: unire le sorgenti non deve scavalcarlo."""
-        challenge = _challenge()
-        _catalog_attempt(player, challenge, score=8)
-
-        response = client.get(f"/player/profile/{player.id}")
-        assert response.status_code == 200
-        assert challenge.get_display_name() not in response.get_data(as_text=True)
-
-
-class TestProvenienzaDellaProva:
-    """Ogni prova dice da dove viene: gara, scheda o catalogo.
-
-    «Ultimi tentativi» stampava ``gara_name`` da solo, quindi sotto le prove
-    del catalogo e delle schede c'era scritto «None» (2026-12-28). La sezione
-    «Allenamento» scriveva «Dal catalogo» anche per le prove in scheda.
-    """
-
-    @pytest.mark.parametrize(
-        "nomi, attesa",
-        [
-            ({"gara_name": "Torneo di prova"}, "Torneo di prova"),
-            ({"sheet_name": "Scheda di prova"}, "Scheda di prova"),
-            ({}, "Dal catalogo"),
-        ],
-    )
-    def test_la_riga_dice_la_provenienza(self, app, nomi, attesa):
-        prova = {"gara_name": None, "sheet_name": None, **nomi}
-
-        with app.test_request_context():
-            bits = app.jinja_env.get_template("components/_challenge_bits.html")
-            assert bits.make_module({}).provenienza(prova).strip() == attesa
-
-    def test_il_profilo_non_scrive_none(self, client, db_session, player):
+    def test_si_vede_se_la_persona_vuole(self, client, db_session, player):
         from models.user.privacy_service import PrivacyService
 
         _catalog_attempt(player, _challenge(), score=8)
+        assert "<h2>Allenamento</h2>" not in self._pagina(client, player)
+
         PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
-        db.session.commit()
+        assert "<h2>Allenamento</h2>" in self._pagina(client, player)
 
-        pagina = client.get(f"/player/profile/{player.id}").get_data(as_text=True)
+    def test_l_esame_certificato_dice_da_chi(
+        self, client, db_session, player, examiner
+    ):
+        from models.user.privacy_service import PrivacyService
 
-        ultimi = pagina.split("Ultimi tentativi", 1)[1].split("</section>", 1)[0]
-        assert "Dal catalogo" in ultimi
-        assert "None" not in ultimi
+        PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
+        _exam_attempt(player, examiner)
+        assert f"certificato da {examiner.username}" in self._pagina(client, player)

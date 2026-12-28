@@ -1,0 +1,24 @@
+{# templates/components/_esami_certificati.html — 7c
+   Gli esami sostenuti davanti a un esaminatore (US-P7, US-P9). Quelli in
+   autonomia non stanno nel profilo: nessuno li ha visti.
+   `esami`: le voci di `TrainingHistoryService.get_exam_history`. #}
+{% if esami %}
+<section class="c7-stack">
+  <div class="c7-sechead"><h2>{{ _("Esami certificati") }}</h2></div>
+  <div class="c7-rows">
+    {% for esame in esami %}
+    <div class="c7-rows__row">
+      <div class="c7-rows__main">
+        <div class="c7-rows__title">{{ esame.exam_name }}</div>
+        <div class="c7-rows__sub">
+          <span class="c7-pill"><i class="fas fa-certificate"></i> {{ _("certificato da %(who)s", who=esame.examiner_name) }}</span>
+          {% if esame.hall_name %}<span class="c7-sep">·</span>{{ esame.hall_name }}{% endif %}
+          {% if esame.completed_at %}<span class="c7-sep">·</span><span class="c7-num">{{ esame.completed_at|date_local }}</span>{% endif %}
+        </div>
+      </div>
+      <span class="c7-state c7-state--{{ 'ok' if esame.passed else 'err' }}">{{ _("Superato") if esame.passed else _("Non superato") }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

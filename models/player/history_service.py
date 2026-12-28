@@ -130,8 +130,7 @@ class PlayerHistoryService:
     ) -> List["MatchEntry"]:
         """Le voci che il visitatore può vedere sul profilo di qualcun altro.
 
-        Calco di ``PlayerVisibilityService.filter_visible_inscriptions``, ma sulle voci
-        unificate. **Gli id nascosti riguardano le partite di gara**: una sfida
+        **Gli id nascosti riguardano le partite di gara**: una sfida
         individuale non si può ancora nascondere, e gli id delle due tabelle si
         sovrappongono — filtrare senza guardare la provenienza nasconderebbe una
         sfida a caso, quella con lo stesso numero di una partita nascosta.

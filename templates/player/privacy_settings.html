@@ -40,7 +40,7 @@
       <label class="c7-choice" for="show_statistics">
         <span style="flex: 1;">
           <span class="c7-choice__title">{{ _("Statistiche") }}</span>
-          <span class="c7-choice__desc">{{ _("Partite giocate, vittorie, percentuale.") }}</span>
+          <span class="c7-choice__desc">{{ _("Partite vinte e perse, TPA, runout, giorni al tavolo.") }}</span>
         </span>
         <span class="form-switch form-check" style="padding-left: 0;">
           <input class="form-check-input" type="checkbox" id="show_statistics" name="show_statistics" style="margin-left: 0;" {% if settings.show_statistics %}checked{% endif %}>
@@ -60,7 +60,7 @@
       <label class="c7-choice" for="show_classifications">
         <span style="flex: 1;">
           <span class="c7-choice__title">{{ _("Classifiche") }}</span>
-          <span class="c7-choice__desc">{{ _("Le tue posizioni nei campionati.") }}</span>
+          <span class="c7-choice__desc">{{ _("I tuoi piazzamenti nelle gare.") }}</span>
         </span>
         <span class="form-switch form-check" style="padding-left: 0;">
           <input class="form-check-input" type="checkbox" id="show_classifications" name="show_classifications" style="margin-left: 0;" {% if settings.show_classifications %}checked{% endif %}>
@@ -82,7 +82,7 @@
       <label class="c7-choice" for="show_challenge_stats">
         <span style="flex: 1;">
           <span class="c7-choice__title">{{ _("Statistiche esercizi") }}</span>
-          <span class="c7-choice__desc">{{ _("Tentativi e punteggi negli esercizi di abilità.") }}</span>
+          <span class="c7-choice__desc">{{ _("Il radar, le prove e i giorni di allenamento.") }}</span>
         </span>
         <span class="form-switch form-check" style="padding-left: 0;">
           <input class="form-check-input" type="checkbox" id="show_challenge_stats" name="show_challenge_stats" style="margin-left: 0;" {% if settings.show_challenge_stats %}checked{% endif %}>

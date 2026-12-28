@@ -3,7 +3,7 @@ section: account
 kind: approfondimento
 audience: [giocatore]
 minutes: 4
-summary: "What your profile holds, how to read the rating, what changes between Competitions, Confirmed and All, and where to find the history of competitions you have played."
+summary: "What your profile holds, your statistics, how to read the rating, what changes between Competitions, Confirmed and All, and where to find everything you have played."
 screens: [player.profile, player.statistiche, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
 related: [privacy_e_dati, primo_accesso]
@@ -11,13 +11,15 @@ related: [privacy_e_dati, primo_accesso]
 blocks:
   - type: text
     text: >-
-      Your profile is your card: what others see of you and what the app has
-      recorded of your matches. You reach it by tapping the initial of your
-      name at the top right.
+      Your profile says who you are: your details, the competitions you have
+      entered and your last twelve months in a few numbers. Tap a number to
+      open the section of your [statistics](#le_tue_statistiche) that explains
+      it. You reach your profile by tapping the initial of your name at the
+      top right.
 
   - type: shot
     shot: profilo
-    caption: "The personal profile: details, rating and statistics of matches played."
+    caption: "The profile: your last twelve months in short, then your details."
 
   - type: heading
     id: cosa_contiene
@@ -41,35 +43,15 @@ blocks:
         text: >-
           Free text, written by you. Organisers use it when a competition runs
           a bracket and wants to keep team-mates from meeting straight away.
-      - name: "Rating"
-        text: "A numeric estimate of your strength, worked out from results."
-        hint: profilo.rating
-      - name: "Statistics"
-        text: >-
-          Championships and competitions played, wins, losses, draws, total
-          matches and win percentage. Which matches count is up to the
-          **Competitions · Confirmed · All** selector at the top of the profile.
-        hint: profilo.vista
-      - name: "Runout"
-        text: >-
-          How many racks you closed **in a single visit**, that is without ever
-          leaving the table to your opponent, and how many of those you had
-          also broken — the *break and runs*. It only appears once you have at
-          least one.
-        hint: profilo.runout
+      - name: "The last 12 months"
+        text: "Elo, matches won and lost, competitions and training days. Tap any number."
+      - name: "Your entries"
+        text: "The competitions you have entered that are not over yet. Finished ones are in your **History**."
+      - name: "Certified exams"
+        text: "The exams you passed in front of whoever certified them, with their name."
 
   - type: shot
     shot: dove-giochi
-
-  - type: note
-    tone: info
-    title: "Where runouts come from"
-    text: >-
-      From two places that never overlap: the racks you marked by **pressing
-      the dash** on the scoreboard during the match, and the ones the [TPA
-      scoresheet](/aiuto/giocare/referto_tpa) recognises by itself when you
-      keep one. The big number is the total; break and runs are the share of
-      those where you also had the break shot.
 
   - type: heading
     id: viste
@@ -84,9 +66,9 @@ blocks:
 
   - type: text
     text: >-
-      At the top of the profile a selector chooses which matches count. Tap
-      one of the three options and rating, wins, losses, draws, TPA, runouts
-      and recent matches all change **together**.
+      At the top of the statistics, and of another player's profile, you choose
+      which matches count. Tap one of the three options and Elo, wins, losses,
+      draws, TPA, runouts and the list of matches all change **together**.
 
   - type: options
     items:
@@ -102,18 +84,17 @@ blocks:
           including those closed by a concession. This is the starting view.
       - name: "All"
         text: >-
-          Individual matches signed by only one player as well. Among the
-          recent matches they carry the **Pending** label: the result is the
+          Individual matches signed by only one player as well. In the list
+          of matches they carry the **Pending** label: the result is the
           one signed by whoever scored the racks.
 
   - type: note
     tone: info
     title: "Your choice is remembered"
     text: >-
-      The app remembers the last view you chose, on this phone or computer:
-      when you reopen the profile, or another player's profile, you find it
-      again. In a private window, or if the browser does not keep site data,
-      the selector still works but starts from **Confirmed** every time.
+      Your statistics reopen with the last period and view you chose. The
+      first time they start from 12 months and **Confirmed**. Another player's
+      profile always starts from there.
 
   - type: heading
     id: rating
@@ -157,8 +138,8 @@ blocks:
 
   - type: text
     text: >-
-      With **Statistics**, at the top right of your profile, or from the menu
-      that opens when you tap your initial, you get to **Your statistics**.
+      With **Your statistics**, at the top of your profile, or from the menu
+      that opens when you tap your initial, you get to the page of your numbers.
       Competitions and individual matches sit together there. At the top you
       choose the period (3 months, 12 months, all time) and which matches
       count. Tap the charts: every mark tells you what it is.
@@ -210,29 +191,17 @@ blocks:
       so few, your next match would change it a lot.
 
   - type: heading
-    id: partite_recenti
-    title: "Recent matches"
+    id: runout
+    title: "Runouts"
 
   - type: text
     text: >-
-      Scrolling down the profile, past the statistics and the drills, you find
-      your **last ten matches** in the chosen view, wherever they come from: the ones played in a
-      competition and the friendly ones, in the same list. Every row opens with
-      the outcome — a trophy if you won, a cross if you lost — then the
-      opponent and the score.
-
-  - type: text
-    text: >-
-      Under the name, a label says **where that match comes from**:
-      «Championship», «Competition» or «Individual» for friendly matches. Next
-      to it are the competition and the date. In the **All** view, individual
-      matches still waiting for a signature are marked «Pending». The arrow on
-      the right opens the match.
-
-  - type: text
-    text: >-
-      «History», at the top right, takes you to the full history: there the matches
-      do not stop at the last ten and you can filter them.
+      Under **Matches** you find how many racks you closed **in a single
+      visit**, that is without ever leaving the table to your opponent, and how
+      many of those you had also broken, the *break and runs*. It appears once
+      you have at least one. They come from two places that never overlap: the
+      racks you marked by **pressing the dash** on the scoreboard, and the ones
+      the [TPA scoresheet](/aiuto/giocare/referto_tpa) recognises by itself.
 
   - type: heading
     id: storico
@@ -255,6 +224,11 @@ blocks:
       - "**Competitions** and **Championships** — the ones you took part in, with your final position."
       - "**Drills** — the attempts you recorded. From here you can delete one entered by mistake, and picking a scored drill shows its trend."
       - "**Exams** — the completed ones, with the outcome and, when certified, who certified it."
+
+  - type: text
+    text: >-
+      The filters are folded under **Filters**: tap to open them. While you use
+      one they stay open, so you can see the list is not complete.
 
   - type: note
     tone: tip
@@ -313,9 +287,22 @@ blocks:
 
   - type: text
     text: >-
-      Tapping a player's name in the standings opens their public profile:
-      you will see what they chose to show. Email, phone and personal settings
-      are never visible to others.
+      Tapping a player's name in the standings opens their profile. You find
+      the same cards as in your statistics, in short: Elo, the year at the
+      table, matches, final positions, training. Only what that person chose to
+      show appears. Email, phone and personal settings are never visible to
+      others, unless they choose to show them.
+
+  - type: shot
+    shot: profilo-altrui
+
+  - type: text
+    text: >-
+      At the bottom are their **last ten matches**, competition and friendly
+      ones in the same list. A trophy means won, a cross means lost. Under the
+      name, the label «Championship», «Competition» or «Individual» says where
+      the match comes from; «Pending» marks matches still waiting for a
+      signature. The arrow opens the match.
 
   - type: heading
     id: modificare
@@ -338,11 +325,11 @@ blocks:
   - type: faq
     items:
       - q: "Why did my rating fall even though I won?"
-        a: "It does not: winning never lowers the rating. If the number looks different, check which view is selected at the top of the profile: Competitions, Confirmed and All have three different ratings."
+        a: "It does not: winning never lowers the rating. If the number looks different, check which view is selected at the top of the page: Competitions, Confirmed and All have three different ratings."
       - q: "Can I change my username?"
         a: "No: it appears in standings that are already published, and changing it would make past results unrecognisable."
-      - q: "Do friendly matches show in my profile?"
-        a: "Yes, in the Confirmed and All views: in the recent matches list, labelled «Individual», and in the counts of matches played, won and lost. The Competitions view leaves them out, rating included."
+      - q: "Do friendly matches count in the statistics?"
+        a: "Yes, in the Confirmed and All views. The Competitions view leaves them out, rating included."
       - q: "Why does one of my individual matches only appear in «All»?"
         a: "Because only one of the two players has signed it. When the other signs too it moves among the confirmed ones; if they reject it, it leaves the statistics until you correct it."
       - q: "Who can see my email address?"

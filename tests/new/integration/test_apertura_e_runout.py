@@ -399,7 +399,8 @@ class TestRunoutNelProfilo:
     """«Runout: 26, di cui 9 break and run»: insieme e sottoinsieme."""
 
     def test_somma_le_due_fonti_senza_arbitrarle(self, db_session):
-        from models.player.runout_stats import runout_summary
+        from models.partite.lettura import partite_di
+        from models.player.runout_stats import Runout, runout_di
 
         gioc = _giocatori(db_session)
         _, _, match = _match_di_gara(db_session, gioc, break_rule=BreakRule.ALTERNATE)
@@ -417,17 +418,18 @@ class TestRunoutNelProfilo:
 
         # A partita in corso i triangoli non contano ancora: solo una partita
         # di torneo conclusa è certificata (ADR-083).
-        assert runout_summary(gioc[0].id) == {"total": 0, "break_and_runs": 0}
+        assert runout_di(gioc[0].id, partite_di(gioc[0].id)) == Runout(0, 0)
         match.status = MatchStatus.CLOSED_UNILATERALLY.value
         db_session.commit()
 
-        dal_tabellone = runout_summary(gioc[0].id)
-        assert dal_tabellone == {"total": 2, "break_and_runs": 1}
+        voci = partite_di(gioc[0].id)
+        dal_tabellone = runout_di(gioc[0].id, voci)
+        assert dal_tabellone == Runout(2, 1)
 
         # Il tally TPA si somma: i due segnapunti non convivono mai sulla
         # stessa partita, quindi non c'è niente da arbitrare.
-        con_tpa = runout_summary(gioc[0].id, {"run_outs": 17, "break_and_runs": 9})
-        assert con_tpa == {"total": 2 + 26, "break_and_runs": 1 + 9}
+        con_tpa = runout_di(gioc[0].id, voci, {"run_outs": 17, "break_and_runs": 9})
+        assert con_tpa == Runout(2 + 26, 1 + 9)
 
     def test_i_due_contatori_del_tpa_sono_disgiunti(self, db_session):
         """`run_outs + break_and_runs`, non `run_outs`.
@@ -435,18 +437,19 @@ class TestRunoutNelProfilo:
         Nel motore TPA `is_run_out = not is_break_and_run and …`: chi leggesse
         `tally.run_outs` come «runout totali» mostrerebbe 17 invece di 26.
         """
-        from models.player.runout_stats import runout_summary
+        from models.player.runout_stats import runout_di
 
         gioc = _giocatori(db_session)
-        somma = runout_summary(gioc[0].id, {"run_outs": 17, "break_and_runs": 9})
-        assert somma["total"] == 26
-        assert somma["break_and_runs"] == 9
+        somma = runout_di(gioc[0].id, [], {"run_outs": 17, "break_and_runs": 9})
+        assert somma.totale == 26
+        assert somma.break_and_run == 9
 
     def test_chi_non_ha_marcato_niente_non_ha_runout(self, db_session):
-        from models.player.runout_stats import runout_summary
+        from models.partite.lettura import partite_di
+        from models.player.runout_stats import Runout, runout_di
 
         gioc = _giocatori(db_session)
-        assert runout_summary(gioc[0].id) == {"total": 0, "break_and_runs": 0}
+        assert runout_di(gioc[0].id, partite_di(gioc[0].id)) == Runout(0, 0)
 
 
 class TestLeRouteDelTabellone:

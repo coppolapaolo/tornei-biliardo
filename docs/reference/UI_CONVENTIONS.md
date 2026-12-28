@@ -395,32 +395,18 @@ const config = JSON.parse(document.getElementById('config-data').textContent);
 
 ### Pattern Profilo Utente
 
-Layout condiviso per profilo proprio e profilo pubblico:
+Due pagine, dal 2026-12-28 (ADR-111):
 
-```html
-<div class="row">
-    <div class="col-md-8">
-        <!-- Statistiche, partite, classifiche -->
-        {% if is_own_profile or is_admin or privacy.show_statistics %}
-            {% include "components/_player_statistics.html" %}
-        {% endif %}
-    </div>
-    <div class="col-md-4">
-        <!-- Info personali (solo owner) o card pubblica -->
-        {% if is_own_profile %}
-            {% include "components/_player_personal_info.html" %}
-        {% else %}
-            <!-- Card info pubblica con filtri privacy -->
-        {% endif %}
-    </div>
-</div>
-```
+- **il proprio** (`player/profile.html`): il riassunto dei 12 mesi, le
+  iscrizioni aperte, gli esami certificati, e di lato i dati personali. I
+  numeri non si ripetono qui: ogni cifra è un collegamento alla sua sezione;
+- **quello di un altro** (`player/profile_pubblico.html`): le carte di «Le tue
+  statistiche», dalle macro di `player/statistiche/_carte.html`. Cosa si vede lo
+  decide `models/statistiche/pubblica.py`, il template non legge la privacy
+  tranne che per email e telefono.
 
-**Convenzioni profilo:**
-- Contenuto sinistro: dati di gioco (statistiche, partite, classifiche)
-- Sidebar destra: info personali + iscrizioni attive
-- Titoli context-aware: "Le mie Statistiche" vs "Statistiche"
-- Admin bypassa tutti i filtri privacy
+Una carta nuova delle statistiche nasce come macro in `_carte.html` solo se
+serve a tutte e due le pagine.
 
 ### Spacing Convenzioni
 

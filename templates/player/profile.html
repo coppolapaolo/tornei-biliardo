@@ -1,134 +1,37 @@
-<!-- templates/player/profile.html — 7c. Profilo giocatore (personale o pubblico) -->
+{# templates/player/profile.html — 7c. Il proprio profilo: chi sei, le
+   impostazioni, e un riassunto che porta alle statistiche (ADR-111). Il profilo
+   di un altro è `profile_pubblico.html`. #}
 {% extends "base.html" %}
-{% from "components/_nome_giocatore.html" import badge_non_registrato, riscatta %}
 
-{% block title %}
-{% if is_own_profile %}{{ _("Il mio profilo") }} - {{ user.username }}{% else %}{{ _("Profilo di") }} {{ user.username }}{% endif %}
-{% endblock %}
-
-{# Testata: si riempiono i blocchi del guscio invece di disegnarne una
-   seconda dentro `content`. Sovrascrivere `page_head` per intero farebbe
-   sparire il link indietro e l'avatar che base.html mostra sul mobile. #}
+{% block title %}{{ _("Il mio profilo") }} - {{ user.username }}{% endblock %}
 {% block page_title %}{{ user.username }}{% endblock %}
-{% block page_sub %}{% if is_own_profile %}{{ _("Il mio profilo") }}{% else %}{{ _("Profilo pubblico") }}{% endif %}{{ badge_non_registrato(user) }}{% endblock %}
+{% block page_sub %}{{ _("Il mio profilo") }}{% endblock %}
 {% block page_actions %}
-    {% if is_own_profile %}
-    {% if feature_visible('player.statistiche') %}
-    <a href="{{ url_for('player.statistiche') }}" class="btn btn-secondary btn-sm">{{ _("Statistiche") }}</a>
-    {% endif %}
-    <a href="{{ url_for('player.history') }}" class="btn btn-secondary btn-sm">{{ _("Storico") }}</a>
-    {% endif %}
+<a href="{{ url_for('player.history') }}" class="btn btn-secondary btn-sm">{{ _("Storico") }}</a>
 {% endblock %}
 
 {% block content %}
-{% if user.is_placeholder %}
-{# Un giocatore non ancora registrato (ADR-085): i numeri sono veri, ma
-   nessuno ha ancora l'account per entrare con lui. #}
-<div class="c7-flash c7-flash--info mb-3">
-  <span class="c7-flash__ico"><i class="fas fa-user-clock"></i></span>
-  <div class="c7-flash__body">
-    <div class="c7-flash__title">{{ _("Non ancora registrato") }}</div>
-    <div class="c7-flash__text">{{ _("Questo giocatore l'ha aggiunto un direttore o un istruttore: le sue partite e le sue classifiche contano come quelle di tutti, ma non ha ancora un account.") }} {{ riscatta(user) }}</div>
-  </div>
-</div>
-{% endif %}
-{# Il selettore sta in testa, sopra le due colonne: cambia numeri che vivono
-   in tre sezioni diverse, e messo dentro una di loro sembrerebbe riguardare
-   solo quella. Compare se c'è almeno una sezione che lo ascolta. #}
-{% set mostra_rating = can_view_ratings and (is_own_profile or is_admin or privacy.show_statistics) %}
-{% set mostra_statistiche = is_own_profile or is_admin or privacy.show_statistics %}
-{% set mostra_partite = is_own_profile or is_admin or privacy.show_recent_matches %}
-{% if mostra_rating or mostra_statistiche or mostra_partite %}
-{% include "components/_vista_certificazione.html" %}
-{% endif %}
-
 <div class="c7-cols">
-    <div class="c7-stack">
-        {# Ratings: solo se can_view_ratings e (privacy.show_statistics o profilo proprio/admin) #}
-        {% if mostra_rating %}
-        {% include "components/_player_ratings.html" %}
-        {% endif %}
-
-        {% if mostra_statistiche %}
-        {% include "components/_player_statistics.html" %}
-        {% endif %}
-
-        {% if is_own_profile or is_admin or privacy.show_challenge_stats %}
-        {% include "components/_player_challenge_statistics.html" %}
-        {% include "components/_player_training.html" %}
-        {% endif %}
-
-        {% if mostra_partite %}
-        {% include "components/_player_recent_matches.html" %}
-        {% endif %}
-
-        {% if is_own_profile or is_admin or privacy.show_classifications %}
-        {% include "components/_player_campionato_classifications.html" %}
-        {% endif %}
-
-        {# Tutto nascosto per i visitatori #}
-        {% if not is_own_profile and not is_admin %}
-        {% if not privacy.show_statistics and not privacy.show_challenge_stats and not privacy.show_recent_matches and
-        not privacy.show_classifications %}
-        <div class="c7-empty">
-            <div class="c7-empty__ico"><i class="fas fa-user-shield"></i></div>
-            <h2 class="c7-empty__title">{{ _("Profilo privato") }}</h2>
-            <p class="c7-empty__text">{{ _("Questo giocatore ha scelto di tenere riservati i propri dati di gioco.") }}</p>
-        </div>
-        {% endif %}
-        {% endif %}
-    </div>
-
-    <div class="c7-stack">
-        {% if is_own_profile %}
-        {% include "components/_player_personal_info.html" %}
-        {% else %}
-        <section class="c7-card">
-            <div class="c7-kicker">{{ _("Informazioni") }}</div>
-            <dl style="display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 14px 0 0; font-size: calc(13 * var(--c7-tpx));">
-                <dt class="text-muted" style="font-weight: 700;">{{ _("Nome utente") }}</dt>
-                <dd style="margin: 0; text-align: right;">{{ user.username }}</dd>
-                {% if is_admin or privacy.show_email %}
-                <dt class="text-muted" style="font-weight: 700;">{{ _("Email") }}</dt>
-                <dd style="margin: 0; text-align: right;">{{ user.email }}</dd>
-                {% endif %}
-                {% if is_admin or privacy.show_phone %}
-                <dt class="text-muted" style="font-weight: 700;">{{ _("Telefono") }}</dt>
-                <dd style="margin: 0; text-align: right;">{{ user.phone or _('Non indicato') }}</dd>
-                {% endif %}
-                <dt class="text-muted" style="font-weight: 700;">{{ _("Iscritto dal") }}</dt>
-                <dd class="c7-num" style="margin: 0; text-align: right;">{{ user.created_at|date_local }}</dd>
-                <dt class="text-muted" style="font-weight: 700;">{{ _("Ruolo") }}</dt>
-                <dd style="margin: 0; text-align: right;">
-                    {% if user.is_admin %}<span class="c7-state c7-state--accent">{{ _("Amministratore") }}</span>
-                    {% elif user.is_director %}<span class="c7-state c7-state--info">{{ _("Direttore di gara") }}</span>
-                    {% else %}<span class="c7-state c7-state--muted">{{ _("Giocatore") }}</span>{% endif %}
-                </dd>
-            </dl>
-        </section>
-        {% endif %}
-
-        {% include "components/_player_organizzatore.html" %}
-        {% include "components/_player_community.html" %}
-
-        {% if is_own_profile %}
-        {% include "components/_player_inscriptions.html" %}
-        {% endif %}
-    </div>
+  <div class="c7-stack">
+    {% include "components/_profilo_riassunto.html" %}
+    {% include "components/_player_inscriptions.html" %}
+    {% include "components/_esami_certificati.html" %}
+    {% include "components/_player_organizzatore.html" %}
+    {% include "components/_player_community.html" %}
+  </div>
+  <div class="c7-stack">
+    {% include "components/_player_personal_info.html" %}
+  </div>
 </div>
 
 {# Azioni irreversibili, in fondo #}
-{% if is_own_profile %}
 <section class="c7-card c7-card--err" style="margin-top: 24px;">
     <div class="c7-kicker" style="color: var(--c7-err-ink);">{{ _("Azioni irreversibili") }}</div>
     <p style="margin: 8px 0 14px; font-size: calc(13 * var(--c7-tpx));">{{ _("Eliminando l'account perdi storico, iscrizioni e statistiche. Non si torna indietro.") }}</p>
     <a href="{{ url_for('player.delete_account') }}" class="btn btn-danger btn-sm">{{ _("Elimina l'account") }}</a>
 </section>
-{% endif %}
 
-{% if is_own_profile %}
 {% include "player/_change_password_modal.html" %}
-{% endif %}
 
 {% with tipo='nome', contenuto_id=user.id, testo=_("Segnala questo nome") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}

@@ -63,3 +63,22 @@ Tre regole di calcolo, scritte in SPECIFICHE.md, «Statistiche personali»:
   ultime dieci e il quadrante dicono la stessa cosa.
 - Un grafico nuovo è una funzione in `models/grafici/` e una macro. Chi lo usa
   carica `grafici.js` se i suoi segni si leggono toccandoli.
+
+## Emendamento del 2026-12-28: il profilo
+
+- **Il proprio profilo dice chi sei** e riassume gli ultimi 12 mesi in quattro
+  numeri, ognuno una porta verso la sua sezione. I numeri non sono ripetuti lì:
+  prima il profilo ne aveva una seconda versione, con regole sue.
+- **Il profilo di un altro sono le stesse carte**, da `pagina_pubblica`, con le
+  macro di `templates/player/statistiche/_carte.html`. Le scelte di privacy
+  diventano un `Visibile` e si applicano **prima** dei conti: una partita
+  nascosta esce dall'elenco, dal quadrante, dai totali e dai piazzamenti.
+  Toglierla solo dall'elenco la lasciava ricavare per differenza.
+- «Classifiche» comanda i piazzamenti nelle gare. L'Elo vuole «Statistiche» ed
+  «Elo» accesi, e un lettore che è entrato (`elo_visibility`).
+- Il «punteggio medio» degli esercizi è tolto: mediava prove con massimi
+  diversi, e non voleva dire niente.
+
+**Alternativa scartata**: una pagina sola per i due casi, con condizioni nel
+template. Era la forma di prima: ogni sezione chiedeva di chi è il profilo e
+cosa è acceso, e le due viste si allontanavano a ogni modifica.

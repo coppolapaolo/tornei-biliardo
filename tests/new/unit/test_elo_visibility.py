@@ -16,9 +16,7 @@ Tre regole, e ognuna ha un modo suo di rompersi in silenzio:
 
 from __future__ import annotations
 
-import re
 import uuid
-from pathlib import Path
 
 from models import db
 from models.base import utc_now
@@ -167,22 +165,3 @@ class TestNienteNumeriDiRipiego:
     def test_la_x_a_tavolino_non_ha_un_elo(self, app):
         uno = _user()
         assert elo_for_match(_PartitaDiGara(uno, uno), None) is None
-
-
-class TestIlTabelloneNonUsaIlToggle:
-    def test_il_valore_sul_tabellone_non_segue_la_vista_di_chi_guarda(self):
-        """Il selettore di certificazione nasconde ogni `[data-vista]` che non
-        è della vista scelta (ADR-083), e prima `window.EloToggle` riscriveva
-        ogni `.elo-value` col pool salvato.
-
-        Sul tabellone il pool lo decide il tipo di partita: marcarlo così
-        vorrebbe dire che una scelta fatta nel profilo ci nasconde o ci scrive
-        sopra un altro numero, contraddicendo la riga sotto al nome senza che
-        niente lo dica.
-        """
-        board = Path("templates/components/_match_scoreboard.html").read_text(
-            encoding="utf-8"
-        )
-        assert "c7-board__elo" in board
-        assert not re.search(r'class="[^"]*\belo-value\b', board)
-        assert not re.search(r"<[^>]*\sdata-vista=", board)
