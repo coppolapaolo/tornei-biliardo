@@ -561,34 +561,43 @@ def challenge_detail(challenge_id):
     """Dettaglio sfida"""
     challenge = db.get_or_404(Challenge, challenge_id)
 
-    # I tentativi di chi guarda: la pagina li mostra come elenco (prototipo
-    # 9b·2). Interrogare la relazione dal template funzionerebbe — `attempts`
-    # e' lazy="dynamic" — ma metterebbe una query dentro il markup.
-    user_attempts = (
-        challenge.attempts.filter_by(user_id=current_user.id, completed=True)
-        .order_by(ChallengeAttempt.attempted_at.desc())
-        .limit(10)
-        .all()
-    )
-    user_best = challenge.get_user_best_attempt(current_user.id)
-
-    from models.challenge.catalog_view import build_card, variant_lines
-    from models.challenge.difficulty import measure, peers
+    from models.challenge.catalog_view import variant_lines
+    from models.challenge.difficulty import measure
+    from models.challenge.popularity import popularity_for
     from models.challenge.rating_service import ChallengeRatingService
+    from models.challenge.storia import confronto, storia
+    from utils.local_time import resolve_timezone
 
+    difficolta = measure(challenge)
     return render_template(
         "player/challenge_detail.html",
         challenge=challenge,
-        user_attempts=user_attempts,
-        user_best=user_best,
-        card=build_card(challenge, current_user.id),
+        storia=storia(challenge, current_user.id, resolve_timezone()),
+        popularity=popularity_for([challenge_id])[challenge_id],
         variant_lines=variant_lines(challenge, current_user.id),
         my_rating=ChallengeRatingService.get(current_user.id, challenge_id),
         # La difficoltà misurata **accanto** a quella dichiarata, non al suo
         # posto: sono due informazioni diverse, e la seconda serve a far
         # correggere la prima (#174).
-        difficolta=measure(challenge),
-        pari_forza=peers(challenge, current_user.id),
+        difficolta=difficolta,
+        confronto=confronto(challenge, current_user.id, difficolta),
+    )
+
+
+@challenge_bp.route("/<int:challenge_id>/prove")
+@login_required
+@challenge_player_required
+def challenge_attempts(challenge_id):
+    """Tutte le proprie prove su un esercizio, dalla più recente."""
+    from models.challenge.storia import prove_per_mese
+    from utils.local_time import resolve_timezone
+
+    challenge = db.get_or_404(Challenge, challenge_id)
+    return render_template(
+        "challenge/prove.html",
+        challenge=challenge,
+        mesi=prove_per_mese(challenge, current_user.id, resolve_timezone()),
+        is_shots=_is_shots(challenge),
     )
 
 

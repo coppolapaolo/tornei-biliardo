@@ -116,6 +116,14 @@ class TestScala:
         assert disegno is not None
         assert disegno.media.split()[-1] == f"100.00,{disegno.cima:.2f}"
 
+    def test_in_fila_i_segni_dello_stesso_giorno_restano_distinti(self):
+        oggi = [Segno(INIZIO, quota, "") for quota in (0.2, 0.5, 0.9)]
+        disegno = scala(oggi, in_fila=True)
+        assert disegno is not None
+        assert [p.x for p in disegno.punti] == [0, 50, 100]
+        assert disegno.estremi == (INIZIO, INIZIO)
+        assert disegno.mesi == []
+
     def test_due_medaglie_vicine_scrivono_un_numero_solo(self):
         disegno = scala(_segni(*[1] * 60, ogni=7, medaglia=1))
         assert disegno is not None

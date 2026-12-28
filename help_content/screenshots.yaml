@@ -276,7 +276,7 @@ shots:
   - id: esercizio-scheda
     route: /challenges/1
     as: Marco Rossi
-    caption: "La scheda di un esercizio: disposizione, etichette, istruzioni, media e record di chi guarda, le cinque bilie del voto, «Quelli come te» e le prove registrate."
+    caption: "La pagina di un esercizio: il disegno, le istruzioni, «Allenati», il grafico delle prove di chi guarda, il confronto con gli altri e le cinque bilie del voto."
     full_page: true
 
   # --- Allenarsi: la cornice di esecuzione e i tre modi -------------------

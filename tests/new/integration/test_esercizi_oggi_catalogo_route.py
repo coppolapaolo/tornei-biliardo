@@ -160,3 +160,39 @@ def test_la_variante_di_un_altro_esercizio_si_rifiuta(app, client):
     assert risposta.status_code == 422
     with app.app_context():
         assert ChallengeAttempt.query.filter_by(challenge_id=cid).count() == 0
+
+
+def test_la_pagina_racconta_le_proprie_prove_e_porta_all_elenco(app, client):
+    with app.app_context():
+        cid = _esercizio(f"Storia {uuid.uuid4().hex[:5]}")
+        player = _utente()
+    _login(client, player)
+
+    prima = client.get(f"/challenges/{cid}").get_data(as_text=True)
+    assert "Allenati" in prima
+    assert "Tutte le prove" not in prima
+
+    for punti in (4, 8):
+        client.post(f"/challenges/{cid}/train", json={"score": punti})
+    dopo = client.get(f"/challenges/{cid}").get_data(as_text=True)
+    assert "di media su 10" in dopo
+    assert "In oro il tuo record: 8." in dopo
+    assert f"/challenges/{cid}/prove" in dopo
+
+    elenco = client.get(f"/challenges/{cid}/prove").get_data(as_text=True)
+    assert elenco.count("/challenges/attempt/") == 2
+
+
+def test_l_elenco_delle_prove_e_solo_il_proprio(app, client):
+    with app.app_context():
+        cid = _esercizio(f"Altrui {uuid.uuid4().hex[:5]}")
+        prova = ChallengeAttempt(
+            challenge_id=cid, user_id=_utente(), completed=True, score=4
+        )
+        db.session.add(prova)
+        db.session.commit()
+        chi_guarda = _utente()
+    _login(client, chi_guarda)
+    elenco = client.get(f"/challenges/{cid}/prove").get_data(as_text=True)
+    assert "Non hai ancora provato questo esercizio." in elenco
+    assert "/challenges/attempt/" not in elenco
