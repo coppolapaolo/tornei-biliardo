@@ -69,8 +69,15 @@ citta_detta = _di_tabella(User.id, User.created_at, func.trim(User.home_city) !=
 
 _GARE_VERE = select(Gara.id).where(Gara.is_prova.is_(False), Gara.deleted_at.is_(None))
 
+#: Le iscrizioni più vecchie non dicono quando sono nate: vale il giorno della gara.
+_giorno_della_gara = (
+    select(Gara.date).where(Gara.id == Inscription.gara_id).scalar_subquery()
+)
+
 iscrizione = _di_tabella(
-    Inscription.user_id, Inscription.created_at, Inscription.gara_id.in_(_GARE_VERE)
+    Inscription.user_id,
+    func.coalesce(Inscription.created_at, _giorno_della_gara),
+    Inscription.gara_id.in_(_GARE_VERE),
 )
 
 
