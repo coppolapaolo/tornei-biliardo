@@ -35,8 +35,8 @@ class TestIMieiNumeri:
         io_ = sfida.crea_giocatore()
         sfida.entra(io_)
 
-        assert sfida.statistiche()["total_matches"] == 0
-        assert sfida.pagina_statistiche()
+        assert sfida.esiti() == (0, 0, 0)
+        assert "Ancora niente da raccontare" in sfida.pagina_statistiche()
 
     def test_una_partita_vinta_e_una_persa_si_contano(self, sfida: SfidaDriver):
         io_, avversario = sfida.crea_giocatori(2)
@@ -56,10 +56,7 @@ class TestIMieiNumeri:
         sfida.entra(io_)
         sfida.conferma(persa)
 
-        numeri = sfida.statistiche()
-        assert numeri["total_matches"] == 2
-        assert numeri["won_matches"] == 1
-        assert numeri["lost_matches"] == 1
+        assert sfida.esiti() == (1, 1, 0)
 
     def test_le_partite_in_corso_non_si_contano(self, sfida: SfidaDriver):
         """Si conta quello che è successo, non quello che sta succedendo."""
@@ -68,7 +65,7 @@ class TestIMieiNumeri:
         match_id = sfida.apri_partita(avversario, distance="5")
         sfida.segna_piu_volte(match_id, io_, 3)
 
-        assert sfida.statistiche()["total_matches"] == 0
+        assert sfida.esiti() == (0, 0, 0)
 
     def test_un_pareggio_non_e_una_sconfitta(self, sfida: SfidaDriver):
         io_, avversario = sfida.crea_giocatori(2)
@@ -83,11 +80,8 @@ class TestIMieiNumeri:
 
         sfida.esci()
         sfida.entra(io_)
-        numeri = sfida.statistiche()
 
-        assert numeri["total_matches"] == 1
-        assert numeri["won_matches"] == 0
-        assert numeri["lost_matches"] == 0
+        assert sfida.esiti() == (0, 0, 1)
 
 
 # ══════════════════════════════════════════════════════════════════════

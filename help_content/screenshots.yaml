@@ -511,10 +511,15 @@ shots:
     as: Marco Rossi
     caption: "La ricerca di avversari fra chi ha dichiarato le stesse disponibilità."
 
-  - id: statistiche-amichevoli
-    route: /match/statistics
-    as: Marco Rossi
-    caption: "Le statistiche delle partite amichevoli, separate da quelle delle gare."
+  - id: statistiche-panoramica
+    route: /player/statistiche
+    as: Silvia Riva
+    caption: "Le tue statistiche, Panoramica: l'Elo nel tempo e l'anno al tavolo."
+
+  - id: statistiche-partite
+    route: /player/statistiche?sezione=partite
+    as: Silvia Riva
+    caption: "Le tue statistiche, Partite: contro chi vinci, i testa a testa e le discipline."
 
   # Referto TPA (ADR-044). Il dataset lo crea `_create_tpa_referto` in
   # seed_demo.py: match #1 aperto, con un primo rack gia' annotato, e match #2

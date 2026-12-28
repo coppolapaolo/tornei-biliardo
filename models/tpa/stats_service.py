@@ -19,6 +19,7 @@ in una partita corta vale quanto un'ora di gioco pulito.
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import or_
@@ -37,27 +38,28 @@ class TpaStatsService:
 
     @staticmethod
     def referti_for_user(
-        user_id: int, vista: Vista = VISTA_PREDEFINITA
+        user_id: int,
+        vista: Vista = VISTA_PREDEFINITA,
+        dal: Optional[datetime] = None,
     ) -> List[TpaReferto]:
         """I referti delle partite giocate da un utente, dal piu' recente.
 
         Solo quelli delle sfide che la ``vista`` comprende (ADR-083), **per
         questo utente**: nella partita di altri due il livello è suo (ADR-084).
+        Con ``dal`` solo quelli delle partite giocate da quel momento.
         """
-        return (
-            TpaReferto.query.join(
-                IndividualMatch, TpaReferto.individual_match_id == IndividualMatch.id
-            )
-            .filter(
-                or_(
-                    IndividualMatch.player1_id == user_id,
-                    IndividualMatch.player2_id == user_id,
-                ),
-                sfide_della_vista(vista, user_id=user_id),
-            )
-            .order_by(TpaReferto.created_at.desc())
-            .all()
+        query = TpaReferto.query.join(
+            IndividualMatch, TpaReferto.individual_match_id == IndividualMatch.id
+        ).filter(
+            or_(
+                IndividualMatch.player1_id == user_id,
+                IndividualMatch.player2_id == user_id,
+            ),
+            sfide_della_vista(vista, user_id=user_id),
         )
+        if dal is not None:
+            query = query.filter(IndividualMatch.scheduled_at >= dal)
+        return query.order_by(TpaReferto.created_at.desc()).all()
 
     @staticmethod
     def _numbers(tally: PlayerTally) -> Dict[str, Any]:
@@ -115,14 +117,16 @@ class TpaStatsService:
 
     @staticmethod
     def career_stats(
-        user_id: int, vista: Vista = VISTA_PREDEFINITA
+        user_id: int,
+        vista: Vista = VISTA_PREDEFINITA,
+        dal: Optional[datetime] = None,
     ) -> Optional[Dict[str, Any]]:
         """I numeri TPA di un giocatore, o ``None`` se non ha nessun referto.
 
         Il TPA vale ``None`` finche' non c'e' nulla da dividere: «zero su zero»
         non e' zero, e un giocatore senza referti non merita un `.000`.
         """
-        referti = TpaStatsService.referti_for_user(user_id, vista)
+        referti = TpaStatsService.referti_for_user(user_id, vista, dal)
         if not referti:
             return None
 

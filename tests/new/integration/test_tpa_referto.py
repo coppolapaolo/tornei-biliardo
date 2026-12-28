@@ -1032,7 +1032,9 @@ class TestStatisticheDiCarriera:
             one, two = players
             self._referto_giocato(one, two, ["1", "3", "M", "end"])
 
-            response = TestRotte._client(app, one).get("/match/statistics")
+            response = TestRotte._client(app, one).get(
+                "/player/statistiche?sezione=partite"
+            )
 
             assert response.status_code == 200
             assert b"TPA" in response.data

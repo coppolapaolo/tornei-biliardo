@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "Cosa contiene il tuo profilo, come si legge il rating, cosa cambia fra Tornei, Confermate e Tutte, e dove ritrovare tutto quello che hai giocato: partite, gare, campionati, esercizi ed esami."
-screens: [player.profile, player.history, player.edit_profile, player.dashboard,
+screens: [player.profile, player.statistiche, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
 related: [privacy_e_dati, primo_accesso]
 
@@ -150,6 +150,46 @@ blocks:
       nulla e il risultato dice davvero chi è più forte. Fra categorie diverse
       il punteggio è alterato per costruzione, e usarlo per misurare la forza
       dei giocatori la falserebbe.
+
+  - type: heading
+    id: le_tue_statistiche
+    title: "Le tue statistiche"
+
+  - type: text
+    text: >-
+      Con **Statistiche**, in alto a destra nel profilo, o dal menu che si apre
+      toccando la tua iniziale, vai a **Le tue statistiche**. Gare e sfide ci
+      stanno insieme. In alto scegli il periodo (3 mesi, 12 mesi, sempre) e
+      quali partite contano. I grafici si toccano: ogni segno dice che cosa è.
+
+  - type: shot
+    shot: statistiche-panoramica
+
+  - type: list
+    title: "Panoramica"
+    items:
+      - "**Il tuo Elo** — dov'è adesso, di quanto si è mosso nel periodo, e il massimo."
+      - "**Il tuo anno al tavolo** — un quadrante con gennaio in alto. Ogni tacca è un giorno: fuori dal cerchio le partite, dentro l'allenamento."
+      - "**Cosa dicono i numeri** — le tre cose più marcate, anche quando non sono un complimento."
+
+  - type: shot
+    shot: statistiche-partite
+
+  - type: list
+    title: "Partite"
+    items:
+      - "**All'ultimo triangolo** — quante ne vinci quando finiscono con un triangolo di scarto."
+      - "**Contro chi vinci** — ogni bilia è una partita: a destra gli avversari più forti di te, sopra la linea le vinte. Sotto leggi quanti triangoli vinci e quanti erano attesi con la differenza di Elo di quel giorno."
+      - "**Avversari** — una linea per ogni testa a testa: sale quando vinci e scende quando perdi. Toccando la riga apri le partite contro quella persona."
+      - "**Per disciplina** — l'anello attorno alla bilia è la quota di partite vinte."
+      - "**TPA** — se tieni il referto: come si muove, e da quali errori perdi punti."
+
+  - type: note
+    tone: info
+    title: "Con poche partite"
+    text: >-
+      Sotto le cinque partite la pagina mostra i conti e non la percentuale:
+      con così poche, la prossima partita la cambierebbe di molto.
 
   - type: heading
     id: partite_recenti

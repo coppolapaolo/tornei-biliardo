@@ -30,6 +30,7 @@ from models.partite.lettura import (
     esiti_delle_sfide_di,
     esiti_di,
     partite_di,
+    sfide_di,
     ultime_partite_di,
 )
 from models.player.history_service import PlayerHistoryService
@@ -482,13 +483,13 @@ def test_le_statistiche_delle_sfide_contano_triangoli_e_non_set(db_session):
     )
     db_session.commit()
 
-    stats = Servizio.get_user_statistics(uno.id)
+    voci = sfide_di(uno.id)
+    conti = statistiche(voci)
 
-    assert (stats["won_matches"], stats["tied_matches"]) == (2, 1)
-    assert stats["total_racks_won"] == 13
-    assert stats["rack_win_percentage"] == pytest.approx(13 / 21 * 100)
-    assert stats["recent_matches"] == ["tie", "won", "won"]
-    assert (stats["current_streak"], stats["current_streak_type"]) == (2, "win")
+    assert (conti.won_matches, conti.tied_matches) == (2, 1)
+    assert (conti.total_racks_won, conti.total_racks_lost) == (13, 8)
+    assert [voce.outcome for voce in voci] == ["won", "won", "tie"]
+    assert [voce.is_multi_set for voce in voci] == [True, False, False]
     assert Servizio.get_frequent_opponents(uno.id) == [due]
 
 
@@ -502,5 +503,5 @@ def test_l_avversario_non_registrato_resta_fra_i_suggeriti(db_session):
     _sfida(uno, ospite, (5, 1), uno, CHIUSA, recorded_by_id=uno.id)
     db_session.commit()
 
-    assert Servizio.get_user_statistics(uno.id)["total_matches"] == 0
+    assert esiti_delle_sfide_di(uno.id).giocate == 0
     assert Servizio.get_frequent_opponents(uno.id) == [ospite]

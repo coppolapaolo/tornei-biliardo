@@ -234,7 +234,6 @@ L'accettazione non è saltata: è la doppia conferma di fine partita
 Vedi `docs/adr/ADR-051-quick-start-moves-the-acceptance-to-the-end.md`.
 
 ### IndividualMatchStatisticsService
-- `get_user_statistics(user_id)` - Match/rack statistics
 - `get_frequent_opponents(user_id, limit)` - Users played most matches against
 - `get_user_dashboard_data(user_id)` - Comprehensive dashboard data
 

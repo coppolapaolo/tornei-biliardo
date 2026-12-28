@@ -13,6 +13,9 @@
 {% block page_sub %}{% if is_own_profile %}{{ _("Il mio profilo") }}{% else %}{{ _("Profilo pubblico") }}{% endif %}{{ badge_non_registrato(user) }}{% endblock %}
 {% block page_actions %}
     {% if is_own_profile %}
+    {% if feature_visible('player.statistiche') %}
+    <a href="{{ url_for('player.statistiche') }}" class="btn btn-secondary btn-sm">{{ _("Statistiche") }}</a>
+    {% endif %}
     <a href="{{ url_for('player.history') }}" class="btn btn-secondary btn-sm">{{ _("Storico") }}</a>
     {% endif %}
 {% endblock %}

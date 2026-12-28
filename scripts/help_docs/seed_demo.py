@@ -85,31 +85,32 @@ def _reset_database(db) -> None:
     db.create_all()
 
 
-def _create_users(db):
+def _utente_demo(
+    username: str, email: str, role: str = "player", elo: int | None = None
+):
     from models import User
+    from models.base import db
 
-    def make(username: str, email: str, role: str, elo: int | None = None) -> User:
-        user = User.query.filter_by(username=username).first()
-        if user:
-            return user
-        user = User(username=username, email=email, role=role)
-        user.set_password(DEMO_PASSWORD)
-        user.is_verified = True
-        # L'onboarding e' obbligatorio al primo accesso (ADR-035): se non lo
-        # segniamo fatto, ogni schermata catturata sarebbe la sua prima schermata.
-        user.onboarding_completed = True
-        if elo is not None:
-            user.elo_rating = elo
-        db.session.add(user)
+    user = User.query.filter_by(username=username).first()
+    if user:
         return user
+    user = User(username=username, email=email, role=role)
+    user.set_password(DEMO_PASSWORD)
+    user.is_verified = True
+    # L'onboarding e' obbligatorio al primo accesso (ADR-035): se non lo
+    # segniamo fatto, ogni schermata catturata sarebbe la sua prima schermata.
+    user.onboarding_completed = True
+    if elo is not None:
+        user.elo_rating = elo
+    db.session.add(user)
+    return user
 
+
+def _create_users(db):
     from models.user.role_enum import UserRole
 
-    director = make(DEMO_DIRECTOR[0], DEMO_DIRECTOR[1], UserRole.DIRECTOR.value)
-    players = [
-        make(name, email, UserRole.PLAYER.value, elo)
-        for name, email, elo in DEMO_PLAYERS
-    ]
+    director = _utente_demo(*DEMO_DIRECTOR, role=UserRole.DIRECTOR.value)
+    players = [_utente_demo(name, email, elo=elo) for name, email, elo in DEMO_PLAYERS]
     db.session.commit()
     log(f"utenti: 1 direttore + {len(players)} giocatori")
     return director, players
@@ -2724,6 +2725,90 @@ def _backdate_una(db, gara, giorni: int) -> None:
     db.session.commit()
 
 
+#: Chi ha un anno di sfide alle spalle, per le figure di «Le tue statistiche».
+#: Persone a parte: una partita in più a chi è già fotografato cambierebbe le
+#: sue pagine senza che l'interfaccia si sia mossa. Il numero è la forza da cui
+#: si tirano i risultati; l'Elo lo calcola il motore.
+DEMO_STATISTICHE = ("Silvia Riva", "silvia.riva@example.com")
+DEMO_RIVALI = [
+    ("Bruno Testa", "bruno.testa@example.com", 1330),
+    ("Irene Costa", "irene.costa@example.com", 1260),
+    ("Nicola Serra", "nicola.serra@example.com", 1190),
+    ("Marta Longo", "marta.longo@example.com", 1120),
+    ("Fabio Pace", "fabio.pace@example.com", 1040),
+]
+
+
+def _un_anno_di_statistiche(db) -> None:
+    """Undici mesi di sfide e allenamenti, in ordine di tempo.
+
+    L'ordine conta: la curva dell'Elo segue quello con cui le partite entrano
+    nel calcolo.
+    """
+    from datetime import timedelta
+
+    from models.base import utc_now
+    from models.individual_match.match_models import IndividualMatch
+    from models.rating.calculation_service import RatingCalculationService
+    from models.rating.rack_engine import probabilita_rack
+    from models.status_enum import Discipline, MatchStatus
+    from models.tpa.services import TpaRefertoService
+    from models.training_sheet.models import TrainingSession, TrainingSheet
+
+    protagonista = _utente_demo(*DEMO_STATISTICHE)
+    rivali = [(_utente_demo(nome, email), f) for nome, email, f in DEMO_RIVALI]
+    scheda = TrainingSheet(name="Riscaldamento", owner_id=protagonista.id)
+    db.session.add(scheda)
+    db.session.commit()
+
+    caso = random.Random(SEED)
+    discipline = [Discipline.EIGHT_BALL, Discipline.NINE_BALL, Discipline.TEN_BALL]
+    for giorni_fa in range(330, 0, -1):
+        quando = utc_now() - timedelta(days=giorni_fa)
+        if caso.random() < 0.28:
+            db.session.add(
+                TrainingSession(
+                    user_id=protagonista.id, sheet_id=scheda.id, started_at=quando
+                )
+            )
+        if caso.random() >= 0.2:
+            continue
+        rivale, forza_rivale = caso.choice(rivali)
+        forza = 1290 - giorni_fa / 3
+        punti = [0, 0]
+        while max(punti) < 5:
+            vince = caso.random() < probabilita_rack(forza, forza_rivale)
+            punti[0 if vince else 1] += 1
+        sfida = IndividualMatch(
+            player1_id=protagonista.id,
+            player2_id=rivale.id,
+            location="Biliardo Centrale",
+            scheduled_at=quando,
+            started_at=quando,
+            status=MatchStatus.IN_PROGRESS,
+            discipline=caso.choice(discipline).value,
+            distance=5,
+            is_race_to=True,
+        )
+        db.session.add(sfida)
+        db.session.commit()
+        if sfida.discipline == Discipline.NINE_BALL.value:
+            referto = TpaRefertoService.open_referto(sfida.id, protagonista.id)
+            # Un pezzo per volta del referto che c'è già: ogni taglio dopo un
+            # «fine turno» è valido, e dà un TPA diverso.
+            tagli = [n for n, c in enumerate(REFERTO_CHIUSO, 1) if c == "end"]
+            for comando in REFERTO_CHIUSO[: caso.choice(tagli)]:
+                TpaRefertoService.press(referto.id, protagonista.id, comando)
+        sfida.player1_score, sfida.player2_score = punti
+        sfida.winner_id = protagonista.id if punti[0] == 5 else rivale.id
+        sfida.status = MatchStatus.CONFIRMED_BY_BOTH
+        sfida.ended_at = quando
+        db.session.commit()
+        RatingCalculationService.process_individual_match_result(sfida)
+        db.session.commit()
+    log(f"statistiche: un anno di sfide per {protagonista.username}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -2802,6 +2887,7 @@ def main() -> int:
         _sfide_terzi_e_riscatti(db, players)
         _citta_e_zona(db, players, venue)
         _gara_di_chi_organizza_da_se(db, players, venue)
+        _un_anno_di_statistiche(db)
 
         print("\nFatto. Credenziali dimostrative:")
         print(f"  direttore: {DEMO_DIRECTOR[0]} / {DEMO_PASSWORD}")

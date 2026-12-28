@@ -292,7 +292,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
 |-----------|--------|----------|-----------|------|-------------|
 | `/match/` | GET | `individual_match.dashboard` | `@player_or_director_required` | UI page | Dashboard match individuali |
-| `/match/statistics` | GET | `individual_match.user_statistics` | `@player_or_director_required` | UI page | Statistiche match individuali |
+| `/match/statistics` | GET | `individual_match.user_statistics` | `@player_or_director_required` | redirect | Vecchio indirizzo: porta a `/player/statistiche`, sezione Partite |
 | `/match/availability` | GET, POST | `individual_match.manage_availability` | `@player_or_director_required` | UI page + action | Gestione disponibilità per proposte |
 | `/match/admin/overview` | GET | `individual_match.admin_overview` | `@admin_required` | UI page | Admin overview tutti match |
 
@@ -379,6 +379,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | `/player/gara/<int:gara_id>/inscribe` | POST | `player.inscribe_to_gara` | `@login_required` | action | Iscrivi player a gara |
 | `/player/gara/<int:gara_id>/unsubscribe` | POST | `player.unsubscribe_from_gara` | `@login_required` | action | Disiscriviti da gara |
 | `/player/gara/<int:gara_id>/riconferma` | POST | `player.riconferma_iscrizione` | `@login_required` | action | «Ci sono»: riconferma dopo un cambio di data, sala o quota (ADR-075) |
+| `/player/statistiche` | GET | `player.statistiche` | `@login_required @player_only` | UI page | Le proprie statistiche: Panoramica e Partite (ADR-111) |
 | `/player/history` | GET | `player.history` | `@login_required` | UI page | Storico gare partecipate |
 
 **Matches (in Gara):**

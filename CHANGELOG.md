@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **«Le tue statistiche», gare e sfide insieme.** La Panoramica mostra l'Elo nel
+  tempo, l'anno al tavolo come un quadrante (partite fuori, allenamento dentro)
+  e tre cose che i numeri dicono di te. Partite mostra contro chi vinci, una
+  bilia per ogni partita, quanti triangoli vinci rispetto a quelli attesi, i
+  testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
+  contano. Prende il posto delle statistiche delle sfide, che non contavano le
+  gare (ADR-111).
 - **Senza rete la prova non si perde.** Negli esercizi del catalogo, se in sala
   il segnale manca, la prova resta sul telefono e parte da sola quando torna; la
   pagina dice quante ne aspettano e si continua a segnare. Una prova rispedita

@@ -168,6 +168,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.save_organization": {"player", "director"},
     # I percorsi di scoperta: ognuno vede e regola i suoi (ADR-107).
     "player.percorsi": {"player", "director"},
+    # Le statistiche personali (ADR-111): ognuno vede solo le proprie.
+    "player.statistiche": {"player", "director"},
     "player.nascondi_percorso": {"player", "director"},
     "player.riprendi_percorso": {"player", "director"},
     "player.request_verification_email": {"player", "director"},

@@ -6,7 +6,7 @@ minutes: 4
 summary: "Fuori dalle gare ufficiali puoi proporre una partita a un altro giocatore, accordarvi su luogo e ora, e registrare il risultato."
 screens: [individual_match.dashboard, individual_match.quick_match, individual_match.create_proposal,
   individual_match.match_list, individual_match.match_detail, individual_match.proposal_list,
-  individual_match.proposal_detail, individual_match.rematch, individual_match.user_statistics,
+  individual_match.proposal_detail, individual_match.rematch,
   individual_match.review_matches]
 related: [giocare_una_partita, profilo_e_statistiche]
 
@@ -415,13 +415,14 @@ blocks:
     title: "I pareggi si contano a parte"
     text: >-
       Con «esattamente N» triangoli si può finire pari. Un pareggio non è una
-      sconfitta: nelle statistiche ha una voce sua, e fra le ultime sfide
-      compare come **X**. La percentuale di vittorie resta calcolata su tutte
+      sconfitta: nelle statistiche ha una voce sua, e fra le ultime partite
+      ha solo il bordo. La percentuale di vittorie resta calcolata su tutte
       le partite giocate, pareggi compresi.
 
-  - type: shot
-    shot: statistiche-amichevoli
-    caption: "Le statistiche delle amichevoli: partite, vittorie e avversari più frequenti, contate a parte."
+  - type: text
+    text: >-
+      Gare e sfide si leggono insieme in [Le tue
+      statistiche](/aiuto/account/profilo_e_statistiche#le_tue_statistiche).
 
   - type: heading
     id: video-e-descrizione

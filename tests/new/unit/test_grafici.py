@@ -1,0 +1,155 @@
+"""La geometria dei grafici (ADR-111): numeri dentro, coordinate fuori."""
+
+from __future__ import annotations
+
+import math
+from datetime import date, timedelta
+
+import pytest
+
+from models.grafici.anno import MAX_TACCHE, SETTIMANE, quadrante
+from models.grafici.filo import filo
+from models.grafici.linea import PASSO_ETICHETTE, Campione, linea
+from models.grafici.polare import GIRO, punto
+from models.grafici.rosa import rosa
+from models.grafici.sciame import COLONNE, Fatto, sciame
+
+pytestmark = pytest.mark.unit
+
+INIZIO = date(2026, 1, 1)
+
+
+def _campioni(*valori: float, ogni: int = 10):
+    return [
+        Campione(INIZIO + timedelta(days=ogni * n), valore)
+        for n, valore in enumerate(valori)
+    ]
+
+
+def test_l_angolo_zero_sta_in_alto_e_si_gira_in_senso_orario():
+    assert punto(100, 50, 0) == pytest.approx((100, 50))
+    assert punto(100, 50, GIRO / 4) == pytest.approx((150, 100))
+
+
+class TestLinea:
+    def test_con_due_punti_non_si_disegna(self):
+        assert linea(_campioni(1, 2)) is None
+
+    def test_tutto_in_un_giorno_non_e_una_linea_nel_tempo(self):
+        assert linea(_campioni(1, 2, 3, ogni=0)) is None
+
+    def test_va_da_un_bordo_all_altro_e_il_valore_alto_sta_in_alto(self):
+        disegno = linea(_campioni(1200, 1250, 1210))
+        assert disegno is not None
+        assert [p.x for p in disegno.punti] == [0, 50, 100]
+        assert disegno.massimo.campione.valore == 1250
+        assert disegno.massimo.y == min(p.y for p in disegno.punti)
+
+    def test_a_pari_valore_il_massimo_e_il_piu_recente(self):
+        disegno = linea(_campioni(10, 5, 10))
+        assert disegno is not None
+        assert disegno.massimo is disegno.ultimo
+
+    def test_valori_tutti_uguali_stanno_a_meta(self):
+        disegno = linea(_campioni(7, 7, 7))
+        assert disegno is not None
+        assert {p.y for p in disegno.punti} == {50.0}
+
+    def test_le_strisce_da_toccare_coprono_tutto_senza_sovrapporsi(self):
+        disegno = linea(_campioni(3, 1, 2, 5, 4))
+        assert disegno is not None
+        fine = 0.0
+        for p in disegno.punti:
+            assert p.inizio == pytest.approx(fine)
+            fine = p.inizio + p.larghezza
+        assert fine == pytest.approx(100)
+
+    def test_i_mesi_non_si_toccano_nemmeno_su_tre_anni(self):
+        disegno = linea(_campioni(1, 2, 3, ogni=550))
+        assert disegno is not None
+        xs = [mese.x for mese in disegno.mesi]
+        assert len(xs) > 2
+        assert all(b - a >= PASSO_ETICHETTE for a, b in zip(xs, xs[1:]))
+        assert all(mese.primo.day == 1 for mese in disegno.mesi)
+
+
+class TestQuadrante:
+    def test_una_tacca_per_giorno_e_un_tratto_per_le_settimane_vuote(self):
+        lunedi, martedi = date(2026, 3, 2), date(2026, 3, 3)
+        disegno = quadrante(fuori={lunedi, martedi}, dentro={martedi})
+
+        (settimana,) = disegno.settimane
+        assert (len(settimana.fuori), len(settimana.dentro)) == (2, 1)
+        assert len(disegno.vuote) == SETTIMANE - 1
+        # Martedì ha giocato e si è allenato: è un giorno solo.
+        assert disegno.giorni == 2
+
+    def test_piu_di_quattro_giorni_si_contano_ma_non_escono_dal_disegno(self):
+        giorni = {INIZIO + timedelta(days=n) for n in range(7)}
+        (settimana,) = quadrante(fuori=giorni, dentro=set()).settimane
+        assert settimana.giorni_fuori == 7
+        assert len(settimana.fuori) == MAX_TACCHE
+
+    def test_il_31_dicembre_sta_nell_ultima_settimana(self):
+        (settimana,) = quadrante({date(2026, 12, 31)}, set()).settimane
+        assert settimana.primo == date(2026, 12, 24)
+
+    def test_senza_giorni_resta_il_cerchio(self):
+        disegno = quadrante(set(), set())
+        assert (disegno.giorni, len(disegno.vuote)) == (0, SETTIMANE)
+
+
+class TestSciame:
+    def test_sopra_la_linea_chi_vince_sotto_chi_perde(self):
+        disegno = sciame([Fatto(0, True), Fatto(0, False)], estremo=100, soglia=50)
+        sopra, sotto = disegno.bilie
+        assert sopra.y < disegno.linea < sotto.y
+        assert sopra.x == sotto.x
+
+    def test_oltre_l_estremo_si_resta_nel_disegno(self):
+        disegno = sciame([Fatto(-900, True), Fatto(900, True)], 100, 50)
+        assert all(0 < b.x < disegno.larghezza for b in disegno.bilie)
+        assert disegno.bilie[0].x < disegno.bilie[1].x
+
+    def test_due_bilie_non_stanno_mai_nello_stesso_posto(self):
+        disegno = sciame([Fatto(n % 7, n % 2 == 0) for n in range(60)], 100, 50)
+        assert len({(b.x, b.y) for b in disegno.bilie}) == 60
+
+    def test_con_tante_partite_le_bilie_rimpiccioliscono(self):
+        poche = sciame([Fatto(0, True)] * 3, 100, 50)
+        tante = sciame([Fatto(n % 40, True) for n in range(400)], 100, 50)
+        assert tante.raggio < poche.raggio
+        assert poche.raggio == pytest.approx(poche.larghezza / COLONNE[0] / 2 - 0.6)
+
+    def test_bilie_dentro_l_altezza(self):
+        disegno = sciame([Fatto(0, n % 3 == 0) for n in range(90)], 100, 50)
+        assert all(0 < b.y < disegno.altezza for b in disegno.bilie)
+
+
+class TestRosa:
+    def test_l_area_del_petalo_e_la_quota(self):
+        disegno = rosa([("a", 25), ("b", 100)])
+        assert disegno is not None
+        grande, piccolo = disegno.petali
+        assert (grande.nome, grande.percento, piccolo.percento) == ("b", 80, 20)
+        # Un quarto del valore, metà del raggio: l'etichetta segue la punta.
+        raggio_grande = math.hypot(grande.x, grande.y) - 18
+        raggio_piccolo = math.hypot(piccolo.x, piccolo.y) - 18
+        assert raggio_piccolo == pytest.approx(raggio_grande / 2, abs=0.2)
+
+    def test_gli_zeri_non_hanno_petalo(self):
+        disegno = rosa([("a", 3), ("b", 0)])
+        assert disegno is not None
+        assert [p.nome for p in disegno.petali] == ["a"]
+        assert rosa([("a", 0)]) is None
+
+
+class TestFilo:
+    def test_sale_vincendo_e_scende_perdendo(self):
+        disegno = filo([1, 1, -1])
+        assert disegno.saldo == 1
+        assert disegno.fine[1] < disegno.altezza / 2
+        assert filo([-1]).fine[1] > disegno.altezza / 2
+
+    def test_una_vittoria_sola_non_arriva_in_cima(self):
+        assert filo([1]).fine[1] > filo([1, 1, 1]).fine[1]

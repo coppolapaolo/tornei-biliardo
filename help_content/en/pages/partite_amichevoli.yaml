@@ -6,7 +6,7 @@ minutes: 4
 summary: "Outside official competitions you can propose a match to another player, agree on where and when, and record the result."
 screens: [individual_match.dashboard, individual_match.quick_match, individual_match.create_proposal,
   individual_match.match_list, individual_match.match_detail, individual_match.proposal_list,
-  individual_match.proposal_detail, individual_match.rematch, individual_match.user_statistics,
+  individual_match.proposal_detail, individual_match.rematch,
   individual_match.review_matches]
 related: [giocare_una_partita, profilo_e_statistiche]
 
@@ -392,13 +392,14 @@ blocks:
     title: "Draws are counted on their own"
     text: >-
       With «exactly N» racks a match can end level. A draw is not a loss: it
-      has its own figure in the statistics, and among your recent matches it
-      shows as **D**. The win percentage is still worked out over every match
+      has its own figure in the statistics, and among your latest matches it
+      only has an outline. The win percentage is still worked out over every match
       played, draws included.
 
-  - type: shot
-    shot: statistiche-amichevoli
-    caption: "Friendly match statistics: matches, wins and most frequent opponents, counted separately."
+  - type: text
+    text: >-
+      Competitions and individual matches are read together in [Your
+      statistics](/aiuto/account/profilo_e_statistiche#le_tue_statistiche).
 
   - type: heading
     id: video-e-descrizione

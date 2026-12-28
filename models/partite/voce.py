@@ -57,6 +57,8 @@ class MatchEntry:
     venue: Optional[str]
     competition: Optional[str]
     is_trio: bool = False
+    #: Giocata a set: `my_score` e `opponent_score` contano i set.
+    is_multi_set: bool = False
     #: Gli avversari per id: uno, o due in una partita a tre.
     opponent_ids: Tuple[int, ...] = ()
     #: Triangoli vinti e persi, **sempre triangoli**. `my_score` e
@@ -156,6 +158,7 @@ def voce_da_match(
         venue=gara.location if gara else None,
         competition=competition,
         is_trio=bool(match.is_trio),
+        is_multi_set=bool(match.is_multi_set),
         round_number=match.round_number,
         gara_id=gara.id if gara else None,
         campionato_id=campionato.id if campionato else None,
@@ -193,6 +196,7 @@ def voce_da_sfida(sfida: "IndividualMatch", user_id: int) -> MatchEntry:
         discipline=sfida.discipline,
         venue=sfida.location,
         competition=None,
+        is_multi_set=sfida.is_multi_set,
         livello=livello_di_sfida_per(sfida, user_id),
         description=sfida.description,
         firma=(

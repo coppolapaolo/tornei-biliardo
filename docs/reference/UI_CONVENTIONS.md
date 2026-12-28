@@ -1246,6 +1246,20 @@ schede.
 
 ---
 
+## Grafici
+
+I grafici condivisi stanno in `components/_grafici.html` (ADR-111): `linea`,
+`anno`, `sciame`, `rosa`, `filo`, `bilia`. La geometria la calcola
+`models/grafici/`.
+
+- **Niente barre nelle pagine dei giocatori** (scelta del 2026-12-28): la forma
+  viene dal gioco, o è un radar.
+- Pieno `--c7-accent` per il dato, `--c7-chart-*` per il resto,
+  `--c7-accent-bright` per la seconda serie o sul fondo accento.
+- Un segno si legge toccandolo: `data-dice` sul segno, `data-lettura` sulla
+  frase, `data-grafico` sulla card. La frase di partenza dice che si può fare.
+- Ogni grafico ha un `aria-label`, e il numero che conta sta scritto accanto.
+
 ## Movimento
 
 Deciso l'11/09/2026 guardando i gesti a confronto
