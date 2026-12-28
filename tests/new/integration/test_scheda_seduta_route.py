@@ -348,3 +348,30 @@ def test_la_seduta_aperta_sale_in_cima_a_oggi(app, client):
     pagina = client.get("/challenges/").get_data(as_text=True)
     assert "Seduta cominciata" in pagina
     assert f"/schede/seduta/{session_id}" in pagina
+
+
+def test_il_cronometro_sta_solo_sulle_voci_a_minuti(app, client):
+    user_id = _utente()
+    _login(client, user_id)
+    sheet_id = _scheda(
+        user_id,
+        [
+            SheetItemSpec(
+                challenge_id=_esercizio("Ghost"),
+                measure=SheetMeasure.MINUTES,
+                amount=10,
+            ),
+            SheetItemSpec(
+                challenge_id=_esercizio("Stop"),
+                measure=SheetMeasure.MADE,
+                amount=5,
+            ),
+        ],
+    )
+    seduta = _apri(client, sheet_id)
+
+    a_minuti = client.get(f"/schede/seduta/{seduta}?voce=0").get_data(as_text=True)
+    a_riusciti = client.get(f"/schede/seduta/{seduta}?voce=1").get_data(as_text=True)
+
+    assert "data-stopwatch" in a_minuti and 'data-target="10"' in a_minuti
+    assert "data-stopwatch" not in a_riusciti
