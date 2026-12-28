@@ -127,15 +127,22 @@ def test_riuscito_o_no_conta_le_riuscite_e_non_ha_record(db_session):
 
 def test_senza_un_massimo_il_fondoscala_e_il_proprio_record(db_session):
     esercizio, chi = _esercizio(max_score=None), _giocatore()
-    _prove(esercizio, chi, [10, 40])
+    _prove(esercizio, chi, [10, 20, 40])
     grafico = storia(esercizio, chi, ROMA).grafico
     assert grafico is not None
-    assert [p.segno.quota for p in grafico.punti] == [0.25, 1.0]
+    assert [p.segno.quota for p in grafico.punti] == [0.25, 0.5, 1.0]
+
+
+def test_con_due_prove_c_e_la_cifra_ma_non_il_grafico(db_session):
+    esercizio, chi = _esercizio(), _giocatore()
+    _prove(esercizio, chi, [4, 8])
+    sua = storia(esercizio, chi, ROMA)
+    assert (sua.cifra, sua.grafico) == ("6", None)
 
 
 def test_tutte_prove_a_zero_si_disegnano_sul_fondo(db_session):
     esercizio, chi = _esercizio(max_score=None), _giocatore()
-    _prove(esercizio, chi, [0, 0])
+    _prove(esercizio, chi, [0, 0, 0])
     grafico = storia(esercizio, chi, ROMA).grafico
     assert grafico is not None
     assert {p.segno.quota for p in grafico.punti} == {0.0}

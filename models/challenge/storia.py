@@ -26,6 +26,8 @@ from .training_service import TrainingHistoryService
 
 #: Quante prove entrano nel grafico: di più, sul telefono i punti si toccano.
 MAX_PUNTI = 40
+#: Con una o due prove non c'è un andamento da guardare: basta la cifra.
+MIN_PUNTI = 3
 #: Per dire se si è migliorati servono due gruppi di cinque che non si toccano.
 MIN_PER_IL_CAMBIO = 2 * MEDIA_DI
 
@@ -137,6 +139,8 @@ def _cambio(challenge: Challenge, fatte: Sequence[tuple]) -> Optional[float]:
 def _grafico(
     challenge: Challenge, fatte: Sequence[tuple], record: Optional[int]
 ) -> Optional[Scala]:
+    if len(fatte) < MIN_PUNTI:
+        return None
     ultime = fatte[-MAX_PUNTI:]
     cima = _cima(challenge, record)
     # Il record si accende una volta sola, sull'ultima prova che l'ha toccato.

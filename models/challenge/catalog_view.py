@@ -20,6 +20,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
+from models.grafici.ventaglio import Ventaglio, ventaglio
+
 from ..base import db
 from ..status_enum import _StrEnum
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
@@ -326,6 +328,34 @@ class VariantLine:
     best: Optional[int] = None
     passed_count: int = 0
     average_pct: Optional[int] = None
+
+    @property
+    def quota(self) -> Optional[int]:
+        """Quanto si ottiene di ciò che si poteva, anche su «riuscito o no»."""
+        if self.average_pct is not None or self.best is not None or not self.attempts:
+            return self.average_pct
+        return round(self.passed_count / self.attempts * 100)
+
+
+#: Come si riconosce un lato dal nome che gli ha dato l'autore. Serve solo a
+#: disegnare la sinistra a sinistra: un'etichetta diversa resta dov'era.
+_LATI = {"sin": 0, "lef": 0, "des": 2, "dx": 2, "rig": 2, "sx": 0}
+
+
+def variants_fan(lines: Sequence[VariantLine]) -> Optional[Ventaglio]:
+    """Il ventaglio delle varianti, quando sono due e provate entrambe."""
+    provate = [(riga.label, riga.quota) for riga in lines if riga.quota is not None]
+    if len(lines) != 2 or len(provate) != 2:
+        return None
+    sinistra, destra = sorted(provate, key=lambda voce: _lato(voce[0]))
+    return ventaglio(sinistra, destra)
+
+
+def _lato(etichetta: str) -> int:
+    nome = etichetta.strip().lower()
+    return next(
+        (posto for inizio, posto in _LATI.items() if nome.startswith(inizio)), 1
+    )
 
 
 def variant_lines(challenge: Challenge, user_id: Optional[int]) -> List[VariantLine]:

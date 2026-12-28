@@ -17,6 +17,7 @@ from models.grafici.pendenza import pendenza
 from models.grafici.radar import Voce, radar
 from models.grafici.rosa import rosa
 from models.grafici.sciame import COLONNE, Fatto, sciame
+from models.grafici.ventaglio import RAGGIO, ventaglio
 
 pytestmark = pytest.mark.unit
 
@@ -258,3 +259,22 @@ class TestPendenza:
     def test_resta_nel_riquadro(self):
         p = pendenza(0, 100)
         assert 0 < p.a < p.da < p.altezza
+
+
+class TestVentaglio:
+    def test_l_area_e_la_quota_non_il_raggio(self):
+        disegno = ventaglio(("sinistra", 25), ("destra", 100))
+        assert f"A{RAGGIO / 2:.1f} " in disegno.sinistra.pieno
+        assert disegno.destra.pieno == disegno.destra.contorno
+
+    def test_si_accende_solo_il_lato_piu_basso(self):
+        disegno = ventaglio(("sinistra", 47), ("destra", 68))
+        assert (disegno.sinistra.debole, disegno.destra.debole) == (True, False)
+        pari = ventaglio(("A", 50), ("B", 50))
+        assert not any(lato.debole for lato in pari.lati)
+
+    def test_la_cifra_esce_dallo_spicchio_che_non_la_contiene(self):
+        disegno = ventaglio(("sinistra", 0), ("destra", 90))
+        assert not disegno.sinistra.cifra_dentro
+        assert disegno.destra.cifra_dentro
+        assert disegno.sinistra.x < 0 < disegno.destra.x

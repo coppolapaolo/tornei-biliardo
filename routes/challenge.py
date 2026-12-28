@@ -561,7 +561,8 @@ def challenge_detail(challenge_id):
     """Dettaglio sfida"""
     challenge = db.get_or_404(Challenge, challenge_id)
 
-    from models.challenge.catalog_view import variant_lines
+    from models.challenge.catalog_view import variant_lines, variants_fan
+    from models.challenge.colpi import ultimi_colpi
     from models.challenge.difficulty import measure
     from models.challenge.popularity import popularity_for
     from models.challenge.rating_service import ChallengeRatingService
@@ -569,12 +570,15 @@ def challenge_detail(challenge_id):
     from utils.local_time import resolve_timezone
 
     difficolta = measure(challenge)
+    varianti = variant_lines(challenge, current_user.id)
     return render_template(
         "player/challenge_detail.html",
         challenge=challenge,
         storia=storia(challenge, current_user.id, resolve_timezone()),
         popularity=popularity_for([challenge_id])[challenge_id],
-        variant_lines=variant_lines(challenge, current_user.id),
+        ultimi_colpi=ultimi_colpi(challenge, current_user.id),
+        variant_lines=varianti,
+        ventaglio=variants_fan(varianti),
         my_rating=ChallengeRatingService.get(current_user.id, challenge_id),
         # La difficoltà misurata **accanto** a quella dichiarata, non al suo
         # posto: sono due informazioni diverse, e la seconda serve a far

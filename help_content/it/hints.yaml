@@ -704,9 +704,17 @@ hints:
     page: challenge
     section: scheda
 
+  - id: esercizio.colpi
+    label: "Dove si ferma la battente"
+    short: "Un punto per ogni colpo imbucato nelle ultime cinque prove. La frase sotto dice da che parte ti fermi più spesso."
+    anchor: esercizio-colpi
+    screens: [challenge.challenge_detail]
+    page: challenge
+    section: scheda
+
   - id: esercizio.varianti
     label: "Varianti"
-    short: "Lo stesso esercizio da destra e da sinistra, o dalle posizioni A e B: i tuoi risultati restano separati, perché la differenza fra i due lati è la cosa da sapere."
+    short: "Lo stesso esercizio da destra e da sinistra, o dalle posizioni A e B: i tuoi risultati restano separati, perché la differenza fra i due lati è la cosa da sapere. Più il ventaglio è pieno, più fai."
     anchor: esercizio-varianti
     screens: [challenge.challenge_detail]
     page: challenge
