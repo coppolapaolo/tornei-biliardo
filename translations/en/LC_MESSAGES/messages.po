@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 12:28+0000\n"
+"POT-Creation-Date: 2026-12-28 12:40+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -15452,8 +15452,8 @@ msgid "Estrai il colpo"
 msgstr "Draw the shot"
 
 #: templates/challenge/_run_shots_dock.html:20
-msgid "Tira, poi scegli com'è andata qui sopra."
-msgstr "Take the shot, then choose how it went up there."
+msgid "Tira, poi scegli com'è andata."
+msgstr "Shoot, then choose how it went."
 
 #: templates/challenge/_run_shots_dock.html:25
 msgid "Estrai il primo colpo"
