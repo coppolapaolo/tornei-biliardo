@@ -36,6 +36,7 @@ from utils import (
 )
 from models.challenge.services import ChallengeService
 from models.competition.prova_della_x import ProvaDellaXService
+from models.obiettivo import obiettivi_aperti
 from utils.feature_flags import is_endpoint_visible
 from utils.route_helpers import (
     ajax_error,
@@ -88,7 +89,7 @@ def today():
             # probabile che chi apre l'app stia per fare (ADR-067, fase 6c).
             seduta_aperta=_seduta_da_riprendere(current_user.id),
             # E sotto, se uno si è dato un traguardo, il motivo per cui è qui.
-            obiettivi=_obiettivi_aperti(current_user.id),
+            obiettivi=obiettivi_aperti(current_user.id),
             # «Per oggi»: la porta smette di essere un elenco e diventa una
             # proposta (#175). Ogni consiglio porta con sé il perché.
             consigli=_consigli_per_oggi(current_user.id),
@@ -167,51 +168,12 @@ def challenge_catalog():
 @challenge_bp.route("/andamento")
 @login_required
 def andamento():
-    """«Il tuo allenamento»: dove sei forte, dove no, e se stai salendo (#181).
-
-    Due interruttori, entrambi collegamenti come i filtri del catalogo: il
-    periodo e l'asse. I radar sono **due**, uno per vocabolario, perché anche le
-    categorie sono due (decisione dell'utente del 19/09) — ma è la stessa
-    pagina, e cambiare asse è cambiare indirizzo.
-    """
-    from models.andamento import MIN_OSSERVAZIONI, Periodo, build_andamento
-    from models.challenge.vocabulary import CategoryAxis
-    from models.obiettivo import MAX_ATTIVI
-
-    asse = CategoryAxis.ABILITA
-    if str(request.args.get("asse") or "").strip().lower() == CategoryAxis.GESTO.value:
-        asse = CategoryAxis.GESTO
-
-    try:
-        return render_template(
-            "challenge/andamento.html",
-            andamento=build_andamento(
-                current_user.id, Periodo.parse(request.args.get("periodo")), asse
-            ),
-            periodi=list(Periodo),
-            assi=list(CategoryAxis),
-            min_osservazioni=MIN_OSSERVAZIONI,
-            obiettivi=_obiettivi_aperti(current_user.id),
-            max_obiettivi=MAX_ATTIVI,
+    """Il vecchio indirizzo: l'andamento è una sezione delle statistiche (ADR-112)."""
+    return redirect(
+        url_for(
+            "player.statistiche", sezione="allenamento", asse=request.args.get("asse")
         )
-    except Exception:
-        current_app.logger.exception("Andamento dell'allenamento non caricato")
-        flash(_("Non è stato possibile caricare l'andamento."), "danger")
-        return redirect(url_for("challenge.today"))
-
-
-def _obiettivi_aperti(user_id):
-    """Gli obiettivi aperti, già timbrati se nel frattempo sono stati raggiunti.
-
-    Il `refresh` è una scrittura dentro una lettura, e va detto: non calcola
-    niente — registra che una cosa derivata è successa, una volta sola per
-    obiettivo. Senza, «raggiunto» sarebbe uno stato che si accende e si spegne
-    col variare della media, e la data non esisterebbe.
-    """
-    from models.obiettivo import TrainingGoalService, build_all
-
-    TrainingGoalService.refresh(user_id)
-    return build_all(TrainingGoalService.active(user_id))
+    )
 
 
 @challenge_bp.route("/obiettivi/nuovo", methods=["GET", "POST"])
@@ -224,7 +186,7 @@ def nuovo_obiettivo():
     di ignorarne due. Così ogni forma ha il suo indirizzo e funziona senza
     JavaScript.
     """
-    from models.andamento import Periodo, build_andamento
+    from models.andamento import UN_MESE, Finestra, build_andamento
     from models.challenge.vocabulary import Abilita, CategoryAxis, Gesto
     from models.obiettivo import (
         FINESTRA_MEDIA,
@@ -260,7 +222,11 @@ def nuovo_obiettivo():
                 deadline=GoalDeadline.parse(request.form.get("scadenza")),
             )
             flash(_("Obiettivo salvato."), "success")
-            return redirect(url_for("challenge.andamento"))
+            return redirect(
+                url_for(
+                    "player.statistiche", sezione="allenamento", _anchor="obiettivi"
+                )
+            )
         except ValueError as errore:
             flash(str(errore), "error")
             return redirect(url_for("challenge.nuovo_obiettivo", tipo=tipo.value))
@@ -269,8 +235,14 @@ def nuovo_obiettivo():
             flash(_("Non è stato possibile salvare l'obiettivo."), "error")
             return redirect(url_for("challenge.nuovo_obiettivo", tipo=tipo.value))
 
-    andamento = build_andamento(current_user.id, Periodo.MESE, CategoryAxis.ABILITA)
-    gesti = build_andamento(current_user.id, Periodo.MESE, CategoryAxis.GESTO)
+    ultimo_mese = Finestra.ultimi_giorni(UN_MESE)
+    dove_sei = {
+        asse.value: {
+            riga.value.value: riga.pct
+            for riga in build_andamento(current_user.id, ultimo_mese, asse).radar_rows
+        }
+        for asse in CategoryAxis
+    }
     return render_template(
         "challenge/obiettivo.html",
         tipo=tipo,
@@ -280,14 +252,7 @@ def nuovo_obiettivo():
         esercizi=_esercizi_per_obiettivo(current_user.id),
         abilita_choices=list(Abilita),
         gesto_choices=list(Gesto),
-        dove_sei={
-            CategoryAxis.ABILITA.value: {
-                riga.value.value: riga.pct for riga in andamento.radar_rows
-            },
-            CategoryAxis.GESTO.value: {
-                riga.value.value: riga.pct for riga in gesti.radar_rows
-            },
-        },
+        dove_sei=dove_sei,
         aperti=len(TrainingGoalService.active(current_user.id)),
         max_obiettivi=MAX_ATTIVI,
         finestra_media=FINESTRA_MEDIA,
@@ -346,7 +311,9 @@ def lascia_obiettivo(goal_id):
     return handle_service_action(
         lambda: TrainingGoalService.abandon(goal_id, current_user.id),
         success_message=_("Obiettivo lasciato."),
-        redirect_url=url_for("challenge.andamento"),
+        redirect_url=url_for(
+            "player.statistiche", sezione="allenamento", _anchor="obiettivi"
+        ),
     )
 
 

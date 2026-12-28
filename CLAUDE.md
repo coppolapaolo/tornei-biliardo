@@ -619,6 +619,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [109](docs/adr/ADR-109-segnala-un-contenuto.md) | **«Segnala»** su sale, gare, esercizi e nomi: tre persone diverse con l'email verificata nascondono, chi cura il contenuto lo rimette in vista, la seconda volta decide un admin; «nascosto» si calcola in `models/segnalazione/visibilita.py`, e ogni elenco nuovo usa `sale_attive`, `gara_in_elenco` o `esercizi_in_elenco` |
 | [110](docs/adr/ADR-110-prove-che-aspettano-la-rete.md) | una prova del catalogo entra prima nella **coda del browser** (`static/js/prove-in-attesa.js`, caricato da `base.html`) e ne esce a risposta avuta; porta una `client_key` che la rende registrabile **una volta sola** e la sua età, mai la sua ora |
 | [111](docs/adr/ADR-111-statistiche-personali-lette-dai-fatti.md) | «Le tue statistiche» la compone `models/statistiche/`, che **legge soltanto**, per una `Domanda` (chi, periodo, vista); i grafici sono **SVG del server**: geometria pura in `models/grafici/`, macro in `components/_grafici.html`, niente barre; la storia dell'Elo si legge da `models/rating/storia.py`; le attese sono in triangoli, sotto 5 partite niente percentuali |
+| [112](docs/adr/ADR-112-l-allenamento-si-confronta-sugli-stessi-esercizi.md) | l'allenamento si confronta **sugli stessi esercizi** fatti in tutti e due i periodi, e ogni esercizio pesa uno (`models/andamento/confronto.py`); vale per il radar e per gli obiettivi su un'abilità; emenda l'ADR-068 |
 
 ---
 

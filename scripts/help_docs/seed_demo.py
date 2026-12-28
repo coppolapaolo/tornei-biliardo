@@ -32,6 +32,7 @@ configurazione corrente. Non lanciarlo mai con `FLASK_ENV=production`.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import os
 import random
@@ -2851,7 +2852,10 @@ def _un_anno_di_statistiche(db) -> None:
         if caso.random() < 0.28:
             db.session.add(
                 TrainingSession(
-                    user_id=protagonista.id, sheet_id=scheda.id, started_at=quando
+                    user_id=protagonista.id,
+                    sheet_id=scheda.id,
+                    started_at=quando,
+                    ended_at=quando + timedelta(minutes=40 + giorni_fa % 5 * 10),
                 )
             )
         if caso.random() >= 0.2:
@@ -2890,6 +2894,54 @@ def _un_anno_di_statistiche(db) -> None:
         RatingCalculationService.process_individual_match_result(sfida)
         db.session.commit()
     log(f"statistiche: un anno di sfide per {protagonista.username}")
+
+
+#: Quanto arriva in alto Silvia Riva, esercizio per esercizio: da quale quota
+#: del massimo parte undici mesi fa, e a quale arriva oggi. Uno scende.
+SALITE = ((0.35, 0.85), (0.3, 0.75), (0.6, 0.45), (0.2, 0.5), (0.4, 0.65))
+
+
+def _un_anno_di_esercizi(db, challenges) -> None:
+    """Undici mesi di prove sugli esercizi che hanno un'abilità, e un obiettivo."""
+    from models.base import utc_now
+    from models.challenge.models import ChallengeAttempt
+    from models.challenge.vocabulary import Abilita, CategoryAxis
+    from models.obiettivo import GoalKind, TrainingGoalService
+
+    protagonista = _utente_demo(*DEMO_STATISTICHE)
+    esercizi = [
+        c for c in challenges if c.abilita and (c.max_score or c.pass_fail_only)
+    ]
+    caso = random.Random(SEED)
+    for esercizio, (da, a) in zip(esercizi, itertools.cycle(SALITE)):
+        for giorni_fa in range(328, 0, -11):
+            quota = a - (a - da) * giorni_fa / 330 + caso.uniform(-0.1, 0.1)
+            if esercizio.pass_fail_only:
+                esito = {"passed": caso.random() < quota}
+            else:
+                esito = {"score": round((esercizio.max_score or 10) * quota)}
+            db.session.add(
+                ChallengeAttempt(
+                    user_id=protagonista.id,
+                    challenge_id=esercizio.id,
+                    completed=True,
+                    attempted_at=utc_now() - timedelta(days=giorni_fa),
+                    **esito,
+                )
+            )
+    db.session.commit()
+
+    obiettivo = TrainingGoalService.create(
+        protagonista.id,
+        GoalKind.ABILITA,
+        axis=CategoryAxis.ABILITA,
+        axis_value=Abilita.TIRO.value,
+        target=95,
+    )
+    obiettivo.created_at = utc_now() - timedelta(days=60)
+    obiettivo.baseline = 66
+    db.session.commit()
+    log(f"statistiche: un anno di esercizi per {protagonista.username}")
 
 
 def main() -> int:
@@ -2972,6 +3024,7 @@ def main() -> int:
         _gara_di_chi_organizza_da_se(db, players, venue)
         _un_anno_di_statistiche(db)
         _un_anno_di_gare(db, director, venue)
+        _un_anno_di_esercizi(db, challenges)
 
         print("\nFatto. Credenziali dimostrative:")
         print(f"  direttore: {DEMO_DIRECTOR[0]} / {DEMO_PASSWORD}")

@@ -19,6 +19,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Nelle tue statistiche, la sezione Allenamento.** Prende il posto di «Il tuo
+  allenamento». Dice di quanti punti sei cambiato **sugli stessi esercizi**, così
+  passare a esercizi più facili non sembra più un progresso, e lo stesso vale per
+  gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
+  numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
+  (ADR-112).
 - **La pagina di un esercizio racconta la tua storia.** Il disegno, le
   istruzioni e «Allenati» vengono prima. Poi ogni prova è un punto, la linea è
   la media di cinque e in oro c'è il record; accanto si legge quanto si è

@@ -152,7 +152,7 @@ Vedi `docs/adr/ADR-027-round-level-configuration-enforcement.md`.
 | `identita/` | Unione, riscatto ed eliminazione degli account, sopra tutti i domini (ADR-098) | UserMergeService, ClaimService, EliminazioneService |
 | `player/` | Cosa si legge di un giocatore: storico, statistiche, voci nascoste | PlayerHistoryService, PlayerStatsService, PlayerVisibilityService |
 | `pagina_gara/` | La pagina di una gara, composta per chi la apre; legge soltanto, la usano solo le route (ADR-099) | Lettore, pagina_del_direttore, pagina_di_chi_guarda |
-| `statistiche/` | «Le tue statistiche», composta per una `Domanda`; legge soltanto (ADR-111) | Domanda, pagina_panoramica, pagina_partite, pagina_gare |
+| `statistiche/` | «Le tue statistiche», composta per una `Domanda`; legge soltanto (ADR-111) | Domanda, pagina_panoramica, pagina_partite, pagina_gare, pagina_allenamento |
 | `grafici/` | La geometria dei grafici: numeri dentro, coordinate fuori (ADR-111) | solo funzioni pure |
 | `competition/` | Gara, inscriptions | Gara, Inscription |
 | `match/` | Match execution, scoring | Match, Set, Rack, TrioMatch, TrioRack |

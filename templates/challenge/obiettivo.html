@@ -21,7 +21,7 @@
 
 {% block title %}{{ _("Imposta un obiettivo") }}{% endblock %}
 {% block page_back %}
-<a class="c7-head__back d-lg-none" href="{{ url_for('challenge.andamento') }}"
+<a class="c7-head__back d-lg-none" href="{{ url_for('player.statistiche', sezione='allenamento', _anchor='obiettivi') }}"
    aria-label="{{ _('Torna al tuo allenamento') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ _("Nuovo obiettivo") }}{% endblock %}

@@ -4,19 +4,38 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "Dove sei forte e dove no, un traguardo che ti dai tu, e la proposta di cosa fare oggi."
-screens: [challenge.andamento, challenge.nuovo_obiettivo]
+screens: [challenge.nuovo_obiettivo]
 related: [challenge, schede_di_allenamento]
 
 blocks:
   - type: text
     text: >-
       Registrare le prove serve a qualcosa solo se poi qualcuno te le racconta.
-      **Andamento** è la quarta stanza dell'allenamento, accanto a Esercizi,
-      Schede ed Esami: dice dove sei forte, dove no, e se stai salendo.
+      Lo fa la sezione **Allenamento** di «Le tue statistiche»: dice dove sei
+      forte, dove no, e se stai salendo. Ci arrivi anche da **Andamento**,
+      accanto a Esercizi, Schede ed Esami.
 
   - type: shot
     shot: andamento-radar
-    caption: "«Il tuo allenamento»: adesso, il mese prima, e il radar delle tue categorie."
+    caption: "La sezione Allenamento: quanto sei cambiato, i record e il radar."
+
+  - type: heading
+    id: stessi_esercizi
+    title: "Quanto sei cambiato, sugli stessi esercizi"
+
+  - type: text
+    text: >-
+      Il numero in cima dice di quanti punti sei cambiato rispetto al periodo
+      prima: tre mesi contro i tre di prima, dodici contro dodici. Guarda **solo
+      gli esercizi che hai fatto in tutti e due i periodi**, uno per uno, e poi
+      ne fa la media. Così passare a esercizi più facili non sembra un
+      progresso, e cominciarne uno difficile non sembra un passo indietro.
+
+  - type: text
+    text: >-
+      Ogni esercizio pesa uno, quante che siano le prove. Se in comune non ce n'è
+      nessuno, il numero non compare: basta ripeterne uno. Con **Sempre** un
+      «prima» non c'è.
 
   - type: heading
     id: una_scala_sola
@@ -34,8 +53,8 @@ blocks:
       Per questo entrano insieme le prove fatte **dal catalogo** e le caselle
       segnate **dentro una scheda**: la domanda di questa pagina non è «quanto
       vale questo esercizio», è «quanto bene tiro di draw» — e la risposta non
-      cambia a seconda di dove hai scritto il numero. Sotto ogni categoria
-      trovi anche quante prove vengono dalle schede.
+      cambia a seconda di dove hai scritto il numero. Toccando una voce del radar
+      leggi anche quante prove vengono dalle schede.
 
   - type: note
     tone: info
@@ -43,7 +62,7 @@ blocks:
     text: >-
       Entra solo quello che ha un **massimo**. Un esercizio senza tetto
       dichiarato, i minuti e le spunte «fatto» non si possono mettere in
-      percentuale: restano fuori, e in fondo alla pagina c'è scritto quante
+      percentuale: restano fuori, e sotto il radar c'è scritto quante
       registrazioni sono. Non spariscono: semplicemente non fanno media.
 
   - type: heading
@@ -59,41 +78,41 @@ blocks:
 
   - type: shot
     shot: andamento-gesto
-    caption: "Lo stesso andamento, sull'altro vocabolario."
+    caption: "Lo stesso radar, sull'altro vocabolario."
 
   - type: text
     text: >-
-      In cima ci sono due numeri: **Adesso** e **Il mese prima**. Il confronto è
-      sempre con il periodo di pari durata subito prima — trenta giorni contro i
-      trenta di prima, tre mesi contro i tre di prima. Con **Sempre** un «prima»
-      non c'è, e infatti non compare.
+      Il contorno **pieno** è adesso, quello **tratteggiato** è prima, sugli
+      stessi esercizi: fra i due vedi solo il progresso. Le voci stanno sempre
+      nello stesso ordine, quindi la forma si può confrontare nel tempo.
 
   - type: note
     tone: tip
-    title: "Perché a volte i poligoni sono due e a volte uno"
+    title: "Perché a volte il tratteggio ha un buco"
     text: >-
-      Il poligono chiaro — il periodo prima — si disegna solo se **tutte** le
-      categorie del grafico hanno numeri anche allora. Una categoria che il mese
-      scorso non avevi allenato non vale zero: vale «non l'avevo allenata», che è
-      un'altra cosa. In quel caso resta un poligono solo, e il confronto lo
-      leggi nelle righe sotto, categoria per categoria.
+      Una voce in cui non hai esercizi in comune col periodo prima non vale zero:
+      vale «non si sa». Il tratteggio lì si interrompe.
+
+  - type: text
+    text: >-
+      Le voci con **meno di cinque prove** restano sul radar, ma senza numero: su
+      due prove non vorrebbe dire niente. Il radar compare da tre voci in su.
 
   - type: heading
-    id: le_righe
-    title: "Le righe sotto il grafico"
+    id: record
+    title: "Record ed esercizi che salgono"
 
   - type: text
     text: >-
-      Ogni categoria che hai allenato abbastanza prende una riga: la **banda**
-      («solido», «in crescita», «da costruire»), quante prove la reggono, di
-      quanto sei salito o sceso, e la percentuale.
+      Un **record** è un punteggio più alto di tutti quelli che avevi fatto prima
+      su quell'esercizio; la prima prova non lo è, perché non ha battuto niente.
+      Fra i record trovi anche gli esami superati. **Esercizi che salgono** mostra
+      i tre in cui sei migliorato di più, da dove a dove.
 
   - type: text
     text: >-
-      Le categorie con **meno di cinque prove** restano sul grafico — la forma si
-      legge tutta insieme — ma non prendono una riga, e un avviso te lo dice.
-      Non è un difetto: un numero costruito su due prove è rumore disegnato
-      bene, e mostrarlo sarebbe peggio che tacere.
+      Le **ore** sono quelle delle sedute di una scheda che hai chiuso. Delle prove
+      sciolte la durata non si sa.
 
   - type: heading
     id: obiettivi
@@ -122,7 +141,9 @@ blocks:
         values: "una percentuale su una categoria"
         text: >-
           Scegli una categoria — un'abilità o un gesto — e la percentuale a cui
-          vuoi arrivare. Accanto a ogni voce c'è scritto dove sei oggi.
+          vuoi arrivare. Accanto a ogni voce c'è scritto dove sei oggi. Da lì
+          il numero si muove **sugli stessi esercizi** di quando hai cominciato:
+          con esercizi più facili il traguardo non si avvicina.
       - name: "La costanza"
         values: "quante volte a settimana"
         text: >-
@@ -167,7 +188,7 @@ blocks:
     title: "Le quattro cose che l'app guarda, in quest'ordine"
     items:
       - "**Il tuo obiettivo.** Se te ne sei dato uno, la cosa da fare è quello."
-      - "**Dove sei indietro.** La categoria con la banda più bassa fra quelle di cui si può parlare."
+      - "**Dove sei indietro.** La categoria con la percentuale più bassa fra quelle di cui si può parlare."
       - "**Fermo da un po'.** Qualcosa che facevi e non tocchi da un mese."
       - "**Mai provato, ed è alla tua portata.** Né banale né un muro, misurato su chi l'ha provato davvero."
 

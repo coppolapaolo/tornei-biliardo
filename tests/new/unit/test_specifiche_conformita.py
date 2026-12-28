@@ -5340,3 +5340,26 @@ class TestStatistichePersonali:
             return round(arrivo.quota * 100)
 
         assert (quinto_su(30), quinto_su(6), MIN_GARE) == (86, 20, 5)
+
+    def test_l_allenamento_si_confronta_sugli_stessi_esercizi(self):
+        """«Si fa la differenza per ciascuno […] ogni esercizio pesa uno.»"""
+        from datetime import datetime
+        from types import SimpleNamespace
+
+        from models.andamento import Osservazione, confronta
+
+        def prove(esercizio: int, *quote: float):
+            chi = SimpleNamespace(id=esercizio)
+            return [Osservazione(chi, q, datetime(2026, 1, 1), False) for q in quote]
+
+        prima = prove(1, 40) + prove(2, 60) + prove(3, 10)
+        adesso = prove(1, 60, 60, 60, 60) + prove(2, 60) + prove(4, 100)
+        assert confronta(adesso, prima).delta == 10
+
+    def test_una_seduta_oltre_le_otto_ore_non_conta(self):
+        """«Una seduta più lunga di **8 ore** è stata dimenticata aperta.»"""
+        from datetime import timedelta
+
+        from models.statistiche.allenamento import SEDUTA_PIU_LUNGA
+
+        assert SEDUTA_PIU_LUNGA == timedelta(hours=8)

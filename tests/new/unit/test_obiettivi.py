@@ -28,6 +28,7 @@ from models.obiettivo import (
     GoalDeadline,
     GoalKind,
     GoalRule,
+    TrainingGoal,
     TrainingGoalService,
     build_progress,
 )
@@ -165,6 +166,32 @@ def test_un_obiettivo_su_un_abilita_guarda_l_andamento_quindi_anche_le_schede(
         target=70,
     )
     assert build_progress(goal).current == 60, "media di 40% e 80%"
+
+
+def test_un_abilita_sale_solo_sugli_stessi_esercizi(db_session):
+    """ADR-112: con esercizi più facili il traguardo non si avvicina."""
+    user = _user(db_session)
+    solito = _challenge(db_session, "Solito", max_score=10, abilita=[Abilita.TIRO])
+    facile = _challenge(db_session, "Facile", max_score=10, abilita=[Abilita.TIRO])
+    _prova(db_session, user, solito, score=5, quando=utc_now() - timedelta(days=70))
+    goal = TrainingGoal(
+        user_id=user.id,
+        kind=GoalKind.ABILITA.value,
+        axis=CategoryAxis.ABILITA.value,
+        axis_value=Abilita.TIRO.value,
+        target=70,
+        baseline=50,
+        created_at=utc_now() - timedelta(days=60),
+    )
+    db_session.add(goal)
+    db_session.flush()
+    assert build_progress(goal).current is None, "nell'ultimo mese non si è allenato"
+
+    _prova(db_session, user, facile, score=10, quando=utc_now() - timedelta(days=2))
+    assert build_progress(goal).current == 50, "un esercizio nuovo non dice niente"
+
+    _prova(db_session, user, solito, score=6, quando=utc_now() - timedelta(days=1))
+    assert build_progress(goal).current == 60
 
 
 def test_la_costanza_conta_i_giorni_non_le_registrazioni(db_session):

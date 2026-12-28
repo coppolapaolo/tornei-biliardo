@@ -7,7 +7,14 @@ from flask_login import current_user, login_required
 
 from models.certificazione import Vista
 from models.statistiche.domanda import MIN_PARTITE, Domanda, Periodo
-from models.statistiche.pagina import pagina_gare, pagina_panoramica, pagina_partite
+from models.challenge.vocabulary import CategoryAxis
+from models.obiettivo import MAX_ATTIVI, obiettivi_aperti
+from models.statistiche.pagina import (
+    pagina_allenamento,
+    pagina_gare,
+    pagina_panoramica,
+    pagina_partite,
+)
 from utils import player_only
 
 from . import player_bp
@@ -41,6 +48,17 @@ def statistiche():
             sezione="gare",
             pagina=pagina_gare(domanda),
             min_partite=MIN_PARTITE,
+            **guscio,
+        )
+    if sezione == "allenamento":
+        in_gesti = request.args.get("asse") == CategoryAxis.GESTO.value
+        asse = CategoryAxis.GESTO if in_gesti else CategoryAxis.ABILITA
+        return render_template(
+            "player/statistiche/allenamento.html",
+            sezione="allenamento",
+            pagina=pagina_allenamento(domanda, asse),
+            obiettivi=obiettivi_aperti(current_user.id),
+            max_obiettivi=MAX_ATTIVI,
             **guscio,
         )
     return render_template(

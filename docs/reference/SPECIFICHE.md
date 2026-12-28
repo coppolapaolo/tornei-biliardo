@@ -829,6 +829,10 @@ Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-1
 - **Contro le attese** si misura in **triangoli**: quelli vinti, e quelli attesi con la probabilità del motore dell'Elo. Con 50 punti di differenza il più forte dovrebbe vincere il 59% dei triangoli.
 - **I piazzamenti** contano le gare **concluse** di cui la vista mostra almeno una partita, con almeno due giocatori in classifica. Il posto è quello mostrato («Come si mostra il pari merito»).
 - **Davanti agli altri** è la parte degli altri giocatori in classifica arrivata **dopo**: chi è a pari merito non è dietro. Un quinto posto su 30 vale l'86%, un quinto su 6 il 20%. La media si dice da **5 gare** in su.
+- **Quanto si è cambiati in allenamento** si misura **sugli stessi esercizi**: quelli fatti nel periodo e in quello di pari durata subito prima. Si fa la differenza per ciascuno, in punti su cento di quello che si poteva prendere, e poi la media: **ogni esercizio pesa uno**, quante che siano le prove (ADR-112). Con «Sempre» il confronto non c'è.
+- Un **obiettivo su un'abilità** parte da dove si era e si muove con lo stesso cambiamento, fra l'ultimo mese e il mese prima dell'obiettivo.
+- Un **record** è un punteggio più alto di tutti quelli prima: la prima prova di un esercizio non lo è.
+- Le **ore** sono quelle delle sedute chiuse. Una seduta più lunga di **8 ore** è stata dimenticata aperta e non conta.
 - **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
 
 #### Proposta di match

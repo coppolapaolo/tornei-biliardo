@@ -379,7 +379,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | `/player/gara/<int:gara_id>/inscribe` | POST | `player.inscribe_to_gara` | `@login_required` | action | Iscrivi player a gara |
 | `/player/gara/<int:gara_id>/unsubscribe` | POST | `player.unsubscribe_from_gara` | `@login_required` | action | Disiscriviti da gara |
 | `/player/gara/<int:gara_id>/riconferma` | POST | `player.riconferma_iscrizione` | `@login_required` | action | «Ci sono»: riconferma dopo un cambio di data, sala o quota (ADR-075) |
-| `/player/statistiche` | GET | `player.statistiche` | `@login_required @player_only` | UI page | Le proprie statistiche: Panoramica, Partite e Gare (ADR-111) |
+| `/player/statistiche` | GET | `player.statistiche` | `@login_required @player_only` | UI page | Le proprie statistiche: Panoramica, Partite, Gare e Allenamento (ADR-111) |
 | `/player/history` | GET | `player.history` | `@login_required` | UI page | Storico gare partecipate |
 
 **Matches (in Gara):**

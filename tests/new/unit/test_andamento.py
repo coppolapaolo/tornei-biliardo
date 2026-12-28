@@ -11,9 +11,9 @@ tre cose, e ognuna ha il suo test:
 * ciò che una scala non ce l'ha — minuti, spunte, prove senza tetto dichiarato —
   resta **fuori** e si conta, invece di sparire.
 
-Il resto difende le regole che rendono leggibile il disegno: un asse con meno di
-cinque prove sta sul radar ma non prende una riga, il poligono del «prima» non si
-disegna con dei vertici inventati, e con «Sempre» un prima non c'è.
+Il resto difende le regole che rendono onesto il numero: un asse con meno di
+cinque prove sta sul radar ma non prende un numero, il cambiamento si misura
+sugli stessi esercizi (ADR-112), e con «Sempre» un prima non c'è.
 """
 
 from __future__ import annotations
@@ -23,8 +23,12 @@ from datetime import timedelta
 
 import pytest
 
-from models.andamento import MIN_OSSERVAZIONI, Periodo, build_andamento
-from models.andamento.radar import build_radar
+from models.andamento import (
+    MIN_OSSERVAZIONI,
+    UN_MESE,
+    Finestra,
+    build_andamento,
+)
 from models.base import utc_now
 from models.challenge.models import Challenge, ChallengeAttempt
 from models.challenge.profile_service import ChallengeProfileService
@@ -139,6 +143,10 @@ def _seduta(db_session, user, sheet, caselle, *, giorni_fa=1, chiusa=True):
     return session
 
 
+def _ultimo_mese(user, asse=CategoryAxis.ABILITA):
+    return build_andamento(user.id, Finestra.ultimi_giorni(UN_MESE), asse)
+
+
 # ── la scala comune ─────────────────────────────────────────────────────────
 def test_catalogo_e_scheda_usano_la_stessa_scala(db_session):
     """12 su 15 e 4 su 5 tiri sono lo stesso ottanta per cento."""
@@ -153,7 +161,7 @@ def test_catalogo_e_scheda_usano_la_stessa_scala(db_session):
     sheet, items = _scheda(db_session, user, [(in_scheda, SheetMeasure.MADE, 5)])
     _seduta(db_session, user, sheet, [(items[0], 4)])
 
-    andamento = build_andamento(user.id, Periodo.MESE, CategoryAxis.ABILITA)
+    andamento = _ultimo_mese(user, CategoryAxis.ABILITA)
 
     (tiro,) = andamento.radar_rows
     assert tiro.value is Abilita.TIRO
@@ -179,9 +187,7 @@ def test_le_due_fonti_non_si_sommano_sullo_stesso_esercizio(db_session):
     sheet, items = _scheda(db_session, user, [(challenge, SheetMeasure.MADE, 10)])
     _seduta(db_session, user, sheet, [(items[0], 5)])
 
-    (posizione,) = build_andamento(
-        user.id, Periodo.MESE, CategoryAxis.ABILITA
-    ).radar_rows
+    (posizione,) = _ultimo_mese(user, CategoryAxis.ABILITA).radar_rows
     assert posizione.pct == 75
     assert posizione.count == 2
 
@@ -193,7 +199,7 @@ def test_una_seduta_aperta_non_entra(db_session):
     sheet, items = _scheda(db_session, user, [(challenge, SheetMeasure.MADE, 5)])
     _seduta(db_session, user, sheet, [(items[0], 5)], chiusa=False)
 
-    assert build_andamento(user.id).is_empty
+    assert _ultimo_mese(user).is_empty
 
 
 # ── ciò che una scala non ce l'ha ───────────────────────────────────────────
@@ -207,7 +213,7 @@ def test_minuti_e_spunte_restano_fuori_e_si_contano(db_session, misura, valore):
     sheet, items = _scheda(db_session, user, [(challenge, misura, 30)])
     _seduta(db_session, user, sheet, [(items[0], valore)])
 
-    andamento = build_andamento(user.id)
+    andamento = _ultimo_mese(user)
     assert andamento.is_empty, "una durata non è una quota di ciò che era ottenibile"
     assert andamento.senza_scala == 1, "e lo si dice, invece di farla sparire"
 
@@ -217,7 +223,7 @@ def test_una_prova_senza_tetto_dichiarato_resta_fuori(db_session):
     senza = _challenge(db_session, "A oltranza", max_score=None, abilita=[Abilita.TIRO])
     _prova(db_session, user, senza, score=40)
 
-    andamento = build_andamento(user.id)
+    andamento = _ultimo_mese(user)
     assert andamento.is_empty
     assert andamento.senza_scala == 1
 
@@ -230,7 +236,7 @@ def test_riuscita_o_no_vale_tutto_o_niente(db_session):
     _prova(db_session, user, challenge, passed=False)
     _prova(db_session, user, challenge, passed=False)
 
-    (kick,) = build_andamento(user.id, Periodo.MESE, CategoryAxis.GESTO).radar_rows
+    (kick,) = _ultimo_mese(user, CategoryAxis.GESTO).radar_rows
     assert kick.pct == 50, "due su quattro è la percentuale di successo"
 
 
@@ -243,7 +249,7 @@ def test_un_asse_con_poche_prove_sta_sul_radar_ma_non_prende_una_riga(db_session
         _prova(db_session, user, solido, score=8)
     _prova(db_session, user, magro, score=3)
 
-    andamento = build_andamento(user.id)
+    andamento = _ultimo_mese(user)
 
     assert [riga.value for riga in andamento.rows] == [Abilita.TIRO]
     assert Abilita.DIFESA in [riga.value for riga in andamento.radar_rows]
@@ -258,23 +264,67 @@ def test_un_esercizio_con_due_abilita_entra_in_entrambe(db_session):
     )
     _prova(db_session, user, challenge, score=7)
 
-    righe = {r.value: r for r in build_andamento(user.id).radar_rows}
+    righe = {r.value: r for r in _ultimo_mese(user).radar_rows}
     assert righe[Abilita.TIRO].pct == 70
     assert righe[Abilita.POSIZIONE].pct == 70
 
 
-# ── le finestre ─────────────────────────────────────────────────────────────
+# ── il confronto ────────────────────────────────────────────────────────────
 def test_il_confronto_e_con_la_finestra_di_pari_durata_prima(db_session):
     user = _user(db_session)
     challenge = _challenge(db_session, "Serie", max_score=10, abilita=[Abilita.TIRO])
     _prova(db_session, user, challenge, score=8, giorni_fa=3)
     _prova(db_session, user, challenge, score=5, giorni_fa=40)
+    _prova(db_session, user, challenge, score=1, giorni_fa=70)
 
-    andamento = build_andamento(user.id, Periodo.MESE)
+    andamento = _ultimo_mese(user)
     assert andamento.pct == 80
-    assert andamento.pct_before == 50
-    assert andamento.delta == 30
+    assert andamento.confronto.delta == 30
     assert andamento.attempts == 1, "il periodo prima non entra nel conto di adesso"
+
+
+def test_passare_a_un_esercizio_piu_facile_non_e_un_progresso(db_session):
+    """Il caso per cui la regola esiste: prima il difficile, ora anche il facile."""
+    user = _user(db_session)
+    difficile = _challenge(db_session, "D", max_score=10, abilita=[Abilita.TIRO])
+    facile = _challenge(db_session, "F", max_score=10, abilita=[Abilita.TIRO])
+    _prova(db_session, user, difficile, score=4, giorni_fa=40)
+    _prova(db_session, user, difficile, score=4, giorni_fa=3)
+    for _volta in range(6):
+        _prova(db_session, user, facile, score=10, giorni_fa=2)
+
+    andamento = _ultimo_mese(user)
+    (tiro,) = andamento.radar_rows
+    assert andamento.confronto.delta == 0
+    assert tiro.delta == 0
+    assert tiro.pct == 70, "ogni esercizio pesa uno, quante che siano le prove"
+    assert tiro.pct_before == 70, "fra i due contorni c'è solo il progresso"
+
+
+def test_senza_esercizi_in_comune_non_ce_un_confronto(db_session):
+    user = _user(db_session)
+    prima = _challenge(db_session, "P", max_score=10, abilita=[Abilita.TIRO])
+    adesso = _challenge(db_session, "A", max_score=10, abilita=[Abilita.TIRO])
+    _prova(db_session, user, prima, score=4, giorni_fa=40)
+    _prova(db_session, user, adesso, score=9, giorni_fa=3)
+
+    andamento = _ultimo_mese(user)
+    assert andamento.confronto.delta is None
+    assert andamento.radar_rows[0].pct_before is None
+
+
+def test_i_saliti_vanno_dal_progresso_piu_grande(db_session):
+    user = _user(db_session)
+    for titolo, prima, adesso in (("A", 5, 6), ("B", 2, 9), ("C", 7, 3), ("D", 5, 5)):
+        challenge = _challenge(db_session, titolo, max_score=10)
+        _prova(db_session, user, challenge, score=prima, giorni_fa=40)
+        _prova(db_session, user, challenge, score=adesso, giorni_fa=3)
+
+    confronto = _ultimo_mese(user).confronto
+    assert [c.challenge.title for c in confronto.saliti] == ["B", "A"]
+    assert [c.challenge.title for c in confronto.scesi] == ["C"]
+    assert [c.challenge.title for c in confronto.uguali] == ["D"]
+    assert confronto.delta == 10
 
 
 def test_con_sempre_non_ce_un_prima(db_session):
@@ -283,39 +333,11 @@ def test_con_sempre_non_ce_un_prima(db_session):
     _prova(db_session, user, challenge, score=8, giorni_fa=3)
     _prova(db_session, user, challenge, score=5, giorni_fa=400)
 
-    andamento = build_andamento(user.id, Periodo.SEMPRE)
+    andamento = build_andamento(
+        user.id, Finestra(None, utc_now()), CategoryAxis.ABILITA
+    )
     assert andamento.attempts == 2, "«Sempre» guarda tutto"
-    assert andamento.pct_before is None
-    assert andamento.delta is None
-
-
-def test_il_periodo_ignoto_vale_il_mese(db_session):
-    assert Periodo.parse("chissa") is Periodo.MESE
-    assert Periodo.parse(None) is Periodo.MESE
-    assert Periodo.parse("trimestre") is Periodo.TRIMESTRE
-
-
-# ── il disegno ──────────────────────────────────────────────────────────────
-def test_il_poligono_del_prima_non_si_disegna_con_vertici_inventati():
-    """Un asse senza numeri prima non vale zero: vale «non l'avevo allenato»."""
-    completo = build_radar(["a", "b", "c"], [50, 60, 70], [40, 50, 60])
-    assert completo is not None and completo.has_before
-
-    monco = build_radar(["a", "b", "c"], [50, 60, 70], [40, None, 60])
-    assert monco is not None and not monco.has_before
-
-
-def test_sotto_tre_assi_non_ce_un_poligono():
-    assert build_radar(["a", "b"], [50, 60], [None, None]) is None
-
-
-def test_il_primo_vertice_sta_in_cima():
-    radar = build_radar(["a", "b", "c", "d"], [100, 100, 100, 100], [None] * 4)
-    assert radar is not None
-    primo = radar.now.split(" ")[0]
-    x, y = (float(n) for n in primo.split(","))
-    assert x == pytest.approx(radar.center, abs=0.1)
-    assert y < radar.center, "in SVG la y cresce verso il basso"
+    assert andamento.confronto.delta is None
 
 
 def test_il_radar_non_sborda_nemmeno_oltre_il_fondoscala(db_session):
@@ -329,7 +351,7 @@ def test_il_radar_non_sborda_nemmeno_oltre_il_fondoscala(db_session):
     sheet, items = _scheda(db_session, user, [(challenge, SheetMeasure.WINS, 5)])
     _seduta(db_session, user, sheet, [(items[0], 9)])
 
-    (tiro,) = build_andamento(user.id).radar_rows
+    (tiro,) = _ultimo_mese(user).radar_rows
     assert tiro.pct == 100
 
 
@@ -349,5 +371,5 @@ def test_le_tre_bande(db_session, punteggio, banda):
     challenge = _challenge(db_session, "Banda", max_score=10, abilita=[Abilita.TIRO])
     _prova(db_session, user, challenge, score=punteggio)
 
-    (riga,) = build_andamento(user.id).radar_rows
+    (riga,) = _ultimo_mese(user).radar_rows
     assert riga.band == banda
