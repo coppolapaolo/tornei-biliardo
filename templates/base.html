@@ -138,12 +138,6 @@
         });
     </script>
 
-    {# La vista di certificazione scelta da chi guarda (ADR-083): nel head e
-       senza `defer`, così l'attributo su <html> c'è prima del corpo e i
-       numeri della vista ricordata compaiono subito, senza lampeggiare quelli
-       della predefinita. Ha preso il posto di `window.EloToggle`. #}
-    <script src="{{ url_for('static', filename='js/vista_certificazione.js') }}?v={{ config.ASSET_VERSION }}"></script>
-
     {# Google Analytics 4 (no-op se GA_MEASUREMENT_ID non e' configurato) #}
     {% include "components/_analytics.html" %}
 

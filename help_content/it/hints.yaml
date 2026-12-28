@@ -514,35 +514,28 @@ hints:
     section: lista_attesa
 
   # --- Profilo -------------------------------------------------------------
-  - id: profilo.runout
+  - id: statistiche.runout
     label: "Runout"
     short: "Triangoli chiusi in un solo turno. I «break and run» sono quelli in cui avevi anche il tiro di apertura."
-    anchor: profilo-runout
-    screens: [player.profile, player.view_profile]
+    anchor: statistiche-runout
+    screens: [player.statistiche]
     page: profilo_e_statistiche
-    section: cosa_contiene
+    section: runout
 
-  - id: profilo.rating
-    label: "Rating"
+  - id: statistiche.elo
+    label: "Elo"
     short: "Una stima della tua forza calcolata dai risultati: sale vincendo, e di più quando batti qualcuno più forte."
-    anchor: profilo-rating
-    screens: [player.profile, player.view_profile]
+    anchor: statistiche-elo
+    screens: [player.statistiche, player.view_profile]
     page: profilo_e_statistiche
     section: rating
 
-  - id: profilo.vista
-    label: "Tornei · Confermate · Tutte"
-    short: "Sceglie quali partite contano: solo i tornei, anche le sfide firmate da entrambi, o anche quelle in attesa di una firma. Cambia tutti i numeri insieme."
-    anchor: profilo-vista
-    screens: [player.profile, player.view_profile]
-    page: profilo_e_statistiche
-    section: viste
 
   - id: statistiche.filtri
     label: "Periodo e partite che contano"
     short: "Scegli da quando e quali partite: solo tornei, anche le sfide confermate, o anche quelle in attesa di una firma. Cambia tutta la pagina."
     anchor: statistiche-filtri
-    screens: [player.statistiche]
+    screens: [player.statistiche, player.view_profile]
     page: profilo_e_statistiche
     section: le_tue_statistiche
 

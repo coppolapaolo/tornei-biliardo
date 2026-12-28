@@ -4,6 +4,7 @@
    nell'indirizzo, quindi una vista si può salvare e condividere col proprio
    altro telefono. #}
 {% extends "base.html" %}
+{% import "player/statistiche/_carte.html" as carte with context %}
 
 {% macro indirizzo() -%}
 {{ url_for('player.statistiche', sezione=kwargs.get('sezione', sezione),
@@ -29,22 +30,7 @@
       <a class="c7-seg__item{{ ' is-on' if chiave == sezione }}" href="{{ indirizzo(sezione=chiave) }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
-    <div class="c7-chips">
-      {% for periodo in periodi %}
-      <a class="c7-chip{{ ' is-on' if periodo == domanda.periodo }}" href="{{ indirizzo(periodo=periodo) }}"{% if periodo == domanda.periodo %} aria-current="true"{% endif %}>{{ periodo.nome }}</a>
-      {% endfor %}
-      {% block filtro_vista %}
-      {% set nomi_viste = {'tornei': _("Solo tornei"), 'confermate': _("Tornei e sfide confermate"), 'tutte': _("Anche in attesa di conferma")} %}
-      <label class="c7-chip">
-        <select name="vista" onchange="this.form.submit()" aria-label="{{ _('Quali partite contano nei numeri') }}">
-          {% for vista in viste %}
-          <option value="{{ vista.value }}"{{ ' selected' if vista == domanda.vista }}>{{ nomi_viste[vista.value] }}</option>
-          {% endfor %}
-        </select>
-        <i class="fas fa-chevron-down c7-chip__caret" aria-hidden="true"></i>
-      </label>
-      {% endblock %}
-    </div>
+    {{ carte.filtri(domanda, periodi, viste, indirizzo, con_vista=sezione != 'allenamento') }}
   </form>
 
   {% if pagina.vuota %}

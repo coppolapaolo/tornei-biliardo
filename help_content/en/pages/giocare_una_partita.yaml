@@ -179,8 +179,9 @@ blocks:
 
   - type: text
     text: >-
-      Both numbers end up in your [profile](/aiuto/account/profilo_e_statistiche),
-      under **Runout**.
+      Both numbers end up in your
+      [statistics](/aiuto/account/profilo_e_statistiche), under **Matches**, as
+      **Runout**.
 
   - type: heading
     id: acchito

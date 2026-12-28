@@ -176,19 +176,5 @@ class TpaStatsService:
             "matches": per_match,
         }
 
-    @staticmethod
-    def profile_summary(
-        user_id: int, vista: Vista = VISTA_PREDEFINITA
-    ) -> Dict[str, Any]:
-        """Il TPA nel profilo.
-
-        C'e' anche quando i referti non ci sono ancora: e' il modo di dire
-        «c'e', usala» senza inventarsi un numero.
-        """
-        stats = TpaStatsService.career_stats(user_id, vista)
-        if stats is None:
-            return {"tpa": None, "referti": 0, "balls_potted": 0, "errors": 0}
-        return stats
-
 
 __all__ = ["TpaStatsService"]

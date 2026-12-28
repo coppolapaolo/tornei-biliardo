@@ -7,8 +7,6 @@
 
 {% set prima = {'3m': _("Rispetto ai 3 mesi prima"), '12m': _("Rispetto ai 12 mesi prima")} %}
 
-{% block filtro_vista %}<input type="hidden" name="vista" value="{{ domanda.vista.value }}">{% endblock %}
-
 {% block vuota_testo %}
 {% if domanda.dal %}
 {{ _("In questo periodo non ti sei allenato. Prova con un periodo più lungo.") }}
@@ -86,14 +84,7 @@
       {% endfor %}
     </nav>
     {% if s.radar %}
-    <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Quanto prendi, su cento, di quello che si poteva prendere. Tocca una voce per leggerla.") }}</p>
-    {{ g.radar(s.radar, _("Come vai, voce per voce")) }}
-    {% if s.radar.prima %}
-    <div class="c7-legend c7-stat__legenda">
-      <span><i class="c7-radar__chiave"></i>{{ _("Adesso") }}</span>
-      <span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("Prima, sugli stessi esercizi") }}</span>
-    </div>
-    {% endif %}
+    {{ carte.radar(s.radar) }}
     {% elif a.radar_rows %}
     {% for riga in a.radar_rows %}
     <div class="c7-stat__riga">

@@ -1,0 +1,134 @@
+{# templates/player/profile_pubblico.html — 7c. Il profilo di un altro giocatore:
+   le carte di «Le tue statistiche» in forma ridotta. `pagina` è una
+   `PaginaPubblica` (models/statistiche/pubblica.py), che ha già lasciato fuori
+   ciò che la persona non mostra: qui non si decide niente. #}
+{% extends "base.html" %}
+{% from "components/_nome_giocatore.html" import badge_non_registrato, riscatta %}
+{% import "player/statistiche/_carte.html" as carte with context %}
+
+{% macro indirizzo() -%}
+{{ url_for('player.view_profile', user_id=user.id, periodo=kwargs.get('periodo', domanda.periodo).value, vista=domanda.vista.value) }}
+{%- endmacro %}
+
+{% block title %}{{ _("Profilo di") }} {{ user.username }}{% endblock %}
+{% block page_title %}{{ user.username }}{% endblock %}
+{% block page_sub %}{{ _("Profilo pubblico") }}{{ badge_non_registrato(user) }}{% endblock %}
+
+{% block content %}
+{% if user.is_placeholder %}
+{# Un giocatore non ancora registrato (ADR-085): i numeri sono veri, ma
+   nessuno ha ancora l'account per entrare con lui. #}
+<div class="c7-flash c7-flash--info mb-3">
+  <span class="c7-flash__ico"><i class="fas fa-user-clock"></i></span>
+  <div class="c7-flash__body">
+    <div class="c7-flash__title">{{ _("Non ancora registrato") }}</div>
+    <div class="c7-flash__text">{{ _("Questo giocatore l'ha aggiunto un direttore o un istruttore: le sue partite e le sue classifiche contano come quelle di tutti, ma non ha ancora un account.") }} {{ riscatta(user) }}</div>
+  </div>
+</div>
+{% endif %}
+<div class="c7-stack">
+  {% if visibile.qualcosa %}
+  <form method="get" class="c7-stat-barra" data-help="statistiche-filtri">
+    <input type="hidden" name="periodo" value="{{ domanda.periodo.value }}">
+    {{ carte.filtri(domanda, periodi, viste, indirizzo) }}
+  </form>
+
+  {% if pagina.vuota %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-chart-line"></i></div>
+    <h2 class="c7-empty__title">{{ _("Niente da mostrare") }}</h2>
+    <p class="c7-empty__text">{% if domanda.dal %}{{ _("In questo periodo non c'è niente. Prova con un periodo più lungo.") }}{% else %}{{ _("Questo giocatore non ha ancora partite da mostrare.") }}{% endif %}</p>
+  </div>
+  {% else %}
+  <div class="c7-stat">
+    {% if pagina.elo %}{{ carte.elo(pagina.elo, _("Elo"), 'c7-stat--7' if pagina.anno else 'c7-stat--12') }}{% endif %}
+    {% if pagina.anno %}{{ carte.anno(pagina.anno, _("Un anno al tavolo"), 'c7-stat--5' if pagina.elo else 'c7-stat--12', partite=visibile.numeri, allenamento=visibile.allenamento) }}{% endif %}
+
+    {% if pagina.numeri %}
+    {% set e = pagina.numeri.esiti %}
+    <section class="c7-card c7-stat--12">
+      <h2>{{ _("Le partite") }}</h2>
+      <div class="c7-stat__tre">
+        <div data-esiti="{{ e.vinte }} {{ e.perse }} {{ e.pari }}">
+          <span class="c7-num-xl">{{ e.vinte }}–{{ e.perse }}{% if e.pari %}–{{ e.pari }}{% endif %}</span>
+          <span class="c7-stat__nota">{{ _("vinte, perse e pari") if e.pari else _("vinte e perse") }}</span>
+        </div>
+        {% if pagina.numeri.tpa %}
+        <div><span class="c7-num-xl">{{ pagina.numeri.tpa.tpa|tpa_display }}</span><span class="c7-stat__nota">TPA · {{ ngettext("%(n)s referto", "%(n)s referti", pagina.numeri.tpa.referti, n=pagina.numeri.tpa.referti) }}</span></div>
+        {% endif %}
+        {% if pagina.numeri.runout.totale %}
+        <div><span class="c7-num-xl">{{ pagina.numeri.runout.totale }}</span><span class="c7-stat__nota">{{ _("runout") }}{% if pagina.numeri.runout.break_and_run %}, {{ _("di cui %(n)s break and run", n=pagina.numeri.runout.break_and_run) }}{% endif %}</span></div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if pagina.gare %}
+    {{ carte.arrivi(pagina.gare, _("Arriva davanti al %(quota)s%% degli altri", quota=pagina.gare.davanti_a) if pagina.gare.davanti_a is not none else _("I piazzamenti"), 'c7-stat--7') }}
+    {{ carte.podi(pagina.gare, 'c7-stat--5') }}
+    {% endif %}
+
+    {% if pagina.allenamento %}
+    {% set a = pagina.allenamento %}
+    <section class="c7-card c7-stat--12" data-grafico>
+      <h2>{{ _("Allenamento") }}</h2>
+      {% if a.radar %}{{ carte.radar(a.radar) }}{% endif %}
+      <div class="c7-stat__due c7-stat__due--nudo">
+        <div><span class="c7-num-lg">{{ a.giorni }}</span><span class="c7-stat__nota">{{ ngettext("giorno", "giorni", a.giorni) }}</span></div>
+        <div><span class="c7-num-lg">{{ a.prove }}</span><span class="c7-stat__nota">{{ ngettext("prova", "prove", a.prove) }}</span></div>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-user-shield"></i></div>
+    <h2 class="c7-empty__title">{{ _("Profilo privato") }}</h2>
+    <p class="c7-empty__text">{{ _("Questo giocatore ha scelto di tenere riservati i propri dati di gioco.") }}</p>
+  </div>
+  {% endif %}
+
+  <div class="c7-cols">
+    <div class="c7-stack">
+      {% if pagina.partite %}
+      {% with matches = pagina.partite %}{% include "components/_player_recent_matches.html" %}{% endwith %}
+      {% endif %}
+      {% include "components/_esami_certificati.html" %}
+    </div>
+    <div class="c7-stack">
+    <section class="c7-card">
+        <div class="c7-kicker">{{ _("Informazioni") }}</div>
+        <dl style="display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 14px 0 0; font-size: calc(13 * var(--c7-tpx));">
+            <dt class="text-muted" style="font-weight: 700;">{{ _("Nome utente") }}</dt>
+            <dd style="margin: 0; text-align: right;">{{ user.username }}</dd>
+            {% if is_admin or privacy.show_email %}
+            <dt class="text-muted" style="font-weight: 700;">{{ _("Email") }}</dt>
+            <dd style="margin: 0; text-align: right;">{{ user.email }}</dd>
+            {% endif %}
+            {% if is_admin or privacy.show_phone %}
+            <dt class="text-muted" style="font-weight: 700;">{{ _("Telefono") }}</dt>
+            <dd style="margin: 0; text-align: right;">{{ user.phone or _('Non indicato') }}</dd>
+            {% endif %}
+            <dt class="text-muted" style="font-weight: 700;">{{ _("Iscritto dal") }}</dt>
+            <dd class="c7-num" style="margin: 0; text-align: right;">{{ user.created_at|date_local }}</dd>
+            <dt class="text-muted" style="font-weight: 700;">{{ _("Ruolo") }}</dt>
+            <dd style="margin: 0; text-align: right;">
+                {% if user.is_admin %}<span class="c7-state c7-state--accent">{{ _("Amministratore") }}</span>
+                {% elif user.is_director %}<span class="c7-state c7-state--info">{{ _("Direttore di gara") }}</span>
+                {% else %}<span class="c7-state c7-state--muted">{{ _("Giocatore") }}</span>{% endif %}
+            </dd>
+        </dl>
+    </section>
+      {% include "components/_player_organizzatore.html" %}
+      {% include "components/_player_community.html" %}
+    </div>
+  </div>
+</div>
+
+{% with tipo='nome', contenuto_id=user.id, testo=_("Segnala questo nome") %}{% include "components/_segnala.html" %}{% endwith %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endblock %}

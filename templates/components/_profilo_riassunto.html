@@ -1,0 +1,23 @@
+{# templates/components/_profilo_riassunto.html — 7c
+   Gli ultimi dodici mesi in quattro numeri, ognuno porta alla sua sezione.
+   `riassunto` è una `PaginaPanoramica`. #}
+{% macro porta(cifra, nota, sezione) %}
+<a href="{{ url_for('player.statistiche', sezione=sezione) }}"><span class="c7-num-lg">{{ cifra }}</span><span class="c7-stat__nota">{{ nota }}</span></a>
+{% endmacro %}
+<section class="c7-card c7-card--accent">
+  <div class="c7-stat__testa">
+    <div>
+      <p class="c7-stat__nota">{{ _("Elo") if riassunto.elo else _("Ultimi 12 mesi") }}</p>
+      {% if riassunto.elo %}<div class="c7-stat__elo">{{ riassunto.elo.adesso }}</div>{% endif %}
+    </div>
+    {% if riassunto.elo and riassunto.elo.variazione is not none %}
+    <span class="c7-stat__delta">{{ _("%(delta)s in 12 mesi", delta="%+d"|format(riassunto.elo.variazione)) }}</span>
+    {% endif %}
+  </div>
+  <div class="c7-stat__tre c7-stat__porte">
+    {{ porta(riassunto.esiti.vinte ~ "–" ~ riassunto.esiti.perse, _("vinte e perse"), 'partite') }}
+    {{ porta(riassunto.gare, ngettext("gara", "gare", riassunto.gare), 'gare') }}
+    {{ porta(riassunto.giorni_di_allenamento, ngettext("giorno di allenamento", "giorni di allenamento", riassunto.giorni_di_allenamento), 'allenamento') }}
+  </div>
+  <a class="btn btn-secondary btn-sm w-100" style="margin-top:16px" href="{{ url_for('player.statistiche') }}">{{ _("Le tue statistiche") }}</a>
+</section>

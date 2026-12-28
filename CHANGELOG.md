@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Il profilo dice chi sei, le statistiche dicono come giochi.** Il tuo profilo
+  ha gli ultimi dodici mesi in quattro numeri, e ogni numero apre la sua sezione
+  delle statistiche. Il profilo di un altro giocatore mostra le stesse carte, in
+  breve e solo con quello che ha scelto di far vedere: una partita nascosta non
+  entra nemmeno nei conti. I runout sono passati in Partite, i filtri dello
+  storico stanno chiusi finché non servono, e il «punteggio medio» degli
+  esercizi, che mescolava prove con massimi diversi, non c'è più.
 - **Nelle tue statistiche, la sezione Allenamento.** Prende il posto di «Il tuo
   allenamento». Dice di quanti punti sei cambiato **sugli stessi esercizi**, così
   passare a esercizi più facili non sembra più un progresso, e lo stesso vale per

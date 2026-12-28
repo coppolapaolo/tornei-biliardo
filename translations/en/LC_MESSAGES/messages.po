@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:53+0000\n"
+"POT-Creation-Date: 2026-12-28 13:57+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -115,7 +115,7 @@ msgstr "By placements"
 #: templates/components/_match_card.html:28
 #: templates/components/_match_result_row.html:120
 #: templates/components/_match_result_row.html:122
-#: templates/components/_match_scoreboard.html:260
+#: templates/components/_match_scoreboard.html:257
 #: templates/components/_tessera_gara.html:34
 #: templates/direttore/_card_partita.html:218
 msgid "Conclusa"
@@ -134,7 +134,7 @@ msgstr "Winner: %(nome)s"
 #: templates/components/_match_cards_mobile.html:48
 #: templates/components/_match_result_row.html:114
 #: templates/components/_match_result_row.html:116
-#: templates/components/_match_scoreboard.html:264
+#: templates/components/_match_scoreboard.html:261
 #: templates/components/_match_status_labels.html:23
 #: templates/components/_multi_set_score_display.html:90
 #: templates/components/_round_navigation.html:26
@@ -1148,9 +1148,8 @@ msgstr "No criteria left to add."
 #: templates/components/_detailed_classification.html:87
 #: templates/components/_gara_edit_form.html:72
 #: templates/components/_gara_edit_form.html:83
-#: templates/components/_history_filters.html:95
+#: templates/components/_history_filters.html:91
 #: templates/components/_history_matches_tab.html:23
-#: templates/components/_player_statistics.html:61
 #: templates/components/_playoff_config_form.html:71
 #: templates/player/giudizio_gara.html:36
 msgid "Vittorie"
@@ -2570,10 +2569,10 @@ msgstr "#%(pos)s"
 
 #: models/dashboard/activity_feedback.py:148
 #: templates/admin/preset_miei.html:50
-#: templates/components/_history_filters.html:67
+#: templates/components/_history_filters.html:63
 #: templates/components/_history_matches_tab.html:70
 #: templates/components/_match_info.html:16
-#: templates/components/_player_recent_matches.html:40
+#: templates/components/_player_recent_matches.html:14
 #: templates/components/_unified_cards.html:12 templates/match_detail.html:16
 #: templates/public/garas_list.html:9 templates/public/garas_list.html:21
 msgid "Gara"
@@ -2704,7 +2703,9 @@ msgstr "Competition Elo"
 
 #: models/dashboard/activity_feedback.py:1083
 #: models/dashboard/activity_feedback.py:1172
+#: templates/components/_profilo_riassunto.html:10
 #: templates/player/privacy_settings.html:74
+#: templates/player/profile_pubblico.html:44
 msgid "Elo"
 msgstr "Elo"
 
@@ -2761,7 +2762,7 @@ msgstr "%(won)s won"
 
 #: models/dashboard/activity_feedback.py:1173
 #: templates/individual_match/tpa_referto.html:104
-#: templates/player/statistiche/partite.html:99
+#: templates/player/statistiche/partite.html:105
 msgid "TPA"
 msgstr "TPA"
 
@@ -3628,7 +3629,7 @@ msgstr ""
 #: models/individual_match/pending_confirmation.py:425
 #: models/individual_match/revisione.py:210
 #: templates/components/_history_matches_tab.html:104
-#: templates/components/_player_recent_matches.html:78
+#: templates/components/_player_recent_matches.html:52
 #: templates/components/_sfide_in_corso.html:78
 #: templates/individual_match/dashboard.html:247
 msgid "Apri la sfida"
@@ -3662,7 +3663,7 @@ msgstr ""
 #: models/individual_match/scored_match_service.py:265
 #: templates/components/_history_matches_tab.html:109
 #: templates/components/_match_result_row.html:184
-#: templates/components/_player_recent_matches.html:83
+#: templates/components/_player_recent_matches.html:57
 #: templates/individual_match/dashboard.html:205
 #: templates/individual_match/matches.html:209
 #: templates/individual_match/pending_confirmations.html:80
@@ -4164,7 +4165,7 @@ msgid "Il corso non può finire prima di cominciare"
 msgstr "The course cannot end before it starts"
 
 #: models/location/gestione.py:95 models/training_sheet/services.py:318
-#: routes/player/profile.py:279
+#: routes/player/profile.py:104
 msgid "Utente non trovato"
 msgstr "User not found"
 
@@ -5312,7 +5313,7 @@ msgstr "It is in the catalogue: show it to the people you train with."
 
 #: models/percorsi/registro.py:207 templates/challenge/today.html:90
 #: templates/challenge/today.html:141
-#: templates/player/statistiche/allenamento.html:21
+#: templates/player/statistiche/allenamento.html:19
 msgid "Apri il catalogo"
 msgstr "Open the catalogue"
 
@@ -5805,7 +5806,7 @@ msgstr "You can only change the team of your own registration"
 #: templates/challenge/_exercise_bits.html:50
 #: templates/challenge/obiettivo.html:62
 #: templates/player/challenge_detail.html:162
-#: templates/player/statistiche/allenamento.html:100
+#: templates/player/statistiche/allenamento.html:91
 #, python-format
 msgid "%(num)s prova"
 msgid_plural "%(num)s prove"
@@ -5853,7 +5854,7 @@ msgstr "All time"
 
 #: models/statistiche/elo.py:74 templates/admin/_elimina_utente.html:50
 #: templates/player/statistiche/partite.html:19
-#: templates/player/statistiche/partite.html:135
+#: templates/player/statistiche/partite.html:141
 #, python-format
 msgid "%(num)s partita"
 msgid_plural "%(num)s partite"
@@ -5974,7 +5975,7 @@ msgstr "Name"
 #: templates/admin/venue_manager_requests.html:31
 #: templates/components/_gara_edit_form.html:286
 #: templates/components/_gara_info.html:21
-#: templates/components/_history_filters.html:41
+#: templates/components/_history_filters.html:37
 #: templates/components/_match_info.html:31
 #: templates/components/_nearby_gare.html:125
 #: templates/components/_player_dashboard_content.html:41
@@ -6059,9 +6060,10 @@ msgstr "Country"
 #: models/storia/etichette.py:32 templates/admin/venue_form.html:80
 #: templates/components/_player_personal_info.html:21
 #: templates/components/_user_info_card.html:37
-#: templates/player/privacy_settings.html:29 templates/player/profile.html:96
-#: templates/player/profile_edit.html:57 templates/player/venue_detail.html:63
-#: templates/register.html:28
+#: templates/player/privacy_settings.html:29
+#: templates/player/profile_edit.html:57
+#: templates/player/profile_pubblico.html:110
+#: templates/player/venue_detail.html:63 templates/register.html:28
 msgid "Telefono"
 msgstr "Phone"
 
@@ -6070,9 +6072,10 @@ msgstr "Phone"
 #: templates/auth/forgot_password.html:17
 #: templates/components/_player_personal_info.html:18
 #: templates/components/_user_info_card.html:11
-#: templates/player/privacy_settings.html:19 templates/player/profile.html:92
-#: templates/player/profile_edit.html:42 templates/player/venue_detail.html:70
-#: templates/register.html:23
+#: templates/player/privacy_settings.html:19
+#: templates/player/profile_edit.html:42
+#: templates/player/profile_pubblico.html:106
+#: templates/player/venue_detail.html:70 templates/register.html:23
 msgid "Email"
 msgstr "Email"
 
@@ -6152,7 +6155,7 @@ msgstr "Fee list"
 #: templates/admin/gara_create_standalone.html:190
 #: templates/admin/gara_edit_avviata.html:126
 #: templates/components/_gara_edit_form.html:419
-#: templates/components/_history_filters.html:27
+#: templates/components/_history_filters.html:23
 #: templates/components/_match_info.html:24
 #: templates/components/_match_info.html:45
 #: templates/components/_new_gara_modal.html:240
@@ -6545,7 +6548,7 @@ msgstr "Active"
 #: templates/components/_detailed_classification.html:85
 #: templates/components/_user_info_card.html:52
 #: templates/dashboard/base.html:19 templates/direttore/_classifica.html:95
-#: templates/player/profile.html:105
+#: templates/player/profile_pubblico.html:119
 msgid "Giocatore"
 msgstr "Player"
 
@@ -6566,7 +6569,7 @@ msgstr "New invitations"
 #: templates/components/_match_header.html:71
 #: templates/components/_match_info.html:19
 #: templates/components/_match_info.html:41
-#: templates/components/_match_scoreboard.html:240
+#: templates/components/_match_scoreboard.html:237
 #: templates/components/_round_navigation.html:22
 #: templates/components/_round_navigation.html:34
 #: templates/components/_tessera_gara.html:186
@@ -6728,13 +6731,13 @@ msgstr "no limit"
 msgid "%(n)s minuti"
 msgstr "%(n)s minutes"
 
-#: models/storia/etichette.py:354 templates/base.html:546
+#: models/storia/etichette.py:354 templates/base.html:540
 #: templates/player/challenge_detail.html:66
 msgid "sì"
 msgstr "yes"
 
 #: models/storia/etichette.py:354 models/training_sheet/summary_view.py:48
-#: templates/base.html:546 templates/exam/session.html:42
+#: templates/base.html:540 templates/exam/session.html:42
 #: templates/player/challenge_detail.html:66
 msgid "no"
 msgstr "no"
@@ -6908,7 +6911,7 @@ msgid "Apri la scheda"
 msgstr "Open the sheet"
 
 #: models/training_sheet/measure.py:129 routes/feedback.py:145
-#: templates/base.html:414 templates/components/_sequence_editor.html:141
+#: templates/base.html:408 templates/components/_sequence_editor.html:141
 #: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:155
 #: templates/sheet/compose.html:260
 msgid "Fatto"
@@ -7622,7 +7625,7 @@ msgstr "You have been granted the %(role)s role."
 
 #: models/user/roles_view.py:55 routes/help.py:60
 #: templates/admin/_elimina_utente.html:17 templates/dashboard/base.html:17
-#: templates/player/profile.html:103
+#: templates/player/profile_pubblico.html:117
 msgid "Amministratore"
 msgstr "Administrator"
 
@@ -7636,7 +7639,7 @@ msgstr "manages the platform"
 #: templates/admin/users_list.html:233
 #: templates/admin/venue_manager_requests.html:46
 #: templates/components/_user_info_card.html:40
-#: templates/dashboard/base.html:18 templates/player/profile.html:104
+#: templates/dashboard/base.html:18 templates/player/profile_pubblico.html:118
 msgid "Direttore di gara"
 msgstr "Competition Director"
 
@@ -7979,7 +7982,7 @@ msgstr "You are looking for a feature and cannot find it"
 
 #: routes/help.py:50 templates/direttore/_macros.html:88
 #: templates/direttore/_macros.html:98
-#: templates/player/statistiche/_guscio.html:28
+#: templates/player/statistiche/_guscio.html:29
 msgid "Panoramica"
 msgstr "Overview"
 
@@ -8000,10 +8003,10 @@ msgstr "Reference"
 #: templates/challenge/catalog.html:89 templates/challenge/catalog.html:93
 #: templates/challenge/today.html:125
 #: templates/components/_classification_mobile.html:50
-#: templates/components/_history_filters.html:79
-#: templates/components/_history_filters.html:93
-#: templates/components/_history_filters.html:125
-#: templates/components/_history_filters.html:156
+#: templates/components/_history_filters.html:75
+#: templates/components/_history_filters.html:89
+#: templates/components/_history_filters.html:121
+#: templates/components/_history_filters.html:152
 #: templates/exam/catalog.html:64 templates/individual_match/dashboard.html:294
 #: templates/individual_match/matches.html:71
 #: templates/istruttore/allievi.html:101
@@ -8254,7 +8257,8 @@ msgstr "Report this competition"
 msgid "Segnala questo esercizio"
 msgstr "Report this drill"
 
-#: routes/segnala.py:32 templates/player/profile.html:133
+#: routes/segnala.py:32 templates/player/profile.html:36
+#: templates/player/profile_pubblico.html:129
 msgid "Segnala questo nome"
 msgstr "Report this name"
 
@@ -9069,12 +9073,11 @@ msgstr "The match is closed: to change it, reset it from the scoreboard."
 msgid "Turni"
 msgstr "Rounds"
 
-#: routes/admin/competition/preparazione.py:31 templates/base.html:217
-#: templates/base.html:508 templates/challenge/today.html:14
+#: routes/admin/competition/preparazione.py:31 templates/base.html:211
+#: templates/base.html:502 templates/challenge/today.html:14
 #: templates/challenge/today.html:15 templates/components/_gara_info.html:80
 #: templates/components/_history_campionati_tab.html:95
 #: templates/components/_history_campionati_tab.html:96
-#: templates/components/_player_challenge_statistics.html:13
 #: templates/components/_training_rooms.html:27
 #: templates/components/_unified_cards.html:51
 #: templates/player/challenge_detail.html:6 templates/player/history.html:31
@@ -10007,11 +10010,11 @@ msgstr "Championship visible"
 msgid "Campionato non era nascosto"
 msgstr "Championship was not hidden"
 
-#: routes/player/profile.py:317
+#: routes/player/profile.py:142
 msgid "Salvato."
 msgstr "Saved."
 
-#: routes/player/profile.py:489
+#: routes/player/profile.py:262
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
@@ -10019,40 +10022,40 @@ msgstr ""
 "Information updated. A new verification email has been sent to the new "
 "address."
 
-#: routes/player/profile.py:495
+#: routes/player/profile.py:268
 msgid "Informazioni aggiornate correttamente."
 msgstr "Information updated successfully."
 
-#: routes/player/profile.py:500
+#: routes/player/profile.py:273
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr "An error occurred during the update."
 
-#: routes/player/profile.py:525
+#: routes/player/profile.py:298
 msgid "La tua email è già verificata."
 msgstr "Your email is already verified."
 
-#: routes/player/profile.py:534
+#: routes/player/profile.py:307
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr "Verification email sent. Check your inbox."
 
-#: routes/player/profile.py:538
+#: routes/player/profile.py:311
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr "Could not send the email. Please try again later."
 
-#: routes/player/profile.py:540
+#: routes/player/profile.py:313
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr "Error while sending: %(detail)s"
 
-#: routes/player/profile.py:555
+#: routes/player/profile.py:328
 msgid "La nuova password e la conferma non coincidono."
 msgstr "The new password and its confirmation do not match."
 
-#: routes/player/profile.py:568
+#: routes/player/profile.py:341
 msgid "Password aggiornata correttamente."
 msgstr "Password updated successfully."
 
-#: routes/player/profile.py:570
+#: routes/player/profile.py:343
 msgid "Password attuale errata o nuova password non valida."
 msgstr "Current password is wrong, or the new password is not valid."
 
@@ -10104,54 +10107,54 @@ msgstr ""
 "American pool tournaments and championships: registration, brackets, "
 "standings."
 
-#: templates/base.html:184
+#: templates/base.html:178
 msgid "Tornei Biliardo"
 msgstr "Billiard Championships"
 
-#: templates/base.html:190
+#: templates/base.html:184
 msgid "vista pubblica"
 msgstr "public view"
 
-#: templates/base.html:191
+#: templates/base.html:185
 msgid "amministrazione"
 msgstr "administration"
 
-#: templates/base.html:192
+#: templates/base.html:186
 msgid "direzione gara"
 msgstr "tournament direction"
 
-#: templates/base.html:193 templates/base.html:326
+#: templates/base.html:187 templates/base.html:320
 msgid "giocatore"
 msgstr "player"
 
-#: templates/base.html:198 templates/base.html:199
+#: templates/base.html:192 templates/base.html:193
 msgid "Nascondi il menu laterale"
 msgstr "Hide the sidebar"
 
-#: templates/base.html:206
+#: templates/base.html:200
 msgid "Generale"
 msgstr "General"
 
-#: templates/base.html:208 templates/base.html:490
+#: templates/base.html:202 templates/base.html:484
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:212
+#: templates/base.html:206
 msgid "Sale Biliardo"
 msgstr "Billiard Halls"
 
-#: templates/base.html:222 templates/components/_training_rooms.html:28
+#: templates/base.html:216 templates/components/_training_rooms.html:28
 #: templates/sheet/index.html:15
 msgid "Schede"
 msgstr "Sheets"
 
-#: templates/base.html:227 templates/base.html:515
+#: templates/base.html:221 templates/base.html:509
 #: templates/components/_training_rooms.html:29 templates/exam/catalog.html:10
 #: templates/exam/catalog.html:12 templates/player/history.html:34
 msgid "Esami"
 msgstr "Exams"
 
-#: templates/base.html:232 templates/components/_history_filters.html:70
+#: templates/base.html:226 templates/components/_history_filters.html:66
 #: templates/components/_player_dashboard_content.html:21
 #: templates/individual_match/admin_overview.html:4
 #: templates/individual_match/admin_overview.html:10
@@ -10160,105 +10163,105 @@ msgstr "Exams"
 msgid "Sfide individuali"
 msgstr "Individual matches"
 
-#: templates/base.html:237 templates/base.html:457 templates/help/_ui.html:10
+#: templates/base.html:231 templates/base.html:451 templates/help/_ui.html:10
 #: templates/help/index.html:6
 msgid "Guida"
 msgstr "Guide"
 
-#: templates/base.html:242 templates/base.html:461
+#: templates/base.html:236 templates/base.html:455
 #: templates/feedback/index.html:4
 msgid "Segnalazioni"
 msgstr "Reports"
 
-#: templates/admin/users_list.html:100 templates/base.html:251
-#: templates/base.html:294 templates/riscatto/richieste.html:8
+#: templates/admin/users_list.html:100 templates/base.html:245
+#: templates/base.html:288 templates/riscatto/richieste.html:8
 msgid "Riscatti"
 msgstr "Claims"
 
-#: templates/admin/kpi.html:70 templates/base.html:260
+#: templates/admin/kpi.html:70 templates/base.html:254
 msgid "Persone"
 msgstr "People"
 
 #: templates/admin/accessi.html:37 templates/admin/users_list.html:12
-#: templates/base.html:263 templates/base.html:503
+#: templates/base.html:257 templates/base.html:497
 msgid "Utenti"
 msgstr "Users"
 
 #: templates/admin/accessi.html:33 templates/admin/accessi.html:111
-#: templates/admin/users_list.html:105 templates/base.html:268
+#: templates/admin/users_list.html:105 templates/base.html:262
 msgid "Accessi"
 msgstr "Sign-ins"
 
-#: templates/base.html:273
+#: templates/base.html:267
 msgid "Richieste Direttore"
 msgstr "Director requests"
 
-#: templates/admin/venue_manager_requests.html:4 templates/base.html:278
+#: templates/admin/venue_manager_requests.html:4 templates/base.html:272
 msgid "Richieste Gestore Sala"
 msgstr "Venue Manager Requests"
 
-#: templates/base.html:289
+#: templates/base.html:283
 msgid "Richieste Esaminatore"
 msgstr "Examiner requests"
 
-#: templates/base.html:300
+#: templates/base.html:294
 msgid "Community"
 msgstr "Community"
 
-#: templates/admin/kpi.html:223 templates/base.html:305
+#: templates/admin/kpi.html:223 templates/base.html:299
 #: templates/segnala/elenco.html:3 templates/segnala/elenco.html:4
 msgid "Contenuti segnalati"
 msgstr "Reported content"
 
-#: templates/base.html:312
+#: templates/base.html:306
 msgid "Debug"
 msgstr "Debug"
 
-#: templates/base.html:313 templates/base.html:587
+#: templates/base.html:307 templates/base.html:581
 msgid "Reset DB"
 msgstr "Reset DB"
 
-#: templates/base.html:324 templates/components/_storia_modifiche.html:17
+#: templates/base.html:318 templates/components/_storia_modifiche.html:17
 msgid "amministratore"
 msgstr "administrator"
 
-#: templates/base.html:325 templates/components/_storia_modifiche.html:17
+#: templates/base.html:319 templates/components/_storia_modifiche.html:17
 #: templates/direttore/preparazione/_direttori.html:39
 #: templates/direttore/preparazione/_direttori.html:87
 msgid "direttore"
 msgstr "director"
 
-#: templates/base.html:335 templates/base.html:396
+#: templates/base.html:329 templates/base.html:390
 msgid "Login"
 msgstr "Login"
 
-#: templates/base.html:336 templates/login.html:48 templates/register.html:38
+#: templates/base.html:330 templates/login.html:48 templates/register.html:38
 #: templates/vicino_a_te.html:37
 msgid "Registrati"
 msgstr "Register"
 
-#: templates/base.html:345 templates/base.html:346
+#: templates/base.html:339 templates/base.html:340
 msgid "Mostra il menu laterale"
 msgstr "Show the sidebar"
 
-#: templates/base.html:368 templates/components/_gara_header.html:46
+#: templates/base.html:362 templates/components/_gara_header.html:46
 #: templates/help/index.html:11
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:412
+#: templates/base.html:406
 msgid "Non è riuscito"
 msgstr "Did not pass"
 
-#: templates/base.html:416
+#: templates/base.html:410
 msgid "Attenzione"
 msgstr "Warning"
 
-#: templates/base.html:418
+#: templates/base.html:412
 msgid "Informazione"
 msgstr "Information"
 
-#: templates/base.html:428 templates/base.html:705
+#: templates/base.html:422 templates/base.html:699
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
@@ -10277,125 +10280,125 @@ msgstr "Information"
 msgid "Chiudi"
 msgstr "Close"
 
-#: templates/base.html:465 templates/privacy.html:3
+#: templates/base.html:459 templates/privacy.html:3
 msgid "Privacy e Cookie"
 msgstr "Privacy and Cookies"
 
-#: templates/base.html:471
+#: templates/base.html:465
 msgid "Segnala un contenuto"
 msgstr "Report content"
 
-#: templates/admin/venue_detail.html:81 templates/base.html:476
+#: templates/admin/venue_detail.html:81 templates/base.html:470
 msgid "Città:"
 msgstr "City:"
 
 #: templates/admin/kpi.html:31 templates/admin/kpi.html:59
 #: templates/admin/kpi.html:69 templates/admin/venue_manager_requests.html:14
-#: templates/base.html:494 templates/components/_vicino_a_te.html:150
+#: templates/base.html:488 templates/components/_vicino_a_te.html:150
 #: templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr "Venues"
 
-#: templates/base.html:499
+#: templates/base.html:493
 msgid "Sfide"
 msgstr "Matches"
 
-#: templates/base.html:519 templates/components/_user_menu.html:8
+#: templates/base.html:513 templates/components/_user_menu.html:8
 #: templates/player/notifications.html:3 templates/player/notifications.html:8
 msgid "Notifiche"
 msgstr "Notifications"
 
-#: templates/base.html:529
+#: templates/base.html:523
 msgid "DEBUG MODE - Informazioni Sistema"
 msgstr "DEBUG MODE - System Information"
 
-#: templates/base.html:533
+#: templates/base.html:527
 msgid "Utente:"
 msgstr "User:"
 
-#: templates/base.html:540
+#: templates/base.html:534
 msgid "User ID:"
 msgstr "User ID:"
 
-#: templates/base.html:544
+#: templates/base.html:538
 msgid "Esami:"
 msgstr "Exams:"
 
-#: templates/base.html:546 templates/components/_history_exams_tab.html:66
+#: templates/base.html:540 templates/components/_history_exams_tab.html:66
 msgid "esaminatore"
 msgstr "examiner"
 
-#: templates/base.html:554
+#: templates/base.html:548
 msgid "Diventa esaminatore"
 msgstr "Become an examiner"
 
-#: templates/base.html:562
+#: templates/base.html:556
 msgid "Endpoint:"
 msgstr "Endpoint:"
 
-#: templates/base.html:566
+#: templates/base.html:560
 msgid "Method:"
 msgstr "Method:"
 
-#: templates/base.html:572 templates/base.html:586
+#: templates/base.html:566 templates/base.html:580
 msgid "Database:"
 msgstr "Database:"
 
-#: templates/base.html:580
+#: templates/base.html:574
 msgid "Not accessible"
 msgstr "Not accessible"
 
-#: templates/base.html:588
+#: templates/base.html:582
 msgid "Save Reset"
 msgstr "Save Reset"
 
-#: templates/base.html:591
+#: templates/base.html:585
 msgid "Quick Login:"
 msgstr "Quick Login:"
 
-#: templates/base.html:604
+#: templates/base.html:598
 msgid "Test Fixtures:"
 msgstr "Test Fixtures:"
 
-#: templates/base.html:606
+#: templates/base.html:600
 msgid "Player"
 msgstr "Player"
 
-#: templates/base.html:611
+#: templates/base.html:605
 msgid "Fill Gara"
 msgstr "Fill Competition"
 
-#: templates/base.html:615 templates/components/_gara_inscriptions.html:69
+#: templates/base.html:609 templates/components/_gara_inscriptions.html:69
 msgid "Iscrivi"
 msgstr "Enroll"
 
-#: templates/base.html:619
+#: templates/base.html:613
 msgid "Completare le partite in corso del turno attuale con risultati random?"
 msgstr "Complete the current round's in-progress matches with random results?"
 
-#: templates/base.html:620
+#: templates/base.html:614
 msgid "Completa turno"
 msgstr "Complete Round"
 
-#: templates/base.html:624
+#: templates/base.html:618
 msgid "Completa partita"
 msgstr "Complete Match"
 
-#: templates/base.html:628
+#: templates/base.html:622
 msgid "Completare l'intera gara con risultati random fino alla fine?"
 msgstr "Complete the whole competition with random results to the end?"
 
-#: templates/base.html:629
+#: templates/base.html:623
 msgid "Complete Gara"
 msgstr "Complete Competition"
 
-#: templates/base.html:641 templates/base.html:645 templates/base.html:651
+#: templates/base.html:635 templates/base.html:639 templates/base.html:645
 #: templates/challenge/_run_cloth.html:102
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr "Confirm"
 
-#: templates/base.html:646 templates/base.html:724
+#: templates/base.html:640 templates/base.html:718
 msgid "Close"
 msgstr "Close"
 
@@ -10409,8 +10412,8 @@ msgstr "Close"
 #: templates/admin/gara_edit.html:11 templates/admin/gara_edit_avviata.html:19
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
-#: templates/admin/venue_manager_requests.html:143 templates/base.html:650
-#: templates/base.html:737 templates/challenge/_training_board.html:102
+#: templates/admin/venue_manager_requests.html:143 templates/base.html:644
+#: templates/base.html:731 templates/challenge/_training_board.html:102
 #: templates/challenge/builder.html:32 templates/challenge/builder.html:436
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
@@ -10434,72 +10437,72 @@ msgstr "Close"
 msgid "Annulla"
 msgstr "Cancel"
 
-#: templates/base.html:669
+#: templates/base.html:663
 msgid "La sessione è scaduta"
 msgstr "Your session has expired"
 
-#: templates/base.html:670
+#: templates/base.html:664
 msgid ""
 "Gli aggiornamenti in tempo reale si sono fermati: accedi di nuovo per "
 "riprenderli."
 msgstr "Live updates have stopped: sign in again to resume them."
 
-#: templates/base.html:671
+#: templates/base.html:665
 msgid "Accedi di nuovo"
 msgstr "Sign in again"
 
-#: templates/base.html:681 templates/challenge/training.html:63
+#: templates/base.html:675 templates/challenge/training.html:63
 msgid "Non è stato possibile registrare la prova."
 msgstr "The attempt could not be recorded."
 
-#: templates/base.html:703
+#: templates/base.html:697
 msgid "Aiuto"
 msgstr "Help"
 
-#: templates/base.html:704
+#: templates/base.html:698
 msgid "Leggi nella guida"
 msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:706
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:700
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr "Next"
 
-#: templates/base.html:707 templates/components/_page_modal.html:31
+#: templates/base.html:701 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr "Got it"
 
-#: templates/base.html:708
+#: templates/base.html:702
 msgid "Salta"
 msgstr "Skip"
 
-#: templates/base.html:709
+#: templates/base.html:703
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr "{n} of {total}"
 
-#: templates/base.html:710
+#: templates/base.html:704
 msgid "Presentazione"
 msgstr "Introduction"
 
-#: templates/base.html:723
+#: templates/base.html:717
 msgid "Save Reset Snapshot"
 msgstr "Save Reset Snapshot"
 
-#: templates/base.html:728
+#: templates/base.html:722
 msgid "Nome snapshot"
 msgstr "Snapshot name"
 
-#: templates/base.html:732
+#: templates/base.html:726
 msgid "Descrizione (opzionale)"
 msgstr "Description (optional)"
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:738
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:732
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
@@ -10542,8 +10545,8 @@ msgstr "Back to the tournament"
 #: templates/direttore/_fase_conclusa.html:109 templates/gara_bracket.html:21
 #: templates/individual_match/admin_overview.html:20
 #: templates/player/history.html:22
-#: templates/player/statistiche/_guscio.html:28
-#: templates/player/statistiche/panoramica.html:61
+#: templates/player/statistiche/_guscio.html:29
+#: templates/player/statistiche/panoramica.html:33
 msgid "Partite"
 msgstr "Matches"
 
@@ -10688,7 +10691,7 @@ msgstr "Match"
 #: templates/components/_match_header.html:60
 #: templates/components/_match_result_row.html:63
 #: templates/components/_match_result_row.html:144
-#: templates/components/_match_scoreboard.html:158
+#: templates/components/_match_scoreboard.html:155
 #: templates/components/_multi_set_score_display.html:14
 #: templates/components/_unified_match_score.html:23
 #: templates/components/_unified_rack_input.html:27
@@ -11218,7 +11221,7 @@ msgstr "Create your account"
 
 #: templates/auth/attiva_account.html:26
 #: templates/components/_player_personal_info.html:15
-#: templates/player/profile.html:89 templates/register.html:18
+#: templates/player/profile_pubblico.html:103 templates/register.html:18
 msgid "Nome utente"
 msgstr "Username"
 
@@ -11366,7 +11369,7 @@ msgid "Giocatore non registrato"
 msgstr "Unregistered player"
 
 #: templates/admin/_elimina_utente.html:25
-#: templates/player/delete_account.html:9 templates/player/profile.html:125
+#: templates/player/delete_account.html:9 templates/player/profile.html:31
 msgid "Elimina l'account"
 msgstr "Delete the account"
 
@@ -11705,7 +11708,7 @@ msgstr "Search..."
 #: templates/admin/accessi.html:135 templates/admin/users_list.html:159
 #: templates/admin/users_list.html:228
 #: templates/components/_user_info_card.html:38
-#: templates/player/profile.html:101
+#: templates/player/profile_pubblico.html:115
 msgid "Ruolo"
 msgstr "Role"
 
@@ -11719,7 +11722,7 @@ msgid "Solo collegati"
 msgstr "Online only"
 
 #: templates/admin/accessi.html:96
-#: templates/components/_history_filters.html:170
+#: templates/components/_history_filters.html:166
 #: templates/individual_match/discover_players.html:107
 #: templates/public/campionatos_list.html:33
 msgid "Filtra"
@@ -11755,7 +11758,7 @@ msgid "Permanenza"
 msgstr "Time on site"
 
 #: templates/admin/accessi.html:122 templates/admin/accessi.html:147
-#: templates/components/_history_filters.html:139
+#: templates/components/_history_filters.html:135
 msgid "Da"
 msgstr "From"
 
@@ -11912,11 +11915,10 @@ msgstr "Terminate"
 #: templates/components/_campionato_general_classification.html:61
 #: templates/components/_history_gare_tab.html:14
 #: templates/components/_history_gare_tab.html:50
-#: templates/components/_player_statistics.html:57
 #: templates/components/_storico_seg.html:4
 #: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
-#: templates/player/statistiche/_guscio.html:28
-#: templates/player/statistiche/panoramica.html:62
+#: templates/player/statistiche/_guscio.html:29
+#: templates/player/statistiche/panoramica.html:34
 #: templates/public/campionato_detail.html:51
 #: templates/public/campionatos_list.html:67
 #: templates/public/garas_list.html:59
@@ -12064,7 +12066,7 @@ msgstr "the direction"
 #: templates/admin/campionato_detail.html:204
 #: templates/admin/campionato_detail.html:242
 #: templates/admin/campionato_detail.html:243
-#: templates/components/_match_scoreboard.html:362
+#: templates/components/_match_scoreboard.html:359
 #: templates/components/_playoff_invitations.html:48
 #: templates/components/_trio_rack_input.html:209
 #: templates/components/_unified_rack_input.html:268
@@ -12091,7 +12093,7 @@ msgstr ""
 #: templates/admin/venue_manager_requests.html:145
 #: templates/components/_gestione_sala.html:34
 #: templates/components/_gestione_sala.html:37
-#: templates/components/_match_scoreboard.html:365
+#: templates/components/_match_scoreboard.html:362
 #: templates/components/_playoff_invitations.html:53
 #: templates/components/_trio_rack_input.html:217
 #: templates/components/_unified_rack_input.html:269
@@ -13221,7 +13223,6 @@ msgid "Esercizi attivi"
 msgstr "Active drills"
 
 #: templates/admin/gara_challenge_classification.html:101
-#: templates/components/_player_challenge_statistics.html:18
 #: templates/direttore/preparazione/_esercizi.html:91
 msgid "Tentativi"
 msgstr "Attempts"
@@ -13252,7 +13253,6 @@ msgstr "after round %(n)s"
 #: templates/components/_gara_challenges_display.html:26
 #: templates/components/_match_challenge_input.html:97
 #: templates/components/_player_challenges_dashboard.html:30
-#: templates/components/_player_training.html:45
 #: templates/components/_public_challenges.html:21
 #: templates/direttore/_esercizi_turni.html:75
 #: templates/direttore/_esercizi_turni.html:104
@@ -13432,7 +13432,6 @@ msgid "Primo Turno"
 msgstr "First Round"
 
 #: templates/admin/gara_create_standalone.html:372
-#: templates/components/_player_ratings.html:19
 msgid "Rating"
 msgstr "Rating"
 
@@ -13665,7 +13664,7 @@ msgstr "Every change stays in the competition's history."
 #: templates/components/_gara_edit_form.html:31
 #: templates/components/_user_info_card.html:6
 #: templates/individual_match/match_detail.html:266
-#: templates/player/profile.html:87
+#: templates/player/profile_pubblico.html:101
 msgid "Informazioni"
 msgstr "Information"
 
@@ -14294,11 +14293,11 @@ msgstr ""
 "the settings for next time: you will find them here."
 
 #: templates/admin/preset_miei.html:50
-#: templates/components/_history_filters.html:64
-#: templates/components/_history_filters.html:154
+#: templates/components/_history_filters.html:60
+#: templates/components/_history_filters.html:150
 #: templates/components/_history_matches_tab.html:69
 #: templates/components/_match_info.html:12
-#: templates/components/_player_recent_matches.html:39
+#: templates/components/_player_recent_matches.html:13
 #: templates/components/_playoff_invitations.html:20
 #: templates/components/_unified_cards.html:12
 #: templates/public/vetrina_campionato.html:92
@@ -14603,8 +14602,8 @@ msgid "Beta"
 msgstr "Beta"
 
 #: templates/admin/users_list.html:261
-#: templates/player/statistiche/partite.html:38
-#: templates/player/statistiche/partite.html:48
+#: templates/player/statistiche/partite.html:44
+#: templates/player/statistiche/partite.html:54
 msgid "vinte"
 msgstr "won"
 
@@ -14765,10 +14764,9 @@ msgstr "Facilities:"
 #: templates/admin/venue_detail.html:193 templates/challenge/statistics.html:7
 #: templates/challenge/statistics.html:13
 #: templates/components/_campionato_statistics.html:4
-#: templates/components/_player_statistics.html:29
 #: templates/individual_match/dashboard.html:393
 #: templates/player/challenge_detail.html:205
-#: templates/player/privacy_settings.html:42 templates/player/profile.html:17
+#: templates/player/privacy_settings.html:42
 #: templates/player/venue_detail.html:144
 msgid "Statistiche"
 msgstr "Statistics"
@@ -14888,8 +14886,8 @@ msgstr ""
 #: templates/components/_gara_matches.html:68
 #: templates/components/_gara_matches.html:102
 #: templates/components/_guest_info.html:31
-#: templates/components/_history_filters.html:107
-#: templates/components/_history_filters.html:122
+#: templates/components/_history_filters.html:103
+#: templates/components/_history_filters.html:118
 #: templates/components/_multi_set_score_display.html:64
 #: templates/feedback/tutte.html:17 templates/player/my_venue_requests.html:23
 #: templates/public/campionatos_list.html:24
@@ -15396,7 +15394,6 @@ msgstr "How did it go?"
 #: templates/challenge/prove.html:26 templates/challenge/training.html:149
 #: templates/components/_history_drills_tab.html:133
 #: templates/components/_match_challenge_input.html:54
-#: templates/components/_player_challenge_statistics.html:55
 #: templates/components/_player_challenges.html:38
 #: templates/player/challenge_attempt_detail.html:78
 #: templates/player/challenge_attempt_detail.html:139
@@ -15410,7 +15407,6 @@ msgstr "Passed"
 #: templates/challenge/prove.html:26 templates/challenge/training.html:152
 #: templates/components/_history_drills_tab.html:133
 #: templates/components/_match_challenge_input.html:55
-#: templates/components/_player_challenge_statistics.html:55
 #: templates/components/_player_challenges.html:38
 #: templates/player/challenge_attempt_detail.html:88
 #: templates/player/challenge_attempt_detail.html:139
@@ -15476,7 +15472,7 @@ msgstr "Undo the last shot"
 
 #: templates/challenge/_run_shots_dock.html:55
 #: templates/components/_acchito_verticale.html:27
-#: templates/components/_match_scoreboard.html:311
+#: templates/components/_match_scoreboard.html:308
 msgid "Ricomincia"
 msgstr "Start over"
 
@@ -15506,13 +15502,11 @@ msgid "Prove"
 msgstr "Attempts"
 
 #: templates/challenge/_training_board.html:57
-#: templates/components/_player_challenge_statistics.html:30
 msgid "Riuscite"
 msgstr "Passed"
 
 #: templates/challenge/_training_board.html:57
-#: templates/components/_player_training.html:58
-#: templates/player/statistiche/allenamento.html:60
+#: templates/player/statistiche/allenamento.html:58
 msgid "Record"
 msgstr "Best"
 
@@ -16326,10 +16320,9 @@ msgid "Voto"
 msgstr "Rating"
 
 #: templates/challenge/catalog.html:81
-#: templates/components/_history_filters.html:29
-#: templates/components/_history_filters.html:62
-#: templates/components/_history_filters.html:113
-#: templates/components/_vista_certificazione.html:28
+#: templates/components/_history_filters.html:25
+#: templates/components/_history_filters.html:58
+#: templates/components/_history_filters.html:109
 #: templates/public/storico_gare.html:33
 msgid "Tutte"
 msgstr "All"
@@ -16891,7 +16884,6 @@ msgid "Riuscite su cento"
 msgstr "Successes per hundred"
 
 #: templates/challenge/statistics.html:46
-#: templates/components/_player_challenge_statistics.html:26
 msgid "Punteggio medio"
 msgstr "Average score"
 
@@ -16975,7 +16967,7 @@ msgid "Riprendi la seduta"
 msgstr "Pick the session back up"
 
 #: templates/challenge/today.html:53
-#: templates/player/statistiche/allenamento.html:135
+#: templates/player/statistiche/allenamento.html:126
 msgid "I tuoi obiettivi"
 msgstr "Your goals"
 
@@ -17033,10 +17025,10 @@ msgid "La sequenza di esercizi che fai in sala, nell'ordine in cui la fai"
 msgstr "The drills you do at the table, in the order you do them"
 
 #: templates/challenge/training.html:29
-#: templates/components/_player_training.html:26
 #: templates/components/_training_rooms.html:38
-#: templates/player/statistiche/_guscio.html:28
-#: templates/player/statistiche/panoramica.html:63
+#: templates/player/profile_pubblico.html:74
+#: templates/player/statistiche/_guscio.html:29
+#: templates/player/statistiche/panoramica.html:35
 msgid "Allenamento"
 msgstr "Training"
 
@@ -17113,8 +17105,8 @@ msgstr "Undo the last one"
 
 #: templates/components/_acchito_verticale.html:11
 #: templates/components/_acchito_verticale.html:17
-#: templates/components/_match_scoreboard.html:286
-#: templates/components/_match_scoreboard.html:292
+#: templates/components/_match_scoreboard.html:283
+#: templates/components/_match_scoreboard.html:289
 msgid "Chi ha vinto l'acchito?"
 msgstr "Who won the lag?"
 
@@ -17124,8 +17116,8 @@ msgstr "Who breaks?"
 
 #: templates/components/_acchito_verticale.html:13
 #: templates/components/_acchito_verticale.html:18
-#: templates/components/_match_scoreboard.html:288
-#: templates/components/_match_scoreboard.html:305
+#: templates/components/_match_scoreboard.html:285
+#: templates/components/_match_scoreboard.html:302
 msgid "Tocca il nome di chi ha vinto l'acchito."
 msgstr "Tap the name of whoever won the lag."
 
@@ -17135,7 +17127,7 @@ msgid "Lo sceglie %(nome)s, che ha vinto l'acchito."
 msgstr "%(nome)s chooses, having won the lag."
 
 #: templates/components/_acchito_verticale.html:15
-#: templates/components/_match_scoreboard.html:290
+#: templates/components/_match_scoreboard.html:287
 msgid "acchito"
 msgstr "lag"
 
@@ -18471,7 +18463,7 @@ msgstr "Take part"
 
 #: templates/components/_director_dashboard_content.html:53
 #: templates/components/_player_dashboard_content.html:62
-#: templates/player/statistiche/_guscio.html:65
+#: templates/player/statistiche/_guscio.html:51
 msgid "Proponi una sfida"
 msgstr "Propose a match"
 
@@ -18716,6 +18708,26 @@ msgid ""
 msgstr ""
 "You typed this town by hand: pick it from the list to find nearby venues "
 "and competitions."
+
+#: templates/components/_esami_certificati.html:7
+msgid "Esami certificati"
+msgstr "Certified exams"
+
+#: templates/components/_esami_certificati.html:14
+#: templates/exam/session.html:139
+#, python-format
+msgid "certificato da %(who)s"
+msgstr "certified by %(who)s"
+
+#: templates/components/_esami_certificati.html:19
+#: templates/exam/session.html:275 templates/exam/session.html:320
+msgid "Superato"
+msgstr "Passed"
+
+#: templates/components/_esami_certificati.html:19
+#: templates/exam/session.html:272 templates/exam/session.html:323
+msgid "Non superato"
+msgstr "Not passed"
 
 #: templates/components/_gara_challenge_classification_compact.html:11
 msgid "Tutta la classifica"
@@ -19256,7 +19268,7 @@ msgstr "Players"
 
 #: templates/components/_gara_matches.html:67
 #: templates/components/_gara_matches.html:101
-#: templates/components/_history_filters.html:91
+#: templates/components/_history_filters.html:87
 #: templates/player/challenge_attempt_detail.html:136
 msgid "Risultato"
 msgstr "Result"
@@ -19537,7 +19549,8 @@ msgstr[0] "%(num)s day"
 msgstr[1] "%(num)s days"
 
 #: templates/components/_grafici.html:60
-#: templates/player/statistiche/allenamento.html:52
+#: templates/player/profile_pubblico.html:77
+#: templates/player/statistiche/allenamento.html:50
 msgid "giorno"
 msgid_plural "giorni"
 msgstr[0] "day"
@@ -19582,7 +19595,6 @@ msgid "Accedi per iscriverti"
 msgstr "Log in to register"
 
 #: templates/components/_history_campionati_tab.html:12
-#: templates/components/_player_statistics.html:53
 #: templates/components/_separated_dashboard_content.html:144
 #: templates/components/_storico_seg.html:5 templates/player/history.html:28
 #: templates/public/campionatos_list.html:2
@@ -19620,7 +19632,6 @@ msgid "Non hai ancora partecipato a nessun campionato."
 msgstr "You have not participated in any championship yet."
 
 #: templates/components/_history_drills_tab.html:25
-#: templates/components/_player_challenge_statistics.html:22
 msgid "Esercizi diversi"
 msgstr "Different drills"
 
@@ -19670,7 +19681,7 @@ msgid "Punteggio %(score)s"
 msgstr "Score %(score)s"
 
 #: templates/components/_history_drills_tab.html:138
-#: templates/player/statistiche/gare.html:77
+#: templates/player/statistiche/gare.html:50
 msgid "in gara"
 msgstr "in a competition"
 
@@ -19706,7 +19717,7 @@ msgid "Vai agli esercizi"
 msgstr "Go to the drills"
 
 #: templates/components/_history_exams_tab.html:21
-#: templates/components/_player_training.html:114 templates/exam/manage.html:15
+#: templates/exam/manage.html:15
 msgid "Esami sostenuti"
 msgstr "Exams taken"
 
@@ -19737,7 +19748,6 @@ msgid "Certificato"
 msgstr "Certified"
 
 #: templates/components/_history_exams_tab.html:64
-#: templates/components/_player_training.html:134
 msgid "In autonomia"
 msgstr "On your own"
 
@@ -19758,19 +19768,19 @@ msgstr "No exam completed in the chosen period."
 msgid "Vai agli esami"
 msgstr "Go to the exams"
 
-#: templates/components/_history_filters.html:9
+#: templates/components/_history_filters.html:8
 msgid "Filtri"
 msgstr "Filters"
 
-#: templates/components/_history_filters.html:44
+#: templates/components/_history_filters.html:40
 msgid "Cerca sala..."
 msgstr "Search venue..."
 
-#: templates/components/_history_filters.html:60
+#: templates/components/_history_filters.html:56
 msgid "Provenienza"
 msgstr "Where from"
 
-#: templates/components/_history_filters.html:77
+#: templates/components/_history_filters.html:73
 #: templates/individual_match/dashboard.html:39
 #: templates/individual_match/dashboard.html:303
 #: templates/individual_match/match_detail.html:153
@@ -19782,29 +19792,28 @@ msgstr "Where from"
 msgid "Avversario"
 msgstr "Opponent"
 
-#: templates/components/_history_filters.html:98
+#: templates/components/_history_filters.html:94
 #: templates/components/_history_matches_tab.html:27
-#: templates/components/_player_statistics.html:76
 msgid "Sconfitte"
 msgstr "Losses"
 
-#: templates/components/_history_filters.html:110
+#: templates/components/_history_filters.html:106
 msgid "Solo completate"
 msgstr "Completed only"
 
-#: templates/components/_history_filters.html:128
+#: templates/components/_history_filters.html:124
 msgid "Attivi"
 msgstr "Active"
 
-#: templates/components/_history_filters.html:131
+#: templates/components/_history_filters.html:127
 msgid "Conclusi"
 msgstr "Concluded"
 
-#: templates/components/_history_filters.html:146
+#: templates/components/_history_filters.html:142
 msgid "A"
 msgstr "To"
 
-#: templates/components/_history_filters.html:173
+#: templates/components/_history_filters.html:169
 msgid "Reset"
 msgstr "Reset"
 
@@ -19813,7 +19822,7 @@ msgid "Primi Posti"
 msgstr "First Places"
 
 #: templates/components/_history_gare_tab.html:30
-#: templates/player/statistiche/gare.html:45
+#: templates/player/statistiche/_carte.html:81
 msgid "Podi"
 msgstr "Podiums"
 
@@ -19860,22 +19869,21 @@ msgid "Esporta CSV"
 msgstr "Export CSV"
 
 #: templates/components/_history_matches_tab.html:71
-#: templates/components/_player_recent_matches.html:41
+#: templates/components/_player_recent_matches.html:15
 msgid "Individuale"
 msgstr "Individual"
 
 #: templates/components/_history_matches_tab.html:84
-#: templates/components/_player_recent_matches.html:54
+#: templates/components/_player_recent_matches.html:28
 msgid "Avversario non registrato"
 msgstr "Opponent not recorded"
 
 #: templates/components/_history_matches_tab.html:98
-#: templates/components/_player_recent_matches.html:72
+#: templates/components/_player_recent_matches.html:46
 msgid "partita a tre"
 msgstr "three-player match"
 
 #: templates/components/_history_matches_tab.html:122
-#: templates/components/_player_recent_matches.html:100
 msgid "Nessuna partita"
 msgstr "No matches"
 
@@ -20053,7 +20061,7 @@ msgstr "Match Timing"
 
 #: templates/components/_match_admin_controls.html:243
 #: templates/components/_match_info.html:58
-#: templates/components/_match_scoreboard.html:249
+#: templates/components/_match_scoreboard.html:246
 #: templates/direttore/_modali_gioco.html:104
 #: templates/individual_match/match_detail.html:399
 #: templates/individual_match/match_detail.html:416
@@ -20276,7 +20284,7 @@ msgstr "Back to History"
 
 #: templates/components/_match_header.html:74
 #: templates/components/_match_info.html:38
-#: templates/components/_match_scoreboard.html:241
+#: templates/components/_match_scoreboard.html:238
 msgid "Sfida individuale"
 msgstr "Individual match"
 
@@ -20325,7 +20333,7 @@ msgstr "Assign"
 
 #: templates/components/_match_result_row.html:162
 #: templates/components/_multi_set_score_display.html:94
-#: templates/components/_player_recent_matches.html:66
+#: templates/components/_player_recent_matches.html:40
 #: templates/components/_playoff_invitations.html:23
 #: templates/components/_proposal_labels.html:18
 #: templates/individual_match/admin_overview.html:37
@@ -20366,76 +20374,76 @@ msgstr "Closed in one visit"
 msgid "tu"
 msgstr "you"
 
-#: templates/components/_match_scoreboard.html:145
+#: templates/components/_match_scoreboard.html:142
 #, python-format
 msgid "Un triangolo a %(name)s"
 msgstr "A rack to %(name)s"
 
-#: templates/components/_match_scoreboard.html:219
+#: templates/components/_match_scoreboard.html:216
 msgid "Tabellone della partita"
 msgstr "Match scoreboard"
 
-#: templates/components/_match_scoreboard.html:221
+#: templates/components/_match_scoreboard.html:218
 msgid "Chiudi il tabellone"
 msgstr "Close the scoreboard"
 
-#: templates/components/_match_scoreboard.html:262
+#: templates/components/_match_scoreboard.html:259
 #: templates/individual_match/_partita_di_altri_due.html:113
 #: templates/individual_match/matches.html:74
 msgid "Da confermare"
 msgstr "To confirm"
 
-#: templates/components/_match_scoreboard.html:287
+#: templates/components/_match_scoreboard.html:284
 msgid "Chi esegue il tiro di apertura?"
 msgstr "Who takes the break shot?"
 
-#: templates/components/_match_scoreboard.html:289
+#: templates/components/_match_scoreboard.html:286
 msgid "Lo sceglie chi ha vinto, e non deve essere lui: tocca chi apre."
 msgstr "The lag winner chooses, and it need not be them: tap who breaks."
 
-#: templates/components/_match_scoreboard.html:290
+#: templates/components/_match_scoreboard.html:287
 msgid "apre"
 msgstr "breaks"
 
-#: templates/components/_match_scoreboard.html:291
+#: templates/components/_match_scoreboard.html:288
 msgid "acchito · apre"
 msgstr "lag · breaks"
 
-#: templates/components/_match_scoreboard.html:334
+#: templates/components/_match_scoreboard.html:331
 #: templates/components/_unified_rack_input.html:199
 msgid "vince"
 msgstr "wins"
 
-#: templates/components/_match_scoreboard.html:374
+#: templates/components/_match_scoreboard.html:371
 msgid "Registrata da un solo giocatore: l'avversario non è registrato."
 msgstr "Recorded by one player only: the opponent is not registered."
 
-#: templates/components/_match_scoreboard.html:376
+#: templates/components/_match_scoreboard.html:373
 #: templates/components/_unified_rack_input.html:207
 msgid "Hai confermato. Manca la conferma dell'avversario."
 msgstr "You confirmed. Your opponent still has to."
 
-#: templates/components/_match_scoreboard.html:378
+#: templates/components/_match_scoreboard.html:375
 msgid "Risultato confermato da entrambi."
 msgstr "Both players confirmed the result."
 
-#: templates/components/_match_scoreboard.html:380
+#: templates/components/_match_scoreboard.html:377
 msgid "Risultato registrato."
 msgstr "Result recorded."
 
-#: templates/components/_match_scoreboard.html:386
+#: templates/components/_match_scoreboard.html:383
 #: templates/components/_trio_rack_input.html:404
 #: templates/components/_unified_rack_input.html:308
 msgid "Annulla ultimo triangolo"
 msgstr "Undo last rack"
 
-#: templates/components/_match_scoreboard.html:400
+#: templates/components/_match_scoreboard.html:397
 #: templates/components/_unified_rack_input.html:215
 #: templates/components/_unified_rack_input.html:315
 msgid "Serve un tavolo assegnato prima di iniziare."
 msgstr "A table must be assigned before starting."
 
-#: templates/components/_match_scoreboard.html:409
+#: templates/components/_match_scoreboard.html:406
 msgid "Annulla il triangolo"
 msgstr "Undo the rack"
 
@@ -20450,7 +20458,7 @@ msgid "Annullato"
 msgstr "Cancelled"
 
 #: templates/components/_match_status_labels.html:48
-#: templates/components/_player_recent_matches.html:66
+#: templates/components/_player_recent_matches.html:40
 #: templates/individual_match/match_detail.html:82
 #: templates/individual_match/matches.html:161 utils/status_ui.py:175
 msgid "Contestata"
@@ -20855,29 +20863,6 @@ msgstr ""
 " first one is played with at least %(min)s players, and until you "
 "complete it you can have one open at a time."
 
-#: templates/components/_player_campionato_classifications.html:6
-msgid "Le mie Classifiche"
-msgstr "My Leaderboards"
-
-#: templates/components/_player_campionato_classifications.html:6
-#: templates/player/privacy_settings.html:62
-msgid "Classifiche"
-msgstr "Leaderboards"
-
-#: templates/components/_player_campionato_classifications.html:13
-#: templates/components/_user_campionato_classifications_table.html:13
-msgid "Vedi classifica completa"
-msgstr "View full standings"
-
-#: templates/components/_player_challenge_statistics.html:36
-msgid "Ultimi tentativi"
-msgstr "Latest attempts"
-
-#: templates/components/_player_challenge_statistics.html:38
-#, python-format
-msgid "i più recenti 10 su %(n)s"
-msgstr "the 10 most recent out of %(n)s"
-
 #: templates/components/_player_challenges.html:24
 #: templates/components/_player_challenges_dashboard.html:28
 #, python-format
@@ -20980,17 +20965,17 @@ msgstr ""
 "You are viewing this tournament as a guest: you see results and "
 "standings, but you do not take part."
 
-#: templates/components/_player_inscriptions.html:13
+#: templates/components/_player_inscriptions.html:6
 msgid "Le mie iscrizioni"
 msgstr "My entries"
 
-#: templates/components/_player_inscriptions.html:71
-msgid "Gare singole"
-msgstr "Standalone competitions"
+#: templates/components/_player_inscriptions.html:7
+msgid "Gare concluse"
+msgstr "Finished competitions"
 
-#: templates/components/_player_inscriptions.html:79
-msgid "Non sei ancora iscritto a nessuna gara."
-msgstr "You have not entered any competition yet."
+#: templates/components/_player_inscriptions.html:16
+msgid "Nessuna gara in programma."
+msgstr "No upcoming competitions."
 
 #: templates/components/_player_organizzatore.html:20
 msgid "Gara diretta"
@@ -21023,7 +21008,7 @@ msgid "Informazioni personali"
 msgstr "Personal information"
 
 #: templates/components/_player_personal_info.html:22
-#: templates/player/profile.html:97
+#: templates/player/profile_pubblico.html:111
 msgid "Non indicato"
 msgstr "Not given"
 
@@ -21034,7 +21019,7 @@ msgid "Squadra"
 msgstr "Team"
 
 #: templates/components/_player_personal_info.html:30
-#: templates/player/profile.html:99
+#: templates/player/profile_pubblico.html:113
 msgid "Iscritto dal"
 msgstr "Registered since"
 
@@ -21070,179 +21055,18 @@ msgstr "Change password"
 msgid "Richiedi il ruolo di direttore di gara"
 msgstr "Apply to become a tournament director"
 
-#: templates/components/_player_ratings.html:45
-#, python-format
-msgid "%(n)s referto"
-msgid_plural "%(n)s referti"
-msgstr[0] "%(n)s scoresheet"
-msgstr[1] "%(n)s scoresheets"
-
-#: templates/components/_player_ratings.html:55
-msgid ""
-"L'Elo competitivo: si muove solo con le partite di torneo, e decide "
-"categoria e handicap."
-msgstr ""
-"The competitive Elo: it only moves with competition matches, and it "
-"decides category and handicap."
-
-#: templates/components/_player_ratings.html:57
-msgid "L'Elo di tornei e sfide firmate da entrambi i giocatori."
-msgstr "The Elo of competitions and individual matches signed by both players."
-
-#: templates/components/_player_ratings.html:59
-msgid "L'Elo che conta anche le sfide in attesa non è ancora stato calcolato."
-msgstr ""
-"The Elo that also counts pending individual matches has not been "
-"calculated yet."
-
-#: templates/components/_player_ratings.html:61
-msgid "L'Elo che conta anche le sfide firmate da uno solo, in attesa dell'altro."
-msgstr ""
-"The Elo that also counts individual matches signed by only one player, "
-"waiting for the other."
-
-#: templates/components/_player_ratings.html:66
-msgid ""
-"Il TPA esiste solo nelle sfide: il referto si compila durante una sfida, "
-"non in una partita di torneo."
-msgstr ""
-"TPA only exists in individual matches: the scoresheet is kept during an "
-"individual match, not in a competition match."
-
-#: templates/components/_player_ratings.html:68
-#, python-format
-msgid ""
-"Il TPA è la percentuale di azioni riuscite al tavolo: %(balls)s bilie "
-"imbucate contro %(errors)s errori."
-msgstr ""
-"The TPA is the share of successful actions at the table: %(balls)s balls "
-"pocketed against %(errors)s errors."
-
-#: templates/components/_player_ratings.html:71
-msgid "Il TPA compare dopo il primo referto compilato durante una partita."
-msgstr "The TPA appears after the first scoresheet is filled in during a match."
-
-#: templates/components/_player_recent_matches.html:25
-msgid "Storico Partite Recenti"
-msgstr "Recent Match History"
-
-#: templates/components/_player_recent_matches.html:25
+#: templates/components/_player_recent_matches.html:9
 msgid "Partite Recenti"
 msgstr "Recent Matches"
 
-#: templates/components/_player_recent_matches.html:29
-#: templates/components/_separated_dashboard_content.html:126
-#: templates/components/_separated_dashboard_content.html:162
-#: templates/components/_storico_seg.html:3 templates/player/history.html:4
-#: templates/player/history.html:9 templates/player/profile.html:19
-#: templates/player/statistiche/_guscio.html:19
-#: templates/public/storico_gare.html:2 templates/public/storico_gare.html:13
-msgid "Storico"
-msgstr "History"
-
-#: templates/components/_player_recent_matches.html:66
+#: templates/components/_player_recent_matches.html:40
 msgid "Registrata da uno"
 msgstr "Recorded by one"
 
-#: templates/components/_player_recent_matches.html:91
-msgid "Nessuna partita di torneo."
-msgstr "No competition matches."
-
-#: templates/components/_player_recent_matches.html:93
-msgid "Nessuna partita confermata: le sfide in attesa sono nella vista Tutte."
-msgstr "No confirmed matches: pending individual matches are in the All view."
-
-#: templates/components/_player_recent_matches.html:103
-msgid ""
-"Non hai ancora giocato partite. Iscriviti a una gara, o apri una sfida "
-"con un altro giocatore."
-msgstr ""
-"You have not played any matches yet. Register for a competition, or start"
-" a match with another player."
-
-#: templates/components/_player_recent_matches.html:105
+#: templates/components/_player_recent_matches.html:65
+#: templates/player/profile_pubblico.html:40
 msgid "Questo giocatore non ha ancora partite da mostrare."
 msgstr "This player has no matches to show yet."
-
-#: templates/components/_player_statistics.html:29
-msgid "Le mie Statistiche"
-msgstr "My Statistics"
-
-#: templates/components/_player_statistics.html:39
-msgid "Nessuna partita di torneo"
-msgstr "No competition matches"
-
-#: templates/components/_player_statistics.html:40
-msgid "Finora solo sfide: le trovi nelle viste Confermate e Tutte."
-msgstr ""
-"Only individual matches so far: you will find them in the Confirmed and "
-"All views."
-
-#: templates/components/_player_statistics.html:42
-msgid "Nessuna partita confermata"
-msgstr "No confirmed matches"
-
-#: templates/components/_player_statistics.html:43
-msgid "Le sfide che aspettano la seconda firma sono nella vista Tutte."
-msgstr "Individual matches waiting for the second signature are in the All view."
-
-#: templates/components/_player_statistics.html:65
-msgid "Win Rate"
-msgstr "Win Rate"
-
-#: templates/components/_player_statistics.html:72
-msgid "Totali"
-msgstr "Total"
-
-#: templates/components/_player_statistics.html:82
-msgid "Pareggi"
-msgstr "Draws"
-
-#: templates/components/_player_statistics.html:101
-msgid "Runout"
-msgstr "Runout"
-
-#: templates/components/_player_statistics.html:103
-#, python-format
-msgid "di cui %(n)s break and run"
-msgstr "of which %(n)s break and run"
-
-#: templates/components/_player_training.html:31
-msgid "Esercizi sostenuti"
-msgstr "Drills taken"
-
-#: templates/components/_player_training.html:54
-#: templates/components/_player_training.html:98
-#: templates/components/_player_training.html:144
-#: templates/exam/session.html:275 templates/exam/session.html:320
-msgid "Superato"
-msgstr "Passed"
-
-#: templates/components/_player_training.html:54
-msgid "Mai superato"
-msgstr "Never passed"
-
-#: templates/components/_player_training.html:68
-#: templates/components/_training_rooms.html:30
-msgid "Andamento"
-msgstr "Trends"
-
-#: templates/components/_player_training.html:86
-#: templates/player/gara_challenge_detail.html:124
-msgid "I tuoi tentativi"
-msgstr "Your attempts"
-
-#: templates/components/_player_training.html:98
-#: templates/components/_player_training.html:144
-#: templates/exam/session.html:272 templates/exam/session.html:323
-msgid "Non superato"
-msgstr "Not passed"
-
-#: templates/components/_player_training.html:128
-#: templates/exam/session.html:139
-#, python-format
-msgid "certificato da %(who)s"
-msgstr "certified by %(who)s"
 
 #: templates/components/_playoff_config_form.html:15
 #: templates/components/_playoff_configurazioni.html:54
@@ -21540,6 +21364,42 @@ msgstr "With %(min)s players the competition is on"
 msgid "Ci sono i %(min)s iscritti: la gara si gioca"
 msgstr "The %(min)s players are in: the competition is on"
 
+#: templates/components/_profilo_riassunto.html:10
+msgid "Ultimi 12 mesi"
+msgstr "Last 12 months"
+
+#: templates/components/_profilo_riassunto.html:14
+#, python-format
+msgid "%(delta)s in 12 mesi"
+msgstr "%(delta)s in 12 months"
+
+#: templates/components/_profilo_riassunto.html:18
+#: templates/player/profile_pubblico.html:54
+#: templates/player/statistiche/panoramica.html:33
+msgid "vinte e perse"
+msgstr "won and lost"
+
+#: templates/components/_profilo_riassunto.html:19
+msgid "gara"
+msgid_plural "gare"
+msgstr[0] "competition"
+msgstr[1] "competitions"
+
+#: templates/components/_profilo_riassunto.html:20
+#: templates/player/statistiche/panoramica.html:35
+msgid "giorno di allenamento"
+msgid_plural "giorni di allenamento"
+msgstr[0] "day of training"
+msgstr[1] "days of training"
+
+#: templates/components/_profilo_riassunto.html:22
+#: templates/components/_user_menu.html:21
+#: templates/individual_match/dashboard.html:339
+#: templates/player/statistiche/_guscio.html:14
+#: templates/player/statistiche/_guscio.html:18
+msgid "Le tue statistiche"
+msgstr "Your statistics"
+
 #: templates/components/_proposal_labels.html:19
 #: templates/individual_match/proposals.html:169
 msgid "Accettata"
@@ -21716,6 +21576,15 @@ msgstr "See all competitions"
 #: templates/components/_separated_dashboard_content.html:126
 msgid "Concluse"
 msgstr "Finished"
+
+#: templates/components/_separated_dashboard_content.html:126
+#: templates/components/_separated_dashboard_content.html:162
+#: templates/components/_storico_seg.html:3 templates/player/history.html:4
+#: templates/player/history.html:9 templates/player/profile.html:10
+#: templates/player/statistiche/_guscio.html:20
+#: templates/public/storico_gare.html:2 templates/public/storico_gare.html:13
+msgid "Storico"
+msgstr "History"
 
 #: templates/components/_separated_dashboard_content.html:133
 #, python-format
@@ -22741,6 +22610,10 @@ msgstr "You are not among the players this playoff can call up."
 msgid "azzerata"
 msgstr "reset"
 
+#: templates/components/_training_rooms.html:30
+msgid "Andamento"
+msgstr "Trends"
+
 #: templates/components/_trio_rack_input.html:23
 #, python-format
 msgid "%(primo)s e %(secondo)s"
@@ -22974,6 +22847,7 @@ msgid "break and run"
 msgstr "break and run"
 
 #: templates/components/_unified_rack_history.html:51
+#: templates/player/profile_pubblico.html:60
 msgid "runout"
 msgstr "runout"
 
@@ -23072,6 +22946,10 @@ msgstr ""
 #: templates/components/_user_campionato_classifications_table.html:6
 msgid "Classifiche per Campionato"
 msgstr "Standings by Championship"
+
+#: templates/components/_user_campionato_classifications_table.html:13
+msgid "Vedi classifica completa"
+msgstr "View full standings"
 
 #: templates/components/_user_general_stats.html:5
 msgid "Statistiche Generali"
@@ -23194,13 +23072,6 @@ msgstr "No registrations"
 msgid "Il mio Profilo"
 msgstr "My Profile"
 
-#: templates/components/_user_menu.html:21
-#: templates/individual_match/dashboard.html:339
-#: templates/player/statistiche/_guscio.html:13
-#: templates/player/statistiche/_guscio.html:17
-msgid "Le tue statistiche"
-msgstr "Your statistics"
-
 #: templates/components/_user_menu.html:38
 msgid "Le mie Richieste Gestore"
 msgstr "My Venue Manager Requests"
@@ -23265,37 +23136,6 @@ msgstr "Watch the tournament"
 #, python-format
 msgid "Mappa di %(citta)s: %(n)s sale entro %(km)s km"
 msgstr "Map of %(citta)s: %(n)s halls within %(km)s km"
-
-#: templates/components/_vista_certificazione.html:24
-#: templates/player/statistiche/_guscio.html:39
-msgid "Quali partite contano nei numeri"
-msgstr "Which matches count in the numbers"
-
-#: templates/components/_vista_certificazione.html:25
-msgid "Quanto sono certificati i numeri"
-msgstr "How certified the numbers are"
-
-#: templates/components/_vista_certificazione.html:26
-msgid "Tornei"
-msgstr "Competitions"
-
-#: templates/components/_vista_certificazione.html:27
-msgid "Confermate"
-msgstr "Confirmed"
-
-#: templates/components/_vista_certificazione.html:30
-msgid "Solo le partite di torneo, garantite da un direttore di gara."
-msgstr "Competition matches only, vouched for by a competition director."
-
-#: templates/components/_vista_certificazione.html:31
-msgid "Tornei e sfide firmate da entrambi i giocatori."
-msgstr "Competitions and individual matches signed by both players."
-
-#: templates/components/_vista_certificazione.html:32
-msgid "Anche le sfide firmate da uno solo, in attesa dell'altro."
-msgstr ""
-"Individual matches signed by only one player as well, waiting for the "
-"other."
 
 #: templates/dashboard/admin.html:12
 msgid "Sei sicuro di voler cambiare lo stato del campionato?"
@@ -26899,7 +26739,7 @@ msgid "adesso"
 msgstr "just now"
 
 #: templates/exam/session.html:125
-#: templates/player/statistiche/partite.html:108
+#: templates/player/statistiche/partite.html:114
 msgid "la migliore"
 msgstr "the best"
 
@@ -28064,7 +27904,7 @@ msgstr "It applies to this match only: the next ones start from here."
 #: templates/individual_match/match_detail.html:18
 #: templates/individual_match/tpa_referto.html:5
 #: templates/individual_match/tpa_referto.html:14
-#: templates/player/statistiche/partite.html:114
+#: templates/player/statistiche/partite.html:120
 msgid "avversario"
 msgstr "opponent"
 
@@ -29014,7 +28854,7 @@ msgid "errore"
 msgstr "error"
 
 #: templates/individual_match/tpa_referto.html:108
-#: templates/player/statistiche/partite.html:110
+#: templates/player/statistiche/partite.html:116
 msgid "errori"
 msgstr "errors"
 
@@ -30058,6 +29898,10 @@ msgstr "How it went…"
 msgid "Hai usato tutti i tentativi previsti per questo esercizio."
 msgstr "You have used every attempt allowed for this drill."
 
+#: templates/player/gara_challenge_detail.html:124
+msgid "I tuoi tentativi"
+msgstr "Your attempts"
+
 #: templates/player/gara_challenge_detail.html:201
 #: templates/player/notifications.html:116
 msgid "Salvataggio…"
@@ -30267,7 +30111,7 @@ msgid "Che cosa hai provato, e che cosa resta"
 msgstr "What you have tried, and what is left"
 
 #: templates/player/percorsi.html:12 templates/player/privacy_settings.html:5
-#: templates/player/roles.html:18 templates/player/statistiche/_guscio.html:15
+#: templates/player/roles.html:18 templates/player/statistiche/_guscio.html:16
 msgid "Torna al profilo"
 msgstr "Back to the profile"
 
@@ -30357,16 +30201,20 @@ msgid "Dati di gioco"
 msgstr "Playing data"
 
 #: templates/player/privacy_settings.html:43
-msgid "Partite giocate, vittorie, percentuale."
-msgstr "Matches played, wins, percentage."
+msgid "Partite vinte e perse, TPA, runout, giorni al tavolo."
+msgstr "Matches won and lost, TPA, runouts, days at the table."
 
 #: templates/player/privacy_settings.html:53
 msgid "Le ultime partite con il risultato."
 msgstr "The latest matches with their results."
 
+#: templates/player/privacy_settings.html:62
+msgid "Classifiche"
+msgstr "Leaderboards"
+
 #: templates/player/privacy_settings.html:63
-msgid "Le tue posizioni nei campionati."
-msgstr "Your places in the championships."
+msgid "I tuoi piazzamenti nelle gare."
+msgstr "Your final positions in competitions."
 
 #: templates/player/privacy_settings.html:75
 msgid "Il tuo punteggio, anche sul tabellone delle partite che giochi."
@@ -30377,8 +30225,8 @@ msgid "Statistiche esercizi"
 msgstr "Drill statistics"
 
 #: templates/player/privacy_settings.html:85
-msgid "Tentativi e punteggi negli esercizi di abilità."
-msgstr "Attempts and scores in the skill drills."
+msgid "Il radar, le prove e i giorni di allenamento."
+msgstr "The radar, the attempts and the training days."
 
 #: templates/player/privacy_settings.html:95
 msgid ""
@@ -30416,44 +30264,15 @@ msgstr ""
 msgid "Richiedi l'archivio"
 msgstr "Request the archive"
 
-#: templates/player/profile.html:6 templates/player/profile.html:13
+#: templates/player/profile.html:6 templates/player/profile.html:8
 msgid "Il mio profilo"
 msgstr "My profile"
 
-#: templates/player/profile.html:6
-msgid "Profilo di"
-msgstr "Profile of"
-
-#: templates/player/profile.html:13
-msgid "Profilo pubblico"
-msgstr "Public profile"
-
-#: templates/player/profile.html:30
-msgid "Non ancora registrato"
-msgstr "Not registered yet"
-
-#: templates/player/profile.html:31
-msgid ""
-"Questo giocatore l'ha aggiunto un direttore o un istruttore: le sue "
-"partite e le sue classifiche contano come quelle di tutti, ma non ha "
-"ancora un account."
-msgstr ""
-"A competition director or an instructor added this player: their matches "
-"and standings count like everyone else's, but they have no account yet."
-
-#: templates/player/profile.html:75
-msgid "Profilo privato"
-msgstr "Private profile"
-
-#: templates/player/profile.html:76
-msgid "Questo giocatore ha scelto di tenere riservati i propri dati di gioco."
-msgstr "This player chose to keep their playing data private."
-
-#: templates/player/profile.html:123
+#: templates/player/profile.html:29
 msgid "Azioni irreversibili"
 msgstr "Irreversible actions"
 
-#: templates/player/profile.html:124
+#: templates/player/profile.html:30
 msgid ""
 "Eliminando l'account perdi storico, iscrizioni e statistiche. Non si "
 "torna indietro."
@@ -30509,6 +30328,84 @@ msgstr ""
 "The club or team you usually play for. It is suggested when you enter a "
 "competition that takes teams into account; there you can always change it"
 " or leave it empty."
+
+#: templates/player/profile_pubblico.html:13
+msgid "Profilo di"
+msgstr "Profile of"
+
+#: templates/player/profile_pubblico.html:15
+msgid "Profilo pubblico"
+msgstr "Public profile"
+
+#: templates/player/profile_pubblico.html:24
+msgid "Non ancora registrato"
+msgstr "Not registered yet"
+
+#: templates/player/profile_pubblico.html:25
+msgid ""
+"Questo giocatore l'ha aggiunto un direttore o un istruttore: le sue "
+"partite e le sue classifiche contano come quelle di tutti, ma non ha "
+"ancora un account."
+msgstr ""
+"A competition director or an instructor added this player: their matches "
+"and standings count like everyone else's, but they have no account yet."
+
+#: templates/player/profile_pubblico.html:39
+msgid "Niente da mostrare"
+msgstr "Nothing to show"
+
+#: templates/player/profile_pubblico.html:40
+msgid "In questo periodo non c'è niente. Prova con un periodo più lungo."
+msgstr "There is nothing in this period. Try a longer one."
+
+#: templates/player/profile_pubblico.html:45
+msgid "Un anno al tavolo"
+msgstr "A year at the table"
+
+#: templates/player/profile_pubblico.html:50
+msgid "Le partite"
+msgstr "Matches"
+
+#: templates/player/profile_pubblico.html:54
+msgid "vinte, perse e pari"
+msgstr "won, lost and drawn"
+
+#: templates/player/profile_pubblico.html:57
+#, python-format
+msgid "%(n)s referto"
+msgid_plural "%(n)s referti"
+msgstr[0] "%(n)s scoresheet"
+msgstr[1] "%(n)s scoresheets"
+
+#: templates/player/profile_pubblico.html:60
+#: templates/player/statistiche/partite.html:34
+#, python-format
+msgid "di cui %(n)s break and run"
+msgstr "of which %(n)s break and run"
+
+#: templates/player/profile_pubblico.html:67
+#, python-format
+msgid "Arriva davanti al %(quota)s%% degli altri"
+msgstr "Finishes ahead of %(quota)s%% of the others"
+
+#: templates/player/profile_pubblico.html:67
+msgid "I piazzamenti"
+msgstr "Final positions"
+
+#: templates/player/profile_pubblico.html:78
+#: templates/player/statistiche/allenamento.html:51
+msgid "prova"
+msgid_plural "prove"
+msgstr[0] "attempt"
+msgstr[1] "attempts"
+
+#: templates/player/profile_pubblico.html:87
+msgid "Profilo privato"
+msgstr "Private profile"
+
+#: templates/player/profile_pubblico.html:88
+msgid "Questo giocatore ha scelto di tenere riservati i propri dati di gioco."
+msgstr "This player chose to keep their playing data private."
 
 #: templates/player/roles.html:14 templates/player/roles.html:23
 msgid "I tuoi ruoli"
@@ -30615,27 +30512,132 @@ msgstr "No venue registered"
 msgid "Quando verranno aggiunte delle sale, le troverai qui."
 msgstr "When venues are added you will find them here."
 
-#: templates/player/statistiche/_guscio.html:27
-msgid "Sezioni"
-msgstr "Sections"
-
-#: templates/player/statistiche/_guscio.html:37
+#: templates/player/statistiche/_carte.html:14
 msgid "Solo tornei"
 msgstr "Competitions only"
 
-#: templates/player/statistiche/_guscio.html:37
+#: templates/player/statistiche/_carte.html:14
 msgid "Tornei e sfide confermate"
 msgstr "Competitions and confirmed matches"
 
-#: templates/player/statistiche/_guscio.html:37
+#: templates/player/statistiche/_carte.html:14
 msgid "Anche in attesa di conferma"
 msgstr "Awaiting confirmation too"
 
-#: templates/player/statistiche/_guscio.html:53
+#: templates/player/statistiche/_carte.html:16
+msgid "Quali partite contano nei numeri"
+msgstr "Which matches count in the numbers"
+
+#: templates/player/statistiche/_carte.html:37
+#, python-format
+msgid "%(delta)s nel periodo"
+msgstr "%(delta)s in the period"
+
+#: templates/player/statistiche/_carte.html:41
+msgid "Elo nel tempo"
+msgstr "Elo over time"
+
+#: templates/player/statistiche/_carte.html:42
+msgid "Tocca la linea per vedere un giorno."
+msgstr "Tap the line to see a day."
+
+#: templates/player/statistiche/_carte.html:44
+msgid "La linea compare con partite in almeno tre giorni diversi del periodo."
+msgstr ""
+"The line appears with matches on at least three different days in the "
+"period."
+
+#: templates/player/statistiche/_carte.html:52
+msgid "Una tacca è un giorno. Tocca una settimana per leggerla."
+msgstr "Each notch is a day. Tap a week to read it."
+
+#: templates/player/statistiche/_carte.html:55
+msgid "partite, fuori"
+msgstr "matches, outside"
+
+#: templates/player/statistiche/_carte.html:56
+msgid "allenamento, dentro"
+msgstr "training, inside"
+
+#: templates/player/statistiche/_carte.html:62
+#, python-format
+msgid "%(posto)s° pari merito su %(giocatori)s"
+msgstr "tied for place %(posto)s of %(giocatori)s"
+
+#: templates/player/statistiche/_carte.html:62
+#, python-format
+msgid "%(posto)s° su %(giocatori)s"
+msgstr "place %(posto)s of %(giocatori)s"
+
+#: templates/player/statistiche/_carte.html:70
+msgid ""
+"Un punto è una gara, in alto le migliori. La linea è la media delle "
+"ultime cinque."
+msgstr ""
+"Each dot is a competition, the best at the top. The line is the average "
+"of the last five."
+
+#: templates/player/statistiche/_carte.html:72
+msgid "Un punto è una gara, in alto le migliori."
+msgstr "Each dot is a competition, the best at the top."
+
+#: templates/player/statistiche/_carte.html:75
+msgid "Piazzamento in ogni gara"
+msgstr "Finishing position in each competition"
+
+#: templates/player/statistiche/_carte.html:75
+msgid "primo"
+msgstr "first"
+
+#: templates/player/statistiche/_carte.html:75
+msgid "a metà"
+msgstr "halfway"
+
+#: templates/player/statistiche/_carte.html:75
+msgid "ultimo"
+msgstr "last"
+
+#: templates/player/statistiche/_carte.html:82
+#: templates/public/storico_gare.html:59
+#, python-format
+msgid "%(num)s gara conclusa"
+msgid_plural "%(num)s gare concluse"
+msgstr[0] "%(num)s finished competition"
+msgstr[1] "%(num)s finished competitions"
+
+#: templates/player/statistiche/_carte.html:89
+msgid "La migliore"
+msgstr "Your best"
+
+#: templates/player/statistiche/_carte.html:96
+msgid ""
+"Quanto si prende, su cento, di quello che si poteva prendere. Tocca una "
+"voce per leggerla."
+msgstr ""
+"How much was scored, out of a hundred, of what there was to get. Tap an "
+"entry to read it."
+
+#: templates/player/statistiche/_carte.html:97
+msgid "Come va, voce per voce"
+msgstr "Entry by entry"
+
+#: templates/player/statistiche/_carte.html:100
+msgid "Adesso"
+msgstr "Now"
+
+#: templates/player/statistiche/_carte.html:101
+msgid "Prima, sugli stessi esercizi"
+msgstr "Before, on the same drills"
+
+#: templates/player/statistiche/_guscio.html:28
+msgid "Sezioni"
+msgstr "Sections"
+
+#: templates/player/statistiche/_guscio.html:39
 msgid "Ancora niente da raccontare"
 msgstr "Nothing to tell yet"
 
-#: templates/player/statistiche/_guscio.html:57
+#: templates/player/statistiche/_guscio.html:43
 msgid ""
 "In questo periodo non ci sono partite. Prova con un periodo più lungo, o "
 "gioca la prossima."
@@ -30643,7 +30645,7 @@ msgstr ""
 "There are no matches in this period. Try a longer one, or play your next "
 "match."
 
-#: templates/player/statistiche/_guscio.html:59
+#: templates/player/statistiche/_guscio.html:45
 msgid ""
 "Le statistiche nascono dalla prima partita conclusa, in gara o in una "
 "sfida."
@@ -30659,11 +30661,11 @@ msgstr "Compared with the 3 months before"
 msgid "Rispetto ai 12 mesi prima"
 msgstr "Compared with the 12 months before"
 
-#: templates/player/statistiche/allenamento.html:14
+#: templates/player/statistiche/allenamento.html:12
 msgid "In questo periodo non ti sei allenato. Prova con un periodo più lungo."
 msgstr "You did not train in this period. Try a longer one."
 
-#: templates/player/statistiche/allenamento.html:16
+#: templates/player/statistiche/allenamento.html:14
 msgid ""
 "Qui compare come stai andando, abilità per abilità, appena registri "
 "qualche prova."
@@ -30671,96 +30673,70 @@ msgstr ""
 "How you are doing, skill by skill, appears here as soon as you record a "
 "few attempts."
 
-#: templates/player/statistiche/allenamento.html:40
+#: templates/player/statistiche/allenamento.html:38
 #, python-format
 msgid "punti su cento, sullo stesso esercizio."
 msgid_plural "punti su cento in media, sugli stessi %(num)s esercizi."
 msgstr[0] "points out of a hundred, on the same drill."
 msgstr[1] "points out of a hundred on average, on the same %(num)s drills."
 
-#: templates/player/statistiche/allenamento.html:42
+#: templates/player/statistiche/allenamento.html:40
 #, python-format
 msgid "Saliti %(saliti)s, scesi %(scesi)s, uguali %(uguali)s."
 msgstr "Up %(saliti)s, down %(scesi)s, unchanged %(uguali)s."
 
-#: templates/player/statistiche/allenamento.html:46
+#: templates/player/statistiche/allenamento.html:44
 msgid ""
 "Nessun esercizio fatto in tutti e due i periodi: il confronto compare "
 "quando ne ripeti uno."
 msgstr "No drill done in both periods: the comparison appears when you repeat one."
 
-#: templates/player/statistiche/allenamento.html:49
+#: templates/player/statistiche/allenamento.html:47
 msgid "Da quando hai cominciato"
 msgstr "Since you started"
 
-#: templates/player/statistiche/allenamento.html:53
-msgid "prova"
-msgid_plural "prove"
-msgstr[0] "attempt"
-msgstr[1] "attempts"
-
-#: templates/player/statistiche/allenamento.html:54
+#: templates/player/statistiche/allenamento.html:52
 msgid "ora con le schede"
 msgid_plural "ore con le schede"
 msgstr[0] "hour with sheets"
 msgstr[1] "hours with sheets"
 
-#: templates/player/statistiche/allenamento.html:62
+#: templates/player/statistiche/allenamento.html:60
 #, python-format
 msgid "%(giorno)s, prima era %(record)s"
 msgstr "%(giorno)s, was %(record)s"
 
-#: templates/player/statistiche/allenamento.html:62
+#: templates/player/statistiche/allenamento.html:60
 #, python-format
 msgid "Esame superato il %(giorno)s"
 msgstr "Exam passed on %(giorno)s"
 
-#: templates/player/statistiche/allenamento.html:82
+#: templates/player/statistiche/allenamento.html:80
 msgid "Su quale vocabolario"
 msgstr "Which vocabulary"
 
-#: templates/player/statistiche/allenamento.html:83
+#: templates/player/statistiche/allenamento.html:81
 msgid "Per abilità"
 msgstr "By skill"
 
-#: templates/player/statistiche/allenamento.html:83
+#: templates/player/statistiche/allenamento.html:81
 msgid "Per gesto"
 msgstr "By stroke"
 
-#: templates/player/statistiche/allenamento.html:89
-msgid ""
-"Quanto prendi, su cento, di quello che si poteva prendere. Tocca una voce"
-" per leggerla."
-msgstr ""
-"How much you get, out of a hundred, of what there was to get. Tap an "
-"entry to read it."
-
-#: templates/player/statistiche/allenamento.html:90
-msgid "Come vai, voce per voce"
-msgstr "How you are doing, entry by entry"
-
-#: templates/player/statistiche/allenamento.html:93
-msgid "Adesso"
-msgstr "Now"
-
-#: templates/player/statistiche/allenamento.html:94
-msgid "Prima, sugli stessi esercizi"
-msgstr "Before, on the same drills"
-
-#: templates/player/statistiche/allenamento.html:104
+#: templates/player/statistiche/allenamento.html:95
 msgid "Il radar compare da tre voci in su."
 msgstr "The radar appears from three entries up."
 
-#: templates/player/statistiche/allenamento.html:106
+#: templates/player/statistiche/allenamento.html:97
 msgid "Gli esercizi che hai fatto non dicono ancora che cosa allenano."
 msgstr "The drills you did do not say yet what they train."
 
-#: templates/player/statistiche/allenamento.html:109
+#: templates/player/statistiche/allenamento.html:100
 #, python-format
 msgid "Senza numero le voci con poche prove: %(voci)s."
 msgstr "Entries with few attempts have no number: %(voci)s."
 
-#: templates/player/statistiche/allenamento.html:112
+#: templates/player/statistiche/allenamento.html:103
 #, python-format
 msgid ""
 "%(num)s registrazione resta fuori: non ha un massimo con cui fare una "
@@ -30771,11 +30747,11 @@ msgid_plural ""
 msgstr[0] "%(num)s record stays out: it has no maximum to make a percentage from."
 msgstr[1] "%(num)s records stay out: they have no maximum to make a percentage from."
 
-#: templates/player/statistiche/allenamento.html:119
+#: templates/player/statistiche/allenamento.html:110
 msgid "Esercizi che salgono"
 msgstr "Drills on the rise"
 
-#: templates/player/statistiche/allenamento.html:140
+#: templates/player/statistiche/allenamento.html:131
 msgid "Aggiungi un obiettivo"
 msgstr "Add a goal"
 
@@ -30791,153 +30767,60 @@ msgstr "Your finishing positions appear once your first competition is over."
 msgid "Cerca una gara"
 msgstr "Find a competition"
 
-#: templates/player/statistiche/gare.html:18
-#, python-format
-msgid "%(posto)s° pari merito su %(giocatori)s"
-msgstr "tied for place %(posto)s of %(giocatori)s"
-
-#: templates/player/statistiche/gare.html:18
-#, python-format
-msgid "%(posto)s° su %(giocatori)s"
-msgstr "place %(posto)s of %(giocatori)s"
-
-#: templates/player/statistiche/gare.html:26
-#: templates/player/statistiche/partite.html:78
+#: templates/player/statistiche/gare.html:22
+#: templates/player/statistiche/partite.html:84
 #, python-format
 msgid "%(vinte)s su %(giocate)s"
 msgstr "%(vinte)s of %(giocate)s"
 
-#: templates/player/statistiche/gare.html:26
-#: templates/player/statistiche/partite.html:56
-#: templates/player/statistiche/partite.html:78
+#: templates/player/statistiche/gare.html:22
+#: templates/player/statistiche/partite.html:62
+#: templates/player/statistiche/partite.html:84
 msgid "ancora poche"
 msgstr "too few yet"
 
-#: templates/player/statistiche/gare.html:33
+#: templates/player/statistiche/gare.html:28
 #, python-format
 msgid "Arrivi davanti al %(quota)s%% degli altri"
 msgstr "You finish ahead of %(quota)s%% of the others"
 
-#: templates/player/statistiche/gare.html:33
+#: templates/player/statistiche/gare.html:28
 msgid "I tuoi piazzamenti"
 msgstr "Your finishing positions"
 
-#: templates/player/statistiche/gare.html:36
-msgid ""
-"Un punto è una gara, in alto le migliori. La linea è la media delle "
-"ultime cinque."
-msgstr ""
-"Each dot is a competition, the best at the top. The line is the average "
-"of the last five."
-
-#: templates/player/statistiche/gare.html:38
-msgid "Un punto è una gara, in alto le migliori."
-msgstr "Each dot is a competition, the best at the top."
-
-#: templates/player/statistiche/gare.html:41
-msgid "Piazzamento in ogni gara"
-msgstr "Finishing position in each competition"
-
-#: templates/player/statistiche/gare.html:41
-msgid "primo"
-msgstr "first"
-
-#: templates/player/statistiche/gare.html:41
-msgid "a metà"
-msgstr "halfway"
-
-#: templates/player/statistiche/gare.html:41
-msgid "ultimo"
-msgstr "last"
-
-#: templates/player/statistiche/gare.html:46
-#: templates/public/storico_gare.html:59
-#, python-format
-msgid "%(num)s gara conclusa"
-msgid_plural "%(num)s gare concluse"
-msgstr[0] "%(num)s finished competition"
-msgstr[1] "%(num)s finished competitions"
-
-#: templates/player/statistiche/gare.html:53
-msgid "La migliore"
-msgstr "Your best"
-
-#: templates/player/statistiche/gare.html:60
+#: templates/player/statistiche/gare.html:33
 msgid "Ultime gare"
 msgstr "Latest competitions"
 
-#: templates/player/statistiche/gare.html:72
+#: templates/player/statistiche/gare.html:45
 msgid "In gara e nelle sfide"
 msgstr "In competitions and individual matches"
 
-#: templates/player/statistiche/gare.html:73
+#: templates/player/statistiche/gare.html:46
 msgid "Quante partite vinci. Fuori le gare, dentro le sfide."
 msgstr "How many matches you win. Competitions outside, individual matches inside."
 
-#: templates/player/statistiche/gare.html:78
+#: templates/player/statistiche/gare.html:51
 msgid "nelle sfide"
 msgstr "in individual matches"
 
-#: templates/player/statistiche/panoramica.html:11
+#: templates/player/statistiche/panoramica.html:6
 msgid "Il tuo Elo"
 msgstr "Your Elo"
 
-#: templates/player/statistiche/panoramica.html:15
-#, python-format
-msgid "%(delta)s nel periodo"
-msgstr "%(delta)s in the period"
-
-#: templates/player/statistiche/panoramica.html:19
-msgid "Elo nel tempo"
-msgstr "Elo over time"
-
-#: templates/player/statistiche/panoramica.html:20
-msgid "Tocca la linea per vedere un giorno."
-msgstr "Tap the line to see a day."
-
-#: templates/player/statistiche/panoramica.html:22
-msgid ""
-"La linea compare quando avrai giocato in almeno tre giorni diversi del "
-"periodo."
-msgstr ""
-"The line appears once you have played on at least three different days in"
-" the period."
-
-#: templates/player/statistiche/panoramica.html:28
+#: templates/player/statistiche/panoramica.html:7
 msgid "Il tuo anno al tavolo"
 msgstr "Your year at the table"
 
-#: templates/player/statistiche/panoramica.html:29
-msgid "Una tacca è un giorno. Tocca una settimana per leggerla."
-msgstr "Each notch is a day. Tap a week to read it."
-
-#: templates/player/statistiche/panoramica.html:32
-msgid "partite, fuori"
-msgstr "matches, outside"
-
-#: templates/player/statistiche/panoramica.html:33
-msgid "allenamento, dentro"
-msgstr "training, inside"
-
-#: templates/player/statistiche/panoramica.html:39
+#: templates/player/statistiche/panoramica.html:11
 msgid "Cosa dicono i numeri"
 msgstr "What the numbers say"
 
-#: templates/player/statistiche/panoramica.html:61
-msgid "vinte e perse"
-msgstr "won and lost"
-
-#: templates/player/statistiche/panoramica.html:62
+#: templates/player/statistiche/panoramica.html:34
 msgid "gara giocata"
 msgid_plural "gare giocate"
 msgstr[0] "competition played"
 msgstr[1] "competitions played"
-
-#: templates/player/statistiche/panoramica.html:63
-msgid "giorno di allenamento"
-msgid_plural "giorni di allenamento"
-msgstr[0] "day of training"
-msgstr[1] "days of training"
 
 #: templates/player/statistiche/partite.html:16
 msgid "Vinte, perse e pari"
@@ -30956,81 +30839,85 @@ msgstr "%(gare)s in competitions, %(sfide)s in individual matches"
 msgid "Le ultime, la più recente a destra. Scure le vinte."
 msgstr "The latest, most recent on the right. Dark means won."
 
-#: templates/player/statistiche/partite.html:35
+#: templates/player/statistiche/partite.html:34
+msgid "Runout"
+msgstr "Runout"
+
+#: templates/player/statistiche/partite.html:41
 msgid "All'ultimo triangolo"
 msgstr "Down to the last rack"
 
-#: templates/player/statistiche/partite.html:36
+#: templates/player/statistiche/partite.html:42
 msgid "Le partite finite con un triangolo di scarto"
 msgstr "Matches that ended with a one-rack margin"
 
-#: templates/player/statistiche/partite.html:39
-#: templates/player/statistiche/partite.html:48
+#: templates/player/statistiche/partite.html:45
+#: templates/player/statistiche/partite.html:54
 msgid "perse"
 msgstr "lost"
 
-#: templates/player/statistiche/partite.html:45
+#: templates/player/statistiche/partite.html:51
 msgid "Contro chi vinci"
 msgstr "Who you beat"
 
-#: templates/player/statistiche/partite.html:47
+#: templates/player/statistiche/partite.html:53
 msgid "Ogni bilia è una partita. A destra gli avversari più forti di te."
 msgstr "Each ball is a match. Opponents stronger than you on the right."
 
-#: templates/player/statistiche/partite.html:48
+#: templates/player/statistiche/partite.html:54
 msgid "Partite vinte e perse secondo la differenza di Elo"
 msgstr "Matches won and lost by Elo difference"
 
-#: templates/player/statistiche/partite.html:58
+#: templates/player/statistiche/partite.html:64
 #, python-format
 msgid "%(quota)s%% dei triangoli, attesi %(attesi)s%%"
 msgstr "%(quota)s%% of racks, %(attesi)s%% expected"
 
-#: templates/player/statistiche/partite.html:65
+#: templates/player/statistiche/partite.html:71
 #, python-format
 msgid "Servono almeno %(n)s partite che muovono l'Elo per dire contro chi vinci."
 msgstr "It takes at least %(n)s matches that move your Elo to tell who you beat."
 
-#: templates/player/statistiche/partite.html:69
+#: templates/player/statistiche/partite.html:75
 msgid "Per disciplina"
 msgstr "By discipline"
 
-#: templates/player/statistiche/partite.html:70
+#: templates/player/statistiche/partite.html:76
 msgid "L'anello è la quota di partite vinte"
 msgstr "The ring is the share of matches won"
 
-#: templates/player/statistiche/partite.html:100
+#: templates/player/statistiche/partite.html:106
 #, python-format
 msgid "%(num)s partita con il referto"
 msgid_plural "%(num)s partite con il referto"
 msgstr[0] "%(num)s match with a scoresheet"
 msgstr[1] "%(num)s matches with a scoresheet"
 
-#: templates/player/statistiche/partite.html:105
+#: templates/player/statistiche/partite.html:111
 msgid "TPA partita per partita"
 msgstr "TPA match by match"
 
-#: templates/player/statistiche/partite.html:109
+#: templates/player/statistiche/partite.html:115
 msgid "bilie imbucate"
 msgstr "balls potted"
 
-#: templates/player/statistiche/partite.html:121
+#: templates/player/statistiche/partite.html:127
 msgid "Dove perdi punti"
 msgstr "Where you lose points"
 
-#: templates/player/statistiche/partite.html:122
+#: templates/player/statistiche/partite.html:128
 msgid "Più grande il petalo, più errori di quel tipo"
 msgstr "The bigger the petal, the more errors of that kind"
 
-#: templates/player/statistiche/partite.html:123
+#: templates/player/statistiche/partite.html:129
 msgid "Errori"
 msgstr "Errors"
 
-#: templates/player/statistiche/partite.html:131
+#: templates/player/statistiche/partite.html:137
 msgid "Avversari"
 msgstr "Opponents"
 
-#: templates/player/statistiche/partite.html:132
+#: templates/player/statistiche/partite.html:138
 msgid "La linea sale quando vinci e scende quando perdi"
 msgstr "The line goes up when you win and down when you lose"
 
@@ -32738,11 +32625,11 @@ msgstr ""
 "The score has changed in the meantime: it is now %(punteggio)s. Tap again"
 " if needed."
 
-#: utils/elo_visibility.py:76
+#: utils/elo_visibility.py:70
 msgid "Elo competitivo"
 msgstr "Competitive Elo"
 
-#: utils/elo_visibility.py:78
+#: utils/elo_visibility.py:72
 msgid "Elo globale"
 msgstr "Global Elo"
 

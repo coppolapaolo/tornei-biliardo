@@ -155,7 +155,12 @@ shots:
   - id: profilo
     route: /player/profile
     as: Marco Rossi
-    caption: "Il profilo personale con le statistiche e il rating."
+    caption: "Il proprio profilo: gli ultimi dodici mesi in breve, le iscrizioni e i dati."
+
+  - id: profilo-altrui
+    route: /player/profile/{user:Silvia Riva}
+    as: Marco Rossi
+    caption: "Il profilo di un altro giocatore, con le carte che ha scelto di mostrare."
 
   - id: dove-giochi
     route: /player/profile/edit

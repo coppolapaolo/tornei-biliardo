@@ -87,17 +87,13 @@ Sono le lettere del referto cartaceo, più due comandi che pulsanti non sono.
 ```python
 from models.tpa.stats_service import TpaStatsService
 
-# Riassunto per profilo e statistiche: vuoto (`tpa: None`) se non c'e' ancora
-# nessun referto.
-TpaStatsService.profile_summary(user_id)
-
-# Tutti i numeri, referto per referto
+# Tutti i numeri, referto per referto; `None` se non c'e' ancora nessun referto.
 TpaStatsService.career_stats(user_id)
 
 # Per vista di certificazione (ADR-083): contano solo i referti di sfide
 # confermate, o anche in attesa con `Vista.TUTTE`. Predefinita: CONFERMATE.
 from models.certificazione import Vista
-TpaStatsService.profile_summary(user_id, vista=Vista.TUTTE)
+TpaStatsService.career_stats(user_id, vista=Vista.TUTTE)
 ```
 
 **Il TPA di carriera non e' la media dei TPA di partita.** Si sommano bilie ed

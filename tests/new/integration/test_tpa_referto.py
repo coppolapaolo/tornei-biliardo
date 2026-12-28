@@ -1016,16 +1016,13 @@ class TestStatisticheDiCarriera:
             assert theirs["balls_potted"] == 2
             assert theirs["errors_by_kind"]["position"] == 1
 
-    def test_senza_referti_il_riassunto_e_vuoto_non_zero(self, app, players):
+    def test_senza_referti_non_ci_sono_numeri(self, app, players):
         """«Nessun dato» non e' «.000»: chi comincia non ha un TPA."""
         with app.app_context():
             from models.tpa.stats_service import TpaStatsService
 
             one, _ = players
-            summary = TpaStatsService.profile_summary(one.id)
-
-            assert summary["tpa"] is None
-            assert summary["referti"] == 0
+            assert TpaStatsService.career_stats(one.id) is None
 
     def test_la_pagina_delle_statistiche_mostra_il_tpa(self, app, players):
         with app.app_context():
@@ -1039,12 +1036,14 @@ class TestStatisticheDiCarriera:
             assert response.status_code == 200
             assert b"TPA" in response.data
 
-    def test_il_profilo_mostra_il_tpa(self, app, players):
+    def test_il_tpa_pieno_si_scrive_uno_virgola_zero(self, app, players):
         with app.app_context():
             one, two = players
             self._referto_giocato(one, two, ["1", "9", "end"])
 
-            response = TestRotte._client(app, one).get("/player/profile")
+            response = TestRotte._client(app, one).get(
+                "/player/statistiche?sezione=partite"
+            )
 
             assert response.status_code == 200
             # 9 bilie e nessun errore: TPA pieno, scritto `1.000` e non `.1000`.

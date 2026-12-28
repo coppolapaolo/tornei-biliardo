@@ -14,10 +14,6 @@
 <a href="{{ url_for('main.public_garas_list') }}" class="btn btn-primary">{{ _("Cerca una gara") }}</a>
 {% endblock %}
 
-{% macro posto(p) -%}
-{% if p.pari_merito %}{{ _("%(posto)s° pari merito su %(giocatori)s", posto=p.posto, giocatori=p.giocatori) }}{% else %}{{ _("%(posto)s° su %(giocatori)s", posto=p.posto, giocatori=p.giocatori) }}{% endif %}
-{%- endmacro %}
-
 {% macro confronto(esiti, dove) %}
 {% set basta = esiti.giocate >= min_partite %}
 <div>
@@ -29,31 +25,8 @@
 
 {% block sezione %}
 {% set s = pagina.gare %}
-<section class="c7-card c7-stat--7" data-grafico>
-  <h2>{% if s.davanti_a is not none %}{{ _("Arrivi davanti al %(quota)s%% degli altri", quota=s.davanti_a) }}{% else %}{{ _("I tuoi piazzamenti") }}{% endif %}</h2>
-  <p class="c7-stat__nota" data-lettura aria-live="polite">
-    {%- if s.scala.media -%}
-    {{ _("Un punto è una gara, in alto le migliori. La linea è la media delle ultime cinque.") }}
-    {%- else -%}
-    {{ _("Un punto è una gara, in alto le migliori.") }}
-    {%- endif -%}
-  </p>
-  {{ g.scala(s.scala, _("Piazzamento in ogni gara"), _("primo"), _("a metà"), _("ultimo")) }}
-</section>
-
-<section class="c7-card c7-stat--5">
-  <h2>{{ _("Podi") }}</h2>
-  <p class="c7-stat__nota">{{ ngettext("%(num)s gara conclusa", "%(num)s gare concluse", s.piazzamenti|length) }}</p>
-  <div class="c7-stat__tre c7-stat__podi">
-    {% for numero, quanti in s.podi.items() %}
-    <div><span class="c7-pos c7-pos--lg c7-pos--{{ numero }}">{{ numero }}°</span><span class="c7-num-xl">{{ quanti }}</span></div>
-    {% endfor %}
-  </div>
-  <a class="c7-stat__riga c7-stat__migliore" href="{{ url_for('admin.competition.gara_detail', gara_id=s.migliore.gara_id) }}">
-    <span class="c7-stat__chi"><span class="c7-stat__nota">{{ _("La migliore") }}</span><b>{{ s.migliore.nome }}</b><span class="c7-stat__nota">{{ posto(s.migliore) }} · {{ s.migliore.giorno|dateformat('d MMM y') }}</span></span>
-    <i class="fas fa-chevron-right" aria-hidden="true"></i>
-  </a>
-</section>
+{{ carte.arrivi(s, _("Arrivi davanti al %(quota)s%% degli altri", quota=s.davanti_a) if s.davanti_a is not none else _("I tuoi piazzamenti"), 'c7-stat--7') }}
+{{ carte.podi(s, 'c7-stat--5') }}
 
 {% set due = s.in_gara.giocate and s.nelle_sfide.giocate %}
 <section class="c7-card {{ 'c7-stat--7' if due else 'c7-stat--12' }}">
@@ -61,7 +34,7 @@
   {% for p in s.ultime %}
   <a class="c7-stat__riga" href="{{ url_for('admin.competition.gara_detail', gara_id=p.gara_id) }}">
     <span class="c7-pos c7-pos--lg{{ ' c7-pos--' ~ p.medaglia if p.medaglia }}">{{ p.posto }}°</span>
-    <span class="c7-stat__chi"><b>{{ p.nome }}</b><span class="c7-stat__nota">{{ p.giorno|dateformat('d MMM y') }} · {{ posto(p) }}</span></span>
+    <span class="c7-stat__chi"><b>{{ p.nome }}</b><span class="c7-stat__nota">{{ p.giorno|dateformat('d MMM y') }} · {{ carte.posto(p) }}</span></span>
     <i class="fas fa-chevron-right" aria-hidden="true"></i>
   </a>
   {% endfor %}

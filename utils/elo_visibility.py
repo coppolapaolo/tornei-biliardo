@@ -15,12 +15,6 @@ Tre domande che sembrano una sola e non lo sono:
 3. **se esiste.** Un giocatore senza partite chiuse non ha un valore nel pool
    globale: li' non si stampa 1200 di ripiego. Un numero finto accanto a una
    partita vera e' peggio di uno spazio vuoto.
-
-Il valore che esce di qui **non** va messo in un blocco ``data-vista``: quelli
-li governa il selettore di certificazione del profilo
-(``static/js/vista_certificazione.js``, ADR-083), che mostra la vista scelta da
-chi guarda. Qui il pool lo decide il tipo di partita, e il selettore lo
-contraddirebbe.
 """
 
 from __future__ import annotations

@@ -497,16 +497,22 @@ class TestDopoLaPartita:
         assert sfida.rating_globale(io_) is not None
         assert sfida.rating_globale(avversario) is not None
 
-    def test_la_partita_finisce_nello_storico_e_nel_profilo(self, sfida: SfidaDriver):
+    def test_la_partita_finisce_nello_storico_e_nelle_statistiche(
+        self, sfida: SfidaDriver
+    ):
         io_, avversario = sfida.crea_giocatori(2)
         sfida.entra(io_)
         match_id = self._partita_chiusa(sfida, io_, avversario)
 
         storico = sfida.client.get("/player/history").get_data(as_text=True)
-        profilo = sfida.client.get("/player/profile").get_data(as_text=True)
+        statistiche = sfida.client.get("/player/statistiche?sezione=partite").get_data(
+            as_text=True
+        )
 
         assert f"/match/matches/{match_id}" in storico
-        assert f"/match/matches/{match_id}" in profilo
+        assert (
+            'data-esiti="1 0 0"' in statistiche or 'data-esiti="0 1 0"' in statistiche
+        )
 
     def test_si_rigioca_subito_con_lo_stesso_avversario(self, sfida: SfidaDriver):
         """«Rigioca adesso»: l'avversario è ancora al tavolo (issue #176)."""

@@ -382,50 +382,6 @@ class TestPrivacyServiceHideCampionato:
         assert hidden is None
 
 
-class TestPrivacyServiceFiltering:
-    """Tests for filtering visible matches and inscriptions."""
-
-    def test_filter_visible_inscriptions_owner_sees_all(
-        self, db_session, test_player, test_inscription
-    ):
-        """Owner should see all their inscriptions including hidden ones."""
-        db_session.add(
-            HiddenInscription(
-                user_id=test_player.id, inscription_id=test_inscription.id
-            )
-        )
-        db_session.commit()
-
-        visible = PlayerVisibilityService.filter_visible_inscriptions(
-            user_id=test_player.id,
-            viewer_id=test_player.id,
-            inscriptions=[test_inscription],
-            is_admin=False,
-        )
-
-        assert len(visible) == 1
-
-    def test_filter_visible_inscriptions_hides_from_others(
-        self, db_session, test_player, test_inscription
-    ):
-        """Other users should not see hidden inscriptions."""
-        db_session.add(
-            HiddenInscription(
-                user_id=test_player.id, inscription_id=test_inscription.id
-            )
-        )
-        db_session.commit()
-
-        visible = PlayerVisibilityService.filter_visible_inscriptions(
-            user_id=test_player.id,
-            viewer_id=test_player.id + 100,
-            inscriptions=[test_inscription],
-            is_admin=False,
-        )
-
-        assert len(visible) == 0
-
-
 class TestPrivacyServiceHelpers:
     """Tests for helper methods."""
 

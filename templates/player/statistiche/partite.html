@@ -29,6 +29,12 @@
   </div>
   <p class="c7-stat__nota">{{ _("Le ultime, la più recente a destra. Scure le vinte.") }}</p>
   {% endif %}
+  {% if pagina.runout.totale %}
+  <div class="c7-stat__riga c7-stat__migliore">
+    <span class="c7-stat__chi" data-help="statistiche-runout"><b>{{ _("Runout") }}</b>{% if pagina.runout.break_and_run %}<span class="c7-stat__nota">{{ _("di cui %(n)s break and run", n=pagina.runout.break_and_run) }}</span>{% endif %}</span>
+    <span class="c7-stat__saldo">{{ pagina.runout.totale }}</span>
+  </div>
+  {% endif %}
 </section>
 
 <section class="c7-card c7-stat--5">

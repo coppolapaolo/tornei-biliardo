@@ -176,7 +176,8 @@ blocks:
 
   - type: text
     text: >-
-      I due numeri finiscono nel tuo [profilo](/aiuto/account/profilo_e_statistiche),
+      I due numeri finiscono nelle tue
+      [statistiche](/aiuto/account/profilo_e_statistiche), sezione **Partite**,
       alla voce **Runout**.
 
   - type: heading

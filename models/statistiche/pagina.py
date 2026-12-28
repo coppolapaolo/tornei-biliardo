@@ -10,9 +10,13 @@ from models.grafici.anno import Quadrante, quadrante
 from models.partite.conteggio import Esiti
 from models.partite.lettura import partite_di
 from models.partite.voce import MatchEntry
-from models.percorsi.settimane import istanti_di_allenamento
+from models.player.runout_stats import Runout, runout_di
 from models.rating.storia import SISTEMA_DELLA_VISTA, Passo, storia_di
-from models.statistiche.allenamento import Allenamento, sezione_allenamento
+from models.statistiche.allenamento import (
+    Allenamento,
+    giorni_di_allenamento,
+    sezione_allenamento,
+)
 from models.statistiche.domanda import Domanda
 from models.statistiche.elo import CurvaElo, curva_elo
 from models.statistiche.fatti import FattoInCifre, fatti
@@ -40,6 +44,7 @@ class PaginaPanoramica:
 class PaginaPartite:
     partite: Partite
     tpa: Optional[SezioneTpa]
+    runout: Runout
 
     @property
     def vuota(self) -> bool:
@@ -66,10 +71,7 @@ class PaginaAllenamento:
 
 def pagina_panoramica(domanda: Domanda) -> PaginaPanoramica:
     tutte, voci, storia, passi = _partite_e_storia(domanda)
-    allenamenti = {
-        domanda.giorno(istante)
-        for istante in istanti_di_allenamento(domanda.user_id, domanda.dal_istante)
-    }
+    allenamenti = giorni_di_allenamento(domanda)
     giorni = {domanda.giorno_di(voce) for voce in tutte}
     dal, oggi = domanda.dal_per_l_anno, domanda.oggi
     return PaginaPanoramica(
@@ -87,14 +89,16 @@ def pagina_panoramica(domanda: Domanda) -> PaginaPanoramica:
 
 def pagina_partite(domanda: Domanda) -> PaginaPartite:
     _tutte, voci, _storia, passi = _partite_e_storia(domanda)
+    tpa = sezione_tpa(domanda)
     return PaginaPartite(
         partite=sezione_partite(voci, passi, domanda.giorno_di),
-        tpa=sezione_tpa(domanda),
+        tpa=tpa,
+        runout=runout_di(domanda.user_id, voci, tpa.numeri if tpa else None),
     )
 
 
 def pagina_gare(domanda: Domanda) -> PaginaGare:
-    voci = _nel_periodo(domanda, partite_di(domanda.user_id, vista=domanda.vista))
+    voci = nel_periodo(domanda, partite_di(domanda.user_id, vista=domanda.vista))
     giocate = {voce.gara_id for voce in voci if voce.gara_id is not None}
     return PaginaGare(
         gare=sezione_gare(
@@ -107,7 +111,7 @@ def pagina_allenamento(domanda: Domanda, asse: CategoryAxis) -> PaginaAllenament
     return PaginaAllenamento(sezione_allenamento(domanda, asse))
 
 
-def _nel_periodo(domanda: Domanda, voci: List[MatchEntry]) -> List[MatchEntry]:
+def nel_periodo(domanda: Domanda, voci: List[MatchEntry]) -> List[MatchEntry]:
     return [v for v in voci if domanda.comprende(domanda.giorno_di(v))]
 
 
@@ -118,6 +122,6 @@ def _partite_e_storia(
 ]:
     """Tutte le partite, quelle del periodo, la storia dell'Elo e i suoi passi."""
     tutte = partite_di(domanda.user_id, vista=domanda.vista)
-    voci = _nel_periodo(domanda, tutte)
+    voci = nel_periodo(domanda, tutte)
     storia = storia_di(domanda.user_id, SISTEMA_DELLA_VISTA[domanda.vista])
     return tutte, voci, storia, {passo.partita: passo for passo in storia}

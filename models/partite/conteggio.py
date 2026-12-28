@@ -9,7 +9,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Sequence
 
-from models.certificazione import Vista
 from models.partite.voce import MatchEntry
 
 
@@ -78,16 +77,3 @@ def statistiche(voci: Sequence[MatchEntry]) -> MatchStats:
         by_context=per_contesto,
         tied_matches=pari,
     )
-
-
-def statistiche_per_vista(voci: Sequence[MatchEntry]) -> Dict[Vista, MatchStats]:
-    """Gli aggregati delle stesse voci in ognuna delle tre viste (ADR-083).
-
-    Le voci vanno prese nella vista *Tutte*, che le contiene tutte: le altre
-    si ottengono togliendo, mai rileggendo il database, così i tre numeri
-    vengono dallo stesso elenco e non possono contraddirsi.
-    """
-    return {
-        vista: statistiche([v for v in voci if vista.comprende(v.livello)])
-        for vista in Vista
-    }

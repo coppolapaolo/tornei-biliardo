@@ -186,8 +186,8 @@ pastiglia SPACCA sulla metà dice già la stessa cosa in forma viva.
 
 ### 6. Nel profilo una riga sola, che unisce due fonti
 
-Dentro «Le mie Statistiche» (`components/_player_statistics.html`), nello
-stampo di «Totali» e «Sconfitte»:
+Dentro «Le mie Statistiche», nello stampo di «Totali» e «Sconfitte» (dal
+2026-12-28 nella sezione Partite di «Le tue statistiche», ADR-111):
 
 > **Runout:** 26 — *di cui 9 break and run*
 
