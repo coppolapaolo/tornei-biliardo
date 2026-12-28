@@ -2746,6 +2746,12 @@ button.c7-tpa-sheet__rack > span:first-child { flex: 1; }
   color: var(--c7-accent-dim); font-variant-numeric: tabular-nums;
 }
 
+/* I numeri da toccare sul fondo scuro: fino a ventuno, quindi più bassi. */
+.c7-drillboard .c7-drillboard__keys { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+.c7-drillboard .c7-drillboard__keys .c7-sheetpad__key {
+  background: rgba(242, 248, 247, .14); color: var(--c7-accent-ink);
+}
+
 .c7-drillboard__pad { display: flex; gap: 10px; flex-shrink: 0; }
 .c7-drillboard__pad .c7-board__btn {
   height: clamp(48px, 16vh, 62px); font-size: calc(15 * var(--c7-tpx));
@@ -2770,16 +2776,6 @@ button.c7-tpa-sheet__rack > span:first-child { flex: 1; }
   font-size: calc(26 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.03em;
   color: var(--c7-accent-dim); font-variant-numeric: tabular-nums;
 }
-/* Le barrette traducono il numero in quantita': quanto manca si vede senza
-   contare le cifre. */
-.c7-scorepad__pips {
-  margin-top: 16px; display: flex; gap: 5px; flex-wrap: wrap; justify-content: center;
-}
-.c7-scorepad__pip {
-  width: 24px; height: 6px; border-radius: var(--c7-r-pill);
-  background: rgba(242, 248, 247, .2);
-}
-.c7-scorepad__pip.is-on { background: var(--c7-accent-bright); }
 .c7-scorepad__hint {
   margin-top: 10px; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent-dim);
 }
@@ -4629,6 +4625,7 @@ button[data-categorie-vivo] > * { pointer-events: none; }
 }
 .c7-sheetpad__key:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
 .c7-sheetpad__key.is-on { background: var(--c7-ink); color: var(--c7-on-ink); }
+.c7-sheetpad__key:disabled { opacity: .5; }
 
 /* Le azioni di rado della card di una scheda: piccole, in fondo, dove non
    rubano il tocco a «Comincia». */
@@ -4642,6 +4639,11 @@ button[data-categorie-vivo] > * { pointer-events: none; }
   font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted);
   text-decoration: underline;
 }
+
+/* Sulla card scura della seduta cominciata i grigi di pagina sparirebbero. */
+.c7-card--accent .c7-rows__sub,
+.c7-card--accent .c7-sheetcard__minor a,
+.c7-card--accent .c7-sheetcard__minor button { color: var(--c7-accent-dim); }
 
 /* Nel riepilogo: la cifra di oggi, verde se migliorata e rossa se peggiorata.
    Il colore sta sul numero e non sulla riga: la notizia è quel numero. */
@@ -4938,12 +4940,6 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 .c7-run__brief { margin: 0; font-size: calc(15 * var(--c7-tpx)); font-weight: 600; line-height: 1.5; color: var(--c7-ink-soft); }
 .c7-run-dock { display: grid; gap: 12px; align-content: start; }
 .c7-run-dock__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
-span.c7-exam-pad__v { display: block; }
-/* Sul fondo chiaro dei comandi le barrette vogliono i toni di pagina: quelli
-   di `.c7-scorepad__pip` sono pensati per la card d'accento. */
-.c7-run-dock__pips { margin-top: 0; }
-.c7-run-dock__pips .c7-scorepad__pip { background: var(--c7-line); }
-.c7-run-dock__pips .c7-scorepad__pip.is-on { background: var(--c7-accent); }
 .c7-run-dock .c7-exam-dock__alt:disabled { opacity: .4; cursor: default; }
 @media (min-width: 992px) {
   .c7-run { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--c7-gap-lg); align-items: start; }
@@ -4959,6 +4955,8 @@ span.c7-exam-pad__v { display: block; }
     padding: 14px var(--c7-gutter) calc(10px + env(safe-area-inset-bottom, 0px));
     background: var(--c7-bg); border-top: 1px solid var(--c7-line);
   }
+  /* Qui il fondo dei comandi è quello della pagina: i tasti salgono di tono. */
+  .c7-run-dock .c7-sheetpad__key { background: var(--c7-card); }
   /* Il contenuto deve poter scorrere fin sopra i comandi: l'altezza vera la
      misura `exercise-run.js`. */
   body:has(.c7-run-dock) .c7-main { padding-bottom: calc(var(--c7-run-dock-h, 300px) + 16px); }

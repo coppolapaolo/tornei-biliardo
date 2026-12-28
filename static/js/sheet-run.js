@@ -95,7 +95,7 @@
 
   /* ── I gesti sulle caselle ─────────────────────────────────────────── */
   root.addEventListener('click', function (event) {
-    var tasto = event.target.closest('[data-value],[data-shot],[data-done],[data-undo],[data-clear],[data-pad-save],[data-score-save],[data-score-undo]');
+    var tasto = event.target.closest('[data-value],[data-shot],[data-done],[data-undo],[data-clear],[data-pad-save],[data-score],[data-score-save],[data-score-undo]');
     if (!tasto || tasto.disabled) return;
     var dove = cella(tasto);
     if (!dove) return;
@@ -123,6 +123,10 @@
     if (tasto.hasAttribute('data-pad-save')) {
       var campo = tasto.closest('[data-cell]').querySelector('[data-pad-value]');
       manda(urls.record, Object.assign({}, dove, { value: parseInt(campo.value, 10) || 0 }));
+      return;
+    }
+    if (tasto.hasAttribute('data-score')) {
+      manda(urls.score, Object.assign({}, dove, { score: parseInt(tasto.dataset.score, 10) }));
       return;
     }
     /* Una prova a punteggio (ADR-072): il numero della casella lo rifà il

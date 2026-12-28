@@ -133,7 +133,7 @@ blocks:
 
   - type: shot
     shot: allenamento-punteggio
-    caption: "Practising a scored drill: the layout, today's attempts with the chart, and at the bottom «−», the figure, «+» and «Record the attempt»."
+    caption: "Practising a scored drill: the layout, today's attempts with the chart, and at the bottom the numbers to tap."
 
   - type: steps
     items:
@@ -146,11 +146,11 @@ blocks:
       - title: "Set the table up and play"
         text: "The layout and the instructions stay at the top, always visible."
       - title: "Record how it went"
-        text: "On a pass-or-fail drill the two big buttons are enough: whichever you tap records the attempt straight away, with nothing to confirm. On a scored drill you set the number with «−» and «+», then tap «Record the attempt». The other two ways — shot by shot and with a draw — are recorded while you play, and are explained below."
+        text: "On a pass-or-fail drill the two big buttons are enough: whichever you tap records the attempt straight away, with nothing to confirm. On a scored drill you tap the number you scored, and it is already recorded. When the drill is worth more than 20, or has no maximum, type the figure (or build it with «−» and «+») and then tap «Record the attempt». The other two ways — shot by shot and with a draw — are recorded while you play, and are explained below."
       - title: "Tapped the wrong one? «Undo the last one»"
         text: "It removes the attempt you just recorded, at the bottom of the screen. It exists precisely because a single tap records: the mistake is fixed afterwards, not prevented beforehand."
       - title: "Try again as often as you like"
-        text: "The attempt shows up straight away in today's list and the chart grows by one bar. The field resets itself: you are ready for the next one."
+        text: "The attempt shows up straight away in today's list and the chart grows by one bar. You are ready for the next one, and the phone screen stays on while you practise."
       - title: "When you have had enough, tap «I'm done»"
         text: "You go back to «Today», where the drill you just did waits at the top for next time. The attempts stay in your history."
 

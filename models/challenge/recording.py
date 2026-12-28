@@ -12,6 +12,7 @@ membro rinominato non rompe i dati già scritti — la trappola delle colonne
 from __future__ import annotations
 
 from enum import Enum
+from typing import Optional, Sequence
 
 from flask_babel import lazy_gettext as _l
 
@@ -87,4 +88,26 @@ def refuse_if_drawn(challenge) -> None:
 MIN_SHOTS = 1
 MAX_SHOTS = 100
 
-__all__ = ["RecordingMode", "MIN_SHOTS", "MAX_SHOTS", "refuse_if_drawn"]
+#: Fin dove il punteggio si segna toccando il numero. Oltre, i tasti
+#: riempirebbero lo schermo del telefono: si torna a meno · cifra · più.
+MAX_SCORE_KEYS = 20
+
+
+def score_keys(max_score: Optional[int]) -> Sequence[int]:
+    """I numeri da toccare per registrare una prova, zero compreso.
+
+    Vuota quando il tetto manca o è troppo alto: lì il punteggio si compone.
+    """
+    if not max_score or max_score > MAX_SCORE_KEYS:
+        return ()
+    return range(0, max_score + 1)
+
+
+__all__ = [
+    "RecordingMode",
+    "MIN_SHOTS",
+    "MAX_SHOTS",
+    "MAX_SCORE_KEYS",
+    "refuse_if_drawn",
+    "score_keys",
+]

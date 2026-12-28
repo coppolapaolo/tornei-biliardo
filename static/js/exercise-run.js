@@ -46,15 +46,23 @@
   var score = 0;
   function showScore() {
     all('[data-score-display]').forEach(function (el) {
+      // Nel formato verticale la cifra è un campo: si può anche digitare.
+      if (el.tagName === 'INPUT') { el.value = String(score); return; }
       // La cifra che cambia sotto gli occhi salta; `c7ScorePop` anima solo se
       // il valore è cambiato davvero.
       if (window.c7ScorePop) window.c7ScorePop.segna(el, String(score));
       else el.textContent = String(score);
     });
-    all('[data-score-pips] [data-pip]').forEach(function (pip) {
-      pip.classList.toggle('is-on', parseInt(pip.dataset.pip, 10) < score);
-    });
   }
+
+  all('input[data-score-display]').forEach(function (campo) {
+    campo.addEventListener('focus', function () { campo.select(); });
+    campo.addEventListener('change', function () {
+      var scritto = Math.max(0, parseInt(campo.value, 10) || 0);
+      score = maxScore ? Math.min(maxScore, scritto) : scritto;
+      showScore();
+    });
+  });
 
   all('[data-score-step]').forEach(function (button) {
     button.addEventListener('click', function () {
@@ -92,7 +100,7 @@
   function lock(locked) {
     busy = locked;
     // L'annulla lo governa `redraw`: spento finché non c'è niente da disfare.
-    all('[data-outcome], [data-record], [data-score-step]').forEach(function (b) {
+    all('[data-outcome], [data-score], [data-record], [data-score-step]').forEach(function (b) {
       b.disabled = locked;
     });
   }
@@ -160,6 +168,12 @@
   all('[data-outcome]').forEach(function (button) {
     button.addEventListener('click', function () {
       record({ passed: button.dataset.outcome === 'true' });
+    });
+  });
+  // Il numero toccato è già la prova: stessa regola dell'esito qui sopra.
+  all('[data-score]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      record({ score: parseInt(button.dataset.score, 10) });
     });
   });
   all('[data-record]').forEach(function (button) {

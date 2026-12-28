@@ -875,8 +875,8 @@ hints:
   section: allenarsi
 - id: allenamento.punteggio
   label: The score of the attempt
-  short: 'Plus and minus build the score, which never goes above the maximum of the exercise. «Record
-    the attempt» saves it and sets the figure back to zero, ready for the next one.'
+  short: 'Tap how many points you scored: the attempt is already recorded. Wrong number? «Undo the
+    last one». Above 20, or without a maximum, type the figure and tap «Record the attempt».'
   anchor: allenamento-punteggio
   screens:
   - challenge.training_session

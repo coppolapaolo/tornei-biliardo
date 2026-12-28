@@ -152,25 +152,27 @@
         <i class="fas fa-xmark" aria-hidden="true"></i>{{ _("Non superata") }}
       </button>
     </div>
+    {% elif score_keys %}
+    {# Un tocco, una prova: il numero che si tocca è già la registrazione. #}
+    <div class="c7-label">{{ _("Quanti su %(n)s? Un tocco registra", n=max_score) }}</div>
+    <div class="c7-sheetpad" data-help="allenamento-punteggio">
+      {% for n in score_keys %}
+      <button type="button" class="c7-sheetpad__key" data-score="{{ n }}">{{ n }}</button>
+      {% endfor %}
+    </div>
     {% else %}
     <div class="c7-exam-pad" data-help="allenamento-punteggio">
       <button type="button" class="c7-exam-pad__btn" data-score-step="-1"
               aria-label="{{ _('Uno in meno') }}"><i class="fas fa-minus"></i></button>
       <div class="c7-exam-pad__figure">
-        <span class="c7-exam-pad__v" data-score-display>0</span>
+        {# Un campo e non una scritta: chi deve arrivare a 87 lo digita. #}
+        <input class="c7-exam-pad__v" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+               data-score-display aria-label="{{ _('Punteggio della prova') }}" value="0">
         {% if max_score %}<div class="c7-exam-pad__max">{{ _("su %(n)s", n=max_score) }}</div>{% endif %}
       </div>
       <button type="button" class="c7-exam-pad__btn c7-exam-pad__btn--plus" data-score-step="1"
               aria-label="{{ _('Uno in più') }}"><i class="fas fa-plus"></i></button>
     </div>
-    {# Le barrette traducono il numero in quantità: quanto manca al tetto si
-       vede senza contare. Solo dove un tetto c'è e non è così alto da
-       diventare una riga di trattini illeggibile. #}
-    {% if max_score and max_score <= 20 %}
-    <div class="c7-scorepad__pips c7-run-dock__pips" data-score-pips aria-hidden="true">
-      {% for i in range(max_score) %}<span class="c7-scorepad__pip" data-pip="{{ i }}"></span>{% endfor %}
-    </div>
-    {% endif %}
     <button type="button" class="btn btn-primary w-100" data-record>
       <span data-record-label>{{ _("Registra la prova") }}</span>
     </button>
@@ -193,6 +195,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/schermo-acceso.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/exercise-variant.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% if is_shots %}
 <script src="{{ url_for('static', filename='js/exercise-shots.js') }}?v={{ config.ASSET_VERSION }}"></script>

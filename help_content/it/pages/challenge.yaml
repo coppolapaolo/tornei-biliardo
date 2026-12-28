@@ -133,7 +133,7 @@ blocks:
 
   - type: shot
     shot: allenamento-punteggio
-    caption: "L'allenamento su un esercizio a punteggio: disposizione, prove di oggi con il grafico, e in fondo «−», la cifra, «+» e «Registra la prova»."
+    caption: "L'allenamento su un esercizio a punteggio: disposizione, prove di oggi con il grafico, e in fondo i numeri da toccare."
 
   - type: steps
     items:
@@ -146,11 +146,11 @@ blocks:
       - title: "Prepara il tavolo e gioca"
         text: "La disposizione e le istruzioni restano in alto, sempre visibili."
       - title: "Registra com'è andata"
-        text: "Se l'esercizio è superato o non superato, ti bastano i due tasti grandi: quello che tocchi registra subito la prova, senza confermare. Se è a punteggio, imposti il numero con «−» e «+» e poi tocchi «Registra la prova». Gli altri due modi — colpo per colpo e con estrazione — si registrano mentre giochi, e sono spiegati qui sotto."
+        text: "Se l'esercizio è superato o non superato, ti bastano i due tasti grandi: quello che tocchi registra subito la prova, senza confermare. Se è a punteggio, tocchi il numero che hai fatto, ed è già registrato. Quando l'esercizio vale più di 20, o non ha un massimo, scrivi la cifra (o la componi con «−» e «+») e poi tocchi «Registra la prova». Gli altri due modi — colpo per colpo e con estrazione — si registrano mentre giochi, e sono spiegati qui sotto."
       - title: "Se sbagli tasto, «Annulla l'ultima»"
         text: "Toglie l'ultima prova registrata, in fondo alla schermata. Serve proprio perché basta un tocco per registrare: l'errore si corregge dopo, non prima."
       - title: "Riprova quante volte vuoi"
-        text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Il campo si azzera da solo: sei già pronto per la prossima."
+        text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni."
       - title: "Quando basta, tocca «Ho finito»"
         text: "Torni a «Oggi», dove l'esercizio appena fatto ti aspetta in cima per la prossima volta. Le prove restano nel tuo storico."
 

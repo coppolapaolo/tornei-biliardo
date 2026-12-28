@@ -11,7 +11,8 @@
  * 1. a sessione scaduta il toast dice di rientrare, col testo del template;
  * 2. lo stesso con un 401 pulito;
  * 3. un errore del server continua a mostrare il suo messaggio;
- * 4. una risposta buona ridisegna, e dopo un errore si può riprovare.
+ * 4. una risposta buona ridisegna, e dopo un errore si può riprovare;
+ * 5. nelle voci a punteggio il numero toccato è già la prova.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -49,10 +50,10 @@ const NON_AUTORIZZATO = {
 
 function pagina(risposte) {
   const dom = new JSDOM(
-    `<div data-sheet-run data-at="0" data-record-url="/record"
+    `<div data-sheet-run data-at="0" data-record-url="/record" data-score-url="/prova"
           data-msg-error="errore" data-msg-session="sessione scaduta">
        <div data-run-progress>prima</div>
-       <div data-cell data-item="3"><button data-done="1"></button></div>
+       <div data-cell data-item="3"><button data-done="1"></button><button data-score="0"></button></div>
      </div>`,
     { runScripts: "outside-only" }
   );
@@ -61,8 +62,9 @@ function pagina(risposte) {
   let chiamate = 0;
   w.csrfToken = () => "tok";
   w.showError = (m) => { w.__errore = m; };
-  w.fetch = () => {
+  w.fetch = (url, opt) => {
     chiamate += 1;
+    w.__ultima = { url, body: JSON.parse(opt.body) };
     return Promise.resolve(coda.shift());
   };
   w.eval(SRC);
@@ -104,6 +106,14 @@ function pagina(risposte) {
     await p.segna();
     assert.strictEqual(p.chiamate(), 2);
     assert.strictEqual(p.avanzamento(), "<b>dopo</b>");
+  }
+
+  // 5. un tocco sul numero, una prova: lo zero compreso
+  {
+    const p = pagina([json({ success: true })]);
+    p.w.document.querySelector("[data-score]").click();
+    assert.strictEqual(p.w.__ultima.url, "/prova");
+    assert.deepStrictEqual(p.w.__ultima.body, { item_id: 3, variant_id: null, score: 0, at: 0 });
   }
 
   console.log("test_sheet_run_sessione: ok");
