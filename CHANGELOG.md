@@ -26,6 +26,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
   contano. Prende il posto delle statistiche delle sfide, che non contavano le
   gare (ADR-111).
+- **Senza rete la prova non si perde.** Negli esercizi del catalogo, se in sala
+  il segnale manca, la prova resta sul telefono e parte da sola quando torna; la
+  pagina dice quante ne aspettano e si continua a segnare. Una prova rispedita
+  non si conta due volte. Colpo per colpo e sedute, per ora, vogliono la rete
+  (ADR-110).
 - **Il punteggio di un esercizio si segna con un tocco.** Al posto di «−», «+» e
   «Registra la prova» ci sono i numeri: quello che si tocca è già registrato, e
   «Annulla l'ultima» lo toglie. Vale nella pagina dell'esercizio, col telefono

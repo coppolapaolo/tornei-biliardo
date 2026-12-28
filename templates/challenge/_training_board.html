@@ -92,6 +92,10 @@
     </div>
     {% endif %}
 
+    <p class="c7-run-waiting" data-run-waiting hidden>
+      <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+      <span>{{ _("Prove da spedire:") }} <strong data-run-waiting-count>0</strong></span>
+    </p>
     <div class="c7-drillboard__foot">
       <button type="button" class="c7-drillboard__ghost" data-undo
               {% if not attempts %}disabled{% endif %}>

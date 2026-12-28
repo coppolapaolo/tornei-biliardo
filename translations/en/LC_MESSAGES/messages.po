@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 12:18+0000\n"
+"POT-Creation-Date: 2026-12-28 12:28+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -875,41 +875,41 @@ msgstr[1] "At this pace you finish at %(proj)s: %(num)s points below your usual.
 msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
 msgstr "At this pace you finish at %(proj)s: your usual."
 
-#: models/challenge/services.py:342 models/competition/prova_della_x.py:189
+#: models/challenge/services.py:347 models/competition/prova_della_x.py:189
 msgid "Questa prova è già stata registrata."
 msgstr "This attempt has already been recorded."
 
-#: models/challenge/services.py:395
+#: models/challenge/services.py:400
 msgid "Questa prova appartiene a una scheda: si segna dalla seduta."
 msgstr "This attempt belongs to a training sheet: score it from the session."
 
-#: models/challenge/services.py:399
+#: models/challenge/services.py:404
 msgid "Questa prova appartiene a una gara: si registra da lì."
 msgstr "This attempt belongs to a competition: record it from there."
 
-#: models/challenge/services.py:403 models/challenge/services.py:593
+#: models/challenge/services.py:408 models/challenge/services.py:615
 msgid "Questo esercizio si registra colpo per colpo, non col totale."
 msgstr "This exercise is recorded shot by shot, not with the total."
 
-#: models/challenge/services.py:420 models/prova/service.py:249
+#: models/challenge/services.py:425 models/prova/service.py:249
 #: models/prova/service.py:481 models/prova/service.py:492
 #: models/training_sheet/session_service.py:382
 msgid "Prova non trovata"
 msgstr "Attempt not found"
 
-#: models/challenge/services.py:422
+#: models/challenge/services.py:427
 msgid "Questa prova non è tua"
 msgstr "This attempt is not yours"
 
-#: models/challenge/services.py:461
+#: models/challenge/services.py:466
 msgid "Questa prova appartiene a una scheda: si corregge dalla seduta."
 msgstr "This attempt belongs to a training sheet: correct it from the session."
 
-#: models/challenge/services.py:465
+#: models/challenge/services.py:470
 msgid "Questa prova appartiene a una gara: non si cancella da qui."
 msgstr "This attempt belongs to a competition: it can't be deleted from here."
 
-#: models/challenge/services.py:611 models/challenge/shot_service.py:125
+#: models/challenge/services.py:633 models/challenge/shot_service.py:125
 #: models/training_sheet/session_service.py:544
 msgid "Questa variante non è di questo esercizio"
 msgstr "This variant does not belong to this drill"
@@ -7675,64 +7675,64 @@ msgstr ""
 "Account activated! Log in with the username and password you chose: your "
 "matches are waiting for you."
 
-#: routes/challenge.py:97 routes/challenge.py:162
+#: routes/challenge.py:98 routes/challenge.py:163
 #: templates/direttore/preparazione/_esercizi.html:117
 msgid "Non è stato possibile caricare gli esercizi."
 msgstr "The drills could not be loaded."
 
-#: routes/challenge.py:198
+#: routes/challenge.py:199
 msgid "Non è stato possibile caricare l'andamento."
 msgstr "Your training trends could not be loaded."
 
-#: routes/challenge.py:261
+#: routes/challenge.py:262
 msgid "Obiettivo salvato."
 msgstr "Goal saved."
 
-#: routes/challenge.py:268
+#: routes/challenge.py:269
 msgid "Non è stato possibile salvare l'obiettivo."
 msgstr "The goal could not be saved."
 
-#: routes/challenge.py:347
+#: routes/challenge.py:348
 msgid "Obiettivo lasciato."
 msgstr "Goal left."
 
-#: routes/challenge.py:423
+#: routes/challenge.py:424
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr "The photo is not a readable image"
 
-#: routes/challenge.py:455
+#: routes/challenge.py:456
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr "I created a copy with your changes: the original is untouched."
 
-#: routes/challenge.py:459
+#: routes/challenge.py:460
 msgid "Esercizio aggiornato."
 msgstr "Drill updated."
 
-#: routes/challenge.py:474
+#: routes/challenge.py:475
 msgid "Serve la foto della disposizione"
 msgstr "A photo of the layout is required"
 
-#: routes/challenge.py:482
+#: routes/challenge.py:483
 msgid "Copia creata."
 msgstr "Copy created."
 
-#: routes/challenge.py:482 routes/challenge.py:850
+#: routes/challenge.py:483 routes/challenge.py:851
 msgid "Esercizio creato."
 msgstr "Drill created."
 
-#: routes/challenge.py:635 routes/challenge.py:914
+#: routes/challenge.py:636 routes/challenge.py:917 routes/challenge.py:920
 msgid "Questo esercizio non è più disponibile."
 msgstr "This drill is no longer available."
 
-#: routes/challenge.py:640
+#: routes/challenge.py:641
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr "Administrators cannot attempt drills."
 
-#: routes/challenge.py:666
+#: routes/challenge.py:667
 msgid "Tentativo iniziato."
 msgstr "Attempt started."
 
-#: routes/challenge.py:780
+#: routes/challenge.py:781
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
@@ -7740,7 +7740,7 @@ msgstr ""
 "This exercise is recorded shot by shot: the target is needed. To remove "
 "it, change «How it is recorded» first."
 
-#: routes/challenge.py:815
+#: routes/challenge.py:816
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
@@ -7748,68 +7748,68 @@ msgstr ""
 "This drill already has attempts: change instructions and scoring from "
 "“Edit drill”; here, save the diagram only."
 
-#: routes/challenge.py:871
+#: routes/challenge.py:872
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr "This drill comes from a photo: there is no drawing to edit."
 
-#: routes/challenge.py:890
+#: routes/challenge.py:891
 msgid "Disegno aggiornato."
 msgstr "Drawing updated."
 
-#: routes/challenge.py:918
+#: routes/challenge.py:924
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:978 routes/challenge.py:1377
+#: routes/challenge.py:986 routes/challenge.py:1394
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1006
+#: routes/challenge.py:1022
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1028 routes/challenge.py:1309
+#: routes/challenge.py:1045 routes/challenge.py:1326
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1182
+#: routes/challenge.py:1199
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1342
+#: routes/challenge.py:1359
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1434 routes/sheet/run.py:274
+#: routes/challenge.py:1451 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1639
+#: routes/challenge.py:1664
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1683 templates/challenge/catalog.html:140
+#: routes/challenge.py:1708 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1720
+#: routes/challenge.py:1745
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1783
+#: routes/challenge.py:1808
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1829
+#: routes/challenge.py:1854
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1865
+#: routes/challenge.py:1890
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1875
+#: routes/challenge.py:1900
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -10209,7 +10209,7 @@ msgstr "Warning"
 msgid "Informazione"
 msgstr "Information"
 
-#: templates/base.html:428 templates/base.html:699
+#: templates/base.html:428 templates/base.html:705
 #: templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
@@ -10346,7 +10346,7 @@ msgstr "Complete Competition"
 msgid "Conferma"
 msgstr "Confirm"
 
-#: templates/base.html:646 templates/base.html:718
+#: templates/base.html:646 templates/base.html:724
 msgid "Close"
 msgstr "Close"
 
@@ -10361,7 +10361,7 @@ msgstr "Close"
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
 #: templates/admin/venue_manager_requests.html:143 templates/base.html:650
-#: templates/base.html:731 templates/challenge/_training_board.html:98
+#: templates/base.html:737 templates/challenge/_training_board.html:102
 #: templates/challenge/builder.html:32 templates/challenge/builder.html:436
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
@@ -10399,54 +10399,58 @@ msgstr "Live updates have stopped: sign in again to resume them."
 msgid "Accedi di nuovo"
 msgstr "Sign in again"
 
-#: templates/base.html:697
+#: templates/base.html:681 templates/challenge/training.html:63
+msgid "Non è stato possibile registrare la prova."
+msgstr "The attempt could not be recorded."
+
+#: templates/base.html:703
 msgid "Aiuto"
 msgstr "Help"
 
-#: templates/base.html:698
+#: templates/base.html:704
 msgid "Leggi nella guida"
 msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:700
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:706
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr "Next"
 
-#: templates/base.html:701 templates/components/_page_modal.html:31
+#: templates/base.html:707 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr "Got it"
 
-#: templates/base.html:702
+#: templates/base.html:708
 msgid "Salta"
 msgstr "Skip"
 
-#: templates/base.html:703
+#: templates/base.html:709
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr "{n} of {total}"
 
-#: templates/base.html:704
+#: templates/base.html:710
 msgid "Presentazione"
 msgstr "Introduction"
 
-#: templates/base.html:717
+#: templates/base.html:723
 msgid "Save Reset Snapshot"
 msgstr "Save Reset Snapshot"
 
-#: templates/base.html:722
+#: templates/base.html:728
 msgid "Nome snapshot"
 msgstr "Snapshot name"
 
-#: templates/base.html:726
+#: templates/base.html:732
 msgid "Descrizione (opzionale)"
 msgstr "Description (optional)"
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:732
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:738
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
@@ -15487,8 +15491,8 @@ msgid "Torna alla seduta"
 msgstr "Back to the session"
 
 #: templates/challenge/_run_shots_dock.html:59
-#: templates/challenge/_training_board.html:101
-#: templates/challenge/summary.html:124 templates/challenge/training.html:190
+#: templates/challenge/_training_board.html:105
+#: templates/challenge/summary.html:124 templates/challenge/training.html:194
 #: templates/sheet/_run_dock.html:173 templates/sheet/summary.html:142
 msgid "Ho finito"
 msgstr "I'm done"
@@ -15537,6 +15541,11 @@ msgstr "Increase"
 #: templates/components/_match_challenge_input.html:63
 msgid "Registra"
 msgstr "Record"
+
+#: templates/challenge/_training_board.html:97
+#: templates/challenge/training.html:184
+msgid "Prove da spedire:"
+msgstr "Attempts to send:"
 
 #: templates/challenge/andamento.html:23 templates/challenge/andamento.html:28
 #: templates/challenge/obiettivo.html:28 templates/challenge/today.html:54
@@ -17089,10 +17098,6 @@ msgstr "%(n)s shots"
 msgid "Registro…"
 msgstr "Recording…"
 
-#: templates/challenge/training.html:63
-msgid "Non è stato possibile registrare la prova."
-msgstr "The attempt could not be recorded."
-
 #: templates/challenge/training.html:64
 msgid "Non è stato possibile registrare la prova. Riprova."
 msgstr "The attempt could not be recorded. Try again."
@@ -17104,6 +17109,10 @@ msgstr "The attempt could not be undone."
 #: templates/challenge/training.html:66 templates/sheet/run.html:50
 msgid "La sessione è scaduta: accedi di nuovo e riprova."
 msgstr "Your session has expired: log in again and retry."
+
+#: templates/challenge/training.html:66
+msgid "La sessione è scaduta: accedi di nuovo e la prova parte da sola."
+msgstr "Your session has expired: log in again and the attempt goes by itself."
 
 #: templates/challenge/training.html:89
 msgid "Rivedi la disposizione"
@@ -17142,7 +17151,11 @@ msgstr "One more"
 msgid "Registra la prova"
 msgstr "Record the attempt"
 
-#: templates/challenge/training.html:188 templates/sheet/_run_dock.html:96
+#: templates/challenge/training.html:184
+msgid "Partono da sole quando torna la rete."
+msgstr "They go by themselves when the network is back."
+
+#: templates/challenge/training.html:192 templates/sheet/_run_dock.html:96
 #: templates/sheet/_run_dock.html:118
 msgid "Annulla l'ultima"
 msgstr "Undo the last one"

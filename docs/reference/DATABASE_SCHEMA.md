@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-27 22:16 UTC
+> Last updated: 2026-12-28 12:05 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -1044,6 +1044,7 @@
 | `pending_prompt` | VARCHAR(200) | YES |  |  |  |
 | `variant_id` | INTEGER | YES | FK→challenge_variant.id |  |  |
 | `training_entry_id` | INTEGER | YES | FK→training_entry.id |  |  |
+| `client_key` | VARCHAR(36) | YES | UQ |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 

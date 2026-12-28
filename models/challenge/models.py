@@ -484,6 +484,10 @@ class ChallengeAttempt(BaseModel):
         index=True,
     )
 
+    # La chiave scelta dal browser per questa prova (ADR-110): se la risposta
+    # si perde per strada, rispedirla non la registra due volte.
+    client_key = db.Column(db.String(36), nullable=True, unique=True, index=True)
+
     # Relationships
     challenge = db.relationship("Challenge", back_populates="attempts")
     user = db.relationship("User")
