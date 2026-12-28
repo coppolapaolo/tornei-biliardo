@@ -273,6 +273,12 @@ il confronto con chi ha la stessa forza, nella stessa unità della cifra. Le
 prove vengono da `TrainingHistoryService`; l'elenco intero è
 `challenge.challenge_attempts`.
 
+Sotto, solo quando ci sono: la nuvola delle ultime cinque prove colpo per colpo
+(`colpi.py`, che non mescola prove dirette e ribaltate) e il **ventaglio** delle
+varianti (`variants_fan` in `catalog_view.py`, disegno in
+`models/grafici/ventaglio.py`), quando sono due, provate entrambe e con un
+massimo. Negli altri casi le varianti restano righe.
+
 ### Il voto (fase 4d, D6)
 
 `ChallengeRatingService` (`rating_service.py`): `rate`, `clear`, `get`,

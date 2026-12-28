@@ -794,9 +794,17 @@ hints:
   - challenge.challenge_detail
   page: challenge
   section: scheda
+- id: esercizio.colpi
+  label: Where the cue ball stops
+  short: One dot for each pocketed shot in your last five attempts. The sentence below says which side you stop on most often.
+  anchor: esercizio-colpi
+  screens:
+  - challenge.challenge_detail
+  page: challenge
+  section: scheda
 - id: esercizio.varianti
   label: Variants
-  short: 'The same drill from the right and from the left, or from positions A and B: your results stay separate, because the gap between the two sides is what you want to know.'
+  short: 'The same drill from the right and from the left, or from positions A and B: your results stay separate, because the gap between the two sides is what you want to know. The fuller the fan, the better you do.'
   anchor: esercizio-varianti
   screens:
   - challenge.challenge_detail

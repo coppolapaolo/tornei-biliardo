@@ -184,3 +184,25 @@
   <circle cx="{{ p.x_a }}" cy="{{ '%.1f'|format(p.a) }}" r="5"/>
 </svg>
 {% endmacro %}
+
+
+{# Due parti dello stesso tiro, sul panno: la bilia davanti alla buca e un
+   ventaglio per lato. L'area colorata è la quota. #}
+{% macro ventaglio(v) %}
+<svg class="c7-ventaglio" viewBox="0 0 {{ v.larghezza }} {{ v.altezza }}" role="img"
+     aria-label="{% for lato in v.lati %}{{ lato.nome }}: {{ lato.quota }}%{{ ', ' if not loop.last }}{% endfor %}">
+  <rect class="c7-cloth__felt" width="{{ v.larghezza }}" height="{{ v.altezza }}"/>
+  <rect class="c7-cloth__rail" width="{{ v.larghezza }}" height="16"/>
+  <path class="c7-ventaglio__buca" d="M{{ v.centro[0] - 15 }} 0H{{ v.centro[0] + 15 }}L{{ v.centro[0] + 11 }} 18H{{ v.centro[0] - 11 }}Z"/>
+  <g transform="translate({{ v.centro[0] }} {{ v.centro[1] }})">
+    {% for lato in v.lati %}
+    <path class="c7-ventaglio__contorno" d="{{ lato.contorno }}"/>
+    <path class="c7-ventaglio__pieno{{ ' is-debole' if lato.debole }}" d="{{ lato.pieno }}"/>
+    <text class="c7-ventaglio__quota{{ ' is-dentro' if lato.cifra_dentro }}" x="{{ lato.x }}" y="{{ lato.y + 5 }}">{{ lato.quota }}%</text>
+    {% endfor %}
+    <circle class="c7-ventaglio__bilia" r="8"/>
+  </g>
+  <text class="c7-ventaglio__nome" x="12" y="{{ v.altezza - 10 }}">{{ v.sinistra.nome }}</text>
+  <text class="c7-ventaglio__nome is-destra" x="{{ v.larghezza - 12 }}" y="{{ v.altezza - 10 }}">{{ v.destra.nome }}</text>
+</svg>
+{% endmacro %}

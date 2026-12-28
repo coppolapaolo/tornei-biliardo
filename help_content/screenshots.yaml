@@ -284,6 +284,12 @@ shots:
     caption: "La pagina di un esercizio: il disegno, le istruzioni, «Allenati», il grafico delle prove di chi guarda, il confronto con gli altri e le cinque bilie del voto."
     full_page: true
 
+  - id: esercizio-colpi
+    route: /challenges/4
+    as: Marco Rossi
+    caption: "Il panno con un punto per ogni colpo imbucato, la frase che dice da che parte si ferma la battente, le percentuali di imbucate e posizione."
+    clip: '[data-help="esercizio-colpi"]'
+
   # --- Allenarsi: la cornice di esecuzione e i tre modi -------------------
   # Le quattro figure qui sotto stanno in fila nella pagina «Gli esercizi» e
   # mostrano la stessa cornice con comandi diversi: il totale, il panno da

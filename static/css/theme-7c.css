@@ -5152,6 +5152,9 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 .c7-exstory__figure { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
 .c7-exstory__v { font-size: calc(44 * var(--c7-tpx-lento)); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 
+.c7-excard__title { margin: 0; font-size: calc(16 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
+.c7-cloth + .c7-excard__title { margin-top: 14px; }
+
 /* --- Gli obiettivi di allenamento (fase 7b, #316) ------------------------ */
 /* Titolo a sinistra, «dove sei / dove vuoi arrivare» a destra, e sotto la
    barra. `.c7-bar` c'e' gia': qui si aggiungono solo le due righe di testo e
@@ -5865,6 +5868,17 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-rosa__petalo--3 { fill: color-mix(in srgb, var(--c7-accent) 62%, var(--c7-card)); }
 .c7-rosa__petalo--4 { fill: color-mix(in srgb, var(--c7-accent) 46%, var(--c7-card)); }
 .c7-rosa__petalo--5 { fill: color-mix(in srgb, var(--c7-accent) 32%, var(--c7-card)); }
+
+.c7-ventaglio { display: block; width: 100%; max-width: 480px; height: auto; margin: 12px auto 0; border-radius: var(--c7-r-control); }
+.c7-ventaglio__buca { fill: #14181a; }
+.c7-ventaglio__contorno { fill: none; stroke: #fbfaf6; stroke-width: 1.4; stroke-dasharray: 5 5; opacity: .6; }
+.c7-ventaglio__pieno { fill: #fbfaf6; fill-opacity: .88; }
+.c7-ventaglio__pieno.is-debole { fill: var(--c7-ball-1); }
+.c7-ventaglio__bilia { fill: var(--c7-ball-1); stroke: #1b2124; stroke-width: 1.5; }
+.c7-ventaglio text { font-size: calc(14 * var(--c7-tpx)); font-weight: 800; fill: #fbfaf6; }
+.c7-ventaglio .c7-ventaglio__quota { font-size: calc(17 * var(--c7-tpx)); text-anchor: middle; }
+.c7-ventaglio .c7-ventaglio__quota.is-dentro { fill: #1b2124; }
+.c7-ventaglio__nome.is-destra { text-anchor: end; }
 
 .c7-filo { flex: none; width: 104px; height: 44px; }
 .c7-filo polyline { fill: none; stroke: var(--c7-accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }

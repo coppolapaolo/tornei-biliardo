@@ -32,6 +32,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
   numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
   (ADR-112).
+- **Dove si ferma la battente, e da che parte si sbaglia.** Nella pagina di un
+  esercizio colpo per colpo, le ultime cinque prove stanno insieme sul panno,
+  con la frase che dice da che parte ci si ferma. Un esercizio con due varianti,
+  come destra e sinistra, si vede come due ventagli aperti dalla stessa bilia:
+  più uno è pieno, più si fa da quella parte.
 - **La pagina di un esercizio racconta la tua storia.** Il disegno, le
   istruzioni e «Allenati» vengono prima. Poi ogni prova è un punto, la linea è
   la media di cinque e in oro c'è il record; accanto si legge quanto si è

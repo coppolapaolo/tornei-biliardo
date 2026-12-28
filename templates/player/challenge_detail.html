@@ -58,10 +58,12 @@
         <span class="c7-exstory__v">{{ storia.cifra }}</span>
         <span class="c7-rows__sub">
           {%- if challenge.pass_fail_only %}{{ ngettext("riuscita su %(n)s", "riuscite su %(n)s", storia.cifra|int, n=storia.contate) }}
+          {%- elif storia.contate == 1 %}{% if challenge.max_score %}{{ _("su %(n)s", n=challenge.max_score) }}{% endif %}
           {%- elif challenge.max_score %}{{ _("di media su %(max)s", max=challenge.max_score) }}
           {%- else %}{{ _("di media") }}{% endif -%}
         </span>
       </div>
+      {% if storia.grafico %}
       {% if challenge.pass_fail_only %}
       {{ g.scala(storia.grafico, _("Le tue prove nel tempo"), _("sì"), '', _("no")) }}
       {% else %}
@@ -73,6 +75,61 @@
         {%- if storia.grafico.media %} {{ _("La linea è la media di cinque.") }}{% endif -%}
         {%- if storia.record is not none %} {{ _("In oro il tuo record: %(n)s.", n=storia.record) }}{% endif -%}
       </p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {# ---------- Dove si ferma la battente ----------
+       Solo colpo per colpo. La nuvola mostra i soli colpi imbucati: per questo
+       accanto ci sono le Imbucate. #}
+    {% if ultimi_colpi %}
+    <section class="c7-stack" data-help="esercizio-colpi">
+      <div class="c7-card">
+        {% with target = ultimi_colpi.bersaglio, shots = ultimi_colpi.colpi, readonly = true, mirror = ultimi_colpi.specchio %}
+        {% include "challenge/_run_cloth.html" %}
+        {% endwith %}
+        <h2 class="c7-excard__title">{{ ultimi_colpi.lettura.headline }}</h2>
+        <p class="c7-stat__nota">{{ ultimi_colpi.lettura.detail }}</p>
+      </div>
+      <div class="c7-kpis">
+        <div class="c7-card">
+          <div class="c7-num-lg">{{ ultimi_colpi.imbucate }}%</div>
+          <div class="c7-rows__sub">{{ _("Imbucate") }}</div>
+        </div>
+        <div class="c7-card">
+          <div class="c7-num-lg">{{ ultimi_colpi.posizione }}%</div>
+          <div class="c7-rows__sub">{{ _("Nel riquadro") if ultimi_colpi.bersaglio.is_zone else _("Posizione") }}</div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {# ---------- Destra e sinistra, separate ----------
+       Due varianti provate si disegnano; negli altri casi restano righe. #}
+    {% if ventaglio %}
+    <section class="c7-card" data-help="esercizio-varianti">
+      <h2 class="c7-excard__title">{{ _("Una parte e l'altra") }}</h2>
+      {{ g.ventaglio(ventaglio) }}
+      <p class="c7-stat__nota" style="margin-top:10px">
+        {{- _("Più il ventaglio è pieno, più fai.") -}}
+        {% for riga in variant_lines %} {{ riga.label|capitalize }}: {{ ngettext("%(num)s prova", "%(num)s prove", riga.attempts) }}
+        {%- if riga.best is not none %}, {{ _("record %(best)s", best=riga.best) }}{% endif %}.{% endfor -%}
+      </p>
+    </section>
+    {% elif variant_lines %}
+    <section class="c7-rows" data-help="esercizio-varianti">
+      {% for riga in variant_lines %}
+      <div class="c7-rows__row">
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ riga.label }}</div>
+          <div class="c7-rows__sub">
+            {%- if not riga.attempts %}{{ _("mai provata") }}
+            {%- else %}{{ ngettext("%(num)s prova", "%(num)s prove", riga.attempts) }}{% if riga.best is not none %} · {{ _("record %(best)s", best=riga.best) }}{% endif %}{% endif -%}
+          </div>
+        </div>
+        {% if riga.quota is not none %}<span class="c7-num-lg">{{ riga.quota }}%</span>{% endif %}
+      </div>
+      {% endfor %}
     </section>
     {% endif %}
 
@@ -147,25 +204,6 @@
     {% else %}
     <div class="c7-kicker" style="text-align:center">{{ _("Provalo almeno una volta per poterlo votare") }}</div>
     {% endif %}
-    {% endif %}
-
-    {# ---------- Destra e sinistra, separate ---------- #}
-    {% if variant_lines %}
-    <section class="c7-rows" data-help="esercizio-varianti">
-      {% for riga in variant_lines %}
-      <div class="c7-rows__row">
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ riga.label }}</div>
-          <div class="c7-rows__sub">
-            {%- if not riga.attempts %}{{ _("mai provata") }}
-            {%- elif challenge.pass_fail_only %}{{ ngettext("riuscita %(ok)s volta su %(num)s", "riuscita %(ok)s volte su %(num)s", riga.attempts, ok=riga.passed_count) }}
-            {%- else %}{{ ngettext("%(num)s prova", "%(num)s prove", riga.attempts) }}{% if riga.best is not none %} · {{ _("record %(best)s", best=riga.best) }}{% endif %}{% endif -%}
-          </div>
-        </div>
-        {% if riga.average_pct is not none %}<span class="c7-num" style="font-size:calc(18 * var(--c7-tpx));font-weight:800">{{ riga.average_pct }}%</span>{% endif %}
-      </div>
-      {% endfor %}
-    </section>
     {% endif %}
 
     {# ---------- Correggere, duplicare, leggere i numeri: stessa regola delle route ----------

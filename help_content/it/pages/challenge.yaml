@@ -102,10 +102,15 @@ blocks:
   - type: list
     items:
       - "**Le tue ultime cinque**: la media delle prove più recenti, o quante ne hai riuscite. Da dieci prove in poi, se non sono tutte dello stesso giorno, accanto leggi quanto sei cambiato rispetto alle prime cinque."
-      - "**Il grafico**: ogni punto è una prova, la linea è la media di cinque, in oro c'è il tuo record. Tocca un punto per leggere giorno e risultato. Ci entrano le ultime quaranta."
+      - "**Il grafico**: ogni punto è una prova, la linea è la media di cinque, in oro c'è il tuo record. Tocca un punto per leggere giorno e risultato. Compare dalla terza prova, e ci entrano le ultime quaranta."
+      - "**Dove si ferma la battente**, negli esercizi che si registrano colpo per colpo e hanno un bersaglio: un punto per ogni colpo imbucato nelle ultime cinque prove, una frase che dice da che parte ti fermi più spesso, e quanto imbuchi."
       - "**Tutte le prove**: l'elenco completo, mese per mese, con le prove fatte nelle schede e in gara."
-      - "Se l'esercizio ha delle **varianti** — destra e sinistra, posizioni A e B — i tuoi risultati restano separati, una riga per variante: la differenza fra i due lati è proprio la cosa da sapere."
+      - "Se l'esercizio ha delle **varianti** — destra e sinistra, posizioni A e B — i tuoi risultati restano separati, perché la differenza fra i due lati è proprio la cosa da sapere. Quando le varianti sono due e le hai provate entrambe le vedi sul panno: più il ventaglio è pieno, più fai, e il lato più debole è in oro."
       - "**Il tuo voto** si dà toccando una bilia da **1 a 5**. Puoi votare un esercizio **dopo averlo provato almeno una volta**; il voto si cambia quando vuoi, e toccando di nuovo la tua bilia lo togli."
+
+  - type: shot
+    shot: esercizio-colpi
+    caption: "Colpo per colpo: dove si è fermata la battente nelle ultime prove."
 
   - type: note
     tone: info

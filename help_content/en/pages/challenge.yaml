@@ -101,10 +101,15 @@ blocks:
   - type: list
     items:
       - "**Your last five**: the average of your most recent attempts, or how many you made. From ten attempts on, unless they are all from the same day, you also read how much you changed since your first five."
-      - "**The chart**: each dot is an attempt, the line is the average of five, your best is in gold. Tap a dot to read its day and result. It holds the last forty."
+      - "**The chart**: each dot is an attempt, the line is the average of five, your best is in gold. Tap a dot to read its day and result. It appears from your third attempt and holds the last forty."
+      - "**Where the cue ball stops**, in drills recorded shot by shot that have a target: one dot for each pocketed shot in your last five attempts, a sentence saying which side you stop on most often, and how much you pocket."
       - "**All attempts**: the full list, month by month, including attempts from training sheets and competitions."
-      - "If the drill has **variants** — right and left, positions A and B — your results stay separate, one row per variant: the gap between the two sides is exactly what you want to know."
+      - "If the drill has **variants** — right and left, positions A and B — your results stay separate, because the gap between the two sides is exactly what you want to know. When there are two variants and you have tried both, you see them on the cloth: the fuller the fan, the better you do, and the weaker side is in gold."
       - "**Your rating** is given by tapping a ball from **1 to 5**. You can rate a drill **after trying it at least once**; you can change the rating whenever you like, and tapping your ball again removes it."
+
+  - type: shot
+    shot: esercizio-colpi
+    caption: "Shot by shot: where the cue ball stopped in your latest attempts."
 
   - type: note
     tone: info

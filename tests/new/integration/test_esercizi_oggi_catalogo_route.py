@@ -172,7 +172,7 @@ def test_la_pagina_racconta_le_proprie_prove_e_porta_all_elenco(app, client):
     assert "Allenati" in prima
     assert "Tutte le prove" not in prima
 
-    for punti in (4, 8):
+    for punti in (4, 5, 8):
         client.post(f"/challenges/{cid}/train", json={"score": punti})
     dopo = client.get(f"/challenges/{cid}").get_data(as_text=True)
     assert "di media su 10" in dopo
@@ -180,7 +180,7 @@ def test_la_pagina_racconta_le_proprie_prove_e_porta_all_elenco(app, client):
     assert f"/challenges/{cid}/prove" in dopo
 
     elenco = client.get(f"/challenges/{cid}/prove").get_data(as_text=True)
-    assert elenco.count("/challenges/attempt/") == 2
+    assert elenco.count("/challenges/attempt/") == 3
 
 
 def test_l_elenco_delle_prove_e_solo_il_proprio(app, client):
