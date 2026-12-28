@@ -827,6 +827,8 @@ Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-1
 - **All'ultimo triangolo** è una partita finita con un triangolo di scarto. Vale il punteggio finale, vantaggio dell'handicap compreso. Non contano le partite a set e quelle a tre.
 - **Alla pari** sono due giocatori con al massimo **50 punti** di Elo di differenza, prima della partita. Contano solo le partite che hanno mosso l'Elo.
 - **Contro le attese** si misura in **triangoli**: quelli vinti, e quelli attesi con la probabilità del motore dell'Elo. Con 50 punti di differenza il più forte dovrebbe vincere il 59% dei triangoli.
+- **I piazzamenti** contano le gare **concluse** di cui la vista mostra almeno una partita, con almeno due giocatori in classifica. Il posto è quello mostrato («Come si mostra il pari merito»).
+- **Davanti agli altri** è la parte degli altri giocatori in classifica arrivata **dopo**: chi è a pari merito non è dietro. Un quinto posto su 30 vale l'86%, un quinto su 6 il 20%. La media si dice da **5 gare** in su.
 - **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
 
 #### Proposta di match

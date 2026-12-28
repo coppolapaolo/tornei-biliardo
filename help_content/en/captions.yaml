@@ -61,6 +61,7 @@ disponibilita: "Your availability: which venues and which days you are willing t
 trova-giocatori: "Searching for opponents among players who declared the same availability."
 statistiche-panoramica: "Your statistics, Overview: your Elo over time and your year at the table."
 statistiche-partite: "Your statistics, Matches: who you beat, head-to-heads and disciplines."
+statistiche-gare: "Your statistics, Competitions: your finishing positions over time, podiums and latest competitions."
 richieste-gestore: "The status of your requests to become the manager of a venue."
 tabellone: "The knockout bracket: winners move up, losers are out."
 gara-tabellone-dettaglio: "A knockout competition: its page links through to the bracket."

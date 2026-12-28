@@ -113,3 +113,39 @@
   {% if numero %}<circle class="c7-bilia__disco" cx="50" cy="50" r="14"/><text x="50" y="56">{{ numero }}</text>{% endif %}
 </svg>
 {% endmacro %}
+
+
+{# Una scala nel tempo: un punto per fatto, alla sua quota, e la media mobile.
+   Come nella linea, solo il tratto si stira con la card. #}
+{% macro scala(s, etichetta, cima, meta, fondo) %}
+<div class="c7-linea c7-scala" role="img" aria-label="{{ etichetta }}">
+  <div class="c7-linea__campo">
+    {% for y, nome in [(s.cima, cima), (s.meta, meta), (s.fondo, fondo)] %}
+    <span class="c7-scala__riga{{ ' is-cima' if loop.first }}" style="top:{{ '%.2f'|format(y) }}%"><b>{{ nome }}</b></span>
+    {% endfor %}
+    {% if s.media %}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="c7-linea__tratto" points="{{ s.media }}"/></svg>
+    {% endif %}
+    {% for p in s.punti %}
+    <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(p.inizio) }}%;width:{{ '%.2f'|format(p.larghezza) }}%" data-dice="{{ p.segno.testo }}">
+      <i class="c7-scala__punto{{ ' c7-scala__punto--' ~ p.segno.medaglia if p.segno.medaglia }}{{ ' is-numero' if p.con_numero }}"
+         style="left:{{ '%.1f'|format((p.x - p.inizio) / p.larghezza * 100 if p.larghezza else 0) }}%;top:{{ '%.2f'|format(p.y) }}%">{{ p.segno.medaglia if p.con_numero }}</i>
+    </span>
+    {% endfor %}
+  </div>
+  <div class="c7-linea__mesi" aria-hidden="true">
+    {% for mese in s.mesi %}<span style="left:{{ '%.2f'|format(mese.x) }}%">{{ mese.primo|dateformat('MMM') }}</span>{% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+
+{# Due quote a confronto, una dentro l'altra. I numeri stanno scritti sotto. #}
+{% macro anelli(fuori=none, dentro=none) %}
+<svg class="c7-anelli" viewBox="0 0 100 100" aria-hidden="true">
+  {% for quota, raggio, dove in [(fuori, 43, 'fuori'), (dentro, 29, 'dentro')] %}
+  <circle class="c7-anelli__giro" cx="50" cy="50" r="{{ raggio }}"/>
+  {% if quota %}<circle class="c7-anelli__quota c7-anelli__quota--{{ dove }}" cx="50" cy="50" r="{{ raggio }}" pathLength="100" stroke-dasharray="{{ quota }} 100" transform="rotate(-90 50 50)"/>{% endif %}
+  {% endfor %}
+</svg>
+{% endmacro %}

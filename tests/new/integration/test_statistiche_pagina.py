@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import uuid
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 
 from models.base import db, utc_now
 from models.certificazione import Vista
+from models.classification.models import GaraClassification, RoundClassification
+from models.competition.models import Gara
+from models.dashboard.gara_cards import is_conclusa
+from models.giudizio.models import GiudizioGara
 from models.individual_match.match_models import IndividualMatch
 from models.match.models import Match
 from models.rating.models import MatchRatingHistory, RatingSystem
 from models.rating.storia import storia_di
 from models.statistiche.domanda import Domanda, Periodo
-from models.statistiche.pagina import pagina_panoramica, pagina_partite
-from models.status_enum import MatchStatus
+from models.statistiche.pagina import pagina_gare, pagina_panoramica, pagina_partite
+from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.training_sheet.models import TrainingSession, TrainingSheet
 from models.user.models import User
 
@@ -196,8 +200,91 @@ class TestPagina:
         assert pagina.partite.per_forza.fasce[2].esiti.vinte == 5
 
 
+def _gara(*ordine, stato=GaraStatus.COMPLETED, mostrate=None, **campi) -> Gara:
+    """Una gara di un turno, con i primi due dell'ordine che l'hanno giocata."""
+    base = dict(
+        number=1,
+        name=f"Gara {uuid.uuid4().hex[:6]}",
+        date=date.today(),
+        discipline=Discipline.NINE_BALL.value,
+        distance=5,
+        rounds_count=1,
+        current_round=1,
+        status=stato.value,
+    )
+    gara = Gara(**{**base, **campi})
+    db.session.add(gara)
+    db.session.flush()
+    db.session.add(
+        Match(
+            gara_id=gara.id,
+            round_number=1,
+            player1_id=ordine[0].id,
+            player2_id=ordine[1].id,
+            player1_score=5,
+            player2_score=2,
+            winner_id=ordine[0].id,
+            status=MatchStatus.CLOSED_UNILATERALLY.value,
+            ended_at=utc_now(),
+        )
+    )
+    for posto, giocatore in enumerate(ordine, 1):
+        db.session.add(
+            RoundClassification(
+                gara_id=gara.id, round_number=1, user_id=giocatore.id, position=posto
+            )
+        )
+        if stato is GaraStatus.COMPLETED:
+            db.session.add(
+                GaraClassification(
+                    gara_id=gara.id,
+                    user_id=giocatore.id,
+                    position=posto,
+                    shown_position=(mostrate or {}).get(posto),
+                )
+            )
+    db.session.flush()
+    return gara
+
+
+class TestGare:
+    def _arrivi(self, app, user, vista=Vista.CONFERMATE):
+        with app.test_request_context():
+            pagina = pagina_gare(Domanda.di(user.id, Periodo.SEMPRE, vista))
+        return pagina.gare.piazzamenti
+
+    def test_il_posto_e_quello_mostrato_a_pari_merito(self, app, db_session):
+        uno, due, tre = _utente(), _utente(), _utente()
+        _gara(uno, due, tre, mostrate={1: 1, 2: 1, 3: 3})
+        (arrivo,) = self._arrivi(app, due)
+        assert (arrivo.posto, arrivo.pari_merito, arrivo.dietro) == (1, True, 1)
+
+    def test_una_gara_in_corso_non_ha_ancora_un_piazzamento(self, app, db_session):
+        uno, due = _utente(), _utente()
+        _gara(uno, due, stato=GaraStatus.PLAYING, rounds_count=3)
+        assert self._arrivi(app, uno) == []
+
+    def test_finita_ma_non_ancora_chiusa_vale_l_ultimo_turno(self, app, db_session):
+        """Come nello storico: i turni sono giocati, manca solo «Termina»."""
+        uno, due, tre = _utente(), _utente(), _utente()
+        gara = _gara(uno, due, tre, stato=GaraStatus.PLAYING)
+        assert is_conclusa(gara)
+        (arrivo,) = self._arrivi(app, due)
+        assert (arrivo.posto, arrivo.giocatori) == (2, 3)
+
+    def test_chi_ha_detto_di_non_aver_giocato_non_ha_un_piazzamento(
+        self, app, db_session
+    ):
+        uno, due = _utente(), _utente()
+        gara = _gara(uno, due, attende_garanzia=True)
+        db.session.add(GiudizioGara(gara_id=gara.id, user_id=uno.id, non_giocata=True))
+        db.session.flush()
+        assert self._arrivi(app, uno) == []
+        assert len(self._arrivi(app, due)) == 1
+
+
 class TestRotta:
-    @pytest.mark.parametrize("sezione", ["panoramica", "partite", "inventata"])
+    @pytest.mark.parametrize("sezione", ["panoramica", "partite", "gare", "inventata"])
     def test_senza_partite_si_apre_e_dice_cosa_fare(self, logged_in_client, sezione):
         client, _user = logged_in_client()
         risposta = client.get(f"/player/statistiche?sezione={sezione}")
@@ -230,6 +317,19 @@ class TestRotta:
         }
         for pezzo in attesi[sezione]:
             assert pezzo in pagina, pezzo
+
+    def test_la_sezione_gare_mostra_scala_podi_e_anelli(self, logged_in_client):
+        client, user = logged_in_client()
+        altro, terzo = _utente(), _utente()
+        gara = _gara(user, altro, terzo)
+        _sfida(user, altro)
+        db.session.commit()
+
+        pagina = client.get("/player/statistiche?sezione=gare").get_data(as_text=True)
+
+        for pezzo in ("c7-scala__punto--1", "c7-pos--1", "c7-anelli", gara.name):
+            assert pezzo in pagina, pezzo
+        assert "I tuoi piazzamenti" in pagina
 
     def test_chi_non_e_entrato_va_al_login(self, app):
         risposta = app.test_client().get("/player/statistiche")

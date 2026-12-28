@@ -185,6 +185,17 @@ blocks:
       - "**By discipline** — the ring around the ball is the share of matches won."
       - "**TPA** — if you keep the scoresheet: how it moves, and which errors cost you points."
 
+  - type: shot
+    shot: statistiche-gare
+
+  - type: list
+    title: "Competitions"
+    items:
+      - "**You finish ahead of** — on average, how many of the other players you leave behind. Fifth out of 30 is worth more than fifth out of 6. Whoever ties with you does not count as behind."
+      - "**The scale** — a dot for every finished competition: first place at the top, last at the bottom. Podiums wear the colour of the medal, and the line is the average of your last five competitions."
+      - "**Podiums** and **Latest competitions** — tap a competition to open it."
+      - "**In competitions and individual matches** — how many matches you win in each."
+
   - type: note
     tone: info
     title: "With only a few matches"

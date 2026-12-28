@@ -5828,6 +5828,26 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-linea__mesi { position: relative; height: calc(18 * var(--c7-tpx)); margin-right: 6px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-linea-testo); }
 .c7-linea__mesi span { position: absolute; top: 4px; }
 
+/* La scala: punti separati, e le medaglie nei colori del podio. */
+.c7-scala .c7-linea__campo { height: 200px; border-bottom: 0; }
+/* Il primo e l'ultimo punto stanno sul bordo: il margine li tiene nella card. */
+.c7-scala .c7-linea__campo, .c7-scala .c7-linea__mesi { margin-inline: 10px; }
+.c7-scala__riga { position: absolute; left: 0; right: 0; border-top: 1px solid var(--c7-line); padding-top: 3px; text-align: right; line-height: 1; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
+/* «Primo» sta sopra la sua riga: sotto ci passano le medaglie. */
+.c7-scala__riga.is-cima { padding: 0; }
+.c7-scala__riga.is-cima b { position: absolute; right: 0; bottom: 3px; }
+.c7-scala__riga b { font-weight: inherit; }
+.c7-scala__punto {
+  position: absolute; display: grid; place-items: center; width: 12px; height: 12px; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px solid var(--c7-card); background: var(--c7-chart-mid); pointer-events: none;
+  font-style: normal; font-family: var(--c7-font-mono); font-size: calc(11 * var(--c7-tpx)); font-weight: 800; line-height: 1;
+}
+.c7-scala__punto--1 { background: var(--c7-oro); color: var(--c7-oro-ink); }
+.c7-scala__punto--2 { background: var(--c7-argento); color: var(--c7-argento-ink); }
+.c7-scala__punto--3 { background: var(--c7-bronzo); color: var(--c7-bronzo-ink); }
+.c7-scala__punto.is-numero { width: calc(20 * var(--c7-tpx)); height: calc(20 * var(--c7-tpx)); }
+.c7-linea__striscia.is-on .c7-scala__punto { border-color: var(--c7-ink); }
+
 .c7-anno, .c7-rosa { display: block; width: 100%; max-width: 400px; height: auto; margin: 10px auto 0; }
 .c7-anno text { text-anchor: middle; }
 .c7-anno__mese { font-size: calc(12 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink-muted); }
@@ -5872,6 +5892,12 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-bilia__disco { fill: #fff; }
 .c7-bilia text { text-anchor: middle; font-size: calc(17 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-ink); }
 
+.c7-anelli { display: block; width: 100%; max-width: 190px; margin: 14px auto 0; }
+.c7-anelli circle { fill: none; stroke-width: 11; }
+.c7-anelli__giro { stroke: var(--c7-chart-soft); }
+.c7-anelli__quota--fuori { stroke: var(--c7-accent); }
+.c7-anelli__quota--dentro { stroke: var(--c7-accent-bright); }
+
 /* --------------------------------------------------------------------------
    «Le tue statistiche» (ADR-111): una colonna sul telefono, dodici da lg.
    -------------------------------------------------------------------------- */
@@ -5901,6 +5927,11 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-stat__due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .c7-stat__due > div { padding: 14px; border-radius: var(--c7-r-control); background: var(--c7-sunken); }
 .c7-stat__due .c7-num-xl { display: block; line-height: 1.1; }
+.c7-stat__due--nudo > div { padding: 0; background: none; text-align: center; }
+.c7-stat__due--nudo b, .c7-stat__due--nudo .c7-num-lg { display: block; }
+.c7-stat__podi .c7-pos { margin: 0 auto 8px; }
+.c7-stat__migliore { margin-top: 14px; border-top: 1px solid var(--c7-line); padding-top: 14px; }
+.c7-stat__riga > i { color: var(--c7-ink-faint); }
 .c7-stat__tre, .c7-stat__bilie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; margin-top: 12px; text-align: center; }
 .c7-stat__tre b, .c7-stat__bilie b { display: block; font-size: calc(13 * var(--c7-tpx)); line-height: 1.3; }
 .c7-stat__bilie b { margin-top: 8px; }
@@ -5924,4 +5955,5 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
   .c7-stat__fatti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .c7-stat__fatto + .c7-stat__fatto { border-top: 0; }
   .c7-stat--7 .c7-linea__campo { height: 280px; }
+  .c7-stat--7 .c7-scala .c7-linea__campo { height: 260px; }
 }

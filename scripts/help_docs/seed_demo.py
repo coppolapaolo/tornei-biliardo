@@ -2737,6 +2737,89 @@ DEMO_RIVALI = [
     ("Marta Longo", "marta.longo@example.com", 1120),
     ("Fabio Pace", "fabio.pace@example.com", 1040),
 ]
+#: Chi riempie le gare di un anno insieme ai rivali: serve solo in classifica.
+DEMO_COMPARSE = [
+    ("Ivan Sala", "ivan.sala@example.com", 1300),
+    ("Laura Vitali", "laura.vitali@example.com", 1230),
+    ("Omar Fontana", "omar.fontana@example.com", 1210),
+    ("Tina Gallo", "tina.gallo@example.com", 1160),
+    ("Ugo Marini", "ugo.marini@example.com", 1100),
+    ("Vera Leone", "vera.leone@example.com", 1060),
+]
+
+
+def _un_anno_di_gare(db, director, venue) -> None:
+    """Quattordici serate concluse, una ogni tre settimane, con la classifica.
+
+    Si scrivono già finite: giocarle turno per turno darebbe la stessa pagina
+    in molto più tempo. Della protagonista ci sono le partite, degli altri il
+    posto in classifica.
+    """
+    from models.classification.models import GaraClassification
+    from models.competition.models import Gara, Inscription
+    from models.match.models import Match
+    from models.rating.rack_engine import probabilita_rack
+    from models.status_enum import Discipline, GaraStatus, MatchStatus
+
+    io = _utente_demo(*DEMO_STATISTICHE)
+    altri = [
+        (_utente_demo(nome, email), forza)
+        for nome, email, forza in DEMO_RIVALI + DEMO_COMPARSE
+    ]
+    db.session.commit()
+
+    caso = random.Random(SEED)
+    for numero in range(1, 15):
+        giorni_fa = 21 * (15 - numero)
+        mia_forza = 1290 - giorni_fa / 3
+        presenti = caso.sample(altri, caso.randint(6, len(altri)))
+        # In una serata sola la forza conta, ma non decide.
+        serata = sorted(
+            [(io, mia_forza), *presenti],
+            key=lambda chi: chi[1] + caso.gauss(0, 110),
+            reverse=True,
+        )
+        gara = Gara(
+            number=numero,
+            name=f"Serata del martedì {numero}",
+            date=date.today() - timedelta(days=giorni_fa),
+            time=time(20, 30),
+            discipline=Discipline.NINE_BALL.value,
+            distance=4,
+            rounds_count=3,
+            current_round=3,
+            status=GaraStatus.COMPLETED.value,
+            director_id=director.id,
+            billiard_hall_id=venue.id,
+            location=venue.name,
+        )
+        db.session.add(gara)
+        db.session.flush()
+        for posto, (chi, _forza) in enumerate(serata, 1):
+            db.session.add(Inscription(gara_id=gara.id, user_id=chi.id))
+            db.session.add(
+                GaraClassification(gara_id=gara.id, user_id=chi.id, position=posto)
+            )
+        for turno, (rivale, forza) in enumerate(caso.sample(presenti, 3), 1):
+            punti = [0, 0]
+            while max(punti) < gara.distance:
+                vince = caso.random() < probabilita_rack(mia_forza, forza)
+                punti[0 if vince else 1] += 1
+            db.session.add(
+                Match(
+                    gara_id=gara.id,
+                    round_number=turno,
+                    player1_id=io.id,
+                    player2_id=rivale.id,
+                    player1_score=punti[0],
+                    player2_score=punti[1],
+                    winner_id=(io if punti[0] > punti[1] else rivale).id,
+                    status=MatchStatus.CLOSED_UNILATERALLY.value,
+                    ended_at=datetime.combine(gara.date, time(21, 0)),
+                )
+            )
+    db.session.commit()
+    log(f"statistiche: un anno di gare per {io.username}")
 
 
 def _un_anno_di_statistiche(db) -> None:
@@ -2888,6 +2971,7 @@ def main() -> int:
         _citta_e_zona(db, players, venue)
         _gara_di_chi_organizza_da_se(db, players, venue)
         _un_anno_di_statistiche(db)
+        _un_anno_di_gare(db, director, venue)
 
         print("\nFatto. Credenziali dimostrative:")
         print(f"  direttore: {DEMO_DIRECTOR[0]} / {DEMO_PASSWORD}")

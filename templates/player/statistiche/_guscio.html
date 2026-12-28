@@ -25,7 +25,7 @@
     <input type="hidden" name="sezione" value="{{ sezione }}">
     <input type="hidden" name="periodo" value="{{ domanda.periodo.value }}">
     <nav class="c7-seg" aria-label="{{ _('Sezioni') }}">
-      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite"))] %}
+      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite")), ('gare', _("Gare"))] %}
       <a class="c7-seg__item{{ ' is-on' if chiave == sezione }}" href="{{ indirizzo(sezione=chiave) }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
@@ -50,14 +50,18 @@
     <div class="c7-empty__ico"><i class="fas fa-chart-line"></i></div>
     <div class="c7-empty__title">{{ _("Ancora niente da raccontare") }}</div>
     <p class="c7-empty__text">
+      {% block vuota_testo %}
       {% if domanda.dal %}
       {{ _("In questo periodo non ci sono partite. Prova con un periodo più lungo, o gioca la prossima.") }}
       {% else %}
       {{ _("Le statistiche nascono dalla prima partita conclusa, in gara o in una sfida.") }}
       {% endif %}
+      {% endblock %}
     </p>
     <div class="c7-empty__actions">
+      {% block vuota_azione %}
       <a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-primary"><i class="fas fa-plus"></i>&nbsp;{{ _("Proponi una sfida") }}</a>
+      {% endblock %}
     </div>
   </div>
   {% else %}

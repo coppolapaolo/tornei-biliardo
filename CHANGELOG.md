@@ -19,6 +19,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Nelle tue statistiche, la sezione Gare.** Ogni gara conclusa è un punto fra
+  il primo e l'ultimo posto, con i podi nei colori delle medaglie e la media
+  delle ultime cinque. Dice davanti a quanti arrivi, così un quinto posto su 30
+  vale più di un quinto su 6, e quanto vinci in gara e nelle sfide.
 - **«Le tue statistiche», gare e sfide insieme.** La Panoramica mostra l'Elo nel
   tempo, l'anno al tavolo come un quadrante (partite fuori, allenamento dentro)
   e tre cose che i numeri dicono di te. Partite mostra contro chi vinci, una

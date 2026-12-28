@@ -15,8 +15,8 @@ pagina disegnava i suoi, quasi sempre barre.
 ## Decisione
 
 **Una pagina sola, «Le tue statistiche»** (`player.statistiche`), a sezioni. Le
-prime due sono Panoramica e Partite; Gare e Allenamento arrivano dopo, e fino ad
-allora la Panoramica porta alle pagine di oggi. `/match/statistics` porta alla
+prime tre sono Panoramica, Partite e Gare; Allenamento arriva dopo, e fino ad
+allora la Panoramica porta alla pagina di oggi. `/match/statistics` porta alla
 sezione Partite.
 
 **La compone `models/statistiche/`, che legge soltanto**, come la pagina della
