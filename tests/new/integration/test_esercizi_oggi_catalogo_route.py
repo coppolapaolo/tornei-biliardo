@@ -7,6 +7,7 @@ arrivi sulla prova.
 
 from __future__ import annotations
 
+import re
 import uuid
 
 from models.base import db
@@ -196,3 +197,24 @@ def test_l_elenco_delle_prove_e_solo_il_proprio(app, client):
     elenco = client.get(f"/challenges/{cid}/prove").get_data(as_text=True)
     assert "Non hai ancora provato questo esercizio." in elenco
     assert "/challenges/attempt/" not in elenco
+
+
+def test_ho_finito_racconta_oggi_e_la_nota_torna_li(app, client):
+    with app.app_context():
+        cid = _esercizio(f"Fine {uuid.uuid4().hex[:5]}")
+        player = _utente()
+    _login(client, player)
+    fine = f"/challenges/{cid}/train/finished"
+    assert client.get(fine).status_code == 302
+
+    for punti in (4, 8):
+        client.post(f"/challenges/{cid}/train", json={"score": punti})
+    assert fine in client.get(f"/challenges/{cid}/train").get_data(as_text=True)
+    pagina = client.get(fine).get_data(as_text=True)
+    assert "su 10, in 2 prove" in pagina
+
+    nota = re.search(r"/challenges/train/summary/\d+/notes", pagina)
+    assert nota is not None
+    risposta = client.post(nota.group(), data={"notes": "Tavolo 4"})
+    assert risposta.location.endswith(fine)
+    assert "Tavolo 4" in client.get(fine).get_data(as_text=True)

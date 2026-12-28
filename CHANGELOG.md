@@ -32,6 +32,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
   numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
   (ADR-112).
+- **«Ho finito» dice com'è andata.** Finito un esercizio col totale si vede la
+  media di oggi contro quella di prima, una bilia per prova, il record se è
+  stato battuto e a che punto è l'obiettivo. Sotto c'è l'esercizio da fare
+  adesso: la stessa abilità, un gradino sopra se è andata bene, uno sotto se è
+  andata male. Prima si tornava a «Oggi» senza una parola.
 - **Dove si ferma la battente, e da che parte si sbaglia.** Nella pagina di un
   esercizio colpo per colpo, le ultime cinque prove stanno insieme sul panno,
   con la frase che dice da che parte ci si ferma. Un esercizio con due varianti,

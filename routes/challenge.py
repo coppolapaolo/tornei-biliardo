@@ -1394,6 +1394,20 @@ def training_shot_close(challenge_id):
     )
 
 
+@challenge_bp.route("/<int:challenge_id>/train/finished")
+@login_required
+def training_finished(challenge_id):
+    """«Ho finito»: le prove di oggi su un esercizio, e che cosa fare adesso."""
+    from models.challenge.fine_esercizio import fine_esercizio
+    from utils.local_time import resolve_timezone
+
+    challenge = db.get_or_404(Challenge, challenge_id)
+    fine = fine_esercizio(challenge, current_user.id, resolve_timezone())
+    if fine is None:
+        return redirect(url_for("challenge.today"))
+    return render_template("challenge/finished.html", challenge=challenge, fine=fine)
+
+
 @challenge_bp.route("/train/summary/<int:attempt_id>")
 @login_required
 def training_summary(attempt_id):
@@ -1443,9 +1457,15 @@ def training_notes(attempt_id):
         )
         return {}
 
+    # Colpo per colpo la fine è della prova; altrimenti è delle prove di oggi.
+    ritorno = (
+        url_for("challenge.training_summary", attempt_id=attempt_id)
+        if attempt.shots
+        else url_for("challenge.training_finished", challenge_id=attempt.challenge_id)
+    )
     return handle_service_action(
         action=_salva,
-        redirect_url=url_for("challenge.training_summary", attempt_id=attempt_id),
+        redirect_url=ritorno,
         success_message=_("Note salvate."),
         error_prefix=None,
     )

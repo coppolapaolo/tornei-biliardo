@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "Skill drills you do on your own: for practice and — inside a competition — for settling tie-breaks."
 screens: [challenge.today, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
-  challenge.training_summary,
+  challenge.training_summary, challenge.training_finished,
   challenge.start_attempt, challenge.attempt_detail, challenge.create_challenge,
   challenge.edit_challenge, challenge.duplicate_challenge, challenge.challenge_statistics, player.challenge_detail]
 related: [disegnare_un_drill, numero_dispari, esami]
@@ -159,7 +159,8 @@ blocks:
       - title: "Try again as often as you like"
         text: "The attempt shows up straight away in today's list and the chart grows by one bar. You are ready for the next one, and the phone screen stays on while you practise. With no signal the attempt stays on the phone and goes by itself when the network is back: keep the page open, or open the site again later."
       - title: "When you have had enough, tap «I'm done»"
-        text: "You go back to «Today», where the drill you just did waits at the top for next time. The attempts stay in your history."
+        text: "You see how it went: today's average against the one before, your best if you beat it, how far your goal is. Below is the drill to do next, and you can leave a note. «Close» goes back to «Today»."
+        shot: fine-esercizio
 
   - type: note
     tone: info

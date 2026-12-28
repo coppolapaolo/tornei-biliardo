@@ -595,6 +595,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "challenge.training_outcome": {"player", "director"},
     # La fine della sessione: il riepilogo della prova e le sue note.
     "challenge.training_summary": {"player", "director"},
+    "challenge.training_finished": {"player", "director"},
     "challenge.training_notes": {"player", "director"},
     # === Schede di allenamento (ADR-067) ===
     # Una scheda è di chi la compone, e il servizio non ne mostra di altri:

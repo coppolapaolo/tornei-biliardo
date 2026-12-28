@@ -206,3 +206,21 @@
   <text class="c7-ventaglio__nome is-destra" x="{{ v.larghezza - 12 }}" y="{{ v.altezza - 10 }}">{{ v.destra.nome }}</text>
 </svg>
 {% endmacro %}
+
+
+{# Le prove di oggi, una bilia per prova col suo numero. Il tratteggio è la
+   media di prima; in oro il record. #}
+{% macro biglie(b, etichetta) %}
+<svg class="c7-biglie" viewBox="0 0 {{ b.larghezza }} {{ b.altezza }}" role="img"
+     aria-label="{{ etichetta }}: {% for p in b.posate %}{{ p.bilia.scritta }}{{ ', ' if not loop.last }}{% endfor %}">
+  {% if b.riferimento is not none %}
+  <line class="c7-biglie__media" x1="0" x2="{{ b.larghezza }}" y1="{{ b.riferimento }}" y2="{{ b.riferimento }}"/>
+  <text class="c7-biglie__nome" x="{{ b.larghezza }}" y="{{ b.riferimento - 7 }}">{{ _("media di prima") }}</text>
+  {% endif %}
+  <polyline class="c7-biglie__filo" points="{{ b.filo }}"/>
+  {% for p in b.posate %}
+  <circle class="c7-biglie__bilia{{ ' is-record' if p.bilia.oro }}" cx="{{ p.x }}" cy="{{ p.y }}" r="{{ b.raggio }}"/>
+  <text class="c7-biglie__cifra" x="{{ p.x }}" y="{{ p.y + 4.5 }}">{{ p.bilia.scritta }}</text>
+  {% endfor %}
+</svg>
+{% endmacro %}

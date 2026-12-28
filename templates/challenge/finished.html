@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{# «Ho finito», per gli esercizi col totale: oggi contro il solito, il record se
+   c'è, l'obiettivo, e l'esercizio dopo. Colpo per colpo c'è `summary.html`. #}
+
+{% block title %}{{ challenge.get_display_name() }} - {{ _("Com'è andata") }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}"
+   aria-label="{{ _('Torna all\'esercizio') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ challenge.get_display_name() }}{% endblock %}
+{% block page_sub %}{{ _("Com'è andata") }}{% endblock %}
+
+{% block content %}
+<div style="max-width:720px">
+  <div class="c7-stack">
+
+    <section class="c7-card c7-card--accent" data-help="fine-esercizio-oggi">
+      <div class="c7-kicker">{{ _("Oggi") if challenge.pass_fail_only else _("Media di oggi") }}</div>
+      <div class="c7-exam__total">
+        <span class="c7-exam__total-v">{{ fine.cifra }}</span>
+        <span class="c7-exam__total-max">{{ fine.accanto }}</span>
+      </div>
+      <p style="margin:0;font-weight:700">{{ fine.frase }}</p>
+      {% if fine.grafico.posate|length > 1 %}
+      {{ g.biglie(fine.grafico, _("Le prove di oggi")) }}
+      {% endif %}
+    </section>
+
+    {% if fine.record %}
+    <section class="c7-card d-flex align-items-center gap-3">
+      <span class="c7-tile c7-tile--oro"><i class="fas fa-star" aria-hidden="true"></i></span>
+      <div>
+        <div class="c7-rows__title">
+          {%- if challenge.max_score %}{{ _("Nuovo record: %(n)s su %(max)s", n=fine.record.valore, max=challenge.max_score) }}
+          {%- else %}{{ _("Nuovo record: %(n)s", n=fine.record.valore) }}{% endif -%}
+        </div>
+        <div class="c7-rows__sub">{{ _("Prima era %(n)s, del %(giorno)s.", n=fine.record.prima, giorno=fine.record.del_giorno|dateformat('d MMMM y')) }}</div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% for obiettivo in fine.obiettivi %}
+    <section class="c7-card d-flex align-items-center gap-3">
+      <div class="flex-fill" style="min-width:0">
+        <div class="c7-kicker">{{ _("Obiettivo raggiunto") if obiettivo.reached else _("Il tuo obiettivo") }}</div>
+        <div class="c7-rows__title">{{ obiettivo.title }}</div>
+      </div>
+      <span class="c7-num-lg" style="white-space:nowrap">{{ obiettivo.current_label }} / {{ obiettivo.target }}{{ obiettivo.unit }}</span>
+    </section>
+    {% endfor %}
+
+    {% if fine.prossimo %}
+    {% set dopo = fine.prossimo.challenge %}
+    <a class="c7-card c7-dopo" data-help="fine-esercizio-dopo"
+       href="{{ url_for('challenge.training_session', challenge_id=dopo.id) }}">
+      {% if dopo.image_filename %}
+      <img class="c7-dopo__img" src="{{ challenge_image_url(dopo) }}" alt="" onerror="this.style.display='none'">
+      {% endif %}
+      <span class="flex-fill" style="min-width:0">
+        <span class="c7-kicker d-block">{{ fine.prossimo.kicker }}</span>
+        <span class="c7-rows__title d-block">{{ dopo.get_display_name() }}</span>
+        <span class="c7-rows__sub d-block">{{ fine.prossimo.reason }}</span>
+      </span>
+      <i class="fas fa-play" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+
+    {# La nota resta sull'ultima prova: «tavolo 4, panno lento» spiega un
+       punteggio basso, ma solo se lo si scrive adesso. #}
+    <details class="c7-card c7-run__fold" {% if fine.nota %}open{% endif %}>
+      <summary>{{ _("Una nota su oggi") }}</summary>
+      <form method="POST" action="{{ url_for('challenge.training_notes', attempt_id=fine.ultima.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea class="form-control" name="notes" rows="3" aria-label="{{ _('Una nota su oggi') }}"
+                  placeholder="{{ _('Tavolo 4, panno lento. Stecca nuova.') }}">{{ fine.nota or '' }}</textarea>
+        <button type="submit" class="btn btn-secondary w-100" style="margin-top:12px">{{ _("Salva la nota") }}</button>
+      </form>
+    </details>
+  </div>
+
+  <div class="c7-actionbar">
+    <a href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}" class="btn btn-secondary">{{ _("La tua storia") }}</a>
+    <a href="{{ url_for('challenge.today') }}" class="btn btn-primary">{{ _("Chiudi") }}</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Una prova rimasta senza rete può arrivare al server adesso: i conti di
+  // questa pagina si rifanno con lei dentro.
+  document.addEventListener('c7:prova-risposta', function (evento) {
+    if (evento.detail.recordUrl === {{ url_for('challenge.training_session', challenge_id=challenge.id)|tojson }}) {
+      location.replace(location.href);
+    }
+  });
+</script>
+{% endblock %}

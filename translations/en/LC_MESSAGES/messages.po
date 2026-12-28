@@ -474,47 +474,64 @@ msgstr ""
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr "The drill needs instructions for whoever plays it"
 
-#: models/challenge/consigli.py:109 models/challenge/consigli.py:123
+#: models/challenge/consigli.py:116 models/challenge/consigli.py:130
 msgid "Per il tuo obiettivo"
 msgstr "For your goal"
 
-#: models/challenge/consigli.py:111
+#: models/challenge/consigli.py:118
 #, python-format
 msgid "Sei a %(ora)s, il traguardo è %(t)s."
 msgstr "You are at %(ora)s, the target is %(t)s."
 
-#: models/challenge/consigli.py:125
+#: models/challenge/consigli.py:132
 #, python-format
 msgid "Allena %(voce)s, la categoria che ti sei dato."
 msgstr "Train %(voce)s, the category you set yourself."
 
-#: models/challenge/consigli.py:179
+#: models/challenge/consigli.py:184
 msgid "Dove sei indietro"
 msgstr "Where you are behind"
 
-#: models/challenge/consigli.py:181
+#: models/challenge/consigli.py:186
 #, python-format
 msgid "%(voce)s è la tua banda più bassa: %(q)s%%."
 msgstr "%(voce)s is your lowest band: %(q)s%%."
 
-#: models/challenge/consigli.py:200
+#: models/challenge/consigli.py:205
 msgid "Fermo da un po'"
 msgstr "Untouched for a while"
 
-#: models/challenge/consigli.py:201
+#: models/challenge/consigli.py:206
 #, python-format
 msgid "Non lo provi da %(n)s giorni."
 msgstr "You have not tried it for %(n)s days."
 
-#: models/challenge/consigli.py:227 templates/challenge/_exercise_bits.html:45
+#: models/challenge/consigli.py:232 templates/challenge/_exercise_bits.html:45
 #: templates/exam/catalog.html:32
 msgid "Mai provato"
 msgstr "Never tried"
 
-#: models/challenge/consigli.py:228
+#: models/challenge/consigli.py:233
 #, python-format
 msgid "Chi ha la tua forza ci arriva al %(q)s%%."
 msgstr "Players of your strength get to %(q)s%%."
+
+#: models/challenge/consigli.py:270 models/challenge/consigli.py:300
+#: templates/player/statistiche/_carte.html:100
+msgid "Adesso"
+msgstr "Now"
+
+#: models/challenge/consigli.py:271
+msgid "Allena la stessa abilità."
+msgstr "It trains the same skill."
+
+#: models/challenge/consigli.py:302
+msgid "Stessa abilità, un gradino sopra."
+msgstr "Same skill, one step up."
+
+#: models/challenge/consigli.py:304
+msgid "Stessa abilità, un gradino sotto."
+msgstr "Same skill, one step down."
 
 #: models/challenge/difficulty.py:78
 #, python-format
@@ -656,6 +673,7 @@ msgstr "."
 
 #: models/challenge/execution_view.py:129
 #: templates/challenge/_run_progress.html:41
+#: templates/challenge/finished.html:28
 msgid "Le prove di oggi"
 msgstr "Today's attempts"
 
@@ -707,6 +725,52 @@ msgid "Oggi %(num)s riuscita su %(n)s."
 msgid_plural "Oggi %(num)s riuscite su %(n)s."
 msgstr[0] "Today %(num)s passed out of %(n)s."
 msgstr[1] "Today %(num)s passed out of %(n)s."
+
+#: models/challenge/fine_esercizio.py:102
+#, python-format
+msgid "riuscite su %(num)s prova"
+msgid_plural "riuscite su %(num)s prove"
+msgstr[0] "made out of %(num)s attempt"
+msgstr[1] "made out of %(num)s attempts"
+
+#: models/challenge/fine_esercizio.py:104
+#, python-format
+msgid "in %(num)s prova"
+msgid_plural "in %(num)s prove"
+msgstr[0] "in %(num)s attempt"
+msgstr[1] "in %(num)s attempts"
+
+#: models/challenge/fine_esercizio.py:106 templates/challenge/summary.html:30
+#: templates/challenge/training.html:40 templates/challenge/training.html:171
+#: templates/exam/session.html:238 templates/player/challenge_detail.html:61
+#: templates/sheet/_run_dock.html:91 templates/sheet/_run_dock.html:121
+#, python-format
+msgid "su %(n)s"
+msgstr "out of %(n)s"
+
+#: models/challenge/fine_esercizio.py:113
+msgid "È la tua prima volta su questo esercizio."
+msgstr "This is your first time on this drill."
+
+#: models/challenge/fine_esercizio.py:115
+#, python-format
+msgid "Di solito ne riesci %(n)s su 100."
+msgstr "You usually make %(n)s out of 100."
+
+#: models/challenge/fine_esercizio.py:119
+#, python-format
+msgid "Come la tua media di prima: %(media)s."
+msgstr "Same as your average before today: %(media)s."
+
+#: models/challenge/fine_esercizio.py:122
+#, python-format
+msgid "%(n)s sopra la tua media di prima: %(m)s."
+msgstr "%(n)s above your average before today: %(m)s."
+
+#: models/challenge/fine_esercizio.py:123
+#, python-format
+msgid "%(n)s sotto la tua media di prima: %(m)s."
+msgstr "%(n)s below your average before today: %(m)s."
 
 #: models/challenge/models.py:386
 #, python-format
@@ -7842,36 +7906,36 @@ msgstr "The point on the cloth cannot be read."
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1449 routes/sheet/run.py:274
+#: routes/challenge.py:1469 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1662
+#: routes/challenge.py:1682
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1706 templates/challenge/catalog.html:140
+#: routes/challenge.py:1726 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1743
+#: routes/challenge.py:1763
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1806
+#: routes/challenge.py:1826
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1852
+#: routes/challenge.py:1872
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1888
+#: routes/challenge.py:1908
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1898
+#: routes/challenge.py:1918
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -10272,7 +10336,7 @@ msgid "Informazione"
 msgstr "Information"
 
 #: templates/base.html:422 templates/base.html:699
-#: templates/challenge/form.html:27
+#: templates/challenge/finished.html:86 templates/challenge/form.html:27
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
@@ -16424,6 +16488,64 @@ msgstr ""
 msgid "Togli i filtri"
 msgstr "Clear the filters"
 
+#: templates/challenge/finished.html:7 templates/challenge/finished.html:14
+msgid "Com'è andata"
+msgstr "How it went"
+
+#: templates/challenge/finished.html:11 templates/challenge/prove.html:9
+#: templates/challenge/prove.html:15 templates/challenge/start_attempt.html:7
+#: templates/challenge/statistics.html:17
+#: templates/player/challenge_attempt_detail.html:12
+msgid "Torna all'esercizio"
+msgstr "Back to the drill"
+
+#: templates/challenge/finished.html:21
+msgid "Oggi"
+msgstr "Today"
+
+#: templates/challenge/finished.html:21
+msgid "Media di oggi"
+msgstr "Today's average"
+
+#: templates/challenge/finished.html:37
+#, python-format
+msgid "Nuovo record: %(n)s su %(max)s"
+msgstr "New best: %(n)s out of %(max)s"
+
+#: templates/challenge/finished.html:38
+#, python-format
+msgid "Nuovo record: %(n)s"
+msgstr "New best: %(n)s"
+
+#: templates/challenge/finished.html:40
+#, python-format
+msgid "Prima era %(n)s, del %(giorno)s."
+msgstr "It was %(n)s, from %(giorno)s."
+
+#: templates/challenge/finished.html:48
+msgid "Obiettivo raggiunto"
+msgstr "Goal reached"
+
+#: templates/challenge/finished.html:48
+msgid "Il tuo obiettivo"
+msgstr "Your goal"
+
+#: templates/challenge/finished.html:74 templates/challenge/finished.html:77
+msgid "Una nota su oggi"
+msgstr "A note about today"
+
+#: templates/challenge/finished.html:78 templates/challenge/summary.html:111
+msgid "Tavolo 4, panno lento. Stecca nuova."
+msgstr "Table 4, slow cloth. New cue."
+
+#: templates/challenge/finished.html:79
+msgid "Salva la nota"
+msgstr "Save the note"
+
+#: templates/challenge/finished.html:85
+msgid "La tua storia"
+msgstr "Your story"
+
 #: templates/challenge/form.html:21 templates/player/challenge_detail.html:217
 msgid "Modifica l'esercizio"
 msgstr "Edit drill"
@@ -16819,13 +16941,6 @@ msgstr "Save the goal"
 msgid "Tutte le prove"
 msgstr "All attempts"
 
-#: templates/challenge/prove.html:9 templates/challenge/prove.html:15
-#: templates/challenge/start_attempt.html:7
-#: templates/challenge/statistics.html:17
-#: templates/player/challenge_attempt_detail.html:12
-msgid "Torna all'esercizio"
-msgstr "Back to the drill"
-
 #: templates/challenge/prove.html:35
 msgid "Non hai ancora provato questo esercizio."
 msgstr "You have not tried this drill yet."
@@ -16921,14 +17036,6 @@ msgstr "Back to the drills"
 msgid "Punteggio della prova"
 msgstr "Score of the attempt"
 
-#: templates/challenge/summary.html:30 templates/challenge/training.html:40
-#: templates/challenge/training.html:171 templates/exam/session.html:238
-#: templates/player/challenge_detail.html:61 templates/sheet/_run_dock.html:91
-#: templates/sheet/_run_dock.html:121
-#, python-format
-msgid "su %(n)s"
-msgstr "out of %(n)s"
-
 #: templates/challenge/summary.html:34
 #, python-format
 msgid "Il tuo record: il precedente era %(n)s."
@@ -16950,10 +17057,6 @@ msgstr "pocketed in a row"
 #: templates/challenge/summary.html:109
 msgid "Note della sessione"
 msgstr "Notes of the session"
-
-#: templates/challenge/summary.html:111
-msgid "Tavolo 4, panno lento. Stecca nuova."
-msgstr "Table 4, slow cloth. New cue."
 
 #: templates/challenge/summary.html:113 templates/sheet/summary.html:125
 msgid "Salva le note"
@@ -19568,6 +19671,10 @@ msgid "giorno"
 msgid_plural "giorni"
 msgstr[0] "day"
 msgstr[1] "days"
+
+#: templates/components/_grafici.html:218
+msgid "media di prima"
+msgstr "average so far"
 
 #: templates/components/_guest_info.html:8
 msgid "Non sei ancora iscritto"
@@ -30635,10 +30742,6 @@ msgstr ""
 #: templates/player/statistiche/_carte.html:97
 msgid "Come va, voce per voce"
 msgstr "Entry by entry"
-
-#: templates/player/statistiche/_carte.html:100
-msgid "Adesso"
-msgstr "Now"
 
 #: templates/player/statistiche/_carte.html:101
 msgid "Prima, sugli stessi esercizi"

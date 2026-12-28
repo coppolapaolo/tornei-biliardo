@@ -53,6 +53,7 @@ TRAINING_ENDPOINTS = (
     "challenge.training_draw",
     "challenge.training_outcome",
     "challenge.training_summary",
+    "challenge.training_finished",
     "challenge.training_notes",
     "challenge.start_attempt",
     "challenge.attempt_detail",

@@ -284,6 +284,11 @@ shots:
     caption: "La pagina di un esercizio: il disegno, le istruzioni, «Allenati», il grafico delle prove di chi guarda, il confronto con gli altri e le cinque bilie del voto."
     full_page: true
 
+  - id: fine-esercizio
+    route: /challenges/1/train/finished
+    as: Marco Rossi
+    caption: "La fine di un esercizio: la media di oggi con una bilia per prova, il confronto con la media di prima e l'obiettivo."
+
   - id: esercizio-colpi
     route: /challenges/4
     as: Marco Rossi
