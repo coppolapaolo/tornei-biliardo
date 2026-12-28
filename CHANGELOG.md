@@ -150,6 +150,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   una scrittura sul database; ora la aprono solo se c'è qualcosa da far
   scadere. E l'invio di una segnalazione a GitHub, che può durare fino a 15
   secondi, non tiene più aperta una scrittura mentre aspetta la risposta.
+- **Il Regolamento del campionato dice i punti per posizione in parole.** Una
+  tabella cambiata dal direttore compariva come testo grezzo; ora si legge
+  «1°: 30 · 2°: 18 · … · 5°-8°: 8», anche nella storia delle modifiche.
 - **«Da che parte» si salva anche colpo per colpo.** La variante scelta non
   arrivava al server: la prova risultava sempre senza parte, e la figura non si
   girava. Ora vale per tutta la prova, e a prova aperta la scelta è ferma.

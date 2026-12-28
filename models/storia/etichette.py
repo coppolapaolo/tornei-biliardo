@@ -314,7 +314,7 @@ def valore(campo: str, grezzo: str | None) -> str:
             "points_loss",
         ):
             return _("come il campionato")
-        if campo == "catena_generale":
+        if campo in ("catena_generale", "position_points"):
             return _("come l'app")
         return "—"
     if campo in ("catena_turno", "catena_gara", "catena_generale"):
@@ -322,6 +322,14 @@ def valore(campo: str, grezzo: str | None) -> str:
 
         catena = catena_dal_testo(grezzo)
         return elenca_catena(catena) if catena is not None else grezzo
+    if campo == "position_points":
+        from models.classification.position_points import (
+            describe_table,
+            parse_points_table,
+        )
+
+        tabella = parse_points_table(grezzo)
+        return describe_table(tabella) if tabella else grezzo
     if campo == "listino":
         from models.categoria.listino import in_parole
 

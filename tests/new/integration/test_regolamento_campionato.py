@@ -14,6 +14,7 @@ import pytest
 
 from models.campionato.models import Campionato
 from models.campionato.tournament_service import TournamentService
+from models.classification.position_points import serialize_points_table
 from models.competition.services import GaraService
 from models.playoff.models import PlayoffConfiguration, PlayoffType
 from models.playoff.services import PlayoffService
@@ -76,3 +77,20 @@ def test_le_pagine_del_campionato_ci_portano(client, campionato):
     camp, _cfg = campionato
     url = f"/campionato/{camp.id}/regolamento"
     assert url in client.get(f"/campionato/{camp.id}/public").get_data(as_text=True)
+
+
+def test_i_punti_per_posizione_si_leggono_in_parole(client, campionato):
+    """La tabella è salvata in JSON: in pagina e nella storia non si deve
+    vedere, e tornare ai valori proposti si dice."""
+    camp, _cfg = campionato
+    servizio = TournamentService()
+    tabella = {1: 30, 2: 18, 3: 15, 4: 12, 8: 8, 16: 4, 32: 2}
+    salvata = serialize_points_table(tabella)
+    servizio.update_campionato(camp.id, position_points=salvata)
+
+    pagina = client.get(f"/campionato/{camp.id}/regolamento").get_data(as_text=True)
+
+    in_parole = "1°: 30 · 2°: 18 · 3°: 15 · 4°: 12 · 5°-8°: 8 · 9°-16°: 4 · 17°-32°: 2"
+    assert pagina.count(in_parole) == 2, "fra i valori in vigore e nella storia"
+    assert "&#34;1&#34;" not in pagina and '{"1"' not in pagina
+    assert "come l&#39;app" in pagina, "prima della modifica valeva la tabella dell'app"
