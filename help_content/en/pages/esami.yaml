@@ -49,6 +49,30 @@ blocks:
       front of an examiner from the start.
 
   - type: heading
+    id: come_sei_messo
+    title: "How ready you are"
+
+  - type: text
+    text: >-
+      At the top of the exams there is **«The next one»**: the one you are
+      closest to. Below it is **«How ready you are»**, with a number for each
+      drill of the exam. It is what you get in your **last five times**, on your
+      own, in a sheet, in a competition or inside an exam. From three drills up
+      you also see it as a drawing: the wider the shape, the readier you are.
+      **«Start from»** takes you to the drill that is furthest behind.
+
+  - type: shot
+    shot: esame-come-sei-messo
+    caption: "One corner per drill, numbered as in the list. The dashed line is those who passed."
+
+  - type: note
+    tone: info
+    title: "There is no number that is enough"
+    text: >-
+      Passed or not is up to the examiner. When at least three people have
+      passed the exam, the dashed line in the drawing shows how far they get.
+
+  - type: heading
     id: la_scheda
     title: "What an exam page tells you"
 

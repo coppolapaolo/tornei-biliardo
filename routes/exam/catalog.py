@@ -8,6 +8,7 @@ from models.base import db
 from models.challenge.models import Challenge
 from models.challenge.services import ChallengeService
 from models.exam.overview import ExamOverview, StandingKind
+from models.exam.preparazione import preparazioni, prossimo_esame
 from models.exam.services import (
     MAX_ATTEMPTS_PER_CHALLENGE,
     CompositionItem,
@@ -42,6 +43,9 @@ def _int_or_none(value):
 def exam_catalog():
     """Gli esami disponibili, con i drill che li compongono."""
     exams = ExamService.get_available_exams()
+    exam_ids = [exam.id for exam in exams]
+    standings = ExamOverview.standings(current_user.id, exam_ids)
+    pronto = preparazioni(current_user.id, exams)
     my_exams = (
         ExamService.get_exams_for_examiner(current_user.id)
         if current_user.is_examiner
@@ -50,8 +54,19 @@ def exam_catalog():
     return render_template(
         "exam/catalog.html",
         exams=exams,
+        prossimo=prossimo_esame(
+            exams,
+            pronto,
+            esclusi={
+                exam.id
+                for exam in exams
+                if standings[exam.id].kind is StandingKind.PASSED
+                or exam.is_examined_by(current_user.id)
+            },
+        ),
+        preparazioni=pronto,
         my_exam_ids={exam.id for exam in my_exams},
-        standings=ExamOverview.standings(current_user.id, [e.id for e in exams]),
+        standings=standings,
         upcoming=ExamOverview.upcoming_appointments(current_user.id),
         waiting=(
             ExamOverview.requests_waiting_for(current_user.id)
@@ -79,6 +94,7 @@ def exam_detail(exam_id: int):
         open_attempt=ExamService.get_open_self_practice(actor.id, exam_id),
         open_request=ExamRequestService.get_open_request(actor.id, exam_id),
         standing=ExamOverview.standings(actor.id, [exam_id])[exam_id],
+        preparazione=preparazioni(actor.id, [exam])[exam_id],
         StandingKind=StandingKind,
     )
 

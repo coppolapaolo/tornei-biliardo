@@ -32,6 +32,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
   numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
   (ADR-112).
+- **Le schede dicono a che punto sei.** L'ultimo totale si legge accanto al nome
+  e una linea mostra le ultime sedute contro la soglia.
+- **Gli esami dicono come sei messo.** In cima c'è il prossimo, quello a cui si
+  è più vicini, con quanto si ottiene in ogni suo esercizio nelle ultime cinque
+  volte: un radar da tre esercizi in su, e da dove conviene cominciare. L'esame
+  resta senza soglia, perché superato o no lo decide l'esaminatore; quando
+  l'hanno superato in tre, si vede a quanto arrivano loro.
 - **«Quanto tempo hai?».** Si sceglie fra 15, 30, 45 e 60 minuti e il sito
   prepara la seduta: un esercizio che riesce per scaldarsi, poi quelli che
   servono, ognuno col suo motivo. Si toglie quello che non va e si comincia. La

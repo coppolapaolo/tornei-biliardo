@@ -23,6 +23,7 @@ from flask_login import current_user, login_required
 from models.exceptions import DomainError
 from models.istruttore import AssegnazioneService
 from models.training_sheet import TrainingSheetService
+from models.training_sheet.elenco import schede_in_elenco
 from models.training_sheet.preparata import TEMPI, crea_preparata, prepara
 from models.training_sheet.session_service import TrainingSessionService
 from utils.route_helpers import handle_service_action
@@ -38,24 +39,10 @@ def index():
     L'amministratore non si allena (come per «Oggi»): la pagina esiste per lui
     ma non avrà mai niente dentro, e va bene — non è una schermata di gestione.
     """
-    proposte_aperte = AssegnazioneService.proposte_per(current_user.id)
-    schede = TrainingSheetService.sheets_of(current_user.id)
-    aperte = {
-        scheda.id: TrainingSessionService.open_session(scheda.id, current_user.id)
-        for scheda in schede
-    }
-    ultime = {
-        scheda.id: TrainingSessionService.closed_sessions(
-            scheda.id, current_user.id, limit=1
-        )
-        for scheda in schede
-    }
     return render_template(
         "sheet/index.html",
-        schede=schede,
-        aperte=aperte,
-        ultime={k: (v[0] if v else None) for k, v in ultime.items()},
-        proposte=proposte_aperte,
+        schede=schede_in_elenco(current_user.id),
+        proposte=AssegnazioneService.proposte_per(current_user.id),
     )
 
 

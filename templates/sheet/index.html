@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "components/_grafici.html" as g %}
 
 {# templates/sheet/index.html — 7c
    «Le tue schede» (canvas «TPA ed esercizi», pagina 5 · «Il tuo allenamento»).
@@ -13,26 +14,23 @@
 
 {% block title %}{{ _("Schede di allenamento") }}{% endblock %}
 {% block page_title %}{{ _("Allenamento") }}{% endblock %}
-{% block page_sub %}{{ _("Il tuo allenamento, in ordine") }}{% endblock %}
+{% block page_sub %}{{ _("Le tue schede") }}{% endblock %}
 
-{% macro etichette(scheda) -%}
-  <div class="c7-chips">
-    {%- if scheda.level %}<span class="c7-chip">{{ _("livello %(n)s", n=scheda.level) }}</span>{% endif -%}
-    {%- if scheda.has_threshold %}
-    <span class="c7-chip">{{ _("soglia %(n)s su %(tot)s", n=scheda.threshold, tot=scheda.total) }}</span>
-    {%- endif -%}
-    {%- if scheda.is_passed %}
-    {# Superato è un fatto, e resta: la chip lo dice anche se le sedute dopo
-       vanno peggio (D8). Chi l'ha sancito si legge nel registro. #}
-    <span class="c7-chip c7-chip--ok">{{ _("livello superato") }}</span>
-    {%- endif -%}
-    {%- if scheda.days %}<span class="c7-chip">{{ _("giorni %(g)s", g=scheda.days|join(' · ')) }}</span>{% endif -%}
-    {%- if scheda.weeks %}<span class="c7-chip">{{ _("%(n)s settimane", n=scheda.weeks) }}</span>{% endif -%}
-  </div>
+{# Una riga sola, con quello che c'è: «Livello 3 · serve 30 su 40 · ieri». #}
+{% macro descrizione(scheda, ultima) -%}
+  {%- set pezzi = [] -%}
+  {%- if scheda.level %}{% set _ignora = pezzi.append(_("Livello %(n)s superato", n=scheda.level) if scheda.is_passed else _("Livello %(n)s", n=scheda.level)) %}{% endif -%}
+  {%- if scheda.has_threshold %}{% set _ignora = pezzi.append(_("serve %(n)s su %(tot)s", n=scheda.threshold, tot=scheda.total)) %}{% endif -%}
+  {%- if scheda.days %}{% set _ignora = pezzi.append(_("giorni %(g)s", g=scheda.days|join(', '))) %}{% endif -%}
+  {%- if scheda.weeks %}{% set _ignora = pezzi.append(_("%(n)s settimane", n=scheda.weeks)) %}{% endif -%}
+  {%- if not scheda.active_items %}{% set _ignora = pezzi.append(_("ancora nessun esercizio")) %}
+  {%- elif ultima %}{% set _ignora = pezzi.append(ultima.ended_at|day_friendly(with_time=False)) %}
+  {%- else %}{% set _ignora = pezzi.append(ngettext("%(num)s esercizio, mai fatta", "%(num)s esercizi, mai fatta", scheda.active_items|length)) %}{% endif -%}
+  {{ pezzi|join(' · ') }}
 {%- endmacro %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-stack">
 
   {% set room = 'schede' %}
   {% include "components/_training_rooms.html" %}
@@ -63,54 +61,41 @@
   </div>
   {% endif %}
 
-  {% for scheda in schede %}
-  {% set aperta = aperte.get(scheda.id) %}
-  {% set ultima = ultime.get(scheda.id) %}
-  <section class="c7-card{{ ' c7-card--accent' if aperta else '' }}">
-    {% if aperta %}<div class="c7-kicker">{{ _("Seduta cominciata") }}</div>{% endif %}
-    <h2 style="margin:{{ '6px' if aperta else '0' }} 0 10px;font-size:calc(18 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">
-      <a href="{{ url_for('sheet.detail', sheet_id=scheda.id) }}"
-         style="color:inherit;text-decoration:none">{{ scheda.name }}</a>
-    </h2>
-    {{ etichette(scheda) }}
-
-    <div class="c7-divider" style="margin:12px 0 10px"></div>
-    <div class="c7-rows__sub" style="margin-bottom:10px">
-      {%- if not scheda.active_items %}{{ _("Ancora nessun esercizio: componila.") }}
-      {%- elif ultima and scheda.has_threshold %}
-        {{ _("L'ultima volta %(n)s su %(tot)s", n=ultima.total, tot=ultima.max_total) }}
-        <span class="c7-sep">·</span> {{ ultima.ended_at|day_friendly }}
-      {%- elif ultima %}
-        {{ _("L'ultima volta") }} <span class="c7-sep">·</span> {{ ultima.ended_at|day_friendly }}
-      {%- else %}
-        {{ ngettext("%(num)s esercizio, mai fatta", "%(num)s esercizi, mai fatta", scheda.active_items|length) }}
-      {%- endif -%}
+  <div class="c7-schede">
+  {% for voce in schede %}
+  {% set scheda, aperta, ultima = voce.scheda, voce.aperta, voce.ultima %}
+  <section class="c7-card{{ ' c7-card--accent' if aperta }}">
+    {% if aperta %}<div class="c7-kicker" style="margin-bottom:6px">{{ _("Seduta a metà") }}</div>{% endif %}
+    <div class="c7-schede__testa">
+      <div>
+        <h2 class="c7-schede__nome"><a href="{{ url_for('sheet.detail', sheet_id=scheda.id) }}">{{ scheda.name }}</a></h2>
+        <div class="c7-schede__sotto">{{ descrizione(scheda, ultima) }}</div>
+      </div>
+      {% if ultima and scheda.has_threshold %}
+      <span class="c7-schede__cifra{{ ' is-sopra' if ultima.total >= scheda.threshold and not aperta }}">{{ ultima.total }}</span>
+      {% endif %}
     </div>
 
-    <div class="c7-duo">
+    {% if voce.linea and not aperta %}{{ g.soglia(voce.linea, _("soglia %(n)s", n=scheda.threshold)) }}{% endif %}
+
+    <div class="c7-duo" style="margin-top:14px">
       {% if scheda.active_items %}
       {# Una sola porta, che la seduta sia nuova o da riprendere: il servizio
          riprende quella aperta invece di aprirne una seconda. #}
       <form method="POST" action="{{ url_for('sheet.start_session', sheet_id=scheda.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" class="btn btn-primary w-100">
-          {{ _("Riprendi") if aperta else _("Comincia") }}
-        </button>
+        <button type="submit" class="btn btn-primary w-100">{{ _("Riprendi") if aperta else _("Comincia") }}</button>
       </form>
-      <a href="{{ url_for('sheet.compose', sheet_id=scheda.id) }}" class="btn btn-secondary">
-        {{ _("Modifica") }}
-      </a>
+      <a href="{{ url_for('sheet.detail', sheet_id=scheda.id) }}" class="btn btn-secondary">{{ _("Il registro") }}</a>
       {% else %}
-      <a href="{{ url_for('sheet.compose', sheet_id=scheda.id) }}" class="btn btn-primary">
-        {{ _("Componi") }}
-      </a>
+      <a href="{{ url_for('sheet.compose', sheet_id=scheda.id) }}" class="btn btn-primary">{{ _("Componi") }}</a>
       <span></span>
       {% endif %}
     </div>
 
     {# Le due cose che si fanno di rado, dove non rubano il tocco a «Comincia». #}
     <div class="c7-sheetcard__minor">
-      <a href="{{ url_for('sheet.detail', sheet_id=scheda.id) }}">{{ _("Il registro") }}</a>
+      <a href="{{ url_for('sheet.compose', sheet_id=scheda.id) }}">{{ _("Modifica") }}</a>
       <form method="POST" action="{{ url_for('sheet.archive', sheet_id=scheda.id) }}"
             onsubmit='return confirmSubmit(this, {{ _('Togli questa scheda dall\'elenco? Le sedute che hai fatto restano.')|tojson }}, {confirmText: {{ _("Archivia")|tojson }}, confirmClass: "btn-primary"})'>
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -119,6 +104,7 @@
     </div>
   </section>
   {% endfor %}
+  </div>
 
   {# L'altro lato, per chi insegna: sta qui e non in una stanza sua perché è
      la stessa tabella guardata dalla parte opposta, e chi insegna si allena

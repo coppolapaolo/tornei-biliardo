@@ -224,3 +224,13 @@
   {% endfor %}
 </svg>
 {% endmacro %}
+
+
+{# Le ultime volte contro la soglia: il tratteggio è quanto serve. #}
+{% macro soglia(l, nome) %}
+<svg class="c7-soglia{{ ' is-sopra' if l.sopra }}" viewBox="0 0 {{ l.larghezza }} {{ l.altezza }}" role="img" aria-label="{{ nome }}">
+  <path class="c7-soglia__serve" d="M0 {{ '%.1f'|format(l.soglia_y) }}H{{ l.larghezza }}"/>
+  <polyline points="{{ l.tratto }}"/>
+  <circle cx="{{ '%.1f'|format(l.ultimo[0]) }}" cy="{{ '%.1f'|format(l.ultimo[1]) }}" r="5"/>
+</svg>
+{% endmacro %}

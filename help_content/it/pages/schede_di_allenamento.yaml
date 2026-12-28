@@ -18,7 +18,13 @@ blocks:
 
   - type: shot
     shot: scheda-elenco
-    caption: "Le tue schede: quella cominciata sta in cima, con «Riprendi»."
+    caption: "Le tue schede: a che punto sei, e la linea delle ultime sedute contro la soglia."
+
+  - type: text
+    text: >-
+      Di ogni scheda leggi l'ultimo totale e quanto serve. Da tre sedute in su,
+      se la scheda ha una soglia, la linea mostra le ultime otto: il tratteggio
+      è la soglia, e il numero è verde quando l'hai raggiunta.
 
   - type: heading
     id: comporre

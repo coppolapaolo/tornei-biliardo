@@ -1752,6 +1752,83 @@ def _create_esami(db, director, players, challenges, venue):
     db.session.commit()
     log(f"sessione certificata in corso: {sara.username} davanti a {director.username}")
 
+    _create_esame_superato(
+        db, director, [players[4], players[6], players[7]], challenges
+    )
+
+
+#: L'esame di livello 2: quale esercizio, e a quanto è arrivato chi l'ha
+#: superato. Senza punti è un esercizio «riuscito o no», riuscito a tutti.
+LIVELLO_2 = [
+    (0, [9, 8, 9]),
+    (1, None),
+    (2, [8, 7, 8]),
+    (3, [8, 9, 7]),
+    (6, None),
+]
+
+
+def _create_esame_superato(db, director, superati, challenges):
+    """Un esame di cinque esercizi, già superato da tre persone.
+
+    Il disegno di «Come sei messo» compare da tre esercizi in su, e il suo
+    tratteggio solo se almeno tre persone l'hanno superato.
+    """
+    from models.base import utc_now
+    from models.exam.models import ExamAttempt, ExamChallengeResult
+    from models.exam.services import ExamService
+    from models.status_enum import ExamAttemptMode, ExamAttemptStatus
+
+    if len(challenges) <= max(indice for indice, _ in LIVELLO_2):
+        return
+    esame = ExamService.create_exam(
+        actor=director,
+        name="Controllo — livello 2",
+        description="Cinque esercizi sulla battente e sul tiro, uno dopo l'altro.",
+    )
+    db.session.commit()
+    voci = [
+        ExamService.add_challenge_to_exam(
+            exam_id=esame.id,
+            challenge_id=challenges[indice].id,
+            actor=director,
+            max_score=10 if punti else None,
+        )
+        for indice, punti in LIVELLO_2
+    ]
+    db.session.commit()
+    for chi, persona in enumerate(superati):
+        quando = utc_now() - timedelta(days=20 + chi)
+        risultati = [punti[chi] if punti else None for _, punti in LIVELLO_2]
+        tentativo = ExamAttempt(
+            exam_id=esame.id,
+            user_id=persona.id,
+            mode=ExamAttemptMode.CERTIFIED.value,
+            status=ExamAttemptStatus.COMPLETED.value,
+            started_at=quando,
+            completed_at=quando,
+            certified_at=quando,
+            examiner_id=director.id,
+            passed=True,
+            total_score=sum(1 if r is None else r for r in risultati),
+            max_possible_score=sum(1 if r is None else 10 for r in risultati),
+        )
+        db.session.add(tentativo)
+        db.session.flush()
+        for voce, risultato in zip(voci, risultati):
+            db.session.add(
+                ExamChallengeResult(
+                    exam_attempt_id=tentativo.id,
+                    exam_challenge_id=voce.id,
+                    attempt_number=1,
+                    score=risultato,
+                    passed=True if risultato is None else None,
+                    attempted_at=quando,
+                )
+            )
+    db.session.commit()
+    log(f"esame «{esame.name}»: superato da {len(superati)} giocatori")
+
 
 def _create_tpa_referto(db, players):
     """Un match singolo in corso con il referto TPA gia' avviato.

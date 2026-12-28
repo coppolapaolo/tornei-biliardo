@@ -18,7 +18,14 @@ blocks:
 
   - type: shot
     shot: scheda-elenco
-    caption: "Your sheets: the one you started sits at the top, with «Resume»."
+    caption: "Your sheets: where you are, and the line of the last sessions against the threshold."
+
+  - type: text
+    text: >-
+      For each sheet you read the last total and how much is needed. From three
+      sessions up, if the sheet has a threshold, the line shows the last eight:
+      the dashed line is the threshold, and the number is green when you have
+      reached it.
 
   - type: heading
     id: comporre

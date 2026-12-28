@@ -633,6 +633,23 @@ hints:
   - admin.campionato.wizard_step2
   page: creare_un_campionato
   section: punti_posizione
+- id: esami.prossimo
+  label: The next one
+  short: The exam you are closest to, among those you have not passed yet.
+  anchor: esami-prossimo
+  screens:
+  - exam.exam_catalog
+  page: esami
+  section: come_sei_messo
+- id: esame.come_sei_messo
+  label: How ready you are
+  short: What you get in your last five times, drill by drill. The numbers in the drawing are those of the list.
+  anchor: esame-come-sei-messo
+  screens:
+  - exam.exam_catalog
+  - exam.exam_detail
+  page: esami
+  section: come_sei_messo
 - id: esame.prova_da_solo
   label: Try it on your own
   short: 'You practise: you record the scores and can stop and resume. It stays in your history but carries

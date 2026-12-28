@@ -449,7 +449,7 @@ shots:
   - id: esame-catalogo
     route: /exam/
     as: Marco Rossi
-    caption: "Il catalogo degli esami: per ognuno dice cosa sei tu — superato e da chi, provato da solo, mai provato."
+    caption: "Gli esami: in cima il prossimo, con quanto si ottiene in ogni esercizio, poi per ognuno cosa sei tu: superato e da chi, provato da solo, mai provato."
 
   - id: esame-dettaglio
     route: /exam/1
@@ -459,6 +459,14 @@ shots:
     # I due pulsanti stanno sotto la piega: senza la pagina intera la didascalia
     # prometterebbe qualcosa che nell'immagine non c'e'.
     full_page: true
+
+  # Il terzo esame ha cinque esercizi ed è già stato superato da tre persone:
+  # senza, il disegno e il suo tratteggio non comparirebbero.
+  - id: esame-come-sei-messo
+    route: /exam/3
+    as: Marco Rossi
+    caption: "«Come sei messo»: il disegno con un vertice per esercizio, le tue ultime cinque volte e a quanto è arrivato chi l'ha superato, poi l'elenco e «Comincia da»."
+    clip: '[data-help="esame-come-sei-messo"]'
 
   - id: esame-appuntamento
     route: /exam/1/request
@@ -764,7 +772,7 @@ shots:
   - id: scheda-elenco
     route: /schede/
     as: Marco Rossi
-    caption: "L'elenco delle schede: il nome, le etichette che la descrivono, a che punto si è, e «Riprendi» quando una seduta è rimasta aperta."
+    caption: "L'elenco delle schede: il nome, quanto serve, l'ultimo totale, la linea delle ultime sedute contro la soglia, e «Riprendi» quando una seduta è rimasta aperta."
     full_page: true
 
   - id: scheda-componi
