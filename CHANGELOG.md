@@ -189,6 +189,15 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Un esercizio disegnato tiene tutto quello che si è scelto.** Passando dal
+  modulo al disegno si perdevano abilità, gesti, livello, famiglia e varianti, e
+  la pagina del disegno non li chiedeva: l'esercizio nasceva senza, e i filtri
+  del catalogo non lo trovavano. Adesso abilità, gesto e livello si scelgono
+  anche sotto il disegno.
+- **«Con estrazione» si salva come tale.** Scelto nel modulo, l'esercizio
+  nasceva «a punteggio» e le liste scritte andavano perse.
+- **La variante «ribaltata» resta ribaltata** anche creando o duplicando un
+  esercizio, non solo modificandolo.
 - **Il profilo dice da dove viene ogni prova.** Fra gli «Ultimi tentativi», sotto
   le prove del catalogo e delle schede c'era scritto «None»; ora c'è il nome
   della gara o della scheda, oppure «Dal catalogo».

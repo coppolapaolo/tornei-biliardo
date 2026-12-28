@@ -8,7 +8,9 @@ verificare confrontando due stringhe.
 from __future__ import annotations
 
 import io
+import json
 import os
+import re
 import uuid
 
 import pytest
@@ -181,7 +183,7 @@ def test_il_modulo_di_modifica_arriva_compilato(app, client, upload_dir):
     assert "Modifica l&#39;esercizio" in pagina or "Modifica l'esercizio" in pagina
     assert 'value="Spot Shot Rally"' in pagina
     assert "2 prove registrate" in pagina
-    assert 'name="abilita" value="tiro"\n                 checked' in pagina
+    assert re.search(r'name="abilita" value="tiro"\s+checked', pagina)
     assert (
         "Usa una foto" in pagina
         and " required" not in pagina.split('id="image"')[1][:80]
@@ -409,3 +411,91 @@ def test_la_scheda_offre_modifica_e_duplica_a_chi_l_ha_creato(app, client, uploa
     pagina = client.get(f"/challenges/{challenge_id}").get_data(as_text=True)
     assert f"/challenges/{challenge_id}/edit" in pagina
     assert f"/challenges/{challenge_id}/duplicate" in pagina
+
+
+# ────────────────────────────────────────────────────────────────────────
+# Quello che si sceglie arriva fino in fondo
+# ────────────────────────────────────────────────────────────────────────
+SCENA = {
+    "v": 4,
+    "title": "",
+    "orient": "landscape",
+    "cloth": "blu",
+    "ballScale": 1,
+    "items": [{"type": "ball", "n": 1, "x": 0.5, "y": 0.5}],
+}
+
+
+def test_un_esercizio_disegnato_tiene_abilita_livello_e_varianti(
+    app, client, upload_dir
+):
+    """Fino al 2026-12-28 il disegno salvava titolo, istruzioni e punteggio, e
+    il resto spariva senza dirlo."""
+    _login(client, _utente())
+    scelte = {
+        **_campi(description="Battente ferma", declared_level="3"),
+        "family": "stop shot",
+        "family_step": "2",
+        "cue_ball_reset": "1",
+        "variant_label": ["destra", "sinistra"],
+        "variant_id": ["", ""],
+        "variant_mirrored": ["0", "1"],
+    }
+    pagina = client.get("/challenges/builder", query_string=scelte).get_data(
+        as_text=True
+    )
+    assert re.search(r'value="tiro"\s+checked', pagina)
+    assert re.search(r'name="declared_level" value="3"\s+checked', pagina)
+    assert 'name="variant_mirrored" value="1"' in pagina
+
+    risposta = client.post(
+        "/challenges/builder",
+        data={**scelte, "diagram_scene": json.dumps(SCENA), "image": _foto()},
+        headers=AJAX,
+        content_type="multipart/form-data",
+    )
+    assert risposta.status_code == 200, risposta.get_data(as_text=True)
+    with app.app_context():
+        c = db.session.get(Challenge, risposta.get_json()["challenge_id"])
+        assert c.diagram_scene and c.max_score == 10
+        assert [a.value for a in c.abilita] == ["tiro"]
+        assert [g.value for g in c.gesti] == ["stop"]
+        assert (c.declared_level, c.family, c.family_step) == (3, "stop shot", 2)
+        assert c.cue_ball_reset is True
+        assert [(v.label, v.mirrored) for v in c.variants] == [
+            ("destra", False),
+            ("sinistra", True),
+        ]
+
+
+def test_un_numero_storto_nell_indirizzo_non_perde_le_istruzioni(
+    app, client, upload_dir
+):
+    _login(client, _utente())
+    risposta = client.get("/challenges/builder?description=Battente+ferma&max_score=x")
+    assert risposta.status_code == 200
+    assert "Battente ferma" in risposta.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("strada", ["create", "builder"])
+def test_con_estrazione_nasce_con_estrazione(app, client, upload_dir, strada):
+    """`scoring_type=draw` si leggeva come «a punteggio», e le liste andavano perse."""
+    _login(client, _utente())
+    risposta = client.post(
+        f"/challenges/{strada}",
+        data={
+            **_campi(scoring_type="draw", max_score=""),
+            "shots_count": "10",
+            "draw_sources": "sponde: 1 sponda | 2 sponde",
+            "draw_outcomes": "Mancata = 0\nPresa = 2",
+            "diagram_scene": json.dumps(SCENA),
+            "image": _foto(),
+        },
+        headers=AJAX,
+        content_type="multipart/form-data",
+    )
+    assert risposta.status_code == 200, risposta.get_data(as_text=True)
+    with app.app_context():
+        c = db.session.get(Challenge, risposta.get_json()["challenge_id"])
+        assert (c.recording_mode, c.shots_count, c.max_score) == ("draw", 10, 20)
+        assert c.draw_spec

@@ -399,9 +399,7 @@ def _without_variant_ids(draft: ChallengeDraft) -> ChallengeDraft:
     """Le varianti di una copia sono righe nuove: gli id dell'originale via."""
     from dataclasses import replace
 
-    return replace(
-        draft, variants=tuple({"label": v.get("label")} for v in draft.variants)
-    )
+    return replace(draft, variants=tuple({**v, "id": None} for v in draft.variants))
 
 
 def _require_description(draft: ChallengeDraft) -> None:

@@ -42,9 +42,10 @@ blocks:
     tone: info
     text: >-
       Il builder si apre in una **pagina a sé**, ma quello che avevi già scritto
-      nel modulo se lo porta dietro: titolo, istruzioni e tipo di punteggio li
-      ritrovi già compilati in fondo, sotto il tavolo. Non c'è niente da
-      riscrivere.
+      nel modulo se lo porta dietro: titolo, istruzioni, punteggio, abilità,
+      gesto e livello li ritrovi già compilati in fondo, sotto il tavolo.
+      Famiglia, bianca e varianti non si vedono, ma si salvano. Non c'è niente
+      da riscrivere.
 
   - type: heading
     id: schermata
@@ -458,6 +459,8 @@ blocks:
         text: "Nel campo «Istruzioni per chi la esegue»: il disegno mostra la disposizione, non la regola. Come si conta il punteggio va scritto a parole, ed è obbligatorio. Lunghe quanto serve: non c'è un limite."
       - title: "Scegli come si conta"
         text: "«A punteggio» oppure «Superata o non superata»: le stesse due possibilità del modulo normale."
+      - title: "Di' che cosa allena"
+        text: "«Cosa allena», «Con che gesto» e «Livello» sono facoltativi, ma è con questi che il catalogo fa trovare l'esercizio e lo propone a chi è adatto."
       - title: "Tocca «Salva l'esercizio»"
         text: "È il pulsante in fondo alla pagina. L'esercizio entra nel catalogo con l'immagine del disegno, come se l'avessi fotografato. «Annulla» esce senza salvare niente."
 

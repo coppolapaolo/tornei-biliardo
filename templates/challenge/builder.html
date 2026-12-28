@@ -401,6 +401,14 @@
       </div>
     </div>
 
+    {# Con estrazione i punti li danno gli esiti scritti nel modulo: qui non c'è
+       niente da scegliere. #}
+    {% if prefill and prefill.recording_mode == 'draw' %}
+    <input type="hidden" name="scoring_type" value="draw">
+    <input type="hidden" name="shots_count" value="{{ prefill.shots_count or '' }}">
+    <input type="hidden" name="draw_sources" value="{{ prefill.draw_sources_text }}">
+    <input type="hidden" name="draw_outcomes" value="{{ prefill.draw_outcomes_text }}">
+    {% else %}
     <div>
       <label for="drillScoring" class="form-label">{{ _("Come si conta") }}</label>
       <select class="form-select" id="drillScoring" name="pass_fail_only">
@@ -424,6 +432,21 @@
         {{ _("Facoltativo. Lascialo vuoto se la prova non ha un tetto.") }}
       </div>
     </div>
+    {% endif %}
+
+    {% if not challenge %}
+    {% with draft = prefill %}{% include "challenge/_cosa_allena.html" %}{% endwith %}
+    {# Scritti nel modulo, prima di passare al disegno: qui non si vedono, ma
+       si salvano. #}
+    <input type="hidden" name="family" value="{{ prefill.family or '' }}">
+    <input type="hidden" name="family_step" value="{{ prefill.family_step or '' }}">
+    <input type="hidden" name="cue_ball_reset" value="{{ '' if prefill.cue_ball_reset is none else ('1' if prefill.cue_ball_reset else '0') }}">
+    {% for variante in prefill.variants %}
+    <input type="hidden" name="variant_id" value="">
+    <input type="hidden" name="variant_label" value="{{ variante.label }}">
+    <input type="hidden" name="variant_mirrored" value="{{ '1' if variante.mirrored else '0' }}">
+    {% endfor %}
+    {% endif %}
   </form>
 </div>
 
@@ -481,6 +504,7 @@ window.DRILL_BUILDER_I18N = {
     spinMax: {{ _("1 = massimo effetto utile")|tojson }}
 };
 </script>
+<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/drill-builder.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -499,7 +523,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const scoring = document.getElementById('drillScoring');
     const maxRow = document.getElementById('drillMaxRow');
     const maxInput = document.getElementById('drillMaxScore');
-    scoring.addEventListener('change', function () {
+    if (scoring) scoring.addEventListener('change', function () {
         const aPunteggio = this.value !== 'true';
         maxRow.style.display = aPunteggio ? '' : 'none';
         if (!aPunteggio) maxInput.value = '';

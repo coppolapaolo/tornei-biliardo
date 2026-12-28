@@ -207,6 +207,10 @@ numeri = popularity_for([c.id for c in esercizi])   # tre query, non tre per car
 * «Quanti l'hanno provato» **si conta**, non si salva: prove *completate* dal
   catalogo ∪ in gara, le stesse fonti dello storico (`usi.py`). `has_tried` è anche la
   regola di chi può votare — una funzione sola perché non divergano.
+* Abilità, gesto e livello si scelgono nel modulo **e** sotto il disegno, con lo
+  stesso `challenge/_cosa_allena.html`; il disegno nuovo salva con lo stesso
+  parser e lo stesso `ChallengeAuthoringService.create` del modulo. Un campo
+  nuovo del modulo che il disegno non mostra va aggiunto ai suoi nascosti.
 * `copy_profile(originale, copia)` porta il profilo, non prove né voti.
 
 ### Il modulo unico: crea, modifica, duplica (#252, #253)

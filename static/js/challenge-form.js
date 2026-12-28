@@ -14,38 +14,6 @@
   if (!form) return;
   var messages = window.challengeFormMessages || {};
 
-  // ── al più N abilità: le pillole in più si spengono, non spariscono ──────
-  document.querySelectorAll('[data-pick-max]').forEach(function (group) {
-    var max = parseInt(group.dataset.pickMax, 10);
-    var boxes = Array.prototype.slice.call(group.querySelectorAll('input[type="checkbox"]'));
-    function sync() {
-      var full = boxes.filter(function (b) { return b.checked; }).length >= max;
-      boxes.forEach(function (b) {
-        var off = full && !b.checked;
-        b.disabled = off;
-        b.closest('label').classList.toggle('is-off', off);
-      });
-    }
-    boxes.forEach(function (b) { b.addEventListener('change', sync); });
-    sync();
-  });
-
-  // ── un gruppo di radio che si può anche spegnere (il livello) ────────────
-  document.querySelectorAll('[data-radio-off]').forEach(function (group) {
-    var none = group.querySelector('input[value=""]');
-    group.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-      radio.addEventListener('click', function () {
-        if (radio.dataset.wasChecked === '1' && none && radio !== none) {
-          none.checked = true;
-        }
-        group.querySelectorAll('input[type="radio"]').forEach(function (r) {
-          r.dataset.wasChecked = r.checked ? '1' : '';
-        });
-      });
-      radio.dataset.wasChecked = radio.checked ? '1' : '';
-    });
-  });
-
   // ── il massimo riguarda solo gli esercizi a punteggio ────────────────────
   var maxRow = document.getElementById('maxScoreRow');
   var maxInput = document.getElementById('max_score');
@@ -116,18 +84,18 @@
   var toBuilder = document.getElementById('goToBuilder');
   if (toBuilder) {
     toBuilder.addEventListener('click', function (event) {
+      // Tutto il modulo, meno ciò che riguarda questa pagina: un campo
+      // dimenticato qui era una scelta persa senza dirlo.
+      var fuori = ['csrf_token', 'on_evidence', 'then', 'image'];
       var params = new URLSearchParams();
-      var title = form.elements.title.value.trim();
-      if (title) params.set('title', title);
-      var description = form.elements.description.value.trim();
-      if (description) params.set('description', description);
-      var chosen = form.querySelector('input[name="scoring_type"]:checked');
-      if (chosen && chosen.value === 'pass_fail') params.set('pass_fail_only', 'true');
-      if (maxInput && maxInput.value.trim()) params.set('max_score', maxInput.value.trim());
-      if (params.toString()) {
-        event.preventDefault();
-        window.location.href = toBuilder.href + '?' + params.toString();
-      }
+      new FormData(form).forEach(function (value, name) {
+        if (fuori.indexOf(name) !== -1) return;
+        // Le righe di una variante viaggiano in liste parallele: lì anche il
+        // vuoto tiene il posto.
+        if (value.trim() || name.indexOf('variant_') === 0) params.append(name, value.trim());
+      });
+      event.preventDefault();
+      window.location.href = toBuilder.href + '?' + params.toString();
     });
   }
 
