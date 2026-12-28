@@ -27,6 +27,12 @@ const VARIANTE = fs.readFileSync(
   "utf8"
 );
 
+// La coda da cui passa ogni prova: la carica `base.html`.
+const CODA = fs.readFileSync(
+  path.join(__dirname, "..", "..", "static", "js", "prove-in-attesa.js"),
+  "utf8"
+);
+
 const SRC = fs.readFileSync(
   path.join(__dirname, "..", "..", "static", "js", "exercise-run.js"),
   "utf8"
@@ -58,16 +64,17 @@ function pagina({ passFail = false, tasti = false, max = 3, risposte = [] } = {}
     `<div data-run data-pass-fail="${passFail}" data-max-score="${max}"
           data-record-url="/train" data-undo-url="/undo"
           data-msg-recording="Registro…" data-msg-error="errore"
-          data-msg-network="rete" data-msg-undo-error="annulla-errore"
+          data-msg-undo-error="annulla-errore"
           data-msg-session="sessione scaduta">
        <label><input type="radio" name="variant_id" value="" checked></label>
        <label><input type="radio" name="variant_id" value="7"></label>
        <div data-run-progress>prima</div>
        <span data-drill-count>0</span><span data-drill-count>0</span>
        <span data-drill-best>—</span>
+       <p data-run-waiting hidden><b data-run-waiting-count>0</b></p>
        <aside data-run-dock>${comandi}<button data-undo disabled></button></aside>
      </div>`,
-    { runScripts: "outside-only" }
+    { runScripts: "outside-only", url: "https://sala.test/" }
   );
   const w = dom.window;
   const chiamate = [];
@@ -75,16 +82,24 @@ function pagina({ passFail = false, tasti = false, max = 3, risposte = [] } = {}
   w.csrfToken = () => "tok";
   w.showError = (m) => { w.__errore = m; };
   w.fetch = (url, opt) => {
-    chiamate.push({ url, body: opt.body ? JSON.parse(opt.body) : null, headers: opt.headers });
+    // Chiave ed età le presidia test_prove_in_attesa.cjs.
+    const { client_key, age_ms, ...body } = opt.body ? JSON.parse(opt.body) : {};
+    chiamate.push({ url, body: opt.body ? body : null, headers: opt.headers });
     const r = coda.shift();
     return r instanceof Error
       ? Promise.reject(r)
-      : Promise.resolve(r.__grezza || { json: () => Promise.resolve(r) });
+      : Promise.resolve(r.__grezza || {
+          status: 200,
+          ok: true,
+          headers: { get: () => "application/json" },
+          json: () => Promise.resolve(r),
+        });
   };
   w.eval(VARIANTE);
+  w.eval(CODA);
   w.eval(SRC);
   const $ = (s) => w.document.querySelector(s);
-  const attesa = () => new Promise((ok) => setTimeout(ok, 0));
+  const attesa = () => new Promise((ok) => setTimeout(ok, 5));
   return { w, $, chiamate, attesa };
 }
 
@@ -195,8 +210,10 @@ const ok = (extra) => Object.assign(
     assert.strictEqual(p.$("[data-run-progress]").innerHTML, "prima");
     p.$("[data-record]").click();
     await p.attesa();
-    assert.strictEqual(p.w.__errore, "rete");
-    assert.strictEqual(p.$("[data-record]").disabled, false, "dopo un errore si può riprovare");
+    assert.strictEqual(p.$("[data-run-waiting]").hidden, false, "senza rete la prova aspetta, e si dice");
+    assert.strictEqual(p.$("[data-run-waiting-count]").textContent, "1");
+    assert.strictEqual(p.$("[data-record]").disabled, false, "e si può segnare la prossima");
+    assert.strictEqual(p.$("[data-undo]").disabled, false, "o annullarla");
   }
 
   // 9. l'altezza dei comandi arriva al CSS
@@ -211,7 +228,7 @@ const ok = (extra) => Object.assign(
   //     registrando sia annullando: non «errore di rete», non il testo grezzo
   //     del JSON mancato
   {
-    const p = pagina({ risposte: [LOGIN, ok(), LOGIN] });
+    const p = pagina({ risposte: [LOGIN, ok(), ok(), LOGIN] });
     p.$("[data-record]").click();
     await p.attesa();
     assert.strictEqual(p.w.__errore, "sessione scaduta");
@@ -226,4 +243,5 @@ const ok = (extra) => Object.assign(
   }
 
   console.log("test_exercise_run: ok");
+  process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

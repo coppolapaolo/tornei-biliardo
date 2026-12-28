@@ -150,7 +150,7 @@ blocks:
       - title: "Tapped the wrong one? «Undo the last one»"
         text: "It removes the attempt you just recorded, at the bottom of the screen. It exists precisely because a single tap records: the mistake is fixed afterwards, not prevented beforehand."
       - title: "Try again as often as you like"
-        text: "The attempt shows up straight away in today's list and the chart grows by one bar. You are ready for the next one, and the phone screen stays on while you practise."
+        text: "The attempt shows up straight away in today's list and the chart grows by one bar. You are ready for the next one, and the phone screen stays on while you practise. With no signal the attempt stays on the phone and goes by itself when the network is back: keep the page open, or open the site again later."
       - title: "When you have had enough, tap «I'm done»"
         text: "You go back to «Today», where the drill you just did waits at the top for next time. The attempts stay in your history."
 

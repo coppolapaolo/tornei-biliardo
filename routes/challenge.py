@@ -4,6 +4,7 @@ Purpose: Challenge domain HTTP routes and API endpoints
 Requirements: Challenge system for individual skill testing with RESTful interface
 """
 
+from datetime import timedelta
 from flask import (
     Blueprint,
     current_app,
@@ -910,6 +911,11 @@ def training_session(challenge_id):
     """
     challenge = db.get_or_404(Challenge, challenge_id)
 
+    if request.is_json and not (challenge.is_active and not current_user.is_admin):
+        # Una prova che ha aspettato la rete (ADR-110) può arrivare tardi: a
+        # chi la spedisce serve un no leggibile, non una pagina altrove.
+        return ajax_error(_("Questo esercizio non è più disponibile."))
+
     if not challenge.is_active:
         flash(_("Questo esercizio non è più disponibile."), "warning")
         return redirect(url_for("challenge.challenge_catalog"))
@@ -947,6 +953,8 @@ def training_session(challenge_id):
             passed=passed,
             notes=notes,
             variant_id=variant_id,
+            client_key=_client_key(data),
+            age=timedelta(milliseconds=_payload_int(data, "age_ms") or 0),
         )
         # Il dict torna al chiamante dentro la risposta JSON: la pagina
         # aggiorna in posto l'elenco e il record, senza ricaricarsi.
@@ -995,24 +1003,33 @@ def training_undo(challenge_id):
     si corregge col telefono in mano e' quello appena fatto. Cancellare una
     prova qualsiasi e' un gesto da scrivania, e vive nello storico del profilo.
     """
-    # Solo fra le prove del catalogo: quelle nate in una scheda e quella della
-    # X stanno sullo stesso esercizio, ma non si tolgono da qui.
-    ultima = (
-        ChallengeService.catalog_attempts_query(current_user.id, challenge_id)
-        .order_by(ChallengeAttempt.attempted_at.desc(), ChallengeAttempt.id.desc())
-        .first()
-    )
-    if ultima is None:
-        return ajax_error(_("Non c'è nessuna prova da annullare."), 404)
+    client_key = _client_key(request.get_json(silent=True) or {})
+    if client_key:
+        # Annullata prima di sapere se era arrivata (ADR-110): se non c'è, il
+        # risultato voluto c'è già.
+        da_togliere = ChallengeService.attempt_by_client_key(
+            current_user.id, client_key
+        )
+    else:
+        # Solo fra le prove del catalogo: quelle nate in una scheda e quella
+        # della X stanno sullo stesso esercizio, ma non si tolgono da qui.
+        da_togliere = (
+            ChallengeService.catalog_attempts_query(current_user.id, challenge_id)
+            .order_by(ChallengeAttempt.attempted_at.desc(), ChallengeAttempt.id.desc())
+            .first()
+        )
+        if da_togliere is None:
+            return ajax_error(_("Non c'è nessuna prova da annullare."), 404)
 
     challenge = db.get_or_404(Challenge, challenge_id)
 
     def _annulla():
-        ChallengeService.delete_attempt(
-            attempt_id=ultima.id,
-            actor_id=current_user.id,
-            actor_is_admin=bool(current_user.is_admin),
-        )
+        if da_togliere is not None:
+            ChallengeService.delete_attempt(
+                attempt_id=da_togliere.id,
+                actor_id=current_user.id,
+                actor_is_admin=bool(current_user.is_admin),
+            )
         return {
             "attempts_count": ChallengeAttempt.query.filter_by(
                 user_id=current_user.id, challenge_id=challenge_id, completed=True
@@ -1517,6 +1534,14 @@ def attempt_detail(attempt_id):
         user_best_score=user_best_score,
         is_x_replacement=is_x_replacement,
     )
+
+
+def _client_key(data) -> str | None:
+    """La chiave che il browser ha dato a questa prova (ADR-110), se c'è."""
+    chiave = data.get("client_key")
+    if not isinstance(chiave, str):
+        return None
+    return chiave[:36] or None
 
 
 def _payload_int(data, key, *, required=False):

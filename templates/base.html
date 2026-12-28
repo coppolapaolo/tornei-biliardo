@@ -674,6 +674,12 @@
     </script>
     <!-- Polling utility for real-time updates (replaces SSE) -->
     <script src="{{ url_for('static', filename='js/polling.js') }}?v={{ config.ASSET_VERSION }}"></script>
+    {% if current_user.is_authenticated %}
+    {# Le prove segnate senza rete partono da qualunque pagina si apra dopo. #}
+    <script src="{{ url_for('static', filename='js/prove-in-attesa.js') }}?v={{ config.ASSET_VERSION }}"
+            data-persona="{{ current_user.id }}"
+            data-msg-error="{{ _('Non è stato possibile registrare la prova.') }}"></script>
+    {% endif %}
     {# La cifra del punteggio che cambia salta: sul tabellone via
        `c7ScorePop.segna`, sulla card verticale confrontando con quello che
        c'era prima del ricaricamento (scala del movimento, tokens-7c.css). #}

@@ -31,6 +31,7 @@ SUCCESSIVE = (
     "migrations.20260920_estrazione_e_consegna",
     "migrations.20260920_variante_specchiata",
     "migrations.20260922_prove_in_scheda",
+    "migrations.20270101_chiave_della_prova",
 )
 
 

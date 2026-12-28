@@ -6,6 +6,7 @@ Requirements: SPECIFICHE.md - Challenge management and statistics
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import List, Optional, Dict, Any
 from flask_babel import gettext as _
 from sqlalchemy import desc
@@ -19,6 +20,10 @@ from .in_elenco import esercizi_in_elenco
 from .models import Challenge, ChallengeAttempt, ChallengeFavorite
 from .recording import RecordingMode
 from .usi import e_usato, prove_vincolate, ritira
+
+# Quanto può aver aspettato la rete una prova (ADR-110). Il browser butta le più
+# vecchie; qui il tetto impedisce di datare una prova all'anno scorso.
+MAX_ATTEMPT_AGE = timedelta(days=30)
 
 
 class ChallengeService:
@@ -541,6 +546,14 @@ class ChallengeService:
             ritira(challenge)
 
     @staticmethod
+    def attempt_by_client_key(user_id: int, client_key: str):
+        """La prova di quella persona nata con quella chiave, o ``None``."""
+        return ChallengeAttempt.query.filter_by(
+            user_id=user_id, client_key=client_key
+        ).first()
+
+    @staticmethod
+    @transactional(domain="challenge")
     def record_attempt(
         user_id: int,
         challenge_id: int,
@@ -548,6 +561,8 @@ class ChallengeService:
         passed: Optional[bool] = None,
         notes: Optional[str] = None,
         variant_id: Optional[int] = None,
+        client_key: Optional[str] = None,
+        age: timedelta = timedelta(0),
     ) -> ChallengeAttempt:
         """Registra una prova già conclusa: aprire e chiudere sono un gesto solo.
 
@@ -555,12 +570,12 @@ class ChallengeService:
         schermata di allenamento del catalogo passa di qui, così una prova
         costa **una** richiesta invece delle quattro del flusso a due pagine.
 
-        La validazione sta **prima** della creazione, e non è pignoleria:
-        ``start_challenge_attempt`` e ``complete_challenge_attempt`` sono due
-        transazioni distinte, quindi un esito mancante scoperto solo dalla
-        seconda lascerebbe a DB una riga ``completed=False`` che nessuno chiude
-        più. Righe così non danno errore da nessuna parte: falsano in silenzio
-        il conteggio dei drill completati.
+        La validazione sta **prima** della creazione: una riga
+        ``completed=False`` che nessuno chiude più non darebbe errore da
+        nessuna parte, e falserebbe in silenzio il conteggio dei completati.
+
+        Con una ``client_key`` già vista restituisce la prova di allora: è la
+        stessa, rispedita perché la risposta si era persa (ADR-110).
 
         Args:
             user_id: chi ha giocato
@@ -572,6 +587,8 @@ class ChallengeService:
                 fatta la prova. Facoltativa anche quando le varianti ci sono:
                 chi non lo dice registra una prova generica, e non gli si
                 inventa un lato
+            client_key: la chiave scelta dal browser per questa prova
+            age: quanto tempo fa è stata giocata, se ha aspettato la rete
 
         Returns:
             ChallengeAttempt: la prova completata e persistita
@@ -581,6 +598,11 @@ class ChallengeService:
             ValidationError: manca il dato che quel tipo di drill richiede, o
                 la variante è di un altro esercizio
         """
+        if client_key:
+            gia_registrata = ChallengeService.attempt_by_client_key(user_id, client_key)
+            if gia_registrata is not None:
+                return gia_registrata
+
         challenge = db.session.get(Challenge, challenge_id)
         if challenge is None:
             raise NotFoundError("Drill non trovato")
@@ -615,10 +637,13 @@ class ChallengeService:
             challenge_id=challenge_id,
             variant_id=variant_id,
         )
+        attempt.client_key = client_key
 
-        return ChallengeService.complete_challenge_attempt(
+        ChallengeService.complete_challenge_attempt(
             attempt_id=attempt.id,
             score=score,
             passed=passed,
             notes=notes,
         )
+        attempt.attempted_at -= min(max(age, timedelta(0)), MAX_ATTEMPT_AGE)
+        return attempt
