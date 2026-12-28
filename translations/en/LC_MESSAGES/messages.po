@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 14:33+0000\n"
+"POT-Creation-Date: 2026-12-28 14:34+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -443,7 +443,7 @@ msgstr "This drill already has recorded attempts"
 #: models/challenge/authoring.py:270 models/challenge/profile_service.py:94
 #: models/challenge/rating_service.py:61 models/challenge/shot_service.py:86
 #: models/competition/gara_challenge_service.py:82
-#: models/training_sheet/services.py:247
+#: models/training_sheet/services.py:271
 #: routes/admin/competition/challenges.py:178
 #: routes/admin/competition/challenges.py:188
 msgid "Esercizio non trovato"
@@ -470,7 +470,7 @@ msgstr ""
 "Shot by shot needs a target: the exercise has to be drawn, and the "
 "drawing has to have the target in it."
 
-#: models/challenge/authoring.py:407 routes/challenge.py:654
+#: models/challenge/authoring.py:407 routes/challenge.py:656
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr "The drill needs instructions for whoever plays it"
 
@@ -786,7 +786,8 @@ msgstr "Pick up from here"
 msgid "L'ultimo che hai provato."
 msgstr "The last one you tried."
 
-#: models/challenge/oggi.py:140 templates/challenge/catalog.html:63
+#: models/challenge/oggi.py:140 models/training_sheet/preparata.py:70
+#: templates/challenge/catalog.html:63
 msgid "I più provati"
 msgstr "Most tried"
 
@@ -4249,7 +4250,7 @@ msgstr "The group needs a name"
 msgid "Il corso non può finire prima di cominciare"
 msgstr "The course cannot end before it starts"
 
-#: models/location/gestione.py:95 models/training_sheet/services.py:318
+#: models/location/gestione.py:95 models/training_sheet/services.py:342
 #: routes/player/profile.py:104
 msgid "Utente non trovato"
 msgstr "User not found"
@@ -5891,6 +5892,7 @@ msgstr "You can only change the team of your own registration"
 #: templates/player/challenge_detail.html:115
 #: templates/player/challenge_detail.html:127
 #: templates/player/statistiche/allenamento.html:91
+#: templates/sheet/pronta.html:42
 #, python-format
 msgid "%(num)s prova"
 msgid_plural "%(num)s prove"
@@ -6811,6 +6813,7 @@ msgid "senza limite"
 msgstr "no limit"
 
 #: models/storia/etichette.py:352 models/training_sheet/measure.py:263
+#: templates/sheet/pronta.html:12
 #, python-format
 msgid "%(n)s minuti"
 msgstr "%(n)s minutes"
@@ -6960,7 +6963,7 @@ msgstr ""
 "The match has reached the distance: the result must be confirmed or "
 "rejected before play continues."
 
-#: models/training_sheet/gradino.py:83 models/training_sheet/services.py:359
+#: models/training_sheet/gradino.py:83 models/training_sheet/services.py:383
 msgid "Non leggi questa scheda"
 msgstr "You do not read this sheet"
 
@@ -6990,7 +6993,7 @@ msgstr "You have held the threshold of “%(scheda)s”: level passed."
 msgid "Livello superato"
 msgstr "Level passed"
 
-#: models/training_sheet/gradino.py:152 models/training_sheet/services.py:409
+#: models/training_sheet/gradino.py:152 models/training_sheet/services.py:433
 msgid "Apri la scheda"
 msgstr "Open the sheet"
 
@@ -7098,6 +7101,39 @@ msgstr "%(n)s attempts"
 msgid "%(n)s tiri"
 msgstr "%(n)s shots"
 
+#: models/training_sheet/preparata.py:66 templates/challenge/today.html:79
+msgid "Per te"
+msgstr "For you"
+
+#: models/training_sheet/preparata.py:66
+msgid "È del tuo livello."
+msgstr "It is at your level."
+
+#: models/training_sheet/preparata.py:70
+msgid "Lo provano in tanti."
+msgstr "Many players try it."
+
+#: models/training_sheet/preparata.py:92
+msgid "Per scaldarti"
+msgstr "To warm up"
+
+#: models/training_sheet/preparata.py:93
+msgid "Ti riesce già."
+msgstr "You already make it."
+
+#: models/training_sheet/preparata.py:111
+msgid "Scegli quanto tempo hai."
+msgstr "Choose how much time you have."
+
+#: models/training_sheet/preparata.py:122
+msgid "Lascia almeno un esercizio."
+msgstr "Leave at least one drill."
+
+#: models/training_sheet/preparata.py:124
+#, python-format
+msgid "%(n)s minuti, %(giorno)s"
+msgstr "%(n)s minutes, %(giorno)s"
+
 #: models/training_sheet/register_view.py:228
 #, python-format
 msgid "%(lato)s %(n)s di media, %(altro)s %(m)s"
@@ -7119,104 +7155,104 @@ msgstr "outside the threshold: not a \"made\" item"
 msgid "soglia %(n)s su %(tot)s"
 msgstr "threshold %(n)s of %(tot)s"
 
-#: models/training_sheet/services.py:79
+#: models/training_sheet/services.py:84
 #: models/training_sheet/session_service.py:123
 msgid "Scheda non trovata"
 msgstr "Sheet not found"
 
-#: models/training_sheet/services.py:119
+#: models/training_sheet/services.py:124
 #: models/training_sheet/session_service.py:125
 msgid "Questa scheda non è tua"
 msgstr "This sheet is not yours"
 
-#: models/training_sheet/services.py:187
+#: models/training_sheet/services.py:210
 #, python-format
 msgid "Una scheda arriva a %(n)s voci."
 msgstr "A sheet holds up to %(n)s items."
 
-#: models/training_sheet/services.py:194
+#: models/training_sheet/services.py:218
 #, python-format
 msgid "Il livello va da 1 a %(n)s."
 msgstr "The level goes from 1 to %(n)s."
 
-#: models/training_sheet/services.py:201
+#: models/training_sheet/services.py:225
 #, python-format
 msgid "Le sedute di fila vanno da 1 a %(n)s."
 msgstr "Sessions in a row go from 1 to %(n)s."
 
-#: models/training_sheet/services.py:206
+#: models/training_sheet/services.py:230
 #, python-format
 msgid "Le settimane vanno da 1 a %(n)s."
 msgstr "Weeks go from 1 to %(n)s."
 
-#: models/training_sheet/services.py:244
+#: models/training_sheet/services.py:268
 #: models/training_sheet/session_service.py:523
 msgid "Questa voce non è di questa scheda"
 msgstr "This item does not belong to this sheet"
 
-#: models/training_sheet/services.py:315
+#: models/training_sheet/services.py:339
 msgid "La scheda è già tua"
 msgstr "The sheet is already yours"
 
-#: models/training_sheet/services.py:320
+#: models/training_sheet/services.py:344
 msgid "Una scheda si apre a un istruttore"
 msgstr "A sheet can only be opened to an instructor"
 
-#: models/training_sheet/services.py:400
+#: models/training_sheet/services.py:424
 msgid "Un allievo ti ha aperto una scheda"
 msgstr "A student has opened a sheet to you"
 
-#: models/training_sheet/services.py:402
+#: models/training_sheet/services.py:426
 #, python-format
 msgid "%(allievo)s ti fa leggere «%(scheda)s»: vedi le sue sedute e come procede."
 msgstr ""
 "%(allievo)s is letting you read “%(scheda)s”: you can see their sessions "
 "and how they are getting on."
 
-#: models/training_sheet/services.py:423
+#: models/training_sheet/services.py:447
 msgid "Un istruttore ha smesso di seguirti"
 msgstr "An instructor has stopped following you"
 
-#: models/training_sheet/services.py:425
+#: models/training_sheet/services.py:449
 #, python-format
 msgid "%(istruttore)s non legge più «%(scheda)s»."
 msgstr "%(istruttore)s no longer reads “%(scheda)s”."
 
-#: models/training_sheet/services.py:431 templates/sheet/detail.html:149
+#: models/training_sheet/services.py:455 templates/sheet/detail.html:149
 #: templates/sheet/readers.html:21
 msgid "Chi la legge"
 msgstr "Who reads it"
 
-#: models/training_sheet/services.py:442
+#: models/training_sheet/services.py:466
 msgid "La scheda vuole un nome"
 msgstr "The sheet needs a name"
 
-#: models/training_sheet/services.py:468
+#: models/training_sheet/services.py:492
 #, python-format
 msgid "%(nome)s si segna «%(propria)s», non «%(misura)s»."
 msgstr "%(nome)s is recorded as “%(propria)s”, not “%(misura)s”."
 
-#: models/training_sheet/services.py:486
+#: models/training_sheet/services.py:510
 #, python-format
 msgid "Serve dire quanto farne: %(unita)s."
 msgstr "Say how much to do: %(unita)s."
 
-#: models/training_sheet/services.py:492
+#: models/training_sheet/services.py:516
 #, python-format
 msgid "Il «quanto farne» va da %(min)s a %(max)s."
 msgstr "The \"how much\" goes from %(min)s to %(max)s."
 
-#: models/training_sheet/services.py:506
+#: models/training_sheet/services.py:530
 msgid "La soglia è un numero positivo"
 msgstr "The threshold is a positive number"
 
-#: models/training_sheet/services.py:511
+#: models/training_sheet/services.py:535
 msgid ""
 "Per una soglia serve almeno una voce «a riusciti»: le altre non fanno "
 "totale."
 msgstr "A threshold needs at least one \"made\" item: the others do not add up."
 
-#: models/training_sheet/services.py:518
+#: models/training_sheet/services.py:542
 #, python-format
 msgid "La soglia non può superare il totale della scheda, che è %(n)s."
 msgstr "The threshold cannot be higher than the sheet total, which is %(n)s."
@@ -7815,68 +7851,68 @@ msgstr ""
 "Account activated! Log in with the username and password you chose: your "
 "matches are waiting for you."
 
-#: routes/challenge.py:80 routes/challenge.py:114
+#: routes/challenge.py:82 routes/challenge.py:116
 #: templates/direttore/preparazione/_esercizi.html:117
 msgid "Non è stato possibile caricare gli esercizi."
 msgstr "The drills could not be loaded."
 
-#: routes/challenge.py:174
+#: routes/challenge.py:176
 msgid "Obiettivo salvato."
 msgstr "Goal saved."
 
-#: routes/challenge.py:185
+#: routes/challenge.py:187
 msgid "Non è stato possibile salvare l'obiettivo."
 msgstr "The goal could not be saved."
 
-#: routes/challenge.py:263
+#: routes/challenge.py:265
 msgid "Obiettivo lasciato."
 msgstr "Goal left."
 
-#: routes/challenge.py:349
+#: routes/challenge.py:351
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr "The photo is not a readable image"
 
-#: routes/challenge.py:381
+#: routes/challenge.py:383
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr "I created a copy with your changes: the original is untouched."
 
-#: routes/challenge.py:385
+#: routes/challenge.py:387
 msgid "Esercizio aggiornato."
 msgstr "Drill updated."
 
-#: routes/challenge.py:400
+#: routes/challenge.py:402
 msgid "Serve la foto della disposizione"
 msgstr "A photo of the layout is required"
 
-#: routes/challenge.py:408
+#: routes/challenge.py:410
 msgid "Copia creata."
 msgstr "Copy created."
 
-#: routes/challenge.py:408 routes/challenge.py:799
+#: routes/challenge.py:410 routes/challenge.py:801
 msgid "Esercizio creato."
 msgstr "Drill created."
 
-#: routes/challenge.py:574 routes/challenge.py:865 routes/challenge.py:868
+#: routes/challenge.py:576 routes/challenge.py:867 routes/challenge.py:870
 msgid "Questo esercizio non è più disponibile."
 msgstr "This drill is no longer available."
 
-#: routes/challenge.py:579
+#: routes/challenge.py:581
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr "Administrators cannot attempt drills."
 
-#: routes/challenge.py:605
+#: routes/challenge.py:607
 msgid "Tentativo iniziato."
 msgstr "Attempt started."
 
-#: routes/challenge.py:643
+#: routes/challenge.py:645
 msgid "Manca il disegno da salvare"
 msgstr "There is no drawing to save"
 
-#: routes/challenge.py:648
+#: routes/challenge.py:650
 msgid "L'immagine del disegno non è arrivata"
 msgstr "The image of the drawing did not arrive"
 
-#: routes/challenge.py:720
+#: routes/challenge.py:722
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
@@ -7884,7 +7920,7 @@ msgstr ""
 "This exercise is recorded shot by shot: the target is needed. To remove "
 "it, change «How it is recorded» first."
 
-#: routes/challenge.py:755
+#: routes/challenge.py:757
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
@@ -7892,67 +7928,67 @@ msgstr ""
 "This drill already has attempts: change instructions and scoring from "
 "“Edit drill”; here, save the diagram only."
 
-#: routes/challenge.py:820
+#: routes/challenge.py:822
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr "This drill comes from a photo: there is no drawing to edit."
 
-#: routes/challenge.py:839
+#: routes/challenge.py:841
 msgid "Disegno aggiornato."
 msgstr "Drawing updated."
 
-#: routes/challenge.py:872
+#: routes/challenge.py:874
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:934 routes/challenge.py:1342
+#: routes/challenge.py:936 routes/challenge.py:1344
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:970
+#: routes/challenge.py:972
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:993 routes/challenge.py:1274
+#: routes/challenge.py:995 routes/challenge.py:1276
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1147
+#: routes/challenge.py:1149
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1307
+#: routes/challenge.py:1309
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1419 routes/sheet/run.py:274
+#: routes/challenge.py:1421 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1632
+#: routes/challenge.py:1634
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1676 templates/challenge/catalog.html:135
+#: routes/challenge.py:1678 templates/challenge/catalog.html:135
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1713
+#: routes/challenge.py:1715
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1776
+#: routes/challenge.py:1778
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1822
+#: routes/challenge.py:1824
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1858
+#: routes/challenge.py:1860
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1868
+#: routes/challenge.py:1870
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -10148,11 +10184,15 @@ msgstr "Password updated successfully."
 msgid "Password attuale errata o nuova password non valida."
 msgstr "Current password is wrong, or the new password is not valid."
 
-#: routes/sheet/__init__.py:70
+#: routes/sheet/__init__.py:71
 msgid "La mia scheda"
 msgstr "My sheet"
 
-#: routes/sheet/__init__.py:117
+#: routes/sheet/__init__.py:151
+msgid "Adesso è fra le tue schede."
+msgstr "It is now among your sheets."
+
+#: routes/sheet/__init__.py:166
 msgid "Scheda archiviata."
 msgstr "Sheet archived."
 
@@ -15585,14 +15625,14 @@ msgid "Ricomincia"
 msgstr "Start over"
 
 #: templates/challenge/_run_shots_dock.html:59
-#: templates/challenge/training.html:34 templates/sheet/summary.html:141
+#: templates/challenge/training.html:34 templates/sheet/summary.html:153
 msgid "Torna alla seduta"
 msgstr "Back to the session"
 
 #: templates/challenge/_run_shots_dock.html:59
 #: templates/challenge/_training_board.html:105
 #: templates/challenge/summary.html:124 templates/challenge/training.html:194
-#: templates/sheet/_run_dock.html:188 templates/sheet/summary.html:142
+#: templates/sheet/_run_dock.html:188 templates/sheet/summary.html:154
 msgid "Ho finito"
 msgstr "I'm done"
 
@@ -17110,6 +17150,7 @@ msgid "L'ultima volta: %(when)s."
 msgstr "Last time: %(when)s."
 
 #: templates/challenge/today.html:46 templates/sheet/index.html:97
+#: templates/sheet/pronta.html:51
 msgid "Comincia"
 msgstr "Start"
 
@@ -17125,26 +17166,33 @@ msgstr "Pick a drill and try it"
 msgid "Registri una prova dopo l'altra, e la prossima volta riparti da qui."
 msgstr "You record one attempt after another, and next time you pick up from here."
 
-#: templates/challenge/today.html:68
-msgid "Per te"
-msgstr "For you"
+#: templates/challenge/today.html:67 templates/sheet/pronta.html:8
+#: templates/sheet/pronta.html:18
+msgid "Quanto tempo hai?"
+msgstr "How much time do you have?"
 
-#: templates/challenge/today.html:92
+#: templates/challenge/today.html:70 templates/help/_ui.html:37
+#: templates/sheet/pronta.html:21
+#, python-format
+msgid "%(n)s min"
+msgstr "%(n)s min"
+
+#: templates/challenge/today.html:103
 msgid "Ultimi sette giorni"
 msgstr "Last seven days"
 
-#: templates/challenge/today.html:94
+#: templates/challenge/today.html:105
 msgid "Come sto andando"
 msgstr "How I am doing"
 
-#: templates/challenge/today.html:97
+#: templates/challenge/today.html:108
 #, python-format
 msgid "Ti sei allenato in %(num)s giorno su sette"
 msgid_plural "Ti sei allenato in %(num)s giorni su sette"
 msgstr[0] "You practised on %(num)s day out of seven"
 msgstr[1] "You practised on %(num)s days out of seven"
 
-#: templates/challenge/today.html:108
+#: templates/challenge/today.html:119
 #: templates/player/statistiche/allenamento.html:126
 msgid "I tuoi obiettivi"
 msgstr "Your goals"
@@ -27119,11 +27167,6 @@ msgstr "Has a quick tip"
 msgid "Percorso"
 msgstr "Breadcrumb"
 
-#: templates/help/_ui.html:37
-#, python-format
-msgid "%(n)s min"
-msgstr "%(n)s min"
-
 #: templates/help/_ui.html:46
 msgid "Cerca nella guida…"
 msgstr "Search the guide…"
@@ -32370,7 +32413,7 @@ msgstr[1] "%(num)s drills, never done"
 msgid "Riprendi"
 msgstr "Resume"
 
-#: templates/sheet/index.html:113 templates/sheet/summary.html:137
+#: templates/sheet/index.html:113 templates/sheet/summary.html:149
 msgid "Il registro"
 msgstr "The register"
 
@@ -32437,6 +32480,33 @@ msgstr "instructor"
 #: templates/sheet/instructors.html:68
 msgid "Non le legge nessuno"
 msgstr "Nobody reads these"
+
+#: templates/sheet/pronta.html:10
+msgid "Torna ad Allenamento"
+msgstr "Back to Training"
+
+#: templates/sheet/pronta.html:13
+msgid "Una seduta pronta per te"
+msgstr "A session ready for you"
+
+#: templates/sheet/pronta.html:41
+#, python-format
+msgid "%(num)s tiro"
+msgid_plural "%(num)s tiri"
+msgstr[0] "%(num)s shot"
+msgstr[1] "%(num)s shots"
+
+#: templates/sheet/pronta.html:52
+msgid "Cambiala e tienila fra le schede"
+msgstr "Change it and keep it among the sheets"
+
+#: templates/sheet/pronta.html:57
+msgid "Niente da proporre"
+msgstr "Nothing to suggest"
+
+#: templates/sheet/pronta.html:58
+msgid "Prova qualche esercizio: la prossima volta la seduta parte da lì."
+msgstr "Try a few drills: next time the session starts from there."
 
 #: templates/sheet/proposta.html:16 templates/sheet/proposta.html:22
 msgid "Una scheda per te"
@@ -32739,11 +32809,23 @@ msgstr "Session notes"
 msgid "Tavolo 4. Sul follow a sinistra arrivo corto."
 msgstr "Table 4. On the follow to the left I come up short."
 
-#: templates/sheet/summary.html:144
+#: templates/sheet/summary.html:139
+msgid "Ti è piaciuta?"
+msgstr "Did you like it?"
+
+#: templates/sheet/summary.html:140
+msgid "Questa scheda era solo per oggi. Tienila, e la ritrovi fra le tue."
+msgstr "This sheet was for today only. Keep it, and you will find it among yours."
+
+#: templates/sheet/summary.html:142
+msgid "Tieni la scheda"
+msgstr "Keep the sheet"
+
+#: templates/sheet/summary.html:156
 msgid "Le tue schede"
 msgstr "Your sheets"
 
-#: templates/sheet/summary.html:147
+#: templates/sheet/summary.html:159
 msgid "Un'altra seduta"
 msgstr "Another session"
 

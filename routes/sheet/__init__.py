@@ -23,6 +23,7 @@ from flask_login import current_user, login_required
 from models.exceptions import DomainError
 from models.istruttore import AssegnazioneService
 from models.training_sheet import TrainingSheetService
+from models.training_sheet.preparata import TEMPI, crea_preparata, prepara
 from models.training_sheet.session_service import TrainingSessionService
 from utils.route_helpers import handle_service_action
 
@@ -76,6 +77,43 @@ def create_sheet():
     return redirect(url_for("sheet.compose", sheet_id=scheda.id))
 
 
+@sheet_bp.route("/pronta", methods=["GET"])
+@login_required
+def prepared():
+    """«Quanto tempo hai?»: gli esercizi proposti, da spuntare e cominciare."""
+    minuti = request.args.get("minuti", type=int)
+    if minuti not in TEMPI:
+        return redirect(url_for("challenge.today"))
+    return render_template(
+        "sheet/pronta.html",
+        minuti=minuti,
+        tempi=TEMPI,
+        voci=prepara(current_user.id, minuti),
+    )
+
+
+@sheet_bp.route("/pronta", methods=["POST"])
+@login_required
+def create_prepared():
+    """Comincia subito la seduta, o apre la scheda per cambiarla e tenerla."""
+    minuti = request.form.get("minuti", 0, type=int)
+    da_tenere = request.form.get("azione") == "cambia"
+    try:
+        scheda = crea_preparata(
+            current_user,
+            minuti,
+            request.form.getlist("esercizio", type=int),
+            da_tenere=da_tenere,
+        )
+        if da_tenere:
+            return redirect(url_for("sheet.compose", sheet_id=scheda.id))
+        seduta = TrainingSessionService.start(scheda.id, current_user)
+    except DomainError as errore:
+        flash(str(errore), "error")
+        return redirect(url_for("sheet.prepared", minuti=minuti))
+    return redirect(url_for("sheet.run", session_id=seduta.id))
+
+
 @sheet_bp.route("/<int:sheet_id>", methods=["GET"])
 @login_required
 def detail(sheet_id):
@@ -101,6 +139,17 @@ def detail(sheet_id):
         aperta=TrainingSessionService.open_session(sheet.id, current_user.id),
         can_edit=TrainingSheetService.can_edit(sheet, current_user),
         lettori=TrainingSheetService.readers_of(sheet),
+    )
+
+
+@sheet_bp.route("/<int:sheet_id>/tieni", methods=["POST"])
+@login_required
+def keep(sheet_id):
+    """Tiene fra le proprie una scheda preparata per una seduta sola."""
+    return handle_service_action(
+        lambda: TrainingSheetService.keep_sheet(sheet_id, current_user),
+        success_message=_("Adesso è fra le tue schede."),
+        redirect_url=url_for("sheet.index"),
     )
 
 

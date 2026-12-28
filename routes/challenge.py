@@ -67,6 +67,7 @@ def today():
         return redirect(url_for("challenge.challenge_catalog"))
 
     from models.challenge.oggi import build_oggi
+    from models.training_sheet.preparata import TEMPI
     from utils.local_time import resolve_timezone
 
     try:
@@ -74,6 +75,7 @@ def today():
             "challenge/today.html",
             oggi=build_oggi(current_user.id, resolve_timezone()),
             obiettivi=obiettivi_aperti(current_user.id),
+            tempi=TEMPI,
         )
     except Exception:
         current_app.logger.exception("«Oggi» degli esercizi non caricata")

@@ -5189,6 +5189,13 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 /* «Per te»: righe sul telefono, tre card col disegno in grande da lg. */
 .c7-perte { display: grid; margin-top: 10px; background: var(--c7-card); border-radius: var(--c7-r-card); overflow: hidden; }
 .c7-perte__uno { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
+/* «Quanto tempo hai?»: quattro risposte, tutte in vista. */
+.c7-tempi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.c7-tempi .c7-chip { justify-content: center; min-height: 48px; padding: 0 4px; }
+.c7-card .c7-tempi .c7-chip { background: var(--c7-sunken); }
+.c7-perte__si.form-check-input { width: 26px; height: 26px; margin: 0; }
+.c7-perte__si.form-check-input:checked { background-color: var(--c7-ink); border-color: var(--c7-ink); }
+.c7-perte__uno:has(.c7-perte__si:not(:checked)) > :not(.c7-perte__si) { opacity: .45; }
 .c7-perte__uno + .c7-perte__uno { border-top: 1px solid var(--c7-line); }
 @media (min-width: 992px) {
   .c7-perte { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--c7-gap-lg); background: none; border-radius: 0; }

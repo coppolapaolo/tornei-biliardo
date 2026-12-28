@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{# «Quanto tempo hai?»: la seduta già pronta (`models/training_sheet/preparata.py`).
+
+   Ogni riga dice quanto farne e perché è lì; togliendo la spunta l'esercizio
+   resta fuori. Niente è scritto finché non si preme uno dei due pulsanti. #}
+
+{% block title %}{{ _("Quanto tempo hai?") }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('challenge.today') }}" aria-label="{{ _('Torna ad Allenamento') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("%(n)s minuti", n=minuti) }}{% endblock %}
+{% block page_sub %}{{ _("Una seduta pronta per te") }}{% endblock %}
+
+{% block content %}
+<div class="c7-stack" style="max-width:720px">
+
+  <nav class="c7-tempi" aria-label="{{ _('Quanto tempo hai?') }}" data-help="pronta-tempo">
+    {% for tempo in tempi %}
+    <a class="c7-chip{{ ' is-on' if tempo == minuti }}" href="{{ url_for('sheet.prepared', minuti=tempo) }}"
+       {% if tempo == minuti %}aria-current="page"{% endif %}>{{ _("%(n)s min", n=tempo) }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if voci %}
+  <form method="POST" action="{{ url_for('sheet.create_prepared') }}" class="c7-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="minuti" value="{{ minuti }}">
+
+    <div class="c7-perte" style="margin-top:0" data-help="pronta-voci">
+      {% for voce in voci %}
+      {% set c = voce.challenge %}
+      <label class="c7-perte__uno">
+        {% if c.image_filename %}
+        <img class="c7-perte__img" src="{{ challenge_image_url(c) }}" alt="" onerror="this.style.visibility='hidden'">
+        {% else %}<span class="c7-perte__img"><i class="fas fa-bullseye"></i></span>{% endif %}
+        <span>
+          <span class="c7-kicker d-block">{{ voce.consiglio.kicker }}</span>
+          <span class="c7-rows__title d-block">{{ c.get_display_name() }}</span>
+          <span class="c7-rows__sub d-block">
+            {%- if voce.measure.value == 'made' %}{{ ngettext("%(num)s tiro", "%(num)s tiri", voce.amount) }}
+            {%- else %}{{ ngettext("%(num)s prova", "%(num)s prove", voce.amount) }}{% endif -%}
+            . {{ voce.consiglio.reason }}
+          </span>
+        </span>
+        <input class="form-check-input c7-perte__si" type="checkbox" name="esercizio" value="{{ c.id }}" checked>
+      </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit" name="azione" value="comincia" class="btn btn-primary w-100">{{ _("Comincia") }}</button>
+    <button type="submit" name="azione" value="cambia" class="btn btn-secondary w-100" data-help="pronta-cambia">{{ _("Cambiala e tienila fra le schede") }}</button>
+  </form>
+  {% else %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-bullseye"></i></div>
+    <h2 class="c7-empty__title">{{ _("Niente da proporre") }}</h2>
+    <p class="c7-empty__text">{{ _("Prova qualche esercizio: la prossima volta la seduta parte da lì.") }}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

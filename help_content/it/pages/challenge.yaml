@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "Prove di abilità da eseguire da soli: servono ad allenarsi e — dentro una gara — a decidere gli spareggi."
-screens: [challenge.today, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
+screens: [challenge.today, sheet.prepared, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
   challenge.training_summary, challenge.training_finished,
   challenge.start_attempt, challenge.attempt_detail, challenge.create_challenge,
   challenge.edit_challenge, challenge.duplicate_challenge, challenge.challenge_statistics, player.challenge_detail]
@@ -35,6 +35,18 @@ blocks:
   - type: shot
     shot: esercizi-oggi
     caption: "«Oggi»: la seduta lasciata a metà, «Per te» coi motivi, gli ultimi sette giorni e gli obiettivi."
+
+  - type: text
+    text: >-
+      **«Quanto tempo hai?»** prepara la seduta per te. Tocca i minuti: trovi
+      gli esercizi proposti, con quanto farne e perché. Togli la spunta a quelli
+      che non vuoi e premi **«Comincia»**. La scheda vale solo per quella volta:
+      alla fine, con **«Tieni la scheda»**, la ritrovi fra le tue. Se invece
+      vuoi cambiarla prima, premi **«Cambiala e tienila fra le schede»**.
+
+  - type: shot
+    shot: seduta-pronta
+    caption: "Trenta minuti: gli esercizi proposti, quanto farne e il motivo."
 
   - type: text
     text: >-
