@@ -703,6 +703,14 @@ hints:
     page: challenge
     section: catalogo
 
+  - id: esercizio.storia
+    label: "La tua storia"
+    short: "Ogni punto è una prova, la linea è la media di cinque, in oro c'è il tuo record. Tocca un punto per leggere giorno e risultato."
+    anchor: esercizio-storia
+    screens: [challenge.challenge_detail]
+    page: challenge
+    section: scheda
+
   - id: esercizio.varianti
     label: "Varianti"
     short: "Lo stesso esercizio da destra e da sinistra, o dalle posizioni A e B: i tuoi risultati restano separati, perché la differenza fra i due lati è la cosa da sapere."
@@ -1248,7 +1256,7 @@ hints:
     section: per_oggi
 
   - id: esercizio.quelli_come_te
-    label: "Quelli come te"
+    label: "Gli altri e il livello"
     short: "A quanto arriva chi ha la tua forza, e il livello misurato dai risultati accanto a quello dichiarato dall'autore."
     anchor: esercizio-quelli-come-te
     screens: [challenge.challenge_detail]

@@ -183,8 +183,8 @@ blocks:
 
   - type: text
     text: >-
-      Nella scheda di un esercizio, sotto le tue prove, c'è **«Quelli come te»**.
-      Dice due cose.
+      Nella scheda di un esercizio, sotto le tue prove, trovi il
+      confronto con gli altri.
 
   - type: list
     items:
@@ -200,12 +200,12 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Quando la card non compare"
+    title: "Quando le righe non compaiono"
     text: >-
       Sotto **tre giocatori** o **cinque prove** non c'è ancora niente da dire, e
-      la card sparisce invece di mostrare una media su due persone. E la riga
-      «quelli come te» compare solo se tu hai un Elo e se nella tua fascia c'è
-      abbastanza gente: altrimenti resta la media di tutti.
+      le righe spariscono invece di mostrare una media su due persone. E «Chi ha
+      la tua forza» compare solo se tu hai un Elo e se nella tua fascia c'è
+      abbastanza gente: altrimenti leggi la media di chi l'ha provato.
 
   - type: faq
     items:
@@ -225,7 +225,7 @@ blocks:
           Se l'hai già raggiunto sì: quello vecchio resta nel tuo allenamento
           con la sua data. Ma non puoi darti un obiettivo che hai **già**
           raggiunto adesso — l'app ti chiede un traguardo più alto di dove sei.
-      - q: "Perché non vedo «Quelli come te» su un esercizio nuovo?"
+      - q: "Perché non vedo «Chi ha la tua forza» su un esercizio nuovo?"
         a: >-
           Perché l'hanno provato in pochi. Serve un minimo di giocatori e di
           prove: prima di quello qualunque numero sarebbe un aneddoto.

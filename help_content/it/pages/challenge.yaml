@@ -88,19 +88,22 @@ blocks:
 
   - type: text
     text: >-
-      Toccando una card si apre la scheda. In testata leggi chi l'ha creato, il
+      Toccando una card si apre la sua pagina. Sotto il titolo leggi livello e
+      abilità. Poi vengono il disegno, le istruzioni, come si registra e il
+      pulsante **«Allenati»**. Sopra il pulsante c'è chi l'ha creato, il
       **voto** e **quanti giocatori l'hanno provato**: i due numeri vanno letti
       insieme, perché un 4,8 dato da tre persone pesa meno di un 4,5 dato da
-      duecento. Sotto la disposizione trovi le etichette — livello, abilità,
-      gesti, come si registra — e **«Come si fa»**.
+      duecento.
 
   - type: shot
     shot: esercizio-scheda
-    caption: "La scheda: etichette, istruzioni, i tuoi tre numeri, il voto e le tue prove."
+    caption: "La pagina di un esercizio: il disegno, le istruzioni, «Allenati», la tua storia e il confronto con gli altri."
 
   - type: list
     items:
-      - "**Media**, **Ultime tre** e **Record** sono i tuoi numeri su quell'esercizio. «Ultime tre» compare quando hai più di tre prove: dice se stai migliorando."
+      - "**Le tue ultime cinque**: la media delle prove più recenti, o quante ne hai riuscite. Da dieci prove in poi, se non sono tutte dello stesso giorno, accanto leggi quanto sei cambiato rispetto alle prime cinque."
+      - "**Il grafico**: ogni punto è una prova, la linea è la media di cinque, in oro c'è il tuo record. Tocca un punto per leggere giorno e risultato. Ci entrano le ultime quaranta."
+      - "**Tutte le prove**: l'elenco completo, mese per mese, con le prove fatte nelle schede e in gara."
       - "Se l'esercizio ha delle **varianti** — destra e sinistra, posizioni A e B — i tuoi risultati restano separati, una riga per variante: la differenza fra i due lati è proprio la cosa da sapere."
       - "**Il tuo voto** si dà toccando una bilia da **1 a 5**. Puoi votare un esercizio **dopo averlo provato almeno una volta**; il voto si cambia quando vuoi, e toccando di nuovo la tua bilia lo togli."
 
@@ -139,8 +142,8 @@ blocks:
     items:
       - title: "Scegli un esercizio"
         text: "Apri la sua scheda e leggi le regole: come si dispongono le bilie e come si conta il punteggio."
-      - title: "Tocca «Allenati su questo esercizio»"
-        text: "È il pulsante in fondo alla scheda. Se è l'esercizio che stavi già facendo, da «Oggi» basta «Comincia»."
+      - title: "Tocca «Allenati»"
+        text: "È il pulsante sotto le istruzioni. Se è l'esercizio che stavi già facendo, da «Oggi» basta «Comincia»."
       - title: "Se ci sono varianti, scegli «da che parte»"
         text: "Destra o sinistra, A o B: la scelta resta accesa per tutte le prove che registri. Se non la dici, la prova vale per l'esercizio in generale."
       - title: "Prepara il tavolo e gioca"

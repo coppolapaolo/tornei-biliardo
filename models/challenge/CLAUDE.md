@@ -244,9 +244,8 @@ l'ultimo esercizio, i preferiti, i più provati. Il catalogo sta dietro, su
 «Oggi» lo manda al catalogo. «Oggi» crescerà da sola: scheda in corso (fase 6),
 obiettivi e consigli (fase 7) — niente segnaposto vuoti nel frattempo.
 
-Le due viste, e la card della scheda, vengono da
-`models/challenge/catalog_view.py` (`build_today`, `build_catalog`,
-`build_card`, `variant_lines`): stessa forma di `models/exam/overview.py`. Un
+Le due viste vengono da `models/challenge/catalog_view.py` (`build_today`,
+`build_catalog`, `variant_lines`): stessa forma di `models/exam/overview.py`. Un
 numero fisso di query qualunque sia la lunghezza del catalogo — la card di prima
 chiamava `get_statistics()` a ogni giro, cioè caricava tutte le prove di ogni
 esercizio per stampare due numeri.
@@ -263,6 +262,16 @@ esercizio per stampare due numeri.
 * La **variante** si sceglie nella schermata di allenamento (pillole «Da che
   parte», con «senza dirlo» accesa) e viaggia con ogni prova; la scheda mostra
   una riga per variante.
+
+### La pagina di un esercizio
+
+Il disegno e «Allenati», poi la **storia di chi guarda**
+(`models/challenge/storia.py`): la media delle ultime cinque prove, quanto è
+cambiata dalle prime cinque, il grafico (`models/grafici/scala.py`, prove **in
+fila** e non per data: dieci prove della stessa sera sarebbero un punto solo) e
+il confronto con chi ha la stessa forza, nella stessa unità della cifra. Le
+prove vengono da `TrainingHistoryService`; l'elenco intero è
+`challenge.challenge_attempts`.
 
 ### Il voto (fase 4d, D6)
 

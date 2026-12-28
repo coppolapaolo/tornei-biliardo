@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import List, Optional, Sequence
+from typing import List, Optional, Sequence, Tuple
 
-from models.grafici.tempo import Mese, ascisse, mesi, strisce
+from models.grafici.tempo import Mese, ascisse, equidistanti, mesi, strisce
 
 #: Quanti fatti entrano in ogni punto della media.
 MEDIA_DI = 5
@@ -32,6 +32,8 @@ class Segno:
     testo: str
     #: Primo, secondo o terzo posto; gli altri non hanno medaglia.
     medaglia: Optional[int] = None
+    #: Il migliore di tutti: in oro come un primo posto, ma senza numero.
+    record: bool = False
 
 
 @dataclass(frozen=True)
@@ -51,16 +53,24 @@ class Scala:
     #: Il tracciato della media mobile; vuoto finché i fatti sono pochi.
     media: str
     mesi: List[Mese]
+    #: Primo e ultimo giorno, quando i fatti stanno in fila e i mesi non si
+    #: possono scrivere.
+    estremi: Optional[Tuple[date, date]] = None
     cima: float = _ARIA
     meta: float = 50.0
     fondo: float = 100 - _ARIA
 
 
-def scala(segni: Sequence[Segno]) -> Optional[Scala]:
-    """La scala di questi segni, in ordine di giorno, o ``None`` senza segni."""
+def scala(segni: Sequence[Segno], *, in_fila: bool = False) -> Optional[Scala]:
+    """La scala di questi segni, in ordine di giorno, o ``None`` senza segni.
+
+    ``in_fila`` li mette a distanza uguale invece che alla loro data: dieci
+    prove della stessa sera, alla loro data, sarebbero un punto solo.
+    """
     if not segni:
         return None
-    xs = ascisse([s.giorno for s in segni])
+    primo, ultimo = segni[0].giorno, segni[-1].giorno
+    xs = equidistanti(len(segni)) if in_fila else ascisse([s.giorno for s in segni])
     ys = [_altezza(s.quota) for s in segni]
     punti: List[PuntoScala] = []
     for segno, x, y, (inizio, larghezza) in zip(segni, xs, ys, strisce(xs)):
@@ -77,7 +87,8 @@ def scala(segni: Sequence[Segno]) -> Optional[Scala]:
     return Scala(
         punti=punti,
         media=_media_mobile(xs, [s.quota for s in segni]),
-        mesi=mesi(segni[0].giorno, segni[-1].giorno),
+        mesi=[] if in_fila else mesi(primo, ultimo),
+        estremi=(primo, ultimo) if in_fila else None,
     )
 
 

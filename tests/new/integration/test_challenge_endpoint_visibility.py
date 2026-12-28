@@ -42,6 +42,7 @@ TRAINING_ENDPOINTS = (
     "challenge.nuovo_obiettivo",
     "challenge.lascia_obiettivo",
     "challenge.challenge_detail",
+    "challenge.challenge_attempts",
     "challenge.training_session",
     "challenge.training_undo",
     # I colpi di una prova colpo per colpo (ADR-066).

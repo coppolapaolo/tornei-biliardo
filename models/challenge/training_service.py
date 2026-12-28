@@ -39,6 +39,7 @@ def voce_di_storico(
     gara_name: Optional[str] = None,
     attempt_id: Optional[int] = None,
     sheet_name: Optional[str] = None,
+    variant: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Forma comune alle due sorgenti.
 
@@ -68,6 +69,8 @@ def voce_di_storico(
         "gara_name": gara_name,
         # La scheda in cui la prova è nata (ADR-072), o ``None``.
         "sheet_name": sheet_name,
+        # Da che parte, se l'esercizio ha varianti e chi ha tirato l'ha detto.
+        "variant": variant,
         "source": source,
     }
 
@@ -96,6 +99,7 @@ class TrainingHistoryService:
         catalog = (
             ChallengeAttempt.query.options(
                 joinedload(ChallengeAttempt.challenge),
+                joinedload(ChallengeAttempt.variant),
                 joinedload(ChallengeAttempt.training_entry)
                 .joinedload(TrainingEntry.session)
                 .joinedload(TrainingSession.sheet),
@@ -132,6 +136,7 @@ class TrainingHistoryService:
                     attempt_id=attempt.id if source == "catalog" else None,
                     sheet_name=scheda.name if scheda is not None else None,
                     gara_name=gare_della_x.get(attempt.id),
+                    variant=attempt.variant.label if attempt.variant else None,
                 )
             )
 

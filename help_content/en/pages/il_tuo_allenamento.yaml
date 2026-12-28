@@ -183,8 +183,8 @@ blocks:
 
   - type: text
     text: >-
-      On a drill's page, under your attempts, there is **«Players like you»**.
-      It says two things.
+      On a drill's page, under your attempts, you find how the
+      others do.
 
   - type: list
     title: "Two rows"
@@ -201,12 +201,13 @@ blocks:
 
   - type: note
     tone: warning
-    title: "When the card does not appear"
+    title: "When the rows do not appear"
     text: >-
       Below **three players** or **five attempts** there is nothing to say yet,
-      and the card disappears instead of showing an average over two people. And
-      the «players like you» row only appears if you have an Elo and there are
-      enough people in your band: otherwise the average over everyone remains.
+      and the rows disappear instead of showing an average over two people. And
+      «Players of your strength» only appears if you have an Elo and there are
+      enough people in your band: otherwise you read the average of everyone who
+      tried it.
 
   - type: faq
     items:
@@ -226,7 +227,7 @@ blocks:
           If you have already reached it, yes: the old one stays in your training
           with its date. But you cannot set a goal you have **already** reached
           now — the app asks for a target above where you are.
-      - q: "Why do I not see «Players like you» on a new drill?"
+      - q: "Why do I not see «Players of your strength» on a new drill?"
         a: >-
           Because few people have tried it. A minimum of players and attempts is
           needed: before that, any number would be an anecdote.

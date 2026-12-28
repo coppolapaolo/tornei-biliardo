@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **La pagina di un esercizio racconta la tua storia.** Il disegno, le
+  istruzioni e «Allenati» vengono prima. Poi ogni prova è un punto, la linea è
+  la media di cinque e in oro c'è il record; accanto si legge quanto si è
+  cambiati dalle prime prove e a quanto arriva chi ha la stessa forza. «Tutte le
+  prove» è l'elenco completo, con quelle delle schede e delle gare.
 - **Nelle tue statistiche, la sezione Gare.** Ogni gara conclusa è un punto fra
   il primo e l'ultimo posto, con i podi nei colori delle medaglie e la media
   delle ultime cinque. Dice davanti a quanti arrivi, così un quinto posto su 30
