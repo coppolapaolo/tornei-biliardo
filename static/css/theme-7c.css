@@ -5036,6 +5036,42 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
   .c7-cloth__zoom .c7-cloth__svg { width: auto; height: 42vh; margin-inline: auto; }
 }
 
+/* Il telefono girato: a sinistra l'esercizio, a destra i comandi, a tutta
+   altezza. Agganciati in basso ne coprivano quasi tutto lo schermo, e colpo per
+   colpo coprivano il panno da toccare. È la stessa pagina disposta in due
+   metà, come da lg: niente secondo markup, e si scorre solo la metà sinistra.
+   Vale per seduta, colpo per colpo e sessione d'esame; le stesse condizioni del
+   tabellone (`c7-drillboard`), che dove c'è sta sopra. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 991.98px) and (pointer: coarse) {
+  .c7-run-dock,
+  .c7-exam--write .c7-exam-dock {
+    left: 50%; top: 0; border-top: 0; border-left: 1px solid var(--c7-line);
+    padding: 12px calc(var(--c7-gutter) + env(safe-area-inset-right, 0px)) 12px 16px;
+    align-content: space-evenly; gap: 8px; overflow-y: auto;
+  }
+  /* I tasti salgono di tono come in verticale, e cedono altezza: 48 px bastano
+     al dito, e così le due file di destra e sinistra stanno insieme. */
+  .c7-exam-dock .c7-sheetpad, .c7-run-dock .c7-sheetpad { grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); }
+  .c7-exam-dock .c7-sheetpad__key { background: var(--c7-card); }
+  .c7-exam-dock .c7-sheetpad__key.is-on { background: var(--c7-ink); }
+  .c7-exam-dock .c7-exam-verdict, .c7-run-dock .c7-exam-verdict { min-height: 64px; }
+  .c7-exam-dock .btn, .c7-run-dock .btn { min-height: 48px; }
+
+  .c7-run, .c7-exam--write { padding-right: calc(50% + 14px); }
+  body:has(.c7-run-dock) .c7-head,
+  body:has(.c7-exam--write) .c7-head { padding-top: 10px; padding-right: 50%; }
+  body:has(.c7-run-dock) .c7-head > .dropdown,
+  body:has(.c7-exam--write) .c7-head > .dropdown { display: none; }
+  body:has(.c7-run-dock) .c7-main,
+  body:has(.c7-exam--write) .c7-main { padding-bottom: 16px; }
+
+  /* Colpo per colpo resta ciò che serve fra un tiro e l'altro: il panno. */
+  .c7-run__fold, .c7-run[data-shot-url] .c7-livechart { display: none; }
+  /* Con l'ingrandimento aperto anche il conto si fa da parte: «Conferma» deve
+     stare nello schermo. */
+  [data-run-progress]:has([data-cloth-zoom]:not([hidden])) .c7-runprog { display: none; }
+}
+
 /* La striscia dei colpi: uno per posto, col suo punteggio. */
 .c7-shots { display: flex; flex-wrap: wrap; gap: 6px; }
 .c7-shots__one {
