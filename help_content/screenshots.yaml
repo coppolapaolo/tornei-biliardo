@@ -289,7 +289,7 @@ shots:
   - id: allenamento-punteggio
     route: /challenges/1/train
     as: Marco Rossi
-    caption: "La cornice di allenamento a punteggio: la disposizione in alto, il grafico delle prove di oggi, e in basso «−», la cifra e «+» con «Registra la prova»."
+    caption: "La cornice di allenamento a punteggio: la disposizione in alto, il grafico delle prove di oggi, e in basso i numeri da zero a dieci da toccare."
     full_page: true
 
   - id: allenamento-colpo

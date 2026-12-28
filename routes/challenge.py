@@ -1107,6 +1107,7 @@ def _run_context(challenge):
     JSON: due letture diverse dello stesso stato darebbero una pagina che dopo
     un colpo dice una cosa diversa da quella che direbbe ricaricandola.
     """
+    from models.challenge.recording import score_keys
     from models.challenge.run_view import build_run
     from models.challenge.shot_service import ShotRunService
     from models.challenge.target import target_from_scene
@@ -1121,6 +1122,7 @@ def _run_context(challenge):
         "challenge": challenge,
         "progress": _progress(challenge),
         "run": run,
+        "score_keys": score_keys(challenge.max_score),
         # Il panno da toccare prima del primo colpo: dopo lo porta `run`.
         "cloth_target": (
             target_from_scene(challenge.diagram_scene)
