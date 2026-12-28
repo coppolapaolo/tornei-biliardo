@@ -578,6 +578,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "challenge.nuovo_obiettivo": {"player", "director"},
     "challenge.lascia_obiettivo": {"player", "director"},
     "challenge.challenge_detail": {"player", "director"},
+    "challenge.challenge_attempts": {"player", "director"},
     "challenge.training_session": {"player", "director"},
     # L'annulla della schermata di allenamento: chi puo' registrare una prova
     # deve poter disfare quella appena registrata, altrimenti il tasto c'e' ma

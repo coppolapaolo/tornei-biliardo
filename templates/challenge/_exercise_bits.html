@@ -14,17 +14,20 @@
 {% import "components/_challenge_bits.html" as ch with context %}
 
 {# Livello, abilità, gesti: tre toni diversi perché sono tre cose diverse. #}
-{% macro tags(challenge, with_type=false) -%}
+{% macro tags(challenge) -%}
 <div class="c7-extags">
   {%- if challenge.declared_level %}<span class="c7-extag c7-extag--lvl">{{ _("Liv. %(n)s", n=challenge.declared_level) }}</span>{% endif -%}
   {%- for voce in challenge.abilita %}<span class="c7-extag c7-extag--cat">{{ voce.display_name }}</span>{% endfor -%}
   {%- for voce in challenge.gesti %}<span class="c7-extag c7-extag--gesto">{{ voce.display_name }}</span>{% endfor -%}
-  {%- if with_type %}<span class="c7-extag">
-    {%- if challenge.pass_fail_only %}{{ _("Riuscito o no") }}
-    {%- elif challenge.max_score %}{{ _("A punteggio · su %(max)s", max=challenge.max_score) }}
-    {%- else %}{{ _("A punteggio") }}{% endif -%}
-  </span>{% endif -%}
 </div>
+{%- endmacro %}
+
+{# «Liv. 1 · Tiro, Posizione»: la riga sotto il titolo. Vuota se l'autore non
+   ha detto né l'uno né le altre. #}
+{% macro profile_line(challenge) -%}
+{%- if challenge.declared_level %}{{ _("Liv. %(n)s", n=challenge.declared_level) }}{% endif -%}
+{%- if challenge.declared_level and challenge.abilita %} · {% endif -%}
+{{ challenge.abilita|map(attribute='display_name')|join(', ') }}
 {%- endmacro %}
 
 {# Voto e giocatori si leggono insieme: un 4,8 di tre persone pesa meno di un

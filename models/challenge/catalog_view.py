@@ -328,11 +328,6 @@ class VariantLine:
     average_pct: Optional[int] = None
 
 
-def build_card(challenge: Challenge, user_id: Optional[int]) -> ExerciseCard:
-    """La stessa card del catalogo, per un esercizio solo: la usa la scheda."""
-    return _cards([challenge], user_id)[0]
-
-
 def variant_lines(challenge: Challenge, user_id: Optional[int]) -> List[VariantLine]:
     """Una riga per variante, nell'ordine dell'autore. Vuoto senza varianti.
 

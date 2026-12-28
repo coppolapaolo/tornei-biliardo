@@ -1,18 +1,11 @@
 {# templates/challenge/_challenge_detail.html — 7c
 
-   Che cos'è questa challenge: foto della disposizione, istruzioni e numeri.
-   Prototipo 9b, seconda schermata. Usato dalla pagina di dettaglio e dalla
-   classifica challenge di gara.
+   Che cos'è questo esercizio: il disegno, le istruzioni e come si registra.
+   Usato dalla pagina dell'esercizio e da quella che apre un tentativo.
 
    `challenge.max_score` è **facoltativo** (e `min_score` non esiste): dove
-   manca si mostra il punteggio, non una frazione.
-
-   Le etichette — livello, abilità, gesti, tipo — vengono da
-   `challenge/_exercise_bits.html`, la stessa fonte di «Oggi» e del catalogo.
+   manca si dice solo «A punteggio».
 #}
-{% import "challenge/_exercise_bits.html" as ex with context %}
-{% set stats = challenge.get_statistics() %}
-
 <div class="c7-stack">
 
   {# ---------- Foto della disposizione ---------- #}
@@ -41,66 +34,25 @@
 
   </div>
 
-  {# ---------- Che cosa allena, quanto è difficile, come si registra ---------- #}
-  {{ ex.tags(challenge, with_type=true) }}
-  {% if challenge.family or challenge.cue_ball_reset is not none or challenge.variants %}
+  {# ---------- Come si fa ---------- #}
+  <p class="c7-run__brief">{{ challenge.description }}</p>
+
+  {# ---------- Come si registra, e con che gesto ---------- #}
   <div class="c7-facts" style="margin-top:0">
-    {% if challenge.family %}<span class="c7-facts__item c7-facts__item--plain">
+    <span class="c7-facts__item c7-facts__item--card">
+      {%- if challenge.pass_fail_only %}{{ _("Riuscito o no") }}
+      {%- elif challenge.max_score %}{{ _("A punteggio · su %(max)s", max=challenge.max_score) }}
+      {%- else %}{{ _("A punteggio") }}{% endif -%}
+    </span>
+    {% for gesto in challenge.gesti %}<span class="c7-facts__item c7-facts__item--card">{{ gesto.display_name }}</span>{% endfor %}
+    {% if challenge.family %}<span class="c7-facts__item c7-facts__item--card">
       {%- if challenge.family_step %}{{ _("%(family)s · passo %(step)s", family=challenge.family, step=challenge.family_step) }}{% else %}{{ challenge.family }}{% endif -%}
     </span>{% endif %}
-    {% if challenge.cue_ball_reset is not none %}<span class="c7-facts__item c7-facts__item--plain">
+    {% if challenge.cue_ball_reset is not none %}<span class="c7-facts__item c7-facts__item--card">
       {{- _("la bianca si rimette a ogni tiro") if challenge.cue_ball_reset else _("la bianca resta dove si ferma") -}}
     </span>{% endif %}
-    {% if challenge.variants %}<span class="c7-facts__item c7-facts__item--plain">
+    {% if challenge.variants %}<span class="c7-facts__item c7-facts__item--card">
       {{- _("varianti: %(labels)s", labels=challenge.variants|map(attribute='label')|join(' · ')) -}}
     </span>{% endif %}
-  </div>
-  {% endif %}
-
-  {# ---------- Istruzioni (card scura del prototipo) ---------- #}
-  <div class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("Come si fa") }}</div>
-    <p class="mb-0" style="margin-top:10px;font-size:calc(15 * var(--c7-tpx));font-weight:600;line-height:1.5">
-      {{ challenge.description }}
-    </p>
-  </div>
-
-  {# ---------- Come è andata agli altri ---------- #}
-  <div class="c7-grid" style="grid-template-columns:1fr 1fr">
-    <div class="c7-card">
-      <div class="c7-rows__sub">{{ _("Giocatori") }}</div>
-      <div class="c7-num-lg" style="margin-top:6px">{{ stats.unique_players }}</div>
-    </div>
-    <div class="c7-card">
-      <div class="c7-rows__sub">{{ _("Tentativi") }}</div>
-      <div class="c7-num-lg" style="margin-top:6px">{{ stats.total_attempts }}</div>
-    </div>
-    {% if challenge.pass_fail_only %}
-    {# Per una challenge riuscita/non riuscita il "punteggio" e' 1 o 0: un
-       riquadro "miglior punteggio: 1" non direbbe nulla. #}
-    <div class="c7-card" style="grid-column:span 2">
-      <div class="c7-rows__sub">{{ _("Tentativi riusciti") }}</div>
-      <div class="c7-num-lg" style="margin-top:6px">
-        {{ stats.pass_rate|round(0)|int if stats.pass_rate is not none else '—' }}{% if stats.pass_rate is not none %}%{% endif %}
-      </div>
-    </div>
-    {% else %}
-    <div class="c7-card">
-      <div class="c7-rows__sub">{{ _("Punteggio medio") }}</div>
-      <div class="c7-num-lg" style="margin-top:6px">{{ stats.average_score if stats.average_score else '—' }}</div>
-    </div>
-    <div class="c7-card">
-      <div class="c7-rows__sub">{{ _("Miglior punteggio") }}</div>
-      <div class="c7-num-lg" style="margin-top:6px">{{ stats.max_score_achieved or '—' }}</div>
-    </div>
-    {% endif %}
-  </div>
-
-  {# ---------- Chi l'ha creata ---------- #}
-  <div class="c7-kicker" style="text-align:center">
-    {%- if challenge.created_by %}{{ _("Creata da %(who)s", who=challenge.created_by.username) }}
-    {%- else %}{{ _("Creata dal sistema") }}{% endif %}
-    <span class="c7-sep">·</span> <span class="c7-num">{{ challenge.created_at|date_local }}</span>
-    {%- if not challenge.is_active %} <span class="c7-sep">·</span> {{ _("non più attiva") }}{% endif %}
   </div>
 </div>

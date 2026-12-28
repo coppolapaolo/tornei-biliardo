@@ -29,6 +29,13 @@ def ascisse(giorni: Sequence[date]) -> List[float]:
     return [(giorno - primo).days / durata * 100 for giorno in giorni]
 
 
+def equidistanti(quanti: int) -> List[float]:
+    """Uno dopo l'altro, a passo uguale; uno solo sta al centro."""
+    if quanti == 1:
+        return [50.0]
+    return [indice / (quanti - 1) * 100 for indice in range(quanti)]
+
+
 def strisce(xs: Sequence[float]) -> List[Tuple[float, float]]:
     """Per ogni punto la striscia da toccare per leggerlo: inizio e larghezza.
 

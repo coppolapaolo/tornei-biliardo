@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 
+{% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "components/_grafici.html" as g with context %}
+
 {% block title %}{{ challenge.get_display_name() }} - {{ _("Esercizi") }}{% endblock %}
 
 {% block page_back %}
@@ -11,11 +14,7 @@
    righe appiccicate su 390px, e le istruzioni per intero restano nella card
    qui sotto. #}
 {% block page_title %}{{ challenge.get_display_name() }}{% endblock %}
-{% block page_sub %}
-{%- import "challenge/_exercise_bits.html" as ex with context -%}
-{%- if challenge.created_by %}{{ _("di %(who)s", who=challenge.created_by.username) }} · {% endif -%}
-{{ ex.social(card.popularity) }}
-{% endblock %}
+{% block page_sub %}{{ ex.profile_line(challenge) }}{% endblock %}
 {% block page_actions %}
 <a href="{{ url_for('challenge.challenge_catalog') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
   <i class="fas fa-arrow-left"></i>&nbsp;{{ _("Catalogo") }}
@@ -23,31 +22,100 @@
 {% endblock %}
 
 {% block content %}
-{# Prototipo 9b·2: foto, istruzioni, i tuoi numeri, i tuoi tentativi, e in
-   fondo il comando che porta al tentativo. #}
+{# Il disegno e il pulsante, poi la propria storia, poi tutto il resto. #}
 <div class="c7-cols">
   <div class="c7-stack">
     {% include "challenge/_challenge_detail.html" %}
+    <div class="c7-rows__sub">
+      {%- if challenge.created_by %}{{ _("di %(who)s", who=challenge.created_by.username) }} · {% endif -%}
+      {{ ex.social(popularity) }}
+      {%- if not challenge.is_active %} · {{ _("non più attiva") }}{% endif -%}
+    </div>
+    {# L'amministratore non prova gli esercizi: è una funzione di gioco. #}
+    {% if not current_user.is_admin and challenge.is_active %}
+    <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-primary w-100">
+      <i class="fas fa-play"></i>&nbsp;{{ _("Allenati") }}
+    </a>
+    {% endif %}
   </div>
 
   <div class="c7-stack c7-sections">
 
-    {# ---------- Come sei andato tu: tre numeri, come nell'artboard ---------- #}
-    {% set mine = card.mine %}
-    {% if mine.tried %}
-    {% if challenge.pass_fail_only %}
-    <div class="c7-kpis">
-      <div class="c7-card"><div class="c7-num-lg">{{ mine.passed_count }}</div><div class="c7-rows__sub">{{ _("Riuscite") }}</div></div>
-      <div class="c7-card"><div class="c7-num-lg">{{ mine.attempts }}</div><div class="c7-rows__sub">{{ _("Prove") }}</div></div>
-    </div>
-    {% else %}
-    <div class="c7-grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="c7-card"><div class="c7-num-lg">{{ mine.average_pct ~ '%' if mine.average_pct is not none else '—' }}</div><div class="c7-rows__sub">{{ _("Media") }}</div></div>
-      <div class="c7-card"><div class="c7-num-lg">{{ mine.recent_pct ~ '%' if mine.recent_pct is not none else '—' }}</div><div class="c7-rows__sub">{{ _("Ultime tre") }}</div></div>
-      <div class="c7-card"><div class="c7-num-lg">{{ mine.best if mine.best is not none else '—' }}</div>
-        <div class="c7-rows__sub">{% if challenge.max_score %}{{ _("Record, su %(max)s", max=challenge.max_score) }}{% else %}{{ _("Record") }}{% endif %}</div></div>
-    </div>
+    {# ---------- La tua storia ---------- #}
+    {% if storia.cifra is not none %}
+    <section class="c7-card" data-grafico data-help="esercizio-storia">
+      <div class="c7-exstory__head">
+        <h2 class="c7-kicker">
+          {%- if storia.contate == 5 %}{{ _("Le tue ultime cinque") }}{% else %}{{ _("Le tue prove") }}{% endif -%}
+        </h2>
+        {% if storia.cambio %}
+        <span class="c7-delta{{ ' c7-delta--ok' if storia.cambio > 0 }}">
+          {{- _("%(cambio)s dal %(giorno)s", cambio=storia.cambio_scritto, giorno=storia.dal|dateformat('d MMM')) -}}
+        </span>
+        {% endif %}
+      </div>
+      <div class="c7-exstory__figure">
+        <span class="c7-exstory__v">{{ storia.cifra }}</span>
+        <span class="c7-rows__sub">
+          {%- if challenge.pass_fail_only %}{{ ngettext("riuscita su %(n)s", "riuscite su %(n)s", storia.cifra|int, n=storia.contate) }}
+          {%- elif challenge.max_score %}{{ _("di media su %(max)s", max=challenge.max_score) }}
+          {%- else %}{{ _("di media") }}{% endif -%}
+        </span>
+      </div>
+      {% if challenge.pass_fail_only %}
+      {{ g.scala(storia.grafico, _("Le tue prove nel tempo"), _("sì"), '', _("no")) }}
+      {% else %}
+      {% set cima = challenge.max_score or storia.record or 1 %}
+      {{ g.scala(storia.grafico, _("Le tue prove nel tempo"), cima, (cima // 2) if cima is divisibleby(2) else '', 0) }}
+      {% endif %}
+      <p class="c7-stat__nota" data-lettura aria-live="polite">
+        {{- _("Ogni punto è una prova.") -}}
+        {%- if storia.grafico.media %} {{ _("La linea è la media di cinque.") }}{% endif -%}
+        {%- if storia.record is not none %} {{ _("In oro il tuo record: %(n)s.", n=storia.record) }}{% endif -%}
+      </p>
+    </section>
     {% endif %}
+
+    {# ---------- Gli altri, il livello, l'elenco delle prove ----------
+       Sotto le soglie di `difficulty.py` le righe non compaiono: una media di
+       due giocatori sarebbe un aneddoto. #}
+    {% if confronto or difficolta.has_estimate or storia.provato %}
+    <section class="c7-rows" data-help="esercizio-quelli-come-te">
+      {% if confronto %}
+      <div class="c7-rows__row">
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ confronto.titolo }}</div>
+          <div class="c7-rows__sub">{{ ngettext("media di %(num)s giocatore", "media di %(num)s giocatori", confronto.giocatori) }}</div>
+        </div>
+        <span class="c7-num-lg">{{ confronto.cifra }}</span>
+      </div>
+      {% endif %}
+      {% if difficolta.has_estimate %}
+      <div class="c7-rows__row">
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">
+            {%- if challenge.declared_level %}{{ _("Livello %(n)s dichiarato", n=challenge.declared_level) }}
+            {%- else %}{{ _("Livello non dichiarato") }}{% endif -%}
+          </div>
+          <div class="c7-rows__sub">
+            {{- difficolta.sentence or ngettext("dai risultati di %(num)s giocatore", "dai risultati di %(num)s giocatori", difficolta.players) -}}
+          </div>
+        </div>
+        <span class="c7-state c7-state--{{ 'warn' if difficolta.harder else 'ok' }}">{{ _("misurato %(n)s", n=difficolta.level) }}</span>
+      </div>
+      {% endif %}
+      {% if storia.provato %}
+      <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('challenge.challenge_attempts', challenge_id=challenge.id) }}" style="text-decoration:none">
+        <span class="c7-rows__main">
+          <span class="c7-rows__title d-block">{{ _("Tutte le prove") }}</span>
+          <span class="c7-rows__sub d-block">
+            {{- storia.prove|length }}{% if storia.dal %}, {{ _("dal %(giorno)s", giorno=storia.dal|dateformat('d MMMM y')) }}{% endif -%}
+          </span>
+        </span>
+        <i class="fas fa-chevron-right" style="font-size:calc(11 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
+      </a>
+      {% endif %}
+    </section>
     {% endif %}
 
     {# ---------- Il tuo voto (D6): solo chi ha provato ----------
@@ -56,7 +124,7 @@
        verifica il servizio. Toccare di nuovo la bilia del proprio voto lo toglie.
        Bilie e non stelle (l'utente, 20/09): il voto si dà con gli oggetti del gioco. #}
     {% if not current_user.is_admin and feature_visible('challenge.rate_challenge') %}
-    {% if card.mine.tried %}
+    {% if storia.provato %}
     <section class="c7-card" data-rating data-help="esercizio-voto"
              data-rate-url="{{ url_for('challenge.rate_challenge', challenge_id=challenge.id) }}"
              data-rating-value="{{ my_rating or 0 }}">
@@ -100,85 +168,6 @@
     </section>
     {% endif %}
 
-    {# ---------- Quelli come te ---------- #}
-    {# Il livello dichiarato è un'opinione, e per giunta di chi l'esercizio lo
-       sa già fare. Qui accanto ci va quella misurata — non al suo posto: sono
-       due informazioni diverse, e la seconda serve a far correggere la prima
-       (#174, canvas artboard `SchedaEsercizio`).
-
-       Sotto le soglie la card non compare affatto. Mostrare «misurato —» o una
-       percentuale su due giocatori sarebbe peggio che tacere, perché una stima
-       falsa la si crede. #}
-    {% if pari_forza or difficolta.has_estimate %}
-    <section class="c7-card" data-help="esercizio-quelli-come-te">
-      <div class="c7-kicker">{{ _("Quelli come te") }}</div>
-
-      {% if pari_forza %}
-      <div class="d-flex align-items-center gap-3" style="margin-top:6px">
-        <div class="flex-fill" style="min-width:0">
-          <div class="c7-rows__title">{{ pari_forza.label }}</div>
-          <div class="c7-rows__sub">
-            {{ ngettext("media su %(num)s giocatore", "media su %(num)s giocatori", pari_forza.players) }}
-          </div>
-        </div>
-        <span class="c7-num-lg">{{ pari_forza.quota }}%</span>
-      </div>
-      {% endif %}
-
-      {% if difficolta.has_estimate %}
-      {% if pari_forza %}<div class="c7-divider"></div>{% endif %}
-      <div class="d-flex align-items-center gap-3">
-        <div class="flex-fill" style="min-width:0">
-          <div class="c7-rows__title">
-            {%- if challenge.declared_level -%}
-            {{ _("Livello %(n)s dichiarato", n=challenge.declared_level) }}
-            {%- else -%}
-            {{ _("Livello non dichiarato") }}
-            {%- endif -%}
-          </div>
-          <div class="c7-rows__sub">
-            {%- if difficolta.sentence -%}
-            {{ difficolta.sentence }}
-            {%- else -%}
-            {{ ngettext("dai risultati di %(num)s giocatore", "dai risultati di %(num)s giocatori", difficolta.players) }}
-            {%- endif -%}
-          </div>
-        </div>
-        <span class="c7-state c7-state--{{ 'warn' if difficolta.harder else 'ok' }}">
-          {{ _("misurato %(n)s", n=difficolta.level) }}
-        </span>
-      </div>
-      {% endif %}
-    </section>
-    {% endif %}
-
-    {# ---------- I tuoi tentativi ---------- #}
-    {% if user_attempts %}
-    <section class="c7-stack">
-      <div class="c7-sechead">
-        <h2>{{ _("I tuoi tentativi") }}</h2>
-        <span class="c7-sechead__note c7-num">{{ user_attempts|length }}</span>
-      </div>
-      <div class="c7-rows">
-        {% for attempt in user_attempts %}
-        <a class="c7-rows__row" href="{{ url_for('challenge.attempt_detail', attempt_id=attempt.id) }}"
-           style="color:inherit;text-decoration:none">
-          <div class="c7-rows__main">
-            <div class="c7-rows__title c7-num">{{ attempt.attempted_at|datetime_local }}</div>
-          </div>
-          {% if challenge.pass_fail_only %}
-          <span class="c7-state c7-state--{{ 'ok' if attempt.passed else 'err' }}">
-            {{ _("Superata") if attempt.passed else _("Non superata") }}
-          </span>
-          {% else %}
-          <span class="c7-num" style="font-size:calc(15 * var(--c7-tpx));font-weight:800">{{ attempt.score }}</span>
-          {% endif %}
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
     {# ---------- Correggere, duplicare, leggere i numeri: stessa regola delle route ----------
        Righe e non pulsanti affiancati, come l'artboard «La scheda di un
        esercizio»: sono tre gesti diversi, e ognuno vuole la sua frase. #}
@@ -188,6 +177,15 @@
       <a href="{{ url_for('challenge.edit_challenge', challenge_id=challenge.id) }}" class="c7-rows__row c7-rows__row--btn" style="color:inherit;text-decoration:none">
         <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas fa-pen"></i></span>
         <span class="c7-rows__main"><span class="c7-rows__title d-block">{{ _("Modifica l'esercizio") }}</span></span>
+        <i class="fas fa-chevron-right" style="font-size:calc(11 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
+      </a>
+      {% endif %}
+      {# Solo se un disegno c'è: su un esercizio nato da una foto «modifica»
+         vorrebbe dire ridisegnarlo da zero. #}
+      {% if challenge.diagram_scene and feature_visible('challenge.edit_diagram') %}
+      <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}" class="c7-rows__row c7-rows__row--btn" style="color:inherit;text-decoration:none" data-help="drill-modifica-disegno">
+        <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas fa-pen-ruler"></i></span>
+        <span class="c7-rows__main"><span class="c7-rows__title d-block">{{ _("Modifica il disegno") }}</span></span>
         <i class="fas fa-chevron-right" style="font-size:calc(11 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
       </a>
       {% endif %}
@@ -220,35 +218,11 @@
   </div>
 </div>
 
-{# L'amministratore non prova le challenge: e' una funzione di gioco. #}
-{% if not current_user.is_admin %}
-<div class="c7-actionbar c7-actionbar--stack">
-  <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-primary w-100">
-    <i class="fas fa-play"></i>&nbsp;{{ _("Allenati su questo esercizio") }}
-  </a>
-  <div class="text-center" style="font-size:calc(12 * var(--c7-tpx));font-weight:600;color:var(--c7-ink-muted)">
-    {{ _("Registri una prova dopo l'altra, sulla stessa schermata") }}
-  </div>
-</div>
-{% endif %}
-
-{# Riaprire il disegno: solo se un disegno c'è. Un drill nato da una foto non
-   ha niente da riaprire, e offrirlo lì vorrebbe dire spacciare per «modifica»
-   un ridisegno da zero. #}
-{% if challenge.diagram_scene
-      and challenge.modificabile_da(current_user)
-      and feature_visible('challenge.edit_diagram') %}
-<div class="c7-actionbar">
-  <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}"
-     class="btn btn-secondary w-100" data-help="drill-modifica-disegno">
-    <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Modifica il disegno") }}
-  </a>
-</div>
-{% endif %}
 {% with tipo='esercizio', contenuto_id=challenge.id, testo=_("Segnala questo esercizio") %}{% include "components/_segnala.html" %}{% endwith %}
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script>
   window.challengeRatingMessages = {
     removeHint: {{ _("Tocca di nuovo la tua bilia per toglierlo")|tojson }},

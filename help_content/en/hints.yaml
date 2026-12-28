@@ -796,6 +796,14 @@ hints:
   - challenge.challenge_detail
   page: challenge
   section: catalogo
+- id: esercizio.storia
+  label: Your story
+  short: Each dot is an attempt, the line is the average of five, your best is in gold. Tap a dot to read its day and result.
+  anchor: esercizio-storia
+  screens:
+  - challenge.challenge_detail
+  page: challenge
+  section: scheda
 - id: esercizio.varianti
   label: Variants
   short: 'The same drill from the right and from the left, or from positions A and B: your results stay separate, because the gap between the two sides is what you want to know.'
@@ -1446,7 +1454,7 @@ hints:
   page: il_tuo_allenamento
   section: per_oggi
 - id: esercizio.quelli_come_te
-  label: Players like you
+  label: The others and the level
   short: How far players of your strength get, and the level measured from the results next to
     the one the author declared.
   anchor: esercizio-quelli-come-te

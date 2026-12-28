@@ -118,7 +118,7 @@
 {# Una scala nel tempo: un punto per fatto, alla sua quota, e la media mobile.
    Come nella linea, solo il tratto si stira con la card. #}
 {% macro scala(s, etichetta, cima, meta, fondo) %}
-<div class="c7-linea c7-scala" role="img" aria-label="{{ etichetta }}">
+<div class="c7-linea c7-scala{{ ' c7-scala--fila' if s.estremi }}" role="img" aria-label="{{ etichetta }}">
   <div class="c7-linea__campo">
     {% for y, nome in [(s.cima, cima), (s.meta, meta), (s.fondo, fondo)] %}
     <span class="c7-scala__riga{{ ' is-cima' if loop.first }}" style="top:{{ '%.2f'|format(y) }}%"><b>{{ nome }}</b></span>
@@ -128,13 +128,17 @@
     {% endif %}
     {% for p in s.punti %}
     <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(p.inizio) }}%;width:{{ '%.2f'|format(p.larghezza) }}%" data-dice="{{ p.segno.testo }}">
-      <i class="c7-scala__punto{{ ' c7-scala__punto--' ~ p.segno.medaglia if p.segno.medaglia }}{{ ' is-numero' if p.con_numero }}"
+      <i class="c7-scala__punto{{ ' c7-scala__punto--' ~ p.segno.medaglia if p.segno.medaglia }}{{ ' c7-scala__punto--1' if p.segno.record }}{{ ' is-numero' if p.con_numero }}"
          style="left:{{ '%.1f'|format((p.x - p.inizio) / p.larghezza * 100 if p.larghezza else 0) }}%;top:{{ '%.2f'|format(p.y) }}%">{{ p.segno.medaglia if p.con_numero }}</i>
     </span>
     {% endfor %}
   </div>
   <div class="c7-linea__mesi" aria-hidden="true">
     {% for mese in s.mesi %}<span style="left:{{ '%.2f'|format(mese.x) }}%">{{ mese.primo|dateformat('MMM') }}</span>{% endfor %}
+    {% if s.estremi %}
+    <span class="is-primo">{{ s.estremi[0]|dateformat('d MMM') }}</span>
+    {% if s.estremi[1] != s.estremi[0] %}<span class="is-ultimo">{{ s.estremi[1]|dateformat('d MMM') }}</span>{% endif %}
+    {% endif %}
   </div>
 </div>
 {% endmacro %}

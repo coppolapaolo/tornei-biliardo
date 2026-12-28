@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{# Tutte le proprie prove su un esercizio, dalla più recente, mese per mese. #}
+
+{% block title %}{{ _("Tutte le prove") }} - {{ challenge.get_display_name() }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}"
+   aria-label="{{ _('Torna all\'esercizio') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Tutte le prove") }}{% endblock %}
+{% block page_sub %}{{ challenge.get_display_name() }}{% endblock %}
+{% block page_actions %}
+<a href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
+  <i class="fas fa-arrow-left"></i>&nbsp;{{ _("Torna all'esercizio") }}
+</a>
+{% endblock %}
+
+{% macro riga(voce) %}
+<span class="c7-rows__main">
+  <span class="c7-rows__title d-block c7-num">{{ voce.attempted_at|datetime_local }}</span>
+  {% set note = [voce.variant, voce.gara_name, voce.sheet_name]|select|list %}
+  {% if note %}<span class="c7-rows__sub d-block">{{ note|join(' · ') }}</span>{% endif %}
+</span>
+{% if challenge.pass_fail_only %}
+<span class="c7-state c7-state--{{ 'ok' if voce.passed else 'err' }}">{{ _("Superata") if voce.passed else _("Non superata") }}</span>
+{% else %}
+<span class="c7-num-lg">{{ voce.score if voce.score is not none else '—' }}</span>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack" style="max-width:720px">
+  {% if not mesi %}
+  <div class="c7-empty">{{ _("Non hai ancora provato questo esercizio.") }}</div>
+  {% endif %}
+  {% for mese, voci in mesi %}
+  <section class="c7-stack">
+    <div class="c7-sechead">
+      <h2>{{ mese|dateformat('MMMM y')|capitalize }}</h2>
+      <span class="c7-sechead__note c7-num">{{ voci|length }}</span>
+    </div>
+    <div class="c7-rows">
+      {% for voce in voci %}
+      {# Si apre solo la prova del catalogo: quella di una scheda si corregge
+         dalla seduta, quella di una gara la tocca chi dirige. #}
+      {% if voce.attempt_id %}
+      <a class="c7-rows__row" style="color:inherit;text-decoration:none"
+         href="{{ url_for('challenge.training_summary' if is_shots else 'challenge.attempt_detail', attempt_id=voce.attempt_id) }}">{{ riga(voce) }}</a>
+      {% else %}
+      <div class="c7-rows__row">{{ riga(voce) }}</div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -88,19 +88,21 @@ blocks:
 
   - type: text
     text: >-
-      Tapping a card opens the drill's page. In the header you read who created
-      it, the **rating** and **how many players tried it**: the two numbers go
-      together, because a 4.8 from three people weighs less than a 4.5 from two
-      hundred. Below the layout you find the labels — level, skills, strokes,
-      how it is recorded — and **«How to do it»**.
+      Tapping a card opens the drill's page. Under the title you read its level
+      and skills. Then come the layout, the instructions, how it is recorded and
+      the **«Practise»** button. Above the button you find who created it, the
+      **rating** and **how many players tried it**: the two numbers go together,
+      because a 4.8 from three people weighs less than a 4.5 from two hundred.
 
   - type: shot
     shot: esercizio-scheda
-    caption: "The drill's page: labels, instructions, your three numbers, the rating and your attempts."
+    caption: "A drill's page: the layout, the instructions, «Practise», your story and how the others do."
 
   - type: list
     items:
-      - "**Average**, **Last three** and **Best** are your numbers on that drill. «Last three» shows up once you have more than three attempts: it tells you whether you are improving."
+      - "**Your last five**: the average of your most recent attempts, or how many you made. From ten attempts on, unless they are all from the same day, you also read how much you changed since your first five."
+      - "**The chart**: each dot is an attempt, the line is the average of five, your best is in gold. Tap a dot to read its day and result. It holds the last forty."
+      - "**All attempts**: the full list, month by month, including attempts from training sheets and competitions."
       - "If the drill has **variants** — right and left, positions A and B — your results stay separate, one row per variant: the gap between the two sides is exactly what you want to know."
       - "**Your rating** is given by tapping a ball from **1 to 5**. You can rate a drill **after trying it at least once**; you can change the rating whenever you like, and tapping your ball again removes it."
 
@@ -139,8 +141,8 @@ blocks:
     items:
       - title: "Pick a challenge"
         text: "Open its page and read the rules: how the balls are set up and how the score is counted."
-      - title: "Tap «Practise this drill»"
-        text: "It is the button at the bottom of the drill's page. If it is the drill you were already working on, «Start» on «Today» is enough."
+      - title: "Tap «Practise»"
+        text: "It is the button below the instructions. If it is the drill you were already working on, «Start» on «Today» is enough."
       - title: "If there are variants, pick «which side»"
         text: "Right or left, A or B: your choice stays selected for every attempt you record. If you do not say, the attempt counts for the drill in general."
       - title: "Set the table up and play"
