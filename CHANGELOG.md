@@ -139,6 +139,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Il profilo dice da dove viene ogni prova.** Fra gli «Ultimi tentativi», sotto
+  le prove del catalogo e delle schede c'era scritto «None»; ora c'è il nome
+  della gara o della scheda, oppure «Dal catalogo».
 - **I KPI e la home si aprono anche con le iscrizioni più vecchie.** Alcune non
   hanno la data in cui sono nate, e leggere i percorsi si fermava con un errore
   500: per l'amministratore nei KPI, per quei giocatori nella home. Ora vale il

@@ -400,3 +400,40 @@ class TestBothProfileViewsAgree:
         response = client.get(f"/player/profile/{player.id}")
         assert response.status_code == 200
         assert challenge.get_display_name() not in response.get_data(as_text=True)
+
+
+class TestProvenienzaDellaProva:
+    """Ogni prova dice da dove viene: gara, scheda o catalogo.
+
+    «Ultimi tentativi» stampava ``gara_name`` da solo, quindi sotto le prove
+    del catalogo e delle schede c'era scritto «None» (2026-12-28). La sezione
+    «Allenamento» scriveva «Dal catalogo» anche per le prove in scheda.
+    """
+
+    @pytest.mark.parametrize(
+        "nomi, attesa",
+        [
+            ({"gara_name": "Torneo di prova"}, "Torneo di prova"),
+            ({"sheet_name": "Scheda di prova"}, "Scheda di prova"),
+            ({}, "Dal catalogo"),
+        ],
+    )
+    def test_la_riga_dice_la_provenienza(self, app, nomi, attesa):
+        prova = {"gara_name": None, "sheet_name": None, **nomi}
+
+        with app.test_request_context():
+            bits = app.jinja_env.get_template("components/_challenge_bits.html")
+            assert bits.make_module({}).provenienza(prova).strip() == attesa
+
+    def test_il_profilo_non_scrive_none(self, client, db_session, player):
+        from models.user.privacy_service import PrivacyService
+
+        _catalog_attempt(player, _challenge(), score=8)
+        PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
+        db.session.commit()
+
+        pagina = client.get(f"/player/profile/{player.id}").get_data(as_text=True)
+
+        ultimi = pagina.split("Ultimi tentativi", 1)[1].split("</section>", 1)[0]
+        assert "Dal catalogo" in ultimi
+        assert "None" not in ultimi

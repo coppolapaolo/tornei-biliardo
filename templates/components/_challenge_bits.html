@@ -1,7 +1,8 @@
 {# templates/components/_challenge_bits.html — 7c
 
-   I due pezzi che ogni vista di challenge ripete: la miniatura della
-   disposizione e la pastiglia del tipo. Erano ricopiati in sei componenti,
+   I pezzi che ogni vista di challenge ripete: la miniatura della
+   disposizione, la pastiglia del tipo e la provenienza di una prova.
+   Miniatura e pastiglia erano ricopiate in sei componenti,
    ognuno con la propria variante — e con **due indirizzi diversi e sbagliati**
    per la stessa immagine (`/{{ image_path }}` e `/static/{{ image_path }}`):
    uno dei due rompe a seconda del formato salvato. L'unico indirizzo giusto lo
@@ -11,6 +12,7 @@
      {% import "components/_challenge_bits.html" as ch with context %}
      {{ ch.thumb(challenge, 56) }}
      {{ ch.type_pill(challenge) }}
+     {{ ch.provenienza(prova) }}
 #}
 
 {% macro thumb(challenge, size=56, radius='var(--c7-r-control)') -%}
@@ -26,4 +28,10 @@
 <span class="c7-state {{ 'c7-state--info' if challenge.pass_fail_only else 'c7-state--muted' }}">
   {{- _('Riuscita o no') if challenge.pass_fail_only else _('A punteggio') -}}
 </span>
+{%- endmacro %}
+
+{# Da dove viene una prova di `TrainingHistoryService`: la gara, la scheda o il
+   catalogo. Una prova del catalogo non ha né l'una né l'altra. #}
+{% macro provenienza(prova) -%}
+{{ prova.gara_name or prova.sheet_name or _("Dal catalogo") }}
 {%- endmacro %}

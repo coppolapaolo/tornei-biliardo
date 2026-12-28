@@ -91,11 +91,7 @@
             <div class="c7-rows__title c7-num" style="font-size:calc(14 * var(--c7-tpx))">
               {{ attempt.attempted_at|datetime_local }}
             </div>
-            {% if attempt.gara_name %}
-            <div class="c7-rows__sub">{{ attempt.gara_name }}</div>
-            {% else %}
-            <div class="c7-rows__sub">{{ _("Dal catalogo") }}</div>
-            {% endif %}
+            <div class="c7-rows__sub">{{ ch.provenienza(attempt) }}</div>
           </div>
           {% if attempt.is_pass_fail %}
           <span class="c7-state c7-state--{{ 'ok' if attempt.passed else 'err' }}">
