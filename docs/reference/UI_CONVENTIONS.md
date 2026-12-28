@@ -1248,7 +1248,7 @@ schede.
 
 ## Grafici
 
-I grafici condivisi stanno in `components/_grafici.html` (ADR-110): `linea`,
+I grafici condivisi stanno in `components/_grafici.html` (ADR-111): `linea`,
 `anno`, `sciame`, `rosa`, `filo`, `bilia`. La geometria la calcola
 `models/grafici/`.
 

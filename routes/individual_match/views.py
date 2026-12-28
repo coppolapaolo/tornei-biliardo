@@ -44,7 +44,7 @@ def dashboard():
 @individual_match_bp.route("/statistics")
 @RoleRequirement.player_or_director_required
 def user_statistics():
-    """Il vecchio indirizzo: ora sfide e gare si leggono insieme (ADR-110)."""
+    """Il vecchio indirizzo: ora sfide e gare si leggono insieme (ADR-111)."""
     return redirect(url_for("player.statistiche", sezione="partite"))
 
 

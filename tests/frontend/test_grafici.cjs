@@ -1,6 +1,6 @@
 /*
  * static/js/grafici.js — un segno toccato scrive la sua frase nella lettura
- * del suo grafico; col mouse la frase di partenza torna uscendo (ADR-110).
+ * del suo grafico; col mouse la frase di partenza torna uscendo (ADR-111).
  */
 const assert = require("assert");
 const fs = require("fs");

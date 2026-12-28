@@ -5797,7 +5797,7 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 }
 
 /* ==========================================================================
-   Grafici (ADR-110). La geometria la calcola `models/grafici/`, il markup sta
+   Grafici (ADR-111). La geometria la calcola `models/grafici/`, il markup sta
    in `components/_grafici.html`. Qui colori e tratti.
    ========================================================================== */
 [data-dice] { cursor: pointer; }
@@ -5868,7 +5868,7 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-bilia text { text-anchor: middle; font-size: calc(17 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-ink); }
 
 /* --------------------------------------------------------------------------
-   «Le tue statistiche» (ADR-110): una colonna sul telefono, dodici da lg.
+   «Le tue statistiche» (ADR-111): una colonna sul telefono, dodici da lg.
    -------------------------------------------------------------------------- */
 .c7-stat, .c7-stat__colonna { display: flex; flex-direction: column; gap: var(--c7-gap); min-width: 0; }
 .c7-stat h2 { margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }

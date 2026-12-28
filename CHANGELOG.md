@@ -25,7 +25,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   bilia per ogni partita, quanti triangoli vinci rispetto a quelli attesi, i
   testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
   contano. Prende il posto delle statistiche delle sfide, che non contavano le
-  gare (ADR-110).
+  gare (ADR-111).
 - **La variante ribaltata vale anche con un bersaglio.** Un esercizio colpo per
   colpo può avere destra e sinistra da un disegno solo: scelta la parte, si
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca

@@ -1,4 +1,4 @@
-# [110] Le statistiche personali: una pagina letta dai fatti, grafici disegnati dal server
+# [111] Le statistiche personali: una pagina letta dai fatti, grafici disegnati dal server
 
 **Data**: 2026-12-28
 **Stato**: Accepted

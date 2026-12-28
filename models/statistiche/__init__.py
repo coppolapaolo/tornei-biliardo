@@ -1,4 +1,4 @@
-"""Le statistiche personali: come va un giocatore, e perché (ADR-110).
+"""Le statistiche personali: come va un giocatore, e perché (ADR-111).
 
 Legge soltanto. Una pagina è fatta di sezioni, una per modulo, tutte calcolate
 sulla stessa `Domanda`: chi, in che periodo, con quali partite. I conti sono

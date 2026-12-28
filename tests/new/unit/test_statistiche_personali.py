@@ -1,4 +1,4 @@
-"""I conti di «Le tue statistiche» (ADR-110), sulle voci e senza database."""
+"""I conti di «Le tue statistiche» (ADR-111), sulle voci e senza database."""
 
 from __future__ import annotations
 

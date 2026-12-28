@@ -5301,7 +5301,7 @@ class TestPartiteCheContano:
 
 
 class TestStatistichePersonali:
-    """SPECIFICHE.md, «Statistiche personali» (ADR-110)."""
+    """SPECIFICHE.md, «Statistiche personali» (ADR-111)."""
 
     def test_sotto_cinque_partite_niente_percentuali(self):
         """«Sotto le **5 partite** si mostrano i conti e non una percentuale.»"""

@@ -1,4 +1,4 @@
-"""La geometria dei grafici (ADR-110): numeri dentro, coordinate fuori."""
+"""La geometria dei grafici (ADR-111): numeri dentro, coordinate fuori."""
 
 from __future__ import annotations
 

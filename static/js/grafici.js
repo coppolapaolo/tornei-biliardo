@@ -1,4 +1,4 @@
-/* I grafici si leggono toccandoli (ADR-110).
+/* I grafici si leggono toccandoli (ADR-111).
 
    Ogni segno porta la sua frase in `data-dice`; toccarlo, o passarci sopra, la
    scrive nel `data-lettura` dello stesso `data-grafico` e lo accende. Col mouse

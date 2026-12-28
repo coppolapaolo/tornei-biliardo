@@ -589,7 +589,7 @@ _Regola del 2026-12-24, ADR-096._ I numeri di un giocatore contano le **stesse p
 - Una partita **pari** è giocata: conta nel numero di partite e non è né vinta né persa.
 - Nel testa a testa la linea segue l'ordine in cui le partite sono **finite**: sale di uno con una vittoria, scende di uno con una sconfitta, e col pari **resta dov'è**.
 
-_Emendamento del 2026-12-28 (ADR-110): prima c'era la serie di vittorie, che il pari interrompeva. La pagina nuova non la mostra più._
+_Emendamento del 2026-12-28 (ADR-111): prima c'era la serie di vittorie, che il pari interrompeva. La pagina nuova non la mostra più._
 
 ### Settimane attive e «Per la community»
 
@@ -820,7 +820,7 @@ L'utente ha la possiblità di rendersi disponibile a giocare match individuali i
 
 #### Statistiche personali
 
-Sono di chi le apre, e nascono dalle partite (ADR-110). Regole, tutte del 2026-12-28:
+Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-12-28:
 
 - Il **periodo** è di 3 mesi, 12 mesi o sempre; di norma 12 mesi. Si conta nel fuso di chi legge, oggi compreso.
 - Sotto le **5 partite** si mostrano i conti e non una percentuale.

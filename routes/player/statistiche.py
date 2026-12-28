@@ -1,4 +1,4 @@
-"""«Le tue statistiche»: una pagina, una sezione per volta (ADR-110)."""
+"""«Le tue statistiche»: una pagina, una sezione per volta (ADR-111)."""
 
 from __future__ import annotations
 

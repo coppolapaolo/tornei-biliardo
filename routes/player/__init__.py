@@ -8,7 +8,7 @@ This package contains all player-related routes decomposed into logical modules:
 - notifications: Notifications, venue manager requests
 - challenges: Challenge system integration
 - percorsi: I percorsi di scoperta (ADR-107)
-- statistiche: Le statistiche personali (ADR-110)
+- statistiche: Le statistiche personali (ADR-111)
 """
 
 from flask import Blueprint

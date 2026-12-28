@@ -1,4 +1,4 @@
-"""«Le tue statistiche» dal database alla pagina (ADR-110)."""
+"""«Le tue statistiche» dal database alla pagina (ADR-111)."""
 
 from __future__ import annotations
 
