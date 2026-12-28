@@ -7,6 +7,8 @@
    sta in cima, e chi somministra trova subito le richieste che aspettano lui.
    Tutto viene da `models/exam/overview.py`, che legge soltanto. #}
 
+{% from "exam/_come_sei_messo.html" import come_sei_messo with context %}
+
 {% block title %}{{ _("Esami") }}{% endblock %}
 
 {% block page_title %}{{ _("Allenamento") }}{% endblock %}
@@ -83,6 +85,30 @@
       <i class="fas fa-chevron-right" style="color:var(--c7-ink-faint)"></i>
     </div>
   </a>
+  {% endif %}
+
+  {# ── Il prossimo: quello a cui si è più vicini ──────────────────────── #}
+  {% if prossimo %}
+  {% set pronto = preparazioni[prossimo.id] %}
+  <section class="c7-card{{ ' c7-card--accent' if not upcoming }}" data-help="esami-prossimo">
+    <div class="c7-kicker">{{ _("Il prossimo") }}</div>
+    <h2 class="c7-oggi__title"><a href="{{ url_for('exam.exam_detail', exam_id=prossimo.id) }}" style="color:inherit;text-decoration:none">{{ prossimo.name }}</a></h2>
+    <p class="c7-oggi__sub">
+      {%- if pronto.provati == pronto.punti|length %}{{ _("Hai provato tutti gli esercizi.") }}
+      {%- elif pronto.provati %}{{ _("Hai provato %(n)s esercizi su %(tot)s.", n=pronto.provati, tot=pronto.punti|length) }}
+      {%- else %}{{ ngettext("%(n)s esercizio da provare.", "%(n)s esercizi da provare.", pronto.punti|length, n=pronto.punti|length) }}{% endif -%}
+    </p>
+    <div class="c7-duo">
+      <form method="POST" action="{{ url_for('exam.start_self_practice', exam_id=prossimo.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary w-100">{{ _("Prova da solo") }}</button>
+      </form>
+      {% if feature_visible('exam.request_form') %}
+      <a class="btn btn-primary" href="{{ url_for('exam.request_form', exam_id=prossimo.id) }}">{{ _("Chiedi l'esame") }}</a>
+      {% endif %}
+    </div>
+  </section>
+  {{ come_sei_messo(pronto) }}
   {% endif %}
 
   {# ── Gli esami ──────────────────────────────────────────────────────── #}

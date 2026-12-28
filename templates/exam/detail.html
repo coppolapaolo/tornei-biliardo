@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "components/_challenge_bits.html" as ch with context %}
+{% from "exam/_come_sei_messo.html" import come_sei_messo with context %}
 
 {# Un esame (canvas «TPA ed esercizi», pagina 6 · «Un esame»).
 
@@ -45,6 +46,8 @@
       {% endif %}
     </div>
   </div>
+
+  {{ come_sei_messo(preparazione) }}
 
   {# ── Gli esercizi, numerati (US-P1) ─────────────────────────────────── #}
   <div class="c7-sechead"><h2>{{ _("Gli esercizi, nell'ordine in cui si fanno") }}</h2></div>

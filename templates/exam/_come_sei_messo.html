@@ -1,0 +1,37 @@
+{# «Come sei messo» su un esame (`models/exam/preparazione.py`).
+
+   Il radar da tre esercizi in su, l'elenco sempre: i numeri del disegno sono
+   quelli dell'elenco. Chi non ha provato niente non vede una figura vuota. #}
+{% import "components/_grafici.html" as g %}
+
+{% macro come_sei_messo(preparazione) %}
+{% if preparazione.provati %}
+<section class="c7-card" data-help="esame-come-sei-messo">
+  <div class="c7-kicker">{{ _("Come sei messo") }}</div>
+  {% if preparazione.grafico %}
+  {{ g.radar(preparazione.grafico, _("Come sei messo")) }}
+  <div class="c7-legend">
+    <span><i class="c7-radar__chiave"></i> {{ _("le tue ultime cinque volte") }}</span>
+    {% if preparazione.con_confronto %}
+    <span><i class="c7-radar__chiave c7-radar__chiave--prima"></i> {{ _("chi l'ha superato") }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+  <ol class="c7-exprep__voci">
+    {% for punto in preparazione.punti %}
+    <li><span class="c7-ordinal">{{ loop.index }}</span>
+      <span class="c7-exprep__nome">{{ punto.challenge.get_display_name() }}</span>
+      <span class="c7-num">{{ punto.cifra }}</span></li>
+    {% endfor %}
+  </ol>
+  {% set debole = preparazione.comincia_da %}
+  <a class="c7-exprep__da" href="{{ url_for('challenge.training_session', challenge_id=debole.challenge.id) }}">
+    <span>
+      <span class="c7-rows__title d-block">{{ _("Comincia da «%(nome)s»", nome=debole.challenge.get_display_name()) }}</span>
+      <span class="c7-rows__sub d-block">{{ _("È il più indietro.") if debole.quota is not none else _("Non l'hai ancora provato.") }}</span>
+    </span>
+    <i class="fas fa-play" aria-hidden="true"></i>
+  </a>
+</section>
+{% endif %}
+{% endmacro %}

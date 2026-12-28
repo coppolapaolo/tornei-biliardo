@@ -50,6 +50,30 @@ blocks:
       va sostenuto davanti a un esaminatore fin dall'inizio.
 
   - type: heading
+    id: come_sei_messo
+    title: "Come sei messo"
+
+  - type: text
+    text: >-
+      In cima agli esami c'è **«Il prossimo»**: quello a cui sei più vicino.
+      Sotto trovi **«Come sei messo»**, con un numero per ogni esercizio
+      dell'esame. È quanto ottieni nelle **ultime cinque volte**, da solo, in
+      una scheda, in gara o dentro un esame. Da tre esercizi in su lo vedi anche
+      come disegno: più la figura è larga, più sei pronto. **«Comincia da»** ti
+      porta all'esercizio più indietro.
+
+  - type: shot
+    shot: esame-come-sei-messo
+    caption: "Un vertice per esercizio, coi numeri dell'elenco. Il tratteggio è chi l'ha superato."
+
+  - type: note
+    tone: info
+    title: "Non c'è un numero che basta"
+    text: >-
+      Superato o no lo decide l'esaminatore. Quando almeno tre persone hanno
+      superato l'esame, il disegno mostra col tratteggio a quanto arrivano loro.
+
+  - type: heading
     id: la_scheda
     title: "Cosa dice la pagina di un esame"
 

@@ -557,6 +557,22 @@ hints:
     section: punti_posizione
 
   # --- Esami ---------------------------------------------------------------
+  - id: esami.prossimo
+    label: "Il prossimo"
+    short: "L'esame a cui sei più vicino, fra quelli che non hai ancora superato."
+    anchor: esami-prossimo
+    screens: [exam.exam_catalog]
+    page: esami
+    section: come_sei_messo
+
+  - id: esame.come_sei_messo
+    label: "Come sei messo"
+    short: "Quanto ottieni nelle ultime cinque volte, esercizio per esercizio. I numeri del disegno sono quelli dell'elenco."
+    anchor: esame-come-sei-messo
+    screens: [exam.exam_catalog, exam.exam_detail]
+    page: esami
+    section: come_sei_messo
+
   - id: esame.prova_da_solo
     label: "Prova da solo"
     short: "Ti alleni: registri tu i punteggi e puoi fermarti e riprendere. Resta nel tuo storico ma non porta la certificazione."
