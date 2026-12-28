@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 14:17+0000\n"
+"POT-Creation-Date: 2026-12-28 14:33+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -440,7 +440,7 @@ msgid ""
 "disegno va messo il bersaglio."
 msgstr ""
 
-#: models/challenge/authoring.py:409
+#: models/challenge/authoring.py:407 routes/challenge.py:704
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr ""
 
@@ -691,7 +691,7 @@ msgstr ""
 msgid "«%(value)s» non è una voce ammessa"
 msgstr ""
 
-#: models/challenge/profile_service.py:209 routes/challenge_form.py:138
+#: models/challenge/profile_service.py:209 routes/challenge_form.py:139
 msgid "Il livello deve essere un numero"
 msgstr ""
 
@@ -700,7 +700,7 @@ msgstr ""
 msgid "Il livello va da %(min)s a %(max)s"
 msgstr ""
 
-#: models/challenge/profile_service.py:227 routes/challenge_form.py:142
+#: models/challenge/profile_service.py:227 routes/challenge_form.py:143
 msgid "Il passo deve essere un numero"
 msgstr ""
 
@@ -747,11 +747,11 @@ msgstr ""
 msgid "Col totale"
 msgstr ""
 
-#: models/challenge/recording.py:53 templates/challenge/form.html:246
+#: models/challenge/recording.py:53 templates/challenge/form.html:193
 msgid "Colpo per colpo"
 msgstr ""
 
-#: models/challenge/recording.py:54 templates/challenge/form.html:251
+#: models/challenge/recording.py:54 templates/challenge/form.html:198
 msgid "Con estrazione"
 msgstr ""
 
@@ -925,11 +925,11 @@ msgid "Fondamentali"
 msgstr ""
 
 #: models/challenge/vocabulary.py:101 templates/challenge/builder.html:68
-#: templates/challenge/builder.html:114 templates/challenge/builder.html:470
+#: templates/challenge/builder.html:114 templates/challenge/builder.html:493
 msgid "Tiro"
 msgstr ""
 
-#: models/challenge/vocabulary.py:102 templates/challenge/builder.html:467
+#: models/challenge/vocabulary.py:102 templates/challenge/builder.html:490
 msgid "Battente"
 msgstr ""
 
@@ -974,7 +974,7 @@ msgstr ""
 msgid "spin"
 msgstr ""
 
-#: models/challenge/vocabulary.py:137 templates/challenge/builder.html:471
+#: models/challenge/vocabulary.py:137 templates/challenge/builder.html:494
 msgid "forza"
 msgstr ""
 
@@ -6324,8 +6324,8 @@ msgstr ""
 msgid "in triangoli, per categoria"
 msgstr ""
 
-#: models/storia/etichette.py:232 templates/challenge/form.html:136
-#: templates/challenge/form.html:187
+#: models/storia/etichette.py:232 templates/challenge/form.html:83
+#: templates/challenge/form.html:134
 msgid "nessuna"
 msgstr ""
 
@@ -7369,161 +7369,169 @@ msgstr ""
 msgid "Obiettivo lasciato."
 msgstr ""
 
-#: routes/challenge.py:391
+#: routes/challenge.py:399
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr ""
 
-#: routes/challenge.py:423
+#: routes/challenge.py:431
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr ""
 
-#: routes/challenge.py:427
+#: routes/challenge.py:435
 msgid "Esercizio aggiornato."
 msgstr ""
 
-#: routes/challenge.py:442
+#: routes/challenge.py:450
 msgid "Serve la foto della disposizione"
 msgstr ""
 
-#: routes/challenge.py:450
+#: routes/challenge.py:458
 msgid "Copia creata."
 msgstr ""
 
-#: routes/challenge.py:450 routes/challenge.py:831
+#: routes/challenge.py:458 routes/challenge.py:849
 msgid "Esercizio creato."
 msgstr ""
 
-#: routes/challenge.py:616 routes/challenge.py:897 routes/challenge.py:900
+#: routes/challenge.py:624 routes/challenge.py:915 routes/challenge.py:918
 msgid "Questo esercizio non è più disponibile."
 msgstr ""
 
-#: routes/challenge.py:621
+#: routes/challenge.py:629
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:647
+#: routes/challenge.py:655
 msgid "Tentativo iniziato."
 msgstr ""
 
-#: routes/challenge.py:761
+#: routes/challenge.py:693
+msgid "Manca il disegno da salvare"
+msgstr ""
+
+#: routes/challenge.py:698
+msgid "L'immagine del disegno non è arrivata"
+msgstr ""
+
+#: routes/challenge.py:770
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
 msgstr ""
 
-#: routes/challenge.py:796
+#: routes/challenge.py:805
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
 msgstr ""
 
-#: routes/challenge.py:852
+#: routes/challenge.py:870
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr ""
 
-#: routes/challenge.py:871
+#: routes/challenge.py:889
 msgid "Disegno aggiornato."
 msgstr ""
 
-#: routes/challenge.py:904
+#: routes/challenge.py:922
 msgid "Gli amministratori non provano gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:966 routes/challenge.py:1374
+#: routes/challenge.py:984 routes/challenge.py:1392
 msgid "Prova registrata."
 msgstr ""
 
-#: routes/challenge.py:1002
+#: routes/challenge.py:1020
 msgid "Non c'è nessuna prova da annullare."
 msgstr ""
 
-#: routes/challenge.py:1025 routes/challenge.py:1306
+#: routes/challenge.py:1043 routes/challenge.py:1324
 msgid "Prova annullata."
 msgstr ""
 
-#: routes/challenge.py:1179
+#: routes/challenge.py:1197
 msgid "Il punto sul panno non è leggibile."
 msgstr ""
 
-#: routes/challenge.py:1339
+#: routes/challenge.py:1357
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr ""
 
-#: routes/challenge.py:1431 routes/sheet/run.py:274
+#: routes/challenge.py:1449 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr ""
 
-#: routes/challenge.py:1644
+#: routes/challenge.py:1662
 msgid "Tentativo registrato."
 msgstr ""
 
-#: routes/challenge.py:1688 templates/challenge/catalog.html:140
+#: routes/challenge.py:1706 templates/challenge/catalog.html:140
 #: templates/challenge/today.html:171
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr ""
 
-#: routes/challenge.py:1725
+#: routes/challenge.py:1743
 msgid "Voto registrato."
 msgstr ""
 
-#: routes/challenge.py:1788
+#: routes/challenge.py:1806
 msgid "Esercizio di gara avviato."
 msgstr ""
 
-#: routes/challenge.py:1834
+#: routes/challenge.py:1852
 msgid "Esercizio di gara registrato."
 msgstr ""
 
-#: routes/challenge.py:1870
+#: routes/challenge.py:1888
 msgid "Esercizio non trovato."
 msgstr ""
 
-#: routes/challenge.py:1880
+#: routes/challenge.py:1898
 msgid "Non hai i permessi per questo esercizio."
 msgstr ""
 
-#: routes/challenge_form.py:121
+#: routes/challenge_form.py:122
 msgid "Il punteggio massimo deve essere un numero"
 msgstr ""
 
-#: routes/challenge_form.py:129
+#: routes/challenge_form.py:130
 msgid "I colpi di una prova devono essere un numero"
 msgstr ""
 
-#: routes/challenge_form.py:161
+#: routes/challenge_form.py:162
 #, python-format
 msgid "%(title)s (copia)"
 msgstr ""
 
-#: routes/challenge_form.py:196
+#: routes/challenge_form.py:197
 msgid "Hai cambiato come si registra la prova."
 msgstr ""
 
-#: routes/challenge_form.py:200
+#: routes/challenge_form.py:201
 #, python-format
 msgid "Hai cambiato come si registra la prova: da «%(before)s» a «%(after)s»."
 msgstr ""
 
-#: routes/challenge_form.py:209
+#: routes/challenge_form.py:210
 #, python-format
 msgid "Hai messo un punteggio massimo: %(after)s."
 msgstr ""
 
-#: routes/challenge_form.py:214
+#: routes/challenge_form.py:215
 #, python-format
 msgid "Hai tolto il punteggio massimo, che era %(before)s."
 msgstr ""
 
-#: routes/challenge_form.py:221
+#: routes/challenge_form.py:222
 #, python-format
 msgid "Hai cambiato il punteggio massimo, da %(before)s a %(after)s."
 msgstr ""
 
-#: routes/challenge_form.py:227
+#: routes/challenge_form.py:228
 msgid "Hai cambiato le istruzioni."
 msgstr ""
 
-#: routes/challenge_form.py:233
+#: routes/challenge_form.py:234
 #, python-format
 msgid ""
 "Se modifichi questo esercizio, la prova già registrata si leggerà con "
@@ -7534,7 +7542,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: routes/challenge_form.py:241
+#: routes/challenge_form.py:242
 #, python-format
 msgid "Questo esercizio ha già %(num)s prova"
 msgid_plural "Questo esercizio ha già %(num)s prove"
@@ -9949,7 +9957,7 @@ msgstr ""
 #: templates/admin/venue_form.html:297
 #: templates/admin/venue_manager_requests.html:143 templates/base.html:644
 #: templates/base.html:731 templates/challenge/_training_board.html:102
-#: templates/challenge/builder.html:32 templates/challenge/builder.html:436
+#: templates/challenge/builder.html:32 templates/challenge/builder.html:459
 #: templates/challenge/form.html:41
 #: templates/components/_campionato_create_modal.html:35
 #: templates/components/_campionato_edit_form.html:336
@@ -11001,7 +11009,7 @@ msgstr ""
 
 #: templates/admin/_vetrina_form.html:41
 #: templates/admin/campionato_vetrina.html:40
-#: templates/admin/venue_detail.html:232 templates/challenge/form.html:352
+#: templates/admin/venue_detail.html:232 templates/challenge/form.html:299
 msgid "Carica solo materiale di cui hai i diritti."
 msgstr ""
 
@@ -13711,7 +13719,7 @@ msgid "Annulla: non salvare"
 msgstr ""
 
 #: templates/admin/proposta_spostamento.html:44
-#: templates/challenge/form.html:400
+#: templates/challenge/form.html:347
 msgid "Torna al modulo"
 msgstr ""
 
@@ -14500,7 +14508,7 @@ msgid "Nessuna foto"
 msgstr ""
 
 #: templates/challenge/_challenge_detail.html:43
-#: templates/challenge/form.html:239 templates/challenge/training.html:38
+#: templates/challenge/form.html:186 templates/challenge/training.html:38
 msgid "Riuscito o no"
 msgstr ""
 
@@ -14510,7 +14518,7 @@ msgid "A punteggio · su %(max)s"
 msgstr ""
 
 #: templates/challenge/_challenge_detail.html:45
-#: templates/challenge/builder.html:408 templates/challenge/form.html:241
+#: templates/challenge/builder.html:416 templates/challenge/form.html:188
 #: templates/challenge/training.html:40 templates/challenge/training.html:41
 #: templates/components/_challenge_bits.html:29
 #: templates/player/challenge_attempt_detail.html:49
@@ -14533,6 +14541,32 @@ msgstr ""
 #: templates/challenge/_challenge_detail.html:55
 #, python-format
 msgid "varianti: %(labels)s"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:9
+msgid "Cosa allena"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:10
+#, python-format
+msgid "fino a %(max)s"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:25
+msgid "Con che gesto"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:26
+msgid "zero, uno o più"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:41 templates/challenge/catalog.html:72
+#: templates/sheet/compose.html:120
+msgid "Livello"
+msgstr ""
+
+#: templates/challenge/_cosa_allena.html:42
+msgid "1 per chi comincia"
 msgstr ""
 
 #: templates/challenge/_exercise_bits.html:19
@@ -14787,11 +14821,11 @@ msgid "Prove da spedire:"
 msgstr ""
 
 #: templates/challenge/builder.html:19 templates/challenge/builder.html:34
-#: templates/challenge/form.html:342
+#: templates/challenge/form.html:289
 msgid "Disegna l'esercizio"
 msgstr ""
 
-#: templates/challenge/builder.html:34 templates/challenge/form.html:338
+#: templates/challenge/builder.html:34 templates/challenge/form.html:285
 #: templates/player/challenge_detail.html:226
 msgid "Modifica il disegno"
 msgstr ""
@@ -14908,7 +14942,7 @@ msgstr ""
 msgid "Forza"
 msgstr ""
 
-#: templates/challenge/builder.html:129 templates/challenge/builder.html:452
+#: templates/challenge/builder.html:129 templates/challenge/builder.html:475
 msgid "medio"
 msgstr ""
 
@@ -15312,162 +15346,162 @@ msgstr ""
 msgid "Il disegno mostra la disposizione; qui si scrive la regola."
 msgstr ""
 
-#: templates/challenge/builder.html:405 templates/sheet/compose.html:230
+#: templates/challenge/builder.html:413 templates/sheet/compose.html:230
 msgid "Come si conta"
 msgstr ""
 
-#: templates/challenge/builder.html:411
+#: templates/challenge/builder.html:419
 msgid "Superato o non superato"
 msgstr ""
 
-#: templates/challenge/builder.html:419 templates/challenge/form.html:310
+#: templates/challenge/builder.html:427 templates/challenge/form.html:257
 msgid "Punteggio massimo"
 msgstr ""
 
-#: templates/challenge/builder.html:422
+#: templates/challenge/builder.html:430
 msgid "es. 15"
 msgstr ""
 
-#: templates/challenge/builder.html:424
+#: templates/challenge/builder.html:432
 msgid "Facoltativo. Lascialo vuoto se la prova non ha un tetto."
 msgstr ""
 
-#: templates/challenge/builder.html:433
+#: templates/challenge/builder.html:456
 msgid "Salva l'esercizio"
 msgstr ""
 
-#: templates/challenge/builder.html:433 templates/challenge/form.html:376
+#: templates/challenge/builder.html:456 templates/challenge/form.html:323
 #: templates/individual_match/availability.html:111
 msgid "Salva le modifiche"
 msgstr ""
 
-#: templates/challenge/builder.html:450
+#: templates/challenge/builder.html:473
 msgid "tocco"
 msgstr ""
 
-#: templates/challenge/builder.html:451
+#: templates/challenge/builder.html:474
 msgid "piano"
 msgstr ""
 
-#: templates/challenge/builder.html:453
+#: templates/challenge/builder.html:476
 msgid "forte"
 msgstr ""
 
-#: templates/challenge/builder.html:454
+#: templates/challenge/builder.html:477
 msgid "spacco"
 msgstr ""
 
-#: templates/challenge/builder.html:455
+#: templates/challenge/builder.html:478
 msgid ""
 "Attiva Tiro: la traiettoria segue il puntatore e si ricalcola in tempo "
 "reale."
 msgstr ""
 
-#: templates/challenge/builder.html:456
+#: templates/challenge/builder.html:479
 msgid ""
 "Muovi per mirare. Premi e rilascia per fissare; tieni premuto e trascina "
 "per la mira fine. Esc annulla."
 msgstr ""
 
-#: templates/challenge/builder.html:457
+#: templates/challenge/builder.html:480
 msgid ""
 "Clicca la biglia da giocare per iniziare a mirare. Clicca un tiro "
 "esistente per correggerlo."
 msgstr ""
 
-#: templates/challenge/builder.html:458
+#: templates/challenge/builder.html:481
 msgid "Clicca una biglia per iniziare a mirare"
 msgstr ""
 
-#: templates/challenge/builder.html:462
+#: templates/challenge/builder.html:485
 msgid "Testo da inserire:"
 msgstr ""
 
-#: templates/challenge/builder.html:463
+#: templates/challenge/builder.html:486
 msgid "Testo:"
 msgstr ""
 
-#: templates/challenge/builder.html:464 templates/challenge/builder.html:465
+#: templates/challenge/builder.html:487 templates/challenge/builder.html:488
 msgid "Didascalia:"
 msgstr ""
 
-#: templates/challenge/builder.html:466
+#: templates/challenge/builder.html:489
 msgid "C'è già un bersaglio: toglilo prima"
 msgstr ""
 
-#: templates/challenge/builder.html:468
+#: templates/challenge/builder.html:491
 msgid "Biglia fantasma"
 msgstr ""
 
-#: templates/challenge/builder.html:469
+#: templates/challenge/builder.html:492
 msgid "Biglia"
 msgstr ""
 
-#: templates/challenge/builder.html:472
+#: templates/challenge/builder.html:495
 msgid "alto"
 msgstr ""
 
-#: templates/challenge/builder.html:473
+#: templates/challenge/builder.html:496
 msgid "basso"
 msgstr ""
 
-#: templates/challenge/builder.html:474
+#: templates/challenge/builder.html:497
 msgid "sx"
 msgstr ""
 
-#: templates/challenge/builder.html:475
+#: templates/challenge/builder.html:498
 msgid "dx"
 msgstr ""
 
-#: templates/challenge/builder.html:476
+#: templates/challenge/builder.html:499
 msgid "verticale"
 msgstr ""
 
-#: templates/challenge/builder.html:477
+#: templates/challenge/builder.html:500
 msgid "laterale"
 msgstr ""
 
-#: templates/challenge/builder.html:478
+#: templates/challenge/builder.html:501
 msgid "centro"
 msgstr ""
 
-#: templates/challenge/builder.html:479
+#: templates/challenge/builder.html:502
 msgid "destro"
 msgstr ""
 
-#: templates/challenge/builder.html:480
+#: templates/challenge/builder.html:503
 msgid "sinistro"
 msgstr ""
 
-#: templates/challenge/builder.html:481
+#: templates/challenge/builder.html:504
 msgid "1 = massimo effetto utile"
 msgstr ""
 
-#: templates/challenge/builder.html:493
+#: templates/challenge/builder.html:517
 msgid "Il disegno salvato non si è potuto ricaricare."
 msgstr ""
 
-#: templates/challenge/builder.html:516
+#: templates/challenge/builder.html:540
 msgid "Servono le istruzioni: il disegno da solo non dice come si conta."
 msgstr ""
 
-#: templates/challenge/builder.html:520
+#: templates/challenge/builder.html:544
 msgid "Il tavolo è vuoto: disponi almeno una bilia."
 msgstr ""
 
-#: templates/challenge/builder.html:526
+#: templates/challenge/builder.html:550
 msgid "Salvo…"
 msgstr ""
 
-#: templates/challenge/builder.html:532
+#: templates/challenge/builder.html:556
 msgid "Non è stato possibile generare l'immagine dell'esercizio."
 msgstr ""
 
-#: templates/challenge/builder.html:548
+#: templates/challenge/builder.html:572
 msgid "Non è stato possibile salvare l'esercizio."
 msgstr ""
 
-#: templates/challenge/builder.html:556
+#: templates/challenge/builder.html:580
 msgid "Non è stato possibile salvare l'esercizio. Riprova."
 msgstr ""
 
@@ -15540,11 +15574,6 @@ msgstr ""
 
 #: templates/challenge/catalog.html:71 templates/challenge/obiettivo.html:105
 msgid "Gesto"
-msgstr ""
-
-#: templates/challenge/catalog.html:72 templates/challenge/form.html:108
-#: templates/sheet/compose.html:120
-msgid "Livello"
 msgstr ""
 
 #: templates/challenge/catalog.html:73 templates/challenge/catalog.html:105
@@ -15665,250 +15694,229 @@ msgid ""
 "regole."
 msgstr ""
 
-#: templates/challenge/form.html:76
-msgid "Cosa allena"
-msgstr ""
-
-#: templates/challenge/form.html:77
-#, python-format
-msgid "fino a %(max)s"
-msgstr ""
-
-#: templates/challenge/form.html:92
-msgid "Con che gesto"
-msgstr ""
-
-#: templates/challenge/form.html:93
-msgid "zero, uno o più"
-msgstr ""
-
-#: templates/challenge/form.html:109
-msgid "1 per chi comincia"
-msgstr ""
-
-#: templates/challenge/form.html:133
+#: templates/challenge/form.html:80
 msgid "Famiglia e passo"
 msgstr ""
 
-#: templates/challenge/form.html:134
+#: templates/challenge/form.html:81
 msgid "stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile"
 msgstr ""
 
-#: templates/challenge/form.html:142
+#: templates/challenge/form.html:89
 msgid "Famiglia"
 msgstr ""
 
-#: templates/challenge/form.html:144
+#: templates/challenge/form.html:91
 msgid "es. stop shot"
 msgstr ""
 
-#: templates/challenge/form.html:147
+#: templates/challenge/form.html:94
 msgid "Passo"
 msgstr ""
 
-#: templates/challenge/form.html:159
+#: templates/challenge/form.html:106
 msgid "La bianca"
 msgstr ""
 
-#: templates/challenge/form.html:160
+#: templates/challenge/form.html:107
 msgid "si rimette a ogni tiro, o resta dove si ferma"
 msgstr ""
 
-#: templates/challenge/form.html:163
+#: templates/challenge/form.html:110
 msgid "si rimette"
 msgstr ""
 
-#: templates/challenge/form.html:164
+#: templates/challenge/form.html:111
 msgid "resta"
 msgstr ""
 
-#: templates/challenge/form.html:165
+#: templates/challenge/form.html:112
 msgid "non detto"
 msgstr ""
 
-#: templates/challenge/form.html:172
+#: templates/challenge/form.html:119
 msgid "Non detto"
 msgstr ""
 
-#: templates/challenge/form.html:172
+#: templates/challenge/form.html:119
 msgid "Si rimette"
 msgstr ""
 
-#: templates/challenge/form.html:172
+#: templates/challenge/form.html:119
 msgid "Resta dov'è"
 msgstr ""
 
-#: templates/challenge/form.html:184
+#: templates/challenge/form.html:131
 msgid "Varianti"
 msgstr ""
 
-#: templates/challenge/form.html:185
+#: templates/challenge/form.html:132
 msgid "destra e sinistra, oppure posizioni A e B: si registrano separate"
 msgstr ""
 
-#: templates/challenge/form.html:201 templates/challenge/form.html:216
+#: templates/challenge/form.html:148 templates/challenge/form.html:163
 msgid "Nome della variante"
 msgstr ""
 
-#: templates/challenge/form.html:202 templates/challenge/form.html:217
+#: templates/challenge/form.html:149 templates/challenge/form.html:164
 msgid "Togli la variante"
 msgstr ""
 
-#: templates/challenge/form.html:206 templates/challenge/form.html:221
+#: templates/challenge/form.html:153 templates/challenge/form.html:168
 msgid "è il disegno ribaltato"
 msgstr ""
 
-#: templates/challenge/form.html:216
+#: templates/challenge/form.html:163
 msgid "es. destra"
 msgstr ""
 
-#: templates/challenge/form.html:226
+#: templates/challenge/form.html:173
 msgid "Aggiungi una variante"
 msgstr ""
 
-#: templates/challenge/form.html:228
+#: templates/challenge/form.html:175
 msgid ""
 "Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
 "regole. Una variante che ha già delle prove si può rinominare, non "
 "togliere."
 msgstr ""
 
-#: templates/challenge/form.html:229
+#: templates/challenge/form.html:176
 msgid ""
 "«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
 "serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
 "cui si segnano i colpi."
 msgstr ""
 
-#: templates/challenge/form.html:240
+#: templates/challenge/form.html:187
 msgid "un tocco per prova"
 msgstr ""
 
-#: templates/challenge/form.html:242
+#: templates/challenge/form.html:189
 msgid "un numero a fine prova"
 msgstr ""
 
-#: templates/challenge/form.html:247
+#: templates/challenge/form.html:194
 msgid "dove si ferma la bianca, a ogni colpo"
 msgstr ""
 
-#: templates/challenge/form.html:252
+#: templates/challenge/form.html:199
 msgid "l'app estrae la consegna a ogni colpo"
 msgstr ""
 
-#: templates/challenge/form.html:254
+#: templates/challenge/form.html:201
 msgid "Come si registra"
 msgstr ""
 
-#: templates/challenge/form.html:263
+#: templates/challenge/form.html:210
 msgid "Colpi di una prova"
 msgstr ""
 
-#: templates/challenge/form.html:265
+#: templates/challenge/form.html:212
 #, python-format
 msgid "il massimo è questo numero per %(n)s, il riquadro del disegno"
 msgstr ""
 
-#: templates/challenge/form.html:266
+#: templates/challenge/form.html:213
 #, python-format
 msgid "il massimo è questo numero per %(n)s, il centro del bersaglio"
 msgstr ""
 
-#: templates/challenge/form.html:267
+#: templates/challenge/form.html:214
 msgid "il massimo lo dà il bersaglio del disegno"
 msgstr ""
 
-#: templates/challenge/form.html:278
+#: templates/challenge/form.html:225
 msgid ""
 "Per registrarlo colpo per colpo — dove si ferma la bianca, a ogni colpo —"
 " l'esercizio va disegnato, e nel disegno va messo un bersaglio."
 msgstr ""
 
-#: templates/challenge/form.html:288
+#: templates/challenge/form.html:235
 msgid "Che cosa estrae l'app"
 msgstr ""
 
-#: templates/challenge/form.html:291
+#: templates/challenge/form.html:238
 msgid "sponde: 1 sponda | 2 sponde | 3 o più sponde"
 msgstr ""
 
-#: templates/challenge/form.html:293
+#: templates/challenge/form.html:240
 msgid ""
 "Una lista per riga, «nome: voce | voce | voce». Le liste si pescano "
 "insieme: «3 o più sponde, bilia 7»."
 msgstr ""
 
-#: templates/challenge/form.html:297
+#: templates/challenge/form.html:244
 msgid "Come si conta un colpo"
 msgstr ""
 
-#: templates/challenge/form.html:299
+#: templates/challenge/form.html:246
 msgid "Mancata = 0"
 msgstr ""
 
-#: templates/challenge/form.html:301
+#: templates/challenge/form.html:248
 msgid ""
 "Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio"
 " massimo è i colpi per l'esito che vale di più."
 msgstr ""
 
-#: templates/challenge/form.html:311
+#: templates/challenge/form.html:258
 msgid "lascia vuoto se si va avanti finché si sbaglia"
 msgstr ""
 
-#: templates/challenge/form.html:321
+#: templates/challenge/form.html:268
 msgid "La disposizione"
 msgstr ""
 
-#: templates/challenge/form.html:328
+#: templates/challenge/form.html:275
 msgid "Anteprima della foto"
 msgstr ""
 
-#: templates/challenge/form.html:346
+#: templates/challenge/form.html:293
 msgid "Usa una foto"
 msgstr ""
 
-#: templates/challenge/form.html:351
+#: templates/challenge/form.html:298
 msgid "Senza una foto nuova resta quella di adesso."
 msgstr ""
 
-#: templates/challenge/form.html:351
+#: templates/challenge/form.html:298
 msgid "Serve a riprodurre il tavolo: fotografalo dall'alto, JPG o PNG."
 msgstr ""
 
-#: templates/challenge/form.html:353
+#: templates/challenge/form.html:300
 msgid "Una foto al posto del disegno toglie la possibilità di riaprirlo."
 msgstr ""
 
-#: templates/challenge/form.html:360
+#: templates/challenge/form.html:307
 msgid "Nel catalogo"
 msgstr ""
 
-#: templates/challenge/form.html:361
+#: templates/challenge/form.html:308
 msgid "Spento, l'esercizio non si propone più a nessuno; le prove fatte restano."
 msgstr ""
 
-#: templates/challenge/form.html:376
+#: templates/challenge/form.html:323
 msgid "Crea la copia"
 msgstr ""
 
-#: templates/challenge/form.html:376
+#: templates/challenge/form.html:323
 msgid "Crea l'esercizio"
 msgstr ""
 
-#: templates/challenge/form.html:381
+#: templates/challenge/form.html:328
 msgid "Crea la copia e apri il disegno"
 msgstr ""
 
-#: templates/challenge/form.html:398
+#: templates/challenge/form.html:345
 msgid "Crea una copia e modifica quella"
 msgstr ""
 
-#: templates/challenge/form.html:399
+#: templates/challenge/form.html:346
 msgid "Modifica comunque questo"
 msgstr ""
 
-#: templates/challenge/form.html:412
+#: templates/challenge/form.html:359
 msgid "Non è stato possibile salvare. Riprova."
 msgstr ""
 

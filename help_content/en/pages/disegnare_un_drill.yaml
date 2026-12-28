@@ -42,9 +42,10 @@ blocks:
     tone: info
     text: >-
       The builder opens in **a page of its own**, but whatever you had already
-      typed on the form comes along: title, instructions and scoring type are
-      there waiting for you at the bottom, below the table. There is nothing to
-      type again.
+      typed on the form comes along: title, instructions, scoring, abilities,
+      stroke and level are there waiting for you at the bottom, below the table.
+      Family, cue ball and variants do not show, but they are saved. There is
+      nothing to type again.
 
   - type: heading
     id: schermata
@@ -455,6 +456,8 @@ blocks:
         text: "In the «Instructions for whoever plays it» field: the drawing shows the layout, not the rule. How the score is counted has to be written in words, and it is required. As long as you need: there is no limit."
       - title: "Choose how it is scored"
         text: "«Scored» or «Passed or not passed»: the same two options as the ordinary form."
+      - title: "Say what it trains"
+        text: "«What it trains», «With which stroke» and «Level» are optional, but they are how the catalogue lets people find the drill and suggests it to those it suits."
       - title: "Tap «Save the drill»"
         text: "It is the button at the foot of the page. The drill goes into the catalogue with the drawing as its picture, exactly as a photographed one. «Cancel» leaves without saving anything."
 

@@ -70,60 +70,7 @@
       <div class="form-text">{{ _("È il testo che il giocatore legge prima di provarci: sii preciso sulle regole.") }}</div>
     </div>
 
-    {# ── Che cosa allena: i due vocabolari ─────────────────────────────── #}
-    <div data-help="challenge-abilita">
-      <div class="d-flex align-items-baseline gap-2">
-        <span class="form-label flex-fill">{{ _("Cosa allena") }}</span>
-        <span class="c7-label">{{ _("fino a %(max)s", max=max_abilita) }}</span>
-      </div>
-      <div class="d-flex flex-wrap gap-2" data-pick-max="{{ max_abilita }}">
-        {% for voce in abilita_choices %}
-        <label class="c7-pill">
-          <input type="checkbox" name="abilita" value="{{ voce.value }}"
-                 {% if draft and voce.value in draft.abilita %}checked{% endif %}>
-          {{ voce.display_name }}
-        </label>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div data-help="challenge-gesto">
-      <div class="d-flex align-items-baseline gap-2">
-        <span class="form-label flex-fill">{{ _("Con che gesto") }}</span>
-        <span class="c7-label">{{ _("zero, uno o più") }}</span>
-      </div>
-      <div class="d-flex flex-wrap gap-2">
-        {% for voce in gesto_choices %}
-        <label class="c7-pill">
-          <input type="checkbox" name="gesti" value="{{ voce.value }}"
-                 {% if draft and voce.value in draft.gesti %}checked{% endif %}>
-          {{ voce.display_name }}
-        </label>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div data-help="challenge-livello">
-      <div class="d-flex align-items-baseline gap-2">
-        <span class="form-label flex-fill">{{ _("Livello") }}</span>
-        <span class="c7-label">{{ _("1 per chi comincia") }}</span>
-      </div>
-      {# Radio che si possono anche spegnere: il livello è facoltativo, e un
-         gruppo di radio da solo non torna a «nessuno». Lo fa il JS; senza JS
-         resta la voce «—». #}
-      <div class="c7-seg" data-radio-off>
-        <label class="c7-seg__item">
-          <input type="radio" name="declared_level" value=""
-                 {% if not draft or draft.declared_level is none %}checked{% endif %}>—
-        </label>
-        {% for n in range(1, 6) %}
-        <label class="c7-seg__item c7-num">
-          <input type="radio" name="declared_level" value="{{ n }}"
-                 {% if draft and draft.declared_level == n %}checked{% endif %}>{{ n }}
-        </label>
-        {% endfor %}
-      </div>
-    </div>
+    {% include "challenge/_cosa_allena.html" %}
 
     {# ── Tre cose che quasi nessun esercizio ha: ripiegate ─────────────── #}
     <section class="c7-rows">
@@ -412,5 +359,6 @@
     saveFailed: {{ _("Non è stato possibile salvare. Riprova.")|tojson }}
   };
 </script>
+<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/challenge-form.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

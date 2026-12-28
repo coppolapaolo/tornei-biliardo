@@ -732,7 +732,7 @@ hints:
     label: "Cosa allena"
     short: "Le abilità che l'esercizio mette alla prova, al più tre: è da qui che il catalogo lo fa trovare a chi cerca «qualcosa sulla posizione». Se non lo sai, lascia vuoto."
     anchor: challenge-abilita
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
     page: challenge
     section: crearle
 
@@ -740,7 +740,7 @@ hints:
     label: "Con che gesto"
     short: "I colpi con cui si esegue: stop, draw, follow… Quanti ne servono, anche nessuno. È un secondo modo di cercare, diverso da «cosa allena»."
     anchor: challenge-gesto
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
     page: challenge
     section: crearle
 
@@ -748,7 +748,7 @@ hints:
     label: "Livello"
     short: "Quanto è difficile secondo te, da 1 (per chi comincia) a 5. Tocca di nuovo la cifra accesa per non dichiararlo."
     anchor: challenge-livello
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
     page: challenge
     section: crearle
 

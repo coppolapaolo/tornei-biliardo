@@ -7,7 +7,8 @@
  * 3. «riuscito o no» nasconde e svuota il punteggio massimo;
  * 4. le varianti si aggiungono e si tolgono;
  * 5. un 409 con `needs_decision` apre il foglio, e la scelta rispedisce lo
- *    stesso modulo con `on_evidence`; un invio nuovo riparte da «chiedi».
+ *    stesso modulo con `on_evidence`; un invio nuovo riparte da «chiedi»;
+ * 6. «Disegna l'esercizio» porta con sé tutto quello che si è scelto.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -16,10 +17,9 @@ const path = require("path");
 const assert = require("assert");
 const { JSDOM } = require("jsdom");
 
-const SRC = fs.readFileSync(
-  path.join(__dirname, "..", "..", "static", "js", "challenge-form.js"),
-  "utf8"
-);
+const SRC = ["exercise-profile.js", "challenge-form.js"]
+  .map((nome) => fs.readFileSync(path.join(__dirname, "..", "..", "static", "js", nome), "utf8"))
+  .join("\n");
 
 const HTML = `
 <form data-challenge-form action="/challenges/1/edit">
@@ -42,6 +42,7 @@ const HTML = `
       <button type="button" data-variant-remove></button></div></template>
     <button type="button" data-variant-add></button>
   </div>
+  <a id="goToBuilder" href="#disegno"></a>
   <button type="submit" id="save"></button>
 </form>
 <div id="evidenceSheet">
@@ -127,6 +128,23 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     await tick(); await tick(); await tick();
     assert.strictEqual(inviati[2].on_evidence, "");
     assert.strictEqual(w.__errore, "no");
+  }
+
+  // 6. passando al disegno si porta dietro tutto, le righe delle varianti in pari
+  {
+    const { doc, w } = pagina([]);
+    doc.querySelector('input[name="abilita"][value="b"]').click();
+    doc.querySelector('input[name="declared_level"][value="2"]').click();
+    doc.querySelector("[data-variant-add]").click();
+    doc.querySelector('input[name="variant_label"]').value = "destra";
+    doc.getElementById("goToBuilder").click();
+    const portati = new URLSearchParams(w.location.hash.split("?")[1]);
+    assert.strictEqual(portati.get("abilita"), "b");
+    assert.strictEqual(portati.get("declared_level"), "2");
+    assert.strictEqual(portati.get("max_score"), "10");
+    assert.strictEqual(portati.get("variant_label"), "destra");
+    assert.strictEqual(portati.get("variant_id"), "");
+    assert.strictEqual(portati.has("on_evidence"), false);
   }
 
   console.log("test_challenge_form.cjs: ok");

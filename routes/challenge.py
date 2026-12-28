@@ -317,6 +317,17 @@ def lascia_obiettivo(goal_id):
     )
 
 
+def _profile_choices():
+    """Le voci di «Cosa allena» e «Con che gesto», per il modulo e il disegno."""
+    from models.challenge.vocabulary import MAX_ABILITA, Abilita, Gesto
+
+    return {
+        "abilita_choices": list(Abilita),
+        "gesto_choices": list(Gesto),
+        "max_abilita": MAX_ABILITA,
+    }
+
+
 def _render_challenge_form(
     mode, *, challenge=None, source=None, draft=None, decision=None
 ):
@@ -328,7 +339,6 @@ def _render_challenge_form(
     from models.challenge.authoring import ChallengeAuthoringService
     from models.challenge.recording import MAX_SHOTS, MIN_SHOTS
     from models.challenge.target import target_from_scene
-    from models.challenge.vocabulary import MAX_ABILITA, Abilita, Gesto
     from routes.challenge_form import draft_from_challenge
 
     subject = challenge or source
@@ -344,9 +354,7 @@ def _render_challenge_form(
         evidence=(
             ChallengeAuthoringService.evidence(challenge.id) if challenge else None
         ),
-        abilita_choices=list(Abilita),
-        gesto_choices=list(Gesto),
-        max_abilita=MAX_ABILITA,
+        **_profile_choices(),
         # Colpo per colpo si può scegliere solo se il disegno ha un bersaglio
         # (ADR-066): il modulo lo dice invece di offrire una voce che il
         # salvataggio rifiuterebbe.
@@ -674,24 +682,26 @@ def _save_from_builder(challenge_id=None):
     passa da ``parse_scene``, e il file dall'ordinario ``save_challenge_image``
     che ridimensiona e normalizza come per qualsiasi foto caricata.
     """
+    from models.challenge.authoring import ChallengeAuthoringService
     from models.challenge.diagram import parse_scene
+    from routes.challenge_form import parse_challenge_draft
     from utils.image_paths import ImagePathManager
 
     data = request.form
     scene = parse_scene(data.get("diagram_scene"))
     if scene is None:
-        raise ValidationError("Il drill non ha un disegno da salvare")
+        raise ValidationError(_("Manca il disegno da salvare"))
 
     image_file = request.files.get("image")
     image_filename = save_challenge_image(image_file) if image_file else None
     if not image_filename:
-        raise ValidationError("L'immagine del drill non è arrivata")
+        raise ValidationError(_("L'immagine del disegno non è arrivata"))
     image_path = ImagePathManager.get_challenge_db_path(image_filename)
 
     pass_fail_only = (data.get("pass_fail_only") or "false").lower() == "true"
     description = (data.get("description") or "").strip()
     if not description:
-        raise ValidationError("Servono le istruzioni per chi esegue il drill")
+        raise ValidationError(_("Servono le istruzioni per chi esegue l'esercizio"))
     # Facoltativo, ma inviato sempre: la stringa vuota **toglie** il titolo, ed
     # e' quello che deve succedere a chi svuota la casella e risalva.
     title = (data.get("title") or "").strip()
@@ -699,14 +709,13 @@ def _save_from_builder(challenge_id=None):
     max_score = _parse_max_score(data, pass_fail_only)
 
     if challenge_id is None:
-        challenge = ChallengeService.create_challenge(
-            title=title,
-            description=description,
+        # Nuovo, il disegno manda gli stessi campi del modulo: abilità, livello
+        # e varianti comprese.
+        challenge = ChallengeAuthoringService.create(
+            parse_challenge_draft(data),
             image_path=image_path,
-            pass_fail_only=pass_fail_only,
             created_by_id=current_user.id,
             diagram_scene=scene,
-            max_score=max_score,
         )
     else:
         previous = db.session.get(Challenge, challenge_id)
@@ -799,6 +808,19 @@ def _refuse_meaning_change_from_builder(
         )
 
 
+def _draft_from_query(args):
+    """La bozza che il modulo passa al disegno. Un numero storto non la butta."""
+    from models.challenge.authoring import ChallengeDraft
+    from routes.challenge_form import parse_challenge_draft
+
+    try:
+        return parse_challenge_draft(args)
+    except ValidationError:
+        return ChallengeDraft(
+            title=args.get("title", ""), description=args.get("description", "")
+        )
+
+
 @challenge_bp.route("/builder", methods=["GET", "POST"])
 @login_required
 def diagram_builder():
@@ -815,14 +837,10 @@ def diagram_builder():
         return render_template(
             "challenge/builder.html",
             challenge=None,
-            prefill={
-                "title": request.args.get("title", ""),
-                "description": request.args.get("description", ""),
-                "pass_fail_only": request.args.get("pass_fail_only", "") == "true",
-                "max_score": request.args.get("max_score", ""),
-            },
+            prefill=_draft_from_query(request.args),
             save_url=url_for("challenge.diagram_builder"),
             cancel_url=url_for("challenge.challenge_catalog"),
+            **_profile_choices(),
         )
 
     return handle_ajax_service_action(

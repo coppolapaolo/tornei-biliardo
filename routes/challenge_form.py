@@ -62,9 +62,10 @@ def _is_pass_fail(data: Any) -> bool:
 
 
 def _recording_mode(data: Any) -> RecordingMode:
-    """«Come si registra» ha tre voci; la terza è un modo, non un tipo."""
-    if _text(data, "scoring_type") == RecordingMode.SHOTS.value:
-        return RecordingMode.SHOTS
+    """«Come si registra» ha quattro voci: due sono tipi, due sono modi."""
+    scelto = RecordingMode.parse(_text(data, "scoring_type"))
+    if scelto.is_sequence:
+        return scelto
     return RecordingMode.parse(_text(data, "recording_mode"))
 
 
