@@ -15,6 +15,7 @@ from models.rating.storia import Passo
 from models.statistiche.domanda import Domanda, Periodo
 from models.statistiche.elo import curva_elo
 from models.statistiche.fatti import fatti
+from models.statistiche.gare import MIN_GARE, piazzamenti, sezione_gare
 from models.statistiche.partite import (
     avversari,
     esiti,
@@ -278,3 +279,82 @@ class TestCurvaElo:
 
     def test_senza_storia_non_c_e_un_elo(self):
         assert curva_elo(_domanda(), []) is None
+
+
+def _di_gara(gara_id: int, *, giorni_fa=0, **campi) -> MatchEntry:
+    return _voce(
+        source="tournament",
+        gara_id=gara_id,
+        competition=f"Gara {gara_id}",
+        giorni_fa=giorni_fa,
+        **campi,
+    )
+
+
+def _ordine(*giocatori: int) -> Dict[int, int]:
+    """Una classifica senza pari merito, dal primo all'ultimo."""
+    return {giocatore: posto for posto, giocatore in enumerate(giocatori, 1)}
+
+
+class TestPiazzamenti:
+    def _arrivi(self, voci, classifiche):
+        return piazzamenti(voci, classifiche, 1, _giorno)
+
+    def test_una_gara_e_un_arrivo_quante_che_siano_le_partite(self):
+        voci = [_di_gara(7), _di_gara(7), _voce()]
+        (arrivo,) = self._arrivi(voci, {7: _ordine(2, 1, 3, 4, 5)})
+        assert (arrivo.posto, arrivo.giocatori, arrivo.dietro) == (2, 5, 3)
+        assert arrivo.quota == 0.75
+        assert arrivo.medaglia == 2
+
+    def test_dalla_piu_vecchia(self):
+        voci = [_di_gara(9), _di_gara(8, giorni_fa=30)]
+        arrivi = self._arrivi(voci, {9: _ordine(1, 2), 8: _ordine(2, 1)})
+        assert [a.gara_id for a in arrivi] == [8, 9]
+
+    def test_chi_e_a_pari_merito_non_e_dietro(self):
+        """Quattro quinti a pari merito, in fondo: dietro non c'è nessuno."""
+        classifica = {**_ordine(2, 3, 4, 5), 1: 5, 6: 5, 7: 5, 8: 5}
+        (arrivo,) = self._arrivi([_di_gara(7)], {7: classifica})
+        assert (arrivo.pari_merito, arrivo.quota) == (True, 0)
+
+    @pytest.mark.parametrize("classifiche", [{}, {7: {2: 1, 3: 2}}, {7: {1: 1}}])
+    def test_senza_un_posto_fra_gli_altri_non_c_e_arrivo(self, classifiche):
+        """Gara non conclusa, fuori classifica, o unico classificato."""
+        assert self._arrivi([_di_gara(7)], classifiche) == []
+
+
+class TestSezioneGare:
+    def _sezione(self, app, *classifiche, voci=()):
+        numerate = dict(enumerate(classifiche, 1))
+        di_gara = [_di_gara(n, giorni_fa=100 - n) for n in numerate]
+        with app.test_request_context():
+            return sezione_gare([*di_gara, *voci], numerate, 1, _giorno)
+
+    def test_la_media_si_dice_da_cinque_gare(self, app):
+        primo = _ordine(1, 2, 3)
+        assert self._sezione(app, *[primo] * (MIN_GARE - 1)).davanti_a is None
+        ultimo = _ordine(2, 3, 1)
+        sezione = self._sezione(app, *[primo] * (MIN_GARE - 1), ultimo)
+        assert sezione.davanti_a == 80
+
+    def test_podi_e_ultime_gare(self, app):
+        sezione = self._sezione(
+            app, *[_ordine(1, 2, 3)] * 5, _ordine(2, 3, 4, 1), _ordine(2, 1)
+        )
+        assert sezione.podi == {1: 5, 2: 1, 3: 0}
+        assert [p.gara_id for p in sezione.ultime] == [7, 6, 5, 4, 3, 2]
+
+    def test_a_pari_quota_la_migliore_e_quella_con_piu_giocatori(self, app):
+        sezione = self._sezione(app, _ordine(1, 2, 3, 4), _ordine(1, 2))
+        assert sezione.migliore is not None
+        assert sezione.migliore.giocatori == 4
+
+    def test_gare_e_sfide_si_contano_separate(self, app):
+        sezione = self._sezione(app, _ordine(1, 2), voci=[_voce(2, 5), _voce()])
+        assert (sezione.in_gara.vinte, sezione.in_gara.perse) == (1, 0)
+        assert (sezione.nelle_sfide.vinte, sezione.nelle_sfide.perse) == (1, 1)
+
+    def test_senza_gare_non_c_e_niente_da_disegnare(self, app):
+        sezione = self._sezione(app)
+        assert sezione.scala is None and sezione.migliore is None

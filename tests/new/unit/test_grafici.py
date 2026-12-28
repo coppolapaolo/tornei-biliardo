@@ -9,7 +9,9 @@ import pytest
 
 from models.grafici.anno import MAX_TACCHE, SETTIMANE, quadrante
 from models.grafici.filo import filo
-from models.grafici.linea import PASSO_ETICHETTE, Campione, linea
+from models.grafici.linea import Campione, linea
+from models.grafici.scala import MEDIA_DI, Segno, scala
+from models.grafici.tempo import PASSO_ETICHETTE
 from models.grafici.polare import GIRO, punto
 from models.grafici.rosa import rosa
 from models.grafici.sciame import COLONNE, Fatto, sciame
@@ -71,6 +73,58 @@ class TestLinea:
         assert len(xs) > 2
         assert all(b - a >= PASSO_ETICHETTE for a, b in zip(xs, xs[1:]))
         assert all(mese.primo.day == 1 for mese in disegno.mesi)
+
+
+def _segni(*quote: float, ogni: int = 30, medaglia=None):
+    return [
+        Segno(INIZIO + timedelta(days=ogni * n), quota, "", medaglia)
+        for n, quota in enumerate(quote)
+    ]
+
+
+class TestScala:
+    def test_senza_segni_non_c_e(self):
+        assert scala([]) is None
+
+    def test_il_primo_sta_in_cima_e_l_ultimo_in_fondo(self):
+        disegno = scala(_segni(1, 0.5, 0))
+        assert disegno is not None
+        assert [p.y for p in disegno.punti] == [
+            disegno.cima,
+            disegno.meta,
+            disegno.fondo,
+        ]
+
+    def test_un_segno_solo_sta_al_centro_e_si_tocca_ovunque(self):
+        disegno = scala(_segni(1))
+        assert disegno is not None
+        (punto_solo,) = disegno.punti
+        assert (punto_solo.x, punto_solo.inizio, punto_solo.larghezza) == (50, 0, 100)
+        assert disegno.mesi == []
+
+    def test_la_media_parte_quando_i_segni_bastano(self):
+        pochi, abbastanza = _segni(*[1] * MEDIA_DI), _segni(0, *[1] * MEDIA_DI)
+        senza, con = scala(pochi), scala(abbastanza)
+        assert senza is not None and con is not None
+        assert senza.media == ""
+        assert len(con.media.split()) == 2
+
+    def test_la_media_e_degli_ultimi_non_di_tutti(self):
+        disegno = scala(_segni(0, 0, *[1] * MEDIA_DI))
+        assert disegno is not None
+        assert disegno.media.split()[-1] == f"100.00,{disegno.cima:.2f}"
+
+    def test_due_medaglie_vicine_scrivono_un_numero_solo(self):
+        disegno = scala(_segni(*[1] * 60, ogni=7, medaglia=1))
+        assert disegno is not None
+        con_numero = [p.x for p in disegno.punti if p.con_numero]
+        assert 1 < len(con_numero) < 60
+        assert all(b - a > 6 for a, b in zip(con_numero, con_numero[1:]))
+
+    def test_chi_non_ha_medaglia_non_ha_numero(self):
+        disegno = scala(_segni(0.2, 0.9))
+        assert disegno is not None
+        assert not any(p.con_numero for p in disegno.punti)
 
 
 class TestQuadrante:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 12:55+0000\n"
+"POT-Creation-Date: 2026-12-28 13:17+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -5513,6 +5513,16 @@ msgstr ""
 
 #: models/statistiche/fatti.py:151
 msgid "punti in più nelle vittorie nelle sfide che in gara."
+msgstr ""
+
+#: models/statistiche/gare.py:135
+#, python-format
+msgid "%(giorno)s, %(nome)s: %(posto)s° pari merito su %(giocatori)s"
+msgstr ""
+
+#: models/statistiche/gare.py:137
+#, python-format
+msgid "%(giorno)s, %(nome)s: %(posto)s° su %(giocatori)s"
 msgstr ""
 
 #: models/statistiche/partite.py:168
@@ -11308,6 +11318,7 @@ msgstr ""
 #: templates/components/_player_statistics.html:57
 #: templates/components/_storico_seg.html:4
 #: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
+#: templates/player/statistiche/_guscio.html:28
 #: templates/player/statistiche/panoramica.html:62
 #: templates/public/campionato_detail.html:51
 #: templates/public/campionatos_list.html:67
@@ -17620,7 +17631,7 @@ msgstr ""
 
 #: templates/components/_director_dashboard_content.html:53
 #: templates/components/_player_dashboard_content.html:62
-#: templates/player/statistiche/_guscio.html:60
+#: templates/player/statistiche/_guscio.html:63
 msgid "Proponi una sfida"
 msgstr ""
 
@@ -18736,6 +18747,7 @@ msgid "Punteggio %(score)s"
 msgstr ""
 
 #: templates/components/_history_drills_tab.html:138
+#: templates/player/statistiche/gare.html:77
 msgid "in gara"
 msgstr ""
 
@@ -18878,6 +18890,7 @@ msgid "Primi Posti"
 msgstr ""
 
 #: templates/components/_history_gare_tab.html:30
+#: templates/player/statistiche/gare.html:45
 msgid "Podi"
 msgstr ""
 
@@ -29149,16 +29162,113 @@ msgstr ""
 msgid "Ancora niente da raccontare"
 msgstr ""
 
-#: templates/player/statistiche/_guscio.html:54
+#: templates/player/statistiche/_guscio.html:55
 msgid ""
 "In questo periodo non ci sono partite. Prova con un periodo più lungo, o "
 "gioca la prossima."
 msgstr ""
 
-#: templates/player/statistiche/_guscio.html:56
+#: templates/player/statistiche/_guscio.html:57
 msgid ""
 "Le statistiche nascono dalla prima partita conclusa, in gara o in una "
 "sfida."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:8
+msgid "In questo periodo non hai gare concluse. Prova con un periodo più lungo."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:10
+msgid "I piazzamenti compaiono quando finisce la prima gara che giochi."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:14
+msgid "Cerca una gara"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:18
+#, python-format
+msgid "%(posto)s° pari merito su %(giocatori)s"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:18
+#, python-format
+msgid "%(posto)s° su %(giocatori)s"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:26
+#: templates/player/statistiche/partite.html:78
+#, python-format
+msgid "%(vinte)s su %(giocate)s"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:26
+#: templates/player/statistiche/partite.html:56
+#: templates/player/statistiche/partite.html:78
+msgid "ancora poche"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:33
+#, python-format
+msgid "Arrivi davanti al %(quota)s%% degli altri"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:33
+msgid "I tuoi piazzamenti"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:36
+msgid ""
+"Un punto è una gara, in alto le migliori. La linea è la media delle "
+"ultime cinque."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:38
+msgid "Un punto è una gara, in alto le migliori."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:41
+msgid "Piazzamento in ogni gara"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:41
+msgid "primo"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:41
+msgid "a metà"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:41
+msgid "ultimo"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:46
+#: templates/public/storico_gare.html:59
+#, python-format
+msgid "%(num)s gara conclusa"
+msgid_plural "%(num)s gare concluse"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/player/statistiche/gare.html:53
+msgid "La migliore"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:60
+msgid "Ultime gare"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:72
+msgid "In gara e nelle sfide"
+msgstr ""
+
+#: templates/player/statistiche/gare.html:73
+msgid "Quante partite vinci. Fuori le gare, dentro le sfide."
+msgstr ""
+
+#: templates/player/statistiche/gare.html:78
+msgid "nelle sfide"
 msgstr ""
 
 #: templates/player/statistiche/panoramica.html:11
@@ -29262,11 +29372,6 @@ msgstr ""
 msgid "Partite vinte e perse secondo la differenza di Elo"
 msgstr ""
 
-#: templates/player/statistiche/partite.html:56
-#: templates/player/statistiche/partite.html:78
-msgid "ancora poche"
-msgstr ""
-
 #: templates/player/statistiche/partite.html:58
 #, python-format
 msgid "%(quota)s%% dei triangoli, attesi %(attesi)s%%"
@@ -29283,11 +29388,6 @@ msgstr ""
 
 #: templates/player/statistiche/partite.html:70
 msgid "L'anello è la quota di partite vinte"
-msgstr ""
-
-#: templates/player/statistiche/partite.html:78
-#, python-format
-msgid "%(vinte)s su %(giocate)s"
 msgstr ""
 
 #: templates/player/statistiche/partite.html:100
@@ -29621,13 +29721,6 @@ msgstr ""
 #, python-format
 msgid "%(num)s gara conclusa nel %(anno)s"
 msgid_plural "%(num)s gare concluse nel %(anno)s"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/public/storico_gare.html:59
-#, python-format
-msgid "%(num)s gara conclusa"
-msgid_plural "%(num)s gare concluse"
 msgstr[0] ""
 msgstr[1] ""
 

@@ -1,4 +1,4 @@
-"""Le due sezioni della pagina, composte per una `Domanda`."""
+"""Le sezioni della pagina, composte per una `Domanda`."""
 
 from __future__ import annotations
 
@@ -14,8 +14,10 @@ from models.rating.storia import SISTEMA_DELLA_VISTA, Passo, storia_di
 from models.statistiche.domanda import Domanda
 from models.statistiche.elo import CurvaElo, curva_elo
 from models.statistiche.fatti import FattoInCifre, fatti
+from models.statistiche.gare import Gare, sezione_gare
 from models.statistiche.partite import Partite, esiti, sezione_partite
 from models.statistiche.tpa import SezioneTpa, sezione_tpa
+from models.storico.gare import classifiche_finali
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,15 @@ class PaginaPartite:
     @property
     def vuota(self) -> bool:
         return not self.partite.esiti.giocate and self.tpa is None
+
+
+@dataclass(frozen=True)
+class PaginaGare:
+    gare: Gare
+
+    @property
+    def vuota(self) -> bool:
+        return not self.gare.piazzamenti
 
 
 def pagina_panoramica(domanda: Domanda) -> PaginaPanoramica:
@@ -71,6 +82,20 @@ def pagina_partite(domanda: Domanda) -> PaginaPartite:
     )
 
 
+def pagina_gare(domanda: Domanda) -> PaginaGare:
+    voci = _nel_periodo(domanda, partite_di(domanda.user_id, vista=domanda.vista))
+    giocate = {voce.gara_id for voce in voci if voce.gara_id is not None}
+    return PaginaGare(
+        gare=sezione_gare(
+            voci, classifiche_finali(giocate), domanda.user_id, domanda.giorno_di
+        )
+    )
+
+
+def _nel_periodo(domanda: Domanda, voci: List[MatchEntry]) -> List[MatchEntry]:
+    return [v for v in voci if domanda.comprende(domanda.giorno_di(v))]
+
+
 def _partite_e_storia(
     domanda: Domanda,
 ) -> Tuple[
@@ -78,6 +103,6 @@ def _partite_e_storia(
 ]:
     """Tutte le partite, quelle del periodo, la storia dell'Elo e i suoi passi."""
     tutte = partite_di(domanda.user_id, vista=domanda.vista)
-    voci = [v for v in tutte if domanda.comprende(domanda.giorno_di(v))]
+    voci = _nel_periodo(domanda, tutte)
     storia = storia_di(domanda.user_id, SISTEMA_DELLA_VISTA[domanda.vista])
     return tutte, voci, storia, {passo.partita: passo for passo in storia}

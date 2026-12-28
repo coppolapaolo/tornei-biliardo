@@ -521,6 +521,11 @@ shots:
     as: Silvia Riva
     caption: "Le tue statistiche, Partite: contro chi vinci, i testa a testa e le discipline."
 
+  - id: statistiche-gare
+    route: /player/statistiche?sezione=gare
+    as: Silvia Riva
+    caption: "Le tue statistiche, Gare: i piazzamenti nel tempo, i podi e le ultime gare."
+
   # Referto TPA (ADR-044). Il dataset lo crea `_create_tpa_referto` in
   # seed_demo.py: match #1 aperto, con un primo rack gia' annotato, e match #2
   # fra altri due giocatori col referto chiuso.

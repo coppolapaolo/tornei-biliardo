@@ -5320,3 +5320,23 @@ class TestStatistichePersonali:
         from models.rating.rack_engine import probabilita_rack
 
         assert round(probabilita_rack(1250, 1200) * 100) == 59
+
+    def test_un_quinto_posto_vale_secondo_quanti_si_hanno_dietro(self):
+        """«Un quinto posto su 30 vale l'86%, un quinto su 6 il 20%.»"""
+        from datetime import date
+
+        from models.statistiche.gare import MIN_GARE, Piazzamento
+
+        def quinto_su(giocatori: int) -> int:
+            arrivo = Piazzamento(
+                gara_id=1,
+                nome="",
+                giorno=date(2026, 1, 1),
+                posto=5,
+                pari_merito=False,
+                giocatori=giocatori,
+                dietro=giocatori - 5,
+            )
+            return round(arrivo.quota * 100)
+
+        assert (quinto_su(30), quinto_su(6), MIN_GARE) == (86, 20, 5)

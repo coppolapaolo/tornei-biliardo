@@ -184,6 +184,17 @@ blocks:
       - "**Per disciplina** — l'anello attorno alla bilia è la quota di partite vinte."
       - "**TPA** — se tieni il referto: come si muove, e da quali errori perdi punti."
 
+  - type: shot
+    shot: statistiche-gare
+
+  - type: list
+    title: "Gare"
+    items:
+      - "**Arrivi davanti a** — in media, quanti degli altri giocatori ti lasci dietro. Un quinto posto su 30 vale più di un quinto su 6. Chi è a pari merito con te non conta come dietro."
+      - "**La scala** — un punto per ogni gara conclusa: in cima il primo posto, in fondo l'ultimo. I podi hanno il colore della medaglia, la linea è la media delle ultime cinque gare."
+      - "**Podi** e **Ultime gare** — toccando una gara la apri."
+      - "**In gara e nelle sfide** — quante partite vinci di qua e di là."
+
   - type: note
     tone: info
     title: "Con poche partite"

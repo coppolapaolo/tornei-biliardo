@@ -24,7 +24,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date as date_cls
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
+from typing import (
+    Any,
+    Callable,
+    Collection,
+    Dict,
+    Iterable,
+    List,
+    Mapping,
+    Optional,
+    Set,
+    Tuple,
+)
 
 from sqlalchemy import func, or_, tuple_
 from sqlalchemy.orm import joinedload, selectinload
@@ -256,8 +267,8 @@ def componi(righe: Iterable[RigaStorico], filtri: FiltriStorico) -> StoricoGare:
 # --- il database ---------------------------------------------------------------
 
 
-def _gare_concluse() -> List[Gara]:
-    """Tutte le gare concluse visibili: di campionato e standalone.
+def _gare_concluse(ids: Optional[Collection[int]] = None) -> List[Gara]:
+    """Le gare concluse visibili, di campionato e standalone: tutte, o fra ``ids``.
 
     Le `COMPLETED` lo sono per stato e non hanno bisogno delle partite; le
     altre candidate vanno lette con le partite precaricate, perché è da
@@ -272,6 +283,8 @@ def _gare_concluse() -> List[Gara]:
         .filter(or_(Gara.campionato_id.is_(None), Campionato.is_deleted.is_(False)))
         .options(joinedload(Gara.campionato))
     )
+    if ids is not None:
+        base = base.filter(Gara.id.in_(ids))
     concluse = base.filter(Gara.status == GaraStatus.COMPLETED.value).all()
     da_verificare = (
         base.filter(Gara.status.in_(_STATI_DA_VERIFICARE))
@@ -320,94 +333,110 @@ def _fatti_di(user_id: int, gare: List[Gara]) -> Tuple[Set[int], Set[int]]:
     return giocate, dirette
 
 
-def _classifiche(
-    gare: List[Gara], user_id: Optional[int]
-) -> Tuple[Dict[int, str], Dict[int, int]]:
-    """Il vincitore di ogni gara e il piazzamento di chi guarda.
+#: Gara, posizione che decide, posizione mostrata, giocatore, nome.
+_RigaDiClassifica = Tuple[int, int, Optional[int], int, str]
+
+
+def _righe_finali(
+    gare: List[Gara], condizioni: Callable[[Any], List[Any]]
+) -> List[_RigaDiClassifica]:
+    """Le righe della classifica finale di ogni gara che soddisfano ``condizioni``.
 
     La fonte è `GaraClassification`, che nasce quando il direttore preme
     «Termina». Una gara conclusa **per derivazione** — turni finiti, nessuno
     ha premuto — non ce l'ha ancora: per quelle si legge la classifica
     dell'ultimo turno, la stessa da cui `StateService.complete` ricava il
-    vincitore. Due primi a pari merito non fanno un vincitore: come nella
-    chiusura della gara, la casella resta vuota invece di scegliere a caso.
+    vincitore.
     """
     ids = [g.id for g in gare]
     if not ids:
-        return {}, {}
-    primi: Dict[int, List[str]] = {}
-    piazzamenti: Dict[int, int] = {}
-    con_classifica: Set[int] = set()
+        return []
 
-    def _accumula(righe: Iterable[Tuple[int, int, Optional[int], int, str]]) -> None:
-        for gara_id, posizione, mostrata, uid, username in righe:
-            con_classifica.add(gara_id)
-            if posizione == 1:
-                primi.setdefault(gara_id, []).append(username)
-            if user_id is not None and uid == user_id:
-                # Il piazzamento si mostra: a pari merito la posizione più
-                # alta (SPECIFICHE.md, «Classifica», nota del 2026-10-11).
-                piazzamenti[gara_id] = mostrata if mostrata is not None else posizione
-
-    condizioni = [GaraClassification.position == 1]
-    if user_id is not None:
-        condizioni.append(GaraClassification.user_id == user_id)
-    _accumula(
-        db.session.query(
-            GaraClassification.gara_id,
-            GaraClassification.position,
-            GaraClassification.shown_position,
-            GaraClassification.user_id,
-            User.username,
+    def _leggi(tabella: Any, quali: Any) -> List[_RigaDiClassifica]:
+        return (
+            db.session.query(
+                tabella.gara_id,
+                tabella.position,
+                tabella.shown_position,
+                tabella.user_id,
+                User.username,
+            )
+            .join(User, User.id == tabella.user_id)
+            .filter(quali, *condizioni(tabella))
+            .all()
         )
-        .join(User, User.id == GaraClassification.user_id)
-        .filter(GaraClassification.gara_id.in_(ids), or_(*condizioni))
-        .all()
-    )
+
+    righe = _leggi(GaraClassification, GaraClassification.gara_id.in_(ids))
+    con_classifica = {riga[0] for riga in righe}
 
     # Il turno finale è quello su cui `StateService.complete` legge il
     # vincitore: il più alto con partite (`effective_final_round`), non
     # `rounds_count` — uno spareggio aggiunge un turno oltre il programma e
     # la strategia casuale lascia `current_round` indietro. Una query per
     # tutte le gare senza classifica, non una per gara.
-    ids_senza = [g.id for g in gare if g.id not in con_classifica]
-    senza: List[Tuple[int, int]] = []
-    if ids_senza:
-        ultimo_turno = dict(
-            db.session.query(Match.gara_id, func.max(Match.round_number))
-            .filter(Match.gara_id.in_(ids_senza))
-            .group_by(Match.gara_id)
-            .all()
-        )
-        senza = [
-            (g.id, ultimo_turno.get(g.id) or g.current_round or g.rounds_count)
-            for g in gare
-            if g.id in ids_senza
-        ]
-    if senza:
-        condizioni_turno = [RoundClassification.position == 1]
+    senza = [g for g in gare if g.id not in con_classifica]
+    if not senza:
+        return righe
+    ultimo_turno = dict(
+        db.session.query(Match.gara_id, func.max(Match.round_number))
+        .filter(Match.gara_id.in_([g.id for g in senza]))
+        .group_by(Match.gara_id)
+        .all()
+    )
+    turni_finali = [
+        (g.id, ultimo_turno.get(g.id) or g.current_round or g.rounds_count)
+        for g in senza
+    ]
+    return righe + _leggi(
+        RoundClassification,
+        tuple_(RoundClassification.gara_id, RoundClassification.round_number).in_(
+            turni_finali
+        ),
+    )
+
+
+def _da_mostrare(posizione: int, mostrata: Optional[int]) -> int:
+    """A pari merito la posizione più alta (SPECIFICHE.md, «Classifica»)."""
+    return mostrata if mostrata is not None else posizione
+
+
+def _classifiche(
+    gare: List[Gara], user_id: Optional[int]
+) -> Tuple[Dict[int, str], Dict[int, int]]:
+    """Il vincitore di ogni gara e il piazzamento di chi guarda.
+
+    Due primi a pari merito non fanno un vincitore: come nella chiusura della
+    gara, la casella resta vuota invece di scegliere a caso.
+    """
+
+    def _primi_e_io(tabella: Any) -> List[Any]:
+        condizioni = [tabella.position == 1]
         if user_id is not None:
-            condizioni_turno.append(RoundClassification.user_id == user_id)
-        _accumula(
-            db.session.query(
-                RoundClassification.gara_id,
-                RoundClassification.position,
-                RoundClassification.shown_position,
-                RoundClassification.user_id,
-                User.username,
-            )
-            .join(User, User.id == RoundClassification.user_id)
-            .filter(
-                tuple_(
-                    RoundClassification.gara_id, RoundClassification.round_number
-                ).in_(senza),
-                or_(*condizioni_turno),
-            )
-            .all()
-        )
+            condizioni.append(tabella.user_id == user_id)
+        return [or_(*condizioni)]
+
+    primi: Dict[int, List[str]] = {}
+    piazzamenti: Dict[int, int] = {}
+    for gara_id, posizione, mostrata, uid, username in _righe_finali(gare, _primi_e_io):
+        if posizione == 1:
+            primi.setdefault(gara_id, []).append(username)
+        if user_id is not None and uid == user_id:
+            piazzamenti[gara_id] = _da_mostrare(posizione, mostrata)
 
     vincitori = {gid: nomi[0] for gid, nomi in primi.items() if len(nomi) == 1}
     return vincitori, piazzamenti
+
+
+def classifiche_finali(gara_ids: Collection[int]) -> Dict[int, Dict[int, int]]:
+    """Il posto mostrato di ogni giocatore, nelle gare concluse fra queste."""
+    classifiche: Dict[int, Dict[int, int]] = {}
+    if not gara_ids:
+        return classifiche
+    righe = _righe_finali(_gare_concluse(gara_ids), lambda _tabella: [])
+    for gara_id, posizione, mostrata, user_id, _nome in righe:
+        posti = classifiche.setdefault(gara_id, {})
+        posti[user_id] = _da_mostrare(posizione, mostrata)
+    return classifiche
 
 
 def costruisci_storico(filtri: FiltriStorico, user_id: Optional[int]) -> StoricoGare:
@@ -440,6 +469,7 @@ __all__ = [
     "SCELTE_CHI",
     "SCELTE_PRIMI",
     "StoricoGare",
+    "classifiche_finali",
     "componi",
     "costruisci_storico",
     "filtra",

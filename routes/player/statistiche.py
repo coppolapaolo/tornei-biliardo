@@ -7,7 +7,7 @@ from flask_login import current_user, login_required
 
 from models.certificazione import Vista
 from models.statistiche.domanda import MIN_PARTITE, Domanda, Periodo
-from models.statistiche.pagina import pagina_panoramica, pagina_partite
+from models.statistiche.pagina import pagina_gare, pagina_panoramica, pagina_partite
 from utils import player_only
 
 from . import player_bp
@@ -25,11 +25,21 @@ def statistiche():
     )
     guscio = dict(domanda=domanda, periodi=list(Periodo), viste=list(Vista))
 
-    if request.args.get("sezione") == "partite":
+    sezione = request.args.get("sezione")
+
+    if sezione == "partite":
         return render_template(
             "player/statistiche/partite.html",
             sezione="partite",
             pagina=pagina_partite(domanda),
+            min_partite=MIN_PARTITE,
+            **guscio,
+        )
+    if sezione == "gare":
+        return render_template(
+            "player/statistiche/gare.html",
+            sezione="gare",
+            pagina=pagina_gare(domanda),
             min_partite=MIN_PARTITE,
             **guscio,
         )
