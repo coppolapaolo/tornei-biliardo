@@ -5,7 +5,7 @@
 
    * `buttons`  una fila di tasti 0…N — il gesto del foglio di carta, un tocco;
    * `counter`  tiro per tiro, più «scrivi il totale» per chi ha contato da sé;
-   * `pad`      meno · cifra · più, per i minuti;
+   * `pad`      meno · cifra · più, per i minuti, col cronometro;
    * `scores`   una prova alla volta fino a quante ne dice la voce (ADR-072):
                 i numeri da toccare, o lo stesso tastierino più «Registra la
                 prova» quando il massimo manca o è troppo alto;
@@ -66,6 +66,21 @@
   </div>
 
   {% elif run.dock == 'pad' %}
+  {% if run.has_stopwatch %}
+  {# Il cronometro riempie il tastierino qui sotto, e non registra: i minuti
+     restano un numero che si può correggere prima di «Segna». #}
+  <div class="c7-stopwatch" data-stopwatch
+       data-key="{{ run.session.id }}-{{ item.id }}-{{ cell.variant_id or 0 }}"
+       data-target="{{ item.amount or 0 }}">
+    <span class="c7-num c7-stopwatch__time" data-stopwatch-time role="timer">0:00</span>
+    <button type="button" class="c7-exam-dock__alt" data-stopwatch-reset hidden>{{ _("Azzera") }}</button>
+    <button type="button" class="c7-exam-dock__alt" data-stopwatch-toggle>
+      <i class="fas fa-play" aria-hidden="true"></i>
+      <span data-label-start>{{ _("Avvia") }}</span>
+      <span data-label-pause hidden>{{ _("Pausa") }}</span>
+    </button>
+  </div>
+  {% endif %}
   <div class="c7-exam-pad" data-pad data-max="{{ item.amount or '' }}">
     <button type="button" class="c7-exam-pad__btn" data-step="-1"
             aria-label="{{ _('Uno in meno') }}"><i class="fas fa-minus"></i></button>

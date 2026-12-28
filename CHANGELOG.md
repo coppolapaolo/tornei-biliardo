@@ -26,6 +26,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
   contano. Prende il posto delle statistiche delle sfide, che non contavano le
   gare (ADR-111).
+- **Il cronometro nelle voci a minuti di una scheda.** Si avvia, si mette in
+  pausa, e riempie da solo il numero dei minuti da segnare. Conta anche se si
+  cambia voce o si chiude la pagina; arrivato al traguardo il telefono vibra.
 - **Sedute e colpo per colpo col telefono girato.** L'esercizio sta a sinistra e
   i comandi a destra, a tutta altezza. Prima, in orizzontale, i comandi
   coprivano il disegno e il panno da toccare. Vale anche per gli esami.
