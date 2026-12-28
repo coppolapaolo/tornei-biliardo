@@ -1,0 +1,64 @@
+{# templates/player/statistiche/panoramica.html — 7c. `pagina` è una
+   `PaginaPanoramica` (models/statistiche/pagina.py). #}
+{% extends "player/statistiche/_guscio.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block sezione %}
+{% if pagina.elo %}
+<section class="c7-card c7-card--accent c7-stat--7" data-grafico>
+  <div class="c7-stat__testa">
+    <div>
+      <p class="c7-stat__nota">{{ _("Il tuo Elo") }}</p>
+      <div class="c7-stat__elo">{{ pagina.elo.adesso }}</div>
+    </div>
+    {% if pagina.elo.variazione is not none %}
+    <span class="c7-stat__delta">{{ _("%(delta)s nel periodo", delta="%+d"|format(pagina.elo.variazione)) }}</span>
+    {% endif %}
+  </div>
+  {% if pagina.elo.linea %}
+  {% call(valore) g.linea(pagina.elo.linea, _("Elo nel tempo")) %}{{ valore|round|int }}{% endcall %}
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Tocca la linea per vedere un giorno.") }}</p>
+  {% else %}
+  <p class="c7-stat__nota">{{ _("La linea compare quando avrai giocato in almeno tre giorni diversi del periodo.") }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="c7-card {{ 'c7-stat--5' if pagina.elo else 'c7-stat--12' }}" data-grafico>
+  <h2>{{ _("Il tuo anno al tavolo") }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Una tacca è un giorno. Tocca una settimana per leggerla.") }}</p>
+  {{ g.anno(pagina.anno) }}
+  <div class="c7-legend c7-stat__legenda">
+    <span><i style="background:var(--c7-accent)"></i>{{ _("partite, fuori") }}</span>
+    <span><i style="background:var(--c7-accent-bright)"></i>{{ _("allenamento, dentro") }}</span>
+  </div>
+</section>
+
+{% if pagina.fatti %}
+<section class="c7-card c7-stat--12">
+  <h2>{{ _("Cosa dicono i numeri") }}</h2>
+  <div class="c7-stat__fatti">
+    {% for fatto in pagina.fatti %}
+    <div class="c7-stat__fatto">
+      <span class="c7-num-lg">{{ fatto.cifra }}</span>
+      <p>{{ fatto.frase }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% macro porta(titolo, cifra, nota, dove) %}
+<a class="c7-card c7-stat__porta c7-stat--4" href="{{ dove }}">
+  <span>
+    <span class="c7-stat__nota">{{ titolo }}</span>
+    <span class="c7-num-lg">{{ cifra }}</span>
+    <span class="c7-stat__nota">{{ nota }}</span>
+  </span>
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endmacro %}
+{{ porta(_("Partite"), pagina.esiti.vinte ~ "–" ~ pagina.esiti.perse, _("vinte e perse"), indirizzo(sezione='partite')) }}
+{{ porta(_("Gare"), pagina.gare, ngettext("gara giocata", "gare giocate", pagina.gare), url_for('player.history', tab='gare')) }}
+{{ porta(_("Allenamento"), pagina.giorni_di_allenamento, ngettext("giorno di allenamento", "giorni di allenamento", pagina.giorni_di_allenamento), url_for('challenge.andamento')) }}
+{% endblock %}

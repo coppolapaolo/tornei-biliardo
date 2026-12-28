@@ -7,7 +7,7 @@ la settimana dopo può già risalire.
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
-from typing import Any, Iterator, Tuple
+from typing import Any, Iterator, Optional, Tuple
 
 from sqlalchemy import select
 
@@ -46,7 +46,16 @@ def _giorni_attivi(user_id: int, dal: datetime) -> Iterator[date]:
         yield presenza.giorno
     for presenza in presenze_in_sfida(Vista.TUTTE, dal, user_id):
         yield presenza.giorno
+    for istante in istanti_di_allenamento(user_id, dal):
+        yield giorno_locale(istante)
+
+
+def istanti_di_allenamento(
+    user_id: int, dal: Optional[datetime] = None
+) -> Iterator[datetime]:
+    """Quando una persona si è allenata: prove, sedute di una scheda, esami."""
     for chi, quando in _ALLENAMENTI:
-        query = select(quando).where(chi == user_id, quando >= dal)
-        for istante in db.session.scalars(query):
-            yield giorno_locale(istante)
+        query = select(quando).where(chi == user_id)
+        if dal is not None:
+            query = query.where(quando >= dal)
+        yield from db.session.scalars(query)

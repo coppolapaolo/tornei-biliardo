@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **«Le tue statistiche», gare e sfide insieme.** La Panoramica mostra l'Elo nel
+  tempo, l'anno al tavolo come un quadrante (partite fuori, allenamento dentro)
+  e tre cose che i numeri dicono di te. Partite mostra contro chi vinci, una
+  bilia per ogni partita, quanti triangoli vinci rispetto a quelli attesi, i
+  testa a testa, le discipline e il TPA. Si sceglie il periodo e quali partite
+  contano. Prende il posto delle statistiche delle sfide, che non contavano le
+  gare (ADR-110).
 - **La variante ribaltata vale anche con un bersaglio.** Un esercizio colpo per
   colpo può avere destra e sinistra da un disegno solo: scelta la parte, si
   girano la figura e il panno, e toccando il punto dove si è fermata la bianca

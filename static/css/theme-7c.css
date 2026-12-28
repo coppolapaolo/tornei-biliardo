@@ -5795,3 +5795,128 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
   .c7-vicino__col--mappa .c7-kpis--tre { gap: 18px; }
   .c7-vicino__col--mappa .c7-kpi { padding: 18px 22px; }
 }
+
+/* ==========================================================================
+   Grafici (ADR-110). La geometria la calcola `models/grafici/`, il markup sta
+   in `components/_grafici.html`. Qui colori e tratti.
+   ========================================================================== */
+[data-dice] { cursor: pointer; }
+
+.c7-linea { margin-top: 14px; --c7-linea-ink: var(--c7-accent); --c7-linea-fondo: var(--c7-card); --c7-linea-testo: var(--c7-ink-muted); }
+.c7-card--accent .c7-linea { --c7-linea-ink: var(--c7-accent-bright); --c7-linea-fondo: var(--c7-accent); --c7-linea-testo: var(--c7-accent-dim); }
+/* Il margine a destra tiene dentro la card il cerchio dell'ultimo punto. */
+.c7-linea__campo { position: relative; height: 150px; margin-right: 6px; border-bottom: 1px solid color-mix(in srgb, var(--c7-linea-testo) 45%, transparent); }
+.c7-linea__campo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.c7-linea__area { fill: var(--c7-linea-ink); fill-opacity: .13; }
+.c7-linea__tratto { fill: none; stroke: var(--c7-linea-ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.c7-linea__striscia { position: absolute; top: 0; bottom: 0; touch-action: pan-y; }
+.c7-linea__punto {
+  position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--c7-linea-ink); border: 2px solid var(--c7-linea-fondo); pointer-events: none;
+}
+.c7-linea__striscia .c7-linea__punto { display: none; }
+.c7-linea__striscia.is-on .c7-linea__punto { display: block; }
+.c7-linea__massimo {
+  position: absolute; transform: translate(-50%, calc(-100% - 6px)); pointer-events: none; white-space: nowrap;
+  font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-linea-testo);
+}
+.c7-linea__mesi { position: relative; height: calc(18 * var(--c7-tpx)); margin-right: 6px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-linea-testo); }
+.c7-linea__mesi span { position: absolute; top: 4px; }
+
+.c7-anno, .c7-rosa { display: block; width: 100%; max-width: 400px; height: auto; margin: 10px auto 0; }
+.c7-anno text { text-anchor: middle; }
+.c7-anno__mese { font-size: calc(12 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink-muted); }
+.c7-anno__totale { font-family: var(--c7-font-mono); font-size: calc(34 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.04em; fill: var(--c7-ink); }
+.c7-anno__vuota { fill: var(--c7-chart-soft); }
+.c7-anno__fuori { fill: var(--c7-accent); }
+.c7-anno__dentro { fill: var(--c7-accent-bright); }
+.c7-anno__bersaglio { fill: transparent; }
+.c7-anno .is-on .c7-anno__bersaglio { fill: var(--c7-ink); fill-opacity: .08; }
+
+.c7-sciame { display: block; width: 100%; height: auto; margin-top: 12px; }
+.c7-sciame text { font-size: calc(11 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink-muted); }
+.c7-sciame__fascia { fill: var(--c7-sunken); }
+.c7-sciame__linea { stroke: var(--c7-chart-mid); stroke-width: 1; }
+.c7-sciame .is-sopra { fill: var(--c7-accent); }
+.c7-sciame .is-sotto { fill: var(--c7-chart-mid); }
+.c7-sciame .is-on { stroke: var(--c7-ink); stroke-width: 1.6; }
+
+.c7-rosa text { font-size: calc(12 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink-soft); }
+.c7-rosa .c7-rosa__quota { font-family: var(--c7-font-mono); font-size: calc(14 * var(--c7-tpx)); font-weight: 800; fill: var(--c7-ink); }
+.c7-rosa__petalo--1 { fill: var(--c7-accent); }
+.c7-rosa__petalo--2 { fill: color-mix(in srgb, var(--c7-accent) 80%, var(--c7-card)); }
+.c7-rosa__petalo--3 { fill: color-mix(in srgb, var(--c7-accent) 62%, var(--c7-card)); }
+.c7-rosa__petalo--4 { fill: color-mix(in srgb, var(--c7-accent) 46%, var(--c7-card)); }
+.c7-rosa__petalo--5 { fill: color-mix(in srgb, var(--c7-accent) 32%, var(--c7-card)); }
+
+.c7-filo { flex: none; width: 104px; height: 44px; }
+.c7-filo polyline { fill: none; stroke: var(--c7-accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.c7-filo circle { fill: var(--c7-accent); stroke: var(--c7-card); stroke-width: 2; }
+.c7-filo.is-sotto circle { fill: var(--c7-chart-ink); }
+.c7-filo__zero { stroke: var(--c7-line); stroke-width: 1; }
+
+.c7-bilia { display: block; width: 100%; max-width: 118px; margin: 0 auto; --c7-bilia: var(--c7-ink); }
+.c7-bilia--7 { --c7-bilia: var(--c7-ball-7); }
+.c7-bilia--9 { --c7-bilia: var(--c7-ball-1); }
+.c7-bilia--10 { --c7-bilia: var(--c7-ball-2); }
+.c7-bilia__giro, .c7-bilia__quota { fill: none; stroke-width: 7; }
+.c7-bilia__giro { stroke: var(--c7-chart-soft); }
+.c7-bilia__quota { stroke: var(--c7-accent); }
+.c7-bilia__fondo, .c7-bilia__fascia { fill: var(--c7-bilia); }
+.c7-bilia__fondo.is-bianco { fill: #fff; stroke: var(--c7-line); }
+.c7-bilia__disco { fill: #fff; }
+.c7-bilia text { text-anchor: middle; font-size: calc(17 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-ink); }
+
+/* --------------------------------------------------------------------------
+   «Le tue statistiche» (ADR-110): una colonna sul telefono, dodici da lg.
+   -------------------------------------------------------------------------- */
+.c7-stat, .c7-stat__colonna { display: flex; flex-direction: column; gap: var(--c7-gap); min-width: 0; }
+.c7-stat h2 { margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
+.c7-stat-barra { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.c7-stat__nota { display: block; margin: 2px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-muted); }
+.c7-card--accent .c7-stat__nota { color: var(--c7-accent-dim); }
+.c7-linea + .c7-stat__nota { margin-top: 8px; }
+.c7-stat__testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.c7-stat__testa .c7-num-xl { white-space: nowrap; }
+.c7-stat__elo { font-family: var(--c7-font-mono); font-size: calc(54 * var(--c7-tpx-lento)); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; }
+.c7-stat__delta { align-self: flex-end; padding: 5px 11px; border-radius: var(--c7-r-pill); background: color-mix(in srgb, var(--c7-on-ink) 14%, transparent); font-size: calc(12 * var(--c7-tpx)); font-weight: 800; }
+.c7-stat__legenda { justify-content: center; margin-top: 10px; }
+.c7-stat__fatto { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 13px 0; }
+.c7-stat__fatto + .c7-stat__fatto { border-top: 1px solid var(--c7-line); }
+.c7-stat__fatto > span { text-align: right; }
+.c7-stat__fatto p { margin: 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; }
+.c7-stat__porta { display: flex; align-items: center; justify-content: space-between; color: inherit; text-decoration: none; }
+.c7-stat__porta:hover { color: inherit; background: var(--c7-sunken); }
+.c7-stat__porta .c7-num-lg { display: block; }
+.c7-stat__porta i { color: var(--c7-ink-faint); }
+.c7-stat__ultime { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; margin: 14px 0 8px; }
+.c7-stat__ultime span { padding: 9px 0; border-radius: 9px; text-align: center; font-family: var(--c7-font-mono); font-size: calc(12 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.06em; background: var(--c7-chart-soft); color: var(--c7-ink-soft); }
+.c7-stat__ultime .is-won { background: var(--c7-accent); color: var(--c7-on-ink); }
+.c7-stat__ultime .is-tie { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c7-chart-mid); }
+.c7-stat__due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.c7-stat__due > div { padding: 14px; border-radius: var(--c7-r-control); background: var(--c7-sunken); }
+.c7-stat__due .c7-num-xl { display: block; line-height: 1.1; }
+.c7-stat__tre, .c7-stat__bilie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; margin-top: 12px; text-align: center; }
+.c7-stat__tre b, .c7-stat__bilie b { display: block; font-size: calc(13 * var(--c7-tpx)); line-height: 1.3; }
+.c7-stat__bilie b { margin-top: 8px; }
+.c7-stat__tre .c7-num-lg, .c7-stat__bilie .c7-num-lg { display: block; font-size: calc(21 * var(--c7-tpx)); }
+.c7-stat__riga { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; color: inherit; text-decoration: none; }
+.c7-stat__riga + .c7-stat__riga { border-top: 1px solid var(--c7-line); }
+.c7-stat__riga:hover { color: var(--c7-accent); }
+.c7-stat__chi { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: calc(14 * var(--c7-tpx)); }
+.c7-stat__saldo { min-width: 52px; text-align: right; white-space: nowrap; font-family: var(--c7-font-mono); font-size: calc(16 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.03em; }
+
+@media (min-width: 992px) {
+  .c7-stat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--c7-gap-lg); align-items: stretch; }
+  .c7-stat__colonna { gap: var(--c7-gap-lg); }
+  .c7-stat--12 { grid-column: span 12; }
+  .c7-stat--7 { grid-column: span 7; }
+  .c7-stat--6 { grid-column: span 6; }
+  .c7-stat--5 { grid-column: span 5; }
+  .c7-stat--4 { grid-column: span 4; }
+  .c7-stat-barra { flex-direction: row; align-items: center; justify-content: space-between; }
+  .c7-stat-barra .c7-seg { min-width: 320px; }
+  .c7-stat__fatti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .c7-stat__fatto + .c7-stat__fatto { border-top: 0; }
+  .c7-stat--7 .c7-linea__campo { height: 280px; }
+}

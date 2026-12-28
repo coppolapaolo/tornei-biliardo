@@ -538,6 +538,14 @@ hints:
     page: profilo_e_statistiche
     section: viste
 
+  - id: statistiche.filtri
+    label: "Periodo e partite che contano"
+    short: "Scegli da quando e quali partite: solo tornei, anche le sfide confermate, o anche quelle in attesa di una firma. Cambia tutta la pagina."
+    anchor: statistiche-filtri
+    screens: [player.statistiche]
+    page: profilo_e_statistiche
+    section: le_tue_statistiche
+
   # --- Campionato ----------------------------------------------------------
   - id: campionato.classifica
     label: "Sistema di classifica"

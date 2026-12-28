@@ -587,7 +587,9 @@ _Regola nuova del 2026-10-17, decisa dall'utente (ADR-083). Prima i numeri mesco
 _Regola del 2026-12-24, ADR-096._ I numeri di un giocatore contano le **stesse partite dello storico** nella vista predefinita: le partite di gara giocate e le sfide **confermate**, a due o a tre. La **X non conta mai**, e non è un avversario.
 
 - Una partita **pari** è giocata: conta nel numero di partite e non è né vinta né persa.
-- Nelle statistiche delle sfide il pari **interrompe la serie di vittorie**, che segue l'ordine in cui le sfide sono **finite**.
+- Nel testa a testa la linea segue l'ordine in cui le partite sono **finite**: sale di uno con una vittoria, scende di uno con una sconfitta, e col pari **resta dov'è**.
+
+_Emendamento del 2026-12-28 (ADR-110): prima c'era la serie di vittorie, che il pari interrompeva. La pagina nuova non la mostra più._
 
 ### Settimane attive e «Per la community»
 
@@ -815,6 +817,17 @@ _Nota del 2026-10-18: non compare nella home nemmeno nel primo giorno. Una sfida
 #### Profilo
 
 L'utente ha la possiblità di rendersi disponibile a giocare match individuali in una o più sale biliardo. Nell'elenco di tutte le sale disponibili imposta per quali vuole gli vengano mostrate le opportunità di match individuali.
+
+#### Statistiche personali
+
+Sono di chi le apre, e nascono dalle partite (ADR-110). Regole, tutte del 2026-12-28:
+
+- Il **periodo** è di 3 mesi, 12 mesi o sempre; di norma 12 mesi. Si conta nel fuso di chi legge, oggi compreso.
+- Sotto le **5 partite** si mostrano i conti e non una percentuale.
+- **All'ultimo triangolo** è una partita finita con un triangolo di scarto. Vale il punteggio finale, vantaggio dell'handicap compreso. Non contano le partite a set e quelle a tre.
+- **Alla pari** sono due giocatori con al massimo **50 punti** di Elo di differenza, prima della partita. Contano solo le partite che hanno mosso l'Elo.
+- **Contro le attese** si misura in **triangoli**: quelli vinti, e quelli attesi con la probabilità del motore dell'Elo. Con 50 punti di differenza il più forte dovrebbe vincere il 59% dei triangoli.
+- **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
 
 #### Proposta di match
 

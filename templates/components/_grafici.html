@@ -1,0 +1,115 @@
+{# templates/components/_grafici.html — 7c
+   I grafici dell'app (ADR-110). Le coordinate arrivano già calcolate da
+   `models/grafici/`: qui si stampano, e i colori stanno in `theme-7c.css`
+   («Grafici»).
+
+   Per leggere un segno lo si tocca: ogni segno porta la sua frase in
+   `data-dice`, e `static/js/grafici.js` la scrive nell'elemento `data-lettura`
+   dello stesso `data-grafico`. Senza JavaScript il grafico si vede lo stesso.
+   La pagina che usa queste macro carica quel file. #}
+
+
+{# Una linea nel tempo. Come si scrive un valore lo dice chi chiama:
+     {% call(valore) g.linea(curva, _("Elo nel tempo")) %}{{ valore|round|int }}{% endcall %}
+   Il tracciato si stira con la card, punti e scritte no: sono HTML. #}
+{% macro linea(l, etichetta) %}
+<div class="c7-linea" role="img" aria-label="{{ etichetta }}: {{ _('da %(prima)s a %(adesso)s', prima=caller(l.punti[0].campione.valore)|trim, adesso=caller(l.ultimo.campione.valore)|trim) }}">
+  <div class="c7-linea__campo">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon class="c7-linea__area" points="{{ l.area }}"/>
+      <polyline class="c7-linea__tratto" points="{{ l.tracciato }}"/>
+    </svg>
+    {% for p in l.punti %}
+    <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(p.inizio) }}%;width:{{ '%.2f'|format(p.larghezza) }}%"
+          data-dice="{{ p.campione.giorno|dateformat('d MMM y') }}: {{ caller(p.campione.valore)|trim }}{% if p.campione.testo %} · {{ p.campione.testo }}{% endif %}">
+      <i class="c7-linea__punto" style="left:{{ '%.1f'|format((p.x - p.inizio) / p.larghezza * 100 if p.larghezza else 0) }}%;top:{{ '%.2f'|format(p.y) }}%"></i>
+    </span>
+    {% endfor %}
+    {% if l.massimo is not sameas l.ultimo %}
+    <span class="c7-linea__massimo" style="left:{{ '%.2f'|format([14, [l.massimo.x, 86]|min]|max) }}%;top:{{ '%.2f'|format(l.massimo.y) }}%">
+      {{- _("massimo %(valore)s", valore=caller(l.massimo.campione.valore)|trim) -}}
+    </span>
+    {% endif %}
+    <i class="c7-linea__punto is-ultimo" style="left:{{ '%.2f'|format(l.ultimo.x) }}%;top:{{ '%.2f'|format(l.ultimo.y) }}%"></i>
+  </div>
+  <div class="c7-linea__mesi" aria-hidden="true">
+    {% for mese in l.mesi %}<span style="left:{{ '%.2f'|format(mese.x) }}%">{{ mese.primo|dateformat('MMM') }}</span>{% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+
+{# L'anno in tondo: gennaio in alto, una settimana per raggio, una tacca per
+   giorno. Fuori le partite, dentro l'allenamento. #}
+{% macro anno(q) %}
+<svg class="c7-anno" viewBox="0 0 {{ q.lato }} {{ q.lato }}" role="img"
+     aria-label="{{ ngettext('%(num)s giorno al tavolo', '%(num)s giorni al tavolo', q.giorni) }}">
+  {% for x, y, primo in q.mesi %}<text class="c7-anno__mese" x="{{ '%.1f'|format(x) }}" y="{{ '%.1f'|format(y + 4) }}">{{ primo|dateformat('MMM') }}</text>{% endfor %}
+  {% for vuota in q.vuote %}<path class="c7-anno__vuota" d="{{ vuota }}"/>{% endfor %}
+  {% for s in q.settimane %}
+  <g data-dice="{{ _('Settimana del %(giorno)s: %(partite)s di partite, %(allenamento)s di allenamento',
+                     giorno=s.primo|dateformat('d MMM y'),
+                     partite=ngettext('%(num)s giorno', '%(num)s giorni', s.giorni_fuori),
+                     allenamento=ngettext('%(num)s giorno', '%(num)s giorni', s.giorni_dentro)) }}">
+    {% for d in s.fuori %}<path class="c7-anno__fuori" d="{{ d }}"/>{% endfor %}
+    {% for d in s.dentro %}<path class="c7-anno__dentro" d="{{ d }}"/>{% endfor %}
+    <path class="c7-anno__bersaglio" d="{{ s.bersaglio }}"/>
+  </g>
+  {% endfor %}
+  <text class="c7-anno__totale" x="{{ q.centro }}" y="{{ q.centro + 6 }}">{{ q.giorni }}</text>
+  <text class="c7-anno__mese" x="{{ q.centro }}" y="{{ q.centro + 24 }}">{{ ngettext("giorno", "giorni", q.giorni) }}</text>
+</svg>
+{% endmacro %}
+
+
+{# Una bilia per fatto, sopra e sotto una linea. #}
+{% macro sciame(s, etichetta, sopra, sotto) %}
+<svg class="c7-sciame" viewBox="0 0 {{ s.larghezza }} {{ '%.1f'|format(s.altezza) }}" role="img" aria-label="{{ etichetta }}">
+  <rect class="c7-sciame__fascia" x="{{ '%.1f'|format(s.fascia[0]) }}" y="0" width="{{ '%.1f'|format(s.fascia[1]) }}" height="{{ '%.1f'|format(s.altezza) }}" rx="10"/>
+  <path class="c7-sciame__linea" d="M0 {{ '%.1f'|format(s.linea) }}H{{ s.larghezza }}"/>
+  <text x="0" y="11">{{ sopra }}</text>
+  <text x="0" y="{{ '%.1f'|format(s.altezza - 3) }}">{{ sotto }}</text>
+  {% for b in s.bilie %}
+  <circle class="{{ 'is-sopra' if b.fatto.sopra else 'is-sotto' }}" cx="{{ '%.1f'|format(b.x) }}" cy="{{ '%.1f'|format(b.y) }}" r="{{ '%.1f'|format(s.raggio) }}" data-dice="{{ b.fatto.testo }}"/>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+
+{# Petali: l'area è la quota. I toni vanno dal più scuro, il più grande. #}
+{% macro rosa(r, etichetta) %}
+<svg class="c7-rosa" viewBox="0 0 {{ r.larghezza }} {{ r.altezza }}" role="img"
+     aria-label="{{ etichetta }}: {% for p in r.petali %}{{ p.nome }} {{ p.percento }}%{{ ', ' if not loop.last }}{% endfor %}">
+  <g transform="translate({{ r.centro[0] }} {{ r.centro[1] }})">
+    {% for p in r.petali %}
+    <path class="c7-rosa__petalo c7-rosa__petalo--{{ loop.index }}" d="{{ p.tracciato }}"/>
+    <text x="{{ p.x }}" y="{{ p.y - (12 if p.ancora == 'middle' else 2) }}" text-anchor="{{ p.ancora }}">{{ p.nome }}</text>
+    <text class="c7-rosa__quota" x="{{ p.x }}" y="{{ p.y + (4 if p.ancora == 'middle' else 14) }}" text-anchor="{{ p.ancora }}">{{ p.percento }}%</text>
+    {% endfor %}
+  </g>
+</svg>
+{% endmacro %}
+
+
+{# Il filo di un testa a testa. I numeri stanno scritti di fianco. #}
+{% macro filo(f) %}
+<svg class="c7-filo{{ ' is-sotto' if f.saldo < 0 }}" viewBox="0 0 {{ f.larghezza }} {{ f.altezza }}" aria-hidden="true">
+  <path class="c7-filo__zero" d="M0 {{ f.altezza / 2 }}H{{ f.larghezza }}"/>
+  <polyline points="{{ f.tracciato }}"/>
+  <circle cx="{{ '%.1f'|format(f.fine[0]) }}" cy="{{ '%.1f'|format(f.fine[1]) }}" r="4.5"/>
+</svg>
+{% endmacro %}
+
+
+{# La bilia di una disciplina, con attorno la quota di vittorie. Dal 9 in su
+   la bilia è fasciata. Senza numero è la battente; senza quota l'anello è
+   vuoto. #}
+{% macro bilia(numero=none, quota=none) %}
+<svg class="c7-bilia{{ ' c7-bilia--' ~ numero if numero }}" viewBox="0 0 100 100" aria-hidden="true">
+  <circle class="c7-bilia__giro" cx="50" cy="50" r="44"/>
+  {% if quota %}<circle class="c7-bilia__quota" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="{{ quota }} 100" transform="rotate(-90 50 50)"/>{% endif %}
+  <circle class="c7-bilia__fondo{{ ' is-bianco' if not numero or numero > 8 }}" cx="50" cy="50" r="33"/>
+  {% if numero and numero > 8 %}<path class="c7-bilia__fascia" d="M23 31H77A33 33 0 0 1 77 69H23A33 33 0 0 1 23 31Z"/>{% endif %}
+  {% if numero %}<circle class="c7-bilia__disco" cx="50" cy="50" r="14"/><text x="50" y="56">{{ numero }}</text>{% endif %}
+</svg>
+{% endmacro %}

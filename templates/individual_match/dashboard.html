@@ -333,19 +333,19 @@
   {% endif %}
 
   {# ---------- Le tue statistiche ---------- #}
-  {% if statistics and statistics.total_matches %}
+  {% if esiti.giocate %}
   <section class="c7-stack">
     <div class="c7-sechead">
       <h2>{{ _('Le tue statistiche') }}</h2>
-      <a class="c7-sechead__more" href="{{ url_for('individual_match.user_statistics') }}">{{ _("Dettagli") }}</a>
+      <a class="c7-sechead__more" href="{{ url_for('player.statistiche', sezione='partite') }}">{{ _("Dettagli") }}</a>
     </div>
     <div class="c7-grid" style="grid-template-columns:1fr 1fr">
       <div class="c7-card">
-        <div class="c7-num-xl">{{ "%.0f"|format(statistics.win_percentage or 0) }}%</div>
+        <div class="c7-num-xl">{{ "%.0f"|format(esiti.percentuale_vittorie) }}%</div>
         <div class="c7-rows__sub">{{ _("Sfide vinte") }}</div>
       </div>
       <div class="c7-card">
-        <div class="c7-num-xl">{{ statistics.total_matches or 0 }}</div>
+        <div class="c7-num-xl">{{ esiti.giocate }}</div>
         <div class="c7-rows__sub">{{ _("Sfide giocate") }}</div>
       </div>
     </div>
@@ -387,7 +387,7 @@
       <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Trova giocatori") }}</div></div>
       <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
     </a>
-    <a class="c7-rows__row" href="{{ url_for('individual_match.user_statistics') }}"
+    <a class="c7-rows__row" href="{{ url_for('player.statistiche', sezione='partite') }}"
        style="color:inherit;text-decoration:none">
       <i class="fas fa-chart-line" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
       <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Statistiche") }}</div></div>

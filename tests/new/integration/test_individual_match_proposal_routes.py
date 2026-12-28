@@ -128,7 +128,9 @@ class TestProposalPages:
     def test_dashboard_and_statistics_render(self, app):
         client = _client_for(app, _player())
         assert _get(client, "/match/").status_code == 200
-        assert _get(client, "/match/statistics").status_code == 200
+        vecchio = _get(client, "/match/statistics")
+        assert vecchio.status_code == 302
+        assert vecchio.location.endswith("/player/statistiche?sezione=partite")
 
     def test_proposal_detail_open_accessible_to_others(self, app):
         prop = _open_proposal(_player().id)

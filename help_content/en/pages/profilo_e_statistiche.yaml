@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "What your profile holds, how to read the rating, what changes between Competitions, Confirmed and All, and where to find the history of competitions you have played."
-screens: [player.profile, player.history, player.edit_profile, player.dashboard,
+screens: [player.profile, player.statistiche, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
 related: [privacy_e_dati, primo_accesso]
 
@@ -150,6 +150,47 @@ blocks:
       gives anything away and the result really does say who is stronger.
       Between different categories the score is altered by design, and using it
       to measure players' strength would distort it.
+
+  - type: heading
+    id: le_tue_statistiche
+    title: "Your statistics"
+
+  - type: text
+    text: >-
+      With **Statistics**, at the top right of your profile, or from the menu
+      that opens when you tap your initial, you get to **Your statistics**.
+      Competitions and individual matches sit together there. At the top you
+      choose the period (3 months, 12 months, all time) and which matches
+      count. Tap the charts: every mark tells you what it is.
+
+  - type: shot
+    shot: statistiche-panoramica
+
+  - type: list
+    title: "Overview"
+    items:
+      - "**Your Elo** — where it is now, how much it moved in the period, and its highest point."
+      - "**Your year at the table** — a dial with January at the top. Each notch is a day: matches outside the circle, training inside."
+      - "**What the numbers say** — the three things that stand out most, even when they are not a compliment."
+
+  - type: shot
+    shot: statistiche-partite
+
+  - type: list
+    title: "Matches"
+    items:
+      - "**Down to the last rack** — how many you win when they end with a one-rack margin."
+      - "**Who you beat** — each ball is a match: opponents stronger than you on the right, wins above the line. Below you read how many racks you win and how many were expected given that day's Elo difference."
+      - "**Opponents** — a line for each head-to-head: up when you win, down when you lose. Tap the row to open your matches against that person."
+      - "**By discipline** — the ring around the ball is the share of matches won."
+      - "**TPA** — if you keep the scoresheet: how it moves, and which errors cost you points."
+
+  - type: note
+    tone: info
+    title: "With only a few matches"
+    text: >-
+      Under five matches the page shows the counts and not the percentage: with
+      so few, your next match would change it a lot.
 
   - type: heading
     id: partite_recenti

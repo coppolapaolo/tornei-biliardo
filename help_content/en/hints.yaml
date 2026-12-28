@@ -614,6 +614,15 @@ hints:
   - player.view_profile
   page: profilo_e_statistiche
   section: viste
+- id: statistiche.filtri
+  label: Period and matches that count
+  short: 'Choose since when and which matches: competitions only, confirmed individual matches too,
+    or those waiting for a signature as well. The whole page changes.'
+  anchor: statistiche-filtri
+  screens:
+  - player.statistiche
+  page: profilo_e_statistiche
+  section: le_tue_statistiche
 - id: campionato.classifica
   label: Standings system
   short: 'It applies to every competition in the championship: you cannot add up competitions that count

@@ -15,6 +15,13 @@
             <i class="fas fa-id-card"></i>{{ _('Il mio Profilo') }}
         </a>
     </li>
+    {% if not current_user.is_admin and feature_visible('player.statistiche') %}
+    <li>
+        <a class="dropdown-item" href="{{ url_for('player.statistiche') }}">
+            <i class="fas fa-chart-line"></i>{{ _('Le tue statistiche') }}
+        </a>
+    </li>
+    {% endif %}
     {% endif %}
     {# I preset del direttore (ADR-082): li salva e li usa nei moduli, li
        gestisce e li condivide qui. #}

@@ -617,6 +617,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [107](docs/adr/ADR-107-percorsi-di-scoperta.md) | la home propone **un passo solo** da cinque percorsi di tre tappe: una tappa è una voce di `models/percorsi/registro.py`, raggiunta quando esiste il suo fatto (nessun contatore, evento o tabella); si salva solo `User.percorsi_nascosti` |
 | [108](docs/adr/ADR-108-via-punti-livelli-e-badge.md) | **via XP, livelli, badge, missioni, serie** e le loro classifiche: al loro posto le settimane attive (N delle ultime 12) e «Per la community» nel profilo, calcolate dai fatti; le tabelle restano nel database, senza modelli, finché non le toglie una migration |
 | [109](docs/adr/ADR-109-segnala-un-contenuto.md) | **«Segnala»** su sale, gare, esercizi e nomi: tre persone diverse con l'email verificata nascondono, chi cura il contenuto lo rimette in vista, la seconda volta decide un admin; «nascosto» si calcola in `models/segnalazione/visibilita.py`, e ogni elenco nuovo usa `sale_attive`, `gara_in_elenco` o `esercizi_in_elenco` |
+| [110](docs/adr/ADR-110-statistiche-personali-lette-dai-fatti.md) | «Le tue statistiche» la compone `models/statistiche/`, che **legge soltanto**, per una `Domanda` (chi, periodo, vista); i grafici sono **SVG del server**: geometria pura in `models/grafici/`, macro in `components/_grafici.html`, niente barre; la storia dell'Elo si legge da `models/rating/storia.py`; le attese sono in triangoli, sotto 5 partite niente percentuali |
 
 ---
 

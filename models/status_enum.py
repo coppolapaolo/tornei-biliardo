@@ -466,6 +466,16 @@ class Discipline(_StrEnum):
         }
         return display_map.get(self, self.value.replace("_", " ").title())
 
+    @property
+    def bilia(self) -> "int | None":
+        """La bilia che dà il nome alla disciplina, dove ce n'è una."""
+        return {
+            self.SEVEN_BALL: 7,
+            self.EIGHT_BALL: 8,
+            self.NINE_BALL: 9,
+            self.TEN_BALL: 10,
+        }.get(self)
+
     @classmethod
     def normalize(cls, value) -> "Discipline | None":
         """Converte un valore qualunque nel membro corrispondente.

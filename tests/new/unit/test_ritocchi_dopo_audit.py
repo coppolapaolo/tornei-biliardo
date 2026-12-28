@@ -1,12 +1,9 @@
-"""Due difetti piccoli trovati cercando nel codice le tracce delle istruzioni
+"""Un difetto piccolo trovato cercando nel codice le tracce delle istruzioni
 sbagliate (audit del 2026-09-30).
 
 - La revoca di un gestore di sala mandava come «motivo» una frase italiana
   fissa, che ripeteva il titolo e non si traduceva: chi usa l'app in inglese
   riceveva un messaggio a metà in italiano.
-- La pagina delle statistiche delle sfide, in caso d'errore, mostrava il testo
-  tecnico dell'eccezione, in inglese, con uno status 400 come se la richiesta
-  fosse sbagliata.
 """
 
 import uuid
@@ -53,27 +50,6 @@ def test_la_revoca_non_aggiunge_un_motivo_scritto_a_mano(db_session):
     assert avviso is not None
     assert "revocata" in avviso.message
     assert "Motivo" not in avviso.message
-
-
-@pytest.mark.unit
-def test_le_statistiche_non_mostrano_l_errore_interno(logged_in_client, monkeypatch):
-    from models.individual_match.services import IndividualMatchService
-
-    def guasto(_user_id):
-        raise RuntimeError("dettaglio interno da non mostrare")
-
-    monkeypatch.setattr(IndividualMatchService, "get_user_statistics", guasto)
-    client, _user = logged_in_client(role="player")
-
-    risposta = client.get(
-        "/match/statistics", headers={"Accept": "application/json"}, json={}
-    )
-
-    assert risposta.status_code == 500
-    corpo = risposta.get_json()
-    assert corpo["success"] is False
-    assert "dettaglio interno" not in corpo["error"]
-    assert "Error loading" not in corpo["error"]
 
 
 @pytest.mark.unit

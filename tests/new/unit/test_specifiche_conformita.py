@@ -5282,22 +5282,41 @@ class TestPartiteCheContano:
         assert esiti.giocate == 4
         assert esiti.percentuale_vittorie == 25.0
 
-    @pytest.mark.parametrize(
-        "esiti, attesa",
-        [
-            (("won", "won", "tie", "won"), (1, "win")),
-            (("won", "lost", "won", "won"), (2, "win")),
-            (("won", "tie"), (0, None)),
-            ((), (0, None)),
-        ],
-    )
-    def test_il_pareggio_interrompe_la_serie_di_vittorie(self, esiti, attesa):
+    def test_nel_testa_a_testa_il_pari_lascia_la_linea_dov_e(self):
         """
-        > Nelle statistiche delle sfide il pari **interrompe la serie di
-        > vittorie**, che segue l'ordine in cui le sfide sono **finite**
+        > sale di uno con una vittoria, scende di uno con una sconfitta, e col
+        > pari **resta dov'è**
         """
-        from models.individual_match.statistics_service import _striscia_attuale
+        from models.statistiche.partite import avversari
 
-        dalla_piu_recente = self._voci(*esiti)[::-1]
+        voci = self._voci("won", "won", "tie", "lost")
+        for voce in voci:
+            voce.opponent_ids, voce.opponents, voce.is_trio = (2,), ["Bea"], False
 
-        assert _striscia_attuale(dalla_piu_recente) == attesa
+        (bea,) = avversari(voci[::-1], lambda voce: voce.ended_at.date())
+
+        assert bea.filo.saldo == 1
+        ys = [punto.split(",")[1] for punto in bea.filo.tracciato.split()]
+        assert ys[2] == ys[3]
+
+
+class TestStatistichePersonali:
+    """SPECIFICHE.md, «Statistiche personali» (ADR-110)."""
+
+    def test_sotto_cinque_partite_niente_percentuali(self):
+        """«Sotto le **5 partite** si mostrano i conti e non una percentuale.»"""
+        from models.statistiche.domanda import MIN_PARTITE
+
+        assert MIN_PARTITE == 5
+
+    def test_alla_pari_entro_cinquanta_punti(self):
+        """«Alla pari sono due giocatori con al massimo **50 punti** di Elo»."""
+        from models.statistiche.partite import ALLA_PARI
+
+        assert ALLA_PARI == 50
+
+    def test_con_cinquanta_punti_il_piu_forte_vince_il_59_per_cento(self):
+        """«Il più forte dovrebbe vincere il 59% dei triangoli.»"""
+        from models.rating.rack_engine import probabilita_rack
+
+        assert round(probabilita_rack(1250, 1200) * 100) == 59

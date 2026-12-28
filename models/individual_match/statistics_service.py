@@ -7,18 +7,7 @@ Sprint 13: IndividualMatchService decomposition
 from __future__ import annotations
 
 from collections import Counter
-from itertools import takewhile
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Hashable,
-    Iterable,
-    List,
-    Optional,
-    Sequence,
-    Tuple,
-)
+from typing import Any, Dict, List, Optional
 
 from ..base import db
 from .models import (
@@ -28,53 +17,9 @@ from .models import (
 )
 from ..certificazione import Vista
 from ..location.models import BilliardHall, UserLocationAvailability
-from ..partite.conteggio import statistiche
-from ..partite.lettura import avversari_di, sfide_di
-from ..partite.voce import MatchEntry
-from ..status_enum import Discipline, MatchStatus
+from ..partite.lettura import avversari_di, esiti_delle_sfide_di, sfide_di
+from ..status_enum import MatchStatus
 from ..user.models import User
-
-#: Quante sfide mostra «Andamento recente».
-_ULTIME = 10
-
-
-def _gruppi(
-    voci: Sequence[MatchEntry], chiave: Callable[[MatchEntry], Hashable]
-) -> Dict[Any, List[MatchEntry]]:
-    """Le voci divise per ``chiave``, nell'ordine in cui le chiavi compaiono."""
-    gruppi: Dict[Any, List[MatchEntry]] = {}
-    for voce in voci:
-        gruppi.setdefault(chiave(voce), []).append(voce)
-    return gruppi
-
-
-def _riga(voci: Sequence[MatchEntry]) -> Dict[str, Any]:
-    """I conti di un gruppo, per una riga dei riquadri."""
-    conti = statistiche(voci)
-    return {
-        "total_matches": conti.total_matches,
-        "wins": conti.won_matches,
-        "losses": conti.lost_matches,
-        "ties": conti.tied_matches,
-        "win_percentage": conti.win_percentage,
-    }
-
-
-def _dalla_piu_giocata(righe: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    return sorted(righe, key=lambda riga: riga["total_matches"], reverse=True)
-
-
-def _striscia_attuale(voci: Sequence[MatchEntry]) -> Tuple[int, Optional[str]]:
-    """Quante vittorie, o sconfitte, di fila dall'ultima sfida.
-
-    Un pareggio non è né l'una né l'altra: interrompe la striscia. ``voci`` va
-    dalla più recente.
-    """
-    esito = voci[0].outcome if voci else "tie"
-    if esito == "tie":
-        return 0, None
-    lunghezza = len(list(takewhile(lambda v: v.outcome == esito, voci)))
-    return lunghezza, "win" if esito == "won" else "loss"
 
 
 class IndividualMatchStatisticsService:
@@ -117,56 +62,6 @@ class IndividualMatchStatisticsService:
                 query = query.filter(IndividualMatch.status == target_status)
 
         return query.order_by(IndividualMatch.scheduled_at.desc()).all()
-
-    @staticmethod
-    def get_user_statistics(user_id: int) -> Dict[str, Any]:
-        """Le statistiche delle sfide confermate di un giocatore.
-
-        Si calcolano sulle voci del lettore unico (ADR-096), quindi i
-        triangoli sono triangoli anche nelle partite a set.
-        """
-        voci = sfide_di(user_id)  # dall'ultima finita
-        conti = statistiche(voci)
-        ultime = [voce.outcome for voce in reversed(voci[:_ULTIME])]
-        giocati = conti.total_racks_won + conti.total_racks_lost
-        per_disciplina = _gruppi(
-            voci, lambda v: v.discipline or Discipline.EIGHT_BALL.value
-        )
-        per_avversario = _gruppi(
-            [v for v in voci if v.opponents], lambda v: v.opponent_ids
-        )
-        per_mese = _gruppi(voci[::-1], lambda v: v.ended_at.strftime("%b %Y"))
-        striscia, tipo = _striscia_attuale(voci)
-
-        return {
-            "total_matches": conti.total_matches,
-            "won_matches": conti.won_matches,
-            "lost_matches": conti.lost_matches,
-            "tied_matches": conti.tied_matches,
-            "win_percentage": conti.win_percentage,
-            "total_racks_won": conti.total_racks_won,
-            "rack_win_percentage": (
-                conti.total_racks_won / giocati * 100 if giocati else 0
-            ),
-            "by_discipline": _dalla_piu_giocata(
-                {"discipline": disciplina, **_riga(gruppo)}
-                for disciplina, gruppo in per_disciplina.items()
-            ),
-            "head_to_head": _dalla_piu_giocata(
-                {"opponent_username": gruppo[0].opponents[0], **_riga(gruppo)}
-                for gruppo in per_avversario.values()
-            ),
-            "recent_matches": ultime,
-            "recent_wins": ultime.count("won"),
-            "recent_losses": ultime.count("lost"),
-            "recent_ties": ultime.count("tie"),
-            "current_streak": striscia,
-            "current_streak_type": tipo,
-            "monthly_activity": [
-                {"month_name": mese, **_riga(gruppo)}
-                for mese, gruppo in per_mese.items()
-            ],
-        }
 
     @staticmethod
     def get_admin_overview() -> Dict[str, Any]:
@@ -245,7 +140,6 @@ class IndividualMatchStatisticsService:
         proposals = ProposalService.get_user_proposals(user_id)
         all_matches = IndividualMatchStatisticsService.get_user_matches(user_id)
         availability = IndividualMatchStatisticsService.get_user_availability(user_id)
-        stats = IndividualMatchStatisticsService.get_user_statistics(user_id)
 
         open_matches = [
             m
@@ -313,7 +207,7 @@ class IndividualMatchStatisticsService:
             "scored_matches": scored_matches,
             "recent_matches": recent_matches,
             "availability": availability,
-            "statistics": stats,
+            "esiti": esiti_delle_sfide_di(user_id),
         }
 
     @staticmethod

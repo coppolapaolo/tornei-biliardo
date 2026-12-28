@@ -1,0 +1,142 @@
+{# templates/player/statistiche/partite.html — 7c. `pagina` è una
+   `PaginaPartite` (models/statistiche/pagina.py). #}
+{% extends "player/statistiche/_guscio.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% macro saldo(esiti) -%}
+{{ esiti.vinte }}–{{ esiti.perse }}{% if esiti.pari %}–{{ esiti.pari }}{% endif %}
+{%- endmacro %}
+
+{% block sezione %}
+{% set p = pagina.partite %}
+{% if p.esiti.giocate %}
+<section class="c7-card c7-stat--7">
+  <div class="c7-stat__testa">
+    <div>
+      <h2>{{ _("Vinte, perse e pari") if p.esiti.pari else _("Vinte e perse") }}</h2>
+      <p class="c7-stat__nota">
+        {{- _("%(gare)s in gara, %(sfide)s nelle sfide",
+              gare=ngettext("%(num)s partita", "%(num)s partite", p.in_gara), sfide=p.sfide) -}}
+      </p>
+    </div>
+    <span class="c7-num-xl" data-esiti="{{ p.esiti.vinte }} {{ p.esiti.perse }} {{ p.esiti.pari }}">{{ saldo(p.esiti) }}</span>
+  </div>
+  {% if p.ultime %}
+  <div class="c7-stat__ultime">
+    {% for v in p.ultime %}
+    <span class="is-{{ v.outcome }}" title="{{ v.opponents|join(', ') }}">{{ v.my_score }}–{{ v.opponent_score }}</span>
+    {% endfor %}
+  </div>
+  <p class="c7-stat__nota">{{ _("Le ultime, la più recente a destra. Scure le vinte.") }}</p>
+  {% endif %}
+</section>
+
+<section class="c7-card c7-stat--5">
+  <h2>{{ _("All'ultimo triangolo") }}</h2>
+  <p class="c7-stat__nota">{{ _("Le partite finite con un triangolo di scarto") }}</p>
+  <div class="c7-stat__due">
+    <div><span class="c7-num-xl">{{ p.ultimo_triangolo.vinte }}</span><span class="c7-stat__nota">{{ _("vinte") }}</span></div>
+    <div><span class="c7-num-xl">{{ p.ultimo_triangolo.perse }}</span><span class="c7-stat__nota">{{ _("perse") }}</span></div>
+  </div>
+</section>
+
+<div class="c7-stat__colonna c7-stat--6">
+  <section class="c7-card" data-grafico>
+    <h2>{{ _("Contro chi vinci") }}</h2>
+    {% if p.per_forza %}
+    <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Ogni bilia è una partita. A destra gli avversari più forti di te.") }}</p>
+    {{ g.sciame(p.per_forza.sciame, _("Partite vinte e perse secondo la differenza di Elo"), _("vinte"), _("perse")) }}
+    <div class="c7-stat__tre">
+      {% for f in p.per_forza.fasce %}
+      <div>
+        <b>{{ f.nome }}</b>
+        <span class="c7-num-lg">{{ saldo(f.esiti) }}</span>
+        <span class="c7-stat__nota">
+          {%- if f.esiti.giocate < min_partite -%}
+          {{ _("ancora poche") }}
+          {%- else -%}
+          {{ _("%(quota)s%% dei triangoli, attesi %(attesi)s%%", quota=f.quota, attesi=f.quota_attesa) }}
+          {%- endif -%}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="c7-stat__nota">{{ _("Servono almeno %(n)s partite che muovono l'Elo per dire contro chi vinci.", n=min_partite) }}</p>
+    {% endif %}
+  </section>
+  <section class="c7-card">
+    <h2>{{ _("Per disciplina") }}</h2>
+    <p class="c7-stat__nota">{{ _("L'anello è la quota di partite vinte") }}</p>
+    <div class="c7-stat__bilie">
+      {% for d in p.discipline %}
+      {% set basta = d.esiti.giocate >= min_partite %}
+      <div>
+        {{ g.bilia(d.disciplina.bilia if d.disciplina else none, d.esiti.percentuale_vittorie|round|int if basta else none) }}
+        <b>{{ d.nome }}</b>
+        <span class="c7-num-lg">{% if basta %}{{ d.esiti.percentuale_vittorie|round|int }}%{% else %}{{ saldo(d.esiti) }}{% endif %}</span>
+        <span class="c7-stat__nota">{% if basta %}{{ _("%(vinte)s su %(giocate)s", vinte=d.esiti.vinte, giocate=d.esiti.giocate) }}{% else %}{{ _("ancora poche") }}{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% if pagina.tpa %}{{ avversari(p.avversari) }}{% endif %}
+</div>
+
+<div class="c7-stat__colonna c7-stat--6">
+  {# Senza TPA questa colonna sarebbe vuota: ci stanno gli avversari. #}
+  {% if pagina.tpa %}{{ tpa(pagina.tpa) }}{% else %}{{ avversari(p.avversari) }}{% endif %}
+</div>
+{% elif pagina.tpa %}
+<div class="c7-stat__colonna c7-stat--12">{{ tpa(pagina.tpa) }}</div>
+{% endif %}
+{% endblock %}
+
+{% macro tpa(t) %}
+<section class="c7-card" data-grafico>
+  <div class="c7-stat__testa">
+    <div>
+      <h2>{{ _("TPA") }}</h2>
+      <p class="c7-stat__nota" data-lettura aria-live="polite">{{ ngettext("%(num)s partita con il referto", "%(num)s partite con il referto", t.numeri.referti) }}</p>
+    </div>
+    <span class="c7-num-xl">{{ t.numeri.tpa|tpa_display }}</span>
+  </div>
+  {% if t.linea %}
+  {% call(valore) g.linea(t.linea, _("TPA partita per partita")) %}{{ valore|tpa_display }}{% endcall %}
+  {% endif %}
+  <div class="c7-stat__tre">
+    <div><span class="c7-num-lg">{{ t.numeri.best_tpa|tpa_display }}</span><span class="c7-stat__nota">{{ _("la migliore") }}</span></div>
+    <div><span class="c7-num-lg">{{ t.numeri.balls_potted }}</span><span class="c7-stat__nota">{{ _("bilie imbucate") }}</span></div>
+    <div><span class="c7-num-lg">{{ t.numeri.errors }}</span><span class="c7-stat__nota">{{ _("errori") }}</span></div>
+  </div>
+  {% for partita in t.ultimi %}
+  <a class="c7-stat__riga" href="{{ url_for('individual_match.tpa_referto', match_id=partita.match_id) }}">
+    <span class="c7-stat__chi"><b>{{ partita.opponent or _("avversario") }}</b><span class="c7-stat__nota">{{ partita.discipline|discipline_display }}{% if partita.date %} · {{ partita.date|date_local }}{% endif %}</span></span>
+    <span class="c7-stat__saldo">{{ partita.tpa|tpa_display }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% if t.errori %}
+<section class="c7-card">
+  <h2>{{ _("Dove perdi punti") }}</h2>
+  <p class="c7-stat__nota">{{ _("Più grande il petalo, più errori di quel tipo") }}</p>
+  {{ g.rosa(t.errori, _("Errori")) }}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro avversari(elenco) %}
+{% if elenco %}
+<section class="c7-card">
+  <h2>{{ _("Avversari") }}</h2>
+  <p class="c7-stat__nota">{{ _("La linea sale quando vinci e scende quando perdi") }}</p>
+  {% for a in elenco %}
+  <a class="c7-stat__riga" href="{{ url_for('player.history', opponent_id=a.id) }}">
+    <span class="c7-stat__chi"><b>{{ a.nome }}</b><span class="c7-stat__nota">{{ ngettext("%(num)s partita", "%(num)s partite", a.esiti.giocate) }}</span></span>
+    {{ g.filo(a.filo) }}
+    <span class="c7-stat__saldo">{{ saldo(a.esiti) }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}

@@ -740,11 +740,6 @@ class IndividualMatchService:
         """Get individual matches for a user."""
         return IndividualMatchStatisticsService.get_user_matches(user_id, status_filter)
 
-    @staticmethod
-    def get_user_statistics(user_id: int) -> Dict[str, Any]:
-        """Get individual match statistics for a user."""
-        return IndividualMatchStatisticsService.get_user_statistics(user_id)
-
     # ========== Availability Methods ==========
     #
     # Availability (location string + venue FK) and player discovery are owned

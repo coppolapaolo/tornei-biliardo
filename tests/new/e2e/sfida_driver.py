@@ -24,6 +24,7 @@ funzionato.
 
 from __future__ import annotations
 
+import re
 import uuid
 from dataclasses import dataclass
 from datetime import timedelta
@@ -516,21 +517,19 @@ class SfidaDriver:
         return Giocatore(id=user.id, username=user.username, ruolo=user.role)
 
     def pagina_statistiche(self) -> str:
-        risposta = self.client.get("/match/statistics")
+        risposta = self.client.get("/player/statistiche?sezione=partite")
         assert risposta.status_code == 200, risposta.status_code
         return risposta.get_data(as_text=True)
 
-    def statistiche(self) -> dict[str, Any]:
-        """Gli stessi numeri della pagina, in forma leggibile da un test.
-
-        Stessa route e stessa funzione: `user_statistics` risponde in JSON a
-        chi lo chiede. Non è una scorciatoia sul servizio.
-        """
-        risposta = self.client.get(
-            "/match/statistics", headers={"Content-Type": "application/json"}
+    def esiti(self) -> tuple[int, int, int]:
+        """Vinte, perse e pari, come li mostra la pagina delle statistiche."""
+        trovati = re.search(
+            r'data-esiti="(\d+) (\d+) (\d+)"', self.pagina_statistiche()
         )
-        assert risposta.status_code == 200, risposta.status_code
-        return risposta.get_json()["statistics"]
+        if trovati is None:
+            return 0, 0, 0
+        vinte, perse, pari = (int(numero) for numero in trovati.groups())
+        return vinte, perse, pari
 
     def chiudi_unilateralmente(self, match_id: int, vincitore: Giocatore) -> Any:
         """La chiusura d'ufficio (route storica `/complete`)."""
