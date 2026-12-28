@@ -33,6 +33,8 @@ from flask_babel import gettext as _
 from ..base import utc_now
 from .catalog_view import CatalogFilter, ExerciseCard, build_catalog
 from .difficulty import expected_for, measure_many
+from .models import Challenge
+from .vocabulary import CategoryAxis
 
 #: Quanti consigli si danno. Tre è il massimo che si legge senza scegliere di
 #: nuovo: oltre, «per oggi» torna a essere un catalogo.
@@ -53,6 +55,11 @@ PORTATA_MAX = 80
 #: serve.
 SAPUTO = 90
 SAPUTO_PROVE = 3
+
+#: Finito un esercizio, quanto deve essere andato bene o male per cambiare
+#: gradino: sopra si propone il livello dopo, sotto quello prima.
+SI_SALE = 70
+SI_SCENDE = 40
 
 
 @dataclass(frozen=True)
@@ -138,8 +145,6 @@ def _nome_voce(asse: str, valore: str) -> str:
 
 
 def _sull_asse(cards, asse: str, valore: str) -> List[ExerciseCard]:
-    from .vocabulary import CategoryAxis
-
     campo = "abilita" if asse == CategoryAxis.ABILITA.value else "gesti"
     return [
         c
@@ -232,7 +237,78 @@ def _alla_tua_portata(cards, user_id) -> Optional[Advice]:
 # ────────────────────────────────────────────────────────────────────────
 # Comporre
 # ────────────────────────────────────────────────────────────────────────
-def build_advice(user_id: int, limit: int = QUANTI) -> List[Advice]:
+def prossimo_esercizio(
+    challenge: Challenge, user_id: int, *, quota: Optional[int]
+) -> Optional[Advice]:
+    """Che cosa fare dopo questo esercizio, andato a ``quota`` per cento.
+
+    La stessa abilità un gradino sopra se è andata bene, uno sotto se è andata
+    male. Nel mezzo, senza un livello dichiarato o senza un esercizio adatto,
+    vale il primo consiglio di «Per oggi»; se tace anche quello, un altro
+    esercizio della stessa abilità.
+    """
+    cards = [
+        c
+        for c in _proponibili(build_catalog(user_id, CatalogFilter()).cards)
+        if c.challenge.id != challenge.id
+    ]
+    gradino = _gradino_accanto(challenge, cards, quota)
+    if gradino is not None:
+        return gradino
+    altri = build_advice(user_id, limit=1, escluso=challenge.id)
+    return altri[0] if altri else _stessa_abilita(challenge, cards)
+
+
+def _stessa_abilita(
+    challenge: Challenge, cards: Sequence[ExerciseCard]
+) -> Optional[Advice]:
+    for abilita in challenge.abilita:
+        scelta = _meno_allenato(cards, CategoryAxis.ABILITA.value, abilita.value)
+        if scelta is not None:
+            return Advice(
+                card=scelta,
+                kicker=_("Adesso"),
+                reason=_("Allena la stessa abilità."),
+            )
+    return None
+
+
+def _gradino_accanto(
+    challenge: Challenge, cards: Sequence[ExerciseCard], quota: Optional[int]
+) -> Optional[Advice]:
+    livello = challenge.declared_level
+    if livello is None or quota is None or SI_SCENDE <= quota < SI_SALE:
+        return None
+    si_sale = quota >= SI_SALE
+    cercato = livello + 1 if si_sale else livello - 1
+    abilita = set(challenge.abilita)
+    candidati = [
+        c
+        for c in cards
+        if c.challenge.declared_level == cercato
+        and abilita.intersection(c.challenge.abilita)
+        and _giorni_fa(c) != 0
+    ]
+    if not candidati:
+        return None
+    # Come per una categoria: quello toccato meno di recente.
+    scelta = max(
+        candidati, key=lambda c: (_giorni_fa(c) or 10**6, c.popularity.players)
+    )
+    return Advice(
+        card=scelta,
+        kicker=_("Adesso"),
+        reason=(
+            _("Stessa abilità, un gradino sopra.")
+            if si_sale
+            else _("Stessa abilità, un gradino sotto.")
+        ),
+    )
+
+
+def build_advice(
+    user_id: int, limit: int = QUANTI, *, escluso: Optional[int] = None
+) -> List[Advice]:
     """I consigli per oggi, al più ``limit``, senza ripetere un esercizio.
 
     Lista vuota quando non c'è niente da dire — un catalogo vuoto, o un
@@ -243,7 +319,11 @@ def build_advice(user_id: int, limit: int = QUANTI) -> List[Advice]:
     from ..challenge.vocabulary import CategoryAxis
     from ..obiettivo.service import TrainingGoalService
 
-    cards = _proponibili(build_catalog(user_id, CatalogFilter()).cards)
+    cards = [
+        c
+        for c in _proponibili(build_catalog(user_id, CatalogFilter()).cards)
+        if c.challenge.id != escluso
+    ]
     if not cards:
         return []
 
@@ -273,6 +353,7 @@ def build_advice(user_id: int, limit: int = QUANTI) -> List[Advice]:
 __all__ = [
     "Advice",
     "build_advice",
+    "prossimo_esercizio",
     "DI_RECENTE",
     "FERMO_DA",
     "PORTATA_MAX",

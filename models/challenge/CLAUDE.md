@@ -283,6 +283,13 @@ varianti (`variants_fan` in `catalog_view.py`, disegno in
 `models/grafici/ventaglio.py`), quando sono due, provate entrambe e con un
 massimo. Negli altri casi le varianti restano righe.
 
+**La fine di un esercizio** (`fine_esercizio.py`, `challenge.training_finished`)
+vale per chi registra un totale o riuscito e no, ed è delle **prove di oggi**;
+colpo per colpo la fine è di una prova e resta `summary_view.py`. L'esercizio
+dopo lo sceglie `consigli.prossimo_esercizio`: stessa abilità, un livello sopra
+da `SI_SALE` in su e uno sotto da `SI_SCENDE` in giù, altrimenti
+«Per oggi», e se tace un altro della stessa abilità.
+
 ### Il voto (fase 4d, D6)
 
 `ChallengeRatingService` (`rating_service.py`): `rate`, `clear`, `get`,

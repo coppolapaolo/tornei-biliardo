@@ -191,7 +191,7 @@
               {% if not attempts %}disabled{% endif %}>
         <i class="fas fa-rotate-left" aria-hidden="true"></i>{{ _("Annulla l'ultima") }}
       </button>
-      <a href="{{ url_for('challenge.today') }}" class="btn btn-success">{{ _("Ho finito") }}</a>
+      <a href="{{ url_for('challenge.training_finished', challenge_id=challenge.id) }}" class="btn btn-success">{{ _("Ho finito") }}</a>
     </div>
     {% endif %}
   </aside>

@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "Prove di abilità da eseguire da soli: servono ad allenarsi e — dentro una gara — a decidere gli spareggi."
 screens: [challenge.today, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
-  challenge.training_summary,
+  challenge.training_summary, challenge.training_finished,
   challenge.start_attempt, challenge.attempt_detail, challenge.create_challenge,
   challenge.edit_challenge, challenge.duplicate_challenge, challenge.challenge_statistics, player.challenge_detail]
 related: [disegnare_un_drill, numero_dispari, esami]
@@ -160,7 +160,8 @@ blocks:
       - title: "Riprova quante volte vuoi"
         text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni. Se manca la rete la prova resta sul telefono e parte da sola quando torna: tieni aperta la pagina, o riapri il sito più tardi."
       - title: "Quando basta, tocca «Ho finito»"
-        text: "Torni a «Oggi», dove l'esercizio appena fatto ti aspetta in cima per la prossima volta. Le prove restano nel tuo storico."
+        text: "Vedi com'è andata: la media di oggi contro quella di prima, il record se l'hai battuto, a che punto è il tuo obiettivo. Sotto c'è l'esercizio da fare adesso, e puoi lasciare una nota. «Chiudi» torna a «Oggi»."
+        shot: fine-esercizio
 
   - type: note
     tone: info

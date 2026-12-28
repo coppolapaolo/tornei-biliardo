@@ -794,6 +794,22 @@ hints:
   - challenge.challenge_detail
   page: challenge
   section: scheda
+- id: fine_esercizio.oggi
+  label: How today went
+  short: One ball for each attempt today. The dashed line is your average so far, your new best is in gold.
+  anchor: fine-esercizio-oggi
+  screens:
+  - challenge.training_finished
+  page: challenge
+  section: allenarsi
+- id: fine_esercizio.dopo
+  label: What to do now
+  short: A drill for the same skill, harder if today went well, easier if it did not. Otherwise the first suggestion on «Today».
+  anchor: fine-esercizio-dopo
+  screens:
+  - challenge.training_finished
+  page: challenge
+  section: allenarsi
 - id: esercizio.colpi
   label: Where the cue ball stops
   short: One dot for each pocketed shot in your last five attempts. The sentence below says which side you stop on most often.

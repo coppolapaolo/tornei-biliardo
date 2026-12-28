@@ -704,6 +704,22 @@ hints:
     page: challenge
     section: scheda
 
+  - id: fine_esercizio.oggi
+    label: "Com'è andata oggi"
+    short: "Una bilia per ogni prova di oggi. La linea tratteggiata è la tua media di prima, in oro il nuovo record."
+    anchor: fine-esercizio-oggi
+    screens: [challenge.training_finished]
+    page: challenge
+    section: allenarsi
+
+  - id: fine_esercizio.dopo
+    label: "Che cosa fare adesso"
+    short: "Un esercizio della stessa abilità, più difficile se oggi è andata bene, più facile se è andata male. Altrimenti il primo consiglio di «Oggi»."
+    anchor: fine-esercizio-dopo
+    screens: [challenge.training_finished]
+    page: challenge
+    section: allenarsi
+
   - id: esercizio.colpi
     label: "Dove si ferma la battente"
     short: "Un punto per ogni colpo imbucato nelle ultime cinque prove. La frase sotto dice da che parte ti fermi più spesso."
