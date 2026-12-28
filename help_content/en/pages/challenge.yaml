@@ -4,7 +4,7 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 4
 summary: "Skill drills you do on your own: for practice and — inside a competition — for settling tie-breaks."
-screens: [challenge.today, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
+screens: [challenge.today, sheet.prepared, challenge.challenge_catalog, challenge.challenge_detail, challenge.training_session,
   challenge.training_summary, challenge.training_finished,
   challenge.start_attempt, challenge.attempt_detail, challenge.create_challenge,
   challenge.edit_challenge, challenge.duplicate_challenge, challenge.challenge_statistics, player.challenge_detail]
@@ -35,6 +35,18 @@ blocks:
   - type: shot
     shot: esercizi-oggi
     caption: "«Today»: the session left half done, «For you» with the reasons, the last seven days and your goals."
+
+  - type: text
+    text: >-
+      **«How much time do you have?»** prepares the session for you. Tap the
+      minutes: you find the suggested drills, how much to do and why. Untick
+      those you do not want and press **«Start»**. The sheet is for that time
+      only: at the end, **«Keep the sheet»** puts it among yours. If you want to
+      change it first, press **«Change it and keep it among the sheets»**.
+
+  - type: shot
+    shot: seduta-pronta
+    caption: "Thirty minutes: the suggested drills, how much to do and the reason."
 
   - type: text
     text: >-

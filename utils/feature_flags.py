@@ -606,6 +606,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "sheet.detail": {"player", "director"},
     "sheet.create_sheet": {"player", "director"},
     "sheet.archive": {"player", "director"},
+    "sheet.prepared": {"player", "director"},
+    "sheet.create_prepared": {"player", "director"},
+    "sheet.keep": {"player", "director"},
     "sheet.compose": {"player", "director"},
     "sheet.save_composition": {"player", "director"},
     # La seduta: aprirla, segnare, chiuderla, e la fine seduta che si riapre.

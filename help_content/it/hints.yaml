@@ -680,6 +680,38 @@ hints:
     page: schede_di_allenamento
     section: seduta
 
+  - id: oggi.quanto_tempo
+    label: "Quanto tempo hai?"
+    short: "Tocca i minuti: trovi una seduta pronta, scelta sui tuoi numeri. Non si salva niente finché non cominci."
+    anchor: oggi-quanto-tempo
+    screens: [challenge.today]
+    page: challenge
+    section: catalogo
+
+  - id: pronta.tempo
+    label: "I minuti"
+    short: "Quattro durate. È una stima: circa dieci minuti per esercizio."
+    anchor: pronta-tempo
+    screens: [sheet.prepared]
+    page: challenge
+    section: catalogo
+
+  - id: pronta.voci
+    label: "Gli esercizi proposti"
+    short: "Si comincia da uno che ti riesce, poi quelli che ti servono. Togli la spunta a quelli che non vuoi."
+    anchor: pronta-voci
+    screens: [sheet.prepared]
+    page: challenge
+    section: catalogo
+
+  - id: pronta.cambia
+    label: "Cambiala e tienila"
+    short: "Apre la scheda per cambiarla. Resta fra le tue schede."
+    anchor: pronta-cambia
+    screens: [sheet.prepared]
+    page: challenge
+    section: catalogo
+
   - id: oggi.sette_giorni
     label: "Ultimi sette giorni"
     short: "Una bilia colorata per ogni giorno in cui ti sei allenato. Quella cerchiata è oggi."

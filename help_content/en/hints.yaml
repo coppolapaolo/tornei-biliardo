@@ -769,6 +769,38 @@ hints:
   - challenge.today
   page: schede_di_allenamento
   section: seduta
+- id: oggi.quanto_tempo
+  label: How much time do you have?
+  short: "Tap the minutes: you find a session ready, chosen from your numbers. Nothing is saved until you start."
+  anchor: oggi-quanto-tempo
+  screens:
+  - challenge.today
+  page: challenge
+  section: catalogo
+- id: pronta.tempo
+  label: The minutes
+  short: "Four lengths. It is an estimate: about ten minutes per drill."
+  anchor: pronta-tempo
+  screens:
+  - sheet.prepared
+  page: challenge
+  section: catalogo
+- id: pronta.voci
+  label: The suggested drills
+  short: "You start with one you make, then those you need. Untick those you do not want."
+  anchor: pronta-voci
+  screens:
+  - sheet.prepared
+  page: challenge
+  section: catalogo
+- id: pronta.cambia
+  label: Change it and keep it
+  short: "Opens the sheet so you can change it. It stays among your sheets."
+  anchor: pronta-cambia
+  screens:
+  - sheet.prepared
+  page: challenge
+  section: catalogo
 - id: oggi.sette_giorni
   label: Last seven days
   short: One coloured ball for each day you practised. The circled one is today.

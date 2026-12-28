@@ -110,6 +110,12 @@ class TrainingSheet(BaseModel):
 
     version = db.Column(db.Integer, nullable=False, default=1, server_default="1")
     is_active = db.Column(db.Boolean, nullable=False, default=True, server_default="1")
+    #: Preparata da «Quanto tempo hai?» per una seduta sola (ADR-113): sta
+    #: nell'elenco finché la seduta è aperta. Tenerla, o comporla, la rende una
+    #: scheda come le altre.
+    is_one_off = db.Column(
+        db.Boolean, nullable=False, default=False, server_default="0"
+    )
 
     owner = db.relationship("User", foreign_keys=[owner_id])
     passed_by = db.relationship("User", foreign_keys=[passed_by_id])

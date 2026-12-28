@@ -278,6 +278,12 @@ shots:
     caption: "Gli esercizi filtrati per l'abilità «Posizione»: ogni riquadro mostra il disegno, il livello, l'abilità e come sta andando chi guarda."
     full_page: true
 
+  - id: seduta-pronta
+    route: /schede/pronta?minuti=30
+    as: Marco Rossi
+    caption: "La seduta da trenta minuti: gli esercizi proposti con la spunta, quanto farne, il motivo, «Comincia»."
+    full_page: true
+
   - id: esercizio-scheda
     route: /challenges/1
     as: Marco Rossi

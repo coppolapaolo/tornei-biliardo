@@ -32,6 +32,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   gli obiettivi su un'abilità. Il radar ha due contorni, adesso e prima, e un
   numero accanto a ogni voce. Sotto ci sono i record e gli esercizi che salgono
   (ADR-112).
+- **«Quanto tempo hai?».** Si sceglie fra 15, 30, 45 e 60 minuti e il sito
+  prepara la seduta: un esercizio che riesce per scaldarsi, poi quelli che
+  servono, ognuno col suo motivo. Si toglie quello che non va e si comincia. La
+  scheda vale per quel giorno e non riempie l'elenco: chi la vuole la tiene.
 - **Allenamento è una voce sola, e «Oggi» dice da dove cominciare.** Nel menu
   si tocca «Allenamento» e si trovano Oggi, Esercizi, Schede ed Esami. Oggi
   mette in cima una cosa sola: la seduta lasciata a metà, o l'ultimo esercizio.

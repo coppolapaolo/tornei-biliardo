@@ -33,7 +33,12 @@ from .measure import (
     ScoreAggregation,
     SheetMeasure,
 )
-from .models import TrainingSheet, TrainingSheetItem, TrainingSheetReader
+from .models import (
+    TrainingSession,
+    TrainingSheet,
+    TrainingSheetItem,
+    TrainingSheetReader,
+)
 
 #: Quanti livelli può avere una scala di schede. Nessuno ne usa cento, e un
 #: numero incollato per sbaglio finirebbe stampato accanto al nome.
@@ -120,9 +125,18 @@ class TrainingSheetService:
 
     @staticmethod
     def sheets_of(user_id: int) -> List[TrainingSheet]:
-        """Le schede del giocatore, la più usata di recente per prima."""
+        """Le schede del giocatore, la più usata di recente per prima.
+
+        Quella preparata per una seduta sola c'è finché la seduta è aperta.
+        """
         return (
             TrainingSheet.query.filter_by(owner_id=user_id, is_active=True)
+            .filter(
+                db.or_(
+                    TrainingSheet.is_one_off.is_(False),
+                    TrainingSheet.sessions.any(TrainingSession.ended_at.is_(None)),
+                )
+            )
             .order_by(TrainingSheet.updated_at.desc())
             .all()
         )
@@ -152,6 +166,15 @@ class TrainingSheetService:
         sheet = TrainingSheetService.get_sheet(sheet_id)
         TrainingSheetService._require_edit(sheet, actor)
         sheet.is_active = False
+        return sheet
+
+    @staticmethod
+    @transactional(domain="training_sheet")
+    def keep_sheet(sheet_id: int, actor: User) -> TrainingSheet:
+        """Tiene fra le proprie una scheda nata per una seduta sola."""
+        sheet = TrainingSheetService.get_sheet(sheet_id)
+        TrainingSheetService._require_edit(sheet, actor)
+        sheet.is_one_off = False
         return sheet
 
     # ────────────────────────────────────────────────────────────────────
@@ -190,6 +213,7 @@ class TrainingSheetService:
         prima = TrainingSheetService._fingerprint(sheet)
 
         sheet.name = TrainingSheetService._clean_name(name)
+        sheet.is_one_off = False
         sheet.level = TrainingSheetService._check_range(
             level, 1, MAX_LEVEL, _("Il livello va da 1 a %(n)s.", n=MAX_LEVEL)
         )

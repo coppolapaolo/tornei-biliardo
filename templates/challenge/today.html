@@ -62,6 +62,17 @@
       </section>
       {% endif %}
 
+      {% if not oggi.seduta and not oggi.catalogo_vuoto and feature_visible('sheet.prepared') %}
+      <section class="c7-card" data-help="oggi-quanto-tempo">
+        <div class="c7-sechead" style="margin:0"><h2>{{ _("Quanto tempo hai?") }}</h2></div>
+        <div class="c7-tempi" style="margin-top:12px">
+          {% for tempo in tempi %}
+          <a class="c7-chip" href="{{ url_for('sheet.prepared', minuti=tempo) }}">{{ _("%(n)s min", n=tempo) }}</a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
       {# Ogni riga dice perché è lì: un consiglio senza motivo non si segue. #}
       {% if oggi.per_te %}
       <section data-help="esercizi-per-oggi">

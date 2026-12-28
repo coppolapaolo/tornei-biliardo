@@ -131,6 +131,18 @@
   </section>
   {% endif %}
 
+  {# Preparata per oggi soltanto (ADR-113): se è piaciuta, resta. #}
+  {% if mia and not session.is_open and summary.sheet.is_one_off %}
+  <form method="POST" action="{{ url_for('sheet.keep', sheet_id=summary.sheet.id) }}" class="c7-card c7-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+      <div class="c7-rows__title">{{ _("Ti è piaciuta?") }}</div>
+      <div class="c7-rows__sub">{{ _("Questa scheda era solo per oggi. Tienila, e la ritrovi fra le tue.") }}</div>
+    </div>
+    <button type="submit" class="btn btn-secondary w-100">{{ _("Tieni la scheda") }}</button>
+  </form>
+  {% endif %}
+
   <div class="c7-duo">
     {% if not mia %}
     <a class="btn btn-secondary" href="{{ url_for('sheet.detail', sheet_id=summary.sheet.id) }}">

@@ -36,6 +36,7 @@ SUCCESSIVE = (
     "migrations.20260920_note_condivise",
     "migrations.20260920_superato_il_livello",
     "migrations.20260922_prove_in_scheda",
+    "migrations.20270102_scheda_preparata",
 )
 
 
