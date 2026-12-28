@@ -2,7 +2,7 @@
    Le challenge nel profilo del giocatore.
 
    `challenge_history` è una lista di **dizionari** costruita dalla route
-   (`challenge_name`, `gara_name`, `score`, `passed`, `attempted_at`,
+   (`challenge_name`, `gara_name`, `sheet_name`, `score`, `passed`, `attempted_at`,
    `is_pass_fail`, `challenge`): il markup di prima li leggeva come oggetti
    (`attempt.gara_challenge`, `attempt.created_at`), cioè risolveva tutto a
    Undefined. #}
@@ -45,7 +45,7 @@
       <div class="c7-rows__main">
         <div class="c7-rows__title">{{ entry.challenge_name }}</div>
         <div class="c7-rows__sub">
-          {{ entry.gara_name }}
+          {{ ch.provenienza(entry) }}
           <span class="c7-sep">·</span>
           <span class="c7-num">{{ entry.attempted_at|date_local }}</span>
         </div>
