@@ -26,7 +26,7 @@ blocks:
 
   - type: text
     text: >-
-      **Schede** è accanto a **Esercizi**. Dai un nome alla scheda e premi
+      **Schede** è una linguetta di **Allenamento**. Dai un nome alla scheda e premi
       **«Crea e componi»**: si apre il modulo, e da lì aggiungi gli esercizi con
       **«Aggiungi un esercizio»**. L'ordine conta — il riscaldamento sta
       all'inizio — e si cambia trascinando una voce dalla presa a sinistra.
@@ -148,7 +148,7 @@ blocks:
     text: >-
       Puoi chiudere l'app e tornare il giorno dopo: la seduta resta aperta e
       riprende dalla prima casella vuota. La ritrovi anche in cima a
-      **Esercizi**, con **«Riprendi la seduta»**.
+      **Oggi**, con **«Riprendi la seduta»**.
 
   - type: heading
     id: registro

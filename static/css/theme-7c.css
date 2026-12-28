@@ -3398,6 +3398,19 @@ a.c7-vt__ovr:hover { color: var(--c7-on-ink); }
 }
 .c7-seg__item:hover { color: var(--c7-ink); }
 .c7-seg__item.is-on, .c7-seg__item.is-on:hover { background: var(--c7-ink); color: var(--c7-on-ink); }
+/* Cerca e filtri sulla stessa riga; aperti, i filtri vanno sotto a tutta
+   larghezza. */
+.c7-cerca { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.c7-cerca > .c7-search { flex: 1 1 0; min-width: 0; }
+.c7-filtri { display: contents; }
+.c7-filtri > summary { display: flex; align-items: center; gap: 8px; min-height: var(--c7-touch); padding: 0 18px; border-radius: var(--c7-r-field); background: var(--c7-card); font-size: calc(14 * var(--c7-tpx)); font-weight: 800; cursor: pointer; list-style: none; }
+.c7-filtri > summary::-webkit-details-marker { display: none; }
+.c7-filtri[open] > summary { background: var(--c7-accent); color: var(--c7-accent-ink); }
+/* Chiusi, il contenuto resterebbe un elemento della riga largo zero. */
+.c7-filtri:not([open])::details-content { display: none; }
+.c7-filtri[open]::details-content { flex: 1 0 100%; min-width: 0; }
+.c7-filtri__assi { flex: 1 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.c7-filtri__assi .c7-chip:not(.is-on) { background: var(--c7-sunken); }
 .c7-search {
   height: 48px; border-radius: var(--c7-r-field); background: var(--c7-card);
   padding: 0 16px; display: flex; align-items: center; gap: 10px; color: var(--c7-ink-faint);
@@ -4872,18 +4885,20 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
    - `.c7-hscroll`: una striscia che scorre di lato senza far sbordare la
      pagina (i filtri a pillole su telefono).
    --------------------------------------------------------------------------- */
-.c7-ex { position: relative; padding: 0; }
-.c7-ex__link {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: var(--c7-pad-card); padding-right: 56px;
-  color: inherit; text-decoration: none;
-}
+.c7-exgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--c7-gap); }
+@media (min-width: 992px) { .c7-exgrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--c7-gap-lg); } }
+.c7-ex { position: relative; background: var(--c7-card); border-radius: var(--c7-r-card); }
+.c7-ex__link { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 8px 8px 14px; color: inherit; text-decoration: none; transition: transform var(--c7-dur-quick) var(--c7-ease); }
 .c7-ex__link:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
-.c7-ex__link { transition: transform var(--c7-dur-quick) var(--c7-ease); }
-.c7-ex__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.c7-ex__title { font-size: calc(15 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-.c7-ex__line { font-size: calc(12 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
-.c7-exfav { position: absolute; top: 10px; right: 10px; background: transparent; }
+.c7-ex__link > :not(.c7-ex__img) { padding: 0 6px; }
+/* `contain`: un disegno ritagliato perde i bordi del tavolo (ADR-087). */
+.c7-ex__img, .c7-perte__img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--c7-r-chip); display: grid; place-items: center; background: var(--c7-sunken); }
+.c7-ex__img { margin-bottom: 7px; }
+.c7-ex__title { font-size: calc(14 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; overflow-wrap: anywhere; }
+.c7-ex__line { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-ex__mio { margin-top: auto; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; }
+.c7-ex--nuovo { border: 2px dashed var(--c7-line); background: none; min-height: 150px; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--c7-ink-soft); font-size: calc(13 * var(--c7-tpx)); font-weight: 800; text-align: center; text-decoration: none; }
+.c7-exfav { position: absolute; top: 2px; right: 2px; background: transparent; color: #fbfaf6; }
 .c7-exfav.is-on { color: var(--c7-err); }
 .c7-extags { display: flex; flex-wrap: wrap; gap: 6px; }
 .c7-extag {
@@ -5109,13 +5124,13 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 /* ==========================================================================
    L'ANDAMENTO DELL'ALLENAMENTO (fase 7a, #181, ADR-068)
    ==========================================================================
-   - `.c7-rooms`: le quattro stanze — Esercizi, Schede, Esami, Andamento.
+   - `.c7-rooms`: le quattro stanze — Oggi, Esercizi, Schede, Esami.
      Somiglia a `.c7-vtabs` (e viene dallo stesso `vtab` del canvas) ma non e'
      la stessa cosa: quelle commutano sezioni dentro una pagina e spariscono da
      lg, queste sono quattro pagine e restano a ogni larghezza.
    -------------------------------------------------------------------------- */
 
-.c7-rooms { display: flex; gap: 6px; }
+.c7-rooms { display: flex; gap: 6px; max-width: 720px; }
 .c7-rooms__tab {
   position: relative; flex: 1; min-width: 0; height: 42px;
   border-radius: var(--c7-r-pill); background: var(--c7-card); color: var(--c7-ink-muted);
@@ -5159,6 +5174,28 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 /* L'esercizio proposto alla fine di un altro: tutta la card è il comando. */
 .c7-dopo { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
 .c7-dopo__img { width: 96px; border-radius: var(--c7-r-chip); flex-shrink: 0; }
+
+/* --- «Oggi» --------------------------------------------------------------- */
+.c7-oggi__title { margin: 6px 0 8px; font-size: calc(22 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.03em; }
+.c7-oggi__sub { margin: 0 0 14px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; opacity: .85; }
+/* Un giorno, una bilia: piena se ci si è allenati, cerchiata se è oggi. */
+.c7-giorni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.c7-giorni__uno { display: grid; justify-items: center; gap: 6px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); text-transform: uppercase; }
+.c7-giorni__bilia { width: 32px; height: 32px; border-radius: 50%; background: var(--c7-sunken); }
+.c7-giorni__uno.is-fatto .c7-giorni__bilia { background: var(--c7-ball-1); }
+.c7-giorni__uno.is-oggi .c7-giorni__bilia { box-shadow: 0 0 0 2px var(--c7-card), 0 0 0 4px var(--c7-accent); }
+.c7-giorni__uno.is-oggi { color: var(--c7-ink); }
+
+/* «Per te»: righe sul telefono, tre card col disegno in grande da lg. */
+.c7-perte { display: grid; margin-top: 10px; background: var(--c7-card); border-radius: var(--c7-r-card); overflow: hidden; }
+.c7-perte__uno { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.c7-perte__uno + .c7-perte__uno { border-top: 1px solid var(--c7-line); }
+@media (min-width: 992px) {
+  .c7-perte { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--c7-gap-lg); background: none; border-radius: 0; }
+  .c7-perte__uno { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; background: var(--c7-card); border-radius: var(--c7-r-card); }
+  .c7-perte__uno + .c7-perte__uno { border-top: 0; }
+  .c7-perte__uno > .fa-play { display: none; }
+}
 
 /* --- Gli obiettivi di allenamento (fase 7b, #316) ------------------------ */
 /* Titolo a sinistra, «dove sei / dove vuoi arrivare» a destra, e sotto la

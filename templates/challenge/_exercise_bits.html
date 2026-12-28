@@ -11,7 +11,6 @@
      {% import "challenge/_exercise_bits.html" as ex with context %}
      {{ ex.card(card) }}
 #}
-{% import "components/_challenge_bits.html" as ch with context %}
 
 {# Livello, abilità, gesti: tre toni diversi perché sono tre cose diverse. #}
 {% macro tags(challenge) -%}
@@ -42,11 +41,11 @@
 
 {% macro my_line(card) -%}
 {%- set mine = card.mine -%}
+{%- set massimo = card.challenge.max_score -%}
 {%- if not mine.tried %}{{ _("Mai provato") }}
 {%- elif card.challenge.pass_fail_only %}{{ ngettext("Riuscito %(ok)s volta su %(num)s", "Riuscito %(ok)s volte su %(num)s", mine.attempts, ok=mine.passed_count) }}
-{%- elif mine.average_pct is not none and mine.recent_pct is not none %}{{ _("Media %(avg)s%% · ultime tre %(recent)s%%", avg=mine.average_pct, recent=mine.recent_pct) }}
-{%- elif mine.best is not none and card.challenge.max_score %}{{ ngettext("Il tuo record %(best)s su %(max)s · %(num)s prova", "Il tuo record %(best)s su %(max)s · %(num)s prove", mine.attempts, best=mine.best, max=card.challenge.max_score) }}
-{%- elif mine.best is not none %}{{ ngettext("Il tuo record %(best)s · %(num)s prova", "Il tuo record %(best)s · %(num)s prove", mine.attempts, best=mine.best) }}
+{%- elif mine.average is not none and massimo %}{{ _("Media %(n)s su %(max)s", n=("%.1f"|format(mine.average))|replace(".0", "")|replace(".", _(",")), max=massimo) }}
+{%- elif mine.best is not none %}{{ _("Record %(n)s", n=mine.best) }}
 {%- else %}{{ ngettext("%(num)s prova", "%(num)s prove", mine.attempts) }}{% endif -%}
 {%- endmacro %}
 
@@ -59,20 +58,21 @@
 </button>
 {%- endmacro %}
 
-{# La card: miniatura a sinistra, tutto il resto a destra. L'intera card porta
-   alla scheda; il cuore è l'unico comando dentro, e sta fuori dal link. #}
-{% macro card(card) -%}
+{# La card: il disegno in grande, perché è da quello che si riconosce un
+   esercizio. L'intera card porta alla scheda; il cuore è l'unico comando
+   dentro, e sta fuori dal link. #}
+{% macro card(card, con_voto=false) -%}
 {%- set c = card.challenge -%}
-<article class="c7-card c7-ex" data-exercise
+<article class="c7-ex" data-exercise
          data-search="{{ (c.get_display_name() ~ ' ' ~ c.description ~ ' ' ~ (c.family or ''))|lower }}">
   <a class="c7-ex__link" href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}">
-    {{ ch.thumb(c, 72) }}
-    <span class="c7-ex__body">
-      <span class="c7-ex__title">{{ c.get_display_name() }}</span>
-      {{ tags(c) }}
-      <span class="c7-ex__line">{{ social(card.popularity) }}</span>
-      <span class="c7-ex__line">{{ my_line(card) }}</span>
-    </span>
+    {% if c.image_filename %}
+    <img class="c7-ex__img" src="{{ challenge_image_url(c) }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+    {% else %}<span class="c7-ex__img"><i class="fas fa-bullseye"></i></span>{% endif %}
+    <span class="c7-ex__title">{{ c.get_display_name() }}</span>
+    {% if c.declared_level or c.abilita %}<span class="c7-ex__line">{{ profile_line(c) }}</span>{% endif %}
+    {% if con_voto %}<span class="c7-ex__line">{{ social(card.popularity) }}</span>{% endif %}
+    <span class="c7-ex__mio">{{ my_line(card) }}</span>
   </a>
   {{ favorite_button(card) }}
 </article>

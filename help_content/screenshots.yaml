@@ -266,7 +266,7 @@ shots:
   - id: esercizi-oggi
     route: /challenges/
     as: Marco Rossi
-    caption: "«Oggi», la porta d'ingresso degli esercizi: la seduta da riprendere, gli obiettivi aperti, l'ultimo esercizio, «Per oggi» e i più provati."
+    caption: "«Oggi», la prima linguetta di Allenamento: la seduta da riprendere, «Per te» con i motivi, le bilie degli ultimi sette giorni e gli obiettivi."
     full_page: true
 
   # Filtrato apposta: la figura sta accanto al testo che spiega i filtri, e un
@@ -275,7 +275,7 @@ shots:
   - id: challenge-catalogo
     route: /challenges/catalog?abilita=posizione
     as: Marco Rossi
-    caption: "Il catalogo degli esercizi filtrato per l'abilità «Posizione»: ogni card mostra livello, abilità, gesti, voto e quanti giocatori l'hanno provato."
+    caption: "Gli esercizi filtrati per l'abilità «Posizione»: ogni riquadro mostra il disegno, il livello, l'abilità e come sta andando chi guarda."
     full_page: true
 
   - id: esercizio-scheda

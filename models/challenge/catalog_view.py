@@ -1,4 +1,4 @@
-"""«Oggi» e il catalogo che si filtra: le due viste di sola lettura degli esercizi.
+"""Il catalogo che si filtra, in sola lettura. «Oggi» sta in `oggi.py`.
 
 Stessa forma di ``models/exam/overview.py``: la route chiede, qui si interroga e
 si compone, il template stampa. Niente query nel markup e niente conti nel
@@ -8,11 +8,6 @@ caricava **tutte** le prove di ogni esercizio per stampare due numeri.
 Quante query, qualunque sia la lunghezza del catalogo: gli esercizi (con
 categorie e varianti in ``selectin``), i preferiti, le prove di chi guarda (due,
 catalogo e gara, da ``TrainingHistoryService``), e le tre di ``popularity_for``.
-
-**«Oggi» è una porta, non una pagina di statistiche** (D3). Oggi propone ciò che
-c'è già — riprendere l'ultimo esercizio, i preferiti, i più provati — e ha
-dietro il catalogo. Si riempie da sola con le fasi dopo: la scheda da riprendere
-(fase 6), obiettivi e consigli (fase 7).
 """
 
 from __future__ import annotations
@@ -30,12 +25,15 @@ from .popularity import ChallengePopularity, popularity_for
 from .training_service import TrainingHistoryService
 from .vocabulary import MAX_LEVEL, MIN_LEVEL, Abilita, Gesto
 
-# Quanti esercizi mostra ciascuna striscia di «Oggi»: abbastanza da scegliere,
-# non tanti da diventare un secondo catalogo.
-TODAY_STRIP = 4
 # Sotto questa soglia «voto alto» non vuol dire niente.
 RATING_FLOORS = (4, 3)
 RECENT = 3
+
+#: Sopra questa quota, su abbastanza prove, un esercizio è saputo.
+SAPUTO = 90
+SAPUTO_PROVE = 3
+#: Da questa quota in su un livello è superato: si può provare quello dopo.
+SI_SALE = 70
 
 
 class CatalogSort(_StrEnum):
@@ -53,6 +51,8 @@ class CatalogSort(_StrEnum):
 
 class CatalogScope(_StrEnum):
     ALL = "tutti"
+    FOR_ME = "per-me"
+    UNTRIED = "mai-provati"
     MINE = "miei"
     FAVORITES = "preferiti"
 
@@ -125,6 +125,8 @@ class PlayerLine:
     attempts: int = 0
     best: Optional[int] = None
     passed_count: int = 0
+    #: La media dei punti, com'è scritta sulle card: «Media 5,9 su 10».
+    average: Optional[float] = None
     average_pct: Optional[int] = None
     recent_pct: Optional[int] = None
     last_attempted_at: Any = None
@@ -132,6 +134,15 @@ class PlayerLine:
     @property
     def tried(self) -> bool:
         return self.attempts > 0
+
+    @property
+    def quota(self) -> Optional[int]:
+        """Quanto ottiene di ciò che si può, anche su «riuscito o no»."""
+        if self.recent_pct is not None or self.average_pct is not None:
+            return self.recent_pct if self.recent_pct is not None else self.average_pct
+        if self.best is not None or not self.attempts:
+            return None
+        return round(self.passed_count / self.attempts * 100)
 
 
 @dataclass(frozen=True)
@@ -141,6 +152,18 @@ class ExerciseCard:
     mine: PlayerLine
     is_favorite: bool = False
 
+    @property
+    def saputo(self) -> bool:
+        """Se su questo esercizio non c'è più niente da prendere."""
+        if self.mine.attempts < SAPUTO_PROVE:
+            return False
+        if self.mine.quota is not None and self.mine.quota >= SAPUTO:
+            return True
+        massimo = self.challenge.max_score
+        return bool(
+            massimo and self.mine.best is not None and self.mine.best >= massimo
+        )
+
 
 @dataclass(frozen=True)
 class CatalogView:
@@ -148,19 +171,9 @@ class CatalogView:
     filter: CatalogFilter
     total: int
     abilita_in_use: int
+    #: Il livello di chi guarda, su cui si regge «Per me».
+    livello: int
     counts: Dict[str, int] = field(default_factory=dict)
-
-
-@dataclass(frozen=True)
-class TodayView:
-    resume: Optional[ExerciseCard]
-    favorites: Sequence[ExerciseCard]
-    most_tried: Sequence[ExerciseCard]
-    total: int
-
-    @property
-    def is_empty(self) -> bool:
-        return self.total == 0
 
 
 # ────────────────────────────────────────────────────────────────────────
@@ -195,6 +208,7 @@ def _player_lines(user_id: Optional[int]) -> Dict[int, PlayerLine]:
         righe[challenge_id] = PlayerLine(
             attempts=len(entries),
             best=max(punteggi) if punteggi else None,
+            average=sum(punteggi) / len(punteggi) if punteggi else None,
             average_pct=_pct(punteggi, prima["max_score"]),
             recent_pct=(
                 _pct(punteggi[:RECENT], prima["max_score"])
@@ -255,22 +269,41 @@ def _active(user_id: Optional[int]) -> List[Challenge]:
     return esercizi_in_elenco(user_id).all()
 
 
+def livello_di(cards: Iterable[ExerciseCard]) -> int:
+    """Il livello più alto in cui un esercizio riesce, o il primo."""
+    return max(
+        (
+            c.challenge.declared_level
+            for c in cards
+            if c.challenge.declared_level
+            and c.mine.quota is not None
+            and c.mine.quota >= SI_SALE
+        ),
+        default=MIN_LEVEL,
+    )
+
+
 def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
     """Il catalogo attivo, filtrato e ordinato."""
     tutte = _cards(_active(user_id), user_id)
-    counts = {
-        CatalogScope.ALL.value: len(tutte),
-        CatalogScope.MINE.value: sum(
-            1 for c in tutte if user_id and c.challenge.created_by_id == user_id
-        ),
-        CatalogScope.FAVORITES.value: sum(1 for c in tutte if c.is_favorite),
-    }
+    livello = livello_di(tutte)
+
+    def _nella_vista(card: ExerciseCard, scope: CatalogScope) -> bool:
+        if scope == CatalogScope.FOR_ME:
+            # Il proprio livello e quello dopo, tolto ciò che si sa già fare.
+            dichiarato = card.challenge.declared_level
+            return dichiarato in (livello, livello + 1) and not card.saputo
+        if scope == CatalogScope.UNTRIED:
+            return not card.mine.tried
+        if scope == CatalogScope.MINE:
+            return bool(user_id) and card.challenge.created_by_id == user_id
+        if scope == CatalogScope.FAVORITES:
+            return card.is_favorite
+        return True
 
     def _passa(card: ExerciseCard) -> bool:
         c = card.challenge
-        if filtro.scope == CatalogScope.MINE and c.created_by_id != user_id:
-            return False
-        if filtro.scope == CatalogScope.FAVORITES and not card.is_favorite:
+        if not _nella_vista(card, filtro.scope):
             return False
         if filtro.abilita and filtro.abilita not in c.abilita:
             return False
@@ -290,29 +323,11 @@ def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
         filter=filtro,
         total=len(tutte),
         abilita_in_use=len({a for c in tutte for a in c.challenge.abilita}),
-        counts=counts,
-    )
-
-
-def build_today(user_id: Optional[int]) -> TodayView:
-    """La porta d'ingresso: riprendi l'ultimo, i preferiti, i più provati."""
-    tutte = _cards(_active(user_id), user_id)
-
-    provate = [c for c in tutte if c.mine.tried and c.mine.last_attempted_at]
-    resume = max(provate, key=lambda c: c.mine.last_attempted_at, default=None)
-
-    preferiti = [c for c in tutte if c.is_favorite and c is not resume]
-    gia_mostrati = {id(resume), *(id(c) for c in preferiti[:TODAY_STRIP])}
-    piu_provati = [
-        c
-        for c in _sorted(tutte, CatalogSort.MOST_TRIED)
-        if id(c) not in gia_mostrati and c.popularity.players > 0
-    ]
-    return TodayView(
-        resume=resume,
-        favorites=preferiti[:TODAY_STRIP],
-        most_tried=piu_provati[:TODAY_STRIP],
-        total=len(tutte),
+        livello=livello,
+        counts={
+            scope.value: sum(1 for c in tutte if _nella_vista(c, scope))
+            for scope in CatalogScope
+        },
     )
 
 

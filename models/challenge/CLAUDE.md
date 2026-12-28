@@ -242,18 +242,21 @@ sta nel servizio, non nel JavaScript: una POST scritta a mano non la salta.
 
 ### «Oggi», il catalogo che si filtra, la scheda (fase 4c)
 
-`/challenges/` è **«Oggi»** (`challenge.today`), la porta d'ingresso: riprendi
-l'ultimo esercizio, i preferiti, i più provati. Il catalogo sta dietro, su
-`/challenges/catalog` (`challenge.challenge_catalog`). L'admin non si allena:
-«Oggi» lo manda al catalogo. «Oggi» crescerà da sola: scheda in corso (fase 6),
-obiettivi e consigli (fase 7) — niente segnaposto vuoti nel frattempo.
+Nel menu c'è una voce sola, **«Allenamento»**, con quattro linguette
+(`templates/components/_training_rooms.html`): Oggi, Esercizi, Schede, Esami.
+`/challenges/` è **«Oggi»** (`challenge.today`), composto da
+`models/challenge/oggi.py`: una cosa sola in evidenza — la seduta a metà,
+altrimenti l'ultimo esercizio — poi «Per te» (`consigli.py`, e i più provati
+quando le regole tacciono), gli ultimi sette giorni e gli obiettivi. L'admin
+non si allena: «Oggi» lo manda agli esercizi.
 
-Le due viste vengono da `models/challenge/catalog_view.py` (`build_today`,
-`build_catalog`, `variant_lines`): stessa forma di `models/exam/overview.py`. Un
-numero fisso di query qualunque sia la lunghezza del catalogo — la card di prima
-chiamava `get_statistics()` a ogni giro, cioè caricava tutte le prove di ogni
-esercizio per stampare due numeri.
+Gli esercizi stanno su `/challenges/catalog` (`challenge.challenge_catalog`) e
+li compone `build_catalog` in `models/challenge/catalog_view.py`: un numero
+fisso di query qualunque sia la lunghezza del catalogo.
 
+* **«Per me»** (`CatalogScope.FOR_ME`) è il livello di chi guarda e quello
+  dopo, senza gli esercizi saputi. `livello_di` lo ricava dalle prove: il
+  livello più alto in cui un esercizio gli riesce (`SI_SALE`). Non si salva.
 * **I filtri sono collegamenti**, non JavaScript: `CatalogFilter.from_args`
   legge la query string (`abilita`, `gesto`, `livello`, `voto`, `ordine`,
   `vista`), `to_args(gesto=None)` dà l'indirizzo con una voce cambiata — è così
@@ -288,7 +291,7 @@ vale per chi registra un totale o riuscito e no, ed è delle **prove di oggi**;
 colpo per colpo la fine è di una prova e resta `summary_view.py`. L'esercizio
 dopo lo sceglie `consigli.prossimo_esercizio`: stessa abilità, un livello sopra
 da `SI_SALE` in su e uno sotto da `SI_SCENDE` in giù, altrimenti
-«Per oggi», e se tace un altro della stessa abilità.
+«Per te», e se tace un altro della stessa abilità.
 
 ### Il voto (fase 4d, D6)
 

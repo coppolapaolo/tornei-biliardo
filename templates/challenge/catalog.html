@@ -2,14 +2,12 @@
 {% import "challenge/_exercise_bits.html" as ex with context %}
 
 {# templates/challenge/catalog.html — 7c
-   Il catalogo che si filtra (canvas «TPA ed esercizi», artboard «A · Catalogo
-   che si filtra»). Sta dietro «Oggi», che è la porta d'ingresso (D3).
+   La stanza «Esercizi»: il catalogo che si riconosce dai disegni e si filtra.
 
    I filtri sono **collegamenti**, non JavaScript: ogni pillola è l'indirizzo
    del catalogo con quella voce accesa (o spenta, se lo era già), quindi un
    filtro si può mandare a qualcuno, il tasto indietro lo disfa, e senza JS
-   funziona tutto. Il JS fa solo due cose: mostra una riga di pillole per volta
-   e cerca nel testo delle card già a schermo.
+   funziona tutto. Il JS cerca nel testo delle card già a schermo.
 
    `f` è il `CatalogFilter`; `f.to_args(...)` dà la query string con una voce
    cambiata. #}
@@ -20,95 +18,84 @@
 {%- endmacro %}
 
 {% block title %}{{ _("Catalogo degli esercizi") }}{% endblock %}
-{% block page_back %}
-<a class="c7-head__back d-lg-none" href="{{ url_for('challenge.today') }}"
-   aria-label="{{ _('Torna a Esercizi') }}"><i class="fas fa-arrow-left"></i></a>
-{% endblock %}
-{% block page_title %}{{ _("Catalogo") }}{% endblock %}
-{% block page_sub %}
-{{- ngettext("%(num)s esercizio", "%(num)s esercizi", catalog.total) -}}
-{%- if catalog.abilita_in_use %} · {{ ngettext("%(num)s abilità", "%(num)s abilità", catalog.abilita_in_use) }}{% endif -%}
-{% endblock %}
-{% block page_actions %}
-    {# Ruoli concedibili (ADR-041): il punto d'ingresso vive qui, nelle pagine
-       degli esercizi — è qui che sta chi si allena. La coda è **una sola** per
-       tutti i ruoli propaganti: era dichiarata per il solo esaminatore, e un
-       istruttore non l'avrebbe trovata da nessuna parte (em. del 20/09). #}
-    {% if (current_user.is_examiner or current_user.is_instructor) and feature_visible('roles.role_requests') %}
-    <a href="{{ url_for('roles.role_requests') }}" class="btn btn-outline-info btn-sm">{{ _("Richieste di ruolo") }}</a>
-    {% elif feature_visible('roles.request_role_form') %}
-    <a href="{{ url_for('roles.request_role_form', role='examiner') }}" class="btn btn-outline-primary btn-sm">{{ _("Diventa Esaminatore") }}</a>
-    {% endif %}
-    {% if feature_visible('challenge.create_challenge') %}
-    <a href="{{ url_for('challenge.create_challenge') }}" class="btn btn-success btn-sm">{{ _("Nuovo esercizio") }}</a>
-    {% endif %}
-{% endblock %}
+{% block page_title %}{{ _("Allenamento") }}{% endblock %}
+{% block page_sub %}{{ ngettext("%(num)s esercizio", "%(num)s esercizi", catalog.total) }}{% endblock %}
+
+{% macro asse(titolo) -%}
+<div>
+  <div class="c7-label" style="margin-bottom:8px">{{ titolo }}</div>
+  <div class="c7-hscroll">{{ caller() }}</div>
+</div>
+{%- endmacro %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px" data-exercise-list>
+<div class="c7-stack" data-exercise-list>
 
-  <label class="c7-search" data-help="challenge-ricerca">
-    <i class="fas fa-magnifying-glass"></i>
-    <input type="search" data-exercise-search placeholder="{{ _('Cerca un esercizio') }}"
-           aria-label="{{ _('Cerca fra gli esercizi') }}">
-  </label>
+  {% set room = 'esercizi' %}
+  {% include "components/_training_rooms.html" %}
 
-  {# ── Tutti · I miei · Preferiti ────────────────────────────────────── #}
-  <nav class="c7-seg" aria-label="{{ _('Quali esercizi') }}">
-    <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'tutti' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista=none)) }}">{{ _("Tutti") }}&nbsp;<span class="c7-num">{{ catalog.counts['tutti'] }}</span></a>
-    {% if feature_visible('challenge.create_challenge') %}
-    <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'miei' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista='miei')) }}">{{ _("I miei") }}&nbsp;<span class="c7-num">{{ catalog.counts['miei'] }}</span></a>
+  <div class="c7-cerca">
+    <label class="c7-search" data-help="challenge-ricerca">
+      <i class="fas fa-magnifying-glass"></i>
+      <input type="search" data-exercise-search placeholder="{{ _('Cerca') }}"
+             aria-label="{{ _('Cerca fra gli esercizi') }}">
+    </label>
+    <details class="c7-filtri" data-help="esercizi-filtri" {% if f.is_filtering or f.sort.value != 'provati' %}open{% endif %}>
+      <summary><i class="fas fa-sliders" aria-hidden="true"></i>{{ _("Filtri") }}</summary>
+      <div class="c7-filtri__assi c7-card">
+        {% call asse(_("Abilità")) %}
+          {{ filtro(_("Tutte"), not f.abilita, **f.to_args(abilita=none)) }}
+          {% for voce in abilita_choices %}{{ filtro(voce.display_name, f.abilita == voce, **f.to_args(abilita=(none if f.abilita == voce else voce.value))) }}{% endfor %}
+        {% endcall %}
+        {% call asse(_("Livello")) %}
+          {{ filtro(_("Tutti"), not f.level, **f.to_args(livello=none)) }}
+          {% for n in range(1, 6) %}{{ filtro(_("Liv. %(n)s", n=n), f.level == n, **f.to_args(livello=(none if f.level == n else n))) }}{% endfor %}
+        {% endcall %}
+        {% call asse(_("Gesto")) %}
+          {{ filtro(_("Tutti"), not f.gesto, **f.to_args(gesto=none)) }}
+          {% for voce in gesto_choices %}{{ filtro(voce.display_name, f.gesto == voce, **f.to_args(gesto=(none if f.gesto == voce else voce.value))) }}{% endfor %}
+        {% endcall %}
+        {% call asse(_("Voto")) %}
+          {{ filtro(_("Tutti"), not f.min_rating, **f.to_args(voto=none)) }}
+          {% for n in rating_floors %}{{ filtro(_("da %(n)s in su", n=n), f.min_rating == n, **f.to_args(voto=(none if f.min_rating == n else n))) }}{% endfor %}
+        {% endcall %}
+        {% call asse(_("In ordine")) %}
+          {% for valore, etichetta in [('provati', _("I più provati")), ('voto', _("Voto")), ('nuovi', _("I più nuovi"))] %}
+          {{ filtro(etichetta, f.sort.value == valore, **f.to_args(ordine=(none if valore == 'provati' else valore))) }}
+          {% endfor %}
+        {% endcall %}
+      </div>
+    </details>
+  </div>
+
+  <nav class="c7-hscroll" aria-label="{{ _('Quali esercizi') }}" data-help="esercizi-viste">
+    {{ filtro(_("Tutti"), f.scope.value == 'tutti', **f.to_args(vista=none)) }}
+    {% if not current_user.is_admin %}
+    {{ filtro(_("Per me"), f.scope.value == 'per-me', **f.to_args(vista='per-me')) }}
+    {{ filtro(_("Mai provati"), f.scope.value == 'mai-provati', **f.to_args(vista='mai-provati')) }}
     {% endif %}
-    <a class="c7-seg__item{{ ' is-on' if f.scope.value == 'preferiti' }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(vista='preferiti')) }}">{{ _("Preferiti") }}&nbsp;<span class="c7-num">{{ catalog.counts['preferiti'] }}</span></a>
+    {{ filtro(_("Preferiti"), f.scope.value == 'preferiti', **f.to_args(vista='preferiti')) }}
+    {{ filtro(_("Creati da me"), f.scope.value == 'miei', **f.to_args(vista='miei')) }}
   </nav>
 
-  {# ── I quattro assi: una riga di pillole per volta ─────────────────── #}
-  {% set asse_aperto = 'gesto' if f.gesto else ('livello' if f.level else ('voto' if f.min_rating else 'abilita')) %}
-  <div data-axes data-open="{{ asse_aperto }}" data-help="esercizi-filtri">
-    <div class="c7-seg" role="tablist" style="margin-bottom:10px">
-      {% for chiave, etichetta, acceso in [
-           ('abilita', _("Abilità"), f.abilita),
-           ('gesto', _("Gesto"), f.gesto),
-           ('livello', _("Livello"), f.level),
-           ('voto', _("Voto"), f.min_rating)] %}
-      <button type="button" class="c7-seg__item{{ ' is-on' if chiave == asse_aperto }}" data-axis-tab="{{ chiave }}" role="tab">
-        {{ etichetta }}{% if acceso %}&nbsp;<i class="fas fa-circle" style="font-size:calc(6 * var(--c7-tpx))"></i>{% endif %}
-      </button>
-      {% endfor %}
-    </div>
+  {% if f.scope.value == 'per-me' %}
+  <p class="c7-stat__nota" style="margin:0">
+    {{ _("Sei al livello %(n)s: qui trovi quelli del tuo livello e del gradino dopo, tolti quelli che sai già fare.", n=catalog.livello) }}
+  </p>
+  {% endif %}
 
-    <div class="c7-hscroll" data-axis="abilita">
-      {{ filtro(_("Tutte"), not f.abilita, **f.to_args(abilita=none)) }}
-      {% for voce in abilita_choices %}{{ filtro(voce.display_name, f.abilita == voce, **f.to_args(abilita=(none if f.abilita == voce else voce.value))) }}{% endfor %}
-    </div>
-    <div class="c7-hscroll" data-axis="gesto">
-      {{ filtro(_("Tutti"), not f.gesto, **f.to_args(gesto=none)) }}
-      {% for voce in gesto_choices %}{{ filtro(voce.display_name, f.gesto == voce, **f.to_args(gesto=(none if f.gesto == voce else voce.value))) }}{% endfor %}
-    </div>
-    <div class="c7-hscroll" data-axis="livello">
-      {{ filtro(_("Tutti"), not f.level, **f.to_args(livello=none)) }}
-      {% for n in range(1, 6) %}{{ filtro(_("Liv. %(n)s", n=n), f.level == n, **f.to_args(livello=(none if f.level == n else n))) }}{% endfor %}
-    </div>
-    <div class="c7-hscroll" data-axis="voto">
-      {{ filtro(_("Tutti"), not f.min_rating, **f.to_args(voto=none)) }}
-      {% for n in rating_floors %}{{ filtro(_("da %(n)s in su", n=n), f.min_rating == n, **f.to_args(voto=(none if f.min_rating == n else n))) }}{% endfor %}
-    </div>
+  {% if f.is_filtering or f.scope.value != 'tutti' %}
+  <span class="c7-label">{{ ngettext("%(num)s esercizio", "%(num)s esercizi", catalog.cards|length) }}</span>
+  {% endif %}
+
+  <div class="c7-exgrid">
+    {% for card in catalog.cards %}{{ ex.card(card, con_voto=(f.sort.value == 'voto' or f.min_rating is not none)) }}{% endfor %}
+    {% if feature_visible('challenge.create_challenge') %}
+    <a class="c7-ex c7-ex--nuovo" href="{{ url_for('challenge.create_challenge') }}">
+      <i class="fas fa-plus" aria-hidden="true"></i>{{ _("Nuovo esercizio") }}
+    </a>
+    {% endif %}
   </div>
-
-  {# ── Quanti, e in che ordine ───────────────────────────────────────── #}
-  <div class="d-flex align-items-center gap-2 flex-wrap">
-    <span class="c7-label flex-fill" data-exercise-count
-          data-template-one="{{ _('1 esercizio') }}" data-template-many="{{ _('{n} esercizi') }}">
-      {{- ngettext("%(num)s esercizio", "%(num)s esercizi", catalog.cards|length) -}}
-    </span>
-    <div class="c7-chips">
-      {% for valore, etichetta in [('provati', _("I più provati")), ('voto', _("Voto")), ('nuovi', _("I più nuovi"))] %}
-      <a class="c7-chip{{ ' is-on' if f.sort.value == valore }}" href="{{ url_for('challenge.challenge_catalog', **f.to_args(ordine=(none if valore == 'provati' else valore))) }}">{{ etichetta }}</a>
-      {% endfor %}
-    </div>
-  </div>
-
-  {% for card in catalog.cards %}{{ ex.card(card) }}{% endfor %}
 
   <div class="c7-empty{{ ' d-none' if catalog.cards }}" data-exercise-empty>
     <div class="c7-empty__ico"><i class="fas fa-bullseye"></i></div>
@@ -129,6 +116,14 @@
     </div>
     {% endif %}
   </div>
+
+  {# La coda delle richieste è una sola per tutti i ruoli concedibili
+     (ADR-041): qui passa chi si allena, quindi qui sta la porta. #}
+  {% if (current_user.is_examiner or current_user.is_instructor) and feature_visible('roles.role_requests') %}
+  <a href="{{ url_for('roles.role_requests') }}" class="btn btn-secondary align-self-lg-start">{{ _("Richieste di ruolo") }}</a>
+  {% elif feature_visible('roles.request_role_form') %}
+  <a href="{{ url_for('roles.request_role_form', role='examiner') }}" class="btn btn-secondary align-self-lg-start">{{ _("Diventa Esaminatore") }}</a>
+  {% endif %}
 </div>
 {% endblock %}
 

@@ -19,33 +19,39 @@ blocks:
 
   - type: heading
     id: catalogo
-    title: "Where you start: «Today» and the catalogue"
+    title: "Where you start: «Today» and the drills"
 
   - type: text
     text: >-
-      The **Challenges** section opens on **«Today»**: not a list, but the place
-      to pick up from. At the top there is **«Pick up from here»**, the last
-      drill you practised, with how it went and the **«Start»** button. Below
-      you find **«For today»** — the suggestion of what to train, with the reason
-      next to it — then your **favourites** and the **most tried**. The first
-      time, when you have no history yet, you find an invitation to choose one
-      instead. If you have set yourself a goal, its bar sits at the top: it is
-      covered in [Your training](/aiuto/giocare/il_tuo_allenamento).
+      Tap **Training** in the menu. At the top there are four tabs: **Today**,
+      **Drills**, **Sheets** and **Exams**. It opens on **Today**. At the top
+      you find one thing to do: the **session left half done**, if you have
+      one open, or **«Pick up from here»**, the last drill you tried. Below is
+      **«For you»**: a few drills, with the reason next to each. Then the last
+      **seven days**, one coloured ball for each day you practised, and your
+      goals. More about it in [Your
+      training](/aiuto/giocare/il_tuo_allenamento).
 
   - type: shot
     shot: esercizi-oggi
-    caption: "«Today»: the session left half done, your goals, the last drill, «For today» and the most tried."
+    caption: "«Today»: the session left half done, «For you» with the reasons, the last seven days and your goals."
 
   - type: text
     text: >-
-      **«Open the catalogue»** takes you to every drill. At the top, the
-      **«Search for a drill»** box leaves on screen only the drills containing
-      that word, in the title or in the instructions. Below, **All**, **Mine**
-      and **Favourites**, and then the filters.
+      The **Drills** tab shows every drill with its layout. Under the name you
+      read the level, the skills and how you are doing. The **«Search»** box
+      leaves on screen only the drills containing that word, in the title or
+      in the instructions. The heart on the layout adds the drill to your
+      favourites. At the end there is **«New drill»**, to create your own.
 
   - type: shot
     shot: challenge-catalogo
-    caption: "The catalogue filtered by a skill: only the drills that train it are left."
+    caption: "The drills filtered by a skill: only those that train it are left."
+
+  - type: list
+    items:
+      - "**For me**: the drills at your level and one step up, without those you already master. Your level is the highest one where you make a drill at least seven times out of ten, or get at least 70% of the points."
+      - "**Never tried**, **Favourites** and **Created by me**: what the name says."
 
   - type: options
     items:
@@ -70,9 +76,10 @@ blocks:
 
   - type: text
     text: >-
-      Tap an axis, then an entry: filters **add up** — Position, with draw,
-      level 2. Tapping the selected entry again turns it off. Next to the count
-      you choose the order: **most tried**, **rating**, **newest**.
+      The filters are behind the **«Filters»** button. Tap an entry: filters
+      **add up**, for example Position, with draw, level 2. Tapping the
+      selected entry again turns it off. At the bottom you choose the order:
+      **most tried**, **rating**, **newest**.
 
   - type: note
     tone: info

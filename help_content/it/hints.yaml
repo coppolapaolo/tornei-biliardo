@@ -649,8 +649,8 @@ hints:
 
   # --- Catalogo e creazione degli esercizi --------------------------------------
   - id: challenge.ricerca
-    label: "Cerca nel titolo o nelle istruzioni…"
-    short: "Filtra tutte e tre le linguette insieme, e i numeri accanto ai nomi si aggiornano. Cerca anche dentro le istruzioni, non solo nel titolo."
+    label: "Cerca"
+    short: "Lascia a schermo solo gli esercizi con quella parola, nel titolo o nelle istruzioni."
     anchor: challenge-ricerca
     screens: [challenge.challenge_catalog]
     page: challenge
@@ -672,17 +672,41 @@ hints:
     page: challenge
     section: catalogo
 
-  - id: esercizi.apri_catalogo
-    label: "Apri il catalogo"
-    short: "Tutti gli esercizi, da filtrare per abilità, gesto, livello e voto."
-    anchor: esercizi-apri-catalogo
+  - id: oggi.seduta
+    label: "Seduta a metà"
+    short: "La scheda che hai cominciato e non hai chiuso, con quello che resta da fare. Riprende dalla prima casella vuota."
+    anchor: oggi-seduta
     screens: [challenge.today]
+    page: schede_di_allenamento
+    section: seduta
+
+  - id: oggi.sette_giorni
+    label: "Ultimi sette giorni"
+    short: "Una bilia colorata per ogni giorno in cui ti sei allenato. Quella cerchiata è oggi."
+    anchor: oggi-sette-giorni
+    screens: [challenge.today]
+    page: challenge
+    section: catalogo
+
+  - id: oggi.obiettivi
+    label: "I tuoi obiettivi"
+    short: "Dove sei e dove vuoi arrivare. Si cambiano da «Come sto andando»."
+    anchor: oggi-obiettivi
+    screens: [challenge.today]
+    page: il_tuo_allenamento
+    section: obiettivi
+
+  - id: esercizi.viste
+    label: "Quali esercizi"
+    short: "«Per me» tiene quelli del tuo livello e del gradino dopo, tolti quelli che sai già fare."
+    anchor: esercizi-viste
+    screens: [challenge.challenge_catalog]
     page: challenge
     section: catalogo
 
   - id: esercizi.filtri
     label: "Filtri"
-    short: "Scegli un asse — abilità, gesto, livello, voto — e tocca una voce: i filtri si sommano. Ritocca la voce accesa per spegnerla. Un esercizio compare solo se chi l'ha creato ha scritto quelle informazioni."
+    short: "Tocca una voce: i filtri si sommano. Ritocca la voce accesa per spegnerla. Un esercizio compare solo se chi l'ha creato ha scritto quelle informazioni."
     anchor: esercizi-filtri
     screens: [challenge.challenge_catalog]
     page: challenge
@@ -1257,8 +1281,8 @@ hints:
     section: obiettivi
 
   - id: esercizi.per_oggi
-    label: "Per oggi"
-    short: "Che cosa conviene allenare, con scritto accanto il perché. Se nessuna regola ha qualcosa da dire, la sezione non compare."
+    label: "Per te"
+    short: "Che cosa conviene allenare, con scritto accanto il perché."
     anchor: esercizi-per-oggi
     screens: [challenge.today]
     page: il_tuo_allenamento

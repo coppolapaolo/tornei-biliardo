@@ -61,7 +61,7 @@ def test_oggi_senza_storia_invita_a_cominciare(app, client):
     _login(client, player)
     pagina = client.get("/challenges/").get_data(as_text=True)
     assert "Per cominciare" in pagina
-    assert "Apri il catalogo" in pagina
+    assert "Vedi gli esercizi" in pagina
     assert "/challenges/catalog" in pagina
 
 

@@ -13,7 +13,7 @@ blocks:
       Recording attempts is only worth it if something tells you the story
       afterwards. The **Training** section of «Your statistics» does: it says
       where you are strong, where you are not, and whether you are climbing. You
-      also get there from **Trends**, next to Drills, Sheets and Exams.
+      also get there from **Today**, with **«How I am doing»**.
 
   - type: shot
     shot: andamento-radar
@@ -175,12 +175,11 @@ blocks:
 
   - type: heading
     id: per_oggi
-    title: "«For today»: what is worth doing"
+    title: "«For you»: what is worth doing"
 
   - type: text
     text: >-
-      On the **Drills** page — the front door — above your favourites there is
-      **«For today»**, with one or more suggestions. Next to each one it says
+      On **Today** there is **«For you»**, with a few suggestions. Next to each one it says
       **why** it is there: without the reason a suggestion is not followed, and
       cannot even be argued with.
 
@@ -195,8 +194,8 @@ blocks:
   - type: text
     text: >-
       A drill where you are **already at the top** is never suggested: insisting
-      there is no use. And if none of the four has anything to say, the section
-      does not appear — no suggestion is better than a random one.
+      there is no use. And if none of the four has anything to say, you
+      find the drills most tried by others.
 
   - type: heading
     id: difficolta_misurata
