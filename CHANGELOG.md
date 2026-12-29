@@ -107,6 +107,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   migliore, quanto manca al passo dopo e che esercizio fare adesso. «Tutte le
   prove» ha una riga per giorno, con la media e le note, e ha preso il posto
   della vecchia pagina «Tentativo».
+- **Il profilo di un giocatore si apre anche senza account.** Dagli iscritti di
+  una gara chi non era entrato trovava «pagina non trovata». Ora vede il
+  profilo, con i soli dati che la persona mostra a «Tutti»: se non ha scelto
+  niente, nessuno. I motori di ricerca non elencano queste pagine. Issue #302.
 - **Gli amici.** Dal profilo di una persona, o dalla pagina «Amici» nel tuo, le
   chiedi l'amicizia; se accetta vale per tutti e due. Serve a mostrare agli
   amici ciò che agli altri giocatori tieni riservato, come il telefono: nella

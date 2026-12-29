@@ -351,6 +351,20 @@ class TestIlProfiloDiUnAltro:
         _mostra(paolo, statistics=Visibilita.TUTTI)
         assert chi_vede() == {"admin", "registrato", "ospite"}
 
+    def test_senza_account_si_apre_e_di_suo_non_dice_niente(self, app, paolo_e_pietro):
+        """Issue #302: con i predefiniti l'ospite trova la pagina, non i dati."""
+        paolo = paolo_e_pietro["paolo"]
+        paolo.elo_rating = 1537
+        db.session.commit()
+
+        pagina = _get(app.test_client(), f"/player/profile/{paolo.id}")
+        assert paolo.username in pagina
+        assert paolo.email not in pagina
+        assert "1537" not in pagina
+        assert _esiti(pagina) is None
+        assert "/login?next=" in pagina
+        assert '<meta name="robots" content="noindex">' in pagina
+
     def test_guardare_un_profilo_non_scrive_impostazioni(self, guarda):
         guarda()
         assert UserPrivacySetting.query.count() == 0

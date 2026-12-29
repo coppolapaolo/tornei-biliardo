@@ -65,7 +65,8 @@ blocks:
       - name: "Tutti"
         text: >-
           Lo vede chiunque, anche senza account. Email e telefono non hanno
-          questo livello: li raccoglierebbe chi manda spam.
+          questo livello: li raccoglierebbe chi manda spam. I profili non
+          compaiono nei motori di ricerca.
 
   - type: note
     tone: info
