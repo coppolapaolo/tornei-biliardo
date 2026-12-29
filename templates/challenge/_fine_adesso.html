@@ -1,0 +1,53 @@
+{# Finito un esercizio: quanto manca al passo dopo, che cosa fare adesso, la
+   nota, la propria storia. Uguale per le prove di oggi e per una prova a colpi.
+
+   Vuole `challenge`, `adesso` (`EAdesso`), `prova_id` e `nota`. #}
+{% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "components/_grafici.html" as g with context %}
+
+{% if adesso.passo %}
+{% set passo = adesso.passo %}
+<a class="c7-card c7-dopo" href="{{ url_for('challenge.challenge_detail', challenge_id=passo.challenge.id) }}">
+  {{ g.arco(passo.riempito, passo.quota ~ '%', _("su %(n)s", n=passo.serve ~ '%')) }}
+  <span class="flex-fill" style="min-width:0">
+    <span class="c7-rows__title d-block">{{ _("Pronto per il passo dopo") if passo.pronto else _("Verso il passo dopo") }}</span>
+    <span class="c7-rows__sub d-block">{{ _("Dal %(n)s%% in su puoi passare a %(nome)s.", n=passo.serve, nome=passo.challenge.get_display_name()) }}</span>
+  </span>
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endif %}
+
+{% if adesso.prossimo %}
+{% set dopo = adesso.prossimo.challenge %}
+<section class="c7-stack" style="gap:10px">
+  <div class="c7-sechead"><h2>{{ _("E adesso?") }}</h2></div>
+  <a class="c7-card c7-dopo" data-help="fine-esercizio-dopo"
+     href="{{ url_for('challenge.training_session', challenge_id=dopo.id) }}">
+    {{ ex.disegno(dopo, dopo.miniatura, 'c7-dopo__img') }}
+    <span class="flex-fill" style="min-width:0">
+      <span class="c7-rows__title d-block">{{ dopo.get_display_name() }}</span>
+      <span class="c7-rows__sub d-block">{{ adesso.prossimo.reason }}</span>
+    </span>
+    <i class="fas fa-play" aria-hidden="true"></i>
+  </a>
+</section>
+{% endif %}
+
+<div class="c7-rows">
+  <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('challenge.challenge_attempts', challenge_id=challenge.id) }}" style="text-decoration:none">
+    <span class="c7-rows__main"><span class="c7-rows__title d-block">{{ _("Tutte le prove") }}</span></span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+</div>
+
+{# La nota resta sulla prova: «tavolo 4, panno lento» spiega un punteggio basso,
+   ma solo se lo si scrive adesso. La apre «Aggiungi una nota». #}
+<details class="c7-card c7-nota" id="nota" {% if nota %}open{% endif %}>
+  <summary><i class="fas fa-pen" aria-hidden="true"></i>{{ _("La tua nota") if nota else _("Aggiungi una nota") }}</summary>
+  <form method="POST" action="{{ url_for('challenge.training_notes', attempt_id=prova_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea class="form-control" name="notes" rows="3" aria-label="{{ _('La tua nota') }}"
+              placeholder="{{ _('Tavolo 4, panno lento. Stecca nuova.') }}">{{ nota or '' }}</textarea>
+    <button type="submit" class="btn btn-secondary w-100" style="margin-top:12px">{{ _("Salva la nota") }}</button>
+  </form>
+</details>

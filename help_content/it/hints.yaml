@@ -788,7 +788,7 @@ hints:
     label: "Che cosa fare adesso"
     short: "Un esercizio della stessa abilità, più difficile se oggi è andata bene, più facile se è andata male. Altrimenti il primo consiglio di «Oggi»."
     anchor: fine-esercizio-dopo
-    screens: [challenge.training_finished]
+    screens: [challenge.training_finished, challenge.training_summary]
     page: challenge
     section: allenarsi
 
@@ -883,7 +883,7 @@ hints:
 
   - id: allenamento.andamento
     label: "Le prove di oggi"
-    short: "Una barra per ogni prova di oggi, l'ultima accesa. La linea tratteggiata è la tua media fino a ieri: il confronto è con te stesso, non con gli altri."
+    short: "Una bilia per ogni prova di oggi, tratteggiate le prossime. La linea è la tua media fino a ieri: il confronto è con te stesso, non con gli altri."
     anchor: allenamento-andamento
     screens: [challenge.training_session]
     page: challenge

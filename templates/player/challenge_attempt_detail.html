@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 
 {% set challenge = attempt.challenge %}
 {% set is_pass_fail = challenge.pass_fail_only %}
@@ -10,51 +11,29 @@
 {% block page_back %}
 <a class="c7-head__back d-lg-none" href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}"
    aria-label="{{ _('Torna all\'esercizio') }}">
-  <i class="fas {{ 'fa-arrow-left' if attempt.completed else 'fa-xmark' }}"></i>
+  <i class="fas fa-xmark"></i>
 </a>
 {% endblock %}
 {% block page_title %}
-{%- if attempt.completed %}{{ _("Tentativo") }}
-{%- elif is_pass_fail %}{{ _("Superata o no?") }}
+{%- if is_pass_fail %}{{ _("Superata o no?") }}
 {%- else %}{{ _("Registra il punteggio") }}{% endif %}
 {% endblock %}
-{% block page_sub %}{{ challenge.description|truncate(46, True, "…") }}{% endblock %}
+{% block page_sub %}{{ challenge.get_display_name() }}{% endblock %}
 {% block page_actions %}
-{% if not attempt.completed %}
 <span class="c7-state c7-state--err d-none d-lg-inline-flex">{{ _("In corso") }}</span>
-{% endif %}
 {% endblock %}
 
 {% block content %}
-{# Prototipo 9b·3 (punteggio) e 9b·4 (riuscita o no). La schermata del
-   prototipo mostra "7 / 10" e i trattini di progresso perche' quella
-   challenge dichiara un massimo: **sul modello non esiste** né `min_score` né
-   `max_score`, quindi qui si mostra il punteggio e basta. Prima la pagina
-   stampava "-  punti" e, a tentativo concluso, calcolava una percentuale su
-   `max_score` — cioe' su Undefined: **la pagina rispondeva 500**. #}
+{# Solo la prova da chiudere: una già chiusa si ritrova in «Tutte le prove», e
+   ci manda la route. #}
 <div style="max-width:720px">
   <div class="c7-stack">
 
-    {# ---------- Di che challenge si tratta ---------- #}
-    <div class="c7-card d-flex align-items-center gap-3">
-      <div class="c7-diagram c7-diagram--thumb" style="width:56px;height:56px">
-        {% if challenge.image_filename %}
-        <img class="c7-diagram__img" src="{{ challenge_image_url(challenge) }}" alt=""
-             onerror="this.style.display='none'">
-        {% else %}<i class="fas fa-bullseye"></i>{% endif %}
-      </div>
-      <div class="flex-fill" style="min-width:0">
-        <div style="font-size:calc(15 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">{{ challenge.get_display_name() }}</div>
-        <div class="c7-rows__sub" style="margin-top:3px">
-          {{ _("Riuscita o no") if is_pass_fail else _("A punteggio") }}
-          <span class="c7-sep">·</span>
-          {{ _("iniziato") }} <span class="c7-num">{{ attempt.attempted_at|datetime_local }}</span>
-        </div>
-      </div>
+    <div class="c7-panno">
+      {{ ex.disegno(challenge, challenge.miniatura, '', _("Disposizione dell'esercizio")) }}
     </div>
+    {{ ex.come_si_fa(challenge) }}
 
-    {% if not attempt.completed %}
-    {# ================= Tentativo da chiudere ================= #}
     {# Un esercizio giocato al posto della X si chiude da un'altra parte: solo
        `complete_x_replacement` porta il punteggio sul match del turno, e quindi
        in classifica (issue #221). Le due strade si somigliano abbastanza da
@@ -67,10 +46,6 @@
 
       {% if is_pass_fail %}
       {# ---------- Riuscita o no: due bersagli grandi ---------- #}
-      <div class="c7-card" style="font-size:calc(14 * var(--c7-tpx));font-weight:600;line-height:1.5;color:var(--c7-ink-soft)">
-        {{ challenge.description }}
-      </div>
-
       <label class="c7-choice c7-choice--big" id="choicePassed">
         <input type="radio" name="passed" value="true" class="d-none" required>
         <span class="c7-tile c7-tile--round"><i class="fas fa-check"></i></span>
@@ -130,41 +105,6 @@
       </button>
     </div>
 
-    {% else %}
-    {# ================= Tentativo concluso ================= #}
-    <div class="c7-card c7-card--accent" style="text-align:center">
-      <div class="c7-kicker">{{ _("Risultato") }}</div>
-      {% if is_pass_fail %}
-      <div style="margin-top:12px;font-size:calc(28 * var(--c7-tpx-lento));font-weight:800;letter-spacing:-.03em">
-        {{ _("Superata") if attempt.passed else _("Non superata") }}
-      </div>
-      {% else %}
-      <div class="c7-scorepad__value" style="margin-top:12px">{{ attempt.score }}</div>
-      {% endif %}
-      <div class="c7-kicker" style="margin-top:12px;color:var(--c7-accent-dim)">
-        <span class="c7-num">{{ attempt.attempted_at|datetime_local }}</span>
-      </div>
-    </div>
-
-    {% if attempt.notes %}
-    <div class="c7-card">
-      <div class="c7-label">{{ _("Note") }}</div>
-      <p class="mb-0" style="margin-top:8px;font-size:calc(14 * var(--c7-tpx));font-weight:600;line-height:1.5;color:var(--c7-ink-soft)">
-        {{ attempt.notes }}
-      </p>
-    </div>
-    {% endif %}
-
-    {# Niente "analisi della prestazione": era una percentuale calcolata su un
-       massimo che il modello non ha. #}
-    <div class="c7-actionbar">
-      <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-primary w-100">
-        <i class="fas fa-redo"></i>&nbsp;{{ _("Riprova") }}
-      </a>
-      <a href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}"
-         class="btn btn-secondary c7-btn-narrow">{{ _("Dettagli") }}</a>
-    </div>
-    {% endif %}
   </div>
 </div>
 {% endblock %}

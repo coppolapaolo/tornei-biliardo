@@ -880,6 +880,7 @@ hints:
   anchor: fine-esercizio-dopo
   screens:
   - challenge.training_finished
+  - challenge.training_summary
   page: challenge
   section: allenarsi
 - id: esercizio.colpi
@@ -990,7 +991,7 @@ hints:
   section: allenarsi
 - id: allenamento.andamento
   label: Today's attempts
-  short: 'One bar for each attempt of today, the latest one lit. The dashed line is your average up to
+  short: 'One ball for each attempt of today, dashed for the next ones. The line is your average up to
     yesterday: you are compared with yourself, not with the others.'
   anchor: allenamento-andamento
   screens:

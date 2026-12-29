@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "challenge/_exercise_bits.html" as ex with context %}
 {% import "components/_grafici.html" as g with context %}
 
 {# «Ho finito», per gli esercizi col totale: oggi contro il solito, il record se
@@ -15,16 +14,13 @@
 {% block page_sub %}{{ _("Com'è andata") }}{% endblock %}
 
 {% block content %}
-<div style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
   <div class="c7-stack">
-
-    <section class="c7-card c7-card--accent" data-help="fine-esercizio-oggi">
+    <section class="c7-card c7-card--accent c7-fine" data-help="fine-esercizio-oggi">
       <div class="c7-kicker">{{ _("Oggi") if challenge.pass_fail_only else _("Media di oggi") }}</div>
-      <div class="c7-exam__total">
-        <span class="c7-exam__total-v">{{ fine.cifra }}</span>
-        <span class="c7-exam__total-max">{{ fine.accanto }}</span>
-      </div>
-      <p style="margin:0;font-weight:700">{{ fine.frase }}</p>
+      <div class="c7-fine__cifra"><b>{{ fine.cifra }}</b><span>{{ fine.accanto }}</span></div>
+      {% if fine.migliore %}<p class="c7-fine__oro">{{ _("La tua seduta migliore qui") }}</p>{% endif %}
+      <p class="c7-fine__frase">{{ fine.frase }}</p>
       {% if fine.grafico.posate|length > 1 %}
       {{ g.biglie(fine.grafico, _("Le prove di oggi")) }}
       {% endif %}
@@ -52,37 +48,16 @@
       <span class="c7-num-lg" style="white-space:nowrap">{{ obiettivo.current_label }} / {{ obiettivo.target }}{{ obiettivo.unit }}</span>
     </section>
     {% endfor %}
-
-    {% if fine.prossimo %}
-    {% set dopo = fine.prossimo.challenge %}
-    <a class="c7-card c7-dopo" data-help="fine-esercizio-dopo"
-       href="{{ url_for('challenge.training_session', challenge_id=dopo.id) }}">
-      {{ ex.disegno(dopo, dopo.miniatura, 'c7-dopo__img') }}
-      <span class="flex-fill" style="min-width:0">
-        <span class="c7-kicker d-block">{{ fine.prossimo.kicker }}</span>
-        <span class="c7-rows__title d-block">{{ dopo.get_display_name() }}</span>
-        <span class="c7-rows__sub d-block">{{ fine.prossimo.reason }}</span>
-      </span>
-      <i class="fas fa-play" aria-hidden="true"></i>
-    </a>
-    {% endif %}
-
-    {# La nota resta sull'ultima prova: «tavolo 4, panno lento» spiega un
-       punteggio basso, ma solo se lo si scrive adesso. #}
-    <details class="c7-card c7-run__fold" {% if fine.nota %}open{% endif %}>
-      <summary>{{ _("Una nota su oggi") }}</summary>
-      <form method="POST" action="{{ url_for('challenge.training_notes', attempt_id=fine.ultima.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <textarea class="form-control" name="notes" rows="3" aria-label="{{ _('Una nota su oggi') }}"
-                  placeholder="{{ _('Tavolo 4, panno lento. Stecca nuova.') }}">{{ fine.nota or '' }}</textarea>
-        <button type="submit" class="btn btn-secondary w-100" style="margin-top:12px">{{ _("Salva la nota") }}</button>
-      </form>
-    </details>
   </div>
 
-  <div class="c7-actionbar">
-    <a href="{{ url_for('challenge.challenge_detail', challenge_id=challenge.id) }}" class="btn btn-secondary">{{ _("La tua storia") }}</a>
-    <a href="{{ url_for('challenge.today') }}" class="btn btn-primary">{{ _("Chiudi") }}</a>
+  <div class="c7-stack c7-cols__alta">
+    {% with adesso = fine.adesso, prova_id = fine.ultima.id, nota = fine.nota %}
+    {% include "challenge/_fine_adesso.html" %}
+    {% endwith %}
+    <div class="c7-actionbar">
+      <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-secondary">{{ _("Ancora") }}</a>
+      <a href="{{ url_for('challenge.today') }}" class="btn btn-primary">{{ _("Chiudi") }}</a>
+    </div>
   </div>
 </div>
 {% endblock %}

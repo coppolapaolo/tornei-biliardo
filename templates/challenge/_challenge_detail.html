@@ -19,13 +19,7 @@
     {% else %}
     {{ ex.disegno(challenge, challenge.tavolo_intero, '', _("Disposizione dell'esercizio")) }}
     {% endif %}
-    {% if challenge.image_filename %}
-    <dialog class="c7-lente" data-lente aria-label="{{ _("Disposizione dell'esercizio") }}">
-      <img src="{{ challenge_image_url(challenge) }}" alt="{{ _("Disposizione dell'esercizio") }}">
-      <button type="button" class="c7-iconbtn" data-lente-chiudi aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark"></i></button>
-    </dialog>
-    <script src="{{ url_for('static', filename='js/disegno.js') }}?v={{ config.ASSET_VERSION }}" defer></script>
-    {% endif %}
+    {% include "challenge/_lente.html" %}
   </div>
 
   {# ---------- Come si registra, e con che gesto ---------- #}

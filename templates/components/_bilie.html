@@ -13,3 +13,19 @@
 {% macro una(numero, fatto=true, adesso=false) -%}
 <span class="c7-numero c7-numero--{{ (numero - 1) % 15 + 1 }}{{ ' is-vuota' if not fatto }}{{ ' is-adesso' if adesso }}" aria-hidden="true"><b>{{ numero }}</b></span>
 {%- endmacro %}
+
+{# I colpi di una prova: la bilia del suo numero, o una croce se non ha dato niente,
+   e sotto i punti. In coda i colpi ancora da tirare. #}
+{% macro colpi(fatti, quanti) -%}
+<ol class="c7-colpi" style="--posti:{{ [quanti, 10]|min }}" aria-label="{{ _('I colpi di questa prova') }}">
+  {%- for colpo in fatti %}
+  <li class="c7-colpi__uno">
+    {%- if colpo.made or colpo.points %}{{ una(colpo.position) }}{% else %}<span class="c7-colpi__no" aria-hidden="true"><i class="fas fa-xmark"></i></span>{% endif -%}
+    <span class="visually-hidden">{{ _("Colpo %(n)s", n=colpo.position) }}: </span><b class="c7-num">{{ colpo.points }}</b>
+  </li>
+  {%- endfor %}
+  {%- for n in range(fatti|length + 1, quanti + 1) %}
+  <li class="c7-colpi__uno" aria-hidden="true">{{ una(n, false, loop.first) }}</li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}

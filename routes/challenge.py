@@ -560,15 +560,16 @@ def challenge_detail(challenge_id):
 @challenge_player_required
 def challenge_attempts(challenge_id):
     """Tutte le proprie prove su un esercizio, dalla più recente."""
-    from models.challenge.storia import prove_per_mese
+    from models.challenge.storia import giorni_di_prove, storia
     from utils.local_time import resolve_timezone
 
     challenge = db.get_or_404(Challenge, challenge_id)
+    fuso = resolve_timezone()
     return render_template(
         "challenge/prove.html",
         challenge=challenge,
-        mesi=prove_per_mese(challenge, current_user.id, resolve_timezone()),
-        is_shots=_is_shots(challenge),
+        storia=storia(challenge, current_user.id, fuso),
+        mesi=giorni_di_prove(challenge, current_user.id, fuso),
     )
 
 
@@ -1481,8 +1482,10 @@ def _best_score(challenge):
 @login_required
 @challenge_attempt_player_required
 def attempt_detail(attempt_id):
-    """Dettaglio tentativo di sfida"""
+    """La prova da chiudere; una già chiusa si ritrova fra tutte le altre."""
     attempt = db.get_or_404(ChallengeAttempt, attempt_id)
+    if attempt.completed:
+        return redirect(_dove_si_rilegge(attempt))
 
     # Il record personale mentre si registra il punteggio: e' il riferimento
     # che dice se questo tentativo e' andato meglio (prototipo 9b·3).
@@ -1510,6 +1513,24 @@ def attempt_detail(attempt_id):
         attempt=attempt,
         user_best_score=user_best_score,
         is_x_replacement=is_x_replacement,
+    )
+
+
+def _dove_si_rilegge(attempt) -> str:
+    """Il riepilogo di una prova a colpi, o il suo giorno in «Tutte le prove»."""
+    from utils.local_time import resolve_timezone, to_local_naive
+
+    if attempt.shots:
+        return url_for("challenge.training_summary", attempt_id=attempt.id)
+    giorno = (
+        f"g{to_local_naive(attempt.attempted_at, resolve_timezone()):%Y-%m-%d}"
+        if attempt.attempted_at
+        else None
+    )
+    return url_for(
+        "challenge.challenge_attempts",
+        challenge_id=attempt.challenge_id,
+        _anchor=giorno,
     )
 
 

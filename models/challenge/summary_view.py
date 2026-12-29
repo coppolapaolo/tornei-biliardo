@@ -19,6 +19,7 @@ from flask_babel import ngettext
 from .diagram import mirror_axis
 from .dispersion import Dispersion, read_dispersion
 from .draw_spec import parse_draw_spec
+from .fine_esercizio import EAdesso, e_adesso
 from .models import ChallengeAttempt
 from .recording import RecordingMode
 from .run_view import ShotMark
@@ -43,6 +44,7 @@ class AttemptSummary:
     with_draw: bool
     #: Prova giocata sulla variante ribaltata: l'asse su cui il panno si gira.
     mirror: Optional[str] = None
+    adesso: Optional[EAdesso] = None
 
     @property
     def shots_count(self) -> int:
@@ -95,6 +97,15 @@ def build_summary(attempt: ChallengeAttempt) -> AttemptSummary:
         dispersion=read_dispersion(colpi, bersaglio, mirrored=ribaltata),
         with_draw=con_estrazione and parse_draw_spec(challenge.draw_spec) is not None,
         mirror=mirror_axis(challenge.diagram_scene) if ribaltata else None,
+        adesso=e_adesso(
+            challenge,
+            attempt.user_id,
+            (
+                round(punteggio / challenge.max_score * 100)
+                if challenge.max_score
+                else None
+            ),
+        ),
     )
 
 

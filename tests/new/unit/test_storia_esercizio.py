@@ -11,7 +11,7 @@ import pytest
 from models.base import db
 from models.challenge.difficulty import measure
 from models.challenge.models import Challenge, ChallengeAttempt
-from models.challenge.storia import MAX_PUNTI, confronto, prove_per_mese, storia
+from models.challenge.storia import MAX_PUNTI, confronto, giorni_di_prove, storia
 from models.user.models import User
 from models.user.role_enum import UserRole
 
@@ -177,8 +177,35 @@ def test_i_mesi_seguono_il_fuso_di_chi_legge(db_session):
     )
     db.session.commit()
     _prove(esercizio, chi, [4])
-    mesi = prove_per_mese(esercizio, chi, ROMA)
-    assert [(m.month, len(voci)) for m, voci in mesi] == [(2, 1), (1, 1)]
+    mesi = giorni_di_prove(esercizio, chi, ROMA)
+    assert [(m.month, len(giorni)) for m, giorni in mesi] == [(2, 1), (1, 1)]
+
+
+def test_un_giorno_ha_le_sue_prove_in_ordine_la_media_e_le_note(db_session):
+    esercizio, chi = _esercizio(), _giocatore()
+    _prove(esercizio, chi, [4, 9, 6], ogni=timedelta(minutes=5))
+    ultima = ChallengeAttempt.query.filter_by(user_id=chi, score=6).one()
+    ultima.notes = "panno lento"
+    db.session.commit()
+    [(_mese, [giorno])] = giorni_di_prove(esercizio, chi, ROMA)
+    assert [(p.scritta, p.record) for p in giorno.prove] == [
+        ("4", False),
+        ("9", True),
+        ("6", False),
+    ]
+    assert giorno.prove[0].testo == "21:00, 4 su 10"
+    assert (giorno.cifra, giorno.note, giorno.dove) == ("6,3", ["panno lento"], [])
+    # Il riepilogo suo ce l'ha solo chi si registra colpo per colpo.
+    assert {p.attempt_id for p in giorno.prove} == {None}
+
+
+def test_riuscito_o_no_conta_le_riuscite_del_giorno(db_session):
+    esercizio = _esercizio(pass_fail_only=True, max_score=None)
+    chi = _giocatore()
+    _prove(esercizio, chi, [1, 0, 1], ogni=timedelta(minutes=5))
+    [(_mese, [giorno])] = giorni_di_prove(esercizio, chi, ROMA)
+    assert giorno.cifra == "2 su 3"
+    assert [p.scritta for p in giorno.prove] == ["✓", "✗", "✓"]
 
 
 def test_il_confronto_e_nella_stessa_unita_della_propria_cifra(db_session):

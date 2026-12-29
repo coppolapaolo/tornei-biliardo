@@ -7,14 +7,15 @@
  *    del viewBox e del riquadro, comprese le bande di «xMidYMid meet»;
  * 3. trascinare la battente sposta il punto, e non lo fa uscire dal panno;
  * 4. «Conferma» manda l'ultimo punto, non quello del primo tocco;
- * 5. «Tavolo intero» richiude senza mandare niente;
+ * 5. «Indietro» richiude senza mandare niente;
  * 6. «Non è entrata» manda subito un colpo senza posizione;
  * 7. la risposta ridisegna sia «come sta andando» sia i comandi;
  * 8. annulla e chiudi chiamano le loro route; un errore si mostra e la pagina
  *    resta com'era;
  * 9. la variante scelta viaggia col colpo che apre la prova, e poi è ferma;
  * 10. con una variante ribaltata figura e panno si girano, e il punto toccato
- *    torna nelle coordinate del disegno (issue #539).
+ *    torna nelle coordinate del disegno (issue #539);
+ * 11. «Tutto il tavolo» allarga la vista e il conto dei punti la segue.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -52,7 +53,7 @@ const LOGIN = {
 
 // La scelta «da che parte»: la 7 è dritta, la 8 è il disegno ribaltato.
 const VARIANTI = `
-  <img class="c7-diagram__img">
+  <img data-disegno>
   <fieldset data-variant-picker>
     <input type="radio" name="variant_id" value="" checked>
     <input type="radio" name="variant_id" value="7">
@@ -69,7 +70,8 @@ function pagina({ risposte = [], varianti = "", asse = "x" } = {}) {
           data-msg-session="sessione scaduta">
        ${varianti}
        <div data-run-progress>
-         <div class="c7-cloth" data-cloth>
+         <div class="c7-cloth is-meta" data-cloth>
+           <button data-cloth-vista="-30 -30 1720 920" data-altra="Da vicino">Tutto il tavolo</button>
            <svg data-cloth-full data-vb="${VB}"></svg>
            <div data-cloth-zoom hidden>
              <svg data-cloth-zoomsvg data-vb="450 50 300 300">
@@ -182,7 +184,7 @@ const ok = () => ({
     assert.strictEqual(p.$("[data-cloth-marker]").getAttribute("cy"), "0");
   }
 
-  // 5. «Tavolo intero» richiude e non manda niente
+  // 5. «Indietro» richiude e non manda niente
   {
     const p = pagina();
     p.tocca(p.$("[data-cloth-full]"), 330, 230);
@@ -294,7 +296,7 @@ const ok = () => ({
   {
     const p = pagina({ varianti: VARIANTI, risposte: [ok()] });
     p.scegli(8);
-    assert.ok(p.$(".c7-diagram__img").classList.contains("is-mirrored"));
+    assert.ok(p.$("[data-disegno]").classList.contains("is-mirrored"));
     assert.strictEqual(p.$("[data-cloth]").dataset.mirror, "x");
     // (330, 230) sullo schermo è (300, 200) sul panno visto, (500, 200) nel disegno.
     p.tocca(p.$("[data-cloth-full]"), 330, 230);
@@ -317,6 +319,20 @@ const ok = () => ({
     p.scegli(7);
     assert.strictEqual(p.$("[data-cloth-zoom]").hidden, true);
     assert.strictEqual(p.$("[data-cloth]").dataset.mirror, undefined);
+  }
+
+  // 11. la vista cambia, e con lei la scala: un pixel diventa due unità
+  {
+    const p = pagina();
+    const comando = p.$("[data-cloth-vista]");
+    comando.click();
+    assert.strictEqual(comando.textContent, "Da vicino");
+    assert.strictEqual(p.$("[data-cloth]").classList.contains("is-meta"), false);
+    p.tocca(p.$("[data-cloth-full]"), 330, 130);
+    assert.strictEqual(p.$("[data-cloth-marker]").getAttribute("cx"), "630");
+    comando.click();
+    assert.strictEqual(comando.textContent, "Tutto il tavolo");
+    assert.strictEqual(p.$("[data-cloth-full]").dataset.vb, VB);
   }
 
   console.log("test_exercise_shots: ok");

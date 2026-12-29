@@ -406,7 +406,23 @@ class TestChallengeAttemptRoutes:
 
         response = client.get(f"/challenges/attempt/{test_attempt.id}")
         assert response.status_code == 200
-        assert b"Tentativo" in response.data
+        assert f"/challenges/attempt/{test_attempt.id}/complete" in response.text
+
+    def test_una_prova_chiusa_si_rilegge_fra_tutte_le_prove(
+        self, client, player_user, test_attempt
+    ):
+        with client.session_transaction() as sess:
+            sess["_user_id"] = player_user.get_id()
+        client.post(
+            f"/challenges/attempt/{test_attempt.id}/complete", data={"score": "8"}
+        )
+
+        response = client.get(f"/challenges/attempt/{test_attempt.id}")
+
+        assert response.status_code == 302
+        dove = response.location
+        assert f"/challenges/{test_attempt.challenge_id}/" in dove and "#g20" in dove
+        assert client.get(dove).status_code == 200
 
     def test_complete_attempt_score(self, client, player_user, test_attempt):
         """Test completing an attempt with score."""

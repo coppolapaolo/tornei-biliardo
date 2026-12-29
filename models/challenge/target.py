@@ -30,7 +30,7 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
-from typing import Any, List, Optional, Tuple
+from typing import Any, Iterable, List, Optional, Tuple
 
 from models.exceptions import ValidationError
 
@@ -46,6 +46,12 @@ ZONE_TYPE = "zone"
 #: Le due forme del bersaglio.
 RINGS = "rings"
 ZONE = "zone"
+
+#: Il tavolo con le sue sponde: origine e misure, come le vuole un ``viewBox``.
+_TAVOLO = (-30, -30, TABLE_LENGTH + 60, TABLE_WIDTH + 60)
+VISTA_INTERA = " ".join(str(misura) for misura in _TAVOLO)
+#: Quanto è larga la vista da vicino.
+_META = 600
 
 
 @dataclass(frozen=True)
@@ -115,6 +121,19 @@ class Target:
             )
         r = self.outer_radius
         return (self.x - r, self.y - r, self.x + r, self.y + r)
+
+    def vista(self, colpi: Iterable) -> str:
+        """Che pezzo di tavolo mostrare, come ``viewBox``: la metà del bersaglio.
+
+        Da vicino il punto si indica meglio. Se un colpo si è fermato fuori da
+        quella metà si mostra il tavolo intero, o sparirebbe.
+        """
+        x0 = max(_TAVOLO[0], min(self.x - _META / 2, TABLE_LENGTH + 30 - _META))
+        segni = [self.bounds[0], self.bounds[2]]
+        segni += [colpo.x for colpo in colpi if colpo.x is not None]
+        if min(segni) < x0 or max(segni) > x0 + _META:
+            return VISTA_INTERA
+        return f"{x0:g} {_TAVOLO[1]} {_META} {_TAVOLO[3]}"
 
     @property
     def max_points(self) -> int:

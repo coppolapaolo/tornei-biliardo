@@ -47,6 +47,8 @@ class Dispersion:
     bias_y: float
     headline: str
     detail: str
+    #: Falso quando gli arrivi sono sparsi attorno al centro.
+    ha_direzione: bool
 
     @property
     def count(self) -> int:
@@ -90,6 +92,7 @@ def read_dispersion(
         bias_y=round(scarto_y, 1),
         headline=titolo,
         detail=dettaglio,
+        ha_direzione=max(abs(lungo), abs(lato)) >= SOGLIA,
     )
 
 
