@@ -102,6 +102,10 @@ class Config:
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif"}
 
+    # A chi scrive il servizio di push se i nostri avvisi danno problemi: lo
+    # vuole lo standard VAPID (ADR-114). È l'indirizzo già pubblico in /privacy.
+    VAPID_CONTACT = "mailto:info@torneibiliardo.it"
+
     # I18n settings
     BABEL_DEFAULT_LOCALE = "it"
     BABEL_TRANSLATION_DIRECTORIES = "translations"
@@ -210,6 +214,11 @@ class Config:
             "GITHUB_FEEDBACK_REPO": (
                 os.environ.get("GITHUB_FEEDBACK_REPO") or "coppolapaolo/tornei-biliardo"
             ),
+            # La chiave con cui il server firma gli avvisi push (ADR-114). Si
+            # genera una volta con `scripts/genera_chiave_push.py`: cambiarla
+            # scollega tutti i telefoni. Assente = avvisi spenti, e le pagine
+            # non li propongono.
+            "VAPID_PRIVATE_KEY": os.environ.get("VAPID_PRIVATE_KEY"),
             # L'origine dei link nelle email (verifica, recupero password,
             # attivazione). Mai dalla richiesta in produzione: chi falsifica
             # l'header `Host` farebbe arrivare alla vittima un link verso il

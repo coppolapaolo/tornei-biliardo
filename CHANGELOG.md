@@ -19,6 +19,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
+  cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
+  arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie
+  quali ricevere. Sull'iPhone serve prima aggiungere Biliardo alla schermata
+  Home. Niente app da scaricare: è sempre il sito (ADR-114).
 - **«Oggi» ti dice subito che cosa fare, col disegno davanti.** La seduta a metà
   ha una bilia per ogni esercizio, piena se è fatto. Gli ultimi sette giorni sono
   i rombi della sponda, e ogni obiettivo ha il suo arco e porta ad allenarsi.

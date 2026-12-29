@@ -6,6 +6,7 @@ This package contains all player-related routes decomposed into logical modules:
 - competitions: Gara inscriptions, history
 - matches: Match operations, rack management
 - notifications: Notifications, venue manager requests
+- avvisi: Gli avvisi sul telefono (ADR-114)
 - challenges: Challenge system integration
 - percorsi: I percorsi di scoperta (ADR-107)
 - statistiche: Le statistiche personali (ADR-111)
@@ -26,6 +27,7 @@ from . import (  # noqa: F401,E402
     competitions,
     matches,
     notifications,
+    avvisi,
     challenges,
     geo,
     percorsi,

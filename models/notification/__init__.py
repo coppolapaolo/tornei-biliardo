@@ -12,6 +12,7 @@ from .models import (
     NotificationPriority,
     NotificationStatus,
 )
+from .push_models import PushExclusion, PushSubscription
 from .services import NotificationService
 
 __all__ = [
@@ -19,6 +20,8 @@ __all__ = [
     "Notification",
     "NotificationPreference",
     "NotificationTemplate",
+    "PushExclusion",
+    "PushSubscription",
     # Enums
     "NotificationType",
     "NotificationPriority",

@@ -84,6 +84,19 @@ def index():
     return render_template("vicino_a_te.html", **contesto)
 
 
+@main_bp.route("/sw.js")
+def service_worker():
+    """Il service worker degli avvisi (ADR-114), servito dalla radice.
+
+    Un service worker governa solo gli indirizzi sotto il proprio, e gli
+    avvisi aprono pagine di tutto il sito. ``no-cache`` perché il browser
+    prenda subito la versione nuova.
+    """
+    risposta = current_app.send_static_file("js/sw.js")
+    risposta.headers["Cache-Control"] = "no-cache"
+    return risposta
+
+
 @main_bp.route("/privacy")
 def privacy_policy():
     """Informativa privacy e cookie - pagina pubblica.

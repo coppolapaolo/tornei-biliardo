@@ -654,6 +654,17 @@
     <script src="{{ url_for('static', filename='js/prove-in-attesa.js') }}?v={{ config.ASSET_VERSION }}"
             data-persona="{{ current_user.id }}"
             data-msg-error="{{ _('Non è stato possibile registrare la prova.') }}"></script>
+    {% if push_attivo() %}
+    {# Gli avvisi sul telefono (ADR-114). In ogni pagina, perché chi rientra
+       torna a riceverli senza riattivarli. #}
+    <script src="{{ url_for('static', filename='js/avvisi-push.js') }}?v={{ config.ASSET_VERSION }}"
+            data-chiave="{{ push_chiave_pubblica() }}"
+            {% if session.get('push_dispositivo_id') %}data-registrato="1"{% endif %}
+            data-url-registra="{{ url_for('player.registra_dispositivo') }}"
+            data-url-dimentica="{{ url_for('player.dimentica_dispositivo') }}"
+            data-url-prova="{{ url_for('player.prova_avviso') }}"
+            data-msg-errore="{{ _('Non è riuscito. Riprova fra poco.') }}"></script>
+    {% endif %}
     {% endif %}
     {# La cifra del punteggio che cambia salta: sul tabellone via
        `c7ScorePop.segna`, sulla card verticale confrontando con quello che

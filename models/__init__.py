@@ -118,6 +118,7 @@ from .notification.models import (
     NotificationPriority,
     NotificationStatus,
 )
+from .notification.push_models import PushExclusion, PushSubscription
 from .live_event import LiveEvent
 from .location.models import (
     BilliardHall,
@@ -265,6 +266,8 @@ __all__ = [
     # Notification domain models (Phase 3)
     "Notification",
     "NotificationPreference",
+    "PushExclusion",
+    "PushSubscription",
     "NotificationTemplate",
     "NotificationType",
     "NotificationPriority",
