@@ -61,7 +61,7 @@ def _avvisati(proponente, *, sala=None, luogo=None) -> list[int]:
         distance=5,
     )
     notifiche = Notification.query.filter_by(
-        notification_type=NotificationType.MATCH_PROPOSAL,
+        notification_type=NotificationType.MATCH_OPEN_PROPOSAL,
         action_url=f"/match/proposals/{proposta.id}",
     ).all()
     return sorted(n.user_id for n in notifiche)

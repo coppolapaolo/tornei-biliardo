@@ -632,6 +632,18 @@ def create_app(config_name=None, *, da_script: bool = False):
 
         return {"feature_visible": feature_visible, "url_visible": url_visible}
 
+    # Gli avvisi push partono dopo il salvataggio della notifica (ADR-114).
+    from models.notification import push_sending
+
+    push_sending.registra_ascoltatore()
+
+    @app.context_processor
+    def inject_push():
+        return {
+            "push_attivo": push_sending.push_attivo,
+            "push_chiave_pubblica": push_sending.chiave_pubblica,
+        }
+
     @app.context_processor
     def inject_grantable_roles():
         """I ruoli concedibili di un utente, per le schermate che li assegnano.

@@ -228,6 +228,14 @@ salvati non coincidono con quelli che il codice ricalcolerebbe sui dati
 invariati. In quel caso non va forzato: il messaggio dice dove sta la
 differenza, che è un guasto da capire prima.
 
+## Gli avvisi sul telefono
+
+Si accendono con una variabile nel file WSGI, `VAPID_PRIVATE_KEY` (ADR-114).
+La stampa `venv/bin/python scripts/genera_chiave_push.py`, **una volta sola**:
+cambiarla scollega tutti i telefoni. Poi Reload. Senza, gli avvisi sono spenti
+e le pagine non ne parlano. La prova: «Manda una prova» in Notifiche → Avvisi
+sul telefono.
+
 ## Env di produzione negli script da console/task
 
 Console e scheduled task sono processi separati e **non ereditano** le variabili

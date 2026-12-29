@@ -218,6 +218,13 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.mark_all_notifications_read": {"player", "director"},
     "player.delete_selected_notifications": {"player", "director"},
     "player.update_auto_delete": {"player", "director"},
+    # Avvisi sul telefono (ADR-114)
+    "player.avvisi": {"player", "director"},
+    "player.scegli_avvisi": {"player", "director"},
+    "player.registra_dispositivo": {"player", "director"},
+    "player.dimentica_dispositivo": {"player", "director"},
+    "player.prova_avviso": {"player", "director"},
+    "player.apri_notifica": {"player", "director"},
     # Privacy controls (hide/show personal history items + privacy_settings page)
     "player.privacy_settings": {"player", "director"},
     "player.hide_match": {"player", "director"},
@@ -774,6 +781,8 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
 INFRASTRUCTURE_ALLOWLIST: set[str] = {
     "static",
     "health",
+    # Lo rilegge il browser da solo, anche a sessione finita (ADR-114)
+    "main.service_worker",
     # MVP polling
     "sse.poll_gara",
     "sse.poll_match",

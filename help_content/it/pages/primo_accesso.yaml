@@ -5,7 +5,7 @@ audience: [tutti]
 minutes: 3
 summary: "Creare l'account, confermare l'email ed entrare la prima volta. Sono cinque minuti, una volta sola."
 screens: [auth.register, auth.login, auth.forgot_password, auth.verify_email, auth.diagnosi_cookie, onboarding.onboarding, main.riscatta_giocatore, riscatto.omonimi, auth.activate_account]
-related: [iscriversi_a_una_gara, profilo_e_statistiche]
+related: [notifiche, iscriversi_a_una_gara, profilo_e_statistiche]
 
 blocks:
   - type: text
@@ -76,6 +76,12 @@ blocks:
       L'app aggiunta alla schermata Home tiene i suoi dati separati da quelli
       di Safari: la prima volta che la apri ti chiede di accedere di nuovo,
       anche se nel browser eri già entrato. Succede una volta sola.
+
+  - type: text
+    text: >-
+      Fatto questo, puoi [ricevere le notifiche sul
+      telefono](/aiuto/account/notifiche#telefono) anche ad app chiusa: una
+      sfida, una risposta, una gara che cambia.
 
   - type: heading
     id: prima_volta

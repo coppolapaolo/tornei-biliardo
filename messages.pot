@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 12:43+0000\n"
+"POT-Creation-Date: 2026-12-29 13:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,27 +21,27 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr ""
 
-#: app.py:1069 templates/errors/403.html:3
+#: app.py:1084 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr ""
 
-#: app.py:1087
+#: app.py:1102
 msgid "Non è il tuo turno"
 msgstr ""
 
-#: app.py:1088
+#: app.py:1103
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1089
+#: app.py:1104
 msgid "Riprova fra un momento"
 msgstr ""
 
-#: app.py:1108
+#: app.py:1123
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1122
+#: app.py:1137
 msgid "Tiro non valido"
 msgstr ""
 
@@ -142,8 +142,8 @@ msgstr ""
 #: templates/components/_vicino_a_te.html:118
 #: templates/direttore/_card_partita.html:217
 #: templates/direttore/_menu_turno.html:24 templates/direttore/_partite.html:93
-#: templates/individual_match/dashboard.html:128
-#: templates/individual_match/dashboard.html:185
+#: templates/individual_match/dashboard.html:131
+#: templates/individual_match/dashboard.html:188
 #: templates/individual_match/matches.html:73
 #: templates/individual_match/matches.html:171
 #: templates/individual_match/quick_match.html:66
@@ -156,7 +156,7 @@ msgstr ""
 
 #: models/campionato/showcase_view.py:133
 #: templates/components/_player_dashboard_content.html:35
-#: templates/individual_match/proposal_detail.html:42
+#: templates/individual_match/proposal_detail.html:43
 msgid "Aperta"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 #: templates/components/_match_status_labels.html:22
 #: templates/direttore/_card_partita.html:219
 #: templates/direttore/_partite.html:95
-#: templates/individual_match/dashboard.html:170
+#: templates/individual_match/dashboard.html:173
 #: templates/individual_match/matches.html:72
 #: templates/individual_match/matches.html:179 utils/status_ui.py:192
 msgid "Da giocare"
@@ -411,8 +411,9 @@ msgstr ""
 msgid "Questo esercizio ha già delle prove registrate"
 msgstr ""
 
-#: models/challenge/authoring.py:270 models/challenge/profile_service.py:94
-#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:86
+#: models/challenge/authoring.py:258 models/challenge/authoring.py:313
+#: models/challenge/profile_service.py:94 models/challenge/rating_service.py:61
+#: models/challenge/shot_service.py:86
 #: models/competition/gara_challenge_service.py:82
 #: models/training_sheet/services.py:271
 #: routes/admin/competition/challenges.py:178
@@ -420,26 +421,38 @@ msgstr ""
 msgid "Esercizio non trovato"
 msgstr ""
 
-#: models/challenge/authoring.py:287
+#: models/challenge/authoring.py:265
+msgid ""
+"Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
+"toglierlo, cambia prima «Come si conta»."
+msgstr ""
+
+#: models/challenge/authoring.py:275
+msgid ""
+"Questo esercizio ha già delle prove, contate con i punti di prima. Per "
+"cambiarli duplicalo, e cambia la copia."
+msgstr ""
+
+#: models/challenge/authoring.py:330
 msgid "Alla copia manca l'immagine"
 msgstr ""
 
-#: models/challenge/authoring.py:337
+#: models/challenge/authoring.py:380
 msgid "Colpo per colpo l'esercizio è a punteggio, non riuscito o no."
 msgstr ""
 
-#: models/challenge/authoring.py:343
+#: models/challenge/authoring.py:386
 #, python-format
 msgid "Di' quanti colpi ha una prova: da %(min)s a %(max)s."
 msgstr ""
 
-#: models/challenge/authoring.py:361
+#: models/challenge/authoring.py:404
 msgid ""
 "Colpo per colpo serve un bersaglio: l'esercizio va disegnato, e nel "
 "disegno va messo il bersaglio."
 msgstr ""
 
-#: models/challenge/authoring.py:407 routes/challenge.py:664
+#: models/challenge/authoring.py:450
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr ""
 
@@ -790,11 +803,11 @@ msgstr ""
 msgid "Col totale"
 msgstr ""
 
-#: models/challenge/recording.py:53 templates/challenge/form.html:193
+#: models/challenge/recording.py:53
 msgid "Colpo per colpo"
 msgstr ""
 
-#: models/challenge/recording.py:54 templates/challenge/form.html:198
+#: models/challenge/recording.py:54 templates/challenge/_come_si_conta.html:39
 msgid "Con estrazione"
 msgstr ""
 
@@ -911,11 +924,11 @@ msgstr ""
 msgid "non riuscita"
 msgstr ""
 
-#: models/challenge/storia.py:274
+#: models/challenge/storia.py:276
 msgid "Chi ha la tua forza"
 msgstr ""
 
-#: models/challenge/storia.py:280
+#: models/challenge/storia.py:282
 msgid "Chi l'ha provato"
 msgstr ""
 
@@ -938,12 +951,13 @@ msgstr[1] ""
 msgid "Fondamentali"
 msgstr ""
 
-#: models/challenge/vocabulary.py:101 templates/challenge/builder.html:68
-#: templates/challenge/builder.html:114 templates/challenge/builder.html:493
+#: models/challenge/vocabulary.py:101 templates/challenge/_disegnatore.html:29
+#: templates/challenge/_disegnatore.html:77
+#: templates/challenge/_disegnatore.html:362
 msgid "Tiro"
 msgstr ""
 
-#: models/challenge/vocabulary.py:102 templates/challenge/builder.html:490
+#: models/challenge/vocabulary.py:102 templates/challenge/_disegnatore.html:360
 msgid "Battente"
 msgstr ""
 
@@ -987,7 +1001,7 @@ msgstr ""
 msgid "spin"
 msgstr ""
 
-#: models/challenge/vocabulary.py:137 templates/challenge/builder.html:494
+#: models/challenge/vocabulary.py:137 templates/challenge/_disegnatore.html:363
 msgid "forza"
 msgstr ""
 
@@ -1551,14 +1565,14 @@ msgid "Un giocatore fittizio gioca solo nella sua prova"
 msgstr ""
 
 #: models/competition/inscription_service.py:193
-#: models/competition/showcase_view.py:458 routes/main.py:607
+#: models/competition/showcase_view.py:458 routes/main.py:620
 #: templates/components/_unified_cards.html:81
 #: templates/direttore/_fase_iscrizioni.html:36
 msgid "Iscrizioni non ancora aperte"
 msgstr ""
 
 #: models/competition/inscription_service.py:195
-#: models/competition/showcase_view.py:459 routes/main.py:618
+#: models/competition/showcase_view.py:459 routes/main.py:631
 #: templates/components/_tessera_gara.html:46
 #: templates/components/_tessera_playoff.html:55
 msgid "Iscrizioni chiuse"
@@ -2143,7 +2157,7 @@ msgid "%(campionato)s · gara %(n)s"
 msgstr ""
 
 #: models/competition/showcase_view.py:449
-#: models/competition/showcase_view.py:650 routes/main.py:637
+#: models/competition/showcase_view.py:650 routes/main.py:650
 #: templates/direttore/_fase_conclusa.html:27
 #: templates/direttore/_fase_conclusa.html:75
 #: templates/player/giudizio_gara.html:16
@@ -3498,7 +3512,7 @@ msgstr ""
 #: templates/components/_history_matches_tab.html:104
 #: templates/components/_player_recent_matches.html:52
 #: templates/components/_sfide_in_corso.html:78
-#: templates/individual_match/dashboard.html:245
+#: templates/individual_match/dashboard.html:248
 msgid "Apri la sfida"
 msgstr ""
 
@@ -3527,7 +3541,7 @@ msgstr ""
 #: templates/components/_history_matches_tab.html:109
 #: templates/components/_match_result_row.html:184
 #: templates/components/_player_recent_matches.html:57
-#: templates/individual_match/dashboard.html:203
+#: templates/individual_match/dashboard.html:206
 #: templates/individual_match/matches.html:209
 #: templates/individual_match/pending_confirmations.html:80
 #: templates/individual_match/revisione.html:83
@@ -3772,7 +3786,7 @@ msgstr ""
 
 #: models/individual_match/quick_match_service.py:532
 #: templates/components/_match_card.html:247
-#: templates/individual_match/proposal_detail.html:111
+#: templates/individual_match/proposal_detail.html:116
 msgid "Vai alla partita"
 msgstr ""
 
@@ -3854,7 +3868,7 @@ msgid "%(player)s ha rifiutato la tua proposta di sfida%(location)s"
 msgstr ""
 
 #: models/individual_match/services.py:201
-#: templates/individual_match/proposal_detail.html:209
+#: templates/individual_match/proposal_detail.html:214
 #: templates/individual_match/proposals.html:266
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:76
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:108
@@ -4680,7 +4694,137 @@ msgstr ""
 msgid "Iscrizione a Gara"
 msgstr ""
 
-#: models/notification/services.py:136
+#: models/notification/push_kinds.py:35 templates/base.html:481
+msgid "Sfide"
+msgstr ""
+
+#: models/notification/push_kinds.py:36
+#: templates/admin/campionato_detail.html:98
+#: templates/admin/campionato_wizard_step2.html:42
+#: templates/components/_campionato_gare.html:37
+#: templates/components/_campionato_general_classification.html:61
+#: templates/components/_history_gare_tab.html:14
+#: templates/components/_history_gare_tab.html:50
+#: templates/components/_storico_seg.html:4
+#: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
+#: templates/player/statistiche/_guscio.html:29
+#: templates/player/statistiche/panoramica.html:34
+#: templates/public/campionato_detail.html:51
+#: templates/public/campionatos_list.html:67
+#: templates/public/garas_list.html:59
+msgid "Gare"
+msgstr ""
+
+#: models/notification/push_kinds.py:37
+msgid "Allenamento e altro"
+msgstr ""
+
+#: models/notification/push_kinds.py:43
+msgid "Inviti a una sfida"
+msgstr ""
+
+#: models/notification/push_kinds.py:44
+msgid "Qualcuno vuole giocare proprio con te."
+msgstr ""
+
+#: models/notification/push_kinds.py:50
+msgid "Proposte aperte a tutti"
+msgstr ""
+
+#: models/notification/push_kinds.py:52
+msgid ""
+"Qualcuno cerca un avversario in una sala dove hai giocato o dove ti sei "
+"detto disponibile."
+msgstr ""
+
+#: models/notification/push_kinds.py:60
+msgid "Risposte e annullamenti"
+msgstr ""
+
+#: models/notification/push_kinds.py:61
+msgid "Una proposta accettata, rifiutata o scaduta, una sfida tolta."
+msgstr ""
+
+#: models/notification/push_kinds.py:71
+msgid "Promemoria"
+msgstr ""
+
+#: models/notification/push_kinds.py:72
+msgid "Due o tre ore prima di una sfida fissata."
+msgstr ""
+
+#: models/notification/push_kinds.py:79
+msgid "Risultati da confermare"
+msgstr ""
+
+#: models/notification/push_kinds.py:80
+msgid "Il tuo avversario ha firmato e aspetta te."
+msgstr ""
+
+#: models/notification/push_kinds.py:86
+#: templates/components/_separated_dashboard_content.html:58
+msgid "Le tue gare"
+msgstr ""
+
+#: models/notification/push_kinds.py:87
+msgid "Iscrizioni, cambi di data o di sala, risultati corretti."
+msgstr ""
+
+#: models/notification/push_kinds.py:101
+msgid "Inviti ai playoff"
+msgstr ""
+
+#: models/notification/push_kinds.py:102
+msgid "Ti sei qualificato e devi dire se ci sei."
+msgstr ""
+
+#: models/notification/push_kinds.py:111
+msgid "Gare da giudicare"
+msgstr ""
+
+#: models/notification/push_kinds.py:112
+msgid "A gara conclusa, il voto a com'è andata."
+msgstr ""
+
+#: models/notification/push_kinds.py:118
+msgid "Gare vicino a te"
+msgstr ""
+
+#: models/notification/push_kinds.py:119
+msgid "Le gare nella tua zona e le richieste di chi vuole giocare."
+msgstr ""
+
+#: models/notification/push_kinds.py:131 templates/sheet/index.html:15
+msgid "Schede di allenamento"
+msgstr ""
+
+#: models/notification/push_kinds.py:132
+msgid "Quello che succede fra te e i tuoi istruttori o allievi."
+msgstr ""
+
+#: models/notification/push_kinds.py:145
+#: templates/components/_training_rooms.html:28 templates/exam/catalog.html:12
+#: templates/player/history.html:34
+msgid "Esami"
+msgstr ""
+
+#: models/notification/push_kinds.py:146
+msgid "Richieste, appuntamenti ed esiti."
+msgstr ""
+
+#: models/notification/push_kinds.py:166 templates/sheet/readers.html:145
+msgid "Tutto il resto"
+msgstr ""
+
+#: models/notification/push_kinds.py:167
+msgid "Ruoli, account, segnalazioni e messaggi del sito."
+msgstr ""
+
+#: models/notification/push_service.py:77
+msgid "Questo browser non può ricevere gli avvisi."
+msgstr ""
+
+#: models/notification/services.py:138
 #, python-format
 msgid "Prova · %(titolo)s"
 msgstr ""
@@ -5922,7 +6066,7 @@ msgstr ""
 #: templates/direttore/preparazione/_turni.html:172
 #: templates/individual_match/create_proposal.html:123
 #: templates/individual_match/edit_match.html:75
-#: templates/individual_match/proposal_detail.html:55
+#: templates/individual_match/proposal_detail.html:56
 #: templates/individual_match/quick_match.html:94
 #: templates/individual_match/quick_match.html:137
 #: templates/individual_match/scored_match.html:101
@@ -6398,8 +6542,8 @@ msgstr ""
 msgid "in triangoli, per categoria"
 msgstr ""
 
-#: models/storia/etichette.py:232 templates/challenge/form.html:83
-#: templates/challenge/form.html:134
+#: models/storia/etichette.py:232 templates/challenge/_racconta.html:30
+#: templates/challenge/_racconta.html:81
 msgid "nessuna"
 msgstr ""
 
@@ -6427,7 +6571,7 @@ msgstr ""
 msgid "come l'app"
 msgstr ""
 
-#: models/storia/etichette.py:268 templates/challenge/builder.html:320
+#: models/storia/etichette.py:268 templates/challenge/_disegnatore.html:285
 #: templates/components/_tabellone_macros.html:104
 #: templates/direttore/impostazioni.html:89 templates/player/venues.html:31
 msgid "nessuno"
@@ -7092,7 +7236,7 @@ msgstr ""
 msgid "Se non eri tu, ignora questa email."
 msgstr ""
 
-#: models/user/attivazione.py:282 routes/auth.py:381
+#: models/user/attivazione.py:282 routes/auth.py:385
 msgid "Link di attivazione non valido o scaduto."
 msgstr ""
 
@@ -7430,31 +7574,31 @@ msgstr ""
 msgid "Registrazione completata! Controlla la tua email per verificare l'account."
 msgstr ""
 
-#: routes/auth.py:299
+#: routes/auth.py:303
 msgid "Inserisci l'indirizzo email del tuo account."
 msgstr ""
 
-#: routes/auth.py:305
+#: routes/auth.py:309
 msgid "Se l'email esiste, riceverai un link per resettare la password."
 msgstr ""
 
-#: routes/auth.py:315
+#: routes/auth.py:319
 msgid "Non siamo riusciti a inviare l'email. Riprova fra qualche minuto."
 msgstr ""
 
-#: routes/auth.py:335 routes/auth.py:357
+#: routes/auth.py:339 routes/auth.py:361
 msgid "Token non valido o scaduto."
 msgstr ""
 
-#: routes/auth.py:343 routes/auth.py:389
+#: routes/auth.py:347 routes/auth.py:393
 msgid "Le password non coincidono."
 msgstr ""
 
-#: routes/auth.py:350
+#: routes/auth.py:354
 msgid "Password aggiornata con successo! Ora puoi effettuare il login."
 msgstr ""
 
-#: routes/auth.py:402
+#: routes/auth.py:406
 msgid ""
 "Account attivato! Accedi con il nome utente e la password che hai scelto:"
 " le tue partite ti aspettano."
@@ -7477,124 +7621,112 @@ msgstr ""
 msgid "Obiettivo lasciato."
 msgstr ""
 
-#: routes/challenge.py:351
+#: routes/challenge.py:355
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr ""
 
-#: routes/challenge.py:383
+#: routes/challenge.py:387
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr ""
 
-#: routes/challenge.py:387
+#: routes/challenge.py:391
 msgid "Esercizio aggiornato."
 msgstr ""
 
-#: routes/challenge.py:402
-msgid "Serve la foto della disposizione"
+#: routes/challenge.py:411
+msgid "Serve il disegno, o una foto della disposizione"
 msgstr ""
 
-#: routes/challenge.py:410
+#: routes/challenge.py:420
 msgid "Copia creata."
 msgstr ""
 
-#: routes/challenge.py:410 routes/challenge.py:809
+#: routes/challenge.py:420
 msgid "Esercizio creato."
 msgstr ""
 
-#: routes/challenge.py:584 routes/challenge.py:875 routes/challenge.py:878
+#: routes/challenge.py:594 routes/challenge.py:752 routes/challenge.py:755
 msgid "Questo esercizio non è più disponibile."
 msgstr ""
 
-#: routes/challenge.py:589
+#: routes/challenge.py:599
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:615
+#: routes/challenge.py:625
 msgid "Tentativo iniziato."
 msgstr ""
 
-#: routes/challenge.py:653
+#: routes/challenge.py:657
 msgid "Manca il disegno da salvare"
 msgstr ""
 
-#: routes/challenge.py:658
+#: routes/challenge.py:661
 msgid "L'immagine del disegno non è arrivata"
 msgstr ""
 
-#: routes/challenge.py:730
-msgid ""
-"Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
-"toglierlo, cambia prima «Come si registra»."
-msgstr ""
-
-#: routes/challenge.py:765
-msgid ""
-"Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
-"da «Modifica l'esercizio», qui salva solo il disegno."
-msgstr ""
-
-#: routes/challenge.py:830
+#: routes/challenge.py:708
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr ""
 
-#: routes/challenge.py:849
+#: routes/challenge.py:726
 msgid "Disegno aggiornato."
 msgstr ""
 
-#: routes/challenge.py:882
+#: routes/challenge.py:759
 msgid "Gli amministratori non provano gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:944 routes/challenge.py:1352
+#: routes/challenge.py:821 routes/challenge.py:1229
 msgid "Prova registrata."
 msgstr ""
 
-#: routes/challenge.py:980
+#: routes/challenge.py:857
 msgid "Non c'è nessuna prova da annullare."
 msgstr ""
 
-#: routes/challenge.py:1003 routes/challenge.py:1284
+#: routes/challenge.py:880 routes/challenge.py:1161
 msgid "Prova annullata."
 msgstr ""
 
-#: routes/challenge.py:1157
+#: routes/challenge.py:1034
 msgid "Il punto sul panno non è leggibile."
 msgstr ""
 
-#: routes/challenge.py:1317
+#: routes/challenge.py:1194
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr ""
 
-#: routes/challenge.py:1429 routes/sheet/run.py:274
+#: routes/challenge.py:1306 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr ""
 
-#: routes/challenge.py:1662
+#: routes/challenge.py:1517
 msgid "Tentativo registrato."
 msgstr ""
 
-#: routes/challenge.py:1706 templates/challenge/catalog.html:128
+#: routes/challenge.py:1561 templates/challenge/catalog.html:128
 #: templates/player/challenge_detail.html:286
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr ""
 
-#: routes/challenge.py:1743
+#: routes/challenge.py:1598
 msgid "Voto registrato."
 msgstr ""
 
-#: routes/challenge.py:1806
+#: routes/challenge.py:1661
 msgid "Esercizio di gara avviato."
 msgstr ""
 
-#: routes/challenge.py:1852
+#: routes/challenge.py:1707
 msgid "Esercizio di gara registrato."
 msgstr ""
 
-#: routes/challenge.py:1889
+#: routes/challenge.py:1744
 msgid "Esercizio non trovato."
 msgstr ""
 
-#: routes/challenge.py:1902
+#: routes/challenge.py:1757
 msgid "Non hai i permessi per questo esercizio."
 msgstr ""
 
@@ -7736,7 +7868,7 @@ msgstr ""
 #: templates/components/_history_filters.html:89
 #: templates/components/_history_filters.html:121
 #: templates/components/_history_filters.html:152
-#: templates/exam/catalog.html:66 templates/individual_match/dashboard.html:323
+#: templates/exam/catalog.html:66 templates/individual_match/dashboard.html:326
 #: templates/individual_match/matches.html:71
 #: templates/istruttore/allievi.html:101
 #: templates/public/campionatos_list.html:26
@@ -7816,94 +7948,94 @@ msgstr ""
 msgid "Corso chiuso. Resta nello storico."
 msgstr ""
 
-#: routes/main.py:412
+#: routes/main.py:425
 msgid "Senza data"
 msgstr ""
 
-#: routes/main.py:559
+#: routes/main.py:572
 #, python-format
 msgid "Iscrizioni dal %(start)s al %(end)s."
 msgstr ""
 
-#: routes/main.py:565
+#: routes/main.py:578
 #, python-format
 msgid "Iscrizioni aperte fino al %(end)s."
 msgstr ""
 
-#: routes/main.py:570
+#: routes/main.py:583
 #, python-format
 msgid "Iscrizioni aperte dal %(start)s."
 msgstr ""
 
-#: routes/main.py:576
+#: routes/main.py:589
 msgid "Sei già iscritto"
 msgstr ""
 
-#: routes/main.py:577
+#: routes/main.py:590
 #, python-format
 msgid "Risulti iscritto a %(gara)s."
 msgstr ""
 
-#: routes/main.py:583
+#: routes/main.py:596
 msgid "Sei in lista d'attesa"
 msgstr ""
 
-#: routes/main.py:585
+#: routes/main.py:598
 #, python-format
 msgid ""
 "Sei in lista d'attesa per %(gara)s, in posizione %(position)s. Se si "
 "libera un posto entri automaticamente."
 msgstr ""
 
-#: routes/main.py:595
+#: routes/main.py:608
 msgid "Puoi iscriverti"
 msgstr ""
 
-#: routes/main.py:597
+#: routes/main.py:610
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono aperte: premi «Iscriviti» per confermare."
 msgstr ""
 
-#: routes/main.py:609
+#: routes/main.py:622
 #, python-format
 msgid "Le iscrizioni a %(gara)s non sono ancora aperte."
 msgstr ""
 
-#: routes/main.py:619
+#: routes/main.py:632
 #, python-format
 msgid "Le iscrizioni a %(gara)s sono chiuse."
 msgstr ""
 
-#: routes/main.py:626
+#: routes/main.py:639
 msgid "Gara già iniziata"
 msgstr ""
 
-#: routes/main.py:628
+#: routes/main.py:641
 #, python-format
 msgid ""
 "%(gara)s è già iniziata: non è più possibile iscriversi, ma puoi seguire "
 "i risultati da questa pagina."
 msgstr ""
 
-#: routes/main.py:639
+#: routes/main.py:652
 #, python-format
 msgid "%(gara)s è conclusa: qui trovi la classifica finale."
 msgstr ""
 
-#: routes/main.py:647 templates/direttore/_fase_conclusa.html:24
+#: routes/main.py:660 templates/direttore/_fase_conclusa.html:24
 msgid "Gara annullata"
 msgstr ""
 
-#: routes/main.py:648
+#: routes/main.py:661
 #, python-format
 msgid "%(gara)s è stata annullata."
 msgstr ""
 
-#: routes/main.py:654
+#: routes/main.py:667
 msgid "Iscrizione non riuscita"
 msgstr ""
 
-#: routes/main.py:656
+#: routes/main.py:669
 #, python-format
 msgid ""
 "Non è stato possibile iscriverti a %(gara)s. Riprova dal pulsante "
@@ -9481,6 +9613,26 @@ msgstr ""
 msgid "Accesso negato."
 msgstr ""
 
+#: routes/player/avvisi.py:54
+msgid "Scelte salvate."
+msgstr ""
+
+#: routes/player/avvisi.py:96
+msgid "Gli avvisi funzionano"
+msgstr ""
+
+#: routes/player/avvisi.py:97
+msgid "Quando qualcuno ti sfida lo saprai così."
+msgstr ""
+
+#: routes/player/avvisi.py:103
+msgid "L'avviso non è partito. Spegni e riaccendi gli avvisi qui."
+msgstr ""
+
+#: routes/player/avvisi.py:105
+msgid "Avviso spedito."
+msgstr ""
+
 #: routes/player/challenges.py:96
 msgid "Non hai accesso a questo esercizio"
 msgstr ""
@@ -9927,9 +10079,11 @@ msgstr ""
 msgid "Informazione"
 msgstr ""
 
-#: templates/base.html:410 templates/base.html:680
+#: templates/base.html:410 templates/base.html:691
 #: templates/challenge/_lente.html:5 templates/challenge/finished.html:59
-#: templates/challenge/form.html:27 templates/challenge/summary.html:80
+#: templates/challenge/form.html:21 templates/challenge/nuovo.html:24
+#: templates/challenge/nuovo.html:30 templates/challenge/nuovo.html:46
+#: templates/challenge/nuovo.html:108 templates/challenge/summary.html:80
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
@@ -9964,10 +10118,6 @@ msgstr ""
 #: templates/base.html:476 templates/components/_vicino_a_te.html:150
 #: templates/vicino_a_te.html:198
 msgid "Sale"
-msgstr ""
-
-#: templates/base.html:481
-msgid "Sfide"
 msgstr ""
 
 #: templates/base.html:494 templates/components/_user_menu.html:8
@@ -10065,7 +10215,7 @@ msgstr ""
 msgid "Conferma"
 msgstr ""
 
-#: templates/base.html:621 templates/base.html:699
+#: templates/base.html:621 templates/base.html:710
 msgid "Close"
 msgstr ""
 
@@ -10080,9 +10230,10 @@ msgstr ""
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
 #: templates/admin/venue_manager_requests.html:143 templates/base.html:625
-#: templates/base.html:712 templates/challenge/_training_board.html:102
-#: templates/challenge/builder.html:32 templates/challenge/builder.html:459
-#: templates/challenge/form.html:41
+#: templates/base.html:723 templates/challenge/_disegnatore.html:320
+#: templates/challenge/_training_board.html:102
+#: templates/challenge/builder.html:20 templates/challenge/builder.html:26
+#: templates/challenge/form.html:33 templates/challenge/nuovo.html:45
 #: templates/components/_campionato_create_modal.html:35
 #: templates/components/_campionato_edit_form.html:336
 #: templates/components/_gara_edit_form.html:474
@@ -10122,61 +10273,67 @@ msgstr ""
 msgid "Non è stato possibile registrare la prova."
 msgstr ""
 
-#: templates/base.html:678
+#: templates/base.html:666
+msgid "Non è riuscito. Riprova fra poco."
+msgstr ""
+
+#: templates/base.html:689
 msgid "Aiuto"
 msgstr ""
 
-#: templates/base.html:679
+#: templates/base.html:690
 msgid "Leggi nella guida"
 msgstr ""
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:681
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:692
+#: templates/challenge/nuovo.html:53 templates/challenge/nuovo.html:62
+#: templates/challenge/nuovo.html:84
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr ""
 
-#: templates/base.html:682 templates/components/_page_modal.html:31
+#: templates/base.html:693 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr ""
 
-#: templates/base.html:683
+#: templates/base.html:694
 msgid "Salta"
 msgstr ""
 
-#: templates/base.html:684
+#: templates/base.html:695
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr ""
 
-#: templates/base.html:685
+#: templates/base.html:696
 msgid "Presentazione"
 msgstr ""
 
-#: templates/base.html:698
+#: templates/base.html:709
 msgid "Save Reset Snapshot"
 msgstr ""
 
-#: templates/base.html:703
+#: templates/base.html:714
 msgid "Nome snapshot"
 msgstr ""
 
-#: templates/base.html:707
+#: templates/base.html:718
 msgid "Descrizione (opzionale)"
 msgstr ""
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:713
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:724
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
 #: templates/components/_preset_modulo.html:47
 #: templates/direttore/_squadre_categorie.html:271
 #: templates/individual_match/edit_match.html:119
-#: templates/istruttore/gruppo.html:223
+#: templates/istruttore/gruppo.html:223 templates/player/avvisi.html:34
 #: templates/player/privacy_settings.html:98
 #: templates/player/profile_edit.html:80 templates/player/roles.html:99
 msgid "Salva"
@@ -10247,8 +10404,8 @@ msgstr ""
 #: templates/components/_tessera_playoff.html:119
 #: templates/components/_unified_cards.html:110
 #: templates/components/_unified_cards.html:122 templates/gara_detail.html:18
-#: templates/individual_match/dashboard.html:159
-#: templates/individual_match/dashboard.html:369
+#: templates/individual_match/dashboard.html:162
+#: templates/individual_match/dashboard.html:372
 #: templates/individual_match/matches.html:211
 #: templates/individual_match/matches.html:214 templates/player/venues.html:42
 msgid "Dettagli"
@@ -10340,7 +10497,7 @@ msgstr ""
 msgid "Non hai un account?"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:70
+#: templates/individual_match/proposal_detail.html:71
 #: templates/match_detail.html:7
 msgid "Partita"
 msgstr ""
@@ -10356,7 +10513,7 @@ msgstr ""
 #: templates/components/_match_result_row.html:144
 #: templates/components/_match_scoreboard.html:155
 #: templates/components/_multi_set_score_display.html:14
-#: templates/components/_unified_match_score.html:23
+#: templates/components/_unified_match_score.html:22
 #: templates/components/_unified_rack_input.html:27
 #: templates/direttore/_card_partita.html:77
 #: templates/direttore/_card_partita.html:100
@@ -10393,7 +10550,7 @@ msgstr ""
 #: templates/individual_match/match_detail.html:700
 #: templates/individual_match/match_detail.html:726
 #: templates/individual_match/match_detail.html:765
-#: templates/individual_match/proposal_detail.html:214
+#: templates/individual_match/proposal_detail.html:219
 #: templates/individual_match/proposals.html:269
 #: templates/match_detail.html:208 templates/match_detail.html:240
 #: templates/match_detail.html:276 templates/match_detail.html:309
@@ -10736,11 +10893,25 @@ msgid ""
 "resto."
 msgstr ""
 
-#: templates/privacy.html:71
+#: templates/player/avvisi.html:4 templates/player/avvisi.html:9
+#: templates/player/notifications.html:23 templates/privacy.html:67
+msgid "Avvisi sul telefono"
+msgstr ""
+
+#: templates/privacy.html:69
+msgid ""
+"Se attivi gli avvisi, conserviamo l'indirizzo che il tuo browser ci dà "
+"per raggiungerlo. Gli avvisi passano dal servizio di chi fa il browser, "
+"come Google, Apple, Mozilla o Microsoft, che li consegna senza poterli "
+"leggere perché sono cifrati. Quando li spegni, o esci dall'account, "
+"cancelliamo quell'indirizzo."
+msgstr ""
+
+#: templates/privacy.html:78
 msgid "Contenuti pubblicati sul sito"
 msgstr ""
 
-#: templates/privacy.html:73
+#: templates/privacy.html:80
 msgid ""
 "Le immagini che vedi sulla piattaforma — le locandine dei campionati e "
 "delle gare, le foto delle sale, le fotografie degli esercizi — le "
@@ -10748,7 +10919,7 @@ msgid ""
 "usare solo materiale di cui hanno i diritti."
 msgstr ""
 
-#: templates/privacy.html:76
+#: templates/privacy.html:83
 #, python-format
 msgid ""
 "Se ritieni che un contenuto pubblicato qui violi un tuo diritto, sia "
@@ -10757,18 +10928,18 @@ msgid ""
 "prontamente il materiale quando è fondata."
 msgstr ""
 
-#: templates/privacy.html:79
+#: templates/privacy.html:86
 msgid ""
 "Sale, gare, esercizi e profili hanno anche il comando «Segnala», in fondo"
 " alla pagina. Il motivo «È illegale» ci arriva subito e si può usare "
 "anche senza un account."
 msgstr ""
 
-#: templates/privacy.html:84
+#: templates/privacy.html:91
 msgid "I tuoi diritti"
 msgstr ""
 
-#: templates/privacy.html:86
+#: templates/privacy.html:93
 msgid ""
 "Puoi in qualsiasi momento accedere ai tuoi dati, correggerli, chiederne "
 "la cancellazione o opporti al trattamento. La maggior parte delle "
@@ -10776,7 +10947,7 @@ msgid ""
 " per le altre puoi contattarci all'indirizzo indicato sopra."
 msgstr ""
 
-#: templates/privacy.html:91
+#: templates/privacy.html:98
 msgid "Ultimo aggiornamento: agosto 2026."
 msgstr ""
 
@@ -11131,7 +11302,7 @@ msgstr ""
 
 #: templates/admin/_vetrina_form.html:41
 #: templates/admin/campionato_vetrina.html:40
-#: templates/admin/venue_detail.html:232 templates/challenge/form.html:299
+#: templates/admin/venue_detail.html:232 templates/challenge/form.html:69
 msgid "Carica solo materiale di cui hai i diritti."
 msgstr ""
 
@@ -11484,22 +11655,6 @@ msgid "Termina"
 msgstr ""
 
 #: templates/admin/campionato_detail.html:98
-#: templates/admin/campionato_wizard_step2.html:42
-#: templates/components/_campionato_gare.html:37
-#: templates/components/_campionato_general_classification.html:61
-#: templates/components/_history_gare_tab.html:14
-#: templates/components/_history_gare_tab.html:50
-#: templates/components/_storico_seg.html:4
-#: templates/components/_vicino_a_te.html:152 templates/player/history.html:25
-#: templates/player/statistiche/_guscio.html:29
-#: templates/player/statistiche/panoramica.html:34
-#: templates/public/campionato_detail.html:51
-#: templates/public/campionatos_list.html:67
-#: templates/public/garas_list.html:59
-msgid "Gare"
-msgstr ""
-
-#: templates/admin/campionato_detail.html:98
 #: templates/admin/campionato_detail.html:400
 #: templates/components/_campionato_details_info.html:51
 #: templates/components/_history_campionati_tab.html:90
@@ -11551,7 +11706,7 @@ msgid "si sta giocando"
 msgstr ""
 
 #: templates/admin/campionato_detail.html:135
-#: templates/individual_match/proposal_detail.html:167
+#: templates/individual_match/proposal_detail.html:172
 msgid "Invitati"
 msgstr ""
 
@@ -11645,9 +11800,9 @@ msgstr ""
 #: templates/components/_trio_rack_input.html:209
 #: templates/components/_unified_rack_input.html:268
 #: templates/components/_unified_rack_input.html:274
-#: templates/individual_match/dashboard.html:156
+#: templates/individual_match/dashboard.html:159
 #: templates/individual_match/match_detail.html:182
-#: templates/individual_match/proposal_detail.html:134
+#: templates/individual_match/proposal_detail.html:139
 #: templates/individual_match/proposals.html:106
 msgid "Accetta"
 msgstr ""
@@ -11673,7 +11828,7 @@ msgstr ""
 #: templates/individual_match/_partita_di_altri_due.html:88
 #: templates/individual_match/_partita_di_altri_due.html:89
 #: templates/individual_match/match_detail.html:183
-#: templates/individual_match/proposal_detail.html:138
+#: templates/individual_match/proposal_detail.html:143
 #: templates/individual_match/proposals.html:109
 #: templates/riscatto/richiesta.html:106 templates/roles/requests.html:48
 msgid "Rifiuta"
@@ -11720,8 +11875,8 @@ msgid "Riconferma %(nome)s"
 msgstr ""
 
 #: templates/admin/campionato_detail.html:228
-#: templates/components/_unified_match_score.html:93
-#: templates/components/_unified_match_score.html:104
+#: templates/components/_unified_match_score.html:97
+#: templates/components/_unified_match_score.html:108
 #: templates/exam/requests.html:28 utils/status_ui.py:239
 msgid "Confermato"
 msgstr ""
@@ -12167,7 +12322,7 @@ msgid ""
 msgstr ""
 
 #: templates/admin/campionato_vetrina.html:88
-#: templates/istruttore/gruppo.html:204
+#: templates/challenge/_racconta.html:6 templates/istruttore/gruppo.html:204
 msgid "Come si chiama"
 msgstr ""
 
@@ -13842,7 +13997,7 @@ msgid "Annulla: non salvare"
 msgstr ""
 
 #: templates/admin/proposta_spostamento.html:44
-#: templates/challenge/form.html:347
+#: templates/challenge/form.html:121
 msgid "Torna al modulo"
 msgstr ""
 
@@ -14169,7 +14324,7 @@ msgstr ""
 #: templates/admin/venue_detail.html:193 templates/challenge/statistics.html:7
 #: templates/challenge/statistics.html:13
 #: templates/components/_campionato_statistics.html:4
-#: templates/individual_match/dashboard.html:422
+#: templates/individual_match/dashboard.html:425
 #: templates/player/challenge_detail.html:261
 #: templates/player/privacy_settings.html:42
 #: templates/player/venue_detail.html:144
@@ -14366,7 +14521,7 @@ msgstr ""
 #: templates/admin/venue_manager_requests.html:76
 #: templates/components/_match_status_labels.html:27
 #: templates/components/_proposal_labels.html:20
-#: templates/individual_match/dashboard.html:124
+#: templates/individual_match/dashboard.html:127
 #: templates/player/my_venue_requests.html:42 utils/status_ui.py:196
 msgid "Rifiutata"
 msgstr ""
@@ -14628,7 +14783,8 @@ msgid "Disposizione dell'esercizio"
 msgstr ""
 
 #: templates/challenge/_challenge_detail.html:29
-#: templates/challenge/form.html:186 templates/challenge/training.html:39
+#: templates/challenge/_come_si_conta.html:35
+#: templates/challenge/training.html:39
 msgid "Riuscito o no"
 msgstr ""
 
@@ -14638,7 +14794,6 @@ msgid "A punteggio · su %(max)s"
 msgstr ""
 
 #: templates/challenge/_challenge_detail.html:31
-#: templates/challenge/builder.html:416 templates/challenge/form.html:188
 #: templates/challenge/training.html:41 templates/challenge/training.html:42
 #: templates/components/_challenge_bits.html:29
 msgid "A punteggio"
@@ -14667,6 +14822,117 @@ msgstr ""
 msgid "Ingrandisci il disegno"
 msgstr ""
 
+#: templates/challenge/_come_si_conta.html:17
+#: templates/challenge/_training_board.html:80
+#: templates/components/_form_macros.html:84
+#: templates/player/challenge_attempt_detail.html:75
+#: templates/player/gara_challenge_detail.html:94
+msgid "Diminuisci"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:20
+#: templates/challenge/_training_board.html:86
+#: templates/components/_form_macros.html:89
+#: templates/player/challenge_attempt_detail.html:78
+#: templates/player/gara_challenge_detail.html:97
+msgid "Aumenta"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:33
+msgid "Alla fine cosa scrivi?"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:34
+msgid "Quante ne hai imbucate"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:34
+msgid "Un numero, da 0 al massimo"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:35
+msgid "Un tocco a ogni tentativo"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:37
+msgid "Dove si ferma la bianca"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:37
+msgid "Colpo per colpo, col bersaglio"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:39
+msgid "L'app estrae cosa tirare, a ogni colpo"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:44
+msgid "Nel disegno non c'è ancora un bersaglio: è lui che dà i punti."
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:46
+msgid "Mettilo nel disegno"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:52
+msgid ""
+"Per segnare dove si ferma la bianca, colpo per colpo, l'esercizio va "
+"disegnato, e nel disegno va messo un bersaglio."
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:60
+msgid "Che cosa estrae l'app"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:62
+msgid "sponde: 1 sponda | 2 sponde | 3 o più sponde"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:64
+msgid ""
+"Una lista per riga, «nome: voce | voce | voce». Le liste si pescano "
+"insieme: «3 o più sponde, bilia 7»."
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:68
+msgid "Come si conta un colpo"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:70
+msgid "Mancata = 0"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:72
+msgid ""
+"Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio"
+" massimo è i colpi per l'esito che vale di più."
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:81
+msgid "Quanti colpi ha una prova?"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:83
+#, python-format
+msgid "il massimo è questo numero per %(n)s, il valore del bersaglio"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:84
+msgid "Di solito dieci"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:94
+msgid "Quante sono al massimo?"
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:95
+msgid "Contate dal disegno."
+msgstr ""
+
+#: templates/challenge/_come_si_conta.html:95
+msgid "Lascia vuoto se si va avanti finché si sbaglia"
+msgstr ""
+
 #: templates/challenge/_cosa_allena.html:9
 msgid "Cosa allena"
 msgstr ""
@@ -14684,13 +14950,669 @@ msgstr ""
 msgid "zero, uno o più"
 msgstr ""
 
-#: templates/challenge/_cosa_allena.html:41 templates/challenge/catalog.html:53
-#: templates/sheet/compose.html:120
-msgid "Livello"
+#: templates/challenge/_cosa_allena.html:41
+msgid "Quanto è difficile"
 msgstr ""
 
 #: templates/challenge/_cosa_allena.html:42
 msgid "1 per chi comincia"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:27
+#: templates/challenge/_disegnatore.html:361
+msgid "Bilia"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:31
+msgid "Fantasma"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:33
+#: templates/challenge/_disegnatore.html:109
+msgid "Bersaglio"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:35
+msgid "Altro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:42
+msgid "Linea"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:44
+msgid "Testo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:46
+#: templates/components/_playoff_configurazioni.html:29
+msgid "Posizioni"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:48
+msgid "Richiamo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:50
+msgid "Marcatore"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:52
+msgid "Sponda"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:54
+#: templates/challenge/_disegnatore.html:210
+msgid "Inquadratura"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:59
+msgid "Bilie"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:62
+msgid "Calamite e dimensione"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:63
+msgid "Calamite sponda e bilie"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:65
+msgid "Dimensione delle bilie"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:67
+msgid "in scala reale — 2,25″"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:68
+msgid "più leggibile"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:69
+msgid "stile diagramma"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:72
+msgid ""
+"Scegli una bilia, poi clicca sul tavolo. Si aggancia alla griglia, alla "
+"sponda e a contatto con le altre; un movimento fine resta libero."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:72
+msgid "Alt"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:72
+msgid "disattiva ogni aggancio."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:79
+msgid "Forza"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:79
+#: templates/challenge/_disegnatore.html:335
+msgid "medio"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:84
+msgid "Effetto, stecca e cosa si vede"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:85
+msgid "Punto di impatto sulla bianca"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:92
+msgid "Inclinazione stecca"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:96
+msgid ""
+"A forza 30 la bilia percorre due lunghezze di tavolo. Il percorso cresce "
+"con il quadrato della forza, si divide fra le bilie all'impatto e cala a "
+"ogni sponda; il cerchio tratteggiato segna il punto di arresto."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:98
+msgid "Aggancia la mira alla buca"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:99
+msgid "Tieni premuto e trascina per mirare libero, senza aggancio."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:100
+msgid "Traiettoria della bianca"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:101
+msgid "Traiettorie delle altre bilie"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:102
+msgid "Stecca sul tavolo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:103
+msgid "Scheda del tiro sotto al tavolo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:104
+msgid "Etichetta dell'angolo di taglio"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:112
+msgid "Cerchi"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:112
+msgid "quanto vicino"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:114
+msgid "Riquadro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:114
+msgid "dentro o fuori"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:117
+msgid ""
+"Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un "
+"secondo tocco lo sposta."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:118
+msgid ""
+"Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti"
+" ne servono, e trascinarne gli angoli."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:125
+msgid "Largo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:125
+msgid "in diamanti · passi da ¼"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:127
+#: templates/challenge/_disegnatore.html:134
+#: templates/challenge/_disegnatore.html:199
+msgid "Un quarto in meno"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:128
+#: templates/challenge/_disegnatore.html:135
+#: templates/challenge/_disegnatore.html:200
+msgid "Un quarto in più"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:132
+msgid "Alto"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:139
+msgid "Ruota di 90°"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:141
+msgid "Riempito"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:142
+msgid "Numero dentro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:143
+msgid "Vale per il punteggio"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:145
+msgid "Punti se si ferma dentro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:147
+#: templates/direttore/_foglio_esercizio.html:47
+msgid "Un punto in meno"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:148
+#: templates/direttore/_foglio_esercizio.html:52
+msgid "Un punto in più"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:151
+msgid ""
+"Fuori dal riquadro vale zero. Per usarlo, in «Come si conta» scegli «Dove"
+" si ferma la bianca»."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:153
+msgid "Togli il riquadro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:159
+msgid "Spessore degli anelli"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:161
+#: templates/challenge/_disegnatore.html:282
+msgid "¼ di diamante"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:162
+#: templates/challenge/_disegnatore.html:283
+msgid "½ diamante"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:163
+msgid "¾ di diamante"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:164
+#: templates/challenge/_disegnatore.html:284
+msgid "1 diamante"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:168
+msgid "Anelli"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:170
+msgid "Un anello in meno"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:171
+msgid "Un anello in più"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:175
+msgid "Punti, dal centro verso l'esterno"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:178
+msgid ""
+"Fuori dagli anelli vale zero. Per usarlo, in «Come si conta» scegli «Dove"
+" si ferma la bianca»."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:180
+msgid "Togli il bersaglio"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:186
+msgid "Posizioni numerate"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:187
+msgid ""
+"Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si "
+"rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:188
+msgid "Numera all'indietro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:190
+msgid "Togli l'ultima"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:195
+msgid "Tratto di sponda"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:197
+msgid "Lungo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:203
+msgid ""
+"Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra "
+"sponda, tocca lì con lo strumento."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:205
+msgid "Togli il tratto"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:213
+#: templates/components/_bracket_view.html:43
+#: templates/components/_gara_matches.html:69
+#: templates/components/_gara_matches.html:103
+#: templates/components/_gara_my_match.html:14
+#: templates/components/_match_card.html:47
+#: templates/components/_match_card.html:58
+#: templates/components/_match_card.html:67
+#: templates/components/_match_card.html:77
+#: templates/components/_match_header.html:80
+#: templates/components/_match_result_row.html:135
+#: templates/components/_match_result_row.html:160
+#: templates/components/_tessera_gara.html:204
+#: templates/direttore/_card_partita.html:211
+#: templates/direttore/_card_partita.html:239
+#: templates/direttore/_card_partita.html:246
+#: templates/direttore/_card_partita.html:249
+#: templates/direttore/_fase_gioco.html:255
+#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:72
+#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:112
+#: templates/public/schermo_sala.html:131
+msgid "Tavolo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:213
+msgid "intero"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:215
+msgid "Mezzo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:215
+msgid "un lato corto"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:219
+msgid "Angolo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:219
+msgid "un quarto"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:221
+#: templates/individual_match/proposal_detail.html:58
+msgid "Libera"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:221
+msgid "trascini la cornice"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:223
+msgid ""
+"Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga "
+"dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le "
+"bilie fuori restano nel disegno."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:225
+msgid "Togli l'inquadratura"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:230
+msgid "Linea libera"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:236
+msgid "Linea continua"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:237
+msgid "Tratteggiata"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:240
+msgid "Colore"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:243
+msgid "Punta a freccia"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:244
+msgid "Bilia fantasma in fondo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:246
+msgid "Chiudi linea"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:251
+msgid "Posizioni già pronte"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:253
+msgid "Triangolo 9-ball"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:254
+msgid "Triangolo 8-ball"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:257
+msgid "Triangolo 10-ball"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:258
+msgid "Break 9-ball"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:261
+msgid "Wagon wheel"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:262
+msgid "Linea di stop"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:265
+msgid "Esercizio a L"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:266
+msgid "Svuota"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:271
+msgid "Il tavolo"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:273
+msgid "Panno"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:276
+msgid "Griglia dei diamanti"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:277
+msgid "Griglia ¼ di diamante"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:278
+msgid "Punti e linee standard"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:280
+msgid "Aggancio alla griglia"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:289
+msgid "Orientamento"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:291
+msgid "Orizzontale"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:292
+msgid "Verticale"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:296
+msgid "Titolo del diagramma"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:297
+msgid "es. Esercizio 1 — Stop shot"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:302
+msgid "Annulla mossa"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:304
+msgid "Ripeti mossa"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:306
+#: templates/components/_campionato_gare.html:70
+#: templates/components/_campionato_gare.html:75
+#: templates/components/_soft_delete_modal.html:6
+#: templates/components/_soft_delete_modal.html:49
+#: templates/direttore/_squadre_categorie.html:288
+msgid "Elimina"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:321
+msgid "Va bene"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:333
+msgid "tocco"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:334
+msgid "piano"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:336
+msgid "forte"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:337
+msgid "spacco"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:338
+msgid "Tocca prima la bilia da tirare"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:339
+msgid "Gli altri strumenti, il tavolo e le posizioni già pronte."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:340
+msgid "Lascia dove vuoi tirare. Per correggere, tieni premuto e trascina."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:341
+msgid "Tocca la bilia da tirare e trascina verso la mira."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:342
+msgid "Tocca dove va il riquadro."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:343
+msgid "Tocca dove la bianca deve fermarsi."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:344
+msgid "Un tocco per ogni punto, poi «Chiudi linea»."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:345
+msgid "Tocca dove va la scritta."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:346
+msgid "Tocca il punto da spiegare."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:347
+msgid "Ogni tocco mette il numero dopo."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:348
+msgid "Tocca il punto da segnare."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:349
+msgid "Tocca la sponda che conta."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:350
+msgid "Trascina la cornice dagli angoli: decide cosa si vede."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:351
+msgid "Tocca dove arriva la bianca: resta una bilia tratteggiata."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:352
+msgid "Tocca il tavolo dove parte la bianca."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:353
+msgid "Tocca dove va la bilia, o trascina quelle già messe."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:354
+msgid "Scegli una bilia, o trascina quelle sul tavolo."
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:355
+msgid "Testo da inserire:"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:356
+msgid "Testo:"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:357
+#: templates/challenge/_disegnatore.html:358
+msgid "Didascalia:"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:359
+msgid "C'è già un bersaglio: toglilo prima"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:364
+msgid "alto"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:365
+msgid "basso"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:366
+msgid "sx"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:367
+msgid "dx"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:368
+msgid "verticale"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:369
+msgid "laterale"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:370
+msgid "centro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:371
+msgid "destro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:372
+msgid "sinistro"
+msgstr ""
+
+#: templates/challenge/_disegnatore.html:373
+msgid "1 = massimo effetto utile"
 msgstr ""
 
 #: templates/challenge/_exercise_bits.html:20
@@ -14802,6 +15724,115 @@ msgstr ""
 
 #: templates/challenge/_obiettivi.html:45
 msgid "Lascia"
+msgstr ""
+
+#: templates/challenge/_racconta.html:9
+msgid "es. Quattro in fila"
+msgstr ""
+
+#: templates/challenge/_racconta.html:13
+msgid "Cosa si deve fare"
+msgstr ""
+
+#: templates/challenge/_racconta.html:17
+msgid ""
+"es. Palla in mano al primo tiro. Imbuca in sequenza, sempre nella stessa "
+"buca."
+msgstr ""
+
+#: templates/challenge/_racconta.html:27
+msgid "Famiglia e passo"
+msgstr ""
+
+#: templates/challenge/_racconta.html:28
+msgid "stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile"
+msgstr ""
+
+#: templates/challenge/_racconta.html:36
+msgid "Famiglia"
+msgstr ""
+
+#: templates/challenge/_racconta.html:38
+msgid "es. stop shot"
+msgstr ""
+
+#: templates/challenge/_racconta.html:41
+msgid "Passo"
+msgstr ""
+
+#: templates/challenge/_racconta.html:53
+msgid "La bianca"
+msgstr ""
+
+#: templates/challenge/_racconta.html:54
+msgid "si rimette a ogni tiro, o resta dove si ferma"
+msgstr ""
+
+#: templates/challenge/_racconta.html:57
+msgid "si rimette"
+msgstr ""
+
+#: templates/challenge/_racconta.html:58
+msgid "resta"
+msgstr ""
+
+#: templates/challenge/_racconta.html:59
+msgid "non detto"
+msgstr ""
+
+#: templates/challenge/_racconta.html:66
+msgid "Non detto"
+msgstr ""
+
+#: templates/challenge/_racconta.html:66
+msgid "Si rimette"
+msgstr ""
+
+#: templates/challenge/_racconta.html:66
+msgid "Resta dov'è"
+msgstr ""
+
+#: templates/challenge/_racconta.html:78
+msgid "Varianti"
+msgstr ""
+
+#: templates/challenge/_racconta.html:79
+msgid "destra e sinistra, oppure posizioni A e B: si registrano separate"
+msgstr ""
+
+#: templates/challenge/_racconta.html:95 templates/challenge/_racconta.html:110
+msgid "Nome della variante"
+msgstr ""
+
+#: templates/challenge/_racconta.html:96 templates/challenge/_racconta.html:111
+msgid "Togli la variante"
+msgstr ""
+
+#: templates/challenge/_racconta.html:100
+#: templates/challenge/_racconta.html:115
+msgid "è il disegno ribaltato"
+msgstr ""
+
+#: templates/challenge/_racconta.html:110
+msgid "es. destra"
+msgstr ""
+
+#: templates/challenge/_racconta.html:120
+msgid "Aggiungi una variante"
+msgstr ""
+
+#: templates/challenge/_racconta.html:122
+msgid ""
+"Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
+"regole. Una variante che ha già delle prove si può rinominare, non "
+"togliere."
+msgstr ""
+
+#: templates/challenge/_racconta.html:123
+msgid ""
+"«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
+"serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
+"cui si segnano i colpi."
 msgstr ""
 
 #: templates/challenge/_run_cloth.html:58
@@ -14947,20 +15978,6 @@ msgstr ""
 msgid "Non superata"
 msgstr ""
 
-#: templates/challenge/_training_board.html:80
-#: templates/components/_form_macros.html:84
-#: templates/player/challenge_attempt_detail.html:75
-#: templates/player/gara_challenge_detail.html:94
-msgid "Diminuisci"
-msgstr ""
-
-#: templates/challenge/_training_board.html:86
-#: templates/components/_form_macros.html:89
-#: templates/player/challenge_attempt_detail.html:78
-#: templates/player/gara_challenge_detail.html:97
-msgid "Aumenta"
-msgstr ""
-
 #: templates/challenge/_training_board.html:90
 #: templates/components/_match_challenge_input.html:63
 msgid "Registra"
@@ -14971,688 +15988,36 @@ msgstr ""
 msgid "Prove da spedire:"
 msgstr ""
 
-#: templates/challenge/builder.html:19 templates/challenge/builder.html:34
-#: templates/challenge/form.html:289
-msgid "Disegna l'esercizio"
-msgstr ""
-
-#: templates/challenge/builder.html:34 templates/challenge/form.html:285
-#: templates/player/challenge_detail.html:244
+#: templates/challenge/builder.html:10 templates/challenge/builder.html:22
+#: templates/challenge/form.html:59 templates/player/challenge_detail.html:244
 msgid "Modifica il disegno"
 msgstr ""
 
-#: templates/challenge/builder.html:38
-msgid "Disponi le bilie e traccia i tiri: l'immagine la fa l'app"
+#: templates/challenge/builder.html:32
+msgid "Salva il disegno"
 msgstr ""
 
-#: templates/challenge/builder.html:63
-msgid "Strumenti"
-msgstr ""
-
-#: templates/challenge/builder.html:66
-msgid "Sposta"
-msgstr ""
-
-#: templates/challenge/builder.html:70
-msgid "Linea"
-msgstr ""
-
-#: templates/challenge/builder.html:72
-msgid "Testo"
-msgstr ""
-
-#: templates/challenge/builder.html:74 templates/challenge/builder.html:153
-msgid "Bersaglio"
-msgstr ""
-
-#: templates/challenge/builder.html:76
-#: templates/components/_playoff_configurazioni.html:29
-msgid "Posizioni"
-msgstr ""
-
-#: templates/challenge/builder.html:78
-msgid "Richiamo"
-msgstr ""
-
-#: templates/challenge/builder.html:80
-msgid "Marcatore"
-msgstr ""
-
-#: templates/challenge/builder.html:82
-msgid "Sponda"
-msgstr ""
-
-#: templates/challenge/builder.html:84 templates/challenge/builder.html:265
-msgid "Inquadratura"
-msgstr ""
-
-#: templates/challenge/builder.html:87
-msgid "Annulla mossa"
-msgstr ""
-
-#: templates/challenge/builder.html:90
-msgid "Ripeti mossa"
-msgstr ""
-
-#: templates/challenge/builder.html:93
-#: templates/components/_campionato_gare.html:70
-#: templates/components/_campionato_gare.html:75
-#: templates/components/_soft_delete_modal.html:6
-#: templates/components/_soft_delete_modal.html:49
-#: templates/direttore/_squadre_categorie.html:288
-msgid "Elimina"
-msgstr ""
-
-#: templates/challenge/builder.html:99
-msgid "Biglie"
-msgstr ""
-
-#: templates/challenge/builder.html:101
-msgid "Calamite sponda e biglie"
-msgstr ""
-
-#: templates/challenge/builder.html:103
-msgid "Dimensione delle biglie"
-msgstr ""
-
-#: templates/challenge/builder.html:105
-msgid "in scala reale — 2,25″"
-msgstr ""
-
-#: templates/challenge/builder.html:106
-msgid "più leggibile"
-msgstr ""
-
-#: templates/challenge/builder.html:107
-msgid "stile diagramma"
-msgstr ""
-
-#: templates/challenge/builder.html:110
-msgid ""
-"Scegli una biglia, poi clicca sul tavolo. Si aggancia alla griglia, alla "
-"sponda e a contatto con le altre; un movimento fine resta libero."
-msgstr ""
-
-#: templates/challenge/builder.html:110
-msgid "Alt"
-msgstr ""
-
-#: templates/challenge/builder.html:110
-msgid "disattiva ogni aggancio."
-msgstr ""
-
-#: templates/challenge/builder.html:117
-msgid "Punto di impatto sulla bianca"
-msgstr ""
-
-#: templates/challenge/builder.html:124
-msgid "Inclinazione stecca"
-msgstr ""
-
-#: templates/challenge/builder.html:129
-msgid "Forza"
-msgstr ""
-
-#: templates/challenge/builder.html:129 templates/challenge/builder.html:475
-msgid "medio"
-msgstr ""
-
-#: templates/challenge/builder.html:133
-msgid ""
-"A forza 30 la biglia percorre due lunghezze di tavolo. Il percorso cresce"
-" con il quadrato della forza, si divide fra le biglie all'impatto e cala "
-"a ogni sponda; il cerchio tratteggiato segna il punto di arresto."
-msgstr ""
-
-#: templates/challenge/builder.html:135
-msgid "Aggancia la mira alla buca"
-msgstr ""
-
-#: templates/challenge/builder.html:136
-msgid "Tieni premuto e trascina per mirare libero, senza aggancio."
-msgstr ""
-
-#: templates/challenge/builder.html:137
-msgid "Traiettoria della bianca"
-msgstr ""
-
-#: templates/challenge/builder.html:138
-msgid "Traiettorie delle altre biglie"
-msgstr ""
-
-#: templates/challenge/builder.html:139
-msgid "Stecca sul tavolo"
-msgstr ""
-
-#: templates/challenge/builder.html:140
-msgid "Scheda del tiro sotto al tavolo"
-msgstr ""
-
-#: templates/challenge/builder.html:141
-msgid "Etichetta dell'angolo di taglio"
-msgstr ""
-
-#: templates/challenge/builder.html:156
-msgid "Cerchi"
-msgstr ""
-
-#: templates/challenge/builder.html:156
-msgid "quanto vicino"
-msgstr ""
-
-#: templates/challenge/builder.html:158
-msgid "Riquadro"
-msgstr ""
-
-#: templates/challenge/builder.html:158
-msgid "dentro o fuori"
-msgstr ""
-
-#: templates/challenge/builder.html:161
-msgid ""
-"Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un "
-"secondo tocco lo sposta."
-msgstr ""
-
-#: templates/challenge/builder.html:162
-msgid ""
-"Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti"
-" ne servono, e trascinarne gli angoli."
-msgstr ""
-
-#: templates/challenge/builder.html:169
-msgid "Largo"
-msgstr ""
-
-#: templates/challenge/builder.html:169
-msgid "in diamanti · passi da ¼"
-msgstr ""
-
-#: templates/challenge/builder.html:171 templates/challenge/builder.html:178
-#: templates/challenge/builder.html:252
-msgid "Un quarto in meno"
-msgstr ""
-
-#: templates/challenge/builder.html:172 templates/challenge/builder.html:179
-#: templates/challenge/builder.html:253
-msgid "Un quarto in più"
-msgstr ""
-
-#: templates/challenge/builder.html:176
-msgid "Alto"
-msgstr ""
-
-#: templates/challenge/builder.html:183
-msgid "Ruota di 90°"
-msgstr ""
-
-#: templates/challenge/builder.html:185
-msgid "Riempito"
-msgstr ""
-
-#: templates/challenge/builder.html:186
-msgid "Numero dentro"
-msgstr ""
-
-#: templates/challenge/builder.html:187
-msgid "Vale per il punteggio"
-msgstr ""
-
-#: templates/challenge/builder.html:189
-msgid "Punti se si ferma dentro"
-msgstr ""
-
-#: templates/challenge/builder.html:191
-#: templates/direttore/_foglio_esercizio.html:47
-msgid "Un punto in meno"
-msgstr ""
-
-#: templates/challenge/builder.html:192
-#: templates/direttore/_foglio_esercizio.html:52
-msgid "Un punto in più"
-msgstr ""
-
-#: templates/challenge/builder.html:195
-msgid ""
-"Fuori dal riquadro vale zero. Con un bersaglio l'esercizio si può "
-"registrare colpo per colpo: lo scegli in «Modifica l'esercizio»."
-msgstr ""
-
-#: templates/challenge/builder.html:197
-msgid "Togli il riquadro"
-msgstr ""
-
-#: templates/challenge/builder.html:203
-msgid "Spessore degli anelli"
-msgstr ""
-
-#: templates/challenge/builder.html:205 templates/challenge/builder.html:317
-msgid "¼ di diamante"
-msgstr ""
-
-#: templates/challenge/builder.html:206 templates/challenge/builder.html:318
-msgid "½ diamante"
-msgstr ""
-
-#: templates/challenge/builder.html:207
-msgid "¾ di diamante"
-msgstr ""
-
-#: templates/challenge/builder.html:208 templates/challenge/builder.html:319
-msgid "1 diamante"
-msgstr ""
-
-#: templates/challenge/builder.html:212
-msgid "Anelli"
-msgstr ""
-
-#: templates/challenge/builder.html:214
-msgid "Un anello in meno"
-msgstr ""
-
-#: templates/challenge/builder.html:215
-msgid "Un anello in più"
-msgstr ""
-
-#: templates/challenge/builder.html:219
-msgid "Punti, dal centro verso l'esterno"
-msgstr ""
-
-#: templates/challenge/builder.html:222
-msgid ""
-"Fuori dagli anelli vale zero. Con un bersaglio l'esercizio si può "
-"registrare colpo per colpo: lo scegli in «Modifica l'esercizio»."
-msgstr ""
-
-#: templates/challenge/builder.html:224
-msgid "Togli il bersaglio"
-msgstr ""
-
-#: templates/challenge/builder.html:238
-msgid "Posizioni numerate"
-msgstr ""
-
-#: templates/challenge/builder.html:239
-msgid ""
-"Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si "
-"rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno."
-msgstr ""
-
-#: templates/challenge/builder.html:240
-msgid "Numera all'indietro"
-msgstr ""
-
-#: templates/challenge/builder.html:242
-msgid "Togli l'ultima"
-msgstr ""
-
-#: templates/challenge/builder.html:248
-msgid "Tratto di sponda"
-msgstr ""
-
-#: templates/challenge/builder.html:250
-msgid "Lungo"
-msgstr ""
-
-#: templates/challenge/builder.html:256
-msgid ""
-"Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra "
-"sponda, tocca lì con lo strumento."
-msgstr ""
-
-#: templates/challenge/builder.html:258
-msgid "Togli il tratto"
-msgstr ""
-
-#: templates/challenge/builder.html:268 templates/challenge/builder.html:306
-#: templates/components/_bracket_view.html:43
-#: templates/components/_gara_matches.html:69
-#: templates/components/_gara_matches.html:103
-#: templates/components/_gara_my_match.html:14
-#: templates/components/_match_card.html:47
-#: templates/components/_match_card.html:58
-#: templates/components/_match_card.html:67
-#: templates/components/_match_card.html:77
-#: templates/components/_match_header.html:80
-#: templates/components/_match_result_row.html:135
-#: templates/components/_match_result_row.html:160
-#: templates/components/_tessera_gara.html:204
-#: templates/direttore/_card_partita.html:211
-#: templates/direttore/_card_partita.html:239
-#: templates/direttore/_card_partita.html:246
-#: templates/direttore/_card_partita.html:249
-#: templates/direttore/_fase_gioco.html:255
-#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:72
-#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:112
-#: templates/public/schermo_sala.html:131
-msgid "Tavolo"
-msgstr ""
-
-#: templates/challenge/builder.html:268
-msgid "intero"
-msgstr ""
-
-#: templates/challenge/builder.html:270
-msgid "Mezzo"
-msgstr ""
-
-#: templates/challenge/builder.html:270
-msgid "un lato corto"
-msgstr ""
-
-#: templates/challenge/builder.html:274
-msgid "Angolo"
-msgstr ""
-
-#: templates/challenge/builder.html:274
-msgid "un quarto"
-msgstr ""
-
-#: templates/challenge/builder.html:276
-#: templates/individual_match/proposal_detail.html:57
-msgid "Libera"
-msgstr ""
-
-#: templates/challenge/builder.html:276
-msgid "trascini la cornice"
-msgstr ""
-
-#: templates/challenge/builder.html:278
-msgid ""
-"Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga "
-"dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le "
-"bilie fuori restano nel disegno."
-msgstr ""
-
-#: templates/challenge/builder.html:280
-msgid "Togli l'inquadratura"
-msgstr ""
-
-#: templates/challenge/builder.html:285
-msgid "Linea libera"
-msgstr ""
-
-#: templates/challenge/builder.html:291
-msgid "Linea continua"
-msgstr ""
-
-#: templates/challenge/builder.html:292
-msgid "Tratteggiata"
-msgstr ""
-
-#: templates/challenge/builder.html:295
-msgid "Colore"
-msgstr ""
-
-#: templates/challenge/builder.html:298
-msgid "Punta a freccia"
-msgstr ""
-
-#: templates/challenge/builder.html:299
-msgid "Biglia fantasma in fondo"
-msgstr ""
-
-#: templates/challenge/builder.html:301
-msgid "Chiudi linea"
-msgstr ""
-
-#: templates/challenge/builder.html:308
-msgid "Panno"
-msgstr ""
-
-#: templates/challenge/builder.html:311
-msgid "Griglia dei diamanti"
-msgstr ""
-
-#: templates/challenge/builder.html:312
-msgid "Griglia ¼ di diamante"
-msgstr ""
-
-#: templates/challenge/builder.html:313
-msgid "Punti e linee standard"
-msgstr ""
-
-#: templates/challenge/builder.html:315
-msgid "Aggancio alla griglia"
-msgstr ""
-
-#: templates/challenge/builder.html:324
-msgid "Orientamento"
-msgstr ""
-
-#: templates/challenge/builder.html:326
-msgid "Orizzontale"
-msgstr ""
-
-#: templates/challenge/builder.html:327
-msgid "Verticale"
-msgstr ""
-
-#: templates/challenge/builder.html:331
-msgid "Titolo del diagramma"
-msgstr ""
-
-#: templates/challenge/builder.html:332
-msgid "es. Esercizio 1 — Stop shot"
-msgstr ""
-
-#: templates/challenge/builder.html:337
-msgid "Posizioni standard"
-msgstr ""
-
-#: templates/challenge/builder.html:339
-msgid "Triangolo 9-ball"
-msgstr ""
-
-#: templates/challenge/builder.html:340
-msgid "Triangolo 8-ball"
-msgstr ""
-
-#: templates/challenge/builder.html:343
-msgid "Triangolo 10-ball"
-msgstr ""
-
-#: templates/challenge/builder.html:344
-msgid "Break 9-ball"
-msgstr ""
-
-#: templates/challenge/builder.html:347
-msgid "Wagon wheel"
-msgstr ""
-
-#: templates/challenge/builder.html:348
-msgid "Linea di stop"
-msgstr ""
-
-#: templates/challenge/builder.html:351
-msgid "Esercizio a L"
-msgstr ""
-
-#: templates/challenge/builder.html:352
-msgid "Svuota"
-msgstr ""
-
-#: templates/challenge/builder.html:385 templates/challenge/form.html:55
-#: templates/feedback/nuova.html:39 templates/feedback/tutte.html:16
-msgid "Titolo"
-msgstr ""
-
-#: templates/challenge/builder.html:387 templates/challenge/form.html:58
-msgid "es. Progressione lungo sponda"
-msgstr ""
-
-#: templates/challenge/builder.html:389
-msgid "Facoltativo: senza, l'esercizio prende il suo numero progressivo."
-msgstr ""
-
-#: templates/challenge/builder.html:394
-msgid "Istruzioni per chi la esegue"
-msgstr ""
-
-#: templates/challenge/builder.html:398
-msgid "Come si dispongono le bilie e come si conta il punteggio"
-msgstr ""
-
-#: templates/challenge/builder.html:400
-msgid "Il disegno mostra la disposizione; qui si scrive la regola."
-msgstr ""
-
-#: templates/challenge/builder.html:413 templates/sheet/compose.html:230
-msgid "Come si conta"
-msgstr ""
-
-#: templates/challenge/builder.html:419
-msgid "Superato o non superato"
-msgstr ""
-
-#: templates/challenge/builder.html:427 templates/challenge/form.html:257
-msgid "Punteggio massimo"
-msgstr ""
-
-#: templates/challenge/builder.html:430
-msgid "es. 15"
-msgstr ""
-
-#: templates/challenge/builder.html:432
-msgid "Facoltativo. Lascialo vuoto se la prova non ha un tetto."
-msgstr ""
-
-#: templates/challenge/builder.html:456
-msgid "Salva l'esercizio"
-msgstr ""
-
-#: templates/challenge/builder.html:456 templates/challenge/form.html:323
-#: templates/individual_match/availability.html:111
-msgid "Salva le modifiche"
-msgstr ""
-
-#: templates/challenge/builder.html:473
-msgid "tocco"
-msgstr ""
-
-#: templates/challenge/builder.html:474
-msgid "piano"
-msgstr ""
-
-#: templates/challenge/builder.html:476
-msgid "forte"
-msgstr ""
-
-#: templates/challenge/builder.html:477
-msgid "spacco"
-msgstr ""
-
-#: templates/challenge/builder.html:478
-msgid ""
-"Attiva Tiro: la traiettoria segue il puntatore e si ricalcola in tempo "
-"reale."
-msgstr ""
-
-#: templates/challenge/builder.html:479
-msgid ""
-"Muovi per mirare. Premi e rilascia per fissare; tieni premuto e trascina "
-"per la mira fine. Esc annulla."
-msgstr ""
-
-#: templates/challenge/builder.html:480
-msgid ""
-"Clicca la biglia da giocare per iniziare a mirare. Clicca un tiro "
-"esistente per correggerlo."
-msgstr ""
-
-#: templates/challenge/builder.html:481
-msgid "Clicca una biglia per iniziare a mirare"
-msgstr ""
-
-#: templates/challenge/builder.html:485
-msgid "Testo da inserire:"
-msgstr ""
-
-#: templates/challenge/builder.html:486
-msgid "Testo:"
-msgstr ""
-
-#: templates/challenge/builder.html:487 templates/challenge/builder.html:488
-msgid "Didascalia:"
-msgstr ""
-
-#: templates/challenge/builder.html:489
-msgid "C'è già un bersaglio: toglilo prima"
-msgstr ""
-
-#: templates/challenge/builder.html:491
-msgid "Biglia fantasma"
-msgstr ""
-
-#: templates/challenge/builder.html:492
-msgid "Biglia"
-msgstr ""
-
-#: templates/challenge/builder.html:495
-msgid "alto"
-msgstr ""
-
-#: templates/challenge/builder.html:496
-msgid "basso"
-msgstr ""
-
-#: templates/challenge/builder.html:497
-msgid "sx"
-msgstr ""
-
-#: templates/challenge/builder.html:498
-msgid "dx"
-msgstr ""
-
-#: templates/challenge/builder.html:499
-msgid "verticale"
-msgstr ""
-
-#: templates/challenge/builder.html:500
-msgid "laterale"
-msgstr ""
-
-#: templates/challenge/builder.html:501
-msgid "centro"
-msgstr ""
-
-#: templates/challenge/builder.html:502
-msgid "destro"
-msgstr ""
-
-#: templates/challenge/builder.html:503
-msgid "sinistro"
-msgstr ""
-
-#: templates/challenge/builder.html:504
-msgid "1 = massimo effetto utile"
-msgstr ""
-
-#: templates/challenge/builder.html:517
+#: templates/challenge/builder.html:43
 msgid "Il disegno salvato non si è potuto ricaricare."
 msgstr ""
 
-#: templates/challenge/builder.html:540
-msgid "Servono le istruzioni: il disegno da solo non dice come si conta."
-msgstr ""
-
-#: templates/challenge/builder.html:544
+#: templates/challenge/builder.html:51 templates/challenge/nuovo.html:123
 msgid "Il tavolo è vuoto: disponi almeno una bilia."
 msgstr ""
 
-#: templates/challenge/builder.html:550
+#: templates/challenge/builder.html:55
 msgid "Salvo…"
 msgstr ""
 
-#: templates/challenge/builder.html:556
+#: templates/challenge/builder.html:59 templates/challenge/nuovo.html:126
 msgid "Non è stato possibile generare l'immagine dell'esercizio."
 msgstr ""
 
-#: templates/challenge/builder.html:572
+#: templates/challenge/builder.html:71
 msgid "Non è stato possibile salvare l'esercizio."
 msgstr ""
 
-#: templates/challenge/builder.html:580
+#: templates/challenge/builder.html:73
 msgid "Non è stato possibile salvare l'esercizio. Riprova."
 msgstr ""
 
@@ -15696,6 +16061,10 @@ msgstr ""
 msgid "Creati da me"
 msgstr ""
 
+#: templates/challenge/catalog.html:53 templates/sheet/compose.html:120
+msgid "Livello"
+msgstr ""
+
 #: templates/challenge/catalog.html:57 templates/challenge/obiettivo.html:105
 msgid "Gesto"
 msgstr ""
@@ -15736,7 +16105,7 @@ msgid ""
 "dopo, tolti quelli che sai già fare."
 msgstr ""
 
-#: templates/challenge/catalog.html:96 templates/challenge/form.html:21
+#: templates/challenge/catalog.html:96
 msgid "Nuovo esercizio"
 msgstr ""
 
@@ -15827,274 +16196,206 @@ msgstr ""
 msgid "Ancora"
 msgstr ""
 
-#: templates/challenge/form.html:21 templates/player/challenge_detail.html:235
+#: templates/challenge/form.html:15 templates/player/challenge_detail.html:235
 msgid "Modifica l'esercizio"
 msgstr ""
 
-#: templates/challenge/form.html:21
+#: templates/challenge/form.html:15
 msgid "Duplica l'esercizio"
 msgstr ""
 
-#: templates/challenge/form.html:32
+#: templates/challenge/form.html:26
 #, python-format
 msgid "%(num)s prova registrata"
 msgid_plural "%(num)s prove registrate"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/challenge/form.html:34
+#: templates/challenge/form.html:28
 #, python-format
 msgid "Una copia di «%(name)s»: parte senza prove e senza voti"
 msgstr ""
 
-#: templates/challenge/form.html:36
-msgid "La disposizione, le regole, che cosa allena"
-msgstr ""
-
-#: templates/challenge/form.html:60
-msgid ""
-"Facoltativo: senza, l'esercizio prende il suo numero progressivo "
-"(Esercizio 12)."
-msgstr ""
-
-#: templates/challenge/form.html:65
-msgid "Come si fa"
-msgstr ""
-
-#: templates/challenge/form.html:69
-msgid "es. Disponi 10 bilie lungo la sponda lunga e imbucale in sequenza…"
-msgstr ""
-
-#: templates/challenge/form.html:70
-msgid ""
-"È il testo che il giocatore legge prima di provarci: sii preciso sulle "
-"regole."
-msgstr ""
-
-#: templates/challenge/form.html:80
-msgid "Famiglia e passo"
-msgstr ""
-
-#: templates/challenge/form.html:81
-msgid "stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile"
-msgstr ""
-
-#: templates/challenge/form.html:89
-msgid "Famiglia"
-msgstr ""
-
-#: templates/challenge/form.html:91
-msgid "es. stop shot"
-msgstr ""
-
-#: templates/challenge/form.html:94
-msgid "Passo"
-msgstr ""
-
-#: templates/challenge/form.html:106
-msgid "La bianca"
-msgstr ""
-
-#: templates/challenge/form.html:107
-msgid "si rimette a ogni tiro, o resta dove si ferma"
-msgstr ""
-
-#: templates/challenge/form.html:110
-msgid "si rimette"
-msgstr ""
-
-#: templates/challenge/form.html:111
-msgid "resta"
-msgstr ""
-
-#: templates/challenge/form.html:112
-msgid "non detto"
-msgstr ""
-
-#: templates/challenge/form.html:119
-msgid "Non detto"
-msgstr ""
-
-#: templates/challenge/form.html:119
-msgid "Si rimette"
-msgstr ""
-
-#: templates/challenge/form.html:119
-msgid "Resta dov'è"
-msgstr ""
-
-#: templates/challenge/form.html:131
-msgid "Varianti"
-msgstr ""
-
-#: templates/challenge/form.html:132
-msgid "destra e sinistra, oppure posizioni A e B: si registrano separate"
-msgstr ""
-
-#: templates/challenge/form.html:148 templates/challenge/form.html:163
-msgid "Nome della variante"
-msgstr ""
-
-#: templates/challenge/form.html:149 templates/challenge/form.html:164
-msgid "Togli la variante"
-msgstr ""
-
-#: templates/challenge/form.html:153 templates/challenge/form.html:168
-msgid "è il disegno ribaltato"
-msgstr ""
-
-#: templates/challenge/form.html:163
-msgid "es. destra"
-msgstr ""
-
-#: templates/challenge/form.html:173
-msgid "Aggiungi una variante"
-msgstr ""
-
-#: templates/challenge/form.html:175
-msgid ""
-"Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
-"regole. Una variante che ha già delle prove si può rinominare, non "
-"togliere."
-msgstr ""
-
-#: templates/challenge/form.html:176
-msgid ""
-"«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
-"serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
-"cui si segnano i colpi."
-msgstr ""
-
-#: templates/challenge/form.html:187
-msgid "un tocco per prova"
-msgstr ""
-
-#: templates/challenge/form.html:189
-msgid "un numero a fine prova"
-msgstr ""
-
-#: templates/challenge/form.html:194
-msgid "dove si ferma la bianca, a ogni colpo"
-msgstr ""
-
-#: templates/challenge/form.html:199
-msgid "l'app estrae la consegna a ogni colpo"
-msgstr ""
-
-#: templates/challenge/form.html:201
-msgid "Come si registra"
-msgstr ""
-
-#: templates/challenge/form.html:210
-msgid "Colpi di una prova"
-msgstr ""
-
-#: templates/challenge/form.html:212
-#, python-format
-msgid "il massimo è questo numero per %(n)s, il riquadro del disegno"
-msgstr ""
-
-#: templates/challenge/form.html:213
-#, python-format
-msgid "il massimo è questo numero per %(n)s, il centro del bersaglio"
-msgstr ""
-
-#: templates/challenge/form.html:214
-msgid "il massimo lo dà il bersaglio del disegno"
-msgstr ""
-
-#: templates/challenge/form.html:225
-msgid ""
-"Per registrarlo colpo per colpo — dove si ferma la bianca, a ogni colpo —"
-" l'esercizio va disegnato, e nel disegno va messo un bersaglio."
-msgstr ""
-
-#: templates/challenge/form.html:235
-msgid "Che cosa estrae l'app"
-msgstr ""
-
-#: templates/challenge/form.html:238
-msgid "sponde: 1 sponda | 2 sponde | 3 o più sponde"
-msgstr ""
-
-#: templates/challenge/form.html:240
-msgid ""
-"Una lista per riga, «nome: voce | voce | voce». Le liste si pescano "
-"insieme: «3 o più sponde, bilia 7»."
-msgstr ""
-
-#: templates/challenge/form.html:244
-msgid "Come si conta un colpo"
-msgstr ""
-
-#: templates/challenge/form.html:246
-msgid "Mancata = 0"
-msgstr ""
-
-#: templates/challenge/form.html:248
-msgid ""
-"Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio"
-" massimo è i colpi per l'esito che vale di più."
-msgstr ""
-
-#: templates/challenge/form.html:258
-msgid "lascia vuoto se si va avanti finché si sbaglia"
-msgstr ""
-
-#: templates/challenge/form.html:268
-msgid "La disposizione"
-msgstr ""
-
-#: templates/challenge/form.html:275
+#: templates/challenge/form.html:51 templates/challenge/nuovo.html:57
 msgid "Anteprima della foto"
 msgstr ""
 
-#: templates/challenge/form.html:293
+#: templates/challenge/form.html:63
 msgid "Usa una foto"
 msgstr ""
 
-#: templates/challenge/form.html:298
+#: templates/challenge/form.html:68
 msgid "Senza una foto nuova resta quella di adesso."
 msgstr ""
 
-#: templates/challenge/form.html:298
-msgid "Serve a riprodurre il tavolo: fotografalo dall'alto, JPG o PNG."
-msgstr ""
-
-#: templates/challenge/form.html:300
+#: templates/challenge/form.html:70
 msgid "Una foto al posto del disegno toglie la possibilità di riaprirlo."
 msgstr ""
 
-#: templates/challenge/form.html:307
+#: templates/challenge/form.html:81
 msgid "Nel catalogo"
 msgstr ""
 
-#: templates/challenge/form.html:308
+#: templates/challenge/form.html:82
 msgid "Spento, l'esercizio non si propone più a nessuno; le prove fatte restano."
 msgstr ""
 
-#: templates/challenge/form.html:323
+#: templates/challenge/form.html:98
+#: templates/individual_match/availability.html:111
+msgid "Salva le modifiche"
+msgstr ""
+
+#: templates/challenge/form.html:98
 msgid "Crea la copia"
 msgstr ""
 
-#: templates/challenge/form.html:323
-msgid "Crea l'esercizio"
-msgstr ""
-
-#: templates/challenge/form.html:328
+#: templates/challenge/form.html:103
 msgid "Crea la copia e apri il disegno"
 msgstr ""
 
-#: templates/challenge/form.html:345
+#: templates/challenge/form.html:119
 msgid "Crea una copia e modifica quella"
 msgstr ""
 
-#: templates/challenge/form.html:346
+#: templates/challenge/form.html:120
 msgid "Modifica comunque questo"
 msgstr ""
 
-#: templates/challenge/form.html:359
+#: templates/challenge/form.html:132 templates/challenge/nuovo.html:120
 msgid "Non è stato possibile salvare. Riprova."
+msgstr ""
+
+#: templates/challenge/nuovo.html:13
+msgid "Disegna"
+msgstr ""
+
+#: templates/challenge/nuovo.html:13
+msgid "Racconta"
+msgstr ""
+
+#: templates/challenge/nuovo.html:13 templates/sheet/compose.html:230
+msgid "Come si conta"
+msgstr ""
+
+#: templates/challenge/nuovo.html:15 templates/challenge/nuovo.html:26
+msgid "Un esercizio nuovo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:27
+msgid "Parti dal tavolo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:36
+msgid "I tre passi"
+msgstr ""
+
+#: templates/challenge/nuovo.html:43 templates/challenge/nuovo.html:129
+msgid "Riprendi da dove eri rimasto."
+msgstr ""
+
+#: templates/challenge/nuovo.html:44
+msgid "Ricomincia da capo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:52
+msgid "Hai una foto? Usa quella"
+msgstr ""
+
+#: templates/challenge/nuovo.html:59
+msgid ""
+"Carica solo materiale di cui hai i diritti. La foto non resta nella "
+"bozza: se chiudi la pagina, la riscegli."
+msgstr ""
+
+#: templates/challenge/nuovo.html:61
+msgid "Torna al disegno"
+msgstr ""
+
+#: templates/challenge/nuovo.html:76
+msgid "Il tuo disegno"
+msgstr ""
+
+#: templates/challenge/nuovo.html:76
+msgid "Tocca per cambiarlo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:91
+msgid "Lo vedranno tutti, nel catalogo."
+msgstr ""
+
+#: templates/challenge/nuovo.html:93
+msgid "Provalo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:95
+msgid "Pubblica"
+msgstr ""
+
+#: templates/challenge/nuovo.html:106
+msgid "È una prova: qui non si salva niente"
+msgstr ""
+
+#: templates/challenge/nuovo.html:124
+msgid "Scrivi cosa si deve fare: il disegno da solo non lo dice."
+msgstr ""
+
+#: templates/challenge/nuovo.html:125
+msgid "Manca il bersaglio: mettilo nel disegno, o scegli un altro modo."
+msgstr ""
+
+#: templates/challenge/nuovo.html:127
+msgid "Bozza salvata sul telefono"
+msgstr ""
+
+#: templates/challenge/nuovo.html:128
+msgid "Bozza salvata su questo computer"
+msgstr ""
+
+#: templates/challenge/nuovo.html:130
+msgid "Bozza cancellata."
+msgstr ""
+
+#: templates/challenge/nuovo.html:131
+msgid "Esercizio senza nome"
+msgstr ""
+
+#: templates/challenge/nuovo.html:132
+msgid "Quante ne hai imbucate?"
+msgstr ""
+
+#: templates/challenge/nuovo.html:133
+#: templates/direttore/_esercizi_turni.html:59
+#: templates/direttore/_foglio_esercizio.html:34
+#: templates/direttore/_foglio_esercizio.html:105
+#: templates/sheet/_run_dock.html:54
+msgid "Riuscito"
+msgstr ""
+
+#: templates/challenge/nuovo.html:134
+#: templates/direttore/_esercizi_turni.html:60
+#: templates/direttore/_foglio_esercizio.html:38
+#: templates/direttore/_foglio_esercizio.html:106
+msgid "Non riuscito"
+msgstr ""
+
+#: templates/challenge/nuovo.html:135
+msgid "Tocca dove si è fermata la bianca"
+msgstr ""
+
+#: templates/challenge/nuovo.html:136
+msgid "Estrai"
+msgstr ""
+
+#: templates/challenge/nuovo.html:137
+msgid "Da capo"
+msgstr ""
+
+#: templates/challenge/nuovo.html:138
+msgid "In tutto"
+msgstr ""
+
+#: templates/challenge/nuovo.html:139
+msgid "Scrivi prima che cosa estrae l'app e come si conta un colpo."
 msgstr ""
 
 #: templates/challenge/obiettivo.html:22
@@ -16236,6 +16537,8 @@ msgid "Inizia il tentativo"
 msgstr ""
 
 #: templates/challenge/start_attempt.html:14
+#: templates/components/_avvisi_push.html:27
+#: templates/components/_avvisi_push.html:33
 msgid "Non ora"
 msgstr ""
 
@@ -16586,6 +16889,83 @@ msgstr ""
 msgid "Con X"
 msgstr ""
 
+#: templates/components/_avvisi_push.html:7
+msgid "Tocca Condividi, il quadrato con la freccia verso l'alto."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:8
+msgid "Scegli «Aggiungi alla schermata Home»."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:9
+msgid "Apri Biliardo dalla nuova icona, accedi e attiva gli avvisi da qui."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:24
+#: templates/components/_avvisi_push.html:31
+msgid "Vuoi un avviso sul telefono?"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:26
+#: templates/components/_avvisi_push.html:44
+msgid "Attiva gli avvisi"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:31
+msgid "Sull'iPhone arrivano solo se Biliardo è sulla schermata Home."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:43
+msgid "Qui gli avvisi sono spenti"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:43
+msgid "Accendili per sapere di sfide e gare anche quando l'app è chiusa."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:47
+msgid "Qui gli avvisi sono accesi"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:47
+msgid "Vale per questo dispositivo. Sugli altri si accendono da lì."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:49
+msgid "Manda una prova"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:50
+msgid "Spegni qui"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:54
+msgid "Prima metti Biliardo sulla schermata Home"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:54
+msgid "Sull'iPhone gli avvisi arrivano solo così."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:58
+msgid "Gli avvisi sono bloccati"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:58
+msgid ""
+"Hai rifiutato il permesso, e da qui non si può richiedere. Cerca Biliardo"
+" fra le notifiche nelle impostazioni del telefono o del browser, "
+"consentile e ricarica la pagina."
+msgstr ""
+
+#: templates/components/_avvisi_push.html:61
+msgid "Questo browser non riceve avvisi"
+msgstr ""
+
+#: templates/components/_avvisi_push.html:61
+msgid "Prova ad aggiornarlo, o apri il sito con un altro."
+msgstr ""
+
 #: templates/components/_avviso_correzione.html:11
 msgid "Il turno dopo è già partito"
 msgstr ""
@@ -16754,7 +17134,7 @@ msgstr ""
 
 #: templates/components/_bye_challenges.html:52
 #: templates/components/_player_challenges.html:47
-#: templates/individual_match/dashboard.html:203
+#: templates/individual_match/dashboard.html:206
 #: templates/individual_match/matches.html:213
 msgid "Continua"
 msgstr ""
@@ -18556,7 +18936,7 @@ msgstr ""
 
 #: templates/components/_gara_my_match.html:29
 #: templates/components/_match_card.html:221 templates/exam/catalog.html:64
-#: templates/player/notifications.html:96
+#: templates/player/notifications.html:106
 #: templates/public/campionatos_list.html:71
 #: templates/public/garas_list.html:47 templates/sheet/readers.html:96
 msgid "Apri"
@@ -19030,8 +19410,8 @@ msgid "Provenienza"
 msgstr ""
 
 #: templates/components/_history_filters.html:73
-#: templates/individual_match/dashboard.html:39
-#: templates/individual_match/dashboard.html:332
+#: templates/individual_match/dashboard.html:40
+#: templates/individual_match/dashboard.html:335
 #: templates/individual_match/match_detail.html:153
 #: templates/individual_match/matches.html:189
 #: templates/individual_match/pending_confirmations.html:47
@@ -19541,7 +19921,7 @@ msgid "Interrotta dal direttore prima della distanza"
 msgstr ""
 
 #: templates/components/_match_result_row.html:80
-#: templates/components/_unified_match_score.html:122
+#: templates/components/_unified_match_score.html:126
 #: templates/direttore/_card_partita.html:225
 msgid "a tempo"
 msgstr ""
@@ -19577,8 +19957,8 @@ msgstr ""
 #: templates/components/_playoff_invitations.html:23
 #: templates/components/_proposal_labels.html:18
 #: templates/individual_match/admin_overview.html:37
-#: templates/individual_match/dashboard.html:256
-#: templates/individual_match/dashboard.html:276
+#: templates/individual_match/dashboard.html:259
+#: templates/individual_match/dashboard.html:279
 #: templates/player/my_venue_requests.html:38
 msgid "In attesa"
 msgstr ""
@@ -19709,9 +20089,9 @@ msgid "Registrata da un solo giocatore"
 msgstr ""
 
 #: templates/components/_match_status_labels.html:52
-#: templates/individual_match/dashboard.html:126
-#: templates/individual_match/dashboard.html:218
-#: templates/individual_match/dashboard.html:226
+#: templates/individual_match/dashboard.html:129
+#: templates/individual_match/dashboard.html:221
+#: templates/individual_match/dashboard.html:229
 #: templates/individual_match/matches.html:169
 #: templates/individual_match/pending_confirmations.html:39
 #: utils/status_ui.py:181
@@ -20580,7 +20960,7 @@ msgstr[1] ""
 
 #: templates/components/_profilo_riassunto.html:22
 #: templates/components/_user_menu.html:21
-#: templates/individual_match/dashboard.html:368
+#: templates/individual_match/dashboard.html:371
 #: templates/player/statistiche/_guscio.html:14
 #: templates/player/statistiche/_guscio.html:18
 msgid "Le tue statistiche"
@@ -20718,10 +21098,6 @@ msgstr ""
 msgid "Guarda che cosa dicono"
 msgstr ""
 
-#: templates/components/_separated_dashboard_content.html:58
-msgid "Le tue gare"
-msgstr ""
-
 #: templates/components/_separated_dashboard_content.html:80
 msgid "In diretta ora"
 msgstr ""
@@ -20835,7 +21211,7 @@ msgstr ""
 
 #: templates/components/_sfide_in_corso.html:46
 #: templates/components/_tessera_gara.html:218
-#: templates/individual_match/dashboard.html:115
+#: templates/individual_match/dashboard.html:118
 msgid "vs"
 msgstr ""
 
@@ -20844,7 +21220,7 @@ msgid "In attesa di un avversario"
 msgstr ""
 
 #: templates/components/_sfide_in_corso.html:62
-#: templates/individual_match/dashboard.html:184
+#: templates/individual_match/dashboard.html:187
 #: templates/individual_match/matches.html:167
 #, python-format
 msgid "La segna %(name)s"
@@ -21767,11 +22143,6 @@ msgstr ""
 msgid "Schede"
 msgstr ""
 
-#: templates/components/_training_rooms.html:28 templates/exam/catalog.html:12
-#: templates/player/history.html:34
-msgid "Esami"
-msgstr ""
-
 #: templates/components/_trio_rack_input.html:23
 #, python-format
 msgid "%(primo)s e %(secondo)s"
@@ -21963,30 +22334,30 @@ msgstr ""
 msgid "Crea sfida"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:68
+#: templates/components/_unified_match_score.html:67
 msgid "un giro"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:68
+#: templates/components/_unified_match_score.html:67
 #, python-format
 msgid "%(n)s giri"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:70
+#: templates/components/_unified_match_score.html:69
 msgid "vince chi fa più triangoli"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:113
+#: templates/components/_unified_match_score.html:117
 #, python-format
 msgid "%(n)s set giocati"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:115
+#: templates/components/_unified_match_score.html:119
 #, python-format
 msgid "%(n)s triangoli giocati"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:139
+#: templates/components/_unified_match_score.html:143
 msgid "ha vinto"
 msgstr ""
 
@@ -22917,19 +23288,6 @@ msgstr ""
 
 #: templates/direttore/_esercizi_turni.html:57 templates/exam/session.html:191
 msgid "da fare"
-msgstr ""
-
-#: templates/direttore/_esercizi_turni.html:59
-#: templates/direttore/_foglio_esercizio.html:34
-#: templates/direttore/_foglio_esercizio.html:105
-#: templates/sheet/_run_dock.html:54
-msgid "Riuscito"
-msgstr ""
-
-#: templates/direttore/_esercizi_turni.html:60
-#: templates/direttore/_foglio_esercizio.html:38
-#: templates/direttore/_foglio_esercizio.html:106
-msgid "Non riuscito"
 msgstr ""
 
 #: templates/direttore/_esercizi_turni.html:61
@@ -25885,6 +26243,10 @@ msgstr ""
 msgid "Di cosa si tratta"
 msgstr ""
 
+#: templates/feedback/nuova.html:39 templates/feedback/tutte.html:16
+msgid "Titolo"
+msgstr ""
+
 #: templates/feedback/nuova.html:42
 msgid "Es. non riesco a segnare i triangoli dal telefono"
 msgstr ""
@@ -26185,7 +26547,7 @@ msgid "Panoramica di tutte le partite e le proposte"
 msgstr ""
 
 #: templates/individual_match/admin_overview.html:35
-#: templates/individual_match/proposal_detail.html:23
+#: templates/individual_match/proposal_detail.html:24
 #: templates/individual_match/proposals.html:12
 msgid "Proposte"
 msgstr ""
@@ -26219,7 +26581,7 @@ msgstr ""
 
 #: templates/individual_match/availability.html:3
 #: templates/individual_match/availability.html:9
-#: templates/individual_match/dashboard.html:410
+#: templates/individual_match/dashboard.html:413
 #: templates/individual_match/discover_players.html:161
 msgid "Le mie disponibilità"
 msgstr ""
@@ -26235,7 +26597,7 @@ msgid "Dove e quando sei disponibile a giocare"
 msgstr ""
 
 #: templates/individual_match/availability.html:13
-#: templates/individual_match/dashboard.html:416
+#: templates/individual_match/dashboard.html:419
 #: templates/individual_match/discover_players.html:3
 #: templates/individual_match/discover_players.html:9
 msgid "Trova giocatori"
@@ -26355,7 +26717,7 @@ msgstr ""
 #: templates/individual_match/create_proposal.html:5
 #: templates/individual_match/create_proposal.html:20
 #: templates/individual_match/dashboard.html:21
-#: templates/individual_match/dashboard.html:392
+#: templates/individual_match/dashboard.html:395
 #: templates/individual_match/matches.html:18
 #: templates/individual_match/proposals.html:15
 msgid "Nuova proposta"
@@ -26590,124 +26952,128 @@ msgstr ""
 msgid "Avvio rapido"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:67
+#: templates/individual_match/dashboard.html:68
 msgid "Giochi adesso?"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:69
+#: templates/individual_match/dashboard.html:70
 msgid "Scegli l'avversario e sei al segnapunti"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:87
+#: templates/individual_match/dashboard.html:76
+msgid "Sai subito quando qualcuno ti sfida, anche ad app chiusa."
+msgstr ""
+
+#: templates/individual_match/dashboard.html:90
 #: templates/individual_match/scored_match.html:4
 #: templates/individual_match/scored_match.html:20
 msgid "Segna la partita di altri due"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:89
+#: templates/individual_match/dashboard.html:92
 msgid "Tieni tu il referto TPA: a fine partita confermano loro"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:100
+#: templates/individual_match/dashboard.html:103
 msgid "Partite che segni"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:141
+#: templates/individual_match/dashboard.html:144
 msgid "Attendono la tua risposta"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:147
+#: templates/individual_match/dashboard.html:150
 msgid "Attende la tua risposta"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:151
+#: templates/individual_match/dashboard.html:154
 msgid "Data da concordare"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:185
+#: templates/individual_match/dashboard.html:188
 msgid "Data confermata"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:202
+#: templates/individual_match/dashboard.html:205
 #: templates/individual_match/matches.html:212
 msgid "Segui la partita"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:231
+#: templates/individual_match/dashboard.html:234
 #, python-format
 msgid "Segnata da %(name)s: manca la tua conferma"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:232
+#: templates/individual_match/dashboard.html:235
 msgid "Hai confermato: manca la decisione dell'avversario"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:235
+#: templates/individual_match/dashboard.html:238
 msgid "Manca la tua firma"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:235
+#: templates/individual_match/dashboard.html:238
 msgid "Manca la firma dell'avversario"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:269
-#: templates/individual_match/proposal_detail.html:184
+#: templates/individual_match/dashboard.html:272
+#: templates/individual_match/proposal_detail.html:189
 msgid "Proposta aperta"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:282
-#: templates/individual_match/dashboard.html:313
-#: templates/individual_match/dashboard.html:398
+#: templates/individual_match/dashboard.html:285
+#: templates/individual_match/dashboard.html:316
+#: templates/individual_match/dashboard.html:401
 msgid "Tutte le proposte"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:293
+#: templates/individual_match/dashboard.html:296
 msgid "Cercano un avversario"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:322
+#: templates/individual_match/dashboard.html:325
 #: templates/individual_match/matches.html:75
 msgid "Giocati"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:336
+#: templates/individual_match/dashboard.html:339
 msgid "hai vinto"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:336
+#: templates/individual_match/dashboard.html:339
 msgid "hai perso"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:337
+#: templates/individual_match/dashboard.html:340
 msgid "senza vincitore"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:352
+#: templates/individual_match/dashboard.html:355
 #: templates/individual_match/matches.html:230
 msgid "Nessuna sfida ancora"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:354
+#: templates/individual_match/dashboard.html:357
 #: templates/individual_match/matches.html:232
 msgid ""
 "Proponi una data a un altro giocatore: quando accetta, la sfida compare "
 "qui."
 msgstr ""
 
-#: templates/individual_match/dashboard.html:358
+#: templates/individual_match/dashboard.html:361
 #: templates/individual_match/matches.html:239
 msgid "Proponi una data"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:374
+#: templates/individual_match/dashboard.html:377
 msgid "Sfide vinte"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:378
+#: templates/individual_match/dashboard.html:381
 msgid "Sfide giocate"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:404
+#: templates/individual_match/dashboard.html:407
 msgid "Tutte le sfide"
 msgstr ""
 
@@ -27214,92 +27580,96 @@ msgstr ""
 msgid "Riprendi da dove eri"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:4
+#: templates/individual_match/proposal_detail.html:5
 msgid "Proposta di sfida"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:12
+#: templates/individual_match/proposal_detail.html:13
 msgid "Torna alle proposte"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:15
+#: templates/individual_match/proposal_detail.html:16
 msgid "La tua proposta"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:42
+#: templates/individual_match/proposal_detail.html:43
 msgid "Diretta"
-msgstr ""
-
-#: templates/individual_match/proposal_detail.html:59
-#, python-format
-msgid "Al %(sets)s set"
 msgstr ""
 
 #: templates/individual_match/proposal_detail.html:60
 #, python-format
-msgid "ogni set al %(racks)s"
+msgid "Al %(sets)s set"
 msgstr ""
 
 #: templates/individual_match/proposal_detail.html:61
 #, python-format
-msgid "ogni set esattamente %(racks)s"
+msgid "ogni set al %(racks)s"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:63
+#: templates/individual_match/proposal_detail.html:62
 #, python-format
-msgid "Al %(racks)s"
+msgid "ogni set esattamente %(racks)s"
 msgstr ""
 
 #: templates/individual_match/proposal_detail.html:64
 #, python-format
+msgid "Al %(racks)s"
+msgstr ""
+
+#: templates/individual_match/proposal_detail.html:65
+#, python-format
 msgid "Esattamente %(racks)s triangoli"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:75
+#: templates/individual_match/proposal_detail.html:76
 msgid "Proposta da"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:80
+#: templates/individual_match/proposal_detail.html:81
 msgid "Accettata da"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:91
+#: templates/individual_match/proposal_detail.html:92
 msgid "Scade"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:110
+#: templates/individual_match/proposal_detail.html:107
+msgid "Sai subito quando ti rispondono, anche ad app chiusa."
+msgstr ""
+
+#: templates/individual_match/proposal_detail.html:115
 msgid "Sfida creata"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:125
+#: templates/individual_match/proposal_detail.html:130
 #: templates/individual_match/proposals.html:161
 msgid "Sei sicuro di voler annullare questa proposta?"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:126
+#: templates/individual_match/proposal_detail.html:131
 #: templates/individual_match/proposals.html:162
 msgid "Annulla la proposta"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:156
+#: templates/individual_match/proposal_detail.html:161
 #: templates/individual_match/proposals.html:184
 msgid "La proposta sparisce e non si recupera. Procedo?"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:157
+#: templates/individual_match/proposal_detail.html:162
 msgid "Cancella la proposta"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:186
+#: templates/individual_match/proposal_detail.html:191
 msgid "È visibile a tutta la community: la prende il primo che accetta."
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:201
+#: templates/individual_match/proposal_detail.html:206
 #: templates/individual_match/proposals.html:256
 msgid "Sei sicuro di voler rifiutare questa proposta?"
 msgstr ""
 
-#: templates/individual_match/proposal_detail.html:219
+#: templates/individual_match/proposal_detail.html:224
 #: templates/individual_match/proposals.html:274
 msgid "Errore durante il rifiuto della proposta"
 msgstr ""
@@ -28416,6 +28786,16 @@ msgstr ""
 msgid "Ripeti la nuova password"
 msgstr ""
 
+#: templates/player/avvisi.html:7
+msgid "Torna alle notifiche"
+msgstr ""
+
+#: templates/player/avvisi.html:32
+msgid ""
+"La scelta vale per tutti i tuoi dispositivi. Nell'elenco delle notifiche "
+"trovi comunque tutto."
+msgstr ""
+
 #: templates/player/challenge_attempt_detail.html:8
 msgid "Tentativo"
 msgstr ""
@@ -28693,7 +29073,7 @@ msgid "I tuoi tentativi"
 msgstr ""
 
 #: templates/player/gara_challenge_detail.html:201
-#: templates/player/notifications.html:116
+#: templates/player/notifications.html:126
 msgid "Salvataggio…"
 msgstr ""
 
@@ -28823,60 +29203,64 @@ msgid "Segna tutte lette"
 msgstr ""
 
 #: templates/player/notifications.html:24
+msgid "Accendili e scegli quali ricevere."
+msgstr ""
+
+#: templates/player/notifications.html:34
 msgid "Cancella da sola le notifiche lette"
 msgstr ""
 
-#: templates/player/notifications.html:25
+#: templates/player/notifications.html:35
 msgid "Restano nell'elenco per il numero di giorni che scegli."
 msgstr ""
 
-#: templates/player/notifications.html:36
+#: templates/player/notifications.html:46
 msgid "giorni"
 msgstr ""
 
-#: templates/player/notifications.html:45
+#: templates/player/notifications.html:55
 msgid "Nessuna notifica"
 msgstr ""
 
-#: templates/player/notifications.html:46
+#: templates/player/notifications.html:56
 msgid ""
 "Ti avviseremo qui quando c'è qualcosa da sapere: turni, iscrizioni, "
 "risultati."
 msgstr ""
 
-#: templates/player/notifications.html:54
+#: templates/player/notifications.html:64
 msgid "Seleziona tutte"
 msgstr ""
 
-#: templates/player/notifications.html:56
+#: templates/player/notifications.html:66
 msgid "Elimina selezionate"
 msgstr ""
 
-#: templates/player/notifications.html:69
+#: templates/player/notifications.html:79
 msgid "Nuova"
 msgstr ""
 
-#: templates/player/notifications.html:72
+#: templates/player/notifications.html:82
 msgid "Importante"
 msgstr ""
 
-#: templates/player/notifications.html:74
+#: templates/player/notifications.html:84
 msgid "Urgente"
 msgstr ""
 
-#: templates/player/notifications.html:83
+#: templates/player/notifications.html:93
 msgid "letta il"
 msgstr ""
 
-#: templates/player/notifications.html:101
+#: templates/player/notifications.html:111
 msgid "Segna come letta"
 msgstr ""
 
-#: templates/player/notifications.html:117
+#: templates/player/notifications.html:127
 msgid "Salvato"
 msgstr ""
 
-#: templates/player/notifications.html:118
+#: templates/player/notifications.html:128
 msgid "Errore"
 msgstr ""
 
@@ -30870,10 +31254,6 @@ msgstr ""
 msgid "solo tua"
 msgstr ""
 
-#: templates/sheet/index.html:15
-msgid "Schede di allenamento"
-msgstr ""
-
 #: templates/sheet/index.html:17 templates/sheet/summary.html:156
 msgid "Le tue schede"
 msgstr ""
@@ -31175,10 +31555,6 @@ msgstr ""
 
 #: templates/sheet/readers.html:138
 msgid "Apri anche le note"
-msgstr ""
-
-#: templates/sheet/readers.html:145
-msgid "Tutto il resto"
 msgstr ""
 
 #: templates/sheet/readers.html:146

@@ -127,6 +127,7 @@ Crea un ADR quando:
 | ADR-111 | [Le statistiche personali: una pagina letta dai fatti, grafici disegnati dal server](ADR-111-statistiche-personali-lette-dai-fatti.md) | Accepted | 2026-12-28 |
 | ADR-112 | [L'allenamento si confronta sugli stessi esercizi](ADR-112-l-allenamento-si-confronta-sugli-stessi-esercizi.md) | Accepted | 2026-12-28 |
 | ADR-113 | [La seduta preparata: una scheda che può durare un giorno solo](ADR-113-la-seduta-preparata.md) | Accepted | 2026-12-28 |
+| ADR-114 | [Gli avvisi arrivano sul telefono, senza un'app negli store](ADR-114-avvisi-sul-telefono.md) | Accepted | 2026-12-29 |
 | ADR-115 | [Il disegno visto da vicino](ADR-115-il-disegno-visto-da-vicino.md) | Accepted | 2026-12-29 |
 | ADR-116 | [Un esercizio nuovo parte dal tavolo](ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | Accepted | 2026-12-29 |
 

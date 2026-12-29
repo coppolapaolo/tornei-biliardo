@@ -503,6 +503,13 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
 
         UserSession.query.filter_by(user_id=self.id).delete(synchronize_session=False)
 
+        # Né deve ricevere ancora avvisi sul telefono (ADR-114).
+        from ..notification.push_models import PushSubscription
+
+        PushSubscription.query.filter_by(user_id=self.id).delete(
+            synchronize_session=False
+        )
+
     # ───────────────────
     # Permission helpers
     # ───────────────────
