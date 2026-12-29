@@ -64,6 +64,13 @@
 {%- endif -%}
 {%- endmacro %}
 
+{# Le istruzioni in due righe: chi le sa non le rilegge, chi non le sa le apre. #}
+{% macro come_si_fa(challenge) -%}
+<details class="c7-comesifa">
+  <summary><span>{{ challenge.description }}</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+</details>
+{%- endmacro %}
+
 {# In cima a una pagina: il disegno, e sotto o di fianco che cosa fare adesso.
    `{% call ex.eroe(challenge) %}…{% endcall %}`. #}
 {% macro eroe(challenge) -%}

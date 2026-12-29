@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 12:52+0000\n"
+"POT-Creation-Date: 2026-12-29 13:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -148,7 +148,7 @@ msgstr ""
 #: templates/individual_match/matches.html:171
 #: templates/individual_match/quick_match.html:66
 #: templates/istruttore/gruppi.html:54
-#: templates/player/challenge_attempt_detail.html:24
+#: templates/player/challenge_attempt_detail.html:23
 #: templates/public/campionatos_list.html:27
 #: templates/public/schermo_sala.html:139 templates/vicino_a_te.html:98
 msgid "In corso"
@@ -439,7 +439,7 @@ msgid ""
 "disegno va messo il bersaglio."
 msgstr ""
 
-#: models/challenge/authoring.py:407 routes/challenge.py:663
+#: models/challenge/authoring.py:407 routes/challenge.py:664
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr ""
 
@@ -476,7 +476,7 @@ msgid "Non lo provi da %(n)s giorni."
 msgstr ""
 
 #: models/challenge/consigli.py:214 templates/challenge/_exercise_bits.html:38
-#: templates/challenge/_exercise_bits.html:80 templates/exam/catalog.html:34
+#: templates/challenge/_exercise_bits.html:87 templates/exam/catalog.html:34
 msgid "Mai provato"
 msgstr ""
 
@@ -507,218 +507,190 @@ msgstr ""
 msgid "Elo fra %(low)s e %(high)s"
 msgstr ""
 
-#: models/challenge/dispersion.py:97
+#: models/challenge/dispersion.py:100
 msgid "lungo"
 msgstr ""
 
-#: models/challenge/dispersion.py:97
+#: models/challenge/dispersion.py:100
 msgid "corto"
 msgstr ""
 
-#: models/challenge/dispersion.py:98
+#: models/challenge/dispersion.py:101
 msgid "a destra"
 msgstr ""
 
-#: models/challenge/dispersion.py:98
+#: models/challenge/dispersion.py:101
 msgid "a sinistra"
 msgstr ""
 
-#: models/challenge/dispersion.py:104
+#: models/challenge/dispersion.py:107
 msgid "Sparse attorno al centro"
 msgstr ""
 
-#: models/challenge/dispersion.py:106
+#: models/challenge/dispersion.py:109
 msgid ""
 "Nessuna direzione ricorrente: gli arrivi si distribuiscono attorno al "
 "bersaglio."
 msgstr ""
 
-#: models/challenge/dispersion.py:119
+#: models/challenge/dispersion.py:122
 #, python-format
 msgid "Arrivi %(lungo)s, e %(lato)s"
 msgstr ""
 
-#: models/challenge/dispersion.py:120
-msgid "è forza e mira insieme."
-msgstr ""
-
-#: models/challenge/dispersion.py:122
-#, python-format
-msgid "Arrivi %(lungo)s"
-msgstr ""
-
 #: models/challenge/dispersion.py:123
-msgid "è forza, non mira."
+msgid "è forza e mira insieme."
 msgstr ""
 
 #: models/challenge/dispersion.py:125
 #, python-format
-msgid "Arrivi %(lato)s"
+msgid "Arrivi %(lungo)s"
 msgstr ""
 
 #: models/challenge/dispersion.py:126
-msgid "è mira, non forza."
+msgid "è forza, non mira."
+msgstr ""
+
+#: models/challenge/dispersion.py:128
+#, python-format
+msgid "Arrivi %(lato)s"
 msgstr ""
 
 #: models/challenge/dispersion.py:129
+msgid "è mira, non forza."
+msgstr ""
+
+#: models/challenge/dispersion.py:132
 #, python-format
 msgid ""
 "%(quanti)s battenti su %(totale)s si sono fermate dalla stessa parte "
 "rispetto al centro: %(coda)s"
 msgstr ""
 
-#: models/challenge/execution_view.py:64
-msgid "prima prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:65
-msgid "seconda prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:66
-msgid "terza prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:67
-msgid "quarta prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:68
-msgid "quinta prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:69
-msgid "sesta prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:70
-msgid "settima prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:71
-msgid "ottava prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:72
-msgid "nona prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:73
-msgid "decima prova"
-msgstr ""
-
-#: models/challenge/execution_view.py:77
-#, python-format
-msgid "prova %(n)s"
-msgstr ""
-
-#: models/challenge/execution_view.py:85 models/training_sheet/measure.py:281
+#: models/challenge/execution_view.py:83 models/training_sheet/measure.py:281
 #: templates/challenge/_exercise_bits.html:29
 #: templates/challenge/_exercise_bits.html:40
-#: templates/challenge/_exercise_bits.html:85
+#: templates/challenge/_exercise_bits.html:92
 #: templates/components/_gara_organizza.html:22
 #: templates/components/_player_organizzatore.html:28
 #: templates/player/giudizio_gara.html:79
 msgid ","
 msgstr ""
 
-#: models/challenge/execution_view.py:129
-#: templates/challenge/_run_progress.html:41
-#: templates/challenge/finished.html:29
-msgid "Le prove di oggi"
-msgstr ""
-
-#: models/challenge/execution_view.py:155
+#: models/challenge/execution_view.py:124
 #, python-format
-msgid "la tua media %(avg)s"
+msgid "Oggi, %(num)s prova"
+msgid_plural "Oggi, %(num)s prove"
+msgstr[0] ""
+msgstr[1] ""
+
+#: models/challenge/execution_view.py:126 templates/challenge/finished.html:20
+#: templates/components/_training_rooms.html:25
+msgid "Oggi"
 msgstr ""
 
-#: models/challenge/execution_view.py:170
-#: models/challenge/execution_view.py:212 models/challenge/run_view.py:168
+#: models/challenge/execution_view.py:174 templates/challenge/prove.html:52
+#, python-format
+msgid "media %(n)s"
+msgstr ""
+
+#: models/challenge/execution_view.py:183
+#, python-format
+msgid "di solito %(n)s"
+msgstr ""
+
+#: models/challenge/execution_view.py:206
+#: models/challenge/execution_view.py:235 models/challenge/run_view.py:140
 msgid "È la tua prima prova su questo esercizio."
 msgstr ""
 
-#: models/challenge/execution_view.py:171
+#: models/challenge/execution_view.py:207
 #, python-format
 msgid "Record: %(best)s."
 msgstr ""
 
-#: models/challenge/execution_view.py:182
+#: models/challenge/execution_view.py:218
 #, python-format
 msgid "Sei sopra la tua media da %(num)s prova."
 msgid_plural "Sei sopra la tua media da %(num)s prove."
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/execution_view.py:187
+#: models/challenge/execution_view.py:223
 msgid "L'ultima prova è sulla tua media."
 msgstr ""
 
-#: models/challenge/execution_view.py:189
+#: models/challenge/execution_view.py:225
 msgid "L'ultima prova è sotto la tua media."
 msgstr ""
 
-#: models/challenge/execution_view.py:207
-#, python-format
-msgid "di solito %(pct)s su 100"
-msgstr ""
-
-#: models/challenge/execution_view.py:215
+#: models/challenge/execution_view.py:238
 #, python-format
 msgid "Finora %(num)s riuscita su %(n)s."
 msgid_plural "Finora %(num)s riuscite su %(n)s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/execution_view.py:222
+#: models/challenge/execution_view.py:245
 #, python-format
 msgid "Oggi %(num)s riuscita su %(n)s."
 msgid_plural "Oggi %(num)s riuscite su %(n)s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/fine_esercizio.py:102
+#: models/challenge/execution_view.py:254 templates/components/_bilie.html:8
+#, python-format
+msgid "%(n)s su %(tot)s"
+msgstr ""
+
+#: models/challenge/execution_view.py:261
+#, python-format
+msgid "di solito %(n)s%%"
+msgstr ""
+
+#: models/challenge/fine_esercizio.py:140
 #, python-format
 msgid "riuscite su %(num)s prova"
 msgid_plural "riuscite su %(num)s prove"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/fine_esercizio.py:104
+#: models/challenge/fine_esercizio.py:142
 #, python-format
 msgid "in %(num)s prova"
 msgid_plural "in %(num)s prove"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/fine_esercizio.py:106 templates/challenge/summary.html:30
-#: templates/challenge/training.html:40 templates/challenge/training.html:171
+#: models/challenge/fine_esercizio.py:144
+#: templates/challenge/_fine_adesso.html:11 templates/challenge/summary.html:25
+#: templates/challenge/training.html:41 templates/challenge/training.html:172
 #: templates/exam/session.html:238 templates/player/challenge_detail.html:65
 #: templates/sheet/_run_dock.html:91 templates/sheet/_run_dock.html:121
 #, python-format
 msgid "su %(n)s"
 msgstr ""
 
-#: models/challenge/fine_esercizio.py:113
+#: models/challenge/fine_esercizio.py:151
 msgid "È la tua prima volta su questo esercizio."
 msgstr ""
 
-#: models/challenge/fine_esercizio.py:115
+#: models/challenge/fine_esercizio.py:153
 #, python-format
 msgid "Di solito ne riesci %(n)s su 100."
 msgstr ""
 
-#: models/challenge/fine_esercizio.py:119
+#: models/challenge/fine_esercizio.py:157
 #, python-format
 msgid "Come la tua media di prima: %(media)s."
 msgstr ""
 
-#: models/challenge/fine_esercizio.py:122
+#: models/challenge/fine_esercizio.py:160
 #, python-format
 msgid "%(n)s sopra la tua media di prima: %(m)s."
 msgstr ""
 
-#: models/challenge/fine_esercizio.py:123
+#: models/challenge/fine_esercizio.py:161
 #, python-format
 msgid "%(n)s sotto la tua media di prima: %(m)s."
 msgstr ""
@@ -833,49 +805,18 @@ msgid ""
 "confrontabili."
 msgstr ""
 
-#: models/challenge/run_view.py:101
-#, python-format
-msgid "Colpo %(n)s di %(tot)s"
-msgstr ""
-
-#: models/challenge/run_view.py:105
-#: templates/components/_campionato_general_classification.html:194
-#: templates/components/_campionato_general_classification.html:195
-#, python-format
-msgid "%(n)s punti"
-msgstr ""
-
-#: models/challenge/run_view.py:115
-#, python-format
-msgid "la tua media %(avg)s a colpo"
-msgstr ""
-
-#: models/challenge/run_view.py:166
+#: models/challenge/run_view.py:137
 msgid "Hai tirato tutti i colpi: chiudi la prova quando vuoi."
 msgstr ""
 
-#: models/challenge/run_view.py:171
+#: models/challenge/run_view.py:143
 #, python-format
 msgid "Di solito chiudi a %(solito)s."
 msgstr ""
 
-#: models/challenge/run_view.py:182
+#: models/challenge/run_view.py:147
 #, python-format
-msgid "A questo ritmo chiudi a %(proj)s: %(num)s punto sopra il tuo solito."
-msgid_plural "A questo ritmo chiudi a %(proj)s: %(num)s punti sopra il tuo solito."
-msgstr[0] ""
-msgstr[1] ""
-
-#: models/challenge/run_view.py:189
-#, python-format
-msgid "A questo ritmo chiudi a %(proj)s: %(num)s punto sotto il tuo solito."
-msgid_plural "A questo ritmo chiudi a %(proj)s: %(num)s punti sotto il tuo solito."
-msgstr[0] ""
-msgstr[1] ""
-
-#: models/challenge/run_view.py:194
-#, python-format
-msgid "A questo ritmo chiudi a %(proj)s: il tuo solito."
+msgid "Di solito qui sei a %(solito)s."
 msgstr ""
 
 #: models/challenge/services.py:347 models/competition/prova_della_x.py:189
@@ -954,37 +895,38 @@ msgstr ""
 msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr ""
 
-#: models/challenge/storia.py:175 templates/exam/session.html:42
-#: templates/exam/session.html:187
-msgid "riuscita"
-msgstr ""
-
-#: models/challenge/storia.py:175 templates/exam/session.html:187
-msgid "non riuscita"
-msgstr ""
-
-#: models/challenge/storia.py:177 templates/challenge/_exercise_bits.html:84
-#: templates/challenge/_exercise_bits.html:85
+#: models/challenge/storia.py:171 models/challenge/storia.py:263
+#: templates/challenge/_exercise_bits.html:91
+#: templates/challenge/_exercise_bits.html:92
 #, python-format
 msgid "%(n)s su %(max)s"
 msgstr ""
 
-#: models/challenge/storia.py:191
+#: models/challenge/storia.py:261 templates/exam/session.html:42
+#: templates/exam/session.html:187
+msgid "riuscita"
+msgstr ""
+
+#: models/challenge/storia.py:261 templates/exam/session.html:187
+msgid "non riuscita"
+msgstr ""
+
+#: models/challenge/storia.py:276
 msgid "Chi ha la tua forza"
 msgstr ""
 
-#: models/challenge/storia.py:197
+#: models/challenge/storia.py:282
 msgid "Chi l'ha provato"
 msgstr ""
 
-#: models/challenge/summary_view.py:103
+#: models/challenge/summary_view.py:114
 #, python-format
 msgid "%(num)s colpo"
 msgid_plural "%(num)s colpi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/summary_view.py:112 templates/sheet/detail.html:118
+#: models/challenge/summary_view.py:123 templates/sheet/detail.html:118
 #: templates/sheet/summary.html:21
 #, python-format
 msgid "%(num)s minuto"
@@ -1006,8 +948,7 @@ msgid "Battente"
 msgstr ""
 
 #: models/challenge/vocabulary.py:103 models/statistiche/tpa.py:65
-#: templates/admin/venue_form.html:195 templates/challenge/_run_shots.html:75
-#: templates/challenge/summary.html:69
+#: templates/admin/venue_form.html:195 templates/challenge/summary.html:67
 #: templates/components/_playoff_invitations.html:29
 #: templates/individual_match/tpa_referto.html:208
 #: templates/player/challenge_detail.html:105
@@ -5737,7 +5678,7 @@ msgstr ""
 
 #: models/statistiche/allenamento.py:101
 #: templates/challenge/_exercise_bits.html:42
-#: templates/challenge/obiettivo.html:62
+#: templates/challenge/obiettivo.html:62 templates/challenge/prove.html:28
 #: templates/player/challenge_detail.html:119
 #: templates/player/challenge_detail.html:131
 #: templates/player/statistiche/allenamento.html:91
@@ -6664,13 +6605,13 @@ msgid "%(n)s minuti"
 msgstr ""
 
 #: models/storia/etichette.py:354 templates/base.html:521
-#: templates/player/challenge_detail.html:72
+#: templates/challenge/prove.html:30 templates/player/challenge_detail.html:72
 msgid "sì"
 msgstr ""
 
 #: models/storia/etichette.py:354 models/training_sheet/summary_view.py:48
-#: templates/base.html:521 templates/exam/session.html:42
-#: templates/player/challenge_detail.html:72
+#: templates/base.html:521 templates/challenge/prove.html:30
+#: templates/exam/session.html:42 templates/player/challenge_detail.html:72
 msgid "no"
 msgstr ""
 
@@ -7686,104 +7627,104 @@ msgstr ""
 msgid "Copia creata."
 msgstr ""
 
-#: routes/challenge.py:410 routes/challenge.py:808
+#: routes/challenge.py:410 routes/challenge.py:809
 msgid "Esercizio creato."
 msgstr ""
 
-#: routes/challenge.py:583 routes/challenge.py:874 routes/challenge.py:877
+#: routes/challenge.py:584 routes/challenge.py:875 routes/challenge.py:878
 msgid "Questo esercizio non è più disponibile."
 msgstr ""
 
-#: routes/challenge.py:588
+#: routes/challenge.py:589
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:614
+#: routes/challenge.py:615
 msgid "Tentativo iniziato."
 msgstr ""
 
-#: routes/challenge.py:652
+#: routes/challenge.py:653
 msgid "Manca il disegno da salvare"
 msgstr ""
 
-#: routes/challenge.py:657
+#: routes/challenge.py:658
 msgid "L'immagine del disegno non è arrivata"
 msgstr ""
 
-#: routes/challenge.py:729
+#: routes/challenge.py:730
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
 msgstr ""
 
-#: routes/challenge.py:764
+#: routes/challenge.py:765
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
 msgstr ""
 
-#: routes/challenge.py:829
+#: routes/challenge.py:830
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr ""
 
-#: routes/challenge.py:848
+#: routes/challenge.py:849
 msgid "Disegno aggiornato."
 msgstr ""
 
-#: routes/challenge.py:881
+#: routes/challenge.py:882
 msgid "Gli amministratori non provano gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:943 routes/challenge.py:1351
+#: routes/challenge.py:944 routes/challenge.py:1352
 msgid "Prova registrata."
 msgstr ""
 
-#: routes/challenge.py:979
+#: routes/challenge.py:980
 msgid "Non c'è nessuna prova da annullare."
 msgstr ""
 
-#: routes/challenge.py:1002 routes/challenge.py:1283
+#: routes/challenge.py:1003 routes/challenge.py:1284
 msgid "Prova annullata."
 msgstr ""
 
-#: routes/challenge.py:1156
+#: routes/challenge.py:1157
 msgid "Il punto sul panno non è leggibile."
 msgstr ""
 
-#: routes/challenge.py:1316
+#: routes/challenge.py:1317
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr ""
 
-#: routes/challenge.py:1428 routes/sheet/run.py:274
+#: routes/challenge.py:1429 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr ""
 
-#: routes/challenge.py:1641
+#: routes/challenge.py:1662
 msgid "Tentativo registrato."
 msgstr ""
 
-#: routes/challenge.py:1685 templates/challenge/catalog.html:128
+#: routes/challenge.py:1706 templates/challenge/catalog.html:128
 #: templates/player/challenge_detail.html:286
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr ""
 
-#: routes/challenge.py:1722
+#: routes/challenge.py:1743
 msgid "Voto registrato."
 msgstr ""
 
-#: routes/challenge.py:1785
+#: routes/challenge.py:1806
 msgid "Esercizio di gara avviato."
 msgstr ""
 
-#: routes/challenge.py:1831
+#: routes/challenge.py:1852
 msgid "Esercizio di gara registrato."
 msgstr ""
 
-#: routes/challenge.py:1868
+#: routes/challenge.py:1889
 msgid "Esercizio non trovato."
 msgstr ""
 
-#: routes/challenge.py:1881
+#: routes/challenge.py:1902
 msgid "Non hai i permessi per questo esercizio."
 msgstr ""
 
@@ -10020,7 +9961,7 @@ msgstr ""
 
 #: templates/base.html:209 templates/base.html:490
 #: templates/challenge/catalog.html:21 templates/challenge/today.html:13
-#: templates/challenge/today.html:14 templates/challenge/training.html:29
+#: templates/challenge/today.html:14 templates/challenge/training.html:30
 #: templates/components/_training_rooms.html:38 templates/exam/catalog.html:14
 #: templates/player/profile_pubblico.html:74
 #: templates/player/statistiche/_guscio.html:29
@@ -10137,8 +10078,8 @@ msgid "Informazione"
 msgstr ""
 
 #: templates/base.html:410 templates/base.html:691
-#: templates/challenge/_challenge_detail.html:25
-#: templates/challenge/finished.html:85 templates/challenge/form.html:27
+#: templates/challenge/_lente.html:5 templates/challenge/finished.html:59
+#: templates/challenge/form.html:27 templates/challenge/summary.html:80
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
@@ -10265,7 +10206,7 @@ msgid "Complete Gara"
 msgstr ""
 
 #: templates/base.html:616 templates/base.html:620 templates/base.html:626
-#: templates/challenge/_run_cloth.html:102
+#: templates/challenge/_run_cloth.html:109
 #: templates/individual_match/_partita_di_altri_due.html:82
 msgid "Conferma"
 msgstr ""
@@ -10323,7 +10264,7 @@ msgstr ""
 msgid "Accedi di nuovo"
 msgstr ""
 
-#: templates/base.html:656 templates/challenge/training.html:63
+#: templates/base.html:656 templates/challenge/training.html:65
 msgid "Non è stato possibile registrare la prova."
 msgstr ""
 
@@ -10459,9 +10400,7 @@ msgstr ""
 #: templates/individual_match/dashboard.html:162
 #: templates/individual_match/dashboard.html:372
 #: templates/individual_match/matches.html:211
-#: templates/individual_match/matches.html:214
-#: templates/player/challenge_attempt_detail.html:165
-#: templates/player/venues.html:42
+#: templates/individual_match/matches.html:214 templates/player/venues.html:42
 msgid "Dettagli"
 msgstr ""
 
@@ -12797,6 +12736,7 @@ msgstr ""
 #: templates/admin/campionato_wizard_step2.html:272
 #: templates/admin/gara_create_standalone.html:547
 #: templates/admin/venue_form.html:12 templates/admin/venue_form.html:23
+#: templates/challenge/_run_cloth.html:108
 #: templates/challenge/statistics.html:11
 #: templates/components/_new_gara_modal.html:522 templates/exam/session.html:27
 #: templates/help/_base.html:18 templates/individual_match/tpa_referto.html:165
@@ -14827,50 +14767,51 @@ msgstr ""
 #: templates/challenge/_challenge_detail.html:17
 #: templates/challenge/_challenge_detail.html:18
 #: templates/challenge/_challenge_detail.html:20
-#: templates/challenge/_challenge_detail.html:23
-#: templates/challenge/_challenge_detail.html:24
+#: templates/challenge/_lente.html:3 templates/challenge/_lente.html:4
 #: templates/challenge/_training_board.html:27
-#: templates/challenge/training.html:93 templates/sheet/_run_progress.html:23
+#: templates/challenge/training.html:101
+#: templates/player/challenge_attempt_detail.html:33
+#: templates/sheet/_run_progress.html:23
 msgid "Disposizione dell'esercizio"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:35
-#: templates/challenge/form.html:186 templates/challenge/training.html:38
+#: templates/challenge/_challenge_detail.html:29
+#: templates/challenge/form.html:186 templates/challenge/training.html:39
 msgid "Riuscito o no"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:36
+#: templates/challenge/_challenge_detail.html:30
 #, python-format
 msgid "A punteggio · su %(max)s"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:37
+#: templates/challenge/_challenge_detail.html:31
 #: templates/challenge/builder.html:416 templates/challenge/form.html:188
-#: templates/challenge/training.html:40 templates/challenge/training.html:41
+#: templates/challenge/training.html:41 templates/challenge/training.html:42
 #: templates/components/_challenge_bits.html:29
-#: templates/player/challenge_attempt_detail.html:49
 msgid "A punteggio"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:41
+#: templates/challenge/_challenge_detail.html:35
 #, python-format
 msgid "%(family)s · passo %(step)s"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:44
+#: templates/challenge/_challenge_detail.html:38
 msgid "la bianca si rimette a ogni tiro"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:44
+#: templates/challenge/_challenge_detail.html:38
 msgid "la bianca resta dove si ferma"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:47
+#: templates/challenge/_challenge_detail.html:41
 #, python-format
 msgid "varianti: %(labels)s"
 msgstr ""
 
-#: templates/challenge/_challenge_detail.html:52
+#: templates/challenge/_challenge_detail.html:46
+#: templates/challenge/training.html:93 templates/challenge/training.html:100
 msgid "Ingrandisci il disegno"
 msgstr ""
 
@@ -14946,6 +14887,45 @@ msgstr ""
 msgid "Aggiungi ai preferiti"
 msgstr ""
 
+#: templates/challenge/_fine_adesso.html:13
+msgid "Pronto per il passo dopo"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:13
+msgid "Verso il passo dopo"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:14
+#, python-format
+msgid "Dal %(n)s%% in su puoi passare a %(nome)s."
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:23
+msgid "E adesso?"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:38 templates/challenge/prove.html:7
+#: templates/challenge/prove.html:13 templates/player/challenge_detail.html:170
+msgid "Tutte le prove"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:46
+#: templates/challenge/_fine_adesso.html:49
+msgid "La tua nota"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:46
+msgid "Aggiungi una nota"
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:50
+msgid "Tavolo 4, panno lento. Stecca nuova."
+msgstr ""
+
+#: templates/challenge/_fine_adesso.html:51
+msgid "Salva la nota"
+msgstr ""
+
 #: templates/challenge/_obiettivi.html:20
 msgid ""
 "Nessun obiettivo aperto. Un traguardo scelto da sé è il motivo per cui si"
@@ -14972,20 +14952,24 @@ msgstr ""
 msgid "Lascia"
 msgstr ""
 
-#: templates/challenge/_run_cloth.html:56
+#: templates/challenge/_run_cloth.html:58
 msgid "Il tavolo: dove si è fermata la bianca"
 msgstr ""
 
-#: templates/challenge/_run_cloth.html:56
+#: templates/challenge/_run_cloth.html:58
 msgid "Il tavolo: tocca dove si è fermata la bianca"
 msgstr ""
 
-#: templates/challenge/_run_cloth.html:99
-msgid "Trascina la battente per correggere il punto."
+#: templates/challenge/_run_cloth.html:85
+msgid "Da vicino"
 msgstr ""
 
-#: templates/challenge/_run_cloth.html:101
-msgid "Tavolo intero"
+#: templates/challenge/_run_cloth.html:85
+msgid "Tutto il tavolo"
+msgstr ""
+
+#: templates/challenge/_run_cloth.html:106
+msgid "Trascina la battente per correggere il punto."
 msgstr ""
 
 #: templates/challenge/_run_draw.html:13
@@ -14996,51 +14980,21 @@ msgstr ""
 msgid "Com'è andata?"
 msgstr ""
 
-#: templates/challenge/_run_progress.html:51
-#: templates/challenge/_training_board.html:65
-#: templates/challenge/prove.html:26 templates/challenge/training.html:149
-#: templates/components/_history_drills_tab.html:133
-#: templates/components/_match_challenge_input.html:54
-#: templates/components/_player_challenges.html:38
-#: templates/player/challenge_attempt_detail.html:78
-#: templates/player/challenge_attempt_detail.html:139
-#: templates/player/gara_challenge_detail.html:75
-#: templates/player/gara_challenge_detail.html:136
-msgid "Superata"
+#: templates/challenge/_run_progress.html:35
+#: templates/challenge/finished.html:25
+msgid "Le prove di oggi"
 msgstr ""
 
-#: templates/challenge/_run_progress.html:51
-#: templates/challenge/_training_board.html:68
-#: templates/challenge/prove.html:26 templates/challenge/training.html:152
-#: templates/components/_history_drills_tab.html:133
-#: templates/components/_match_challenge_input.html:55
-#: templates/components/_player_challenges.html:38
-#: templates/player/challenge_attempt_detail.html:88
-#: templates/player/challenge_attempt_detail.html:139
-#: templates/player/gara_challenge_detail.html:84
-#: templates/player/gara_challenge_detail.html:136
-msgid "Non superata"
-msgstr ""
-
-#: templates/challenge/_run_shots.html:32
-#: templates/challenge/_run_shots.html:45 templates/challenge/summary.html:83
-#: templates/challenge/summary.html:94
-msgid "I colpi di questa prova"
-msgstr ""
-
-#: templates/challenge/_run_shots.html:35
+#: templates/challenge/_run_shots.html:23
 #, python-format
-msgid "Colpo %(n)s"
-msgstr ""
+msgid "punti in %(num)s colpo."
+msgid_plural "punti in %(num)s colpi."
+msgstr[0] ""
+msgstr[1] ""
 
-#: templates/challenge/_run_shots.html:65 templates/challenge/summary.html:60
-#: templates/player/challenge_detail.html:101
-msgid "Imbucate"
-msgstr ""
-
-#: templates/challenge/_run_shots.html:74 templates/challenge/summary.html:68
-#: templates/player/challenge_detail.html:105
-msgid "Nel riquadro"
+#: templates/challenge/_run_shots.html:30 templates/challenge/summary.html:49
+#: templates/components/_bilie.html:20
+msgid "I colpi di questa prova"
 msgstr ""
 
 #: templates/challenge/_run_shots_dock.html:9
@@ -15051,49 +15005,49 @@ msgstr ""
 msgid "Estrai il colpo"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:20
+#: templates/challenge/_run_shots_dock.html:19
 msgid "Tira, poi scegli com'è andata."
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:25
+#: templates/challenge/_run_shots_dock.html:23
 msgid "Estrai il primo colpo"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:29
-msgid "Imbucata?"
+#: templates/challenge/_run_shots_dock.html:30
+msgid "È entrata? Tocca dove si è fermata la bianca"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:37
-msgid "Tocca il panno dove si è fermata la bianca: dentro il riquadro dà i punti."
+#: templates/challenge/_run_shots_dock.html:31
+msgid "dentro il riquadro prendi i punti"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:39
-msgid "Tocca il panno dove si è fermata la bianca: l'anello dà i punti."
+#: templates/challenge/_run_shots_dock.html:31
+msgid "più è vicina al centro, più punti prendi"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:44
-msgid "Non è entrata · 0 punti"
+#: templates/challenge/_run_shots_dock.html:35
+msgid "Non è entrata"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:51
-msgid "Annulla l'ultimo colpo"
+#: templates/challenge/_run_shots_dock.html:42
+msgid "Annulla il colpo"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:55
+#: templates/challenge/_run_shots_dock.html:46
 #: templates/components/_acchito_verticale.html:27
 #: templates/components/_match_scoreboard.html:308
 msgid "Ricomincia"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:59
-#: templates/challenge/training.html:34 templates/sheet/summary.html:153
+#: templates/challenge/_run_shots_dock.html:50
+#: templates/challenge/training.html:35 templates/sheet/summary.html:153
 msgid "Torna alla seduta"
 msgstr ""
 
-#: templates/challenge/_run_shots_dock.html:59
+#: templates/challenge/_run_shots_dock.html:50
 #: templates/challenge/_training_board.html:105
-#: templates/challenge/summary.html:124 templates/challenge/training.html:194
-#: templates/sheet/_run_dock.html:188 templates/sheet/summary.html:154
+#: templates/challenge/training.html:195 templates/sheet/_run_dock.html:188
+#: templates/sheet/summary.html:154
 msgid "Ho finito"
 msgstr ""
 
@@ -15119,16 +15073,38 @@ msgstr ""
 msgid "Record"
 msgstr ""
 
+#: templates/challenge/_training_board.html:65
+#: templates/challenge/training.html:150
+#: templates/components/_history_drills_tab.html:133
+#: templates/components/_match_challenge_input.html:54
+#: templates/components/_player_challenges.html:38
+#: templates/player/challenge_attempt_detail.html:53
+#: templates/player/gara_challenge_detail.html:75
+#: templates/player/gara_challenge_detail.html:136
+msgid "Superata"
+msgstr ""
+
+#: templates/challenge/_training_board.html:68
+#: templates/challenge/training.html:153
+#: templates/components/_history_drills_tab.html:133
+#: templates/components/_match_challenge_input.html:55
+#: templates/components/_player_challenges.html:38
+#: templates/player/challenge_attempt_detail.html:63
+#: templates/player/gara_challenge_detail.html:84
+#: templates/player/gara_challenge_detail.html:136
+msgid "Non superata"
+msgstr ""
+
 #: templates/challenge/_training_board.html:80
 #: templates/components/_form_macros.html:84
-#: templates/player/challenge_attempt_detail.html:100
+#: templates/player/challenge_attempt_detail.html:75
 #: templates/player/gara_challenge_detail.html:94
 msgid "Diminuisci"
 msgstr ""
 
 #: templates/challenge/_training_board.html:86
 #: templates/components/_form_macros.html:89
-#: templates/player/challenge_attempt_detail.html:103
+#: templates/player/challenge_attempt_detail.html:78
 #: templates/player/gara_challenge_detail.html:97
 msgid "Aumenta"
 msgstr ""
@@ -15139,7 +15115,7 @@ msgid "Registra"
 msgstr ""
 
 #: templates/challenge/_training_board.html:97
-#: templates/challenge/training.html:184
+#: templates/challenge/training.html:185
 msgid "Prove da spedire:"
 msgstr ""
 
@@ -15952,63 +15928,51 @@ msgstr ""
 msgid "Togli i filtri"
 msgstr ""
 
-#: templates/challenge/finished.html:8 templates/challenge/finished.html:15
+#: templates/challenge/finished.html:7 templates/challenge/finished.html:14
+#: templates/challenge/summary.html:11
 msgid "Com'è andata"
 msgstr ""
 
-#: templates/challenge/finished.html:12 templates/challenge/prove.html:9
-#: templates/challenge/prove.html:15 templates/challenge/start_attempt.html:7
+#: templates/challenge/finished.html:11 templates/challenge/prove.html:11
+#: templates/challenge/prove.html:17 templates/challenge/start_attempt.html:7
 #: templates/challenge/statistics.html:17
-#: templates/player/challenge_attempt_detail.html:12
+#: templates/player/challenge_attempt_detail.html:13
 msgid "Torna all'esercizio"
 msgstr ""
 
-#: templates/challenge/finished.html:22
-#: templates/components/_training_rooms.html:25
-msgid "Oggi"
-msgstr ""
-
-#: templates/challenge/finished.html:22
+#: templates/challenge/finished.html:20
 msgid "Media di oggi"
 msgstr ""
 
-#: templates/challenge/finished.html:38
+#: templates/challenge/finished.html:22
+msgid "La tua seduta migliore qui"
+msgstr ""
+
+#: templates/challenge/finished.html:34
 #, python-format
 msgid "Nuovo record: %(n)s su %(max)s"
 msgstr ""
 
-#: templates/challenge/finished.html:39
+#: templates/challenge/finished.html:35
 #, python-format
 msgid "Nuovo record: %(n)s"
 msgstr ""
 
-#: templates/challenge/finished.html:41
+#: templates/challenge/finished.html:37
 #, python-format
 msgid "Prima era %(n)s, del %(giorno)s."
 msgstr ""
 
-#: templates/challenge/finished.html:49
+#: templates/challenge/finished.html:45
 msgid "Obiettivo raggiunto"
 msgstr ""
 
-#: templates/challenge/finished.html:49 templates/challenge/today.html:103
+#: templates/challenge/finished.html:45 templates/challenge/today.html:103
 msgid "Il tuo obiettivo"
 msgstr ""
 
-#: templates/challenge/finished.html:73 templates/challenge/finished.html:76
-msgid "Una nota su oggi"
-msgstr ""
-
-#: templates/challenge/finished.html:77 templates/challenge/summary.html:111
-msgid "Tavolo 4, panno lento. Stecca nuova."
-msgstr ""
-
-#: templates/challenge/finished.html:78
-msgid "Salva la nota"
-msgstr ""
-
-#: templates/challenge/finished.html:84 templates/challenge/today.html:50
-msgid "La tua storia"
+#: templates/challenge/finished.html:58
+msgid "Ancora"
 msgstr ""
 
 #: templates/challenge/form.html:21 templates/player/challenge_detail.html:235
@@ -16380,13 +16344,35 @@ msgstr ""
 msgid "Salva l'obiettivo"
 msgstr ""
 
-#: templates/challenge/prove.html:5 templates/challenge/prove.html:11
-#: templates/player/challenge_detail.html:170
-msgid "Tutte le prove"
+#: templates/challenge/prove.html:23
+msgid "Non hai ancora provato questo esercizio."
 msgstr ""
 
-#: templates/challenge/prove.html:35
-msgid "Non hai ancora provato questo esercizio."
+#: templates/challenge/prove.html:28 templates/istruttore/allievi.html:119
+#: templates/istruttore/gruppi.html:34 templates/istruttore/gruppo.html:40
+#: templates/player/challenge_detail.html:172 templates/player/roles.html:34
+#: templates/sheet/readers.html:47
+#, python-format
+msgid "dal %(giorno)s"
+msgstr ""
+
+#: templates/challenge/prove.html:30 templates/challenge/prove.html:33
+#: templates/player/challenge_detail.html:72
+#: templates/player/challenge_detail.html:75
+msgid "Le tue prove nel tempo"
+msgstr ""
+
+#: templates/challenge/prove.html:36 templates/player/challenge_detail.html:78
+msgid "Ogni punto è una prova."
+msgstr ""
+
+#: templates/challenge/prove.html:37 templates/player/challenge_detail.html:79
+msgid "La linea è la media di cinque."
+msgstr ""
+
+#: templates/challenge/prove.html:38 templates/player/challenge_detail.html:80
+#, python-format
+msgid "In oro il tuo record: %(n)s."
 msgstr ""
 
 #: templates/challenge/start_attempt.html:3
@@ -16424,7 +16410,6 @@ msgid "Alla fine registri il punteggio"
 msgstr ""
 
 #: templates/challenge/start_attempt.html:43
-#: templates/challenge/training.html:138
 msgid "Puoi riprovare quante volte vuoi: resta il tuo risultato migliore."
 msgstr ""
 
@@ -16469,46 +16454,48 @@ msgstr ""
 msgid "Miglior punteggio"
 msgstr ""
 
-#: templates/challenge/summary.html:12
-msgid "Fine sessione"
-msgstr ""
-
-#: templates/challenge/summary.html:16 templates/challenge/training.html:34
+#: templates/challenge/summary.html:15 templates/challenge/training.html:35
 msgid "Torna agli esercizi"
 msgstr ""
 
-#: templates/challenge/summary.html:27 templates/challenge/training.html:170
+#: templates/challenge/summary.html:24 templates/challenge/training.html:171
 #: templates/sheet/_run_dock.html:120
 msgid "Punteggio della prova"
 msgstr ""
 
-#: templates/challenge/summary.html:34
-#, python-format
-msgid "Il tuo record: il precedente era %(n)s."
+#: templates/challenge/summary.html:27
+msgid "Il tuo nuovo record"
 msgstr ""
 
-#: templates/challenge/summary.html:35
+#: templates/challenge/summary.html:28
+#, python-format
+msgid "Il precedente era %(n)s."
+msgstr ""
+
+#: templates/challenge/summary.html:31
 msgid "La tua prima prova su questo esercizio."
 msgstr ""
 
-#: templates/challenge/summary.html:36
+#: templates/challenge/summary.html:32
 #, python-format
 msgid "Il tuo record resta %(n)s."
 msgstr ""
 
-#: templates/challenge/summary.html:76
+#: templates/challenge/summary.html:65
+#: templates/player/challenge_detail.html:101
+msgid "Imbucate"
+msgstr ""
+
+#: templates/challenge/summary.html:67
+#: templates/player/challenge_detail.html:105
+msgid "Nel riquadro"
+msgstr ""
+
+#: templates/challenge/summary.html:68
 msgid "di fila imbucate"
 msgstr ""
 
-#: templates/challenge/summary.html:109
-msgid "Note della sessione"
-msgstr ""
-
-#: templates/challenge/summary.html:113 templates/sheet/summary.html:125
-msgid "Salva le note"
-msgstr ""
-
-#: templates/challenge/summary.html:121
+#: templates/challenge/summary.html:78
 #, python-format
 msgid "Altro %(num)s colpo"
 msgid_plural "Altri %(num)s colpi"
@@ -16544,6 +16531,10 @@ msgstr ""
 #: templates/challenge/today.html:47
 #, python-format
 msgid "L'ultima volta: %(when)s."
+msgstr ""
+
+#: templates/challenge/today.html:50
+msgid "La tua storia"
 msgstr ""
 
 #: templates/challenge/today.html:62
@@ -16588,73 +16579,77 @@ msgid_plural "mancano %(num)s giorni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/challenge/training.html:39
+#: templates/challenge/training.html:40
 #, python-format
 msgid "%(n)s colpi"
 msgstr ""
 
-#: templates/challenge/training.html:62
-msgid "Registro…"
+#: templates/challenge/training.html:43
+msgid "Da quanto ti alleni"
 msgstr ""
 
 #: templates/challenge/training.html:64
-msgid "Non è stato possibile registrare la prova. Riprova."
-msgstr ""
-
-#: templates/challenge/training.html:65
-msgid "Non è stato possibile annullare la prova."
-msgstr ""
-
-#: templates/challenge/training.html:66 templates/sheet/run.html:50
-msgid "La sessione è scaduta: accedi di nuovo e riprova."
+msgid "Registro…"
 msgstr ""
 
 #: templates/challenge/training.html:66
+msgid "Non è stato possibile registrare la prova. Riprova."
+msgstr ""
+
+#: templates/challenge/training.html:67
+msgid "Non è stato possibile annullare la prova."
+msgstr ""
+
+#: templates/challenge/training.html:68 templates/sheet/run.html:50
+msgid "La sessione è scaduta: accedi di nuovo e riprova."
+msgstr ""
+
+#: templates/challenge/training.html:68
 msgid "La sessione è scaduta: accedi di nuovo e la prova parte da sola."
 msgstr ""
 
-#: templates/challenge/training.html:89
-msgid "Rivedi la disposizione"
-msgstr ""
-
-#: templates/challenge/training.html:117 templates/sheet/compose.html:241
+#: templates/challenge/training.html:121 templates/sheet/compose.html:241
 msgid "Da che parte"
 msgstr ""
 
-#: templates/challenge/training.html:119
+#: templates/challenge/training.html:123
 msgid "senza dirlo"
 msgstr ""
 
-#: templates/challenge/training.html:128
+#: templates/challenge/training.html:132
 msgid "Per cambiare parte, chiudi la prova o ricominciala."
 msgstr ""
 
-#: templates/challenge/training.html:157
+#: templates/challenge/training.html:158
 #, python-format
-msgid "Quanti su %(n)s? Un tocco registra"
+msgid "Quanti su %(n)s?"
 msgstr ""
 
-#: templates/challenge/training.html:166 templates/exam/session.html:231
+#: templates/challenge/training.html:158
+msgid "un tocco registra"
+msgstr ""
+
+#: templates/challenge/training.html:167 templates/exam/session.html:231
 #: templates/sheet/_run_dock.html:86 templates/sheet/_run_dock.html:117
 #: templates/sheet/run.html:93
 msgid "Uno in meno"
 msgstr ""
 
-#: templates/challenge/training.html:174 templates/exam/session.html:240
+#: templates/challenge/training.html:175 templates/exam/session.html:240
 #: templates/sheet/_run_dock.html:94 templates/sheet/_run_dock.html:124
 #: templates/sheet/run.html:100
 msgid "Uno in più"
 msgstr ""
 
-#: templates/challenge/training.html:177
+#: templates/challenge/training.html:178
 msgid "Registra la prova"
 msgstr ""
 
-#: templates/challenge/training.html:184
+#: templates/challenge/training.html:185
 msgid "Partono da sole quando torna la rete."
 msgstr ""
 
-#: templates/challenge/training.html:192 templates/sheet/_run_dock.html:111
+#: templates/challenge/training.html:193 templates/sheet/_run_dock.html:111
 #: templates/sheet/_run_dock.html:133
 msgid "Annulla l'ultima"
 msgstr ""
@@ -16850,9 +16845,9 @@ msgstr ""
 msgid "Invia ora"
 msgstr ""
 
-#: templates/components/_bilie.html:8
+#: templates/components/_bilie.html:24
 #, python-format
-msgid "%(n)s su %(tot)s"
+msgid "Colpo %(n)s"
 msgstr ""
 
 #: templates/components/_bracket_options.html:31
@@ -17481,6 +17476,12 @@ msgstr ""
 msgid "%(n)s triangoli"
 msgstr ""
 
+#: templates/components/_campionato_general_classification.html:194
+#: templates/components/_campionato_general_classification.html:195
+#, python-format
+msgid "%(n)s punti"
+msgstr ""
+
 #: templates/components/_campionato_general_classification.html:196
 #, python-format
 msgid "%(n)s vinte"
@@ -17751,7 +17752,6 @@ msgid ""
 msgstr ""
 
 #: templates/components/_challenge_bits.html:29 templates/exam/session.html:110
-#: templates/player/challenge_attempt_detail.html:49
 msgid "Riuscita o no"
 msgstr ""
 
@@ -18761,7 +18761,6 @@ msgstr ""
 #: templates/components/_gara_matches.html:67
 #: templates/components/_gara_matches.html:101
 #: templates/components/_history_filters.html:87
-#: templates/player/challenge_attempt_detail.html:136
 msgid "Risultato"
 msgstr ""
 
@@ -20246,7 +20245,6 @@ msgid ""
 msgstr ""
 
 #: templates/components/_new_gara_modal.html:514
-#: templates/player/challenge_attempt_detail.html:151
 #: templates/player/my_venue_requests.html:25
 msgid "Note"
 msgstr ""
@@ -28242,14 +28240,6 @@ msgstr ""
 msgid "Ti hanno appena aperto una scheda"
 msgstr ""
 
-#: templates/istruttore/allievi.html:119 templates/istruttore/gruppi.html:34
-#: templates/istruttore/gruppo.html:40
-#: templates/player/challenge_detail.html:172 templates/player/roles.html:34
-#: templates/sheet/readers.html:47
-#, python-format
-msgid "dal %(giorno)s"
-msgstr ""
-
 #: templates/istruttore/allievi.html:132
 msgid "Metti in un gruppo"
 msgstr ""
@@ -28662,8 +28652,7 @@ msgid ""
 "trovi comunque tutto."
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:7
-#: templates/player/challenge_attempt_detail.html:17
+#: templates/player/challenge_attempt_detail.html:8
 msgid "Tentativo"
 msgstr ""
 
@@ -28671,52 +28660,44 @@ msgstr ""
 msgid "Superata o no?"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:51
-msgid "iniziato"
-msgstr ""
-
-#: templates/player/challenge_attempt_detail.html:79
+#: templates/player/challenge_attempt_detail.html:54
 #: templates/player/gara_challenge_detail.html:76
 msgid "Hai completato l'esercizio"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:89
+#: templates/player/challenge_attempt_detail.html:64
 msgid "Puoi riprovare quando vuoi"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:97
+#: templates/player/challenge_attempt_detail.html:72
 #: templates/player/gara_challenge_detail.html:91
 msgid "Punteggio ottenuto"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:107
+#: templates/player/challenge_attempt_detail.html:82
 #, python-format
 msgid "Il tuo record è %(best)s"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:116
+#: templates/player/challenge_attempt_detail.html:91
 #: templates/player/gara_challenge_detail.html:104
 msgid "Note (opzionale)"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:118
+#: templates/player/challenge_attempt_detail.html:93
 msgid "Com’è andata, cosa hai sbagliato…"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:127
+#: templates/player/challenge_attempt_detail.html:102
 msgid "Scegli un esito per continuare"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:128
-#: templates/player/challenge_attempt_detail.html:201
+#: templates/player/challenge_attempt_detail.html:103
+#: templates/player/challenge_attempt_detail.html:141
 msgid "Completa il tentativo"
 msgstr ""
 
-#: templates/player/challenge_attempt_detail.html:162
-msgid "Riprova"
-msgstr ""
-
-#: templates/player/challenge_attempt_detail.html:229
+#: templates/player/challenge_attempt_detail.html:169
 msgid "Non è stato possibile registrare il tentativo. Riprova."
 msgstr ""
 
@@ -28760,24 +28741,6 @@ msgstr ""
 
 #: templates/player/challenge_detail.html:67
 msgid "di media"
-msgstr ""
-
-#: templates/player/challenge_detail.html:72
-#: templates/player/challenge_detail.html:75
-msgid "Le tue prove nel tempo"
-msgstr ""
-
-#: templates/player/challenge_detail.html:78
-msgid "Ogni punto è una prova."
-msgstr ""
-
-#: templates/player/challenge_detail.html:79
-msgid "La linea è la media di cinque."
-msgstr ""
-
-#: templates/player/challenge_detail.html:80
-#, python-format
-msgid "In oro il tuo record: %(n)s."
 msgstr ""
 
 #: templates/player/challenge_detail.html:115
@@ -31582,6 +31545,10 @@ msgstr ""
 
 #: templates/sheet/summary.html:123
 msgid "Tavolo 4. Sul follow a sinistra arrivo corto."
+msgstr ""
+
+#: templates/sheet/summary.html:125
+msgid "Salva le note"
 msgstr ""
 
 #: templates/sheet/summary.html:139

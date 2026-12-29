@@ -131,7 +131,7 @@ blocks:
       - "**Le tue ultime cinque**: la media delle prove più recenti, o quante ne hai riuscite. Da dieci prove in poi, se non sono tutte dello stesso giorno, accanto leggi quanto sei cambiato rispetto alle prime cinque."
       - "**Il grafico**: ogni punto è una prova, la linea è la media di cinque, in oro c'è il tuo record. Tocca un punto per leggere giorno e risultato. Compare dalla terza prova, e ci entrano le ultime quaranta."
       - "**Dove si ferma la battente**, negli esercizi che si registrano colpo per colpo e hanno un bersaglio: un punto per ogni colpo imbucato nelle ultime cinque prove, una frase che dice da che parte ti fermi più spesso, e quanto imbuchi."
-      - "**Tutte le prove**: l'elenco completo, mese per mese, con le prove fatte nelle schede e in gara."
+      - "**Tutte le prove**: ogni giorno in cui ti sei allenato, una bilia per prova, con la media del giorno, le schede e le gare in cui le hai fatte e le tue note. Tocca una bilia per leggere ora e risultato."
       - "Se l'esercizio ha delle **varianti** — destra e sinistra, posizioni A e B — i tuoi risultati restano separati, perché la differenza fra i due lati è proprio la cosa da sapere. Quando le varianti sono due e le hai provate entrambe le vedi sul panno: più il ventaglio è pieno, più fai, e il lato più debole è in oro."
       - "**Il tuo voto** si dà toccando una bilia da **1 a 5**. Puoi votare un esercizio **dopo averlo provato almeno una volta**; il voto si cambia quando vuoi, e toccando di nuovo la tua bilia lo togli."
 
@@ -163,12 +163,12 @@ blocks:
     title: "È sempre fatta di tre parti, dall'alto in basso"
     items:
       - "**L'esercizio**: il disegno e la consegna, così non devi ricordarti niente a memoria."
-      - "**Come sta andando**: il grafico delle prove di oggi, una barra per prova, con l'ultima in evidenza e il tratteggio della tua media. Sotto, una frase che dice in parole quello che il grafico mostra."
+      - "**Come sta andando**: una bilia per ogni prova di oggi, più in alto quando è andata meglio, e le bilie tratteggiate delle prossime. La linea è la tua media di prima, in oro c'è il record se l'hai battuto. Da quanto ti alleni lo leggi sotto il nome dell'esercizio."
       - "**I comandi**, agganciati in fondo allo schermo dove arriva il pollice. Sono l'unica parte che cambia da un esercizio all'altro: dipende da come si registra."
 
   - type: shot
     shot: allenamento-punteggio
-    caption: "L'allenamento su un esercizio a punteggio: disposizione, prove di oggi con il grafico, e in fondo i numeri da toccare."
+    caption: "L'allenamento su un esercizio a punteggio: disposizione, le bilie delle prove di oggi, e in fondo i numeri da toccare."
 
   - type: steps
     items:
@@ -185,16 +185,16 @@ blocks:
       - title: "Se sbagli tasto, «Annulla l'ultima»"
         text: "Toglie l'ultima prova registrata, in fondo alla schermata. Serve proprio perché basta un tocco per registrare: l'errore si corregge dopo, non prima."
       - title: "Riprova quante volte vuoi"
-        text: "La prova compare subito nell'elenco di oggi e il grafico si allunga di una barra. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni. Se manca la rete la prova resta sul telefono e parte da sola quando torna: tieni aperta la pagina, o riapri il sito più tardi."
+        text: "La prova diventa subito una bilia nella fila di oggi. Sei già pronto per la prossima, e lo schermo del telefono resta acceso mentre ti alleni. Se manca la rete la prova resta sul telefono e parte da sola quando torna: tieni aperta la pagina, o riapri il sito più tardi."
       - title: "Quando basta, tocca «Ho finito»"
-        text: "Vedi com'è andata: la media di oggi contro quella di prima, il record se l'hai battuto, a che punto è il tuo obiettivo. Sotto c'è l'esercizio da fare adesso, e puoi lasciare una nota. «Chiudi» torna a «Oggi»."
+        text: "Vedi com'è andata: la media di oggi contro quella di prima, il record se l'hai battuto, e se è la tua seduta migliore su questo esercizio. Poi a che punto è il tuo obiettivo, quanto manca al passo dopo della stessa famiglia e l'esercizio da fare adesso. Puoi lasciare una nota. «Chiudi» torna a «Oggi»."
         shot: fine-esercizio
 
   - type: note
     tone: info
-    title: "«A questo ritmo chiudi a 14»"
+    title: "«Di solito qui sei a 7,5»"
     text: >-
-      La frase sotto il grafico non è un incoraggiamento generico: confronta
+      La frase accanto ai punti non è un incoraggiamento generico: confronta
       quello che stai facendo adesso con le tue prove di prima. Compare quando
       c'è abbastanza da confrontare — non alla prima prova, e non senza uno
       storico.
@@ -231,27 +231,27 @@ blocks:
 
   - type: shot
     shot: allenamento-colpo
-    caption: "Una prova a metà: il bersaglio col punto d'arrivo dei colpi già tirati, la striscia dei colpi e, in fondo, «Non è entrata»."
+    caption: "Una prova a metà: il bersaglio col punto d'arrivo dei colpi già tirati, una bilia per colpo e, in fondo, «Non è entrata»."
 
   - type: steps
     items:
       - title: "Tira"
-        text: "La disposizione è nella linguetta «Rivedi la disposizione», chiusa perché il tavolo ce l'hai davanti e lo spazio serve al panno."
+        text: "La disposizione è il disegno piccolo in alto: toccalo per vederlo a schermo intero."
       - title: "Se la bilia è entrata, tocca il panno dove si è fermata la bianca"
-        text: "Il tocco apre l'ingrandimento sul bersaglio. Non serve mirare col dito: si aggiusta dopo."
+        text: "Vedi la metà del tavolo col bersaglio; «Tutto il tavolo» la allarga. Il tocco apre l'ingrandimento: non serve mirare col dito, si aggiusta dopo."
         shot: allenamento-ingrandimento
       - title: "Aggiusta e conferma"
-        text: "Trascina la battente finché è dove si era fermata davvero; i due tratteggi la proiettano sui bordi, perché a occhio la distanza dal centro si giudica male. «Conferma» registra il colpo, «Tavolo intero» torna indietro senza registrare niente."
-      - title: "Se non è entrata, «Non è entrata · 0 punti»"
+        text: "Trascina la battente finché è dove si era fermata davvero; i due tratteggi la proiettano sui bordi, perché a occhio la distanza dal centro si giudica male. «Conferma» registra il colpo, «Indietro» lo richiude senza registrare niente."
+      - title: "Se non è entrata, «Non è entrata»"
         text: "Il colpo vale zero e non ha un punto d'arrivo: per questo sul panno non compare."
-      - title: "Guarda la striscia dei colpi"
-        text: "Un posto per colpo, col suo punteggio; il trattino è una mancata e i posti grigi sono i colpi che restano."
+      - title: "Guarda le bilie dei colpi"
+        text: "Una bilia per colpo, col suo punteggio sotto; la croce è una mancata e le bilie tratteggiate sono i colpi che restano. Dopo tre bilie imbucate, se ti fermi sempre dalla stessa parte, lo leggi accanto ai punti."
       - title: "Quando li hai tirati tutti, «Chiudi la prova»"
         text: "Il pulsante compare da solo dopo l'ultimo colpo, e porta alla fine sessione."
 
   - type: options
     items:
-      - name: "Annulla l'ultimo colpo"
+      - name: "Annulla il colpo"
         text: >-
           Toglie il colpo appena registrato, punto d'arrivo compreso. Tolto
           l'unico colpo, la prova aperta sparisce.
@@ -266,7 +266,7 @@ blocks:
     tone: info
     title: "Perché due numeri e non uno"
     text: >-
-      Mentre tiri, sopra i comandi trovi **Imbucate** e **Posizione**. Il primo
+      Chiusa la prova trovi **Imbucate** e **Posizione**. Il primo
       dice quante bilie sono entrate; il secondo quanto vicino al centro del
       bersaglio si è fermata la battente. Un numero solo scenderebbe sia per chi
       sbaglia la bilia sia per chi sbaglia la forza — cioè non direbbe che cosa
@@ -286,14 +286,14 @@ blocks:
 
   - type: text
     text: >-
-      Chiusa la prova, l'app te la racconta. In cima il punteggio, e se è un
-      record te lo dice. Poi il tavolo con **tutti i punti d'arrivo insieme**:
+      Chiusa la prova, l'app te la racconta. In cima il punteggio con le bilie
+      dei colpi, e se è un record te lo dice. Poi il tavolo con **tutti i punti d'arrivo insieme**:
       è la cosa che nessun punteggio riassume, perché si vede a colpo d'occhio
       se sbagli sempre dalla stessa parte.
 
   - type: shot
     shot: allenamento-fine
-    caption: "La fine sessione: il punteggio, la nuvola dei punti d'arrivo con la frase che la legge, i tre numeri e il campo delle note."
+    caption: "La fine sessione: il punteggio, la nuvola dei punti d'arrivo con la frase che la legge, i tre numeri e che cosa fare adesso."
 
   - type: list
     items:
@@ -313,12 +313,14 @@ blocks:
 
   - type: text
     text: >-
-      Sotto trovi **Imbucate**, **Posizione** e la serie più lunga di imbucate
-      di fila, poi tutti i colpi in fila. In fondo, le **note della sessione**:
-      «tavolo 4, panno lento, stecca nuova» spiega un punteggio basso meglio di
-      qualunque statistica, ma solo se lo scrivi adesso. Restano attaccate a
-      quella prova. Infine **«Altri 8 colpi»** ricomincia subito con la stessa
-      disposizione, **«Ho finito»** torna a «Oggi».
+      Accanto trovi **Imbucate**, **Posizione** e la serie più lunga di imbucate
+      di fila. Poi quanto manca al passo dopo, se l'esercizio fa parte di una
+      famiglia, e l'esercizio da fare adesso. Con **«Aggiungi una nota»** scrivi
+      com'era la serata: «tavolo 4, panno lento, stecca nuova» spiega un
+      punteggio basso meglio di qualunque statistica, ma solo se lo scrivi
+      subito. Resta attaccata a quella prova, e la ritrovi in «Tutte le prove».
+      Infine **«Altri 8 colpi»** ricomincia con la stessa disposizione,
+      **«Chiudi»** torna a «Oggi».
 
   - type: heading
     id: estrazione
@@ -350,7 +352,7 @@ blocks:
   - type: note
     tone: info
     text: >-
-      **«Annulla l'ultimo colpo»** rimette in attesa la consegna che avevi:
+      **«Annulla il colpo»** rimette in attesa la consegna che avevi:
       annullare corregge un esito sbagliato, non fa ripescare.
 
   - type: note

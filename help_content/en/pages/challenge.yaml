@@ -129,7 +129,7 @@ blocks:
       - "**Your last five**: the average of your most recent attempts, or how many you made. From ten attempts on, unless they are all from the same day, you also read how much you changed since your first five."
       - "**The chart**: each dot is an attempt, the line is the average of five, your best is in gold. Tap a dot to read its day and result. It appears from your third attempt and holds the last forty."
       - "**Where the cue ball stops**, in drills recorded shot by shot that have a target: one dot for each pocketed shot in your last five attempts, a sentence saying which side you stop on most often, and how much you pocket."
-      - "**All attempts**: the full list, month by month, including attempts from training sheets and competitions."
+      - "**All attempts**: every day you practised, one ball per attempt, with the average of the day, the training sheets and competitions they come from, and your notes. Tap a ball to read its time and result."
       - "If the drill has **variants** — right and left, positions A and B — your results stay separate, because the gap between the two sides is exactly what you want to know. When there are two variants and you have tried both, you see them on the cloth: the fuller the fan, the better you do, and the weaker side is in gold."
       - "**Your rating** is given by tapping a ball from **1 to 5**. You can rate a drill **after trying it at least once**; you can change the rating whenever you like, and tapping your ball again removes it."
 
@@ -161,12 +161,12 @@ blocks:
     title: "It is always made of three parts, from top to bottom"
     items:
       - "**The drill**: the layout and the instructions, so there is nothing to keep in your head."
-      - "**How it is going**: the chart of today's attempts, one bar each, the last one highlighted and your average as a dashed line. Underneath, a sentence that says in words what the chart shows."
+      - "**How it is going**: one ball for each of today's attempts, higher when it went better, and dashed balls for the next ones. The line is your average so far, and your best is in gold if you beat it. How long you have been practising is under the name of the drill."
       - "**The controls**, docked at the bottom of the screen where your thumb is. They are the only part that changes from one drill to another: it depends on how the drill is recorded."
 
   - type: shot
     shot: allenamento-punteggio
-    caption: "Practising a scored drill: the layout, today's attempts with the chart, and at the bottom the numbers to tap."
+    caption: "Practising a scored drill: the layout, the balls of today's attempts, and at the bottom the numbers to tap."
 
   - type: steps
     items:
@@ -183,16 +183,16 @@ blocks:
       - title: "Tapped the wrong one? «Undo the last one»"
         text: "It removes the attempt you just recorded, at the bottom of the screen. It exists precisely because a single tap records: the mistake is fixed afterwards, not prevented beforehand."
       - title: "Try again as often as you like"
-        text: "The attempt shows up straight away in today's list and the chart grows by one bar. You are ready for the next one, and the phone screen stays on while you practise. With no signal the attempt stays on the phone and goes by itself when the network is back: keep the page open, or open the site again later."
+        text: "The attempt becomes a ball in today's row straight away. You are ready for the next one, and the phone screen stays on while you practise. With no signal the attempt stays on the phone and goes by itself when the network is back: keep the page open, or open the site again later."
       - title: "When you have had enough, tap «I'm done»"
-        text: "You see how it went: today's average against the one before, your best if you beat it, how far your goal is. Below is the drill to do next, and you can leave a note. «Close» goes back to «Today»."
+        text: "You see how it went: today's average against the one before, your best if you beat it, and whether it is your best session on this drill. Then how far your goal is, how close you are to the next step in the same family and the drill to do now. You can leave a note. «Close» goes back to «Today»."
         shot: fine-esercizio
 
   - type: note
     tone: info
-    title: "«At this rate you finish on 14»"
+    title: "«You are usually at 7.5 here»"
     text: >-
-      The sentence under the chart is not generic encouragement: it compares
+      The sentence next to the points is not generic encouragement: it compares
       what you are doing now with your earlier attempts. It appears once there
       is enough to compare — not on the first attempt, and not without a
       history.
@@ -228,27 +228,27 @@ blocks:
 
   - type: shot
     shot: allenamento-colpo
-    caption: "An attempt halfway through: the target with the resting points of the shots already played, the strip of shots, and «It did not go in» at the bottom."
+    caption: "An attempt halfway through: the target with the resting points of the shots already played, one ball per shot, and «It did not go in» at the bottom."
 
   - type: steps
     items:
       - title: "Play the shot"
-        text: "The layout is inside «Look at the layout again», folded away because the real table is in front of you and the space belongs to the cloth."
+        text: "The layout is the small drawing at the top: tap it to see it full screen."
       - title: "If the ball went in, tap the cloth where the cue ball stopped"
-        text: "The tap opens the close-up of the target. No need to aim with your finger: you adjust afterwards."
+        text: "You see the half of the table with the target; «The whole table» widens it. The tap opens the close-up: no need to aim with your finger, you adjust afterwards."
         shot: allenamento-ingrandimento
       - title: "Adjust, then confirm"
-        text: "Drag the cue ball until it is where it really stopped; the two dashed lines project it onto the edges, because distance from the centre is hard to judge by eye. «Confirm» records the shot, «Whole table» goes back without recording anything."
-      - title: "If it did not go in, «It did not go in · 0 points»"
+        text: "Drag the cue ball until it is where it really stopped; the two dashed lines project it onto the edges, because distance from the centre is hard to judge by eye. «Confirm» records the shot, «Back» closes it without recording anything."
+      - title: "If it did not go in, «It did not go in»"
         text: "The shot is worth zero and has no resting point: that is why it does not appear on the cloth."
-      - title: "Watch the strip of shots"
-        text: "One slot per shot with its points; a dash is a miss, and the grey slots are the shots still to play."
+      - title: "Watch the balls of your shots"
+        text: "One ball per shot with its points below; a cross is a miss, and the dashed balls are the shots still to play. After three pocketed shots, if you keep stopping on the same side, you read it next to the points."
       - title: "When you have played them all, «Close the attempt»"
         text: "The button appears by itself after the last shot, and takes you to the end of the session."
 
   - type: options
     items:
-      - name: "Undo the last shot"
+      - name: "Undo the shot"
         text: >-
           Removes the shot you just recorded, resting point included. Remove
           the only shot and the open attempt disappears.
@@ -263,7 +263,7 @@ blocks:
     tone: info
     title: "Why two numbers and not one"
     text: >-
-      While you play, above the controls you find **Pocketed** and
+      Once the attempt is closed you find **Pocketed** and
       **Position**. The first says how many balls went in; the second how close
       to the centre of the target the cue ball stopped. A single number would
       go down both for missing the ball and for misjudging the pace — that is,
@@ -284,13 +284,13 @@ blocks:
   - type: text
     text: >-
       Once the attempt is closed, the app tells you how it went. The score
-      first, and whether it is a personal best. Then the table with **all the
+      first, with the balls of your shots, and whether it is a personal best. Then the table with **all the
       resting points together**: the thing no score sums up, because you can
       see at a glance whether you always miss on the same side.
 
   - type: shot
     shot: allenamento-fine
-    caption: "End of session: the score, the cloud of resting points with the sentence that reads it, the three numbers and the notes field."
+    caption: "End of session: the score, the cloud of resting points with the sentence that reads it, the three numbers and what to do now."
 
   - type: list
     items:
@@ -309,12 +309,14 @@ blocks:
 
   - type: text
     text: >-
-      Below you find **Pocketed**, **Position** and the longest run of balls
-      pocketed in a row, then every shot in order. At the bottom, the **notes
-      of the session**: «table 4, slow cloth, new cue» explains a low score
-      better than any statistic, but only if you write it now. They stay
-      attached to that attempt. Finally **«Another 8 shots»** starts again with
-      the same layout, **«I'm done»** goes back to «Today».
+      Next to it you find **Pocketed**, **Position** and the longest run of
+      balls pocketed in a row. Then how close you are to the next step, if the
+      drill belongs to a family, and the drill to do now. With **«Add a
+      note»** you write how the evening was: «table 4, slow cloth, new cue»
+      explains a low score better than any statistic, but only if you write it
+      straight away. It stays attached to that attempt, and you find it again
+      in «All attempts». Finally **«Another 8 shots»** starts again with the
+      same layout, **«Close»** goes back to «Today».
 
   - type: heading
     id: estrazione
@@ -346,7 +348,7 @@ blocks:
   - type: note
     tone: info
     text: >-
-      **«Undo the last shot»** puts the task you had back on the table: undoing
+      **«Undo the shot»** puts the task you had back on the table: undoing
       corrects a wrong outcome, it does not draw again.
 
   - type: note

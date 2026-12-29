@@ -48,35 +48,42 @@
    come `is-mirrored` fa con la figura. Le coordinate dentro restano quelle del
    disegno. A prova in corso lo mette `exercise-variant.js`, che sa quale
    variante è accesa. #}
-<div class="c7-cloth" data-cloth {% if mirror|default(none) %}data-mirror="{{ mirror }}"{% endif %}>
-  {# ── Il tavolo intero ─────────────────────────────────────────────── #}
-  <svg class="c7-cloth__svg{{ ' is-readonly' if readonly }}" viewBox="-30 -30 860 460"
+{# Si parte dalla metà del tavolo col bersaglio; il resto è a un tocco. #}
+{% set intera = '-30 -30 860 460' %}
+{% set vista = target.vista(shots) %}
+<div class="c7-cloth{{ ' is-meta' if vista != intera }}" data-cloth {% if mirror|default(none) %}data-mirror="{{ mirror }}"{% endif %}>
+  <svg class="c7-cloth__svg{{ ' is-readonly' if readonly }}" viewBox="{{ vista }}"
        {% if not readonly %}data-cloth-full{% endif %}
-       data-vb="-30 -30 860 460"
+       data-vb="{{ vista }}"
        role="img" aria-label="{{ _('Il tavolo: dove si è fermata la bianca') if readonly else _('Il tavolo: tocca dove si è fermata la bianca') }}">
-    <rect class="c7-cloth__rail" x="-30" y="-30" width="860" height="460" rx="14"></rect>
+    <rect class="c7-cloth__legno" x="-30" y="-30" width="860" height="460"></rect>
+    <rect class="c7-cloth__rail" x="-16" y="-16" width="832" height="432"></rect>
     <rect class="c7-cloth__felt" x="0" y="0" width="800" height="400"></rect>
-    {% for d in range(1, 8) %}
-    <circle class="c7-cloth__dia" cx="{{ d * 100 }}" cy="-15" r="4"></circle>
-    <circle class="c7-cloth__dia" cx="{{ d * 100 }}" cy="415" r="4"></circle>
-    {% endfor %}
-    {% for d in range(1, 4) %}
-    <circle class="c7-cloth__dia" cx="-15" cy="{{ d * 100 }}" r="4"></circle>
-    <circle class="c7-cloth__dia" cx="815" cy="{{ d * 100 }}" r="4"></circle>
-    {% endfor %}
+    {% for x in (0, 400, 800) %}{% for y in (0, 400) %}
+    <circle class="c7-cloth__buca" cx="{{ x }}" cy="{{ y + (-8 if y == 0 else 8) if x == 400 else y }}" r="{{ 18 if x == 400 else 21 }}"></circle>
+    {% endfor %}{% endfor %}
+    {% for d in (1, 2, 3, 5, 6, 7) %}{% for y in (-23, 423) %}
+    <path class="c7-cloth__dia" d="M{{ d * 100 }} {{ y - 5 }}l4 5l-4 5l-4 -5z"></path>
+    {% endfor %}{% endfor %}
+    {% for d in range(1, 4) %}{% for x in (-23, 823) %}
+    <path class="c7-cloth__dia" d="M{{ x }} {{ d * 100 - 5 }}l4 5l-4 5l-4 -5z"></path>
+    {% endfor %}{% endfor %}
     <g class="c7-cloth__rings">{{ rings(target) }}</g>
     {# I colpi già tirati restano sul panno: è la nuvola che nessun punteggio
        riassume — si vede a colpo d'occhio se si sbaglia sempre dallo stesso lato. #}
     <g data-cloth-shots>
       {% for colpo in shots %}
       {% if colpo.x is not none %}
-      <circle class="c7-cloth__shot" cx="{{ colpo.x }}" cy="{{ colpo.y }}" r="9"></circle>
+      <circle class="c7-cloth__shot{{ ' is-ultimo' if loop.last }}" cx="{{ colpo.x }}" cy="{{ colpo.y }}" r="10"></circle>
       {% endif %}
       {% endfor %}
     </g>
   </svg>
 
   {% if readonly %}</div>{% else %}
+  {% if vista != intera %}
+  <button type="button" class="c7-cloth__altra" data-cloth-vista="{{ intera }}" data-altra="{{ _('Da vicino') }}">{{ _("Tutto il tavolo") }}</button>
+  {% endif %}
   {# ── L'ingrandimento: si apre al tocco, si trascina per correggere ── #}
   <div class="c7-cloth__zoom" data-cloth-zoom hidden>
     <svg class="c7-cloth__svg" data-cloth-zoomsvg
@@ -98,7 +105,7 @@
     </svg>
     <p class="c7-cloth__hint">{{ _("Trascina la battente per correggere il punto.") }}</p>
     <div class="c7-cloth__zoomacts">
-      <button type="button" class="btn btn-secondary" data-cloth-cancel>{{ _("Tavolo intero") }}</button>
+      <button type="button" class="btn btn-secondary" data-cloth-cancel>{{ _("Indietro") }}</button>
       <button type="button" class="btn btn-primary" data-cloth-confirm>{{ _("Conferma") }}</button>
     </div>
   </div>

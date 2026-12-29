@@ -92,7 +92,7 @@ class TestLaPagina:
 
         html = client.get(f"/challenges/{esercizio}/train").get_data(as_text=True)
 
-        assert "Colpo 2 di 3" in html
+        assert html.count("Colpo 1") == 1 and "Colpo 2" not in html
 
 
 class TestRegistrare:
@@ -103,7 +103,7 @@ class TestRegistrare:
         assert payload["success"] is True
         colpo = ChallengeShot.query.one()
         assert (colpo.points, colpo.position) == (3, 1)
-        assert "Colpo 2 di 3" in payload["progress_html"]
+        assert "Colpo 1" in payload["progress_html"]
         assert "data-shot-miss" in payload["dock_html"]
 
     def test_la_mancata_non_ha_un_punto(self, client, giocatore, esercizio):
@@ -174,7 +174,8 @@ class TestChiudereEAnnullare:
 
         assert payload["success"] is True
         assert ChallengeShot.query.count() == 1
-        assert "Colpo 2 di 3" in payload["progress_html"]
+        assert "Colpo 1" in payload["progress_html"]
+        assert "Colpo 2" not in payload["progress_html"]
 
     def test_ricominciare_butta_la_prova_aperta(self, client, giocatore, esercizio):
         _colpo(client, esercizio, made=True, x=600, y=200)

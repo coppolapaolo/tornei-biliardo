@@ -29,12 +29,14 @@ SURFACES = (
     "templates/direttore/preparazione/_esercizi.html",
     "templates/challenge/_challenge_detail.html",
     # La card del catalogo usa la miniatura di `_challenge_bits.html`, qui sopra.
+    "templates/challenge/_exercise_bits.html",
+    "templates/challenge/_lente.html",
     "templates/challenge/form.html",
     "templates/player/challenge_attempt_detail.html",
 )
 
-#: Chi produce l'indirizzo di quell'immagine: in Jinja e nel JS del modale.
-IMAGE_MARKERS = ("challenge_image_url", "challengeThumb")
+#: Chi produce quell'immagine: l'indirizzo in Jinja e nel JS, o la macro comune.
+IMAGE_MARKERS = ("challenge_image_url", "challengeThumb", "ex.disegno(")
 
 
 def _source(relative: str) -> str:

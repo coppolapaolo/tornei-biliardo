@@ -89,6 +89,20 @@
     punto = null;
   }
 
+  /* La metà col bersaglio, o tutto il tavolo. `toTable` legge `data-vb`: le due
+     dichiarazioni si muovono insieme. */
+  function cambiaVista(comando) {
+    var svg = q('[data-cloth-full]');
+    var prima = svg.dataset.vb;
+    var scritta = comando.textContent;
+    svg.dataset.vb = comando.dataset.clothVista;
+    svg.setAttribute('viewBox', comando.dataset.clothVista);
+    comando.closest('[data-cloth]').classList.toggle('is-meta');
+    comando.dataset.clothVista = prima;
+    comando.textContent = comando.dataset.altra;
+    comando.dataset.altra = scritta;
+  }
+
   /* ---- Le richieste ------------------------------------------------------- */
   var busy = false;
 
@@ -199,10 +213,11 @@
 
   root.addEventListener('click', function (ev) {
     var el = ev.target.closest && ev.target.closest(
-      '[data-cloth-confirm],[data-cloth-cancel],[data-shot-miss],[data-shot-undo],' +
+      '[data-cloth-vista],[data-cloth-confirm],[data-cloth-cancel],[data-shot-miss],[data-shot-undo],' +
       '[data-shot-close],[data-shot-restart],[data-draw-next],[data-draw-outcome]'
     );
     if (!el) return;
+    if (el.hasAttribute('data-cloth-vista')) { cambiaVista(el); return; }
     // Con estrazione (#452): si estrae la consegna, si tira, si dice com'è
     // andata scegliendo una voce. Quanto vale lo sa il server.
     if (el.hasAttribute('data-draw-next')) { post(root.dataset.drawUrl, conVariante({})); return; }

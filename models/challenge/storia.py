@@ -8,12 +8,12 @@ gesto. La geometria del grafico sta in `models/grafici/scala.py`.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from itertools import groupby
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from zoneinfo import ZoneInfo
 
-from flask_babel import format_date
+from flask_babel import format_date, format_time
 from flask_babel import gettext as _
 
 from models.grafici.scala import MEDIA_DI, Scala, Segno, scala
@@ -22,6 +22,7 @@ from utils.local_time import to_local_naive
 from .difficulty import Difficolta, peers
 from .execution_view import decimal_label
 from .models import Challenge
+from .recording import RecordingMode
 from .training_service import TrainingHistoryService
 
 #: Quante prove entrano nel grafico: di più, sul telefono i punti si toccano.
@@ -76,19 +77,99 @@ def _prove_del_giocatore(challenge: Challenge, user_id: int) -> List[Dict[str, A
     ]
 
 
-def prove_per_mese(
+@dataclass(frozen=True)
+class Prova:
+    """Una prova, come la mostra l'elenco completo."""
+
+    #: Quello che c'è scritto sulla bilia.
+    scritta: str
+    riuscita: bool
+    record: bool
+    #: La frase che si legge toccandola: ora, esito, variante.
+    testo: str
+    #: L'id della prova, se ha un suo riepilogo colpo per colpo.
+    attempt_id: Optional[int]
+
+
+@dataclass(frozen=True)
+class GiornoDiProve:
+    giorno: date
+    #: Nell'ordine in cui si sono fatte.
+    prove: List[Prova]
+    #: La media del giorno, o «2 su 3». ``None`` senza esiti.
+    cifra: Optional[str]
+    #: Le schede e le gare in cui si sono fatte, senza ripetizioni.
+    dove: List[str]
+    note: List[str]
+
+
+def giorni_di_prove(
     challenge: Challenge, user_id: int, tz: ZoneInfo
-) -> List[Tuple[date, List[Dict[str, Any]]]]:
-    """Le stesse prove raccolte per mese: il primo del mese e le sue prove."""
+) -> List[Tuple[date, List[GiornoDiProve]]]:
+    """Tutte le prove, giorno per giorno e raccolte per mese, dalla più recente."""
     datate = [
-        (to_local_naive(voce["attempted_at"], tz).date().replace(day=1), voce)
+        (to_local_naive(voce["attempted_at"], tz), voce)
         for voce in _prove_del_giocatore(challenge, user_id)
         if voce["attempted_at"] is not None
     ]
-    return [
-        (mese, [voce for _mese, voce in gruppo])
-        for mese, gruppo in groupby(datate, key=lambda coppia: coppia[0])
+    punteggi = [voce["score"] for _quando, voce in datate if voce["score"] is not None]
+    record = max(punteggi, default=None) if not challenge.pass_fail_only else None
+    giorni = [
+        _giorno(challenge, giorno, list(gruppo)[::-1], record)
+        for giorno, gruppo in groupby(datate, key=lambda coppia: coppia[0].date())
     ]
+    return [
+        (mese, list(gruppo))
+        for mese, gruppo in groupby(giorni, key=lambda g: g.giorno.replace(day=1))
+    ]
+
+
+def _giorno(
+    challenge: Challenge,
+    giorno: date,
+    prove: List[Tuple[datetime, Dict[str, Any]]],
+    record: Optional[int],
+) -> GiornoDiProve:
+    voci = [voce for _quando, voce in prove]
+    valori = [v for voce in voci if (v := _valore(challenge, voce)) is not None]
+    a_colpi = RecordingMode.parse(challenge.recording_mode).is_sequence
+    return GiornoDiProve(
+        giorno=giorno,
+        prove=[
+            Prova(
+                scritta=_scritta(challenge, voce),
+                riuscita=bool(voce["passed"]) or not challenge.pass_fail_only,
+                record=record is not None and voce["score"] == record,
+                testo=f"{format_time(quando, 'HH:mm', rebase=False)}, "
+                f"{_esito(challenge, voce)}",
+                attempt_id=voce["attempt_id"] if a_colpi else None,
+            )
+            for quando, voce in prove
+        ],
+        cifra=_cifra_del_giorno(challenge, valori),
+        dove=list(
+            dict.fromkeys(
+                nome
+                for voce in voci
+                if (nome := voce["gara_name"] or voce["sheet_name"])
+            )
+        ),
+        note=[voce["notes"] for voce in voci if voce["notes"]],
+    )
+
+
+def _scritta(challenge: Challenge, voce: Dict[str, Any]) -> str:
+    if challenge.pass_fail_only:
+        return "✓" if voce["passed"] else "✗"
+    return "–" if voce["score"] is None else str(voce["score"])
+
+
+def _cifra_del_giorno(challenge: Challenge, valori: List[int]) -> Optional[str]:
+    if not valori:
+        return None
+    if challenge.pass_fail_only:
+        return _("%(n)s su %(max)s", n=sum(valori), max=len(valori))
+    return decimal_label(sum(valori) / len(valori))
 
 
 def storia(challenge: Challenge, user_id: int, tz: ZoneInfo) -> Storia:
@@ -171,14 +252,18 @@ def _cima(challenge: Challenge, record: Optional[int]) -> int:
 
 def _racconta(challenge: Challenge, giorno: date, voce: Dict[str, Any]) -> str:
     """La frase di un punto toccato: «4 nov: 6 su 10 · destra»."""
+    return f"{format_date(giorno, 'd MMM y')}: {_esito(challenge, voce)}"
+
+
+def _esito(challenge: Challenge, voce: Dict[str, Any]) -> str:
+    """«6 su 10 · destra»."""
     if challenge.pass_fail_only:
         esito = _("riuscita") if voce["passed"] else _("non riuscita")
     elif challenge.max_score:
         esito = _("%(n)s su %(max)s", n=voce["score"], max=challenge.max_score)
     else:
         esito = str(voce["score"])
-    frase = f"{format_date(giorno, 'd MMM y')}: {esito}"
-    return f"{frase} · {voce['variant']}" if voce["variant"] else frase
+    return f"{esito} · {voce['variant']}" if voce["variant"] else esito
 
 
 def confronto(
@@ -207,4 +292,12 @@ def _quota_scritta(challenge: Challenge, quota: int) -> str:
     return decimal_label(quota * challenge.max_score / 100)
 
 
-__all__ = ["Confronto", "Storia", "confronto", "prove_per_mese", "storia"]
+__all__ = [
+    "Confronto",
+    "GiornoDiProve",
+    "Prova",
+    "Storia",
+    "confronto",
+    "giorni_di_prove",
+    "storia",
+]
