@@ -977,8 +977,10 @@ class IndividualMatch(BaseModel, BaseMatchMixin):
 
         For multi-set matches, this also creates and starts the first set.
         """
+        from flask_babel import gettext as _
+
         if self.status != MatchStatus.SCHEDULED:
-            raise ValueError("Match cannot be started")
+            raise ValueError(_("La sfida è già cominciata, oppure è stata annullata."))
 
         self.status = MatchStatus.IN_PROGRESS
         self.started_at = utc_now()
@@ -1047,8 +1049,10 @@ class IndividualMatch(BaseModel, BaseMatchMixin):
 
     def complete_match(self, winner_id: int) -> None:
         """Complete the match with a winner."""
+        from flask_babel import gettext as _
+
         if self.status != MatchStatus.IN_PROGRESS:
-            raise ValueError("Match is not in progress")
+            raise ValueError(_("La sfida non è in corso."))
 
         if self.is_scored_by_third_party:
             raise ValueError("La partita segnata da un terzo la chiude il referto")

@@ -10,6 +10,8 @@ import logging
 from datetime import timedelta
 from typing import Optional, List, Set
 
+from flask_babel import gettext as _
+
 from ..base import db, utc_now
 from ..transaction.manager import transactional
 from ..status_enum import MatchStatus
@@ -27,10 +29,10 @@ class MatchLifecycleService:
         """Start an individual match (must be one of the players)."""
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can start the match")
+            raise ValueError(_("La sfida la avvia uno dei due giocatori."))
 
         match.start_match()
         return match
@@ -50,10 +52,10 @@ class MatchLifecycleService:
         """
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can start the next set")
+            raise ValueError(_("Il set successivo lo comincia uno dei due giocatori."))
 
         return match.start_next_set()
 
@@ -68,17 +70,19 @@ class MatchLifecycleService:
         """
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if match.is_scored_by_third_party:
             match.confirm_as_player(user_id)
             return match
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can confirm the result")
+            raise ValueError(_("Il risultato lo confermano i due giocatori."))
 
         if not match.is_ready_for_validation():
-            raise ValueError("Match is not ready for validation")
+            raise ValueError(
+                _("La sfida non è ancora finita: manca qualche triangolo.")
+            )
 
         from .pending_confirmation import avvisa_chi_deve_firmare
 
@@ -98,7 +102,7 @@ class MatchLifecycleService:
         """
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if match.is_scored_by_third_party:
             from .pending_confirmation import avvisa_del_rifiuto
@@ -108,10 +112,12 @@ class MatchLifecycleService:
             return match
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can reject the result")
+            raise ValueError(_("Il risultato lo rifiutano i due giocatori."))
 
         if not match.is_ready_for_validation():
-            raise ValueError("Match is not ready for validation")
+            raise ValueError(
+                _("La sfida non è ancora finita: manca qualche triangolo.")
+            )
 
         match.reject_result(user_id)
         return match
@@ -122,10 +128,10 @@ class MatchLifecycleService:
         """Complete a match - legacy method for backward compatibility."""
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can complete the match")
+            raise ValueError(_("La sfida la chiude uno dei due giocatori."))
 
         match.complete_match(winner_id)
         return match
@@ -152,7 +158,7 @@ class MatchLifecycleService:
         """
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         if match.is_scored_by_third_party:
             from .pending_confirmation import avvisa_annullata_da_chi_segna
@@ -164,7 +170,7 @@ class MatchLifecycleService:
             return match
 
         if not match.is_player(user_id):
-            raise ValueError("Only match players can cancel the match")
+            raise ValueError(_("La sfida la annulla uno dei due giocatori."))
 
         match.cancel_match(reason)
         return match
@@ -218,7 +224,7 @@ class MatchLifecycleService:
         """
         match = db.session.get(IndividualMatch, match_id)
         if match is None:
-            raise ValueError("Match non trovato")
+            raise ValueError(_("Sfida non trovata."))
 
         # Delegate to model method which handles all validation and logic
         match.forfeit_match(user_id)

@@ -160,7 +160,7 @@ def start_match(match_id):
             return redirect(destinazione)
 
     except ValueError as e:
-        error_msg = f"Error starting match: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:
@@ -562,7 +562,7 @@ def complete_match(match_id):
             return redirect(url_for("individual_match.match_detail", match_id=match_id))
 
     except ValueError as e:
-        error_msg = f"Error completing match: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:
@@ -638,7 +638,7 @@ def cancel_match(match_id):
             return redirect(url_for("individual_match.match_list"))
 
     except ValueError as e:
-        error_msg = f"Error cancelling match: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:
@@ -860,8 +860,6 @@ def forfeit_match(match_id):
 def rematch(match_id):
     """Nuovo match con lo stesso avversario: redirect a create_proposal
     con i parametri precompilati."""
-    from models.base import utc_now
-
     match = db.get_or_404(IndividualMatch, match_id)
 
     # Verify user is part of this match
@@ -931,9 +929,6 @@ def rematch(match_id):
         if getattr(match, "is_race_to_sets", None) is not None:
             params["is_race_to_sets"] = "true" if match.is_race_to_sets else "false"
 
-    # Set scheduled_at to now (local time approximation)
-    now = utc_now()
-    params["scheduled_at"] = now.strftime("%Y-%m-%dT%H:%M")
-    params["expires_hours"] = "0"  # 0 means "Never" (immediate match)
-
+    # La data non si passa: la propone il modulo, nell'ora di chi legge. «Adesso»
+    # in UTC cadeva nel passato per chi sta in Italia, e il browser non inviava.
     return redirect(url_for("individual_match.create_proposal", **params))

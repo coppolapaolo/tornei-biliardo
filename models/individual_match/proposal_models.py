@@ -183,6 +183,19 @@ class MatchProposal(BaseModel):
         """Check if proposal has expired."""
         return utc_now() > self.expires_at
 
+    @property
+    def is_waiting_for_an_answer(self) -> bool:
+        """Qualcuno può ancora accettarla.
+
+        Una proposta diretta rifiutata da tutti gli invitati resta ``PENDING``
+        fino alla scadenza, ma non aspetta più nessuno.
+        """
+        if self.status != ProposalStatus.PENDING or self.is_expired():
+            return False
+        return self.proposal_type == ProposalType.OPEN or any(
+            invito.status == InvitationStatus.PENDING for invito in self.invitations
+        )
+
     def can_be_accepted_by(self, user_id: int) -> bool:
         """Check if user can accept this proposal."""
         if self.status != ProposalStatus.PENDING:

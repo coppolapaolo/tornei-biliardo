@@ -47,7 +47,7 @@
            {'value': 'open', 'title': _("Aperto a tutti"),
             'desc': _("Visibile a tutta la community: la prende chi vuole. Utile per trovare avversari nuovi."),
             'icon': 'fa-globe'}
-         ], selected='direct') }}
+         ], selected=valori.proposal_type or 'direct') }}
 
       <div id="playerInvitations">
         <label for="playerSelect" class="form-label">{{ _("Giocatori da invitare") }}</label>
@@ -64,12 +64,12 @@
       <div class="mb-3">
         <label for="scheduled_at" class="form-label">{{ _("Data e ora") }}</label>
         <input type="datetime-local" class="form-control" id="scheduled_at" name="scheduled_at" required
-               value="{{ rematch_params.scheduled_at if rematch_params else '' }}">
+               value="{{ valori.scheduled_at or '' }}">
       </div>
 
       <div>
         <label for="expires_hours" class="form-label">{{ _("La proposta scade") }}</label>
-        {% set selected_expires = rematch_params.expires_hours if rematch_params else '1' %}
+        {% set selected_expires = valori.expires_hours or '1' %}
         <select class="form-select" id="expires_hours" name="expires_hours">
           <option value="0" {% if selected_expires=='0' %}selected{% endif %}>{{ _("Mai (sfida immediata)") }}</option>
           <option value="1" {% if selected_expires=='1' %}selected{% endif %}>{{ _("1 ora prima della sfida") }}</option>
@@ -89,7 +89,7 @@
       <input type="text" class="form-control" id="location" name="location" required
              placeholder="{{ _('es. Sala Regina, Udine') }}"
              list="venue-suggestions" autocomplete="off"
-             value="{{ rematch_params.location if rematch_params else '' }}">
+             value="{{ valori.location or '' }}">
       {{ elenco_sale(sale) }}
       <div class="form-text">{{ _("Scegli una sala verificata o scrivine una nuova") }}</div>
     </div>
@@ -103,8 +103,7 @@
         {# Le opzioni vengono dall'enum `Discipline`: erano scritte a mano
            col vocabolario storico, quindi questo form era il punto in cui
            quei valori **entravano** nei dati. #}
-        {% set selected_discipline = (rematch_params.discipline
-           if rematch_params else Discipline.EIGHT_BALL.value) %}
+        {% set selected_discipline = (valori.discipline or Discipline.EIGHT_BALL.value) %}
         <select class="form-select" id="discipline" name="discipline" required>
           {% for value, label in Discipline.get_choices() %}
           <option value="{{ value }}" {% if selected_discipline==value %}selected{% endif %}>{{ label }}</option>
@@ -112,7 +111,7 @@
         </select>
       </div>
 
-      {% set selected_format = rematch_params.match_format if rematch_params and rematch_params.match_format else 'single' %}
+      {% set selected_format = valori.match_format or 'single' %}
       {{ choice('match_format', _("Formato"), [
            {'value': 'single', 'title': _("Set singolo"), 'desc': _("Una partita sola, alla distanza scelta."), 'icon': 'fa-dice-one'},
            {'value': 'multi', 'title': _("Multi-set"), 'desc': _("Più set: vince chi ne conquista N."), 'icon': 'fa-layer-group'},
@@ -122,10 +121,10 @@
       {# Configurazione a set singolo #}
       <div id="singleSetConfig">
         {{ stepper('distance', _("Distanza"),
-             value=(rematch_params.distance if rematch_params and rematch_params.distance else 5),
+             value=(valori.distance or 5),
              min=1, max=25, hint=_("triangoli per vincere")) }}
 
-        {% set is_race_to_value = rematch_params.is_race_to if rematch_params else 'true' %}
+        {% set is_race_to_value = valori.is_race_to or 'true' %}
         {{ choice('is_race_to', _("Come si chiude"), [
              {'value': 'true', 'title': _("Al N"), 'desc': _("Vince chi arriva primo alla distanza.")},
              {'value': 'false', 'title': _("Esattamente N"), 'desc': _("Si giocano tutti i triangoli: vince chi ne ha di più.")}
@@ -135,10 +134,10 @@
       {# Configurazione multi-set #}
       <div id="multiSetConfig" class="d-none">
         {{ stepper('match_distance', _("Set da vincere"),
-             value=(rematch_params.match_distance if rematch_params and rematch_params.match_distance else 3),
+             value=(valori.match_distance or 3),
              min=1, max=11, hint=_("set per vincere la sfida")) }}
         {{ stepper('set_distance', _("Triangoli per set"),
-             value=(rematch_params.set_distance if rematch_params and rematch_params.set_distance else 5),
+             value=(valori.set_distance or 5),
              min=1, max=25, hint=_("triangoli per vincere un set")) }}
       </div>
 
@@ -153,8 +152,8 @@
       </div>
 
       <div>
-        {% set selected_break_rule = rematch_params.break_rule if rematch_params else BreakRule.ALTERNATE.value %}
-        {% set selected_start_rule = rematch_params.start_rule if rematch_params else DEFAULT_START_RULE.value %}
+        {% set selected_break_rule = valori.break_rule or BreakRule.ALTERNATE.value %}
+        {% set selected_start_rule = valori.start_rule or DEFAULT_START_RULE.value %}
         {# Le opzioni le detta l'enum, non questo file: `BreakRule` e
            `StartRule` sono iniettati nel contesto Jinja (`app.py`), e i form
            di gara e campionato iterano gli stessi. Scritte a mano qui, lo
@@ -186,6 +185,7 @@
     <div class="c7-card">
       <label for="match_description" class="form-label">{{ _("Descrizione della partita (facoltativa)") }}</label>
       <input type="text" class="form-control" id="match_description" name="match_description" maxlength="200"
+             value="{{ valori.match_description or '' }}"
              placeholder="{{ _('Es. Finale della prima giornata, serie C') }}">
     </div>
 
@@ -193,7 +193,7 @@
     <div class="c7-card">
       <label for="description" class="form-label">{{ _("Messaggio (opzionale)") }}</label>
       <textarea class="form-control" id="description" name="description" rows="3"
-                placeholder="{{ _('Se ti va bene giovedì porto io le bilie…') }}"></textarea>
+                placeholder="{{ _('Se ti va bene giovedì porto io le bilie…') }}">{{ valori.description or '' }}</textarea>
     </div>
   </form>
 
@@ -226,6 +226,10 @@
         noOpponents: {{ _("Non hai ancora giocato con nessuno. Crea prima una proposta aperta!")|tojson }},
         selectPlaceholder: {{ _("Seleziona giocatori...")|tojson }}
     };
+
+    // Chi è già scelto: l'avversario della rivincita, o gli invitati di un invio
+    // non riuscito.
+    const invitati = {{ invitati|tojson }};
 
     let playerSelect = null;
 
@@ -260,9 +264,10 @@
             .then(opponents => {
                 opponents.forEach(opp => playerSelect.addOption(opp));
                 playerSelect.refreshOptions(false);
-                {% if rematch_opponent %}
-                playerSelect.addItem({{ rematch_opponent.id }});
-                {% endif %}
+                invitati.forEach(giocatore => {
+                    playerSelect.addOption(giocatore);
+                    playerSelect.addItem(giocatore.id);
+                });
             })
             .catch(error => {
                 console.error('Error loading opponents:', error);
@@ -322,13 +327,6 @@
             const defaultTime = new Date(now.getTime() + 2 * 60 * 60 * 1000);
             scheduledInput.value = defaultTime.toISOString().slice(0, 16);
         }
-
-        {% if rematch_opponent %}
-        // Rivincita: e' per forza un invito diretto, all'avversario di prima.
-        const direct = document.querySelector('input[name="proposal_type"][value="direct"]');
-        direct.checked = true;
-        direct.dispatchEvent(new Event('change', { bubbles: true }));
-        {% endif %}
 
         syncProposalType();
         syncMatchFormat();
