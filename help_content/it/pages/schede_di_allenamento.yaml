@@ -18,13 +18,15 @@ blocks:
 
   - type: shot
     shot: scheda-elenco
-    caption: "Le tue schede: a che punto sei, e la linea delle ultime sedute contro la soglia."
+    caption: "Le tue schede: che cosa c'è dentro, come sono andate le ultime sedute, e la seduta a metà in cima."
 
   - type: text
     text: >-
-      Di ogni scheda leggi l'ultimo totale e quanto serve. Da tre sedute in su,
-      se la scheda ha una soglia, la linea mostra le ultime otto: il tratteggio
-      è la soglia, e il numero è verde quando l'hai raggiunta.
+      Ogni scheda mostra i **disegni** dei suoi primi esercizi, ognuno con la
+      sua bilia numerata. Sotto c'è la linea delle ultime sedute: un punto per
+      seduta, quello d'oro è l'ultima, il tratteggio è la soglia. Se hai lasciato
+      una seduta a metà, la sua scheda sta in cima: le bilie piene sono gli
+      esercizi già fatti, e **«Riprendi»** ti porta dov'eri.
 
   - type: heading
     id: comporre
@@ -32,16 +34,22 @@ blocks:
 
   - type: text
     text: >-
-      **Schede** è una linguetta di **Allenamento**. Dai un nome alla scheda e premi
-      **«Crea e componi»**: si apre il modulo, e da lì aggiungi gli esercizi con
+      **Schede** è una linguetta di **Allenamento**. Premi **«Una scheda
+      nuova»**: si apre il modulo, e da lì aggiungi gli esercizi con
       **«Aggiungi un esercizio»**. L'ordine conta — il riscaldamento sta
       all'inizio — e si cambia trascinando una voce dalla presa a sinistra.
       Lo stesso esercizio può comparire due volte: il rastrello di riscaldamento
       e quello di fine seduta sono due righe.
 
+  - type: text
+    text: >-
+      Puoi partire anche dall'esercizio: nella sua pagina **«Metti in una
+      scheda»** elenca le tue schede, e in fondo **«Una scheda nuova»**. Si apre
+      la scheda con l'esercizio già in coda, e ti chiede subito quanto farne.
+
   - type: shot
     shot: scheda-componi
-    caption: "Comporre: gli esercizi in ordine, e sotto gli interruttori facoltativi."
+    caption: "Comporre: gli esercizi in ordine, e gli interruttori facoltativi."
 
   - type: text
     text: >-
@@ -111,14 +119,15 @@ blocks:
 
   - type: text
     text: >-
-      Da **«Comincia»** parte la seduta: **una voce per volta**, con la striscia
-      in alto che dice a che punto sei e i comandi in basso, dove arriva il
-      pollice. Se la voce si fa da due lati vedi due disegni — lo stesso,
-      specchiato — e due file di tasti.
+      Da **«Comincia»** parte la seduta: **una voce per volta**. In alto c'è una
+      bilia per ogni voce, piena quando è fatta e col risultato sotto; i comandi
+      stanno in basso, dove arriva il pollice. Se la voce si fa da due lati vedi
+      due disegni, lo stesso specchiato, e due file di tasti. Tocca il disegno
+      per ingrandirlo. Sotto il nome leggi com'è andata l'ultima volta.
 
   - type: shot
     shot: scheda-seduta
-    caption: "La seduta: la voce a fuoco, e in basso «quanti su 5?» per ogni lato."
+    caption: "La seduta: le bilie delle voci, il disegno dei due lati, e in basso «quanti su 5?»."
 
   - type: steps
     items:
@@ -134,8 +143,8 @@ blocks:
           serve, prima lo correggi.
       - title: "Passa alla voce dopo"
         text: >-
-          Il pulsante in basso a destra porta alla voce successiva. Puoi anche
-          toccare una voce della striscia in alto per andarci direttamente.
+          Il pulsante in basso dice il nome della voce successiva, e ti ci
+          porta. Puoi anche toccare una bilia in alto per andarci direttamente.
       - title: "Chiudi quando hai finito"
         text: >-
           Sull'ultima voce il pulsante diventa **«Ho finito»**, e ti porta al
@@ -157,20 +166,45 @@ blocks:
       **Oggi**, con **«Riprendi la seduta»**.
 
   - type: heading
+    id: fine
+    title: "La fine della seduta"
+
+  - type: text
+    text: >-
+      **«Ho finito»** mette insieme la seduta. In cima c'è il risultato, e se è
+      il tuo **record** su quella scheda te lo dice. Se la scheda ha almeno tre
+      esercizi che danno un punteggio, un **radar** disegna la forma di oggi
+      sopra quella della volta prima.
+
+  - type: shot
+    shot: scheda-fine
+    caption: "Fine seduta: il risultato, che cosa è salito e che cosa va ripreso."
+
+  - type: text
+    text: >-
+      Poi due righe da portarsi a casa: l'esercizio che **è salito** di più, e
+      quello che **va ripreso**. Se non è cambiato niente di importante, non
+      compaiono. Sotto trovi voce per voce il numero di oggi accanto a quello di
+      prima, e **«Aggiungi una nota»** per scrivere due righe.
+
+  - type: heading
     id: registro
     title: "Il registro: cosa dice l'andamento"
 
   - type: text
     text: >-
-      Toccando il nome della scheda si apre il **registro**, che è il foglio
-      visto per intero: in cima l'ultima seduta, la media delle ultime tre e
-      quante volte sei stato sopra la soglia; poi una riga per voce con le
-      ultime tre volte; in fondo l'elenco delle sedute, da cui si riapre
-      ciascuna.
+      Toccando una scheda si apre il **registro**, che è il foglio visto per
+      intero: l'ultima seduta fra le altre, da quante sedute sei sopra la
+      soglia, e la media delle ultime tre. Il radar **«Dove sei forte»** ha una
+      punta per esercizio: piena è l'ultima seduta, tratteggiata la media di
+      prima. Compare quando gli esercizi con un punteggio massimo sono almeno
+      tre: i minuti e il «fatto» non hanno un massimo, quindi restano fuori. La
+      bilia di un esercizio è la stessa nel radar e nell'elenco sotto. Accanto
+      trovi le sedute, e ognuna si riapre.
 
   - type: shot
     shot: scheda-registro
-    caption: "Il registro: i tre numeri, voce per voce, e le sedute."
+    caption: "Il registro: l'ultima seduta, dove sei forte, e gli esercizi uno per uno."
 
   - type: text
     text: >-
@@ -194,7 +228,7 @@ blocks:
 
   - type: text
     text: >-
-      **«Archivia»** toglie la scheda dall'elenco senza cancellare niente: le
+      **«Archivia»**, nel menu coi tre puntini, toglie la scheda dall'elenco senza cancellare niente: le
       sedute fatte restano, perché sono il tuo registro.
 
   - type: faq

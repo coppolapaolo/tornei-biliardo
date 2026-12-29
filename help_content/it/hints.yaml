@@ -1296,6 +1296,62 @@ hints:
     section: eliminare
 
   # --- Le schede di allenamento (ADR-067) ---------------------------------
+  - id: scheda.card
+    label: "Una scheda"
+    short: "I disegni sono i primi esercizi, ognuno con la sua bilia. La linea è delle ultime sedute, il puntino d'oro è l'ultima. Tocca la card per il registro, «Comincia» per allenarti."
+    anchor: scheda-card
+    screens: [sheet.index]
+    page: schede_di_allenamento
+    section: comporre
+
+  - id: scheda.nuova
+    label: "Una scheda nuova"
+    short: "Scegli gli esercizi e l'ordine. Livello, soglia e giorni si aggiungono dopo, se servono."
+    anchor: scheda-nuova
+    screens: [sheet.index]
+    page: schede_di_allenamento
+    section: comporre
+
+  - id: scheda.ultima_seduta
+    label: "L'ultima seduta"
+    short: "Com'è andata, e dove sta fra le altre: un punto per seduta, il tratteggio è la soglia."
+    anchor: scheda-ultima-seduta
+    screens: [sheet.detail]
+    page: schede_di_allenamento
+    section: registro
+
+  - id: scheda.radar
+    label: "Dove sei forte"
+    short: "Una punta per esercizio, con la stessa bilia dell'elenco. Piena è l'ultima seduta, tratteggiata la media di prima. Tocca una bilia per leggerla."
+    anchor: scheda-radar
+    screens: [sheet.detail]
+    page: schede_di_allenamento
+    section: registro
+
+  - id: seduta.bilie
+    label: "A che punto sei"
+    short: "Una bilia per voce: piena quando è fatta, col risultato sotto. Toccane una per andarci."
+    anchor: seduta-bilie
+    screens: [sheet.run]
+    page: schede_di_allenamento
+    section: seduta
+
+  - id: seduta.fine_radar
+    label: "La seduta di oggi"
+    short: "Il risultato e, da tre esercizi in su, la forma di oggi sopra quella della volta prima."
+    anchor: seduta-fine-radar
+    screens: [sheet.session_summary]
+    page: schede_di_allenamento
+    section: fine
+
+  - id: esercizio.in_scheda
+    label: "Metti in una scheda"
+    short: "Scegli una delle tue schede, o comincia una scheda nuova da questo esercizio. Poi dici quanto farne."
+    anchor: esercizio-in-scheda
+    screens: [challenge.challenge_detail]
+    page: schede_di_allenamento
+    section: comporre
+
   - id: scheda.ordine
     label: "L'ordine degli esercizi"
     short: "Li farai in questo ordine, quindi il riscaldamento sta all'inizio. Per cambiarlo trascina una voce dalla presa a sinistra, o usa le frecce su e giù."

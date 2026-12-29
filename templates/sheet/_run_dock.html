@@ -25,14 +25,15 @@
      data-item="{{ item.id }}"
      data-variant="{{ cell.variant_id or '' }}">
 
-  {% if cell.side or run.cells|length > 1 %}
+  {% if cell.side or run.dock == 'buttons' or cell.is_filled %}
   <div class="c7-sheetdock__side">
-    <span class="c7-label">
-      {%- if run.dock == 'buttons' %}{{ _("%(lato)s · quanti su %(n)s?", lato=cell.side|capitalize, n=item.amount) }}
+    <b>
+      {%- if run.dock == 'buttons' and cell.side %}{{ _("%(lato)s: quanti su %(n)s?", lato=cell.side|capitalize, n=item.amount) }}
+      {%- elif run.dock == 'buttons' %}{{ _("Quanti ne hai fatti su %(n)s?", n=item.amount) }}
       {%- else %}{{ cell.side|capitalize }}{% endif -%}
-    </span>
+    </b>
     {% if cell.is_filled %}
-    <button type="button" class="c7-sheetdock__clear" data-clear>{{ _("svuota") }}</button>
+    <button type="button" class="c7-sheetdock__clear" data-clear><i class="fas fa-rotate-left" aria-hidden="true"></i>{{ _("svuota") }}</button>
     {% endif %}
   </div>
   {% endif %}
@@ -159,32 +160,18 @@
 {% endfor %}
 {% endif %}
 
-{# ── Dove siamo nella scheda, e quanto manca alla soglia ───────────────── #}
+{# ── Il totale finora, e la fine ───────────────────────────────────────── #}
 {% if run.max_total %}
-<div class="c7-sheetdock__meter">
-  <div class="c7-runprog__head">
-    <span class="c7-num" style="font-weight:800">
-      {{ _("%(n)s su %(tot)s finora", n=run.total, tot=run.max_total) }}
-    </span>
-    {% if run.threshold %}<span class="c7-label">{{ run.threshold_label }}</span>{% endif %}
-  </div>
-  <div class="c7-bar"><div class="c7-bar__fill" style="width:{{ run.progress_pct }}%"></div></div>
-</div>
+<p class="c7-sheetdock__finora">
+  <b>{{ _("%(n)s su %(tot)s finora", n=run.total, tot=run.max_total) }}</b>
+  {%- if run.threshold %}<span>{{ _("serve %(n)s", n=run.threshold) }}</span>{% endif %}
+</p>
 {% endif %}
 
-{# ── Indietro, avanti, e la fine ───────────────────────────────────────── #}
-<div class="c7-duo" style="grid-template-columns:1fr 1fr">
-  {% if not run.is_first %}
-  <a class="c7-exam-dock__alt" href="{{ url_for('sheet.run', session_id=run.session.id, voce=run.index - 1) }}">
-    <i class="fas fa-arrow-left" aria-hidden="true"></i>{{ run.steps[run.index - 1].label|truncate(18, True) }}
-  </a>
-  {% else %}<span></span>{% endif %}
-
-  {% if not run.is_last %}
-  <a class="btn btn-primary" href="{{ url_for('sheet.run', session_id=run.session.id, voce=run.index + 1) }}">
-    {{ run.steps[run.index + 1].label|truncate(18, True) }}<i class="fas fa-arrow-right" aria-hidden="true"></i>
-  </a>
-  {% else %}
-  <button type="submit" form="sheetClose" class="btn btn-success">{{ _("Ho finito") }}</button>
-  {% endif %}
-</div>
+{% if run.prossimo %}
+<a class="btn {{ 'btn-primary' if run.steps[run.index].done else 'btn-secondary' }} w-100 c7-sheetdock__avanti" href="{{ url_for('sheet.run', session_id=run.session.id, voce=run.index + 1) }}">
+  <span>{{ _("Avanti, %(nome)s", nome=run.prossimo.label) }}</span>
+</a>
+{% else %}
+<button type="submit" form="sheetClose" class="btn btn-success w-100">{{ _("Ho finito") }}</button>
+{% endif %}

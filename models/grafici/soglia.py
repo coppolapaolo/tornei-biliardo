@@ -1,4 +1,4 @@
-"""Le ultime volte contro una soglia: una linea, e il tratteggio da superare.
+"""Le ultime volte, un punto per volta, e il tratteggio da superare se c'è.
 
 Il fondoscala si stringe intorno ai valori e alla soglia: qui non conta quanto
 si vale in assoluto, conta se si sta sopra e da che parte si va.
@@ -7,7 +7,7 @@ si vale in assoluto, conta se si sta sopra e da che parte si va.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 LARGHEZZA = 300
 ALTEZZA = 64
@@ -19,29 +19,37 @@ MIN_VOLTE = 3
 
 @dataclass(frozen=True)
 class LineaDiSoglia:
-    tratto: str
-    soglia_y: float
-    ultimo: Tuple[float, float]
+    punti: List[Tuple[float, float]]
+    soglia_y: Optional[float]
     sopra: bool
     larghezza: int = LARGHEZZA
     altezza: int = ALTEZZA
 
+    @property
+    def tratto(self) -> str:
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in self.punti)
 
-def linea_di_soglia(quote: Sequence[float], soglia: float) -> Optional[LineaDiSoglia]:
+    @property
+    def ultimo(self) -> Tuple[float, float]:
+        return self.punti[-1]
+
+
+def linea_di_soglia(
+    quote: Sequence[float], soglia: Optional[float]
+) -> Optional[LineaDiSoglia]:
     """Le quote dalla più vecchia alla più recente; ``None`` se sono poche."""
     if len(quote) < MIN_VOLTE:
         return None
-    basso, alto = min(*quote, soglia), max(*quote, soglia)
+    livelli = [*quote] if soglia is None else [*quote, soglia]
+    basso, alto = min(livelli), max(livelli)
     campo = (alto - basso) or 1.0
     passo = (LARGHEZZA - 2 * _BORDO_X) / (len(quote) - 1)
 
     def y(quota: float) -> float:
         return _BORDO_Y + (alto - quota) / campo * (ALTEZZA - 2 * _BORDO_Y)
 
-    punti = [(_BORDO_X + i * passo, y(quota)) for i, quota in enumerate(quote)]
     return LineaDiSoglia(
-        tratto=" ".join(f"{px:.1f},{py:.1f}" for px, py in punti),
-        soglia_y=y(soglia),
-        ultimo=punti[-1],
-        sopra=quote[-1] >= soglia,
+        punti=[(_BORDO_X + i * passo, y(quota)) for i, quota in enumerate(quote)],
+        soglia_y=None if soglia is None else y(soglia),
+        sopra=soglia is not None and quote[-1] >= soglia,
     )

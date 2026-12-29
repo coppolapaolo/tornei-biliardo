@@ -262,7 +262,9 @@ def test_una_voce_ritirata_esce_dal_registro_ma_non_dalle_sedute(db_session):
 
     registro = build_register(sheet, owner.id)
     assert len(registro.items) == 1, "il registro racconta la scheda di oggi"
-    assert registro.sessions[0].total == 7, "la seduta di allora vale quello che valeva"
+    assert (
+        registro.sessions[0].session.total == 7
+    ), "la seduta di allora vale quello che valeva"
 
 
 def test_senza_sedute_il_registro_e_vuoto(db_session):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 14:09+0000\n"
+"POT-Creation-Date: 2026-12-29 14:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,7 +81,7 @@ msgstr ""
 msgid "solido"
 msgstr ""
 
-#: models/andamento/view.py:67 models/training_sheet/register_view.py:242
+#: models/andamento/view.py:67 models/training_sheet/register_view.py:287
 msgid "in crescita"
 msgstr ""
 
@@ -670,11 +670,11 @@ msgid_plural "in %(num)s prove"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/fine_esercizio.py:144
+#: models/challenge/fine_esercizio.py:144 models/training_sheet/fatto.py:105
 #: templates/challenge/_fine_adesso.html:11 templates/challenge/summary.html:25
 #: templates/challenge/training.html:41 templates/challenge/training.html:172
-#: templates/exam/session.html:238 templates/player/challenge_detail.html:65
-#: templates/sheet/_run_dock.html:91 templates/sheet/_run_dock.html:121
+#: templates/exam/session.html:238 templates/player/challenge_detail.html:68
+#: templates/sheet/_run_dock.html:92 templates/sheet/_run_dock.html:122
 #, python-format
 msgid "su %(n)s"
 msgstr ""
@@ -904,7 +904,7 @@ msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr ""
 
 #: models/challenge/storia.py:171 models/challenge/storia.py:263
-#: templates/challenge/_exercise_bits.html:91
+#: models/training_sheet/fatto.py:48 templates/challenge/_exercise_bits.html:91
 #: templates/challenge/_exercise_bits.html:92
 #, python-format
 msgid "%(n)s su %(max)s"
@@ -934,8 +934,8 @@ msgid_plural "%(num)s colpi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/challenge/summary_view.py:123 templates/sheet/detail.html:118
-#: templates/sheet/summary.html:21
+#: models/challenge/summary_view.py:123 templates/sheet/detail.html:131
+#: templates/sheet/summary.html:22
 #, python-format
 msgid "%(num)s minuto"
 msgid_plural "%(num)s minuti"
@@ -960,7 +960,7 @@ msgstr ""
 #: templates/admin/venue_form.html:195 templates/challenge/summary.html:67
 #: templates/components/_playoff_invitations.html:29
 #: templates/individual_match/tpa_referto.html:208
-#: templates/player/challenge_detail.html:105
+#: templates/player/challenge_detail.html:108
 msgid "Posizione"
 msgstr ""
 
@@ -1088,10 +1088,10 @@ msgstr ""
 #: models/classification/editor_catena.py:139
 #: templates/admin/preset_miei.html:25
 #: templates/components/_dove_giochi.html:140
-#: templates/components/_sequence_editor.html:75
+#: templates/components/_sequence_editor.html:76
 #: templates/direttore/_foglio_esercizio.html:107
 #: templates/exam/examiners.html:28 templates/istruttore/gruppo.html:145
-#: templates/sheet/readers.html:53
+#: templates/sheet/readers.html:54
 msgid "Togli"
 msgstr ""
 
@@ -1404,6 +1404,7 @@ msgid "a sorteggio"
 msgstr ""
 
 #: models/competition/gironi_service.py:174 templates/challenge/today.html:34
+#: templates/sheet/index.html:72
 msgid " e "
 msgstr ""
 
@@ -2456,7 +2457,7 @@ msgstr ""
 
 #: models/dashboard/activity_feedback.py:204 models/obiettivo/progress.py:242
 #: templates/direttore/preparazione/_esercizi.html:73
-#: templates/sheet/proposta.html:100
+#: templates/sheet/proposta.html:97
 msgid "Esercizio"
 msgstr ""
 
@@ -3920,73 +3921,73 @@ msgstr ""
 msgid "%(num)s giorni fa"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:76 models/istruttore/assegnazioni.py:147
-#: models/istruttore/assegnazioni.py:267
+#: models/istruttore/assegnazioni.py:87 models/istruttore/assegnazioni.py:158
+#: models/istruttore/assegnazioni.py:278
 msgid "Questa proposta non esiste"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:113
+#: models/istruttore/assegnazioni.py:124
 msgid "Puoi dare una scheda solo a chi te ne ha aperta una"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:181
+#: models/istruttore/assegnazioni.py:192
 msgid "Questa scheda non esiste più"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:253
+#: models/istruttore/assegnazioni.py:264
 msgid "A questa proposta hai già risposto"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:273
+#: models/istruttore/assegnazioni.py:284
 msgid "Le schede le propone un istruttore"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:280
+#: models/istruttore/assegnazioni.py:291
 msgid "Si propone una scheda tua"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:282
+#: models/istruttore/assegnazioni.py:293
 msgid "Questa scheda è ancora vuota: componila prima"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:323 templates/sheet/proposta.html:30
+#: models/istruttore/assegnazioni.py:334 templates/sheet/proposta.html:28
 msgid "Un istruttore ti propone una scheda"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:325
+#: models/istruttore/assegnazioni.py:336
 #, python-format
 msgid "%(istruttore)s ti propone «%(scheda)s». Decidi tu se prenderla."
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:331
+#: models/istruttore/assegnazioni.py:342
 msgid "Guarda la scheda"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:345
+#: models/istruttore/assegnazioni.py:356
 msgid "Un allievo ha preso la tua scheda"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:349
+#: models/istruttore/assegnazioni.py:360
 #, python-format
 msgid "%(allievo)s ha preso «%(scheda)s» e te la fa leggere."
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:355
+#: models/istruttore/assegnazioni.py:366
 #, python-format
 msgid "%(allievo)s ha preso «%(scheda)s». Non te la fa leggere."
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:361
+#: models/istruttore/assegnazioni.py:372
 msgid "Un allievo ha detto di no"
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:363
+#: models/istruttore/assegnazioni.py:374
 #, python-format
 msgid "%(allievo)s non ha preso «%(scheda)s»."
 msgstr ""
 
-#: models/istruttore/assegnazioni.py:375 templates/istruttore/allievi.html:17
-#: templates/istruttore/allievi.html:23 templates/sheet/index.html:117
+#: models/istruttore/assegnazioni.py:386 templates/istruttore/allievi.html:17
+#: templates/istruttore/allievi.html:23 templates/sheet/index.html:152
 msgid "I miei allievi"
 msgstr ""
 
@@ -4789,7 +4790,7 @@ msgstr ""
 msgid "Le gare nella tua zona e le richieste di chi vuole giocare."
 msgstr ""
 
-#: models/notification/push_kinds.py:131 templates/sheet/index.html:15
+#: models/notification/push_kinds.py:131 templates/sheet/index.html:13
 msgid "Schede di allenamento"
 msgstr ""
 
@@ -4807,7 +4808,7 @@ msgstr ""
 msgid "Richieste, appuntamenti ed esiti."
 msgstr ""
 
-#: models/notification/push_kinds.py:166 templates/sheet/readers.html:145
+#: models/notification/push_kinds.py:166 templates/sheet/readers.html:149
 msgid "Tutto il resto"
 msgstr ""
 
@@ -4849,7 +4850,7 @@ msgid "attività"
 msgstr ""
 
 #: models/notification/templates.py:146 models/training_sheet/measure.py:240
-#: templates/sheet/compose.html:192
+#: templates/sheet/compose.html:198
 msgid "partite"
 msgstr ""
 
@@ -5116,7 +5117,7 @@ msgid "il tuo primo referto TPA"
 msgstr ""
 
 #: models/percorsi/registro.py:124 templates/challenge/today.html:49
-#: templates/player/challenge_detail.html:43 templates/vicino_a_te.html:182
+#: templates/player/challenge_detail.html:46 templates/vicino_a_te.html:182
 msgid "Allenati"
 msgstr ""
 
@@ -5771,8 +5772,8 @@ msgstr ""
 #: models/statistiche/allenamento.py:101
 #: templates/challenge/_exercise_bits.html:42
 #: templates/challenge/obiettivo.html:62 templates/challenge/prove.html:28
-#: templates/player/challenge_detail.html:119
-#: templates/player/challenge_detail.html:131
+#: templates/player/challenge_detail.html:122
+#: templates/player/challenge_detail.html:134
 #: templates/player/statistiche/allenamento.html:91
 #: templates/sheet/pronta.html:41
 #, python-format
@@ -5930,7 +5931,7 @@ msgstr ""
 #: templates/individual_match/scored_match.html:47
 #: templates/individual_match/scored_match.html:60 templates/onboarding.html:92
 #: templates/player/profile_edit.html:26 templates/player/venue_detail.html:49
-#: templates/sheet/compose.html:89
+#: templates/sheet/compose.html:91
 msgid "Nome"
 msgstr ""
 
@@ -6697,13 +6698,14 @@ msgid "%(n)s minuti"
 msgstr ""
 
 #: models/storia/etichette.py:354 templates/base.html:521
-#: templates/challenge/prove.html:30 templates/player/challenge_detail.html:72
+#: templates/challenge/prove.html:30 templates/player/challenge_detail.html:75
 msgid "sì"
 msgstr ""
 
-#: models/storia/etichette.py:354 models/training_sheet/summary_view.py:48
-#: templates/base.html:521 templates/challenge/prove.html:30
-#: templates/exam/session.html:42 templates/player/challenge_detail.html:72
+#: models/storia/etichette.py:354 models/training_sheet/fatto.py:39
+#: models/training_sheet/summary_view.py:63 templates/base.html:521
+#: templates/challenge/prove.html:30 templates/exam/session.html:42
+#: templates/player/challenge_detail.html:75
 msgid "no"
 msgstr ""
 
@@ -6826,6 +6828,19 @@ msgid ""
 "confermato o rifiutato."
 msgstr ""
 
+#: models/training_sheet/fatto.py:39 models/training_sheet/summary_view.py:63
+msgid "fatto"
+msgstr ""
+
+#: models/training_sheet/fatto.py:109
+msgid "di quanto si poteva fare"
+msgstr ""
+
+#: models/training_sheet/forze.py:36
+#, python-format
+msgid "%(nome)s: %(quanto)s"
+msgstr ""
+
 #: models/training_sheet/gradino.py:83 models/training_sheet/services.py:383
 msgid "Non leggi questa scheda"
 msgstr ""
@@ -6861,9 +6876,9 @@ msgid "Apri la scheda"
 msgstr ""
 
 #: models/training_sheet/measure.py:129 routes/feedback.py:145
-#: templates/base.html:396 templates/components/_sequence_editor.html:141
-#: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:155
-#: templates/sheet/compose.html:260
+#: templates/base.html:396 templates/components/_sequence_editor.html:142
+#: templates/player/percorsi.html:27 templates/sheet/_run_dock.html:156
+#: templates/sheet/compose.html:266
 msgid "Fatto"
 msgstr ""
 
@@ -6932,20 +6947,20 @@ msgid "Te lo conferma chi legge la scheda."
 msgstr ""
 
 #: models/training_sheet/measure.py:237 models/training_sheet/measure.py:238
-#: templates/sheet/compose.html:191
+#: templates/sheet/compose.html:197
 msgid "tiri"
 msgstr ""
 
 #: models/training_sheet/measure.py:239
 #: templates/components/_history_drills_tab.html:54
-#: templates/exam/compose.html:44 templates/sheet/compose.html:194
+#: templates/exam/compose.html:44 templates/sheet/compose.html:200
 msgid "prove"
 msgstr ""
 
 #: models/training_sheet/measure.py:241
 #: templates/components/_campo_limite_fase_finale.html:50
 #: templates/components/_campo_limite_tempo.html:23
-#: templates/sheet/compose.html:193
+#: templates/sheet/compose.html:199
 msgid "minuti"
 msgstr ""
 
@@ -6997,23 +7012,31 @@ msgstr ""
 msgid "%(n)s minuti, %(giorno)s"
 msgstr ""
 
-#: models/training_sheet/register_view.py:228
+#: models/training_sheet/register_view.py:273
 #, python-format
 msgid "%(lato)s %(n)s di media, %(altro)s %(m)s"
 msgstr ""
 
-#: models/training_sheet/register_view.py:244
+#: models/training_sheet/register_view.py:289
 msgid "in calo"
 msgstr ""
 
-#: models/training_sheet/register_view.py:246
+#: models/training_sheet/register_view.py:292
+msgid "piena da tre sedute"
+msgstr ""
+
+#: models/training_sheet/register_view.py:293
+msgid "ferma da tre sedute"
+msgstr ""
+
+#: models/training_sheet/register_view.py:295
 msgid "fuori dalla soglia: non è a riusciti"
 msgstr ""
 
 #: models/training_sheet/run_view.py:178
 #: templates/istruttore/dai_scheda.html:83
-#: templates/istruttore/scheda_gruppo.html:123 templates/sheet/detail.html:26
-#: templates/sheet/proposta.html:40
+#: templates/istruttore/scheda_gruppo.html:123 templates/sheet/detail.html:21
+#: templates/sheet/proposta.html:33
 #, python-format
 msgid "soglia %(n)s su %(tot)s"
 msgstr ""
@@ -7079,7 +7102,7 @@ msgstr ""
 msgid "%(istruttore)s non legge più «%(scheda)s»."
 msgstr ""
 
-#: models/training_sheet/services.py:455 templates/sheet/detail.html:149
+#: models/training_sheet/services.py:455 templates/sheet/detail.html:162
 #: templates/sheet/readers.html:21
 msgid "Chi la legge"
 msgstr ""
@@ -7230,11 +7253,8 @@ msgstr ""
 msgid "Una seduta non dura più di un giorno"
 msgstr ""
 
-#: models/training_sheet/summary_view.py:48
-msgid "fatto"
-msgstr ""
-
-#: models/training_sheet/summary_view.py:118
+#: models/training_sheet/summary_view.py:211
+#: models/training_sheet/summary_view.py:257
 #: templates/individual_match/tpa_referto.html:202
 #: templates/individual_match/tpa_referto.html:222
 msgid "Voce"
@@ -7723,88 +7743,88 @@ msgstr ""
 msgid "Esercizio creato."
 msgstr ""
 
-#: routes/challenge.py:594 routes/challenge.py:752 routes/challenge.py:755
+#: routes/challenge.py:596 routes/challenge.py:754 routes/challenge.py:757
 msgid "Questo esercizio non è più disponibile."
 msgstr ""
 
-#: routes/challenge.py:599
+#: routes/challenge.py:601
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:625
+#: routes/challenge.py:627
 msgid "Tentativo iniziato."
 msgstr ""
 
-#: routes/challenge.py:657
+#: routes/challenge.py:659
 msgid "Manca il disegno da salvare"
 msgstr ""
 
-#: routes/challenge.py:661
+#: routes/challenge.py:663
 msgid "L'immagine del disegno non è arrivata"
 msgstr ""
 
-#: routes/challenge.py:708
+#: routes/challenge.py:710
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr ""
 
-#: routes/challenge.py:726
+#: routes/challenge.py:728
 msgid "Disegno aggiornato."
 msgstr ""
 
-#: routes/challenge.py:759
+#: routes/challenge.py:761
 msgid "Gli amministratori non provano gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:821 routes/challenge.py:1229
+#: routes/challenge.py:823 routes/challenge.py:1231
 msgid "Prova registrata."
 msgstr ""
 
-#: routes/challenge.py:857
+#: routes/challenge.py:859
 msgid "Non c'è nessuna prova da annullare."
 msgstr ""
 
-#: routes/challenge.py:880 routes/challenge.py:1161
+#: routes/challenge.py:882 routes/challenge.py:1163
 msgid "Prova annullata."
 msgstr ""
 
-#: routes/challenge.py:1034
+#: routes/challenge.py:1036
 msgid "Il punto sul panno non è leggibile."
 msgstr ""
 
-#: routes/challenge.py:1194
+#: routes/challenge.py:1196
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr ""
 
-#: routes/challenge.py:1306 routes/sheet/run.py:274
+#: routes/challenge.py:1308 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr ""
 
-#: routes/challenge.py:1517
+#: routes/challenge.py:1519
 msgid "Tentativo registrato."
 msgstr ""
 
-#: routes/challenge.py:1561 templates/challenge/catalog.html:128
-#: templates/player/challenge_detail.html:286
+#: routes/challenge.py:1563 templates/challenge/catalog.html:128
+#: templates/player/challenge_detail.html:289
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr ""
 
-#: routes/challenge.py:1598
+#: routes/challenge.py:1600
 msgid "Voto registrato."
 msgstr ""
 
-#: routes/challenge.py:1661
+#: routes/challenge.py:1663
 msgid "Esercizio di gara avviato."
 msgstr ""
 
-#: routes/challenge.py:1707
+#: routes/challenge.py:1709
 msgid "Esercizio di gara registrato."
 msgstr ""
 
-#: routes/challenge.py:1744
+#: routes/challenge.py:1746
 msgid "Esercizio non trovato."
 msgstr ""
 
-#: routes/challenge.py:1757
+#: routes/challenge.py:1759
 msgid "Non hai i permessi per questo esercizio."
 msgstr ""
 
@@ -8180,7 +8200,7 @@ msgstr ""
 msgid "Segnala questa gara"
 msgstr ""
 
-#: routes/segnala.py:31 templates/player/challenge_detail.html:277
+#: routes/segnala.py:31 templates/player/challenge_detail.html:280
 msgid "Segnala questo esercizio"
 msgstr ""
 
@@ -9951,19 +9971,19 @@ msgstr ""
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
-#: routes/sheet/__init__.py:58
+#: routes/sheet/__init__.py:60
 msgid "La mia scheda"
 msgstr ""
 
-#: routes/sheet/__init__.py:138
+#: routes/sheet/__init__.py:146
 msgid "Adesso è fra le tue schede."
 msgstr ""
 
-#: routes/sheet/__init__.py:153
+#: routes/sheet/__init__.py:161
 msgid "Scheda archiviata."
 msgstr ""
 
-#: routes/sheet/compose.py:139
+#: routes/sheet/compose.py:169
 msgid "Scheda salvata."
 msgstr ""
 
@@ -10044,7 +10064,7 @@ msgstr ""
 #: templates/player/profile_pubblico.html:74
 #: templates/player/statistiche/_guscio.html:29
 #: templates/player/statistiche/panoramica.html:35
-#: templates/sheet/index.html:16
+#: templates/sheet/index.html:14
 msgid "Allenamento"
 msgstr ""
 
@@ -10174,6 +10194,7 @@ msgstr ""
 #: templates/individual_match/quick_match.html:291
 #: templates/individual_match/scored_match.html:18
 #: templates/player/_change_password_modal.html:8 templates/public_base.html:51
+#: templates/sheet/summary.html:164
 msgid "Chiudi"
 msgstr ""
 
@@ -10327,7 +10348,7 @@ msgstr ""
 #: templates/player/delete_account.html:42
 #: templates/player/my_venue_requests.html:63
 #: templates/player/profile_edit.html:83 templates/roles/request_form.html:63
-#: templates/sheet/compose.html:178
+#: templates/sheet/compose.html:183
 msgid "Annulla"
 msgstr ""
 
@@ -11715,8 +11736,7 @@ msgstr ""
 #: templates/direttore/_fase_gioco.html:250
 #: templates/direttore/_fase_preparazione.html:173
 #: templates/direttore/impostazioni.html:27
-#: templates/player/venue_detail.html:17 templates/sheet/detail.html:134
-#: templates/sheet/index.html:98
+#: templates/player/venue_detail.html:17 templates/sheet/index.html:82
 msgid "Modifica"
 msgstr ""
 
@@ -13987,7 +14007,7 @@ msgid "Rinomina «%(nome)s»"
 msgstr ""
 
 #: templates/admin/preset_miei.html:81
-#: templates/player/challenge_detail.html:252
+#: templates/player/challenge_detail.html:255
 msgid "Duplica"
 msgstr ""
 
@@ -14398,7 +14418,7 @@ msgstr ""
 #: templates/challenge/statistics.html:13
 #: templates/components/_campionato_statistics.html:4
 #: templates/individual_match/dashboard.html:301
-#: templates/player/challenge_detail.html:261
+#: templates/player/challenge_detail.html:264
 #: templates/player/privacy_settings.html:42
 #: templates/player/venue_detail.html:144
 msgid "Statistiche"
@@ -14851,7 +14871,6 @@ msgstr ""
 #: templates/challenge/_training_board.html:27
 #: templates/challenge/training.html:101
 #: templates/player/challenge_attempt_detail.html:33
-#: templates/sheet/_run_progress.html:23
 msgid "Disposizione dell'esercizio"
 msgstr ""
 
@@ -14892,6 +14911,7 @@ msgstr ""
 
 #: templates/challenge/_challenge_detail.html:46
 #: templates/challenge/training.html:93 templates/challenge/training.html:100
+#: templates/sheet/_run_progress.html:30
 msgid "Ingrandisci il disegno"
 msgstr ""
 
@@ -15724,13 +15744,13 @@ msgstr ""
 
 #: templates/challenge/_exercise_bits.html:49
 #: templates/challenge/catalog.html:127
-#: templates/player/challenge_detail.html:285
+#: templates/player/challenge_detail.html:288
 msgid "Rimuovi dai preferiti"
 msgstr ""
 
 #: templates/challenge/_exercise_bits.html:49
 #: templates/challenge/catalog.html:126
-#: templates/player/challenge_detail.html:284
+#: templates/player/challenge_detail.html:287
 msgid "Aggiungi ai preferiti"
 msgstr ""
 
@@ -15752,16 +15772,16 @@ msgid "E adesso?"
 msgstr ""
 
 #: templates/challenge/_fine_adesso.html:38 templates/challenge/prove.html:7
-#: templates/challenge/prove.html:13 templates/player/challenge_detail.html:170
+#: templates/challenge/prove.html:13 templates/player/challenge_detail.html:173
 msgid "Tutte le prove"
 msgstr ""
 
 #: templates/challenge/_fine_adesso.html:46
-#: templates/challenge/_fine_adesso.html:49
+#: templates/challenge/_fine_adesso.html:49 templates/sheet/summary.html:127
 msgid "La tua nota"
 msgstr ""
 
-#: templates/challenge/_fine_adesso.html:46
+#: templates/challenge/_fine_adesso.html:46 templates/sheet/summary.html:127
 msgid "Aggiungi una nota"
 msgstr ""
 
@@ -15769,7 +15789,7 @@ msgstr ""
 msgid "Tavolo 4, panno lento. Stecca nuova."
 msgstr ""
 
-#: templates/challenge/_fine_adesso.html:51
+#: templates/challenge/_fine_adesso.html:51 templates/sheet/summary.html:132
 msgid "Salva la nota"
 msgstr ""
 
@@ -15996,14 +16016,14 @@ msgid "Ricomincia"
 msgstr ""
 
 #: templates/challenge/_run_shots_dock.html:50
-#: templates/challenge/training.html:35 templates/sheet/summary.html:153
+#: templates/challenge/training.html:35 templates/sheet/summary.html:158
 msgid "Torna alla seduta"
 msgstr ""
 
 #: templates/challenge/_run_shots_dock.html:50
 #: templates/challenge/_training_board.html:105
-#: templates/challenge/training.html:195 templates/sheet/_run_dock.html:188
-#: templates/sheet/summary.html:154
+#: templates/challenge/training.html:195 templates/sheet/_run_dock.html:176
+#: templates/sheet/summary.html:159
 msgid "Ho finito"
 msgstr ""
 
@@ -16062,7 +16082,7 @@ msgid "Prove da spedire:"
 msgstr ""
 
 #: templates/challenge/builder.html:10 templates/challenge/builder.html:22
-#: templates/challenge/form.html:59 templates/player/challenge_detail.html:244
+#: templates/challenge/form.html:59 templates/player/challenge_detail.html:247
 msgid "Modifica il disegno"
 msgstr ""
 
@@ -16100,7 +16120,9 @@ msgstr ""
 
 #: templates/challenge/catalog.html:22 templates/challenge/catalog.html:89
 #: templates/istruttore/dai_scheda.html:81
-#: templates/istruttore/scheda_gruppo.html:121 templates/sheet/proposta.html:36
+#: templates/istruttore/scheda_gruppo.html:121
+#: templates/sheet/_metti_in_scheda.html:24 templates/sheet/detail.html:22
+#: templates/sheet/index.html:22 templates/sheet/proposta.html:32
 #, python-format
 msgid "%(num)s esercizio"
 msgid_plural "%(num)s esercizi"
@@ -16109,7 +16131,7 @@ msgstr[1] ""
 
 #: templates/challenge/catalog.html:42 templates/help/_ui.html:47
 #: templates/help/search.html:5 templates/public/campionatos_list.html:20
-#: templates/sheet/readers.html:76
+#: templates/sheet/readers.html:77
 msgid "Cerca"
 msgstr ""
 
@@ -16134,7 +16156,7 @@ msgstr ""
 msgid "Creati da me"
 msgstr ""
 
-#: templates/challenge/catalog.html:53 templates/sheet/compose.html:120
+#: templates/challenge/catalog.html:53 templates/sheet/compose.html:125
 msgid "Livello"
 msgstr ""
 
@@ -16269,7 +16291,7 @@ msgstr ""
 msgid "Ancora"
 msgstr ""
 
-#: templates/challenge/form.html:15 templates/player/challenge_detail.html:235
+#: templates/challenge/form.html:15 templates/player/challenge_detail.html:238
 msgid "Modifica l'esercizio"
 msgstr ""
 
@@ -16346,7 +16368,7 @@ msgstr ""
 msgid "Racconta"
 msgstr ""
 
-#: templates/challenge/nuovo.html:13 templates/sheet/compose.html:230
+#: templates/challenge/nuovo.html:13 templates/sheet/compose.html:236
 msgid "Come si conta"
 msgstr ""
 
@@ -16440,7 +16462,7 @@ msgstr ""
 #: templates/direttore/_esercizi_turni.html:59
 #: templates/direttore/_foglio_esercizio.html:34
 #: templates/direttore/_foglio_esercizio.html:105
-#: templates/sheet/_run_dock.html:54
+#: templates/sheet/_run_dock.html:55
 msgid "Riuscito"
 msgstr ""
 
@@ -16496,7 +16518,6 @@ msgid "Su quale esercizio"
 msgstr ""
 
 #: templates/challenge/obiettivo.html:61 templates/exam/session.html:159
-#: templates/sheet/summary.html:33
 #, python-format
 msgid "su %(max)s"
 msgstr ""
@@ -16576,27 +16597,27 @@ msgstr ""
 
 #: templates/challenge/prove.html:28 templates/istruttore/allievi.html:119
 #: templates/istruttore/gruppi.html:34 templates/istruttore/gruppo.html:40
-#: templates/player/challenge_detail.html:172 templates/player/roles.html:34
-#: templates/sheet/readers.html:47
+#: templates/player/challenge_detail.html:175 templates/player/roles.html:34
+#: templates/sheet/readers.html:48
 #, python-format
 msgid "dal %(giorno)s"
 msgstr ""
 
 #: templates/challenge/prove.html:30 templates/challenge/prove.html:33
-#: templates/player/challenge_detail.html:72
 #: templates/player/challenge_detail.html:75
+#: templates/player/challenge_detail.html:78
 msgid "Le tue prove nel tempo"
 msgstr ""
 
-#: templates/challenge/prove.html:36 templates/player/challenge_detail.html:78
+#: templates/challenge/prove.html:36 templates/player/challenge_detail.html:81
 msgid "Ogni punto è una prova."
 msgstr ""
 
-#: templates/challenge/prove.html:37 templates/player/challenge_detail.html:79
+#: templates/challenge/prove.html:37 templates/player/challenge_detail.html:82
 msgid "La linea è la media di cinque."
 msgstr ""
 
-#: templates/challenge/prove.html:38 templates/player/challenge_detail.html:80
+#: templates/challenge/prove.html:38 templates/player/challenge_detail.html:83
 #, python-format
 msgid "In oro il tuo record: %(n)s."
 msgstr ""
@@ -16685,7 +16706,7 @@ msgid "Torna agli esercizi"
 msgstr ""
 
 #: templates/challenge/summary.html:24 templates/challenge/training.html:171
-#: templates/sheet/_run_dock.html:120
+#: templates/sheet/_run_dock.html:121
 msgid "Punteggio della prova"
 msgstr ""
 
@@ -16708,12 +16729,12 @@ msgid "Il tuo record resta %(n)s."
 msgstr ""
 
 #: templates/challenge/summary.html:65
-#: templates/player/challenge_detail.html:101
+#: templates/player/challenge_detail.html:104
 msgid "Imbucate"
 msgstr ""
 
 #: templates/challenge/summary.html:67
-#: templates/player/challenge_detail.html:105
+#: templates/player/challenge_detail.html:108
 msgid "Nel riquadro"
 msgstr ""
 
@@ -16728,7 +16749,7 @@ msgid_plural "Altri %(num)s colpi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/challenge/today.html:29 templates/sheet/index.html:68
+#: templates/challenge/today.html:29
 msgid "Seduta a metà"
 msgstr ""
 
@@ -16750,11 +16771,12 @@ msgstr[1] ""
 msgid "Hai fatto tutto: manca solo di chiuderla."
 msgstr ""
 
-#: templates/challenge/today.html:37 templates/sheet/index.html:87
+#: templates/challenge/today.html:37 templates/sheet/index.html:115
 msgid "Riprendi"
 msgstr ""
 
-#: templates/challenge/today.html:47
+#: templates/challenge/today.html:47 templates/sheet/index.html:97
+#: templates/sheet/index.html:105
 #, python-format
 msgid "L'ultima volta: %(when)s."
 msgstr ""
@@ -16810,7 +16832,7 @@ msgstr[1] ""
 msgid "%(n)s colpi"
 msgstr ""
 
-#: templates/challenge/training.html:43
+#: templates/challenge/training.html:43 templates/sheet/run.html:25
 msgid "Da quanto ti alleni"
 msgstr ""
 
@@ -16826,7 +16848,7 @@ msgstr ""
 msgid "Non è stato possibile annullare la prova."
 msgstr ""
 
-#: templates/challenge/training.html:68 templates/sheet/run.html:50
+#: templates/challenge/training.html:68 templates/sheet/run.html:48
 msgid "La sessione è scaduta: accedi di nuovo e riprova."
 msgstr ""
 
@@ -16834,7 +16856,7 @@ msgstr ""
 msgid "La sessione è scaduta: accedi di nuovo e la prova parte da sola."
 msgstr ""
 
-#: templates/challenge/training.html:121 templates/sheet/compose.html:241
+#: templates/challenge/training.html:121 templates/sheet/compose.html:247
 msgid "Da che parte"
 msgstr ""
 
@@ -16856,14 +16878,14 @@ msgid "un tocco registra"
 msgstr ""
 
 #: templates/challenge/training.html:167 templates/exam/session.html:231
-#: templates/sheet/_run_dock.html:86 templates/sheet/_run_dock.html:117
-#: templates/sheet/run.html:93
+#: templates/sheet/_run_dock.html:87 templates/sheet/_run_dock.html:118
+#: templates/sheet/run.html:75
 msgid "Uno in meno"
 msgstr ""
 
 #: templates/challenge/training.html:175 templates/exam/session.html:240
-#: templates/sheet/_run_dock.html:94 templates/sheet/_run_dock.html:124
-#: templates/sheet/run.html:100
+#: templates/sheet/_run_dock.html:95 templates/sheet/_run_dock.html:125
+#: templates/sheet/run.html:82
 msgid "Uno in più"
 msgstr ""
 
@@ -16875,8 +16897,8 @@ msgstr ""
 msgid "Partono da sole quando torna la rete."
 msgstr ""
 
-#: templates/challenge/training.html:193 templates/sheet/_run_dock.html:111
-#: templates/sheet/_run_dock.html:133
+#: templates/challenge/training.html:193 templates/sheet/_run_dock.html:112
+#: templates/sheet/_run_dock.html:134
 msgid "Annulla l'ultima"
 msgstr ""
 
@@ -19003,7 +19025,7 @@ msgstr ""
 #: templates/components/_match_card.html:221 templates/exam/catalog.html:64
 #: templates/player/notifications.html:106
 #: templates/public/campionatos_list.html:71
-#: templates/public/garas_list.html:47 templates/sheet/readers.html:96
+#: templates/public/garas_list.html:47 templates/sheet/readers.html:97
 msgid "Apri"
 msgstr ""
 
@@ -19243,28 +19265,28 @@ msgid_plural "giorni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_grafici.html:218
+#: templates/components/_grafici.html:226 templates/sheet/detail.html:82
 msgid "media di prima"
 msgstr ""
 
-#: templates/components/_grafici.html:265
+#: templates/components/_grafici.html:273
 msgid "una settimana"
 msgstr ""
 
-#: templates/components/_grafici.html:265
+#: templates/components/_grafici.html:273
 msgid "un mese"
 msgstr ""
 
-#: templates/components/_grafici.html:265
+#: templates/components/_grafici.html:273
 msgid "tre mesi"
 msgstr ""
 
-#: templates/components/_grafici.html:266
+#: templates/components/_grafici.html:274
 #: templates/individual_match/dashboard.html:249
 msgid "I tuoi rivali"
 msgstr ""
 
-#: templates/components/_grafici.html:272
+#: templates/components/_grafici.html:280
 #: templates/components/_match_scoreboard.html:129
 #: templates/direttore/_card_partita.html:281 templates/exam/compose.html:110
 #: templates/exam/request_detail.html:24
@@ -19386,7 +19408,7 @@ msgid "Servono almeno due prove nel periodo scelto per disegnare un andamento."
 msgstr ""
 
 #: templates/components/_history_drills_tab.html:118
-#: templates/player/challenge_detail.html:53
+#: templates/player/challenge_detail.html:56
 msgid "Le tue prove"
 msgstr ""
 
@@ -19876,7 +19898,7 @@ msgstr ""
 #: templates/components/_match_card.html:158
 #: templates/components/_match_card.html:228
 #: templates/components/_match_card.html:232
-#: templates/public/campionatos_list.html:35 templates/sheet/_run_dock.html:76
+#: templates/public/campionatos_list.html:35 templates/sheet/_run_dock.html:77
 msgid "Azzera"
 msgstr ""
 
@@ -21222,30 +21244,30 @@ msgid_plural "L'ultimo e quelli dell'ultimo mese: gli altri %(num)s sono nello s
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_sequence_editor.html:44
+#: templates/components/_sequence_editor.html:45
 #, python-brace-format
 msgid "{title}: posizione {n} di {total}"
 msgstr ""
 
-#: templates/components/_sequence_editor.html:62
+#: templates/components/_sequence_editor.html:63
 msgid "Sposta: trascina, o usa le frecce su e giù"
 msgstr ""
 
-#: templates/components/_sequence_editor.html:89
-#: templates/sheet/compose.html:220
+#: templates/components/_sequence_editor.html:90
+#: templates/sheet/compose.html:226
 msgid "Meno"
 msgstr ""
 
-#: templates/components/_sequence_editor.html:95
-#: templates/sheet/compose.html:223
+#: templates/components/_sequence_editor.html:96
+#: templates/sheet/compose.html:229
 msgid "Più"
 msgstr ""
 
-#: templates/components/_sequence_editor.html:122
+#: templates/components/_sequence_editor.html:123
 msgid "Cerca per nome"
 msgstr ""
 
-#: templates/components/_sequence_editor.html:140
+#: templates/components/_sequence_editor.html:141
 msgid "Nessun esercizio da aggiungere."
 msgstr ""
 
@@ -24792,8 +24814,7 @@ msgstr ""
 
 #: templates/direttore/_squadre_categorie.html:75
 #: templates/istruttore/dai_scheda.html:82
-#: templates/istruttore/scheda_gruppo.html:122 templates/sheet/detail.html:23
-#: templates/sheet/proposta.html:38
+#: templates/istruttore/scheda_gruppo.html:122
 #, python-format
 msgid "livello %(n)s"
 msgstr ""
@@ -25116,8 +25137,8 @@ msgstr ""
 
 #: templates/direttore/preparazione/_esercizi.html:58
 #: templates/direttore/preparazione/_esercizi.html:69
-#: templates/exam/compose.html:136 templates/sheet/compose.html:111
-#: templates/sheet/compose.html:267
+#: templates/exam/compose.html:136 templates/sheet/compose.html:113
+#: templates/sheet/compose.html:273
 msgid "Aggiungi un esercizio"
 msgstr ""
 
@@ -25608,7 +25629,7 @@ msgstr ""
 msgid "Limite di tempo in minuti (facoltativo)"
 msgstr ""
 
-#: templates/exam/compose.html:80 templates/sheet/compose.html:96
+#: templates/exam/compose.html:80 templates/sheet/compose.html:98
 msgid "Gli esercizi, in ordine"
 msgstr ""
 
@@ -25670,7 +25691,7 @@ msgstr ""
 msgid "Esame: una sequenza di esercizi"
 msgstr ""
 
-#: templates/exam/detail.html:24 templates/sheet/index.html:91
+#: templates/exam/detail.html:24
 msgid "Componi"
 msgstr ""
 
@@ -25714,7 +25735,7 @@ msgstr ""
 msgid "Questo esame non contiene ancora nessun esercizio: non è sostenibile."
 msgstr ""
 
-#: templates/exam/detail.html:77
+#: templates/exam/detail.html:77 templates/sheet/index.html:118
 msgid "Scegli gli esercizi"
 msgstr ""
 
@@ -25904,7 +25925,7 @@ msgid "Oppure controproponi"
 msgstr ""
 
 #: templates/exam/request_detail.html:88 templates/exam/request_form.html:54
-#: templates/sheet/compose.html:254
+#: templates/sheet/compose.html:260
 msgid "Giorno"
 msgstr ""
 
@@ -26117,12 +26138,12 @@ msgstr ""
 msgid "Da 0 a %(n)s"
 msgstr ""
 
-#: templates/exam/session.html:123 templates/sheet/_run_progress.html:76
+#: templates/exam/session.html:123 templates/sheet/_run_progress.html:71
 #, python-format
 msgid "Prova %(n)s"
 msgstr ""
 
-#: templates/exam/session.html:124
+#: templates/exam/session.html:124 templates/sheet/_run_progress.html:21
 msgid "adesso"
 msgstr ""
 
@@ -26737,7 +26758,7 @@ msgstr ""
 
 #: templates/individual_match/availability.html:107
 #: templates/individual_match/availability.html:135
-#: templates/sheet/compose.html:165
+#: templates/sheet/compose.html:170
 msgid "Giorni"
 msgstr ""
 
@@ -28418,9 +28439,9 @@ msgid "Resta a guardare"
 msgstr ""
 
 #: templates/istruttore/allievi.html:21 templates/sheet/compose.html:25
-#: templates/sheet/detail.html:19 templates/sheet/instructors.html:16
-#: templates/sheet/proposta.html:20 templates/sheet/run.html:20
-#: templates/sheet/summary.html:15
+#: templates/sheet/detail.html:16 templates/sheet/instructors.html:16
+#: templates/sheet/proposta.html:17 templates/sheet/run.html:18
+#: templates/sheet/summary.html:16
 msgid "Torna alle schede"
 msgstr ""
 
@@ -28529,7 +28550,7 @@ msgstr ""
 msgid "Proposta in attesa"
 msgstr ""
 
-#: templates/istruttore/dai_scheda.html:31 templates/sheet/index.html:46
+#: templates/istruttore/dai_scheda.html:31 templates/sheet/index.html:54
 msgid "Una scheda"
 msgstr ""
 
@@ -28943,98 +28964,98 @@ msgstr ""
 msgid "non più attiva"
 msgstr ""
 
-#: templates/player/challenge_detail.html:53
+#: templates/player/challenge_detail.html:56
 msgid "Le tue ultime cinque"
 msgstr ""
 
-#: templates/player/challenge_detail.html:57
+#: templates/player/challenge_detail.html:60
 #, python-format
 msgid "%(cambio)s dal %(giorno)s"
 msgstr ""
 
-#: templates/player/challenge_detail.html:64
+#: templates/player/challenge_detail.html:67
 #, python-format
 msgid "riuscita su %(n)s"
 msgid_plural "riuscite su %(n)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/player/challenge_detail.html:66
+#: templates/player/challenge_detail.html:69
 #, python-format
 msgid "di media su %(max)s"
 msgstr ""
 
-#: templates/player/challenge_detail.html:67
+#: templates/player/challenge_detail.html:70
 msgid "di media"
 msgstr ""
 
-#: templates/player/challenge_detail.html:115
+#: templates/player/challenge_detail.html:118
 msgid "Una parte e l'altra"
 msgstr ""
 
-#: templates/player/challenge_detail.html:118
+#: templates/player/challenge_detail.html:121
 msgid "Più il ventaglio è pieno, più fai."
 msgstr ""
 
-#: templates/player/challenge_detail.html:120
-#: templates/player/challenge_detail.html:131
+#: templates/player/challenge_detail.html:123
+#: templates/player/challenge_detail.html:134
 #, python-format
 msgid "record %(best)s"
 msgstr ""
 
-#: templates/player/challenge_detail.html:130
+#: templates/player/challenge_detail.html:133
 msgid "mai provata"
 msgstr ""
 
-#: templates/player/challenge_detail.html:149
+#: templates/player/challenge_detail.html:152
 #, python-format
 msgid "media di %(num)s giocatore"
 msgid_plural "media di %(num)s giocatori"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/player/challenge_detail.html:157
+#: templates/player/challenge_detail.html:160
 #, python-format
 msgid "Dai risultati è un livello %(n)s"
 msgstr ""
 
-#: templates/player/challenge_detail.html:159
+#: templates/player/challenge_detail.html:162
 msgid "chi l'ha creato non ha detto quale sia"
 msgstr ""
 
-#: templates/player/challenge_detail.html:160
+#: templates/player/challenge_detail.html:163
 msgid "come dice chi l'ha creato"
 msgstr ""
 
-#: templates/player/challenge_detail.html:161
+#: templates/player/challenge_detail.html:164
 #, python-format
 msgid "chi l'ha creato dice %(n)s"
 msgstr ""
 
-#: templates/player/challenge_detail.html:188
+#: templates/player/challenge_detail.html:191
 msgid "Il passo dopo"
 msgstr ""
 
-#: templates/player/challenge_detail.html:208
+#: templates/player/challenge_detail.html:211
 msgid "Il tuo voto"
 msgstr ""
 
-#: templates/player/challenge_detail.html:210
-#: templates/player/challenge_detail.html:292
+#: templates/player/challenge_detail.html:213
+#: templates/player/challenge_detail.html:295
 msgid "Tocca di nuovo la tua bilia per toglierlo"
 msgstr ""
 
-#: templates/player/challenge_detail.html:210
-#: templates/player/challenge_detail.html:293
+#: templates/player/challenge_detail.html:213
+#: templates/player/challenge_detail.html:296
 msgid "Aiuta gli altri a scegliere"
 msgstr ""
 
-#: templates/player/challenge_detail.html:213
+#: templates/player/challenge_detail.html:216
 #: templates/player/giudizio_gara.html:50
 msgid "Il tuo voto, da 1 a 5"
 msgstr ""
 
-#: templates/player/challenge_detail.html:217
+#: templates/player/challenge_detail.html:220
 #: templates/player/giudizio_gara.html:55
 #, python-format
 msgid "%(num)s bilia su 5"
@@ -29042,31 +29063,31 @@ msgid_plural "%(num)s bilie su 5"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/player/challenge_detail.html:223
+#: templates/player/challenge_detail.html:226
 msgid "Provalo almeno una volta per poterlo votare"
 msgstr ""
 
-#: templates/player/challenge_detail.html:253
+#: templates/player/challenge_detail.html:256
 msgid "per farne una variante senza toccare questo"
 msgstr ""
 
-#: templates/player/challenge_detail.html:271
+#: templates/player/challenge_detail.html:274
 msgid "Elimina l'esercizio"
 msgstr ""
 
-#: templates/player/challenge_detail.html:294
+#: templates/player/challenge_detail.html:297
 msgid "Non è stato possibile registrare il voto."
 msgstr ""
 
-#: templates/player/challenge_detail.html:305
+#: templates/player/challenge_detail.html:308
 msgid "Confermi di voler eliminare questo esercizio? Non si torna indietro."
 msgstr ""
 
-#: templates/player/challenge_detail.html:315
+#: templates/player/challenge_detail.html:318
 msgid "Non è stato possibile eliminare l'esercizio."
 msgstr ""
 
-#: templates/player/challenge_detail.html:321
+#: templates/player/challenge_detail.html:324
 msgid "Errore di rete: l'esercizio non è stato eliminato."
 msgstr ""
 
@@ -31002,110 +31023,148 @@ msgstr ""
 msgid "Entra"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:31
-#, python-format
-msgid "%(lato)s · quanti su %(n)s?"
+#: templates/sheet/_metti_in_scheda.html:5
+msgid "Metti in una scheda"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:35
+#: templates/sheet/_metti_in_scheda.html:13
+msgid "In quale scheda?"
+msgstr ""
+
+#: templates/sheet/_metti_in_scheda.html:14
+msgid "Poi scegli quanto farne."
+msgstr ""
+
+#: templates/sheet/_metti_in_scheda.html:23
+msgid "c'è già: diventa una voce in più"
+msgstr ""
+
+#: templates/sheet/_metti_in_scheda.html:35 templates/sheet/index.html:130
+msgid "Una scheda nuova"
+msgstr ""
+
+#: templates/sheet/_metti_in_scheda.html:36
+msgid "Comincia da questo esercizio"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:31
+#, python-format
+msgid "%(lato)s: quanti su %(n)s?"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:32
+#, python-format
+msgid "Quanti ne hai fatti su %(n)s?"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:36
 msgid "svuota"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:51
+#: templates/sheet/_run_dock.html:52
 msgid "Sbagliato"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:60
+#: templates/sheet/_run_dock.html:61
 msgid "Annulla il tiro"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:64 templates/sheet/run.html:87
+#: templates/sheet/_run_dock.html:65 templates/sheet/run.html:69
 msgid "Scrivi il totale"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:79
+#: templates/sheet/_run_dock.html:80
 msgid "Avvia"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:80
+#: templates/sheet/_run_dock.html:81
 msgid "Pausa"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:96 templates/sheet/run.html:103
+#: templates/sheet/_run_dock.html:97 templates/sheet/run.html:85
 msgid "Segna"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:100 templates/sheet/_run_dock.html:128
+#: templates/sheet/_run_dock.html:101 templates/sheet/_run_dock.html:129
 msgid "Prove fatte"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:101
+#: templates/sheet/_run_dock.html:102
 #, python-format
 msgid "Prova %(n)s di %(tot)s: un tocco registra"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:129
+#: templates/sheet/_run_dock.html:130
 #, python-format
 msgid "Registra la prova %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:138
+#: templates/sheet/_run_dock.html:139
 msgid "Prove fatte: passa alla voce dopo."
 msgstr ""
 
-#: templates/sheet/_run_dock.html:143
+#: templates/sheet/_run_dock.html:144
 #, python-format
 msgid "Fai la prova %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:146
+#: templates/sheet/_run_dock.html:147
 msgid ""
 "Si gioca colpo per colpo nella schermata dell'esercizio, e torna qui da "
 "sola."
 msgstr ""
 
-#: templates/sheet/_run_dock.html:153
+#: templates/sheet/_run_dock.html:154
 msgid "Non fatto"
 msgstr ""
 
-#: templates/sheet/_run_dock.html:167
+#: templates/sheet/_run_dock.html:166
 #, python-format
 msgid "%(n)s su %(tot)s finora"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:38
+#: templates/sheet/_run_dock.html:167 templates/sheet/index.html:100
+#, python-format
+msgid "serve %(n)s"
+msgstr ""
+
+#: templates/sheet/_run_dock.html:173
+#, python-format
+msgid "Avanti, %(nome)s"
+msgstr ""
+
+#: templates/sheet/_run_progress.html:15
+msgid "Le voci della scheda"
+msgstr ""
+
+#: templates/sheet/_run_progress.html:46
 msgid "per lato"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:51
-#, python-format
-msgid "L'ultima volta, %(lato)s"
+#: templates/sheet/_run_progress.html:48 templates/sheet/index.html:100
+msgid "l'ultima volta"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:52
-msgid "L'ultima volta"
-msgstr ""
-
-#: templates/sheet/_run_progress.html:66
+#: templates/sheet/_run_progress.html:61
 #, python-format
 msgid "Prova %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:94
+#: templates/sheet/_run_progress.html:89
 #, python-format
 msgid "Tiro %(n)s di %(tot)s"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:97
+#: templates/sheet/_run_progress.html:92
 #, python-format
 msgid "%(n)s riusciti"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:112
+#: templates/sheet/_run_progress.html:107
 msgid "Niente da fare"
 msgstr ""
 
-#: templates/sheet/_run_progress.html:114
+#: templates/sheet/_run_progress.html:109
 msgid "Questa scheda non ha voci per oggi: componila, e poi comincia."
 msgstr ""
 
@@ -31121,318 +31180,361 @@ msgstr ""
 msgid "quanto farne"
 msgstr ""
 
-#: templates/sheet/compose.html:98
+#: templates/sheet/compose.html:100
 #, python-brace-format
 msgid "{n} tiri a riusciti"
 msgstr ""
 
-#: templates/sheet/compose.html:101
+#: templates/sheet/compose.html:103
 msgid "Ancora nessun esercizio: una scheda vuota non si può fare."
 msgstr ""
 
-#: templates/sheet/compose.html:115
+#: templates/sheet/compose.html:120
 msgid "Se ti servono"
 msgstr ""
 
-#: templates/sheet/compose.html:116
+#: templates/sheet/compose.html:121
 msgid "tutto facoltativo"
 msgstr ""
 
-#: templates/sheet/compose.html:120
+#: templates/sheet/compose.html:125
 msgid "la scheda è un gradino di una scala"
 msgstr ""
 
-#: templates/sheet/compose.html:123
+#: templates/sheet/compose.html:128
 msgid "Che gradino"
 msgstr ""
 
-#: templates/sheet/compose.html:128
+#: templates/sheet/compose.html:133
 msgid "Soglia"
 msgstr ""
 
-#: templates/sheet/compose.html:128
+#: templates/sheet/compose.html:133
 msgid "somma le voci «a riusciti»"
 msgstr ""
 
-#: templates/sheet/compose.html:131
+#: templates/sheet/compose.html:136
 msgid "Quanto serve fare"
 msgstr ""
 
-#: templates/sheet/compose.html:136
+#: templates/sheet/compose.html:141
 msgid "Sedute di fila sopra la soglia"
 msgstr ""
 
-#: templates/sheet/compose.html:148
+#: templates/sheet/compose.html:153
 msgid "Chi dice che l'hai passato"
 msgstr ""
 
-#: templates/sheet/compose.html:165
+#: templates/sheet/compose.html:170
 msgid "A · B · C, ognuno con le sue voci"
 msgstr ""
 
-#: templates/sheet/compose.html:168
+#: templates/sheet/compose.html:173
 msgid "Durata"
 msgstr ""
 
-#: templates/sheet/compose.html:168
+#: templates/sheet/compose.html:173
 msgid "quante settimane"
 msgstr ""
 
-#: templates/sheet/compose.html:171
+#: templates/sheet/compose.html:176
 msgid "Quante settimane"
 msgstr ""
 
-#: templates/sheet/compose.html:179
+#: templates/sheet/compose.html:184
 msgid "Salva la scheda"
 msgstr ""
 
-#: templates/sheet/compose.html:186 templates/sheet/compose.html:216
+#: templates/sheet/compose.html:192 templates/sheet/compose.html:222
 msgid "Quanti tiri"
 msgstr ""
 
-#: templates/sheet/compose.html:187
+#: templates/sheet/compose.html:193
 msgid "Quante partite"
 msgstr ""
 
-#: templates/sheet/compose.html:188
+#: templates/sheet/compose.html:194
 msgid "Quanti minuti"
 msgstr ""
 
-#: templates/sheet/compose.html:189
+#: templates/sheet/compose.html:195
 msgid "Quante prove"
 msgstr ""
 
-#: templates/sheet/compose.html:190
+#: templates/sheet/compose.html:196
 msgid "quante volte?"
 msgstr ""
 
-#: templates/sheet/compose.html:195
+#: templates/sheet/compose.html:201
 msgid "Entra nella soglia della scheda."
 msgstr ""
 
-#: templates/sheet/compose.html:196
+#: templates/sheet/compose.html:202
 msgid "Fuori dalla soglia: la soglia somma solo le voci «a riusciti»."
 msgstr ""
 
-#: templates/sheet/compose.html:201 templates/sheet/compose.html:222
+#: templates/sheet/compose.html:207 templates/sheet/compose.html:228
 msgid "Quanto farne"
 msgstr ""
 
-#: templates/sheet/compose.html:206
+#: templates/sheet/compose.html:212
 msgid "Come si segna"
 msgstr ""
 
-#: templates/sheet/compose.html:217
+#: templates/sheet/compose.html:223
 msgid "Il «quanto farne» di questa voce."
 msgstr ""
 
-#: templates/sheet/compose.html:236
+#: templates/sheet/compose.html:242
 msgid "Il numero della casella, dalle prove fatte."
 msgstr ""
 
-#: templates/sheet/compose.html:242
+#: templates/sheet/compose.html:248
 msgid "Destra e sinistra si segnano separate, ognuna coi suoi tiri."
 msgstr ""
 
-#: templates/sheet/compose.html:248
+#: templates/sheet/compose.html:254
 msgid "Sezione"
 msgstr ""
 
-#: templates/sheet/compose.html:250
+#: templates/sheet/compose.html:256
 msgid "Riscaldamento, Tecnica, Gioco…"
 msgstr ""
 
-#: templates/sheet/compose.html:256
+#: templates/sheet/compose.html:262
 msgid "A, B, C…"
 msgstr ""
 
-#: templates/sheet/compose.html:268
+#: templates/sheet/compose.html:274
 msgid "Lo stesso esercizio può comparire in due voci."
 msgstr ""
 
-#: templates/sheet/detail.html:38
+#: templates/sheet/detail.html:20 templates/sheet/index.html:21
+#: templates/sheet/proposta.html:31
+#, python-format
+msgid "Livello %(n)s"
+msgstr ""
+
+#: templates/sheet/detail.html:33
 #, python-format
 msgid "La scheda di %(chi)s"
 msgstr ""
 
-#: templates/sheet/detail.html:40
+#: templates/sheet/detail.html:35
 msgid ""
 "La leggi perché te l'ha aperta. Vedi le sedute e come procede; non puoi "
 "cambiarla né scriverci."
 msgstr ""
 
-#: templates/sheet/detail.html:44
+#: templates/sheet/detail.html:39
 msgid "Smetti di seguire questa scheda? Potrà riaprirtela solo chi la possiede."
 msgstr ""
 
-#: templates/sheet/detail.html:44 templates/sheet/detail.html:46
+#: templates/sheet/detail.html:39 templates/sheet/detail.html:41
 msgid "Non seguirla più"
 msgstr ""
 
-#: templates/sheet/detail.html:54
+#: templates/sheet/detail.html:49
 msgid "Nessuna seduta"
 msgstr ""
 
-#: templates/sheet/detail.html:56
+#: templates/sheet/detail.html:51
 msgid ""
 "Qui compariranno le sedute che fai con questa scheda, e come cambia ogni "
 "esercizio nel tempo."
 msgstr ""
 
-#: templates/sheet/detail.html:66
-#, python-format
-msgid "L'ultima, su %(n)s"
+#: templates/sheet/detail.html:58
+msgid "L'ultima seduta"
 msgstr ""
 
-#: templates/sheet/detail.html:71
+#: templates/sheet/detail.html:61 templates/sheet/index.html:96
+msgid "Le ultime sedute"
+msgstr ""
+
+#: templates/sheet/detail.html:64
 #, python-format
-msgid "Media di %(num)s seduta"
-msgid_plural "Media di %(num)s sedute"
+msgid "Sopra la soglia"
+msgid_plural "Sopra la soglia da %(num)s sedute"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/sheet/detail.html:80
-msgid "Volte sopra la soglia"
+#: templates/sheet/detail.html:68
+#, python-format
+msgid "Media delle ultime %(n)s: %(media)s."
 msgstr ""
 
-#: templates/sheet/detail.html:89
-msgid "Voce per voce"
+#: templates/sheet/detail.html:69
+#, python-format
+msgid "Sopra la soglia una volta su %(tot)s."
+msgid_plural "Sopra la soglia %(num)s volte su %(tot)s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/sheet/detail.html:78 templates/sheet/detail.html:79
+msgid "Dove sei forte"
 msgstr ""
 
-#: templates/sheet/detail.html:90
-msgid "le ultime tre"
+#: templates/sheet/detail.html:78 templates/sheet/detail.html:79
+msgid "Dove è forte"
 msgstr ""
 
-#: templates/sheet/detail.html:108
+#: templates/sheet/detail.html:81
+msgid "l'ultima seduta"
+msgstr ""
+
+#: templates/sheet/detail.html:84
+msgid "Più la forma è larga, più fai."
+msgstr ""
+
+#: templates/sheet/detail.html:102
+msgid "mai fatta"
+msgstr ""
+
+#: templates/sheet/detail.html:114
+msgid "Riprendi la seduta"
+msgstr ""
+
+#: templates/sheet/detail.html:114
+msgid "Comincia una seduta"
+msgstr ""
+
+#: templates/sheet/detail.html:121
 msgid "Le sedute"
 msgstr ""
 
-#: templates/sheet/detail.html:116
+#: templates/sheet/detail.html:128
 #, python-format
 msgid "%(fatte)s caselle su %(tutte)s"
 msgstr ""
 
-#: templates/sheet/detail.html:120 templates/sheet/proposta.html:104
-#: templates/sheet/run.html:25
+#: templates/sheet/detail.html:129
+msgid "completa"
+msgstr ""
+
+#: templates/sheet/detail.html:133 templates/sheet/proposta.html:101
+#: templates/sheet/run.html:24
 #, python-format
 msgid "giorno %(g)s"
 msgstr ""
 
-#: templates/sheet/detail.html:138
-msgid "Riprendi la seduta"
+#: templates/sheet/detail.html:152
+msgid "Cambia la scheda"
 msgstr ""
 
-#: templates/sheet/detail.html:138
-msgid "Nuova seduta"
+#: templates/sheet/detail.html:153
+msgid "gli esercizi, quanto farne, la soglia"
 msgstr ""
 
-#: templates/sheet/detail.html:152 templates/sheet/instructors.html:76
+#: templates/sheet/detail.html:165 templates/sheet/instructors.html:76
 msgid "solo tua"
 msgstr ""
 
-#: templates/sheet/index.html:17 templates/sheet/summary.html:156
+#: templates/sheet/index.html:15
 msgid "Le tue schede"
 msgstr ""
 
-#: templates/sheet/index.html:22
+#: templates/sheet/index.html:21
 #, python-format
 msgid "Livello %(n)s superato"
 msgstr ""
 
-#: templates/sheet/index.html:22
-#, python-format
-msgid "Livello %(n)s"
-msgstr ""
-
 #: templates/sheet/index.html:23
 #, python-format
-msgid "serve %(n)s su %(tot)s"
+msgid "te l'ha data %(chi)s"
 msgstr ""
 
-#: templates/sheet/index.html:24 templates/sheet/proposta.html:42
+#: templates/sheet/index.html:24
+#, python-format
+msgid "circa %(n)s minuti"
+msgstr ""
+
+#: templates/sheet/index.html:25 templates/sheet/proposta.html:34
 #, python-format
 msgid "giorni %(g)s"
 msgstr ""
 
-#: templates/sheet/index.html:25 templates/sheet/proposta.html:43
+#: templates/sheet/index.html:26 templates/sheet/proposta.html:35
 #, python-format
 msgid "%(n)s settimane"
 msgstr ""
 
-#: templates/sheet/index.html:26
-msgid "ancora nessun esercizio"
-msgstr ""
-
-#: templates/sheet/index.html:28
-#, python-format
-msgid "%(num)s esercizio, mai fatta"
-msgid_plural "%(num)s esercizi, mai fatta"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/sheet/index.html:43
-#, python-format
-msgid "%(chi)s ti propone una scheda"
-msgstr ""
-
-#: templates/sheet/index.html:49
-msgid "Guarda cosa c'è dentro, poi decidi: la prendi o no."
-msgstr ""
-
-#: templates/sheet/index.html:57 templates/sheet/instructors.html:27
+#: templates/sheet/index.html:39 templates/sheet/instructors.html:27
 msgid "Nessuna scheda"
 msgstr ""
 
-#: templates/sheet/index.html:59
+#: templates/sheet/index.html:41
 msgid ""
 "Una scheda è la sequenza di esercizi che fai in sala, nell'ordine in cui "
 "la fai: la componi una volta e poi segni com'è andata."
 msgstr ""
 
+#: templates/sheet/index.html:53
+#, python-format
+msgid "%(chi)s ti propone una scheda"
+msgstr ""
+
+#: templates/sheet/index.html:55
+msgid "Guarda cosa c'è dentro, poi decidi: la prendi o no."
+msgstr ""
+
+#: templates/sheet/index.html:71
+#, python-format
+msgid "Seduta a metà: restano %(n)s esercizi"
+msgstr ""
+
+#: templates/sheet/index.html:72
+#, python-format
+msgid "Seduta a metà: manca %(voci)s"
+msgid_plural "Seduta a metà: mancano %(voci)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/sheet/index.html:73
+msgid "Seduta a metà: hai fatto tutto, manca solo di chiuderla"
+msgstr ""
+
 #: templates/sheet/index.html:79
 #, python-format
-msgid "soglia %(n)s"
+msgid "Altro su %(nome)s"
 msgstr ""
 
-#: templates/sheet/index.html:87 templates/sheet/pronta.html:50
-msgid "Comincia"
-msgstr ""
-
-#: templates/sheet/index.html:89 templates/sheet/summary.html:149
+#: templates/sheet/index.html:81 templates/sheet/summary.html:155
+#: templates/sheet/summary.html:163
 msgid "Il registro"
 msgstr ""
 
-#: templates/sheet/index.html:100
+#: templates/sheet/index.html:85
 msgid "Togli questa scheda dall'elenco? Le sedute che hai fatto restano."
 msgstr ""
 
-#: templates/sheet/index.html:100 templates/sheet/index.html:102
+#: templates/sheet/index.html:85 templates/sheet/index.html:87
 msgid "Archivia"
 msgstr ""
 
-#: templates/sheet/index.html:118
-msgid "chi ti ha aperto una scheda, e i tuoi gruppi"
+#: templates/sheet/index.html:106
+msgid "Non l'hai ancora fatta."
 msgstr ""
 
-#: templates/sheet/index.html:129 templates/sheet/instructors.html:12
+#: templates/sheet/index.html:115 templates/sheet/pronta.html:51
+msgid "Comincia"
+msgstr ""
+
+#: templates/sheet/index.html:131
+msgid "Scegli gli esercizi, il resto dopo"
+msgstr ""
+
+#: templates/sheet/index.html:140 templates/sheet/instructors.html:12
 #: templates/sheet/instructors.html:18
 msgid "Chi legge le mie schede"
 msgstr ""
 
-#: templates/sheet/index.html:130
+#: templates/sheet/index.html:141
 msgid "si decide scheda per scheda"
 msgstr ""
 
-#: templates/sheet/index.html:139
-msgid "Una scheda nuova"
-msgstr ""
-
-#: templates/sheet/index.html:141
-msgid "Come la chiami"
-msgstr ""
-
-#: templates/sheet/index.html:144
-msgid "Crea e componi"
+#: templates/sheet/index.html:153
+msgid "chi ti ha aperto una scheda, e i tuoi gruppi"
 msgstr ""
 
 #: templates/sheet/instructors.html:19
@@ -31452,8 +31554,8 @@ msgid ""
 "quando lo togli dall'ultima."
 msgstr ""
 
-#: templates/sheet/instructors.html:47 templates/sheet/readers.html:44
-#: templates/sheet/readers.html:88
+#: templates/sheet/instructors.html:47 templates/sheet/readers.html:45
+#: templates/sheet/readers.html:89
 msgid "istruttore"
 msgstr ""
 
@@ -31476,69 +31578,64 @@ msgid_plural "%(num)s tiri"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/sheet/pronta.html:51
+#: templates/sheet/pronta.html:52
 msgid "Cambiala e tienila fra le schede"
 msgstr ""
 
-#: templates/sheet/pronta.html:56
+#: templates/sheet/pronta.html:58
 msgid "Niente da proporre"
 msgstr ""
 
-#: templates/sheet/pronta.html:57
+#: templates/sheet/pronta.html:59
 msgid "Prova qualche esercizio: la prossima volta la seduta parte da lì."
 msgstr ""
 
-#: templates/sheet/proposta.html:16 templates/sheet/proposta.html:22
+#: templates/sheet/proposta.html:13 templates/sheet/proposta.html:19
 msgid "Una scheda per te"
 msgstr ""
 
-#: templates/sheet/proposta.html:23
+#: templates/sheet/proposta.html:20
 #, python-format
 msgid "da %(chi)s"
 msgstr ""
 
-#: templates/sheet/proposta.html:48
-#, python-format
-msgid "dice %(chi)s"
-msgstr ""
-
-#: templates/sheet/proposta.html:62
+#: templates/sheet/proposta.html:52
 #, python-format
 msgid "Fai vedere a %(chi)s come va"
 msgstr ""
 
-#: templates/sheet/proposta.html:65
+#: templates/sheet/proposta.html:55
 msgid ""
 "Vedrà le sedute di questa scheda, e nient'altro. Puoi togliergliela "
 "quando vuoi."
 msgstr ""
 
-#: templates/sheet/proposta.html:77
+#: templates/sheet/proposta.html:67
 #, python-format
 msgid "Metti «%(scheda)s» nello storico"
 msgstr ""
 
-#: templates/sheet/proposta.html:80
+#: templates/sheet/proposta.html:70
 msgid "L'hai superata. Le sedute che hai fatto restano leggibili."
 msgstr ""
 
-#: templates/sheet/proposta.html:87
+#: templates/sheet/proposta.html:77
 msgid "Prendi la scheda"
 msgstr ""
 
-#: templates/sheet/proposta.html:93
-msgid "Cosa c'è dentro"
-msgstr ""
-
-#: templates/sheet/proposta.html:108
-msgid "una parte per volta"
-msgstr ""
-
-#: templates/sheet/proposta.html:119
+#: templates/sheet/proposta.html:83
 msgid "No, grazie"
 msgstr ""
 
-#: templates/sheet/proposta.html:123
+#: templates/sheet/proposta.html:90
+msgid "Cosa c'è dentro"
+msgstr ""
+
+#: templates/sheet/proposta.html:105
+msgid "una parte per volta"
+msgstr ""
+
+#: templates/sheet/proposta.html:114
 #, python-format
 msgid ""
 "Presa, la scheda è tua: la cambi, la archivi e decidi chi la legge. "
@@ -31555,236 +31652,274 @@ msgstr ""
 msgid "Torna alla scheda"
 msgstr ""
 
-#: templates/sheet/readers.html:30
+#: templates/sheet/readers.html:31
 msgid ""
 "Ogni scheda ha i suoi lettori: li aggiungi e li togli tu, qui. Chi la "
 "legge vede le sedute e come procedi; non può cambiarla né scriverci."
 msgstr ""
 
-#: templates/sheet/readers.html:36
+#: templates/sheet/readers.html:37
 msgid "La leggono"
 msgstr ""
 
-#: templates/sheet/readers.html:61
+#: templates/sheet/readers.html:62
 msgid "Non la legge nessuno"
 msgstr ""
 
-#: templates/sheet/readers.html:63
+#: templates/sheet/readers.html:64
 msgid ""
 "Questa scheda è solo tua. Se ti alleni con un istruttore, puoi fargliela "
 "leggere: vedrà le sedute e come procedi."
 msgstr ""
 
-#: templates/sheet/readers.html:70
+#: templates/sheet/readers.html:71
 msgid "Aggiungi un istruttore a questa scheda"
 msgstr ""
 
-#: templates/sheet/readers.html:74
+#: templates/sheet/readers.html:75
 msgid "Nome utente o scuola"
 msgstr ""
 
-#: templates/sheet/readers.html:75
+#: templates/sheet/readers.html:76
 msgid "Cerca un istruttore"
 msgstr ""
 
-#: templates/sheet/readers.html:103
+#: templates/sheet/readers.html:104
 msgid ""
 "Nessun istruttore con questo nome. Si trovano solo gli utenti che hanno "
 "il ruolo di istruttore: chi insegna e non compare qui non l'ha ancora "
 "chiesto."
 msgstr ""
 
-#: templates/sheet/readers.html:108
+#: templates/sheet/readers.html:109
 msgid ""
 "Chi aggiungi riceve una notifica e trova questa scheda fra quelle dei "
 "suoi allievi. Vale per questa scheda soltanto, e puoi toglierlo quando "
 "vuoi."
 msgstr ""
 
-#: templates/sheet/readers.html:114
+#: templates/sheet/readers.html:118
 msgid "Cosa vede chi la legge"
 msgstr ""
 
-#: templates/sheet/readers.html:119
+#: templates/sheet/readers.html:123
 msgid "Le sedute e il registro"
 msgstr ""
 
-#: templates/sheet/readers.html:120
+#: templates/sheet/readers.html:124
 msgid "di questa scheda, voce per voce"
 msgstr ""
 
-#: templates/sheet/readers.html:128
+#: templates/sheet/readers.html:132
 msgid "Le note delle sedute"
 msgstr ""
 
-#: templates/sheet/readers.html:130
+#: templates/sheet/readers.html:134
 msgid "le legge anche chi legge la scheda"
 msgstr ""
 
-#: templates/sheet/readers.html:131
+#: templates/sheet/readers.html:135
 msgid "restano tue, a meno che tu non le apra"
 msgstr ""
 
-#: templates/sheet/readers.html:138
+#: templates/sheet/readers.html:142
 msgid "Richiudi"
 msgstr ""
 
-#: templates/sheet/readers.html:138
+#: templates/sheet/readers.html:142
 msgid "Apri anche le note"
 msgstr ""
 
-#: templates/sheet/readers.html:146
+#: templates/sheet/readers.html:150
 msgid "le altre schede, l'andamento, partite ed Elo"
 msgstr ""
 
-#: templates/sheet/readers.html:152
+#: templates/sheet/readers.html:156
 msgid ""
 "Tolto da qui, un istruttore smette subito di vedere questa scheda. Le "
 "altre non cambiano."
 msgstr ""
 
-#: templates/sheet/run.html:24 templates/sheet/summary.html:19
+#: templates/sheet/run.html:22
+#, python-format
+msgid "Seduta, %(n)s di %(tot)s"
+msgstr ""
+
+#: templates/sheet/run.html:23
+msgid "Seduta"
+msgstr ""
+
+#: templates/sheet/run.html:47
+msgid "Non è stato possibile segnare la casella."
+msgstr ""
+
+#: templates/sheet/run.html:70
+msgid "Quanti ne sono riusciti, se li hai contati da te."
+msgstr ""
+
+#: templates/sheet/run.html:78
+msgid "Quanti riusciti"
+msgstr ""
+
+#: templates/sheet/summary.html:16
+msgid "Torna al registro"
+msgstr ""
+
+#: templates/sheet/summary.html:20
 #, python-format
 msgid "Seduta del %(giorno)s"
 msgstr ""
 
-#: templates/sheet/run.html:27
-#, python-format
-msgid "voce %(n)s di %(tot)s"
-msgstr ""
-
-#: templates/sheet/run.html:49
-msgid "Non è stato possibile segnare la casella."
-msgstr ""
-
-#: templates/sheet/run.html:56
-msgid "Le voci della scheda"
-msgstr ""
-
-#: templates/sheet/run.html:88
-msgid "Quanti ne sono riusciti, se li hai contati da te."
-msgstr ""
-
-#: templates/sheet/run.html:96
-msgid "Quanti riusciti"
-msgstr ""
-
-#: templates/sheet/summary.html:15
-msgid "Torna al registro"
-msgstr ""
-
-#: templates/sheet/summary.html:30
-msgid "Seduta finita"
-msgstr ""
-
-#: templates/sheet/summary.html:30
+#: templates/sheet/summary.html:32
 msgid "Come sta andando"
 msgstr ""
 
-#: templates/sheet/summary.html:37
-msgid "sopra la soglia"
+#: templates/sheet/summary.html:32
+msgid "Seduta finita"
 msgstr ""
 
-#: templates/sheet/summary.html:37
-msgid "sotto la soglia"
+#: templates/sheet/summary.html:35
+msgid "Il tuo record su questa scheda"
 msgstr ""
 
-#: templates/sheet/summary.html:43
-#, python-format
-msgid "Il tuo meglio su questa scheda: prima era %(n)s."
+#: templates/sheet/summary.html:35
+msgid "Il suo record su questa scheda"
 msgstr ""
 
-#: templates/sheet/summary.html:44
-#, python-format
-msgid "Il suo meglio su questa scheda: prima era %(n)s."
-msgstr ""
-
-#: templates/sheet/summary.html:46
-#, python-format
-msgid "La volta prima %(n)s."
-msgstr ""
-
-#: templates/sheet/summary.html:47
+#: templates/sheet/summary.html:39
 msgid "È la prima seduta di questa scheda."
 msgstr ""
 
+#: templates/sheet/summary.html:40
+#, python-format
+msgid "Prima era %(n)s."
+msgstr ""
+
+#: templates/sheet/summary.html:41
+#, python-format
+msgid "Il record resta %(n)s."
+msgstr ""
+
+#: templates/sheet/summary.html:42
+#, python-format
+msgid "Sopra la soglia di %(n)s."
+msgstr ""
+
+#: templates/sheet/summary.html:42
+#, python-format
+msgid "Sotto la soglia di %(n)s."
+msgstr ""
+
+#: templates/sheet/summary.html:47
+msgid "La seduta di oggi"
+msgstr ""
+
+#: templates/sheet/summary.html:49
+msgid "questa seduta"
+msgstr ""
+
 #: templates/sheet/summary.html:50
+msgid "la volta prima"
+msgstr ""
+
+#: templates/sheet/summary.html:52
+msgid "Tocca una bilia per leggerla."
+msgstr ""
+
+#: templates/sheet/summary.html:59
 #, python-format
-msgid "%(num)s seduta di fila sopra la soglia"
-msgid_plural "%(num)s sedute di fila sopra la soglia"
-msgstr[0] ""
-msgstr[1] ""
+msgid "%(nome)s ha fatto il salto"
+msgstr ""
 
-#: templates/sheet/summary.html:69
+#: templates/sheet/summary.html:59
 #, python-format
-msgid "prima %(n)s"
+msgid "%(nome)s è in salita"
 msgstr ""
 
-#: templates/sheet/summary.html:81
-msgid "In questa seduta non hai segnato niente."
+#: templates/sheet/summary.html:60 templates/sheet/summary.html:65
+#, python-format
+msgid "%(oggi)s, prima %(prima)s."
 msgstr ""
 
-#: templates/sheet/summary.html:82
-msgid "In questa seduta non è stato segnato niente."
+#: templates/sheet/summary.html:60
+msgid "È il tuo massimo."
 msgstr ""
 
-#: templates/sheet/summary.html:97
+#: templates/sheet/summary.html:60
+msgid "È il suo massimo."
+msgstr ""
+
+#: templates/sheet/summary.html:64
+#, python-format
+msgid "%(nome)s va ripreso"
+msgstr ""
+
+#: templates/sheet/summary.html:65
+msgid "La prossima volta parti da qui."
+msgstr ""
+
+#: templates/sheet/summary.html:78
 #, python-format
 msgid "Hai superato il livello %(n)s"
 msgstr ""
 
-#: templates/sheet/summary.html:98
+#: templates/sheet/summary.html:79
 #, python-format
 msgid "Ha superato il livello %(n)s"
 msgstr ""
 
-#: templates/sheet/summary.html:100
+#: templates/sheet/summary.html:81
 #, python-format
 msgid "Hai tenuto la soglia del livello %(n)s"
 msgstr ""
 
-#: templates/sheet/summary.html:101
+#: templates/sheet/summary.html:82
 #, python-format
 msgid "Ha tenuto la soglia del livello %(n)s"
 msgstr ""
 
-#: templates/sheet/summary.html:104
+#: templates/sheet/summary.html:85
 #, python-format
 msgid "Una seduta sopra la soglia."
 msgid_plural "%(num)s sedute di fila sopra la soglia."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/sheet/summary.html:106
+#: templates/sheet/summary.html:87
 msgid "Il passaggio al livello successivo lo confermerà chi ti segue."
 msgstr ""
 
-#: templates/sheet/summary.html:121 templates/sheet/summary.html:129
+#: templates/sheet/summary.html:106
+#, python-format
+msgid "prima %(n)s"
+msgstr ""
+
+#: templates/sheet/summary.html:115
+msgid "In questa seduta non hai segnato niente."
+msgstr ""
+
+#: templates/sheet/summary.html:116
+msgid "In questa seduta non è stato segnato niente."
+msgstr ""
+
+#: templates/sheet/summary.html:130 templates/sheet/summary.html:137
 msgid "Note della seduta"
 msgstr ""
 
-#: templates/sheet/summary.html:123
+#: templates/sheet/summary.html:131
 msgid "Tavolo 4. Sul follow a sinistra arrivo corto."
 msgstr ""
 
-#: templates/sheet/summary.html:125
-msgid "Salva le note"
-msgstr ""
-
-#: templates/sheet/summary.html:139
+#: templates/sheet/summary.html:147
 msgid "Ti è piaciuta?"
 msgstr ""
 
-#: templates/sheet/summary.html:140
+#: templates/sheet/summary.html:148
 msgid "Questa scheda era solo per oggi. Tienila, e la ritrovi fra le tue."
 msgstr ""
 
-#: templates/sheet/summary.html:142
+#: templates/sheet/summary.html:150
 msgid "Tieni la scheda"
-msgstr ""
-
-#: templates/sheet/summary.html:159
-msgid "Un'altra seduta"
 msgstr ""
 
 #: utils/card_partita.py:52

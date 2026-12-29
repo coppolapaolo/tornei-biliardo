@@ -1,0 +1,45 @@
+{# «Metti in una scheda», dalla pagina di un esercizio. Il foglio elenca le
+   proprie schede; la scelta porta a comporla con l'esercizio già in coda, e lì
+   si dice quanto farne. Vuole `challenge` e `mie_schede`. #}
+<button type="button" class="btn btn-secondary w-100" data-bs-toggle="modal" data-bs-target="#inScheda" data-help="esercizio-in-scheda">
+  <i class="fas fa-list-check"></i>&nbsp;{{ _("Metti in una scheda") }}
+</button>
+
+<div class="modal fade c7-sheet" id="inScheda" tabindex="-1" aria-labelledby="inSchedaTitolo">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="c7-sheet__grip" aria-hidden="true"></div>
+        <h3 class="modal-title" id="inSchedaTitolo">{{ _("In quale scheda?") }}</h3>
+        <div class="c7-sheet__sub">{{ _("Poi scegli quanto farne.") }}</div>
+      </div>
+      <div class="modal-body">
+        <div class="c7-rows c7-rows--sunk">
+          {% for scheda in mie_schede %}
+          <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('sheet.compose', sheet_id=scheda.id, aggiungi=challenge.id) }}">
+            <span class="c7-rows__main">
+              <span class="c7-rows__title d-block">{{ scheda.name }}</span>
+              <span class="c7-rows__sub d-block">
+                {%- if challenge.id in scheda.active_items|map(attribute='challenge_id') %}{{ _("c'è già: diventa una voce in più") }}
+                {%- else %}{{ ngettext("%(num)s esercizio", "%(num)s esercizi", scheda.active_items|length) }}{% endif -%}
+              </span>
+            </span>
+            <i class="fas fa-plus" aria-hidden="true"></i>
+          </a>
+          {% endfor %}
+          <form method="POST" action="{{ url_for('sheet.create_sheet') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="esercizio" value="{{ challenge.id }}">
+            <button type="submit" class="c7-rows__row c7-rows__row--btn w-100">
+              <span class="c7-rows__main">
+                <span class="c7-rows__title d-block">{{ _("Una scheda nuova") }}</span>
+                <span class="c7-rows__sub d-block">{{ _("Comincia da questo esercizio") }}</span>
+              </span>
+              <i class="fas fa-plus" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

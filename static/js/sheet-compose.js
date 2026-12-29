@@ -312,6 +312,16 @@
 
     aggiornaOpzioni();
     aggiornaTutto();
+
+    /* Arrivati da «Metti in una scheda»: la voce è già qui, manca solo quanto
+       farne. Si aspetta `load`, quando i fogli di Bootstrap ci sono. */
+    if (form.hasAttribute('data-sheet-da-dire')) {
+      root.addEventListener('load', function () {
+        const nuova = Array.prototype.filter.call(form.querySelectorAll('[data-seq-item]'), manca).pop();
+        const apri = nuova && nuova.querySelector('[data-sheet-open]');
+        if (apri) apri.click();
+      });
+    }
     return { aggiornaTutto: aggiornaTutto, aggiornaSezioni: aggiornaSezioni };
   }
 

@@ -47,6 +47,13 @@
     return risposta.ok === true && tipo !== null && tipo.indexOf('json') === -1;
   }
 
+  /* Sotto lg i comandi stanno fissi in basso: la loro altezza vera va detta al
+     CSS, perché il contenuto possa scorrere fin sopra. */
+  function diciAltezza() {
+    var dock = root.querySelector('[data-run-dock]');
+    if (dock) document.documentElement.style.setProperty('--c7-run-dock-h', dock.offsetHeight + 'px');
+  }
+
   function cella(nodo) {
     var box = nodo.closest('[data-cell]');
     if (!box) return null;
@@ -69,6 +76,7 @@
       root.querySelectorAll('[data-run-dock]').forEach(function (el) {
         el.innerHTML = dati.dock_html;
       });
+      diciAltezza();
     }
   }
 
@@ -92,6 +100,9 @@
       .catch(function (errore) { fail(errore.message); })
       .finally(function () { inCorso = false; });
   }
+
+  window.addEventListener('resize', diciAltezza);
+  diciAltezza();
 
   /* ── I gesti sulle caselle ─────────────────────────────────────────── */
   root.addEventListener('click', function (event) {
