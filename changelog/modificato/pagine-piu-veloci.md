@@ -3,3 +3,5 @@
   quarto di domande in meno. Dopo ogni aggiornamento del sito i primi a entrare
   non aspettano più che le pagine si preparino, e ogni pagina scarica una
   libreria in meno, che non usava nessuno.
+  Infine ogni pagina legge il database in una volta sola, invece di aprirlo e
+  chiuderlo a ogni domanda: sul server erano due decimi di secondo a pagina.

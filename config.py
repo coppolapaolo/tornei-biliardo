@@ -186,6 +186,9 @@ class Config:
                 os.environ.get("DATABASE_URL") or "sqlite:///billiard_campionato.db"
             ),
             "DEBUG_MODE": _flag("DEBUG_MODE"),
+            # Ogni pagina legge in una transazione sola (ADR-106, emendamento).
+            # `false` la spegne con un Reload, senza un deploy.
+            "LETTURA_UNICA": _flag("LETTURA_UNICA"),
             # Admin bootstrap (ENV-first)
             "ADMIN_USERNAME": os.environ.get("ADMIN_USERNAME") or "admin",
             "ADMIN_EMAIL": os.environ.get("ADMIN_EMAIL") or "admin@nowhere.it",
