@@ -25,6 +25,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **Il testa a testa e la fine di una sfida.** Per ogni avversario c'è una
+  pagina con le partite vinte da ognuno, il filo che dice chi era avanti, i
+  triangoli e i conti per disciplina, gare comprese. A fine sfida la pagina
+  chiede una cosa sola, «Il risultato è giusto?», poi racconta com'è andata
+  triangolo per triangolo, di quanto si è mosso l'Elo e a che punto siete voi
+  due. Orari, video e dettagli stanno chiusi in fondo.
 - **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
   cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie

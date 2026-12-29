@@ -29,6 +29,7 @@ dove-giochi: "The «Where do you play?» sheet opened from the town field: searc
 storico: "The history of competitions you have taken part in."
 notifiche: "The list of notifications received."
 match-individuali: "The friendly matches section, outside official competitions."
+testa-a-testa: 'The head to head: matches won by each, the line that tells who was ahead, and the figures in racks.'
 proposta-nuova: "The form for proposing a friendly match: opponent, venue, date and format."
 sale-biliardo: "The list of registered billiard venues."
 privacy-impostazioni: "Privacy settings: what to show to other players."
@@ -147,7 +148,7 @@ scheda-fine: "End of the session: the result with the record, the drill that wen
 andamento-radar: "Your statistics, Training: how much you changed on the same drills, your records and the radar by skill."
 andamento-gesto: "The same section with the radar of the strokes."
 obiettivo-nuovo: "Set a goal: the three forms to choose from, and below the fields of the chosen form."
-sfida-ritira: "A match signed only by the player who closed it: the result waiting for the opponent's signature, the «Video and description» panel already filled in, and the «Withdraw the match» button."
+sfida-ritira: "A match signed only by the player who closed it: the result waiting for the opponent's signature, how it stands between the two and the «Withdraw the match» button."
 sfida-registrata-da-uno: "A match against an unregistered player, closed with the signature of the one who played it: the «Recorded by you» panel explains that it counts in «All» and that whoever claims that player can recognise or dispute it."
 sfide-da-rivedere: "The matches to review after a claim: for each one who recorded it, the score and the «I dispute it» box; below, «I recognise them all», «I dispute only the ticked ones» and «I dispute them all»."
 avvio-rapido-a-cosa-giocate: "Quick start: the «What you are playing» card, with the discipline, distance and venue tiles and the break row; below it, «Who is across the table»."

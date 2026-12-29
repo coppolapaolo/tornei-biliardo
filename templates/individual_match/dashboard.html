@@ -253,17 +253,12 @@
       {% for rivale in r.rivali.rivali %}
       <div class="c7-rivale" data-rivale-scheda="{{ rivale.giocatore.id }}"{{ ' hidden' if not loop.first }}>
         <p><b>{{ rivale.giocatore.username }}</b>:
-          {{ _("%(vinte)s vinte e %(perse)s perse", vinte=rivale.esiti.vinte, perse=rivale.esiti.perse) }}
-          {%- if rivale.esiti.pari %}, {{ ngettext("%(num)d pari", "%(num)d pari", rivale.esiti.pari) }}{% endif %}, {{ rivale.da_quanto }}.
+          {{ sfide.conto(rivale.esiti) }}, {{ rivale.da_quanto }}.
           {% if rivale.vantaggio > 0 %}{{ _("Sei avanti tu.") }}{% elif rivale.vantaggio < 0 %}{{ _("È avanti %(name)s.", name=rivale.giocatore.username) }}{% else %}{{ _("Siete pari.") }}{% endif %}
         </p>
         <div class="c7-chiamata__risposte" style="margin-top:12px">
-          <a class="btn btn-secondary" href="{{ url_for('player.history', opponent_id=rivale.giocatore.id) }}">{{ _("Storico") }}</a>
-          {% if rivale.giocatore.is_placeholder %}
-          <a class="btn btn-primary" href="{{ url_for('individual_match.quick_match', opponent_id=rivale.giocatore.id) }}">{{ _("Gioca adesso") }}</a>
-          {% else %}
-          <a class="btn btn-primary" href="{{ url_for('individual_match.create_proposal', opponent_id=rivale.giocatore.id) }}">{{ _("Sfida") }}</a>
-          {% endif %}
+          <a class="btn btn-secondary" href="{{ url_for('individual_match.testa_a_testa', user_id=rivale.giocatore.id) }}">{{ _("Testa a testa") }}</a>
+          {{ sfide.sfida_con(rivale.giocatore, _("Sfida")) }}
         </div>
       </div>
       {% endfor %}

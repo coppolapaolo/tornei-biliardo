@@ -291,3 +291,22 @@
   {% endfor %}
 </svg>
 {% endmacro %}
+
+
+{# L'altalena fra due rivali: sopra la linea sei avanti tu, sotto l'altro. Un
+   nodo per partita, o per triangolo; toccandolo dice che cosa è successo. #}
+{% macro altalena(a, etichetta, sotto) %}
+<div class="c7-linea c7-altalena{{ ' c7-altalena--fitta' if a.fitta }}" role="img" aria-label="{{ etichetta }}">
+  <div class="c7-linea__campo">
+    <span class="c7-altalena__parte">{{ _("avanti tu") }}</span>
+    <span class="c7-altalena__parte is-sotto">{{ _("avanti %(name)s", name=sotto) }}</span>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="c7-linea__tratto" points="{{ a.tracciato }}"/></svg>
+    {% for n in a.nodi %}
+    <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(n.inizio) }}%;width:{{ '%.2f'|format(n.larghezza) }}%" data-dice="{{ n.testo }}">
+      <i class="c7-altalena__nodo{{ ' is-sopra' if n.verso > 0 else (' is-sotto' if n.verso < 0) }}{{ ' is-ultimo' if loop.last }}"
+         style="left:{{ '%.1f'|format((n.x - n.inizio) / n.larghezza * 100) }}%;top:{{ '%.2f'|format(n.y) }}%"></i>
+    </span>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

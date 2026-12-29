@@ -92,6 +92,19 @@ def storia_di(user_id: int, sistema: RatingSystem) -> List[Passo]:
     ]
 
 
+def elo_della_sfida(
+    user_id: int, sfida_id: int, sistema: RatingSystem
+) -> Optional[int]:
+    """Di quanti punti una sfida ha mosso l'Elo; ``None`` se non l'ha mosso."""
+    riga = db.session.execute(
+        select(MatchRatingHistory.old_rating, MatchRatingHistory.new_rating).where(
+            _righe_di(user_id, sistema),
+            MatchRatingHistory.individual_match_id == sfida_id,
+        )
+    ).first()
+    return round(riga.new_rating) - round(riga.old_rating) if riga else None
+
+
 def _righe_di(user_id: int, sistema: RatingSystem) -> Any:
     return (MatchRatingHistory.user_id == user_id) & (
         MatchRatingHistory.rating_system == sistema

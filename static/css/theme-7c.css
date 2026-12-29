@@ -6465,3 +6465,49 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 /* Due righe di una persona, dette da lei (la proposta di una scheda). */
 .c7-dice { margin: 14px 0 0; padding-left: 14px; border-left: 3px solid var(--c7-oro-vivo); font-size: calc(16 * var(--c7-tpx)); font-weight: 700; line-height: 1.45; }
 .c7-dice cite { display: block; margin-top: 4px; font-size: calc(13 * var(--c7-tpx)); font-style: normal; font-weight: 600; color: var(--c7-accent-dim); }
+
+/* Due rivali, due cifre: chi è avanti è chiaro, chi insegue è attenuato. */
+.c7-duello { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; text-align: center; }
+.c7-duello__cifra { display: block; font-size: calc(68 * var(--c7-tpx-lento)); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.c7-duello__nome { display: block; margin-top: 6px; font-size: calc(15 * var(--c7-tpx)); font-weight: 700; overflow-wrap: anywhere; }
+.c7-duello__lato.is-dietro .c7-duello__cifra { color: var(--c7-accent-dim); }
+.c7-duello__in-mezzo { font-size: calc(14 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent-dim); }
+.c7-duello__stato { margin-bottom: 14px; text-align: center; }
+.c7-duello + p { margin: 16px 0 0; text-align: center; font-size: calc(15 * var(--c7-tpx)); font-weight: 700; line-height: 1.45; }
+.c7-duello ~ .c7-chiamata__risposte { margin-top: 14px; }
+.c7-card--accent .c7-undo { width: 100%; margin-top: 10px; background: none; border-color: transparent; color: var(--c7-accent-dim); }
+
+/* L'altalena: il riquadro è diviso a metà, sopra tu e sotto l'altro. */
+.c7-altalena .c7-linea__campo {
+  height: 190px; margin-right: 0; border-bottom: 0; border-radius: var(--c7-r-control); overflow: hidden;
+}
+.c7-altalena { --c7-linea-ink: var(--c7-ink); }
+.c7-altalena .c7-linea__tratto { stroke-width: 2; }
+.c7-altalena__parte {
+  position: absolute; inset: 0 0 50%; padding: 8px 12px; background: var(--c7-ok-bg); color: var(--c7-ok-ink);
+  font-size: calc(12 * var(--c7-tpx)); font-weight: 700; line-height: 1.2;
+}
+.c7-altalena__parte.is-sotto { inset: 50% 0 0; display: flex; align-items: flex-end; background: var(--c7-err-bg); color: var(--c7-err-ink); }
+.c7-altalena__nodo {
+  position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--c7-chart-ink); border: 2px solid var(--c7-card); pointer-events: none;
+}
+.c7-altalena__nodo.is-sopra { background: var(--c7-ok); }
+.c7-altalena__nodo.is-sotto { background: var(--c7-err); }
+.c7-altalena__nodo.is-ultimo { width: 18px; height: 18px; }
+.c7-linea__striscia.is-on .c7-altalena__nodo { border-color: var(--c7-ink); }
+.c7-altalena--fitta .c7-altalena__nodo:not(.is-ultimo) { display: none; }
+.c7-altalena--fitta .c7-linea__striscia.is-on .c7-altalena__nodo { display: block; }
+
+/* Come sono finite le ultime, dalla più vecchia. */
+.c7-esiti { display: flex; flex: none; gap: 6px; }
+.c7-esiti i { width: 12px; height: 12px; border-radius: 50%; background: var(--c7-chart-mid); }
+.c7-esiti .is-won { background: var(--c7-ok); }
+.c7-esiti .is-lost { background: var(--c7-err); }
+
+/* Una sezione che si apre: quello che serve di rado, dietro il suo nome. */
+.c7-ripiego > summary { min-height: 24px; font-size: calc(15 * var(--c7-tpx)); font-weight: 800; cursor: pointer; }
+.c7-ripiego[open] > summary { margin-bottom: 18px; }
+.c7-ripiego .c7-card { padding: 0; background: none; }
+.c7-ripiego .c7-stack { margin-top: 0 !important; }
+.c7-ripiego > .c7-stack { gap: 24px; }

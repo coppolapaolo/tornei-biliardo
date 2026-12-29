@@ -22,6 +22,11 @@ anche le partite di gara.
   etichetta che il punteggio non dice. I giorni sono nel fuso di chi legge.
 - `rivali.py`: gli avversari più affrontati, da `models/partite/`, quindi gare
   comprese. La geometria sta in `models/grafici/rivali.py`.
+- `testa_a_testa.py`: tutte le partite a due con una persona, in un indirizzo suo.
+- `fine.py`: la sfida arrivata alla fine, vista da uno dei due giocatori. Finché
+  si gioca `fine_di` risponde `None` e la pagina resta il segnapunti. Quando i
+  triangoli non danno il punteggio, come dopo un forfait o a set, il racconto e
+  il disegno non ci sono.
 
 Che cosa si può fare di una sfida o di una proposta resta deciso in
 `models/individual_match/`; quali partite contano, in `models/certificazione.py`.
@@ -36,5 +41,7 @@ Che cosa si può fare di una sfida o di una proposta resta deciso in
 ## Conseguenze
 
 - Una sezione nuova della pagina è un campo di `Riepilogo`.
+- Il testa a testa e il racconto dei triangoli usano lo stesso disegno,
+  `models/grafici/altalena.py`: sopra la linea è avanti chi legge.
 - Il testo della mappa è nelle schede sotto il disegno, scritte dal server:
   `static/js/rivali.js` sceglie soltanto quale mostrare.

@@ -92,6 +92,7 @@ def match_detail(match_id):
             return redirect(url_for("individual_match.dashboard"))
 
         from flask import render_template
+        from models.sfide.fine import fine_di
         from models.tpa.services import (
             TpaRefertoService,
         )
@@ -107,6 +108,7 @@ def match_detail(match_id):
         return render_template(
             "individual_match/match_detail.html",
             match=match,
+            fine=fine_di(match, current_user.id),
             revisione_azioni={"riconosci": RICONOSCI_TUTTE, "contesta": CONTESTA_TUTTE},
             tpa_can_open=TpaRefertoService.can_open(match, current_user.id),
             tpa_alla_partenza=TpaRefertoService.can_open_once_started(

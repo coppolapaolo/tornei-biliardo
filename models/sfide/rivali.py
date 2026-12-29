@@ -12,6 +12,7 @@ from flask_babel import ngettext
 from models.grafici.rivali import Bilia, Rivali, rivali
 from models.partite.conteggio import Esiti
 from models.partite.voce import MatchEntry
+from models.sfide.segno import col_segno
 from models.statistiche.partite import avversari
 from models.user.models import User
 
@@ -32,8 +33,7 @@ class Rivale:
 
     @property
     def vantaggio_scritto(self) -> str:
-        """Col segno, e col meno tipografico: «+3», «−1», «0»."""
-        return f"{self.vantaggio:+d}".replace("-", "\u2212") if self.vantaggio else "0"
+        return col_segno(self.vantaggio)
 
     @property
     def da_quanto(self) -> str:

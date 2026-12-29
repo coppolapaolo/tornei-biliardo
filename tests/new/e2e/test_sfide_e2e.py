@@ -129,17 +129,18 @@ class TestPartitaAllaDistanza:
         match_id = sfida.apri_partita(avversario, match_format="single", distance=2)
         sfida.segna_piu_volte(match_id, io_, 2)
 
-        # Chi ha vinto è già confermato: a lui il segnapunti sparisce del tutto.
+        # Chi ha vinto è già confermato: gli resta da aspettare l'altro.
         pagina = sfida.pagina(match_id)
-        assert "Distanza raggiunta" in pagina
+        assert "Hai vinto." in pagina
+        assert f"Manca la conferma di {avversario.username}" in pagina
         assert _tasti_segnapunti(pagina) == []
 
-        # All'altro resta visibile ma spento: dice la regola invece di tacere.
+        # All'altro si chiede del risultato, non di segnare.
         sfida.esci()
         sfida.entra(avversario)
-        tasti = _tasti_segnapunti(sfida.pagina(match_id))
-        assert len(tasti) == 2
-        assert all("disabled" in tasto for tasto in tasti)
+        pagina = sfida.pagina(match_id)
+        assert "Il risultato è giusto?" in pagina
+        assert _tasti_segnapunti(pagina) == []
 
     def test_chi_rifiuta_riapre_la_partita(self, sfida: SfidaDriver):
         io_, avversario = sfida.crea_giocatori(2)
@@ -198,8 +199,7 @@ class TestSfidaSenzaLimite:
         # Il gesto ha lasciato un segno: non si ripropone lo stesso pulsante
         # come se non fosse successo niente.
         assert "Termina la sfida" not in dopo
-        assert "Hai chiuso la sfida" in dopo
-        assert avversario.username in dopo
+        assert f"Manca la conferma di {avversario.username}" in dopo
         assert sfida.stato(match_id) == MatchStatus.IN_PROGRESS
 
     def test_l_altro_vede_che_tocca_a_lui(self, sfida: SfidaDriver):
@@ -214,8 +214,8 @@ class TestSfidaSenzaLimite:
         pagina = sfida.pagina(match_id)
 
         assert io_.username in pagina
-        assert "Accetta" in pagina
-        assert "Rifiuta" in pagina
+        assert "Confermo 0–2" in pagina
+        assert "Non è giusto" in pagina
 
     def test_quando_firmano_in_due_la_partita_e_chiusa(self, sfida: SfidaDriver):
         io_, avversario = sfida.crea_giocatori(2)

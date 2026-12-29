@@ -137,7 +137,7 @@
   <h2>{{ _("Avversari") }}</h2>
   <p class="c7-stat__nota">{{ _("La linea sale quando vinci e scende quando perdi") }}</p>
   {% for a in elenco %}
-  <a class="c7-stat__riga" href="{{ url_for('player.history', opponent_id=a.id) }}">
+  <a class="c7-stat__riga" href="{{ url_for('individual_match.testa_a_testa', user_id=a.id) }}">
     <span class="c7-stat__chi"><b>{{ a.nome }}</b><span class="c7-stat__nota">{{ ngettext("%(num)s partita", "%(num)s partite", a.esiti.giocate) }}</span></span>
     {{ g.filo(a.filo) }}
     <span class="c7-stat__saldo">{{ saldo(a.esiti) }}</span>

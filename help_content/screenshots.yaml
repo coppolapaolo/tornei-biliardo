@@ -184,6 +184,12 @@ shots:
     as: Marco Rossi
     caption: "La sezione delle partite amichevoli, fuori dalle gare ufficiali."
 
+  # Silvia Riva e Bruno Testa hanno un anno di partite nel seed.
+  - id: testa-a-testa
+    route: /match/testa_a_testa/61
+    as: Silvia Riva
+    caption: "Il testa a testa: le partite vinte da ognuno, il filo che dice chi era avanti e i conti in triangoli."
+
   - id: proposta-nuova
     route: /match/proposals/create
     as: Marco Rossi
@@ -998,7 +1004,7 @@ shots:
   - id: sfida-ritira
     route: /match/matches/3
     as: Davide Moro
-    caption: "Una sfida firmata solo da chi l'ha chiusa: il risultato in attesa della firma dell'avversario, il riquadro «Video e descrizione» già compilato e il pulsante «Ritira la sfida»."
+    caption: "Una sfida firmata solo da chi l'ha chiusa: il risultato in attesa della firma dell'avversario, il conto fra i due e il pulsante «Ritira la sfida»."
     full_page: true
 
   - id: sfida-registrata-da-uno

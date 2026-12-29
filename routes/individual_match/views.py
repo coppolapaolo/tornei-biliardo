@@ -12,10 +12,14 @@ import logging
 
 from flask_babel import gettext as _
 from flask_login import current_user
+from sqlalchemy import select
 
+from models.base import db
 from models.individual_match.services import IndividualMatchService
 from models.sfide.riepilogo import riepilogo_di
+from models.sfide.testa_a_testa import testa_a_testa as confronto_con
 from models.statistiche.domanda import Domanda
+from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils import admin_required
 from utils.route_helpers import torna_alla_sezione
@@ -38,6 +42,19 @@ def dashboard():
         logger.error("Error loading dashboard: %s", e, exc_info=True)
         flash(_("Errore interno del server"), "danger")
         return redirect(url_for("dashboard.dashboard"))
+
+
+@individual_match_bp.route("/testa_a_testa/<int:user_id>")
+@RoleRequirement.player_or_director_required
+def testa_a_testa(user_id: int):
+    """Le partite fra chi legge e un avversario."""
+    altro = db.first_or_404(
+        select(User).where(User.id == user_id, User.id != current_user.id)
+    )
+    return render_template(
+        "individual_match/testa_a_testa.html",
+        t=confronto_con(altro, Domanda.di(current_user.id)),
+    )
 
 
 @individual_match_bp.route("/statistics")
