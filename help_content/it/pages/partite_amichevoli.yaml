@@ -20,7 +20,27 @@ blocks:
 
   - type: shot
     shot: match-individuali
-    caption: "La sezione delle partite amichevoli: le proposte in attesa, quelle ricevute e le partite in programma."
+    caption: "La sezione delle partite amichevoli: chi hai davanti, quello che aspetta te, le date in programma e i tuoi rivali."
+
+  - type: list
+    items:
+      - "**Giochi adesso?**: gli avversari con cui giochi di solito. Un tocco e siete al segnapunti."
+      - "**Tocca a te**: i risultati da confermare, con **È giusto**, e gli inviti, con **Ci sto** e **No**."
+      - "**In programma**: le sfide fissate e le tue proposte che aspettano una risposta, in ordine di data."
+      - "**Cercano un avversario**: le proposte aperte a tutti. La prende chi tocca per primo **Ci sto**."
+
+  - type: heading
+    id: rivali
+    title: "I tuoi rivali"
+
+  - type: text
+    text: >-
+      La mappa mette al centro te e intorno i sei avversari con cui hai giocato
+      di più, nelle gare e nelle sfide. Più una bilia è **vicina**, meno tempo
+      è passato dall'ultima partita; più è **grande**, più avete giocato. Il
+      numero è la differenza fra le partite vinte e quelle perse con lui:
+      verde se sei avanti tu, rosso se è avanti l'altro. Tocca una bilia per
+      leggere i conti, aprire lo storico fra voi due o sfidarlo.
 
   - type: heading
     id: avvio-rapido
@@ -29,16 +49,20 @@ blocks:
   - type: text
     text: >-
       Se l'avversario ce l'hai davanti e le stecche sono già in mano, non serve
-      proporre niente: tocca **Giochi adesso?** nella sezione Sfide, scegli chi
-      hai davanti e sei al segnapunti. Non si chiede quando (è adesso), e sala,
+      proporre niente. Sotto **Giochi adesso?** ci sono gli avversari con cui
+      giochi di solito: tocca chi hai davanti e la partita comincia, con il
+      gioco dell'ultima volta. Per cambiare gioco o scegliere un altro
+      giocatore tocca **Altri**. Non si chiede quando (è adesso), e sala,
       disciplina e distanza arrivano già scritte, riprese dall'ultima partita
       che hai giocato.
 
   - type: steps
     items:
-      - title: "Apri Sfide e tocca «Giochi adesso?»"
+      - title: "Apri Sfide e tocca «Altri»"
         text: >-
-          È la tessera scura in cima alla sezione: porta all'avvio rapido.
+          Sta nella tessera scura **Giochi adesso?**, in cima alla sezione, e
+          porta all'avvio rapido. Se non hai ancora giocato sfide si chiama
+          **Scegli l'avversario**.
       - title: "Guarda a cosa giocate"
         text: >-
           In cima, sotto «A cosa giocate», ci sono tre tessere: **disciplina**,
@@ -145,7 +169,7 @@ blocks:
 
   - type: steps
     items:
-      - title: "Apri Sfide e tocca «Nuova proposta»"
+      - title: "Apri Sfide e tocca «Fissa una sfida»"
         text: "Su telefono, «Sfide» è nella barra in fondo allo schermo; su computer, «Sfide individuali» nella colonna di sinistra."
       - title: "Scegli l'avversario"
         text: >-
@@ -179,9 +203,10 @@ blocks:
 
   - type: text
     text: >-
-      Quando qualcuno ti propone una partita ricevi una notifica. Aprendola
-      trovi chi propone, dove, quando e con che formato, e due pulsanti:
-      **Accetta** o **Rifiuta**. Accettando, la partita entra nella tua lista
+      Quando qualcuno ti propone una partita ricevi una notifica. L'invito sta
+      anche in cima alla pagina Sfide, sotto **Tocca a te**: rispondi da lì con
+      **Ci sto** o **No**. Aprendolo trovi chi propone, dove, quando e con che
+      formato, e gli stessi due comandi: **Accetta** o **Rifiuta**. Accettando, la partita entra nella tua lista
       delle prossime.
 
   - type: note
@@ -242,8 +267,9 @@ blocks:
       riceve un avviso. Può farlo solo chi ha firmato: chi deve ancora firmare
       ha **Rifiuto il risultato**. Quando avete firmato tutti e due, la sfida
       è conclusa: non si ritira più, e il punteggio non si cambia più, né dal
-      segnapunti né dal referto TPA. Le sfide in attesa le trovi nella pagina Sfide, nella
-      sezione **In attesa di conferma**.
+      segnapunti né dal referto TPA. Le sfide in attesa le trovi nella pagina
+      Sfide: in **Tocca a te** se devi firmare tu, in **In attesa di conferma**
+      se manca l'altro.
 
   - type: shot
     shot: sfida-ritira

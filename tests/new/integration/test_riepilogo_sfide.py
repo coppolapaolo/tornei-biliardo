@@ -138,10 +138,8 @@ def test_il_mio_punteggio_viene_prima(app, stato):
 
     pagina = _client(app, io).get("/match/").get_data(as_text=True)
 
-    if stato:
-        assert pagina.index('c7-num-lg">4<') < pagina.index('c7-num-lg">1<')
-    else:
-        assert "5–1" in pagina and "1–5" not in pagina
+    mio, suo = (4, 1) if stato else (5, 1)
+    assert f"{mio}–{suo}" in pagina and f"{suo}–{mio}" not in pagina
 
 
 def test_accettare_una_proposta_chiusa_lo_dice_in_italiano(app):

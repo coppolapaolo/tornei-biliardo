@@ -131,6 +131,7 @@ Crea un ADR quando:
 | ADR-115 | [Il disegno visto da vicino](ADR-115-il-disegno-visto-da-vicino.md) | Accepted | 2026-12-29 |
 | ADR-116 | [Un esercizio nuovo parte dal tavolo](ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | Accepted | 2026-12-29 |
 | ADR-117 | [Una scheda si legge in quota, con una bilia per voce](ADR-117-una-scheda-si-legge-in-quota.md) | Accepted | 2026-12-29 |
+| ADR-118 | [Le pagine delle sfide le compone un pacchetto di sola lettura](ADR-118-le-pagine-delle-sfide.md) | Accepted | 2026-12-29 |
 
 ## Come Creare un Nuovo ADR
 

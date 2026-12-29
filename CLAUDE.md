@@ -625,6 +625,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [115](docs/adr/ADR-115-il-disegno-visto-da-vicino.md) | un disegno si ritaglia **solo sapendo dove sono le bilie** (`models/challenge/inquadratura.py`, dalla scena); le foto restano intere (ADR-087); si passa sempre dalla macro `disegno` |
 | [116](docs/adr/ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | un esercizio nuovo si fa in **tre passi** partendo dal disegnatore; la bozza vive **nel browser** e «Provalo» non registra niente; gli stessi pezzi di modulo servono a creare e a modificare, e «Modifica il disegno» tocca solo il disegno (`redraw`) |
 | [117](docs/adr/ADR-117-una-scheda-si-legge-in-quota.md) | in una scheda ogni voce vale la **quota** di ciò che era ottenibile (`training_sheet/fatto.py`), e la sua posizione è la sua **bilia** ovunque; radar da tre voci con un massimo; una seduta si confronta solo con quelle **prima**; «Metti in una scheda» apre la composizione e non salva |
+| [118](docs/adr/ADR-118-le-pagine-delle-sfide.md) | le pagine delle sfide le compone `models/sfide/`, che **legge soltanto**: `riepilogo.py` la pagina «Sfide», `elenco.py` una riga per sfida, `rivali.py` la mappa degli avversari, gare comprese |
 
 ---
 

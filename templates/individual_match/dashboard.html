@@ -1,430 +1,310 @@
 {% extends "base.html" %}
+{% import "components/_grafici.html" as grafici with context %}
+{% import "components/_avvisi_push.html" as push with context %}
+{% import "components/_match_video.html" as match_video with context %}
+{% import "components/_sfide.html" as sfide with context %}
 
 {% block title %}{{ _("Sfide individuali") }} - {{ config.APP_NAME }}{% endblock %}
 
-{# Testata: una sola per pagina, quella del guscio. Prima la pagina ripeteva
-   titolo e sottotitolo dentro il contenuto, sotto quello del guscio. #}
 {% block page_back %}
 <a class="c7-head__back d-lg-none" href="{{ url_for('dashboard.dashboard') }}"
    aria-label="{{ _('Torna alla dashboard') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ _("Sfide individuali") }}{% endblock %}
-{# Niente sottotitolo e niente azione in testata: il prototipo (9a) qui ha il
-   solo titolo, e su 390px il sottotitolo lungo piu' il pulsante mandavano la
-   testata sticky a quattro righe — un terzo dello schermo. La proposta nuova
-   e' la prima voce dell'elenco in fondo e il pulsante dello stato vuoto. #}
-{% block page_actions %}
-<a href="{{ url_for('individual_match.quick_match') }}" class="btn btn-primary btn-sm d-none d-lg-inline-flex">
-  <i class="fas fa-play"></i>&nbsp;{{ _("Avvio rapido") }}
-</a>
-<a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
-  <i class="fas fa-plus"></i>&nbsp;{{ _("Nuova proposta") }}
-</a>
-{% endblock %}
-
 {% block content %}
-{# Prototipo 9a, prima schermata. L'ordine e' quello di cosa devi fare: prima
-   quello che attende te, poi quello che puoi giocare, poi quello che attende
-   l'altro, e in fondo lo storico spento. #}
+{# A sinistra quello che si fa, in ordine di fretta: chi hai davanti, la
+   partita aperta, quello che aspetta te, le date. A destra chi sono i tuoi
+   avversari e com'è andata (ADR-118). #}
+{% set qui = url_for('individual_match.dashboard') %}
 
-{% import "components/_match_video.html" as match_video with context %}
-{% import "components/_avvisi_push.html" as push with context %}
+{% macro avversario(sfida) %}{{ (sfida.get_opponent(current_user.id) or {}).username or _('Avversario') }}{% endmacro %}
+{% macro punti(sfida) %}{{ sfida.get_user_score(current_user.id) }}–{{ sfida.get_user_score(sfida.opponent_of(current_user.id)) }}{% endmacro %}
 
-{# Macro locale: la riga "avversario" che tutte le card ripetono. #}
-{% macro opponent(user, detail) -%}
-<div class="d-flex align-items-center gap-3" style="margin-top:12px">
-  <span class="c7-avatar c7-avatar--lg" style="background:var(--c7-bg);color:var(--c7-ink-soft)">
-    {{ user.username[:2]|upper if user else '—' }}
-  </span>
-  <div class="flex-fill" style="min-width:0">
-    <div style="font-size:calc(16 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">{{ user.username if user else _('Avversario') }}</div>
-    {% if detail %}
-    <div style="margin-top:3px;font-size:calc(12 * var(--c7-tpx));font-weight:600;color:var(--c7-ink-muted)">{{ detail }}</div>
-    {% endif %}
+{% macro porta(endpoint, titolo, sotto=none) %}
+<a class="c7-rows__row" href="{{ endpoint }}">
+  <div class="c7-rows__main">
+    <div class="c7-rows__title">{{ titolo }}</div>
+    {% if sotto %}<div class="c7-rows__sub">{{ sotto }}</div>{% endif %}
   </div>
-</div>
-{%- endmacro %}
+  <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+</a>
+{% endmacro %}
 
-{% set has_nothing = not received_proposals and not sent_proposals and not open_proposals and not active_matches and not awaiting_matches and not recent_matches and not scored_matches %}
-
+<div class="c7-cols c7-cols--pari c7-sections">
 <div class="c7-stack c7-sections">
 
-  {# ---------- Sei in sala adesso ----------
-     Issue #176: chi apre l'app con la stecca in mano non deve compilare una
-     proposta per una partita che sta gia' cominciando. Prima voce, prima di
-     tutto il resto, perche' e' l'unica che ha fretta. #}
-  {# Il colore del testo lo dà `c7-card--accent`: un `color:inherit` in linea
-     qui prendeva l'inchiostro scuro della pagina, e sulla tessera scura il
-     titolo non si leggeva (issue #740). È l'unico ingresso all'avvio rapido di
-     questa pagina: la voce dell'elenco e il pulsante dello stato vuoto, che
-     portavano nello stesso posto, non ci sono più. #}
-  <a class="c7-card c7-card--accent d-flex align-items-center gap-3"
-     href="{{ url_for('individual_match.quick_match') }}"
-     style="text-decoration:none">
-    <span class="c7-avatar c7-avatar--lg" style="background:var(--c7-bg);color:var(--c7-accent)">
-      <i class="fas fa-play"></i>
-    </span>
-    <div class="flex-fill" style="min-width:0">
-      <div style="font-size:calc(16 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em" data-help="sfida-avvio-rapido">{{ _("Giochi adesso?") }}</div>
-      <div style="margin-top:3px;font-size:calc(12 * var(--c7-tpx));font-weight:600;color:var(--c7-accent-dim)">
-        {{ _("Scegli l'avversario e sei al segnapunti") }}
-      </div>
+  {# ---------- Giochi adesso? ----------
+     Un tocco su chi hai davanti e la partita comincia, col gioco dell'ultima
+     volta (issue #176). «Altri» è l'unico collegamento all'avvio rapido. #}
+  <section class="c7-card c7-card--accent c7-adesso">
+    <h2 data-help="sfida-avvio-rapido">{{ _("Giochi adesso?") }}</h2>
+    {% if r.abituali %}
+    <p>{{ _("Tocca chi hai davanti e sei al segnapunti") }}</p>
+    <div class="c7-adesso__chi">
+      {% for giocatore in r.abituali %}
+      <form method="POST" action="{{ url_for('individual_match.quick_match') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="opponent_id" value="{{ giocatore.id }}">
+        <button type="submit" class="c7-adesso__uno" aria-label="{{ _('Comincia una sfida con %(name)s', name=giocatore.username) }}">
+          <span class="c7-avatar">{{ giocatore.username[:2]|upper }}</span>
+          <span>{{ giocatore.username.split()[0] }}</span>
+        </button>
+      </form>
+      {% endfor %}
+      <a class="c7-adesso__uno" href="{{ url_for('individual_match.quick_match') }}">
+        <span class="c7-avatar"><i class="fas fa-plus" aria-hidden="true"></i></span>
+        <span>{{ _("Altri") }}</span>
+      </a>
     </div>
-    <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-accent-dim)"></i>
-  </a>
+    {% else %}
+    <p>{{ _("Scegli l'avversario e sei al segnapunti") }}</p>
+    <div class="c7-adesso__chi c7-adesso__chi--vuoto">
+      <a class="btn btn-light" href="{{ url_for('individual_match.quick_match') }}">{{ _("Scegli l'avversario") }}</a>
+    </div>
+    {% endif %}
+  </section>
 
   {{ push.invito(_("Sai subito quando qualcuno ti sfida, anche ad app chiusa.")) }}
 
-  {# ---------- Segni la partita di altri due (ADR-084) ----------
-     Solo per istruttori e direttori: stessa forma della voce qui sopra,
-     perché è la stessa domanda — «una partita sta cominciando adesso» —
-     posta da chi la guarda invece che da chi la gioca. #}
-  {% if can_score and feature_visible('individual_match.scored_match') %}
-  <a class="c7-card d-flex align-items-center gap-3"
-     href="{{ url_for('individual_match.scored_match') }}"
-     style="color:inherit;text-decoration:none">
-    <span class="c7-avatar c7-avatar--lg" style="background:var(--c7-bg);color:var(--c7-accent)">
-      <i class="fas fa-pen-to-square"></i>
-    </span>
-    <div class="flex-fill" style="min-width:0">
-      <div style="font-size:calc(16 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">{{ _("Segna la partita di altri due") }}</div>
-      <div style="margin-top:3px;font-size:calc(12 * var(--c7-tpx));font-weight:600;color:var(--c7-ink-muted)">
-        {{ _("Tieni tu il referto TPA: a fine partita confermano loro") }}
+  {# ---------- La partita aperta ---------- #}
+  {% for sfida in r.in_corso %}
+  {% set di_un_terzo = sfida.is_scored_by_third_party %}
+  <article class="c7-card c7-chiamata">
+    <div class="c7-chiamata__testa">
+      <div>
+        <div class="c7-kicker" style="color:var(--c7-err)">
+          {{ _('La segna %(name)s', name=sfida.scorer.username if sfida.scorer else '') if di_un_terzo else _('In corso') }}
+        </div>
+        <div class="c7-chiamata__titolo">{{ avversario(sfida) }}</div>
+        {{ match_video.subtitle(sfida, style='margin-top:2px') }}
+        <div class="c7-chiamata__sub">{{ sfida.discipline|discipline_display }}{% if sfida.location_display %} · {{ sfida.location_display }}{% endif %}</div>
       </div>
+      <span class="c7-num-lg">{{ punti(sfida) }}</span>
     </div>
-    <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-  </a>
-  {% endif %}
+    <a class="btn {{ 'btn-secondary' if di_un_terzo else 'btn-primary' }}" href="{{ url_for('individual_match.match_detail', match_id=sfida.id) }}">
+      {{ _("Segui la partita") if di_un_terzo else _("Continua") }}
+    </a>
+  </article>
+  {% endfor %}
 
-  {# ---------- Le partite che segni ---------- #}
-  {% if scored_matches %}
+  {# ---------- Tocca a te ---------- #}
+  {% if r.da_confermare or r.inviti %}
   <section class="c7-stack">
     <div class="c7-sechead">
-      <h2>{{ _('Partite che segni') }}</h2>
-      <span class="c7-sechead__note c7-num">{{ scored_matches|length }}</span>
+      <h2>{{ _("Tocca a te") }}</h2>
+      <span class="c7-sechead__note c7-num">{{ r.da_confermare|length + r.inviti|length }}</span>
     </div>
-    <div class="c7-rows">
-      {% for match in scored_matches %}
-      {% set dichiarata = match.is_declared_by_scorer %}
-      {# Rifiutata da uno dei due (2026-10-18): la vedi solo tu, e aspetta che
-         la correggi o la cancelli. Si apre la partita, dove stanno i due
-         comandi. #}
-      {% set rifiutata = match.is_rejected %}
-      <a class="c7-rows__row"
-         href="{{ url_for('individual_match.match_detail', match_id=match.id) if (dichiarata or rifiutata) else url_for('individual_match.tpa_referto', match_id=match.id) }}"
-         style="color:inherit;text-decoration:none">
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">
-            {{ match.player1.username if match.player1 else '—' }} {{ _('vs') }} {{ match.player2.username if match.player2 else '—' }}
+    {% for sfida in r.da_confermare %}
+    <article class="c7-card c7-chiamata">
+      <a class="c7-chiamata__testa" href="{{ url_for('individual_match.match_detail', match_id=sfida.id) }}">
+        <div>
+          {% set miei, suoi = sfida.get_user_score(current_user.id), sfida.get_user_score(sfida.opponent_of(current_user.id)) %}
+          <div class="c7-chiamata__titolo">
+            {%- if miei > suoi %}{{ _("Hai vinto con %(name)s", name=avversario(sfida)) }}
+            {%- elif miei < suoi %}{{ _("Hai perso con %(name)s", name=avversario(sfida)) }}
+            {%- else %}{{ _("Pari con %(name)s", name=avversario(sfida)) }}{% endif -%}
           </div>
-          {{ match_video.subtitle(match, style='margin-top:2px') }}
-          <div class="c7-rows__sub">
-            {{ match.discipline|discipline_display }} <span class="c7-sep">·</span>
-            <span class="c7-num">{{ match.player1_score }}–{{ match.player2_score }}</span>
+          {{ match_video.subtitle(sfida, style='margin-top:2px') }}
+          <div class="c7-chiamata__sub">
+            {{ sfida.discipline|discipline_display }} ·
+            {% if sfida.is_scored_by_third_party %}{{ _('Segnata da %(name)s: manca la tua conferma', name=sfida.scorer.username if sfida.scorer else '') }}
+            {% else %}{{ _('Manca la tua firma') }}{% endif %}
+          </div>
+          <span class="c7-state c7-state--warn" style="margin-top:8px">{{ _('In attesa di conferma') }}</span>
+        </div>
+        <span class="c7-num-lg">{{ punti(sfida) }}</span>
+      </a>
+      <div class="c7-chiamata__risposte">
+        {{ sfide.risposta(url_for('individual_match.confirm_result', match_id=sfida.id), _("È giusto"), 'btn-success', qui) }}
+        <a class="btn btn-secondary" href="{{ url_for('individual_match.match_detail', match_id=sfida.id) }}">{{ _("Apri la sfida") }}</a>
+      </div>
+    </article>
+    {% endfor %}
+    {% for invito in r.inviti %}
+    <article class="c7-card c7-chiamata">
+      <a class="c7-chiamata__testa" href="{{ url_for('individual_match.proposal_detail', proposal_id=invito.voce.id) }}">
+        {{ sfide.giorno(invito) }}
+        <div>
+          <div class="c7-chiamata__titolo">{{ _("%(name)s ti sfida", name=invito.con) }}</div>
+          <div class="c7-chiamata__sub">{{ sfide.dove_e_a_cosa(invito.voce) }}</div>
+        </div>
+      </a>
+      {% if invito.voce.description %}<p class="c7-chiamata__messaggio">«{{ invito.voce.description|truncate(160) }}»</p>{% endif %}
+      <div class="c7-chiamata__risposte">
+        {{ sfide.risposta(url_for('individual_match.accept_proposal', proposal_id=invito.voce.id), _("Ci sto"), 'btn-primary') }}
+        {{ sfide.risposta(url_for('individual_match.decline_proposal', proposal_id=invito.voce.id), _("No"), 'btn-danger', qui) }}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {# ---------- Firmate da me, manca l'altro ---------- #}
+  {% if r.in_attesa %}
+  <section class="c7-stack">
+    <div class="c7-sechead"><h2>{{ _('In attesa di conferma') }}</h2></div>
+    {% for sfida in r.in_attesa %}
+    <article class="c7-card c7-chiamata">
+      <div class="c7-chiamata__testa">
+        <div>
+          <div class="c7-chiamata__titolo">{{ avversario(sfida) }}</div>
+          {{ match_video.subtitle(sfida, style='margin-top:2px') }}
+          <div class="c7-chiamata__sub">
+            {{ _("Hai confermato: manca la decisione dell'avversario") if sfida.is_scored_by_third_party else _("Manca la firma dell'avversario") }}
           </div>
         </div>
-        {% if rifiutata %}
-        <span class="c7-state c7-state--err">{{ _('Rifiutata') }}</span>
-        {% elif dichiarata %}
-        <span class="c7-state c7-state--warn">{{ _('In attesa di conferma') }}</span>
-        {% else %}
-        <span class="c7-state c7-state--err">{{ _('In corso') }}</span>
-        {% endif %}
-        <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
+        <span class="c7-num-lg">{{ punti(sfida) }}</span>
+      </div>
+      <a class="btn btn-secondary" href="{{ url_for('individual_match.match_detail', match_id=sfida.id) }}">{{ _("Apri la sfida") }}</a>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {# ---------- In programma ---------- #}
+  {% if r.in_programma %}
+  <section class="c7-stack">
+    <div class="c7-sechead"><h2>{{ _("In programma") }}</h2></div>
+    <div class="c7-rows">
+      {% for a in r.in_programma %}
+      <a class="c7-rows__row" href="{{ url_for('individual_match.match_detail', match_id=a.voce.id) if a.confermato else url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
+        {{ sfide.giorno(a) }}
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ a.con }}</div>
+          {% if a.confermato %}{{ match_video.subtitle(a.voce, style='margin-top:2px') }}{% endif %}
+          <div class="c7-rows__sub">{{ sfide.dove_e_a_cosa(a.voce) }}</div>
+        </div>
+        <span class="c7-state c7-state--{{ 'ok' if a.confermato else 'warn' }}">{{ _("Fissata") if a.confermato else _("In attesa") }}</span>
       </a>
       {% endfor %}
     </div>
   </section>
   {% endif %}
 
-  {# ---------- Attendono la tua risposta ---------- #}
-  {% if received_proposals %}
-  <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _('Attendono la tua risposta') }}</h2>
-      <span class="c7-sechead__note c7-num">{{ received_proposals|length }}</span>
-    </div>
-    {% for proposal in received_proposals %}
-    <article class="c7-card">
-      <div class="d-flex align-items-center gap-2">
-        <span class="c7-kicker" style="color:var(--c7-err)">{{ _('Attende la tua risposta') }}</span>
-        <span class="c7-kicker" style="margin-left:auto">{{ proposal.discipline|discipline_display }}</span>
-      </div>
-      {{ opponent(proposal.proposer,
-           (proposal.scheduled_at|datetime_local if proposal.scheduled_at else _('Data da concordare'))
-           ~ (' · ' ~ proposal.location_display if proposal.location_display else '')) }}
-      <div class="d-flex gap-2" style="margin-top:14px">
-        <form method="POST" action="{{ url_for('individual_match.accept_proposal', proposal_id=proposal.id) }}" class="flex-fill">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="btn btn-primary w-100">{{ _("Accetta") }}</button>
-        </form>
-        <a href="{{ url_for('individual_match.proposal_detail', proposal_id=proposal.id) }}"
-           class="btn btn-secondary">{{ _("Dettagli") }}</a>
-      </div>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ---------- Da giocare ---------- #}
-  {% if active_matches %}
-  <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _('Da giocare') }}</h2>
-      <span class="c7-sechead__note c7-num">{{ active_matches|length }}</span>
-    </div>
-    {% for match in active_matches %}
-    {# Su IndividualMatch la colonna e' db.Enum(MatchStatus): lo stato e' un
-       membro, da cui `.value`. Il gemello match_detail.html:219 lo confronta
-       gia' cosi'. #}
-    {% set is_playing = match.status.value == MatchStatus.IN_PROGRESS.value %}
-    {% set other = match.player2 if match.player1_id == current_user.id else match.player1 %}
-    {# La partita di altri due la segna un terzo: si segue, non si continua. #}
-    {% set di_un_terzo = match.is_scored_by_third_party %}
-    <article class="c7-card">
-      <div class="d-flex align-items-center gap-2">
-        <span class="c7-kicker" style="color:{{ 'var(--c7-err)' if is_playing else 'var(--c7-ok)' }}">
-          {%- if di_un_terzo %}{{ _('La segna %(name)s', name=match.scorer.username if match.scorer else '') }}
-          {%- else %}{{ _('In corso') if is_playing else _('Data confermata') }}{% endif %}
-        </span>
-        <span class="c7-kicker" style="margin-left:auto">{{ match.discipline|discipline_display }}</span>
-      </div>
-      {{ opponent(other,
-           (match.scheduled_at|datetime_local if match.scheduled_at else '')
-           ~ (' · ' ~ match.location_display if match.location_display else '')) }}
-      {{ match_video.subtitle(match) }}
-      {% if is_playing %}
-      <div class="d-flex align-items-center gap-2" style="margin-top:12px">
-        <span class="c7-num-lg">{{ match.get_user_score(current_user.id) }}</span>
-        <span class="c7-sep">–</span>
-        <span class="c7-num-lg">{{ match.get_user_score(other.id) if other else 0 }}</span>
-      </div>
-      {% endif %}
-      <a href="{{ url_for('individual_match.match_detail', match_id=match.id) }}"
-         class="btn {{ 'btn-secondary' if di_un_terzo else 'btn-primary' }} w-100" style="margin-top:14px">
-        {%- if di_un_terzo %}{{ _("Segui la partita") }}
-        {%- else %}{{ _("Continua") if is_playing else _("Apri la partita") }}{% endif %}
-      </a>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ---------- In attesa di conferma ----------
-     Partite finite a cui manca una firma (2026-10-17). Non sono «da
-     giocare»: «Continua» riportava al segnapunti di una partita chiusa. Chi
-     deve firmare la apre per confermare o rifiutare, chi ha firmato per
-     rigiocare o ritirarla. #}
-  {% if awaiting_matches %}
-  <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _('In attesa di conferma') }}</h2>
-      <span class="c7-sechead__note c7-num">{{ awaiting_matches|length }}</span>
-    </div>
-    {% for match in awaiting_matches %}
-    {% set other = match.player2 if match.player1_id == current_user.id else match.player1 %}
-    {% set tocca_a_me = match.awaits_decision_from(current_user.id) %}
-    <article class="c7-card">
-      <div class="d-flex align-items-center gap-2">
-        <span class="c7-state c7-state--warn">{{ _('In attesa di conferma') }}</span>
-        <span class="c7-kicker" style="margin-left:auto">{{ match.discipline|discipline_display }}</span>
-      </div>
-      {% if match.is_scored_by_third_party %}
-      {{ opponent(other,
-           _('Segnata da %(name)s: manca la tua conferma', name=match.scorer.username if match.scorer else '') if tocca_a_me
-           else _("Hai confermato: manca la decisione dell'avversario")) }}
-      {% else %}
-      {{ opponent(other,
-           _('Manca la tua firma') if tocca_a_me else _("Manca la firma dell'avversario")) }}
-      {% endif %}
-      {{ match_video.subtitle(match) }}
-      <div class="d-flex align-items-center gap-2" style="margin-top:12px">
-        <span class="c7-num-lg">{{ match.get_user_score(current_user.id) }}</span>
-        <span class="c7-sep">–</span>
-        <span class="c7-num-lg">{{ match.get_user_score(other.id) if other else 0 }}</span>
-      </div>
-      <a href="{{ url_for('individual_match.match_detail', match_id=match.id) }}"
-         class="btn {{ 'btn-primary' if tocca_a_me else 'btn-secondary' }} w-100" style="margin-top:14px">
-        {{ _("Apri la sfida") }}
-      </a>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ---------- In attesa dell'altro ---------- #}
-  {% if sent_proposals %}
-  <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _("In attesa") }}</h2>
-      <span class="c7-sechead__note c7-num">{{ sent_proposals|length }}</span>
-    </div>
-    <div class="c7-rows">
-      {% for proposal in sent_proposals[:5] %}
-      <a class="c7-rows__row" href="{{ url_for('individual_match.proposal_detail', proposal_id=proposal.id) }}"
-         style="color:inherit;text-decoration:none">
-        <div class="c7-rows__main">
-          {# Una proposta non ha un "avversario": ha inviti (proposta diretta) o
-             nessuno (proposta aperta, a chi la prende). #}
-          {% set invited = proposal.invitations|map(attribute='invited_user')|select|list %}
-          <div class="c7-rows__title">
-            {%- if invited %}{{ invited|map(attribute='username')|join(', ') }}
-            {%- else %}{{ _('Proposta aperta') }}{% endif %}
-          </div>
-          <div class="c7-rows__sub">
-            {{ proposal.discipline|discipline_display }}
-            {%- if proposal.scheduled_at %} <span class="c7-sep">·</span> {{ proposal.scheduled_at|datetime_local }}{% endif %}
-          </div>
-        </div>
-        <span class="c7-state c7-state--warn">{{ _('In attesa') }}</span>
-        <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-      </a>
-      {% endfor %}
-    </div>
-    {% if sent_proposals|length > 5 %}
-    <a class="c7-sechead__more" href="{{ url_for('individual_match.proposal_list') }}">{{ _("Tutte le proposte") }}</a>
-    {% endif %}
-  </section>
-  {% endif %}
-
-  {# ---------- Cercano un avversario ----------
-     Le proposte aperte degli altri: non aspettano una risposta a te, aspettano
-     qualcuno. Si apre la proposta, dove si accetta. #}
-  {% if open_proposals %}
+  {# ---------- Cercano un avversario ---------- #}
+  {% if r.proposte_aperte %}
   <section class="c7-stack">
     <div class="c7-sechead">
       <h2>{{ _("Cercano un avversario") }}</h2>
-      <span class="c7-sechead__note c7-num">{{ open_proposals|length }}</span>
+      {% if r.proposte_aperte|length > 5 %}<a class="c7-sechead__more" href="{{ url_for('individual_match.proposal_list') }}">{{ _("Tutte le proposte") }}</a>{% endif %}
     </div>
     <div class="c7-rows">
-      {% for proposal in open_proposals[:5] %}
-      <a class="c7-rows__row" href="{{ url_for('individual_match.proposal_detail', proposal_id=proposal.id) }}"
-         style="color:inherit;text-decoration:none">
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ proposal.proposer.username if proposal.proposer else '—' }}</div>
-          <div class="c7-rows__sub">
-            {{ proposal.scheduled_at|datetime_local }}
-            {%- if proposal.location_display %} <span class="c7-sep">·</span> {{ proposal.location_display }}{% endif %}
-            <span class="c7-sep">·</span> {{ proposal.discipline|discipline_display }}
+      {% for a in r.proposte_aperte[:5] %}
+      <div class="c7-rows__row">
+        <a class="c7-chiamata__testa flex-fill" style="min-width:0" href="{{ url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
+          {{ sfide.giorno(a) }}
+          <div>
+            <div class="c7-rows__title">{{ a.con }}</div>
+            <div class="c7-rows__sub">{{ sfide.dove_e_a_cosa(a.voce) }}</div>
           </div>
-        </div>
-        <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-      </a>
+        </a>
+        {{ sfide.risposta(url_for('individual_match.accept_proposal', proposal_id=a.voce.id), _("Ci sto"), 'btn-primary c7-chiamata__breve') }}
+      </div>
       {% endfor %}
     </div>
-    {% if open_proposals|length > 5 %}
-    <a class="c7-sechead__more" href="{{ url_for('individual_match.proposal_list') }}">{{ _("Tutte le proposte") }}</a>
-    {% endif %}
   </section>
   {% endif %}
 
-  {# ---------- Giocati ---------- #}
-  {% if recent_matches %}
+  {# ---------- Le partite di altri due (ADR-084) ---------- #}
+  {% if r.segnate %}
   <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _('Giocati') }}</h2>
-      <a class="c7-sechead__more" href="{{ url_for('individual_match.match_list') }}">{{ _("Tutti") }}</a>
-    </div>
+    <div class="c7-sechead"><h2>{{ _('Partite che segni') }}</h2></div>
     <div class="c7-rows">
-      {% for match in recent_matches[:3] %}
-      {% set other = match.player2 if match.player1_id == current_user.id else match.player1 %}
-      {% set i_won = match.winner_id == current_user.id %}
-      <a class="c7-rows__row c7-rows__row--dim" href="{{ url_for('individual_match.match_detail', match_id=match.id) }}"
-         style="color:inherit;text-decoration:none">
+      {% for sfida in r.segnate %}
+      {# Rifiutata: la vede solo chi segna, e aspetta che la corregga o la
+         cancelli (2026-10-18). #}
+      {% set chiusa = sfida.is_rejected or sfida.is_declared_by_scorer %}
+      <a class="c7-rows__row" href="{{ url_for('individual_match.match_detail' if chiusa else 'individual_match.tpa_referto', match_id=sfida.id) }}">
         <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ other.username if other else _('Avversario') }}</div>
-          {{ match_video.subtitle(match, style='margin-top:2px') }}
-          <div class="c7-rows__sub">
-            {%- if match.ended_at %}{{ match.ended_at|date_local }} <span class="c7-sep">·</span> {% endif -%}
-            {% if match.winner_id %}{{ _('hai vinto') if i_won else _('hai perso') }}
-            {%- else %}{{ _('senza vincitore') }}{% endif %}
-            <span class="c7-num">{{ match.get_user_score(current_user.id) }}–{{ match.get_user_score(other.id) if other else 0 }}</span>
-          </div>
+          <div class="c7-rows__title">{{ sfida.player1.username if sfida.player1 else '—' }} {{ _('vs') }} {{ sfida.player2.username if sfida.player2 else '—' }}</div>
+          {{ match_video.subtitle(sfida, style='margin-top:2px') }}
+          <div class="c7-rows__sub">{{ sfida.discipline|discipline_display }} · <span class="c7-num">{{ sfida.player1_score }}–{{ sfida.player2_score }}</span></div>
         </div>
-        <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
+        {% if sfida.is_rejected %}<span class="c7-state c7-state--err">{{ _('Rifiutata') }}</span>
+        {% elif chiusa %}<span class="c7-state c7-state--warn">{{ _('In attesa di conferma') }}</span>
+        {% else %}<span class="c7-state c7-state--accent">{{ _('In corso') }}</span>{% endif %}
+        <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
       </a>
       {% endfor %}
     </div>
   </section>
   {% endif %}
+  {% if r.puo_segnare and feature_visible('individual_match.scored_match') %}
+  <div class="c7-rows">
+    {{ porta(url_for('individual_match.scored_match'), _("Segna la partita di altri due"), _("Tieni tu il referto TPA: a fine partita confermano loro")) }}
+  </div>
+  {% endif %}
+</div>
 
-  {# ---------- Niente di niente ---------- #}
-  {% if has_nothing %}
+<div class="c7-stack c7-sections">
+
+  {# Il comando della pagina: sul telefono galleggia sopra la nav. #}
+  <div class="c7-comando">
+    <a class="btn btn-primary w-100" href="{{ url_for('individual_match.create_proposal') }}">{{ _("Fissa una sfida") }}</a>
+  </div>
+
+  {# ---------- I tuoi rivali ---------- #}
+  {% if r.rivali.rivali %}
+  <section class="c7-card" data-rivali>
+    <div class="c7-sechead"><h2>{{ _("I tuoi rivali") }}</h2></div>
+    <p class="c7-stat__nota">{{ _("Al centro ci sei tu. Più la bilia è vicina, meno tempo è passato; più è grande, più avete giocato. Il numero è il tuo vantaggio in partite, gare comprese.") }}</p>
+    {{ grafici.mappa_rivali(r.rivali) }}
+    <div aria-live="polite">
+      {% for rivale in r.rivali.rivali %}
+      <div class="c7-rivale" data-rivale-scheda="{{ rivale.giocatore.id }}"{{ ' hidden' if not loop.first }}>
+        <p><b>{{ rivale.giocatore.username }}</b>:
+          {{ _("%(vinte)s vinte e %(perse)s perse", vinte=rivale.esiti.vinte, perse=rivale.esiti.perse) }}
+          {%- if rivale.esiti.pari %}, {{ ngettext("%(num)d pari", "%(num)d pari", rivale.esiti.pari) }}{% endif %}, {{ rivale.da_quanto }}.
+          {% if rivale.vantaggio > 0 %}{{ _("Sei avanti tu.") }}{% elif rivale.vantaggio < 0 %}{{ _("È avanti %(name)s.", name=rivale.giocatore.username) }}{% else %}{{ _("Siete pari.") }}{% endif %}
+        </p>
+        <div class="c7-chiamata__risposte" style="margin-top:12px">
+          <a class="btn btn-secondary" href="{{ url_for('player.history', opponent_id=rivale.giocatore.id) }}">{{ _("Storico") }}</a>
+          {% if rivale.giocatore.is_placeholder %}
+          <a class="btn btn-primary" href="{{ url_for('individual_match.quick_match', opponent_id=rivale.giocatore.id) }}">{{ _("Gioca adesso") }}</a>
+          {% else %}
+          <a class="btn btn-primary" href="{{ url_for('individual_match.create_proposal', opponent_id=rivale.giocatore.id) }}">{{ _("Sfida") }}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
   <div class="c7-empty">
     <div class="c7-empty__ico"><i class="fas fa-handshake"></i></div>
-    <div class="c7-empty__title">{{ _("Nessuna sfida ancora") }}</div>
-    <p class="c7-empty__text">
-      {{ _("Proponi una data a un altro giocatore: quando accetta, la sfida compare qui.") }}
-    </p>
+    <div class="c7-empty__title">{{ _("Qui compariranno i tuoi rivali") }}</div>
+    <p class="c7-empty__text">{{ _("Gioca la prima partita: vedrai con chi giochi di più, chi è avanti e da quanto non vi sfidate.") }}</p>
     <div class="c7-empty__actions">
-      <a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-secondary">
-        <i class="fas fa-plus"></i> {{ _("Proponi una data") }}
-      </a>
+      <a href="{{ url_for('individual_match.discover_players') }}" class="btn btn-secondary">{{ _("Trova giocatori") }}</a>
     </div>
   </div>
   {% endif %}
 
-  {# ---------- Le tue statistiche ---------- #}
-  {% if esiti.giocate %}
+  {# ---------- Le ultime ---------- #}
+  {% if r.ultime %}
   <section class="c7-stack">
     <div class="c7-sechead">
-      <h2>{{ _('Le tue statistiche') }}</h2>
-      <a class="c7-sechead__more" href="{{ url_for('player.statistiche', sezione='partite') }}">{{ _("Dettagli") }}</a>
+      <h2>{{ _("Ultime sfide") }}</h2>
+      <a class="c7-sechead__more" href="{{ url_for('individual_match.match_list') }}">{{ _("Tutte") }}</a>
     </div>
-    <div class="c7-grid" style="grid-template-columns:1fr 1fr">
-      <div class="c7-card">
-        <div class="c7-num-xl">{{ "%.0f"|format(esiti.percentuale_vittorie) }}%</div>
-        <div class="c7-rows__sub">{{ _("Sfide vinte") }}</div>
-      </div>
-      <div class="c7-card">
-        <div class="c7-num-xl">{{ esiti.giocate }}</div>
-        <div class="c7-rows__sub">{{ _("Sfide giocate") }}</div>
-      </div>
-    </div>
+    <div class="c7-rows">{% for riga in r.ultime %}{{ sfide.riga(riga) }}{% endfor %}</div>
   </section>
   {% endif %}
 
-  {# ---------- Il resto dell'area ----------
-     Non e' un pannello "Azioni Rapide": e' la navigazione dell'area, che la
-     barra laterale non contiene (ha la sola voce "Match Individuali"). Forma
-     da elenco, come il menu del profilo nel prototipo. #}
+  {# ---------- Il resto della sezione ---------- #}
   <section class="c7-rows">
-    <a class="c7-rows__row d-lg-none" href="{{ url_for('individual_match.create_proposal') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-plus" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Nuova proposta") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
-    <a class="c7-rows__row" href="{{ url_for('individual_match.proposal_list') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-envelope" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Tutte le proposte") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
-    <a class="c7-rows__row" href="{{ url_for('individual_match.match_list') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-list" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Tutte le sfide") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
-    <a class="c7-rows__row" href="{{ url_for('individual_match.manage_availability') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-calendar" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Le mie disponibilità") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
-    <a class="c7-rows__row" href="{{ url_for('individual_match.discover_players') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-compass" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Trova giocatori") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
-    <a class="c7-rows__row" href="{{ url_for('player.statistiche', sezione='partite') }}"
-       style="color:inherit;text-decoration:none">
-      <i class="fas fa-chart-line" style="font-size:calc(14 * var(--c7-tpx));color:var(--c7-accent);width:18px"></i>
-      <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Statistiche") }}</div></div>
-      <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-faint)"></i>
-    </a>
+    {{ porta(url_for('individual_match.match_list'), _("Tutte le sfide"),
+             ngettext("%(num)d giocata", "%(num)d giocate", r.esiti.giocate) if r.esiti.giocate) }}
+    {{ porta(url_for('individual_match.proposal_list'), _("Tutte le proposte")) }}
+    {{ porta(url_for('individual_match.discover_players'), _("Trova giocatori")) }}
+    {{ porta(url_for('individual_match.manage_availability'), _("Le mie disponibilità")) }}
+    {{ porta(url_for('player.statistiche', sezione='partite'), _("Statistiche")) }}
   </section>
 </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rivali.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

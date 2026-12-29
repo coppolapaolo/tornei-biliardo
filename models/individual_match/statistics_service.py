@@ -108,28 +108,6 @@ class IndividualMatchStatisticsService:
         }
 
     @staticmethod
-    def get_user_availability(user_id: int) -> Dict[str, Any]:
-        """Get user's (venue-based) availability settings and schedule."""
-        availability_records = UserLocationAvailability.query.filter_by(
-            user_id=user_id
-        ).all()
-
-        by_venue: Dict[str, Any] = {}
-        for record in availability_records:
-            name = record.billiard_hall.name if record.billiard_hall else None
-            by_venue.setdefault(name, []).append(record)
-
-        return {
-            "availability_records": availability_records,
-            "by_venue": by_venue,
-            "available_venues": [
-                (r.billiard_hall.name if r.billiard_hall else None)
-                for r in availability_records
-                if r.is_available
-            ],
-        }
-
-    @staticmethod
     def get_user_dashboard_data(user_id: int) -> Dict[str, Any]:
         """Get comprehensive dashboard data for user.
 
@@ -139,7 +117,6 @@ class IndividualMatchStatisticsService:
 
         proposals = ProposalService.get_waiting_proposals(user_id)
         all_matches = IndividualMatchStatisticsService.get_user_matches(user_id)
-        availability = IndividualMatchStatisticsService.get_user_availability(user_id)
 
         open_matches = [
             m
@@ -201,12 +178,10 @@ class IndividualMatchStatisticsService:
 
         return {
             **proposals,
-            "matches": all_matches,
             "active_matches": active_matches,
             "awaiting_matches": awaiting_matches,
             "scored_matches": scored_matches,
             "recent_matches": recent_matches,
-            "availability": availability,
             "esiti": esiti_delle_sfide_di(user_id),
         }
 
