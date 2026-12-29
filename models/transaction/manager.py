@@ -20,6 +20,7 @@ from flask_babel import gettext as _
 
 from ..base import db
 from ..exceptions import DatabaseBusyError
+from .lettura_unica import chiudi_lettura, lettura_aperta
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, ResourceClosedError
 from sqlalchemy.orm import SessionTransaction
@@ -71,6 +72,9 @@ def _prendi_il_turno_di_scrittura() -> None:
     connessione = db.session.connection()
     if connessione.dialect.name != "sqlite":
         return
+    # La pagina che adesso salva stava leggendo: il suo blocco di lettura va
+    # lasciato prima di chiedere quello di scrittura.
+    chiudi_lettura(connessione)
     dbapi = connessione.connection.dbapi_connection
     if dbapi is None or getattr(dbapi, "in_transaction", True):
         return
@@ -109,8 +113,11 @@ def _ci_sono_modifiche() -> bool:
     """`True` se la sessione ha scritto qualcosa che nessuno ha ancora salvato."""
     if db.session.new or db.session.dirty or db.session.deleted:
         return True
-    connessione = db.session.connection().connection.dbapi_connection
-    return bool(getattr(connessione, "in_transaction", False))
+    connessione = db.session.connection()
+    if lettura_aperta(connessione):
+        return False
+    dbapi = connessione.connection.dbapi_connection
+    return bool(getattr(dbapi, "in_transaction", False))
 
 
 @contextmanager

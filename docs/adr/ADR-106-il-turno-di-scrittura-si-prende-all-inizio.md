@@ -112,3 +112,36 @@ Ora non apre e non chiude niente. Due conseguenze volute:
 - una funzione `@read_only` che scrivesse perderebbe le modifiche in silenzio,
   quindi solleva `RuntimeError`. Le 34 in uso sono state controllate: leggono
   soltanto.
+
+## Emendamento del 2026-12-29: una pagina legge in una transazione sola
+
+Misurato in produzione con `scripts/misura_disco.py`: una SELECT costa 1,9 ms
+fuori da una transazione e 0,002 dentro. Sono i blocchi del file, presi e
+lasciati a ogni query. Una pagina da cento query ci perdeva 190 ms.
+
+Ora una richiesta GET apre una transazione di lettura dopo gli altri
+`before_request` e la lascia a pagina pronta (`models/transaction/
+lettura_unica.py`). La decisione di questo ADR non cambia: chi scrive non deve
+tenere un blocco di lettura. Perciò la lettura si chiude
+
+- quando `@transactional` o `savepoint()` prendono il turno, prima di
+  `BEGIN IMMEDIATE`; gli oggetti già caricati si rileggono come sempre;
+- prima di ogni altro comando che non sia una lettura, per i pochi salvataggi
+  fatti senza il gestore.
+
+Chiusa, non si riapre: il resto della richiesta è come prima. I POST non la
+aprono mai.
+
+**Il prezzo.** Chi salva aspetta che finiscano le pagine in lettura in quel
+momento. Prova con tre processi, quattro persone che segnano e quattro che
+aprono pagine, col costo per query della produzione: pagina tipica da 339 a 102
+ms, salvataggio tipico invariato a 50, nessun triangolo perso. Col server saturo
+i salvataggi restano come prima, le pagine più lente passano da 0,8 a 1,2 s.
+
+**Alternative scartate.** Escludere le pagine di gara: il blocco è di tutto il
+database, quindi non proteggerebbe i salvataggi. Tenerla aperta anche nei POST:
+è il caso che SQLite rifiuta. Ridurre soltanto le query: resta utile, ma va
+fatto pagina per pagina.
+
+**Per spegnerla** senza un deploy: `LETTURA_UNICA=false` nel file WSGI, poi
+Reload. Presidio: `tests/new/unit/test_lettura_unica.py`.

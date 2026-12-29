@@ -80,6 +80,12 @@ def get_rankings():
     return Classification.query.all()
 ```
 
+### La lettura unica delle pagine
+A GET request reads inside one transaction, opened after the other
+`before_request` hooks (`lettura_unica.py`, ADR-106). There is nothing to do in
+a route: the read is closed before `@transactional` takes its turn and before
+any other write. Never write `BEGIN` by hand in a page.
+
 ### @serializable
 Shorthand for SERIALIZABLE isolation level.
 

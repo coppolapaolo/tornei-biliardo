@@ -114,6 +114,12 @@ dell'account, ADR-086 emendamento 2026-10-19; un solo helper,
 `utils/indirizzo_pubblico.py`). Se la variabile c'è con un valore sbagliato,
 vince lei: è l'unico modo di rompere i link.
 
+`LETTURA_UNICA=false` spegne la transazione di lettura unica delle pagine
+(ADR-106, ultimo emendamento) **senza un deploy**: si aggiunge al WSGI
+`os.environ["LETTURA_UNICA"] = "false"` prima dell'import dell'app, poi Reload.
+Serve se i salvataggi rallentano o compaiono risposte 503 «Riprova fra un
+momento». Senza la variabile è accesa.
+
 **⚠️ Migration sui PII senza chiave (incidente 2026-06-25)**: il fail-fast
 richiede `FLASK_ENV=production`. In console/task quella variabile non c'è,
 quindi la mancanza di `ENCRYPTION_KEY` degrada in silenzio sulla chiave di

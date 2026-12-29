@@ -623,6 +623,12 @@ def create_app(config_name=None, *, da_script: bool = False):
         rendi_definitive_se_serve()
         return None
 
+    # Per ultima: alcuni controlli qui sopra scrivono.
+    from models.transaction.lettura_unica import leggi_le_pagine_in_una_transazione
+
+    if app.config["LETTURA_UNICA"]:
+        leggi_le_pagine_in_una_transazione(app)
+
     @app.context_processor
     def inject_endpoint_visibility():
         def feature_visible(endpoint: str) -> bool:
