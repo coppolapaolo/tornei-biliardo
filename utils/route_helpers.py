@@ -8,9 +8,18 @@ Reduces boilerplate for common patterns:
 """
 
 import logging
-from typing import Any, Callable, Optional, Union
+from typing import Any, Callable, Literal, Optional, Union
 
-from flask import abort, flash, jsonify, make_response, redirect, request
+from flask import (
+    abort,
+    flash,
+    jsonify,
+    make_response,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 from flask_babel import gettext as _
 
 from models.base import db
@@ -45,6 +54,24 @@ def get_or_ajax_404(
             )
         )
     return entity
+
+
+def torna_alla_sezione(
+    codice: Literal[403, 404], messaggio: str, endpoint: str, *, puo_aprirla: bool
+) -> Any:
+    """La risposta a un 403 o 404 dentro una sezione del sito.
+
+    Chi può aprire la pagina iniziale della sezione ci torna, col messaggio.
+    Agli altri si mostra la pagina di errore: riportarli lì vorrebbe dire
+    negargliela di nuovo, e il reindirizzamento girerebbe su sé stesso.
+    """
+    if not puo_aprirla:
+        # Nomi per esteso: `test_no_orphan_templates` li cerca nel sorgente.
+        if codice == 403:
+            return render_template("errors/403.html"), 403
+        return render_template("errors/404.html"), 404
+    flash(messaggio, "danger")
+    return redirect(url_for(endpoint))
 
 
 def is_ajax_request() -> bool:

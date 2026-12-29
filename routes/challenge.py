@@ -43,6 +43,7 @@ from utils.route_helpers import (
     handle_ajax_service_action,
     handle_service_action,
     safe_json_error,
+    torna_alla_sezione,
 )
 from utils.image_paths import ImagePathManager
 
@@ -1856,9 +1857,12 @@ def challenge_not_found(error):
     """Handle 404 errors in challenge blueprint."""
     if request.is_json:
         return jsonify({"success": False, "error": "Challenge not found"}), 404
-    else:
-        flash(_("Esercizio non trovato."), "danger")
-        return redirect(url_for("challenge.today"))
+    return torna_alla_sezione(
+        404,
+        _("Esercizio non trovato."),
+        "challenge.today",
+        puo_aprirla=current_user.is_authenticated,
+    )
 
 
 @challenge_bp.errorhandler(403)
@@ -1866,6 +1870,9 @@ def challenge_access_denied(error):
     """Handle 403 errors in challenge blueprint."""
     if request.is_json:
         return jsonify({"success": False, "error": "Access denied"}), 403
-    else:
-        flash(_("Non hai i permessi per questo esercizio."), "danger")
-        return redirect(url_for("challenge.today"))
+    return torna_alla_sezione(
+        403,
+        _("Non hai i permessi per questo esercizio."),
+        "challenge.today",
+        puo_aprirla=current_user.is_authenticated,
+    )
