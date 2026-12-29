@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.91.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.90.0...v1.91.0) (2026-12-29)
+
+
+### Funzioni nuove
+
+* tempo del database nelle risposte all'amministratore, e misura del disco ([#903](https://github.com/coppolapaolo/tornei-biliardo/issues/903)) ([a0b7fc6](https://github.com/coppolapaolo/tornei-biliardo/commit/a0b7fc6d58ab074d06be2875822ceb473f099bba))
+
+
+### Prestazioni
+
+* letture senza commit, template compilati su disco, via jQuery ([#904](https://github.com/coppolapaolo/tornei-biliardo/issues/904)) ([ea0ec0a](https://github.com/coppolapaolo/tornei-biliardo/commit/ea0ec0aed3aaac9a798d0f2184e0cf9c36cf3aca))
+
 ## [1.90.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.89.1...v1.90.0) (2026-12-29)
 
 
