@@ -162,11 +162,13 @@ il database. Presidio: `tests/new/unit/test_glitchtip_no_dati_personali.py`.
 
 ---
 
-## GitHub Actions (`.github/workflows/ci.yml`) — 2 job, nessuno tocca la produzione
+## GitHub Actions (`.github/workflows/ci.yml`) — nessun job tocca la produzione
 
 | Job | Quando gira | Cosa fa |
 |-----|-------------|---------|
-| `test-and-typecheck` | push su `main` **e** PR **verso `main`** | Black e flake8, unit test, integrazione ed e2e, test frontend (`npm test`) e pyright; su una PR di sola documentazione li salta. Status check richiesto. Il workflow ha `on: push: branches: [main]` e `pull_request: branches: [main]`, quindi **una PR con base diversa da `main` non fa girare nessun check** e resta bloccata per sempre: le PR impilate vanno riportate su `main` prima del merge |
+| `scope` | push su `main` **e** PR **verso `main`** | decide se c'è qualcosa da provare: su una PR di sola documentazione i job delle prove si saltano |
+| `stile-e-tipi`, `unit`, `integration`, `e2e`, `frontend` | come sopra | le prove, insieme, ognuna sul suo runner |
+| `test-and-typecheck` | come sopra | riassume le altre: è lo status check richiesto, e una prova nuova va nei suoi `needs`. Il workflow ha `on: push: branches: [main]` e `pull_request: branches: [main]`, quindi **una PR con base diversa da `main` non fa girare nessun check** e resta bloccata per sempre: le PR impilate vanno riportate su `main` prima del merge |
 | `pr-title` | PR verso `main` | titolo in formato Conventional Commits. Status check richiesto |
 
 Il codice, le dipendenze, le migration e il reload li porta **solo**

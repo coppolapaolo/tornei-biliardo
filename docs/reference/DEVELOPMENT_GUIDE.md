@@ -192,7 +192,8 @@ GitHub (main) → scheduled task auto_deploy.py su PythonAnywhere, una volta al 
 
 | Job | Trigger | Azioni |
 |-----|---------|--------|
-| `test-and-typecheck` | Push/PR su main | pytest (unit, integrazione, e2e) + test frontend + pyright |
+| `stile-e-tipi`, `unit`, `integration`, `e2e`, `frontend` | Push/PR su main | Le prove, in parallelo |
+| `test-and-typecheck` | Push/PR su main | Riassume le prove: è il check obbligatorio |
 | `pr-title` | PR su main | Titolo in formato Conventional Commits |
 
 Fino al 2026-09-14 la CI faceva anche un reload della web app a ogni merge:
