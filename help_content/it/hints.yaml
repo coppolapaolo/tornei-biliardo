@@ -690,7 +690,7 @@ hints:
 
   - id: oggi.seduta
     label: "Seduta a metà"
-    short: "La scheda che hai cominciato e non hai chiuso, con quello che resta da fare. Riprende dalla prima casella vuota."
+    short: "La scheda che hai cominciato e non hai chiuso. Le bilie piene sono gli esercizi fatti. Riprende dalla prima casella vuota."
     anchor: oggi-seduta
     screens: [challenge.today]
     page: schede_di_allenamento
@@ -730,7 +730,7 @@ hints:
 
   - id: oggi.sette_giorni
     label: "Ultimi sette giorni"
-    short: "Una bilia colorata per ogni giorno in cui ti sei allenato. Quella cerchiata è oggi."
+    short: "Un rombo d'oro per ogni giorno in cui ti sei allenato. Quello cerchiato è oggi. Tocca la sponda per vedere come stai andando."
     anchor: oggi-sette-giorni
     screens: [challenge.today]
     page: challenge
@@ -738,7 +738,7 @@ hints:
 
   - id: oggi.obiettivi
     label: "I tuoi obiettivi"
-    short: "Dove sei e dove vuoi arrivare. Si cambiano da «Come sto andando»."
+    short: "Dove sei e dove vuoi arrivare. Tocca un obiettivo su un esercizio per allenarti. Si cambiano dalle tue statistiche, in «Allenamento»."
     anchor: oggi-obiettivi
     screens: [challenge.today]
     page: il_tuo_allenamento
@@ -746,7 +746,7 @@ hints:
 
   - id: esercizi.viste
     label: "Quali esercizi"
-    short: "«Per me» tiene quelli del tuo livello e del gradino dopo, tolti quelli che sai già fare."
+    short: "«Per me» tiene quelli del tuo livello e del gradino dopo, tolti quelli che sai già fare. Le altre voci sono i preferiti e le abilità."
     anchor: esercizi-viste
     screens: [challenge.challenge_catalog]
     page: challenge

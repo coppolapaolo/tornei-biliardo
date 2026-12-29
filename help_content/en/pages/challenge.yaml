@@ -25,16 +25,17 @@ blocks:
     text: >-
       Tap **Training** in the menu. At the top there are four tabs: **Today**,
       **Drills**, **Sheets** and **Exams**. It opens on **Today**. At the top
-      you find one thing to do: the **session left half done**, if you have
-      one open, or **«Pick up from here»**, the last drill you tried. Below is
-      **«For you»**: a few drills, with the reason next to each. Then the last
-      **seven days**, one coloured ball for each day you practised, and your
-      goals. More about it in [Your
-      training](/aiuto/giocare/il_tuo_allenamento).
+      you find one thing to do, with its layout: the **session left half
+      done**, if you have one open, or **«Pick up from here»**, the last drill
+      you tried. In a session, full balls are the drills you have done and
+      outlines are the ones still to do. Below are the last **seven days**, on
+      the rail of the table: a gold diamond for each day you practised. Tap it
+      to see how you are doing. Then your goals and **«For you»**: a few drills,
+      with the reason next to each. More about it in [Your training](/aiuto/giocare/il_tuo_allenamento).
 
   - type: shot
     shot: esercizi-oggi
-    caption: "«Today»: the session left half done, «For you» with the reasons, the last seven days and your goals."
+    caption: "«Today»: the session left half done, «How much time do you have?», the last seven days, your goals and «For you»."
 
   - type: text
     text: >-
@@ -51,10 +52,11 @@ blocks:
   - type: text
     text: >-
       The **Drills** tab shows every drill with its layout. Under the name you
-      read the level, the skills and how you are doing. The **«Search»** box
-      leaves on screen only the drills containing that word, in the title or
-      in the instructions. The heart on the layout adds the drill to your
-      favourites. At the end there is **«New drill»**, to create your own.
+      read the level, the skills and how you are doing: the dots are the last
+      five times, and the last one is gold when it is your record. The
+      **magnifying glass** leaves on screen only the drills containing a word,
+      in the title or in the instructions. The heart next to the name adds the
+      drill to your favourites. At the end there is **«New drill»**, to create your own.
 
   - type: shot
     shot: challenge-catalogo
@@ -63,7 +65,8 @@ blocks:
   - type: list
     items:
       - "**For me**: the drills at your level and one step up, without those you already master. Your level is the highest one where you make a drill at least seven times out of ten, or get at least 70% of the points."
-      - "**Never tried**, **Favourites** and **Created by me**: what the name says."
+      - "**Favourites**: the ones with the heart."
+      - "**Shot**, **Position** and the other skills: only the drills that train them. You find the ones present in the catalogue."
 
   - type: options
     items:
@@ -88,7 +91,8 @@ blocks:
 
   - type: text
     text: >-
-      The filters are behind the **«Filters»** button. Tap an entry: filters
+      The other filters are behind the **«Filters»** button, the one with the
+      sliders: **«Never tried»** and **«Created by me»** too. Tap an entry: filters
       **add up**, for example Position, with draw, level 2. Tapping the
       selected entry again turns it off. At the bottom you choose the order:
       **most tried**, **rating**, **newest**.

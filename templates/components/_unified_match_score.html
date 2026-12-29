@@ -14,7 +14,6 @@ Parametri:
 - is_trio: bool (default False)
 - player1_name / player2_name: string (opzionali)
 - winner_id: int (opzionale)
-- can_view_ratings: bool (opzionale)
 #}
 
 {% set show_badges = show_confirmation_badges|default(True) %}
@@ -76,6 +75,11 @@ Parametri:
 {% set is_multi_set = match.is_multi_set is defined and match.is_multi_set %}
 {% set p1_score = match.player1_score or 0 %}
 {% set p2_score = match.player2_score or 0 %}
+{# Quale Elo, e se si può vedere, lo decide `utils/elo_visibility.py`, come sul
+   tabellone: chi lo ha nascosto non deve comparire nemmeno qui. #}
+{% set p1_elo = elo_for_match(match, match.player1, current_user) %}
+{% set p2_elo = elo_for_match(match, match.player2, current_user) %}
+{% set elo_label = elo_pool_label(match) %}
 <div class="c7-score">
     {# Lo stato lo dice la card del punteggio, che c'e' in ogni vista: la
        testata non lo ripete. Il testo e' quello di `status_text`, lo stesso
@@ -86,8 +90,8 @@ Parametri:
         <div class="c7-score__side">
             <span class="c7-score__num {{ 'is-behind' if p1_score < p2_score }}">{{ p1_score }}</span>
             <span class="c7-score__name {{ 'is-behind' if p1_score < p2_score }}">{{ p1_name }}</span>
-            {% if can_view_ratings is defined and can_view_ratings and match.player1.elo_rating %}
-            <span class="c7-score__elo c7-num">ELO {{ match.player1.elo_rating }}</span>
+            {% if p1_elo %}
+            <span class="c7-score__elo c7-num" title="{{ elo_label }}">ELO {{ p1_elo }}</span>
             {% endif %}
             {% if show_badges and match.player1_confirmed is defined and match.player1_confirmed %}
             <span class="c7-state c7-state--ok" style="margin-top: 6px;">{{ _('Confermato') }}</span>
@@ -97,8 +101,8 @@ Parametri:
         <div class="c7-score__side">
             <span class="c7-score__num {{ 'is-behind' if p2_score < p1_score }}">{{ p2_score }}</span>
             <span class="c7-score__name {{ 'is-behind' if p2_score < p1_score }}">{{ p2_name }}</span>
-            {% if can_view_ratings is defined and can_view_ratings and match.player2 and match.player2.elo_rating %}
-            <span class="c7-score__elo c7-num">ELO {{ match.player2.elo_rating }}</span>
+            {% if p2_elo %}
+            <span class="c7-score__elo c7-num" title="{{ elo_label }}">ELO {{ p2_elo }}</span>
             {% endif %}
             {% if show_badges and match.player2_confirmed is defined and match.player2_confirmed %}
             <span class="c7-state c7-state--ok" style="margin-top: 6px;">{{ _('Confermato') }}</span>

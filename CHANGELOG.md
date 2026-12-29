@@ -25,6 +25,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **«Oggi» ti dice subito che cosa fare, col disegno davanti.** La seduta a metà
+  ha una bilia per ogni esercizio, piena se è fatto. Gli ultimi sette giorni sono
+  i rombi della sponda, e ogni obiettivo ha il suo arco e porta ad allenarsi.
+  Nell'elenco degli esercizi le abilità si toccano senza aprire i filtri, il
+  cuore sta accanto al nome e un filo di punti mostra le ultime cinque volte. La
+  pagina di un esercizio propone il passo dopo della stessa famiglia. «Diventa
+  Esaminatore» non sta più fra gli esercizi: è nel profilo, alla voce Ruoli.
 - **I disegni degli esercizi si vedono da vicino.** Nell'elenco, in «Oggi» e
   sulla pagina dell'esercizio l'immagine si stringe sulle bilie, così la
   disposizione si riconosce anche sul telefono; un tocco apre il tavolo a
@@ -228,12 +235,20 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chi nasconde il suo Elo non lo ritrova nella pagina della partita.** Con
+  «Elo» spento nella privacy il numero spariva dal tabellone, ma restava accanto
+  al punteggio nella pagina della partita, davanti a chiunque avesse fatto
+  l'accesso. Ora le due viste seguono la stessa regola. Nelle sfide individuali
+  lì compare l'Elo globale, quello che la sfida muove, e non più quello delle
+  gare.
 - **Le pagine delle sfide e degli esercizi non girano più a vuoto.** Chi le apriva
   senza aver fatto l'accesso, per esempio da un segnalibro a sessione scaduta,
   vedeva l'errore del browser «troppi reindirizzamenti»: la pagina negata
-  rimandava a sé stessa. Ora compare la pagina di errore del sito, con «Accedi».
-  Lo stesso capitava all'amministratore sulle sfide, che non sono per lui: legge
-  che la pagina è riservata.
+  rimandava a sé stessa. Ora si va all'accesso e poi alla pagina che si
+  voleva; vale anche per dashboard, schede, esami, statistiche e ogni altra
+  pagina dei giocatori, che prima risultavano «non trovate». Il giro a vuoto capitava
+  anche all'amministratore sulle sfide, che non sono per lui: legge che la pagina
+  è riservata.
 - **La pagina delle sfide mostra solo quello che aspetta davvero.** «Attendono
   la tua risposta» elencava anche proposte già accettate, rifiutate o scadute,
   tutte col pulsante «Accetta». Le proposte aperte degli altri hanno una sezione

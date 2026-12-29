@@ -439,7 +439,6 @@ def create_app(config_name=None, *, da_script: bool = False):
             "is_admin": current_user.is_authenticated and current_user.is_admin,
             "unread_notifications_count": unread_count,
             "get_locale": get_locale,
-            "can_view_ratings": current_user.is_authenticated,
         }
 
     # Context processor per enum
@@ -546,12 +545,16 @@ def create_app(config_name=None, *, da_script: bool = False):
         }
 
     # Production endpoint allowlist (ADR-028) — pass-through in dev/test.
-    from utils.feature_flags import is_endpoint_visible
+    from utils.feature_flags import basta_accedere, is_endpoint_visible
 
     @app.before_request
     def enforce_endpoint_allowlist():
-        if not is_endpoint_visible(request.endpoint, current_user):
-            abort(404)
+        if is_endpoint_visible(request.endpoint, current_user):
+            return None
+        # Solo le letture: dopo il login si torna all'indirizzo con un GET.
+        if request.method == "GET" and basta_accedere(request.endpoint, current_user):
+            return login_manager.unauthorized()
+        abort(404)
 
     # Onboarding obbligatorio (ADR-035): finché non completato, ogni utente
     # autenticato non-admin viene reindirizzato alla pagina dedicata. Attivo in

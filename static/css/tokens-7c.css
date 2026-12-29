@@ -62,7 +62,15 @@
   --c7-ball-3:        #B23B3B;   /* rossa */
   --c7-ball-4:        #5A418A;   /* viola */
   --c7-ball-5:        #CF6F2B;   /* arancio */
+  --c7-ball-6:        #2E7D5B;   /* verde */
   --c7-ball-7:        #7A3F33;   /* marrone: la bilia della palla 7 */
+
+  /* ── Il tavolo: la sponda coi rombi, e l'oro acceso dei
+     rombi e dei record. `--c7-oro` è quello delle medaglie ── */
+  --c7-legno:         #33251C;
+  --c7-gomma:         #17607F;
+  --c7-panno:         #2F8DBB;
+  --c7-oro-vivo:     #E3B034;
 
   /* --- Grigi dei grafici ----------------------------------------------- *
      Una sparkline ha bisogno di gradazioni che non siano ne' testo ne' linea:
