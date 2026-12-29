@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 {% import "components/_grafici.html" as g with context %}
 
 {# «Ho finito», per gli esercizi col totale: oggi contro il solito, il record se
@@ -56,9 +57,7 @@
     {% set dopo = fine.prossimo.challenge %}
     <a class="c7-card c7-dopo" data-help="fine-esercizio-dopo"
        href="{{ url_for('challenge.training_session', challenge_id=dopo.id) }}">
-      {% if dopo.image_filename %}
-      <img class="c7-dopo__img" src="{{ challenge_image_url(dopo) }}" alt="" onerror="this.style.display='none'">
-      {% endif %}
+      {{ ex.disegno(dopo, dopo.miniatura, 'c7-dopo__img') }}
       <span class="flex-fill" style="min-width:0">
         <span class="c7-kicker d-block">{{ fine.prossimo.kicker }}</span>
         <span class="c7-rows__title d-block">{{ dopo.get_display_name() }}</span>
