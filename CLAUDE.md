@@ -622,7 +622,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [112](docs/adr/ADR-112-l-allenamento-si-confronta-sugli-stessi-esercizi.md) | l'allenamento si confronta **sugli stessi esercizi** fatti in tutti e due i periodi, e ogni esercizio pesa uno (`models/andamento/confronto.py`); vale per il radar e per gli obiettivi su un'abilità; emenda l'ADR-068 |
 | [113](docs/adr/ADR-113-la-seduta-preparata.md) | «Quanto tempo hai?» prepara una seduta: è una scheda con `is_one_off`, nell'elenco solo finché la seduta è aperta; tenerla o modificarla la rende una scheda come le altre. La proposta non scrive niente (`models/training_sheet/preparata.py`) |
 | [115](docs/adr/ADR-115-il-disegno-visto-da-vicino.md) | un disegno si ritaglia **solo sapendo dove sono le bilie** (`models/challenge/inquadratura.py`, dalla scena); le foto restano intere (ADR-087); si passa sempre dalla macro `disegno` |
-| [116](docs/adr/ADR-116-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
+| [119](docs/adr/ADR-119-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
 
 ---
 

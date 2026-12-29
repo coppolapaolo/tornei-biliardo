@@ -20,7 +20,7 @@ def _colonna(campo: str) -> Any:
 
 
 class UserPrivacySetting(BaseModel):
-    """Fin dove una persona apre ogni campo del suo profilo (ADR-116).
+    """Fin dove una persona apre ogni campo del suo profilo (ADR-119).
 
     Una colonna ``<campo>_visibility`` per ogni voce di `CAMPI`, che ne dice
     predefinito e massimo. Chi non ha mai scelto non ha una riga: per sapere

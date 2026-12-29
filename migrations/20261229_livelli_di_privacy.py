@@ -1,4 +1,4 @@
-"""Da acceso/spento a un livello per ogni campo della privacy (ADR-116).
+"""Da acceso/spento a un livello per ogni campo della privacy (ADR-119).
 
 Le sette colonne ``show_*`` diventano ``*_visibility``, con dentro un cerchio di
 `models/user/visibilita.py`:

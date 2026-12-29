@@ -28,7 +28,7 @@ class Sguardo:
 
 
 class PrivacyService:
-    """Le impostazioni di privacy del profilo (ADR-116).
+    """Le impostazioni di privacy del profilo (ADR-119).
 
     È l'unico posto che decide se un campo si vede, amministratore compreso.
     Le singole voci nascoste (partite, iscrizioni, campionati) stanno in

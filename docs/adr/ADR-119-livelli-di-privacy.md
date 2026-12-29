@@ -1,4 +1,4 @@
-# ADR-116 Livelli di privacy: una scala di cerchi al posto degli interruttori
+# ADR-119 Livelli di privacy: una scala di cerchi al posto degli interruttori
 
 **Data**: 2026-12-29
 **Stato**: Accepted
