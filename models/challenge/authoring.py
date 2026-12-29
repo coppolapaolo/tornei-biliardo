@@ -242,6 +242,49 @@ class ChallengeAuthoringService:
 
     @staticmethod
     @transactional(domain="challenge")
+    def redraw(challenge_id: int, *, diagram_scene: str, image_path: str) -> Challenge:
+        """Cambia il solo disegno.
+
+        Colpo per colpo il massimo lo dà il bersaglio, che vive nel disegno
+        (ADR-066): toglierlo lascerebbe un esercizio che non sa dare punti a un
+        colpo, e cambiarne i punti cambierebbe il senso delle prove già fatte.
+
+        Raises:
+            ValidationError: il disegno non ha più il bersaglio che serve
+            ConflictError: i punti nuovi non valgono per le prove registrate
+        """
+        challenge = db.session.get(Challenge, challenge_id)
+        if challenge is None:
+            raise NotFoundError(_("Esercizio non trovato"))
+        massimo = challenge.max_score
+        if RecordingMode.parse(challenge.recording_mode) is RecordingMode.SHOTS:
+            bersaglio = target_from_scene(diagram_scene)
+            if bersaglio is None:
+                raise ValidationError(
+                    _(
+                        "Questo esercizio si registra colpo per colpo: il bersaglio "
+                        "serve. Per toglierlo, cambia prima «Come si conta»."
+                    )
+                )
+            massimo = (challenge.shots_count or 0) * bersaglio.max_points
+            if massimo != challenge.max_score and ChallengeAuthoringService.evidence(
+                challenge_id
+            ):
+                raise ConflictError(
+                    _(
+                        "Questo esercizio ha già delle prove, contate con i punti "
+                        "di prima. Per cambiarli duplicalo, e cambia la copia."
+                    )
+                )
+        return ChallengeService.update_challenge(
+            challenge_id=challenge_id,
+            image_path=image_path,
+            diagram_scene=diagram_scene,
+            max_score=massimo,
+        )
+
+    @staticmethod
+    @transactional(domain="challenge")
     def update(
         challenge_id: int,
         draft: ChallengeDraft,

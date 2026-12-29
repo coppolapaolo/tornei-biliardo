@@ -758,7 +758,7 @@ hints:
   page: challenge
   section: catalogo
 - id: challenge.titolo
-  label: Title
+  label: What it is called
   short: 'The name the drill goes by everywhere. It is optional: without one, it takes its number — «Drill
     12».'
   anchor: challenge-titolo
@@ -766,8 +766,6 @@ hints:
   - challenge.create_challenge
   - challenge.edit_challenge
   - challenge.duplicate_challenge
-  - challenge.diagram_builder
-  - challenge.edit_diagram
   page: challenge
   section: crearle
 - id: esercizi.riprendi
@@ -915,7 +913,6 @@ hints:
   - challenge.create_challenge
   - challenge.edit_challenge
   - challenge.duplicate_challenge
-  - challenge.diagram_builder
   page: challenge
   section: crearle
 - id: challenge.gesto
@@ -926,18 +923,16 @@ hints:
   - challenge.create_challenge
   - challenge.edit_challenge
   - challenge.duplicate_challenge
-  - challenge.diagram_builder
   page: challenge
   section: crearle
 - id: challenge.livello
-  label: Level
+  label: How hard it is
   short: 'How hard you think it is, from 1 (for beginners) to 5. Tap the selected number again to leave it undeclared.'
   anchor: challenge-livello
   screens:
   - challenge.create_challenge
   - challenge.edit_challenge
   - challenge.duplicate_challenge
-  - challenge.diagram_builder
   page: challenge
   section: crearle
 - id: challenge.duplica
@@ -957,8 +952,6 @@ hints:
   - challenge.create_challenge
   - challenge.edit_challenge
   - challenge.duplicate_challenge
-  - challenge.diagram_builder
-  - challenge.edit_diagram
   page: challenge
   section: due_tipi
 - id: challenge.colpi
@@ -1027,15 +1020,22 @@ hints:
   - challenge.training_session
   page: challenge
   section: allenarsi
-- id: drill.disegna
-  label: Draw the drill
-  short: 'No photo of the table? Draw the drill instead: place the balls, draw the shot, and the drawing
-    becomes the picture.'
-  anchor: drill-disegna
+- id: esercizio.passi
+  label: The three steps
+  short: 'The table, the words, how it is scored. Tap one to go back to it: what you did stays, and the draft saves itself.'
+  anchor: esercizio-passi
   screens:
   - challenge.create_challenge
   page: challenge
-  section: disegnare
+  section: crearle
+- id: esercizio.provalo
+  label: Try it
+  short: 'The drill as others will see it, with the real points. It saves nothing: use it to check whether the instructions are enough.'
+  anchor: esercizio-provalo
+  screens:
+  - challenge.create_challenge
+  page: challenge
+  section: crearle
 - id: drill.modifica_disegno
   label: Edit the drawing
   short: 'Puts the balls back on the table as you left them. Only on drawn drills: a photo has no drawing
@@ -1047,12 +1047,19 @@ hints:
   section: correggere
 - id: drill.strumento
   label: The tools
-  short: 'One at a time, and the active one is dark: «Move» tidies up, «Shot» draws a shot, «Line»
-    traces a path, «Text» writes. On a phone they are the strip under the table, and it scrolls
-    sideways.'
+  short: 'One at a time, and the active one is dark. «Ball» places balls and moves what is there, «Shot» is dragged from the ball to the aim. On a phone the others are behind «More».'
   anchor: drill-strumento
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
+  - challenge.edit_diagram
+  page: disegnare_un_drill
+  section: strumenti
+- id: drill.fantasma
+  label: The ghost ball
+  short: 'A dashed ball: it marks the spot where a ball should arrive. It does not count for the score.'
+  anchor: drill-fantasma
+  screens:
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1062,7 +1069,7 @@ hints:
     or out. One per drawing, and with a target the exercise can be recorded shot by shot.'
   anchor: drill-bersaglio
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1072,7 +1079,7 @@ hints:
     worth zero. There can be many boxes, only one that counts.'
   anchor: drill-riquadro-punteggio
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1083,7 +1090,7 @@ hints:
     the cloth.'
   anchor: drill-posizioni
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1093,7 +1100,7 @@ hints:
     diamond». It slides along its own cushion and never leaves it.'
   anchor: drill-sponda
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1103,7 +1110,7 @@ hints:
     The balls left outside are not lost, should you widen it one day.'
   anchor: drill-inquadratura
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1113,7 +1120,7 @@ hints:
     attached. Two taps on the caption to change it.'
   anchor: drill-richiamo
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: strumenti
@@ -1123,7 +1130,7 @@ hints:
     if it moves you where you do not want.
   anchor: drill-calamite
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: bilie
@@ -1133,7 +1140,7 @@ hints:
     high or low is follow and draw, the sides are side spin.'
   anchor: drill-punto-impatto
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: tiro
@@ -1143,30 +1150,31 @@ hints:
     marks where it stops.
   anchor: drill-forza
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: tiro
 - id: drill.posizioni_standard
-  label: Standard positions
+  label: Ready-made positions
   short: 'Eight ready-made layouts, from the racks to the wagon wheel. They replace what is on the table:
     if you get it wrong, «Undo» puts everything back.'
   anchor: drill-posizioni-standard
   screens:
-  - challenge.diagram_builder
+  - challenge.create_challenge
   - challenge.edit_diagram
   page: disegnare_un_drill
   section: posizioni
 - id: drill.istruzioni
-  label: Instructions for whoever plays it
+  label: What to do
   short: 'The drawing shows the layout, not the rule: how the score is counted goes here, in words. Without
     it the drill will not save.'
   anchor: drill-istruzioni
   screens:
-  - challenge.diagram_builder
-  - challenge.edit_diagram
-  page: disegnare_un_drill
-  section: salvare
+  - challenge.create_challenge
+  - challenge.edit_challenge
+  - challenge.duplicate_challenge
+  page: challenge
+  section: crearle
 - id: sfida.avvio_rapido
   label: Quick start
   short: 'For the match you are playing right now: pick who is across the table and you are at the scoreboard.

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{# templates/challenge/nuovo.html — 7c
+   Un esercizio nuovo, in tre passi: «Disegna», «Racconta», «Come si conta».
+   Si parte dal tavolo perché è da lì che un esercizio nasce; la foto è l'altra
+   strada, per chi ce l'ha già.
+
+   Un modulo solo: i passi mostrano e nascondono, non inviano niente. La bozza
+   vive nel browser (`js/esercizio-nuovo.js`) finché non si pubblica, e
+   «Provalo» gira tutto sul telefono (`js/esercizio-prova.js`). I campi sono gli
+   stessi di «Modifica», e li legge lo stesso parser. #}
+{% set torna_a = url_for('challenge.challenge_catalog') %}
+{% set PASSI = [('disegna', _("Disegna")), ('racconta', _("Racconta")), ('conta', _("Come si conta"))] %}
+
+{% block title %}{{ _("Un esercizio nuovo") }} - {{ config.APP_NAME }}{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/drill-builder.css') }}?v={{ config.ASSET_VERSION }}">
+{% endblock %}
+{% block body_class %}c7-tuttoschermo{% endblock %}
+{% block app_nav %}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ torna_a }}"
+   aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Un esercizio nuovo") }}{% endblock %}
+{% block page_sub %}<span data-stato-bozza>{{ _("Parti dal tavolo") }}</span>{% endblock %}
+{% block page_actions %}
+<a href="{{ torna_a }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
+  <i class="fas fa-xmark"></i>&nbsp;{{ _("Chiudi") }}
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="c7-nuovo" data-nuovo data-passo="disegna" data-utente="{{ current_user.id }}">
+  <nav class="c7-passi" aria-label="{{ _('I tre passi') }}" data-help="esercizio-passi">
+    {% for id, nome in PASSI %}
+    <button type="button" data-vai="{{ id }}"{% if loop.first %} aria-current="step"{% endif %}>{{ nome }}</button>
+    {% endfor %}
+  </nav>
+
+  <div class="c7-nuovo__ripresa" data-ripresa hidden>
+    <span data-ripresa-testo>{{ _("Riprendi da dove eri rimasto.") }}</span>
+    <button type="button" class="btn btn-sm btn-secondary" data-ricomincia>{{ _("Ricomincia da capo") }}</button>
+    <button type="button" class="btn btn-sm btn-secondary" data-ripristina hidden>{{ _("Annulla") }}</button>
+    <button type="button" class="c7-iconbtn" data-ripresa-chiudi aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  </div>
+
+  {# ── 1. Disegna ─────────────────────────────────────────────────────── #}
+  <section data-fase="disegna">
+    <div data-tavolo>
+      {% set disegnatore_foto %}<label for="image" class="db-foto">{{ _("Hai una foto? Usa quella") }}</label>{% endset %}
+      {% set disegnatore_comando %}<button type="button" class="btn btn-primary" data-avanti="racconta">{{ _("Avanti") }}</button>{% endset %}
+      {% include "challenge/_disegnatore.html" %}
+    </div>
+    <div class="c7-nuovo__foto c7-stack" data-foto hidden>
+      <div class="c7-nuovo__img"><img alt="{{ _('Anteprima della foto') }}" data-foto-img></div>
+      <input type="file" class="visually-hidden" id="image" name="image" form="challengeForm" accept="image/*" tabindex="-1">
+      <p class="form-text m-0">{{ _("Carica solo materiale di cui hai i diritti. La foto non resta nella bozza: se chiudi la pagina, la riscegli.") }}</p>
+      <div class="c7-duo">
+        <button type="button" class="btn btn-secondary" data-torna-disegno>{{ _("Torna al disegno") }}</button>
+        <button type="button" class="btn btn-primary" data-avanti="racconta">{{ _("Avanti") }}</button>
+      </div>
+    </div>
+  </section>
+
+  <form id="challengeForm" method="POST" action="{{ url_for('challenge.create_challenge') }}"
+        enctype="multipart/form-data" novalidate class="c7-nuovo__due"
+        data-challenge-form data-max-abilita="{{ max_abilita }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="on_evidence" value="">
+    <input type="hidden" name="then" value="">
+
+    <button type="button" class="c7-nuovo__disegno c7-nuovo__disegno--tocca" data-vai="disegna">
+      <span class="c7-nuovo__img"><img alt="" data-anteprima></span>
+      <span class="c7-nuovo__didascalia"><b>{{ _("Il tuo disegno") }}</b><span>{{ _("Tocca per cambiarlo") }}</span></span>
+      <i class="fas fa-pen" aria-hidden="true"></i>
+    </button>
+
+    {# ── 2. Racconta ──────────────────────────────────────────────────── #}
+    <div class="c7-stack c7-nuovo__campi" data-fase="racconta">
+      {% include "challenge/_racconta.html" %}
+      <div class="c7-nuovo__piede">
+        <button type="button" class="btn btn-primary" data-avanti="conta">{{ _("Avanti") }}</button>
+      </div>
+    </div>
+
+    {# ── 3. Come si conta ─────────────────────────────────────────────── #}
+    <div class="c7-stack c7-nuovo__campi" data-fase="conta">
+      {% include "challenge/_come_si_conta.html" %}
+      <p class="c7-rows__sub m-0"><i class="fas fa-users" aria-hidden="true"></i>&nbsp;{{ _("Lo vedranno tutti, nel catalogo.") }}</p>
+      <div class="c7-nuovo__piede">
+        <button type="button" class="btn btn-secondary" data-provalo data-help="esercizio-provalo">{{ _("Provalo") }}</button>
+        {# Il verde è la conferma conclusiva di un flusso. #}
+        <button type="submit" class="btn btn-success">{{ _("Pubblica") }}</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{# ── «Provalo»: gira tutto qui, non si salva niente ───────────────────── #}
+<dialog class="c7-provalo" data-prova aria-labelledby="provaTitolo">
+  <header class="c7-provalo__testa">
+    <div>
+      <h2 id="provaTitolo" data-prova-titolo></h2>
+      <span>{{ _("È una prova: qui non si salva niente") }}</span>
+    </div>
+    <button type="button" class="c7-iconbtn" data-prova-chiudi aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  </header>
+  <div class="c7-provalo__panno" data-prova-panno></div>
+  <p class="c7-run__brief" data-prova-testo></p>
+  <div class="c7-provalo__fatti" data-prova-fatti role="status"></div>
+  <div class="c7-provalo__comandi" data-prova-comandi></div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.challengeFormMessages = {
+    saveFailed: {{ _("Non è stato possibile salvare. Riprova.")|tojson }}
+  };
+  window.nuovoEsercizio = {
+    tavoloVuoto: {{ _("Il tavolo è vuoto: disponi almeno una bilia.")|tojson }},
+    senzaIstruzioni: {{ _("Scrivi cosa si deve fare: il disegno da solo non lo dice.")|tojson }},
+    senzaBersaglio: {{ _("Manca il bersaglio: mettilo nel disegno, o scegli un altro modo.")|tojson }},
+    immagineFallita: {{ _("Non è stato possibile generare l'immagine dell'esercizio.")|tojson }},
+    bozzaTelefono: {{ _("Bozza salvata sul telefono")|tojson }},
+    bozzaComputer: {{ _("Bozza salvata su questo computer")|tojson }},
+    ripresa: {{ _("Riprendi da dove eri rimasto.")|tojson }},
+    cancellata: {{ _("Bozza cancellata.")|tojson }},
+    senzaNome: {{ _("Esercizio senza nome")|tojson }},
+    quanteNeHai: {{ _("Quante ne hai imbucate?")|tojson }},
+    riuscito: {{ _("Riuscito")|tojson }},
+    nonRiuscito: {{ _("Non riuscito")|tojson }},
+    tocca: {{ _("Tocca dove si è fermata la bianca")|tojson }},
+    estrai: {{ _("Estrai")|tojson }},
+    daCapo: {{ _("Da capo")|tojson }},
+    totale: {{ _("In tutto")|tojson }},
+    scriviListe: {{ _("Scrivi prima che cosa estrae l'app e come si conta un colpo.")|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/esercizio-prova.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/esercizio-nuovo.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/challenge-form.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endblock %}

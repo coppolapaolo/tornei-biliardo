@@ -85,11 +85,13 @@ Il drill giocato **al posto del bye in gara** non passa di qui: ha un contesto
 
 ---
 
-## Disegnare un drill invece di fotografarlo
+## Disegnare un drill, o usarne la foto
 
-Chi propone un drill non sempre ha una foto del tavolo preparato. Il **builder**
-(`challenge.diagram_builder`, `/challenges/builder`) è l'altra strada: si
-dispongono le bilie, si tracciano i tiri, si salva.
+Un esercizio nuovo parte dal tavolo (`challenge.create_challenge`, tre passi:
+ADR-116); la foto è l'altra strada. Il disegnatore è uno solo,
+`templates/challenge/_disegnatore.html`, incluso anche da «Modifica il disegno»
+(`challenge.edit_diagram`), che cambia **solo** scena e immagine
+(`ChallengeAuthoringService.redraw`).
 
 Salvare scrive **due cose insieme**, e servono a mestieri diversi:
 

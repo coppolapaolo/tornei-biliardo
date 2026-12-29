@@ -453,24 +453,38 @@ blocks:
 
   - type: text
     text: >-
-      Anyone with an account can add drills to the catalogue. There is **one
-      form**: it creates a new drill, fixes one of yours («Edit drill», on its
-      page) and makes a copy of one («Duplicate»).
+      Anyone with an account can add drills to the catalogue: at the bottom of
+      the **Drills** tab there is **«New drill»**. It takes three steps, and the
+      draft saves itself: if you close the page, you carry on from there.
 
-  - type: shot
-    shot: challenge-nuova
-    caption: "The drill form: title, how to do it, what it trains, with which stroke, level, how it is recorded, the layout."
+  - type: steps
+    items:
+      - title: "Draw"
+        text: "Place the balls on the table and draw the shot, or use a photo. All the commands are in [Drawing a drill](/aiuto/giocare/disegnare_un_drill)."
+      - title: "Describe"
+        text: "Give the drill a name, write what has to be done and choose what it trains. Only the instructions are required."
+        shot: challenge-nuova
+      - title: "How it is scored"
+        text: "Choose what is written down at the end of an attempt. The maximum is already counted from the balls in the drawing: change it if you need to."
+        shot: esercizio-come-si-conta
+      - title: "Try it, then publish"
+        text: "**«Try it»** shows the drill as others will see it, and saves nothing. **«Publish»** puts it in the catalogue, where everyone sees it."
+
+  - type: text
+    text: >-
+      A drill of yours is corrected from **«Edit drill»**, on its page: the same
+      fields, all together. Here they are one by one.
 
   - type: options
     items:
-      - name: "Title"
+      - name: "What it is called"
         values: "optional"
         text: >-
           The name the drill goes by everywhere. Without one, it takes its
           number — «Drill 12». It is worth writing: twenty drills that all start
           with «Set the balls…» cannot be told apart in the catalogue.
         hint: challenge.titolo
-      - name: "How to do it"
+      - name: "What to do"
         text: >-
           The instructions. **There is no length limit**: detailed rules can be
           written out in full, with no need to shorten them.
@@ -487,7 +501,7 @@ blocks:
         text: >-
           The strokes it is played with. As many as needed, even none.
         hint: challenge.gesto
-      - name: "Level"
+      - name: "How hard it is"
         values: "1 to 5, optional"
         text: >-
           How hard you think it is. Tap the selected number again to leave it
@@ -514,15 +528,16 @@ blocks:
           without drawing twice. With a target the cloth is mirrored too: you
           tap where the cue ball really stopped, and the points are the same on
           both sides.
-      - name: "How it is recorded"
-        values: "made or not · scored · shot by shot · with a draw"
+      - name: "What do you write at the end?"
+        values: "how many you pocketed · made or not · where the cue ball stops · with a draw"
         text: >-
           The four ways explained in «Four ways of counting», with the optional
-          maximum score. **Shot by shot** only appears if the drill is drawn and
-          the diagram has a target: without one a line says so, because it is
-          the target — the rings, or the box — that gives the points.
+          maximum score. **Where the cue ball stops** — shot by shot — needs a
+          target in the drawing, because it is the target that gives the
+          points: if it is missing, **«Put it in the drawing»** takes you to
+          the table with the tool already active.
         hint: challenge.punteggio_massimo
-      - name: "Shots in an attempt"
+      - name: "How many shots in an attempt?"
         values: "shot by shot and with a draw"
         text: >-
           How many shots an attempt lasts. The maximum score is not written
@@ -546,14 +561,14 @@ blocks:
     tone: tip
     text: >-
       The picture is the part that matters: a description in words of where the
-      balls go gets read differently by everyone. A photo of the table, set up,
-      settles it.
+      balls go gets read differently by everyone. The drawing, or a photo of
+      the table set up, settles it.
 
   - type: note
     tone: warning
     title: "Only photos you have the rights to"
     text: >-
-      Below the photo field the app reminds you: **upload only material you
+      Next to the photo the app reminds you: **upload only material you
       have the rights to**. The table you set up and photographed yourself is
       perfect; a figure taken from a book or from someone else's site is not.
 
@@ -600,14 +615,15 @@ blocks:
 
   - type: heading
     id: disegnare
-    title: "If you have no photo"
+    title: "The drawing, or a photo"
 
   - type: text
     text: >-
-      At the bottom of the form, in the **«The layout»** section, next to «Use
-      a photo» there is the button **«Draw the drill»**: it opens an
-      empty table where you place the balls and draw the shots, and the picture
-      for the catalogue comes from the drawing.
+      A new drill opens **on the table**: you place the balls, draw the shots,
+      and the drawing becomes the catalogue picture. If you already have a photo
+      of the table set up, while the table is empty you find **«Got a photo? Use
+      it»**. «Edit drill» has **«Edit the drawing»** and **«Use a photo»**,
+      which removes the drawing.
 
   - type: text
     text: >-

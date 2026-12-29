@@ -2,27 +2,18 @@ title: "Drawing a drill"
 section: giocare
 kind: tutorial
 audience: [giocatore, direttore]
-minutes: 6
-summary: "If you have no photo of the table, the drill can be drawn: balls, shots, lines and labels on an empty table. The catalogue picture comes from the drawing."
-screens: [challenge.diagram_builder, challenge.edit_diagram]
+minutes: 7
+summary: "A new drill starts from the table: you place the balls, draw the shot, and the drawing becomes the catalogue picture."
+screens: [challenge.create_challenge, challenge.edit_diagram]
 related: [challenge, esami]
 
 blocks:
   - type: text
     text: >-
-      A challenge is normally proposed with a **photo of the table set up**. If
-      you have no photo, or if you want to show the shot as well and not only
-      where the balls sit, the drill can be **drawn**: you place the balls on
-      an empty table, draw the shot, and the picture that goes into the
-      catalogue comes from the drawing.
-
-  - type: note
-    tone: warning
-    title: "It is the alternative, not the recommended way"
-    text: >-
-      Anyone who has a photo goes on uploading it: the real table stays the
-      clearest thing for whoever has to reproduce the layout. Drawing is for
-      those without a photo.
+      A new drill starts from the **table**: you place the balls, draw the
+      shot, and the drawing becomes the picture in the catalogue. That way
+      whoever practises also sees how to shoot, not only where the balls sit.
+      If you already have a **photo** of the table set up, you can use that.
 
   - type: heading
     id: aprire
@@ -30,22 +21,19 @@ blocks:
 
   - type: text
     text: >-
-      You start from the **«New challenge»** form, the usual one. At the
-      bottom, in the **«The layout»** section, there are two buttons side by
-      side: **«Draw the drill»** and **«Use a photo»**.
-
-  - type: shot
-    shot: challenge-nuova
-    caption: "«Draw the drill» is at the bottom of the form, in «The layout» section, next to «Use a photo»."
+      In **Training**, on the **Drills** tab, press **«New drill»**. The table
+      opens straight away: it is the first of three steps — **Draw**,
+      **Describe**, **How it is scored**. The other two are explained in
+      [Drills](/aiuto/giocare/challenge#crearle).
 
   - type: note
-    tone: info
+    tone: tip
+    title: "If you have a photo"
     text: >-
-      The builder opens in **a page of its own**, but whatever you had already
-      typed on the form comes along: title, instructions, scoring, abilities,
-      stroke and level are there waiting for you at the bottom, below the table.
-      Family, cue ball and variants do not show, but they are saved. There is
-      nothing to type again.
+      While the table is empty, next to the tip there is **«Got a photo? Use
+      it»**. The photo takes the place of the drawing; **«Back to the
+      drawing»** changes your mind. Only a drawn drill can be recorded shot by
+      shot, because it is the target that gives the points.
 
   - type: heading
     id: schermata
@@ -53,22 +41,23 @@ blocks:
 
   - type: text
     text: >-
-      There are two parts: the **table** and the **tool panel**. On a phone the
-      table is at the top and stays there, below it is the strip of tools — it
-      scrolls sideways if they do not all fit — and further down the settings
-      of the active tool. On a computer they sit side by side, panel on the
-      left and table on the right.
+      On a phone the table stands upright and fills the screen. Below it a line
+      says **what happens if you tap**, then come the choices of the active
+      tool, the tools, and at the bottom **«Next»** with the arrow that undoes
+      the last move. On a computer the table is on the left and the commands on
+      the right, all in view.
 
   - type: shot
     shot: drill-builder
-    caption: "On a phone: the table at the top, the strip of tools below."
+    caption: "On a phone: the table, what happens when you tap, and the tools below."
 
   - type: note
     tone: tip
     text: >-
-      Drawing is more comfortable **on a computer**: the table is large, the
-      whole panel is in front of you and you can point more precisely. It works
-      from a phone, but it is a patient job.
+      Your finger does not have to be precise: the ball nearest to where you
+      tap counts, and balls snap by themselves to diamonds and cushions. The
+      drawing stands upright only while you work on a phone: in the catalogue
+      the table is shown lengthwise.
 
   - type: heading
     id: strumenti
@@ -76,25 +65,37 @@ blocks:
 
   - type: text
     text: >-
-      In the **«Tools»** strip you choose what you are doing. One is active at
-      a time: the active one is dark.
+      One is active at a time, the dark one. On a phone you see the four you
+      need nearly always; the others are behind **«More»**, together with the
+      ready-made positions and the look of the table.
 
   - type: shot
     shot: drill-builder-strumenti
     variant: desktop
-    caption: "The tools: the active one is dark. On a phone they are the strip under the table."
+    caption: "The four main tools: the active one is dark."
 
   - type: options
     items:
-      - name: "Move"
+      - name: "Ball"
         text: >-
-          The starting tool. It picks up what is already on the table and moves
-          it, and selects a ball or a shot so you can correct it.
+          Puts balls on the table, and also moves what is already there: just
+          drag it. Tapping a ball or a shot selects it, so you can correct or
+          remove it.
       - name: "Shot"
         text: >-
-          Draws a shot: first you tap the ball being played, then you move your
-          finger or the pointer to aim and tap again to fix it. Tapping an
-          existing shot lets you correct it.
+          Put your finger on the ball being played, drag towards the aim and
+          lift: the shot is done. Two taps work as well, first the ball and
+          then the aim. Tapping an existing shot lets you correct it.
+      - name: "Ghost"
+        hint: drill-fantasma
+        text: >-
+          A dashed ball: it marks the spot where a ball *should* arrive.
+      - name: "Target"
+        hint: drill-bersaglio
+        text: >-
+          Where the cue ball should stop. It is the only thing in the drawing
+          the app reads as data: with a target the drill can be recorded shot
+          by shot. It has two shapes, and there is a section about them below.
       - name: "Line"
         text: >-
           Draws a line by hand, point after point: for marking a path or a
@@ -103,13 +104,6 @@ blocks:
         text: >-
           Writes a word on the table. It asks what to write, then puts it where
           you tapped. To change it, tap the label twice.
-      - name: "Target"
-        hint: drill-bersaglio
-        text: >-
-          Where the cue ball should stop. It is the only thing in the drawing
-          the app reads as data: with a target the exercise can be recorded
-          shot by shot. It has two shapes, and there is a section about them
-          below.
       - name: "Positions"
         hint: drill-posizioni
         text: >-
@@ -136,10 +130,10 @@ blocks:
           section about it below too.
 
   - type: list
-    title: "Next to the tools"
+    title: "At the bottom, next to the button"
     items:
-      - "**Undo** steps back one move, **Redo** puts back what you undid: they are the two arrows at the end of the strip."
-      - "The **bin** removes the selected item. On a computer the «Del» and «Backspace» keys do the same."
+      - "The **back arrow** undoes the last move. On a computer the one that redoes it is next to it."
+      - "The **bin** appears when you select something, and removes it. On a computer the «Del» and «Backspace» keys do the same."
       - "The «Esc» key cancels what you are doing: an aim you started, a line half drawn."
 
   - type: heading
@@ -148,9 +142,10 @@ blocks:
 
   - type: text
     text: >-
-      In the **«Balls»** box you pick the ball — the cue ball, the numbered
-      ones from 1 to 15, or the **ghost ball** (the dashed one, marking a spot
-      where a ball *should* arrive) — and then you tap the table.
+      Tap the ball — the cue ball or one from 1 to 15 — and then the spot on
+      the table. Once you have placed one, the next is **already in hand**: for
+      a row of balls just tap the table again and again. The ones already
+      placed are faded. **«Snapping and size»** holds these two choices.
 
   - type: options
     items:
@@ -181,9 +176,10 @@ blocks:
 
   - type: text
     text: >-
-      The **«Shot»** box governs how the shot is drawn: where the cue ball is
-      struck, how hard, and what to show of the result. The paths are not
-      decoration — the builder works them out from these values.
+      With the **«Shot»** tool active you choose the **power**. The rest is in
+      **«Spin, cue and what to show»**: where the cue ball is struck and what
+      to show of the result. The paths are not
+      decoration — the app works them out from these values.
 
   - type: shot
     shot: drill-builder-tiro
@@ -213,8 +209,7 @@ blocks:
         values: "on"
         text: >-
           The aim lines itself up with the pockets, which is what you want
-          nearly always. To aim elsewhere, press and drag instead of simply
-          tapping.
+          nearly always. When you drag, the aim stays free.
 
   - type: list
     title: "What to show of the shot"
@@ -378,8 +373,8 @@ blocks:
 
   - type: text
     text: >-
-      The **«Table»** box does not change the drill, it changes how the drawing
-      reads.
+      **«The table»** — behind «More» on a phone — does not change the drill, it
+      changes how the drawing reads.
 
   - type: options
     items:
@@ -405,30 +400,29 @@ blocks:
       - name: "Orientation"
         values: "landscape · portrait"
         text: >-
-          The table lengthwise or upright. Portrait fits better on the phone
-          screens where the drill will be looked at.
+          How the table is shown in the catalogue picture: lengthwise or
+          upright.
       - name: "Diagram title"
         text: >-
           A caption **inside the picture**, at the top of the drawing, for
           example «Drill 1 — Stop shot». It is optional, and it is not the same
-          as the **«Title»** field at the foot of the page: that one is the name
-          the drill appears under in the catalogue, this one is writing on the
-          drawing.
+          as **«What it is called»** in the second step: that one is the name in
+          the catalogue, this one is writing on the drawing.
 
   - type: heading
     id: posizioni
-    title: "The standard positions"
+    title: "Ready-made positions"
 
   - type: text
     text: >-
-      The **«Standard positions»** box puts a ready-made layout on the table,
-      so you never start from a blank sheet. Whatever was there is replaced —
-      and if you got it wrong, «Undo» puts everything back.
+      **«Ready-made positions»** — behind «More» on a phone — puts a layout on
+      the table for you to start from. Whatever was there is replaced: if you
+      got it wrong, the back arrow puts everything back.
 
   - type: shot
     shot: drill-builder-posizioni
     variant: desktop
-    caption: "The eight ready-made layouts in the «Standard positions» box."
+    caption: "The «Ready-made positions»."
 
   - type: list
     items:
@@ -441,41 +435,22 @@ blocks:
 
   - type: heading
     id: salvare
-    title: "Saving the drill"
+    title: "After the drawing"
 
   - type: text
     text: >-
-      Below the table, before the save button, there are the things the drawing
-      on its own cannot say.
-
-  - type: steps
-    items:
-      - title: "Give the drill a name, if you like"
-        text: "The «Title» field is optional: it is the name the drill goes by in the catalogue. Without one, it takes its number — «Drill 12»."
-      - title: "Write the instructions"
-        text: "In the «Instructions for whoever plays it» field: the drawing shows the layout, not the rule. How the score is counted has to be written in words, and it is required. As long as you need: there is no limit."
-      - title: "Choose how it is scored"
-        text: "«Scored» or «Passed or not passed»: the same two options as the ordinary form."
-      - title: "Say what it trains"
-        text: "«What it trains», «With which stroke» and «Level» are optional, but they are how the catalogue lets people find the drill and suggests it to those it suits."
-      - title: "Tap «Save the drill»"
-        text: "It is the button at the foot of the page. The drill goes into the catalogue with the drawing as its picture, exactly as a photographed one. «Cancel» leaves without saving anything."
-
-  - type: note
-    tone: info
-    text: >-
-      If the instructions are empty, or if there is not a single ball on the
-      table, saving stops and tells you: those are the two things without which
-      nobody could play the drill.
+      When you are happy with the drawing press **«Next»**: write what has to be
+      done, choose how it is scored and publish. At any time tap the drawing, or
+      **«Draw»** at the top, to go back to the table.
 
   - type: note
     tone: tip
-    title: "The drawing is not downloadable"
+    title: "The draft saves itself"
     text: >-
-      The builder produces no files: there is nothing to download and nothing
-      to load back from disk. It does one thing, put the drill in the
-      catalogue, and the only way is **«Save the drill»**. The drawing stays on
-      the platform, and that is where you reopen it to fix something.
+      You can close the page halfway: the drawing and what you wrote stay **on
+      the phone or computer you are using**, and opening «New drill» again
+      brings them back. **«Start over»** empties everything, and «Cancel» puts
+      it back. Only the photo is not kept in the draft: you choose it again.
 
   - type: heading
     id: correggere
@@ -485,7 +460,9 @@ blocks:
     text: >-
       A drawn drill can be reopened. On its page, whoever created it finds the
       **«Edit the drawing»** button: the balls come back on the table as you
-      left them, you fix what needs fixing and tap **«Save changes»**.
+      left them, you fix what needs fixing and tap **«Save the drawing»**. Only
+      the drawing changes: name, instructions and the rest are corrected in
+      «Edit drill».
 
   - type: note
     tone: info
@@ -496,7 +473,7 @@ blocks:
   - type: faq
     items:
       - q: "Can I draw the drill from my phone?"
-        a: "Yes, everything works: the table stays at the top and the tools are the strip below it, which scrolls sideways. But the table is small and pointing is less precise: if a computer is within reach, use it."
+        a: "Yes. The table fills the screen, taps catch the nearest ball and the draft saves itself. On a computer the table is larger and the commands are all in view."
       - q: "What is the difference between the ring target and the box one?"
         a: "The question they ask. The rings say **how close** to the centre you are, and each ring is worth its points; the box says **in or out**, and that is all. Pick the one that looks like the exercise: if fine precision matters, the rings; if getting into an area matters, the box."
       - q: "Can I put two targets?"
@@ -506,6 +483,6 @@ blocks:
       - q: "Do other people see the drawing?"
         a: "They see the picture, as with a photographed drill: the drawing becomes the drill's image in the catalogue. Reopening and changing it is only for whoever created it."
       - q: "Can I start from an existing drill and change it?"
-        a: "Only if it is yours and it was drawn: then «Edit the drawing» is there. Somebody else's drill cannot be reopened; you can, though, make your own starting from a standard position."
-      - q: "What happens if I close the page without saving?"
-        a: "The drawing is lost. There is no automatic draft: until you tap «Save the drill» the drill does not exist."
+        a: "Yes, with «Duplicate» on its page: you get a copy of your own, and if the original was drawn its balls are there. The drawing of a drill is changed only by whoever created it."
+      - q: "What happens if I close the page before publishing?"
+        a: "A new drill stays as a draft on the same phone or computer: open «New drill» again and carry on. If you were changing the drawing of a drill already published, unsaved changes are lost."

@@ -26,7 +26,6 @@ import re
 import uuid
 from pathlib import Path
 
-import pytest
 
 from models.base import db
 from models.challenge.models import Challenge
@@ -146,13 +145,13 @@ def test_nessuna_fetch_non_get_senza_header_csrf():
 # ────────────────────────────────────────────────────────────────────────────────
 # 1. La descrizione del drill non è più tagliata dal modulo
 # ────────────────────────────────────────────────────────────────────────────────
-@pytest.mark.parametrize("template", ["challenge/form.html", "challenge/builder.html"])
-def test_la_descrizione_del_drill_non_ha_un_tetto_di_caratteri(template):
+def test_la_descrizione_del_drill_non_ha_un_tetto_di_caratteri():
     """Bug: `maxlength` sulla textarea troncava le regole dei drill lunghi.
 
     La colonna è TEXT, quindi il limite viveva solo nel modulo — e non lo
     diceva: si scriveva e a un certo punto i tasti smettevano di comparire.
     """
+    template = "challenge/_racconta.html"
     text = (TEMPLATES / template).read_text(encoding="utf-8")
     textarea = re.search(r"<textarea[^>]*name=\"description\"[^>]*>", text)
     assert textarea is not None, f"{template}: manca la textarea della descrizione"

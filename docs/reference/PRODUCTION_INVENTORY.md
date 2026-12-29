@@ -244,7 +244,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/challenges/<int:challenge_id>/edit` | GET, POST | `challenge.edit_challenge` | `@login_required` | UI page + action | Modifica challenge |
 | `/challenges/<int:challenge_id>/duplicate` | GET, POST | `challenge.duplicate_challenge` | `@login_required` | UI page + action | Duplica un esercizio (modulo unico) |
 | `/challenges/<int:challenge_id>/delete` | POST | `challenge.delete_challenge` | `@login_required` | action | Soft delete challenge |
-| `/challenges/builder` | GET, POST | `challenge.diagram_builder` | `@login_required` | UI page + action | Disegna un drill invece di fotografarlo: salva immagine **e** scena |
+| `/challenges/builder` | GET | `challenge.diagram_builder` | `@login_required` | redirect | L'indirizzo di prima del disegnatore: porta a `/challenges/create`, che ora parte dal tavolo |
 | `/challenges/<int:challenge_id>/builder` | GET, POST | `challenge.edit_diagram` | `@login_required` | UI page + action | Riapre il disegno di un drill costruito (solo se ha una scena) |
 | `/challenges/<int:challenge_id>/train` | GET, POST | `challenge.training_session` | `@login_required` | UI page + action | Allenamento: registra una prova dopo l'altra sulla stessa schermata |
 | `/challenges/<int:challenge_id>/attempt` | GET, POST | `challenge.start_attempt` | `@login_required` | UI page + action | Inizia tentativo challenge (percorso gara: drill al posto del bye) |
