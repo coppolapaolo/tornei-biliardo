@@ -1360,6 +1360,7 @@ class GaraService:
         Returns:
             OperationResult with success status and details
         """
+        from models.match.avvisi_turno import dimentica_i_turni
         from models.match.models import Match
         from models.classification.models import RoundClassification
         from models.shared.operation_result import OperationResult, OperationType
@@ -1408,6 +1409,8 @@ class GaraService:
         deleted_classifications = len(classifications_to_delete)
         for classification in classifications_to_delete:
             db.session.delete(classification)
+
+        dimentica_i_turni(gara_id, sorted({m.round_number for m in matches_to_delete}))
 
         # Reset current round
         gara.current_round = target_round

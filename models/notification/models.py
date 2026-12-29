@@ -47,6 +47,8 @@ class NotificationType(Enum):
     #: Non si manda più dal 2026-12-20 (ADR-093, la contestazione agisce da
     #: sola); resta per leggere le notifiche già scritte.
     GARA_CONTESTATA = "gara_contestata"
+    #: A chi gioca: è cominciato un turno, o la tua partita ha un tavolo.
+    TURNO_DI_GARA = "turno_di_gara"
     # Al direttore: una partita riaperta non ha ritrovato il suo tavolo
     TAVOLO_DA_SISTEMARE = "tavolo_da_sistemare"
 

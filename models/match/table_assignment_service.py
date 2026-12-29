@@ -27,7 +27,7 @@ Created: 2025-10-07
 from __future__ import annotations
 
 import logging
-from typing import Optional, List, Tuple
+from typing import Any, Optional, List, Tuple
 
 from sqlalchemy import func
 
@@ -149,6 +149,8 @@ class TableAssignmentService:
         from models.competition.models import Gara
         from models.match.services import MatchService
 
+        from .avvisi_turno import avvisa_del_tavolo
+
         gara = db.session.get(Gara, gara_id)
         if not gara:
             return 0
@@ -197,6 +199,7 @@ class TableAssignmentService:
             if not player1_busy and not player2_busy:
                 match.table_assignment = table_names[table_index]
                 MatchService.to_playing(match.id)
+                avvisa_del_tavolo(match)
                 assigned_count += 1
                 table_index += 1
 
@@ -272,6 +275,8 @@ class TableAssignmentService:
         """
         from models.competition.models import Gara
 
+        from .avvisi_turno import avvisa_del_tavolo
+
         # Get all currently free tables
         free_tables = TableAssignmentService._get_free_tables(gara_id)
         if not free_tables:
@@ -291,15 +296,7 @@ class TableAssignmentService:
         # Con i turni pre-generati (es. strategia random) il pull senza cap
         # avviava match 2+ turni avanti, spalmando i giocatori su piu' turni
         # e lasciando tavoli inutilizzabili (business rule 5 nel docstring).
-        current_round = (
-            db.session.query(func.min(Match.round_number))
-            .filter(
-                Match.gara_id == gara_id,
-                Match.status.notin_(MatchStatus.finished_values()),
-                Match.is_bye == False,  # noqa: E712
-            )
-            .scalar()
-        )
+        current_round = TableAssignmentService._primo_turno_aperto(gara_id)
         if current_round is None:
             return 0
 
@@ -363,6 +360,7 @@ class TableAssignmentService:
                 waiting_match.table_assignment = free_tables[table_index]
                 waiting_match.status = MatchStatus.PLAYING.value
                 db.session.add(waiting_match)
+                avvisa_del_tavolo(waiting_match)
                 if p1:
                     busy_players.add(p1)
                 if p2:
@@ -459,6 +457,7 @@ class TableAssignmentService:
         # Use pull strategy: assign ALL available tables to eligible matches
         # This recovers any tables that were "lost" in previous completions
         assigned_count = TableAssignmentService.assign_available_tables(gara_id)
+        TableAssignmentService._annuncia_il_turno_gia_creato(completed_match.gara)
 
         if assigned_count > 0:
             # Return the first match that was assigned (for backwards compatibility)
@@ -474,6 +473,34 @@ class TableAssignmentService:
             return first_assigned
 
         return None
+
+    @staticmethod
+    def _annuncia_il_turno_gia_creato(gara: Any) -> None:
+        """Se i turni sono nati tutti all'avvio, annuncia quello che comincia ora.
+
+        Con le altre formule lo fa chi crea il turno. `current_round` è 0 finché
+        l'avvio sta ancora creando le partite.
+        """
+        from .avvisi_turno import avvisa_del_turno
+
+        if not gara.current_round or not gara.creates_all_rounds_at_startup():
+            return
+        turno = TableAssignmentService._primo_turno_aperto(gara.id)
+        if turno is not None:
+            avvisa_del_turno(gara.id, turno)
+
+    @staticmethod
+    def _primo_turno_aperto(gara_id: int) -> Optional[int]:
+        """Il turno più basso con partite da finire, senza contare le X."""
+        return (
+            db.session.query(func.min(Match.round_number))
+            .filter(
+                Match.gara_id == gara_id,
+                Match.status.notin_(MatchStatus.finished_values()),
+                Match.is_bye == False,  # noqa: E712
+            )
+            .scalar()
+        )
 
     @staticmethod
     def _avvia_col_tavolo(match_id: int) -> None:
@@ -522,6 +549,8 @@ class TableAssignmentService:
         """
         from models.competition.round_manager import AdvancedRoundManager
         from models.match.services import RackService
+
+        from .avvisi_turno import avvisa_del_tavolo
 
         match = db.session.get(Match, match_id)
         if not match:
@@ -636,6 +665,8 @@ class TableAssignmentService:
 
             db.session.add(occupying_match)
             db.session.add(match)
+            avvisa_del_tavolo(match)
+            avvisa_del_tavolo(occupying_match)
 
             if swapped:
                 msg = (
@@ -655,6 +686,7 @@ class TableAssignmentService:
             if (match.status or MatchStatus.PENDING.value) != MatchStatus.PLAYING.value:
                 TableAssignmentService._avvia_col_tavolo(match.id)
             db.session.add(match)
+            avvisa_del_tavolo(match)
 
             msg = f"Tavolo assegnato: Match #{match_id} → '{new_table}'"
             return True, msg, None
