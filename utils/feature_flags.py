@@ -220,7 +220,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.update_auto_delete": {"player", "director"},
     # Avvisi sul telefono (ADR-114)
     "player.avvisi": {"player", "director"},
-    "player.scegli_avvisi": {"player", "director"},
+    "player.scegli_avviso": {"player", "director"},
     "player.registra_dispositivo": {"player", "director"},
     "player.dimentica_dispositivo": {"player", "director"},
     "player.prova_avviso": {"player", "director"},

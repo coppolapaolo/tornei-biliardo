@@ -24,6 +24,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie
   quali ricevere. Sull'iPhone serve prima aggiungere Biliardo alla schermata
   Home. Niente app da scaricare: è sempre il sito (ADR-114).
+- **Gli avvisi delle sfide si scelgono uno per uno.** Aperta una proposta
+  dall'avviso, il sito chiede se se ne vogliono altri così: con un tocco si
+  tolgono una sala, un giorno, un gioco o un giocatore. Le proposte restano
+  nell'app, e un invito diretto arriva comunque.
 - **Le schede fanno vedere cosa c'è dentro e dove sei forte.** Ogni scheda ha i
   disegni dei suoi esercizi, ognuno con la sua bilia, e la linea delle ultime
   sedute. Nel registro un radar ha una punta per esercizio, con l'ultima seduta

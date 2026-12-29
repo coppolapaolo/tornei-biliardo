@@ -94,6 +94,8 @@ blocks:
     title: "Cosa puoi scegliere"
     items:
       - "**Quali ricevere**: ogni gruppo di avvisi ha il suo interruttore. La scelta vale per tutti i tuoi dispositivi, e nell'app trovi comunque tutto."
+      - "**Quali proposte di sfida**: puoi togliere una sala, un giorno della settimana, un gioco o un giocatore. Un invito mandato proprio a te arriva lo stesso, a meno che tu non abbia tolto chi lo manda. Chi togli non lo viene a sapere."
+      - "**Configura, dall'avviso**: la prima volta che apri una proposta da un avviso ti si chiede se ne vuoi altri così. Tocca **Configura** e spegni quello che non ti interessa; poi la voce resta sotto le proposte che apri dagli avvisi."
       - "**Spegni qui**: li toglie solo dal dispositivo che stai usando."
       - "**Manda una prova**: ti fa vedere subito se arrivano."
 

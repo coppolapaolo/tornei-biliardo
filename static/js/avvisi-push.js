@@ -18,6 +18,7 @@
   var io = document.currentScript;
   var dati = (io && io.dataset) || {};
   var RIMANDATO = 'c7-avvisi-rimandati';
+  var RISPOSTO = 'c7-avvisi-domanda-risposta';
   var GIORNI_DI_SILENZIO = 30;
 
   function eIPhone() {
@@ -127,7 +128,43 @@
     return Promise.all(Array.prototype.map.call(document.querySelectorAll('[data-avvisi]'), mostra));
   }
 
+  // «Vuoi continuare a ricevere avvisi come questo?», sulla proposta aperta da
+  // un avviso. Si chiede una volta; dopo resta la riga che apre le scelte.
+  function mostraDomanda(quale) {
+    document.querySelectorAll('[data-avvisi-domanda]').forEach(function (riquadro) {
+      riquadro.hidden = false;
+      riquadro.querySelectorAll('[data-domanda]').forEach(function (blocco) {
+        blocco.hidden = blocco.dataset.domanda !== quale;
+      });
+    });
+  }
+  function giaRisposto() {
+    try { return window.localStorage.getItem(RISPOSTO) === '1'; } catch (e) { return false; }
+  }
+  function rispondi(poi) {
+    try { window.localStorage.setItem(RISPOSTO, '1'); } catch (e) { /* solo per ora */ }
+    mostraDomanda(poi);
+    return Promise.resolve();
+  }
+
+  // Una scelta si salva al tocco: accesa arriva, spenta no.
+  document.addEventListener('change', function (evento) {
+    var casella = evento.target.closest('[data-avviso-criterio]');
+    if (!casella) return;
+    casella.disabled = true;
+    chiedi(dati.urlScelta, {
+      criterio: casella.dataset.avvisoCriterio,
+      valore: casella.dataset.avvisoValore,
+      voluto: casella.checked
+    }).catch(function (errore) {
+      casella.checked = !casella.checked;
+      window.showError(errore.constructor === Error ? errore.message : dati.msgErrore);
+    }).then(function () { casella.disabled = false; });
+  });
+
   var AZIONI = {
+    continua: function () { return rispondi('riga'); },
+    configura: function () { return rispondi('scelte'); },
     accendi: accendi,
     spegni: spegni,
     prova: function () {
@@ -149,5 +186,6 @@
   });
 
   mostraTutti();
+  mostraDomanda(giaRisposto() ? 'riga' : 'chiedi');
   riallinea();
 })();

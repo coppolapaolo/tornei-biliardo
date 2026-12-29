@@ -8,7 +8,9 @@
  * 5. chi rientra col permesso già dato torna registrato da solo, una volta;
  * 6. «Non ora» nasconde l'invito, anche alla pagina dopo, ma non la pagina
  *    degli avvisi;
- * 7. il service worker mostra sempre qualcosa e apre l'indirizzo giusto.
+ * 7. il service worker mostra sempre qualcosa e apre l'indirizzo giusto;
+ * 8. «Vuoi continuare a ricevere avvisi come questo?» si chiede una volta;
+ * 9. una scelta si salva al tocco, e torna indietro se il server rifiuta.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -30,6 +32,13 @@ const blocchi = STATI.map(
     <button data-avvisi-azione="rimanda"></button></div>`
 ).join("");
 
+const DOMANDA = `<section data-avvisi-domanda hidden>
+  <div data-domanda="chiedi" hidden><button data-avvisi-azione="continua"></button></div>
+  <button data-domanda="riga" data-avvisi-azione="configura" hidden></button>
+  <div data-domanda="scelte" hidden>
+    <input type="checkbox" checked data-avviso-criterio="giorno" data-avviso-valore="1"></div>
+</section>`;
+
 async function pagina({
   userAgent = "Android",
   push = true,
@@ -40,9 +49,10 @@ async function pagina({
   registrato = false,
   invito = false,
   memoria = null,
+  risposto = false,
 } = {}) {
   const dom = new JSDOM(
-    `<!doctype html><body><section data-avvisi ${invito ? "data-invito" : ""} hidden>${blocchi}</section></body>`,
+    `<!doctype html><body><section data-avvisi ${invito ? "data-invito" : ""} hidden>${blocchi}</section>${DOMANDA}</body>`,
     { runScripts: "outside-only", url: "https://sito.test/match/" }
   );
   const w = dom.window;
@@ -52,6 +62,7 @@ async function pagina({
   w.csrfToken = () => "t";
   w.showError = (m) => p.errori.push(m);
   w.showSuccess = () => {};
+  if (risposto) w.localStorage.setItem("c7-avvisi-domanda-risposta", "1");
   if (memoria) w.localStorage.setItem("c7-avvisi-rimandati", memoria);
 
   const nuova = () => ({
@@ -81,7 +92,7 @@ async function pagina({
     return { ok: serverOk, json: async () => (serverOk ? { success: true } : { error: "no" }) };
   };
   const dataset = {
-    chiave: "BAAA", urlRegistra: "/registra", urlDimentica: "/dimentica",
+    chiave: "BAAA", urlRegistra: "/registra", urlDimentica: "/dimentica", urlScelta: "/scelta",
     msgErrore: "generico", ...(registrato ? { registrato: "1" } : {}),
   };
   Object.defineProperty(w.document, "currentScript", { value: { dataset } });
@@ -91,7 +102,8 @@ async function pagina({
   p.visibile = () =>
     p.riquadro.hidden ? null : p.riquadro.querySelector("[data-quando]:not([hidden])").dataset.quando;
   p.tocca = async (azione) => {
-    p.riquadro.querySelector(`[data-quando]:not([hidden]) [data-avvisi-azione="${azione}"]`).click();
+    [...w.document.querySelectorAll(`[data-avvisi-azione="${azione}"]`)]
+      .find((tasto) => !tasto.closest("[hidden]")).click();
     await respiro();
   };
   return p;
@@ -183,6 +195,32 @@ function serviceWorker(finestre = []) {
   await sw.manda("notificationclick", tocco);
   assert.strictEqual(portata, "https://sito.test/a");
   assert.deepStrictEqual(sw.aperte, []);
+
+  // 8. la domanda si fa una volta, poi resta la riga
+  const domanda = (q) => [...q.w.document.querySelectorAll("[data-domanda]")]
+    .filter((b) => !b.hidden).map((b) => b.dataset.domanda).join();
+  p = await pagina();
+  assert.strictEqual(domanda(p), "chiedi");
+  await p.tocca("continua");
+  assert.strictEqual(domanda(p), "riga");
+  p = await pagina({ risposto: true });
+  assert.strictEqual(domanda(p), "riga");
+  await p.tocca("configura");
+  assert.strictEqual(domanda(p), "scelte");
+
+  // 9. una scelta si salva al tocco, e torna com'era se il server rifiuta
+  const spunta = async (q) => {
+    const casella = q.w.document.querySelector("[data-avviso-criterio]");
+    casella.click();
+    await respiro();
+    return casella;
+  };
+  p = await pagina();
+  assert.strictEqual((await spunta(p)).checked, false);
+  assert.deepStrictEqual(p.chiamate[0], ["/scelta", { criterio: "giorno", valore: "1", voluto: false }]);
+  p = await pagina({ serverOk: false });
+  assert.strictEqual((await spunta(p)).checked, true);
+  assert.deepStrictEqual(p.errori, ["no"]);
 
   console.log("avvisi-push: ok");
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,7 +1,6 @@
 """Gli avvisi sul telefono: dispositivi, scelte, apertura (ADR-114)."""
 
 from flask import (
-    flash,
     jsonify,
     redirect,
     render_template,
@@ -13,7 +12,9 @@ from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
 from models.exceptions import ValidationError
+from models.individual_match.avvisi import tratti_da_scegliere, trova_tratto
 from models.notification.push_kinds import GRUPPI
+from models.notification.push_models import CriterioEsclusione
 from models.notification.push_sending import Avviso, push_attivo, spedisci_prova
 from models.notification.push_service import PushService
 from models.notification.services import NotificationService
@@ -42,17 +43,36 @@ def avvisi():
     return render_template(
         "player/avvisi.html",
         gruppi=GRUPPI,
-        scelte=PushService.scelte(current_user.id),
+        tratti=tratti_da_scegliere(current_user.id),
+        esclusioni=PushService.esclusioni(current_user.id),
     )
 
 
-@player_bp.route("/notifications/avvisi", methods=["POST"])
+@player_bp.route("/notifications/avvisi/scelta", methods=["POST"])
 @login_required
-def scegli_avvisi():
-    """Salva quali avvisi ricevere."""
-    PushService.scegli(current_user.id, request.form.getlist("gruppi"))
-    flash(_("Scelte salvate."), "success")
-    return redirect(url_for("player.avvisi"))
+def scegli_avviso():
+    """Toglie o rimette un gruppo di avvisi o un tratto delle sfide."""
+    dati = request.get_json(silent=True)
+    dati = dati if isinstance(dati, dict) else {}
+    valore, voluto = str(dati.get("valore") or ""), dati.get("voluto")
+    try:
+        criterio = CriterioEsclusione(dati.get("criterio"))
+    except ValueError:
+        criterio = None
+    if (
+        criterio is None
+        or not isinstance(voluto, bool)
+        or not _si_puo_scegliere(criterio, valore)
+    ):
+        return jsonify({"success": False, "error": _("Scelta non valida.")}), 400
+    PushService.scegli(current_user.id, criterio, valore, voluto)
+    return jsonify({"success": True})
+
+
+def _si_puo_scegliere(criterio: CriterioEsclusione, valore: str) -> bool:
+    if criterio is CriterioEsclusione.GRUPPO:
+        return any(gruppo.chiave == valore for gruppo in GRUPPI)
+    return trova_tratto(criterio, valore) is not None
 
 
 @player_bp.route("/notifications/dispositivo", methods=["POST"])
@@ -119,4 +139,7 @@ def apri_notifica(notification_id: int):
     )
     if notifica is None or not notifica.action_url:
         return redirect(url_for("player.notifications"))
+    if notifica.get_related_entities().get("tratti"):
+        # La pagina della proposta chiede se si vogliono altri avvisi così.
+        return redirect(f"{notifica.action_url}?da=avviso")
     return redirect(notifica.action_url)
