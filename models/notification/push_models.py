@@ -11,6 +11,11 @@ class CriterioEsclusione(Enum):
     """In base a che cosa una persona toglie un avviso."""
 
     GRUPPO = "gruppo"  # `GruppoAvvisi.chiave`
+    # I tratti di una sfida (`models/individual_match/avvisi.py`).
+    SALA = "sala"  # `BilliardHall.id`
+    GIORNO = "giorno"  # 0 = lunedì, nel fuso di chi riceve
+    DISCIPLINA = "disciplina"  # `Discipline.value`
+    GIOCATORE = "giocatore"  # `User.id` di chi propone
 
 
 class PushSubscription(BaseModel):

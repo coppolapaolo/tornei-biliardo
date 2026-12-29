@@ -36,6 +36,45 @@
 {% endif %}
 {%- endmacro %}
 
+{# Ciò che si può togliere dagli avvisi delle sfide: acceso arriva, spento no.
+   Ogni tocco si salva da solo. #}
+{% set _icone = {"sala": "fa-location-dot", "giorno": "fa-calendar-day",
+                 "disciplina": "fa-circle-dot", "giocatore": "fa-user"} %}
+{% macro tratti(elenco, esclusioni) -%}
+<div class="c7-chips c7-avvisi-tratti">
+  {% for tratto in elenco %}
+  <label class="c7-pill">
+    <input type="checkbox" data-avviso-criterio="{{ tratto.criterio.value }}" data-avviso-valore="{{ tratto.valore }}"
+           {%- if (tratto.criterio.value, tratto.valore) not in esclusioni %} checked{% endif %}>
+    <i class="fas {{ _icone[tratto.criterio.value] }}" aria-hidden="true"></i>
+    <span class="c7-avvisi-tratti__nome">{{ tratto.nome }}</span>
+  </label>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{# Sulla proposta aperta da un avviso. Risposto una volta, su questo telefono
+   resta solo la riga che apre le scelte. #}
+{% macro domanda(elenco, esclusioni) -%}
+{% if push_attivo() %}
+<section class="c7-card" data-avvisi-domanda hidden>
+  <div data-domanda="chiedi" hidden>
+    {{ _testa(_("Vuoi continuare a ricevere avvisi come questo?"), _("Puoi togliere solo quelli che non ti interessano.")) }}
+    <div class="d-flex gap-2" style="margin-top: 14px;">
+      <button type="button" class="btn btn-primary" data-avvisi-azione="continua">{{ _("Sì") }}</button>
+      <button type="button" class="btn btn-secondary" data-avvisi-azione="configura">{{ _("Configura") }}</button>
+    </div>
+  </div>
+  <button type="button" class="btn btn-link p-0" data-domanda="riga" data-avvisi-azione="configura" hidden>{{ _("Configura gli avvisi come questo") }}</button>
+  <div data-domanda="scelte" hidden>
+    {{ _testa(_("Cosa vuoi togliere?"), _("Tocca ciò per cui non vuoi più avvisi sul telefono. Le proposte le trovi comunque nell'app, e chi le manda non lo sa.")) }}
+    <div style="margin-top: 14px;">{{ tratti(elenco, esclusioni) }}</div>
+    <a href="{{ url_for('player.avvisi') }}" class="d-inline-block" style="margin-top: 14px; font-size: calc(13 * var(--c7-tpx)); font-weight: 700;">{{ _("Tutti gli avvisi") }}</a>
+  </div>
+</section>
+{% endif %}
+{%- endmacro %}
+
 {# Lo stato di questo dispositivo, nella pagina degli avvisi. #}
 {% macro questo_dispositivo() -%}
 <section class="c7-card" data-avvisi hidden>

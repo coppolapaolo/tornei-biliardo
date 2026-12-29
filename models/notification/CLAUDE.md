@@ -153,6 +153,9 @@ interruttore suo, si aggiunge a un gruppo di `push_kinds.py`.
 - `push_sending.py`: l'accodamento, il thread dopo il commit, la spedizione.
 - `push_service.py`: i dispositivi e le scelte (`PushExclusion` = ciò che uno
   ha tolto). `NotificationPreference` qui non c'entra.
+- Chi crea una notifica può scriverci i **tratti** per cui uno può non volerla
+  (`related_entities["tratti"]`): lo fanno le proposte di sfida, con
+  `models/individual_match/avvisi.py`.
 - Nei test non parte niente, perché manca `VAPID_PRIVATE_KEY`.
 
 ---
