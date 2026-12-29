@@ -215,6 +215,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Le pagine delle sfide e degli esercizi non girano più a vuoto.** Chi le apriva
+  senza aver fatto l'accesso, per esempio da un segnalibro a sessione scaduta,
+  vedeva l'errore del browser «troppi reindirizzamenti»: la pagina negata
+  rimandava a sé stessa. Ora compare la pagina di errore del sito, con «Accedi».
+  Lo stesso capitava all'amministratore sulle sfide, che non sono per lui: legge
+  che la pagina è riservata.
 - **Un esercizio disegnato tiene tutto quello che si è scelto.** Passando dal
   modulo al disegno si perdevano abilità, gesti, livello, famiglia e varianti, e
   la pagina del disegno non li chiedeva: l'esercizio nasceva senza, e i filtri
