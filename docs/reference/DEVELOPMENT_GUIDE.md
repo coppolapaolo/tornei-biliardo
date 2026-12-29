@@ -104,14 +104,8 @@ black . && flake8 && pyright && pytest tests/new/unit/ -n auto && pytest tests/n
 ### Internazionalizzazione
 
 ```bash
-# Estrai nuove stringhe traducibili
-pybabel extract -F babel.cfg -o messages.pot .
-
-# Aggiorna cataloghi traduzioni
-pybabel update -i messages.pot -d translations
-
-# Compila traduzioni
-pybabel compile -d translations
+# Porta le stringhe nuove nei cataloghi (i .mo li compila l'app all'avvio)
+python scripts/aggiorna_traduzioni.py
 ```
 
 Lingue supportate: **Italiano** (it, principale), **Inglese** (en).

@@ -14,6 +14,7 @@ from flask_babel import Babel, gettext as _
 from flask_login import LoginManager, current_user
 import os
 import logging
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv(".envrc")  # Load environment variables from .env file
@@ -22,6 +23,7 @@ load_dotenv(".envrc")  # Load environment variables from .env file
 from config import config  # noqa: E402
 from models import db, User  # noqa: E402
 from utils import create_admin_if_not_exists, UserPermissions  # noqa: E402
+from utils.cataloghi import compila_cataloghi  # noqa: E402
 from utils.database_utils import get_database_stats, get_quick_login_users  # noqa: E402
 
 from utils.status_ui import register_status_filters  # noqa: E402
@@ -345,6 +347,7 @@ def create_app(config_name=None, *, da_script: bool = False):
         # 3. Best match from request headers
         return request.accept_languages.best_match(["it", "en"])
 
+    compila_cataloghi(Path(app.root_path) / "translations")
     babel = Babel(app, locale_selector=get_locale)  # noqa: F841
 
     @login_manager.user_loader

@@ -14,6 +14,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 > footer di ogni pagina. L'elenco secco dei rilasci con le PR che li compongono
 > sta in [`docs/RELEASES.md`](docs/RELEASES.md), generato dal bot: è un indice,
 > non un racconto — questo resta il racconto.
+>
+> Le voci nuove si scrivono una per file in [`changelog/`](changelog/README.md),
+> e `scripts/raccogli_changelog.py` le porta qui.
 
 ## [Non rilasciato]
 
