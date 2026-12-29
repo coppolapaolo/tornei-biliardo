@@ -5,3 +5,7 @@
   libreria in meno, che non usava nessuno.
   Infine ogni pagina legge il database in una volta sola, invece di aprirlo e
   chiuderlo a ogni domanda: sul server erano due decimi di secondo a pagina.
+  La pagina della gara del direttore non salva più niente quando si apre: prima
+  a ogni ricarica rifaceva e riscriveva la classifica degli esercizi, e i
+  punteggi degli altri tavoli aspettavano. La campana delle notifiche si
+  controlla ogni tre secondi dove si segue una gara e ogni dieci altrove.

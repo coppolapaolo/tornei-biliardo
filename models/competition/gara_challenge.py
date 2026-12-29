@@ -231,85 +231,94 @@ class GaraChallengeClassification(BaseModel):
     )
 
     @classmethod
-    @transactional()
-    def calculate_for_gara(cls, gara_id: int) -> List["GaraChallengeClassification"]:
-        """Calculate and update challenge classification for a gara."""
-        from models.user.models import User
-        from models.competition.models import Inscription
+    def calcola(cls, gara_id: int) -> List["GaraChallengeClassification"]:
+        """La classifica sui tentativi di adesso, in righe **non salvate**.
 
-        # Get all inscribed users for this gara
-        inscribed_users = (
+        Chi la mostra legge e basta: una pagina che la salvasse a ogni apertura
+        terrebbe fermi i punteggi degli altri tavoli.
+        """
+        from models.competition.models import Inscription
+        from models.user.models import User
+
+        iscritti = (
             db.session.query(User)
             .join(Inscription, User.id == Inscription.user_id)
             .filter(
                 Inscription.gara_id == gara_id,
-                Inscription.is_withdrawn == False,  # noqa: E712
-                Inscription.is_waitlist == False,  # noqa: E712
+                Inscription.is_withdrawn.is_(False),
+                Inscription.is_waitlist.is_(False),
             )
             .all()
         )
+        punteggi = cls._punteggi_per_giocatore_ed_esercizio(gara_id)
 
-        # Get all gara challenges for this gara
-        gara_challenges = GaraChallenge.query.filter_by(
-            gara_id=gara_id, is_active=True
-        ).all()
-
-        classifications = []
-
-        # Disable autoflush to avoid premature commit with None positions
-        with db.session.no_autoflush:
-            for user in inscribed_users:
-                total_best_score = 0
-                total_all_attempts = 0
-                challenges_completed = 0
-
-                # Calculate scores across all challenges for this user
-                for gara_challenge in gara_challenges:
-                    user_attempts = gara_challenge.get_user_attempts(user.id)
-                    completed_attempts = [
-                        attempt for attempt in user_attempts if attempt.completed
-                    ]
-
-                    if completed_attempts:
-                        challenges_completed += 1
-                        # Get best score for this challenge
-                        best_score = max(
-                            attempt.score or 0 for attempt in completed_attempts
-                        )
-                        total_best_score += best_score
-                        # Sum all attempts for this challenge
-                        total_all_attempts += sum(
-                            attempt.score or 0 for attempt in completed_attempts
-                        )
-
-                # Update or create classification record
-                classification = cls.query.filter_by(
-                    gara_id=gara_id, user_id=user.id
-                ).first()
-                if not classification:
-                    classification = cls(
-                        gara_id=gara_id, user_id=user.id, position=0
-                    )  # Temporary position
-                    db.session.add(classification)
-
-                classification.total_best_score = total_best_score
-                classification.total_all_attempts = total_all_attempts
-                classification.challenges_completed = challenges_completed
-                classification.last_updated = utc_now()
-
-                classifications.append(classification)
-
-            # Sort by total_best_score DESC, then by total_all_attempts ASC (lower is
-            # better for tiebreaker)
-            classifications.sort(
-                key=lambda x: (-x.total_best_score, x.total_all_attempts)
+        righe = []
+        for giocatore in iscritti:
+            per_esercizio = punteggi.get(giocatore.id, {}).values()
+            righe.append(
+                cls(
+                    gara_id=gara_id,
+                    user_id=giocatore.id,
+                    user=giocatore,
+                    total_best_score=sum(max(p) for p in per_esercizio),
+                    total_all_attempts=sum(sum(p) for p in per_esercizio),
+                    challenges_completed=len(per_esercizio),
+                )
             )
 
-            # Assign positions
-            for idx, classification in enumerate(classifications):
-                classification.position = idx + 1
+        # A pari migliori punteggi sta davanti chi ha sommato meno: ci è
+        # arrivato con meno tentativi.
+        righe.sort(key=lambda r: (-r.total_best_score, r.total_all_attempts))
+        for posizione, riga in enumerate(righe, start=1):
+            riga.position = posizione
+        return righe
 
-        return classifications
+    @staticmethod
+    def _punteggi_per_giocatore_ed_esercizio(
+        gara_id: int,
+    ) -> Dict[int, Dict[int, List[int]]]:
+        """I punteggi dei tentativi conclusi: giocatore, esercizio, punteggi."""
+        tentativi = (
+            db.session.query(
+                GaraChallengeAttempt.user_id,
+                GaraChallengeAttempt.gara_challenge_id,
+                GaraChallengeAttempt.score,
+            )
+            .join(
+                GaraChallenge,
+                GaraChallenge.id == GaraChallengeAttempt.gara_challenge_id,
+            )
+            .filter(
+                GaraChallenge.gara_id == gara_id,
+                GaraChallenge.is_active.is_(True),
+                GaraChallengeAttempt.completed.is_(True),
+            )
+        )
+        punteggi: Dict[int, Dict[int, List[int]]] = {}
+        for user_id, esercizio_id, punteggio in tentativi:
+            del_giocatore = punteggi.setdefault(user_id, {})
+            del_giocatore.setdefault(esercizio_id, []).append(punteggio or 0)
+        return punteggi
+
+    @classmethod
+    @transactional()
+    def calculate_for_gara(cls, gara_id: int) -> List["GaraChallengeClassification"]:
+        """Calcola la classifica e la salva."""
+        salvate = {r.user_id: r for r in cls.query.filter_by(gara_id=gara_id)}
+        classifica = []
+        for calcolata in cls.calcola(gara_id):
+            riga = salvate.get(calcolata.user_id)
+            if riga is None:
+                riga = calcolata
+                db.session.add(riga)
+            else:
+                riga.position = calcolata.position
+                riga.total_best_score = calcolata.total_best_score
+                riga.total_all_attempts = calcolata.total_all_attempts
+                riga.challenges_completed = calcolata.challenges_completed
+            riga.last_updated = utc_now()
+            classifica.append(riga)
+        return classifica
 
     def get_user_challenge_details(self) -> List[Dict[str, Any]]:
         """Get detailed breakdown of user's performance across all challenges in this

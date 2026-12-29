@@ -27,6 +27,8 @@
    lascia il posto. Per uscire c'e' la freccia in testata. #}
 {% block app_nav %}{% if not (state and state.can_write) %}{{ super() }}{% endif %}{% endblock %}
 
+{% block notifiche_ogni_ms %}3000{% endblock %}
+
 {% block content %}
 {# La presentazione usa le due colonne dell'app; il referto ha la sua griglia
    (`.c7-tpa`), che da lg in su e' a tre colonne. #}

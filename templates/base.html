@@ -751,6 +751,9 @@
 
         window.Polling.create({
             url: '/sse/poll/user/' + userId,
+            {# Le pagine che si tengono aperte durante una gara lo riportano a
+               tre secondi. Le altre aggiornano solo il numero sulla campana. #}
+            interval: {% block notifiche_ogni_ms %}10000{% endblock %},
             onEvent: function(event) {
                 if (event.type === 'notification') {
                     var data = event.data;

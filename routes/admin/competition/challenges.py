@@ -410,8 +410,7 @@ def get_gara_challenge_classification(gara_id):
         flash(_("Nessun esercizio attivo in questa gara"), "info")
         return redirect(url_for("admin.competition.gara_detail", gara_id=gara_id))
 
-    # Aggiorna e ottieni la classificazione
-    classification = GaraChallengeService.update_gara_classification(gara_id)
+    classification = GaraChallengeService.classifica_di_adesso(gara_id)
     challenge_stats = GaraChallengeService.get_challenge_statistics(gara_id)
     gara_challenges = GaraChallengeService.get_gara_challenges(gara_id)
 

@@ -119,8 +119,8 @@ Misurato in produzione con `scripts/misura_disco.py`: una SELECT costa 1,9 ms
 fuori da una transazione e 0,002 dentro. Sono i blocchi del file, presi e
 lasciati a ogni query. Una pagina da cento query ci perdeva 190 ms.
 
-Ora una richiesta GET apre una transazione di lettura dopo gli altri
-`before_request` e la lascia a pagina pronta (`models/transaction/
+Ora una richiesta GET apre una transazione di lettura al primo dei
+`before_request`, e di nuovo dopo l'ultimo se uno di loro ha scritto, e la lascia a pagina pronta (`models/transaction/
 lettura_unica.py`). La decisione di questo ADR non cambia: chi scrive non deve
 tenere un blocco di lettura. Perciò la lettura si chiude
 

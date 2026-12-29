@@ -1675,7 +1675,8 @@ def campionato_vetrina(campionato_id):
     # in un ambiente che non l'ha eseguita: si assegna qui, che è una
     # schermata di **scrittura** del direttore — non nella pagina pubblica,
     # dove una scrittura innescata da un crawler sarebbe un difetto.
-    ensure_campionato_public_token(campionato)
+    if not campionato.public_token:
+        ensure_campionato_public_token(campionato)
 
     return render_template(
         "admin/campionato_vetrina.html",

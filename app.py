@@ -32,6 +32,10 @@ from utils.tempi_di_risposta import misura_i_tempi  # noqa: E402
 
 from sqlalchemy.orm import Session as SASession  # noqa: E402
 from models.soft_delete import register_soft_delete_filters  # noqa: E402
+from models.transaction.lettura_unica import (  # noqa: E402
+    leggi_in_una_transazione,
+    leggi_le_pagine_in_una_transazione,
+)
 
 
 def glitchtip_before_send(event, hint):
@@ -236,6 +240,8 @@ def create_app(config_name=None, *, da_script: bool = False):
     # Inizializza estensioni
     db.init_app(app)
     misura_i_tempi(app)
+    if app.config["LETTURA_UNICA"]:
+        leggi_le_pagine_in_una_transazione(app)
     if config_name == "production":
         tieni_i_template_compilati(app)
     from models.base import mail
@@ -623,11 +629,9 @@ def create_app(config_name=None, *, da_script: bool = False):
         rendi_definitive_se_serve()
         return None
 
-    # Per ultima: alcuni controlli qui sopra scrivono.
-    from models.transaction.lettura_unica import leggi_le_pagine_in_una_transazione
-
+    # Alcuni controlli qui sopra ogni tanto scrivono, e hanno chiuso la lettura.
     if app.config["LETTURA_UNICA"]:
-        leggi_le_pagine_in_una_transazione(app)
+        app.before_request(leggi_in_una_transazione)
 
     @app.context_processor
     def inject_endpoint_visibility():

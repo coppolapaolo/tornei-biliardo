@@ -75,11 +75,12 @@ con due difetti:
 
 ### Limiti
 
-- La **classifica degli esercizi fra i turni** si ricalcola ancora a ogni
-  apertura della pagina del direttore, senza essere salvata. Le righe scritte
-  dai tentativi non seguono un ritiro né un esercizio tolto: prima di leggerle
-  e basta serve che quelle due operazioni le aggiornino, come l'ADR-097 ha
-  fatto per la classifica di turno.
+- La **classifica degli esercizi fra i turni** si calcola a ogni apertura della
+  pagina del direttore. Le righe scritte dai tentativi non seguono un ritiro né
+  un esercizio tolto, quindi la pagina non le può leggere e basta. *Dal
+  2026-12-29 la calcola senza salvarla* (`GaraChallengeService.classifica_di_adesso`):
+  prima la scriveva, e ogni ricarica metteva in fila i punteggi degli altri
+  tavoli.
 - Il token del link pubblico si genera, se manca, aprendo la pagina. È la rete
   per i database in cui la migration non è girata
   (`GaraService.ensure_public_token`) e sta nella route.

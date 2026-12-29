@@ -13,7 +13,8 @@ import threading
 
 import pytest
 from flask import Flask
-from sqlalchemy import text
+from sqlalchemy import event, text
+from sqlalchemy.engine import Engine
 
 import config as modulo_config
 from config import Config, TestingConfig
@@ -153,6 +154,32 @@ def _nessuno_legge(percorso: str) -> bool:
 
 
 def test_una_pagina_legge_in_una_transazione(app_su_file):
+    risposta = app_su_file.test_client().get("/prova/legge")
+    assert risposta.json == {"lettura": True, "transazione": True}
+
+
+def test_ci_sta_anche_chi_e_collegato_e_i_controlli_iniziali(app_su_file):
+    fuori: list[str] = []
+
+    def annota(connessione, _cursore, comando, *_altro):
+        dbapi = connessione.connection.dbapi_connection
+        if not dbapi.in_transaction and comando != "BEGIN":
+            fuori.append(comando)
+
+    event.listen(Engine, "before_cursor_execute", annota)
+    try:
+        app_su_file.test_client().get("/prova/legge")
+    finally:
+        event.remove(Engine, "before_cursor_execute", annota)
+    assert fuori == []
+
+
+def test_si_riapre_dopo_un_controllo_iniziale_che_scrive(app_su_file, monkeypatch):
+    garanzia = "models.organizzatore.garanzia"
+    monkeypatch.setattr(
+        f"{garanzia}.ci_sono_gare_da_rendere_definitive", lambda *_: True
+    )
+    monkeypatch.setattr(f"{garanzia}.rendi_definitive", lambda *_: _segna())
     risposta = app_su_file.test_client().get("/prova/legge")
     assert risposta.json == {"lettura": True, "transazione": True}
 

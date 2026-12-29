@@ -68,6 +68,13 @@ Browser ←──── Worker bloccato        Browser ──→ GET /poll/user/
 - Non sovraccarica il server con troppe richieste
 - 20 richieste/minuto per utente (vs 0 con SSE ma worker bloccato)
 
+**Emendamento 2026-12-29: il canale delle notifiche ha due passi.** Resta a 3
+secondi nelle pagine che si tengono aperte durante una gara o una partita
+(gara, partita, referto, home); nelle altre va a **10**, perché lì aggiorna
+solo il numero sulla campana. Il passo è il blocco `notifiche_ogni_ms` di
+`templates/base.html`: una pagina nuova che segue una gara lo riporta a 3000. I
+canali della gara e della partita restano a 3 secondi ovunque.
+
 ## Implementazione
 
 ### Backend (`routes/sse.py`)

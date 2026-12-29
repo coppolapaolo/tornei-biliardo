@@ -38,9 +38,9 @@ def classifica_degli_esercizi(
     """La classifica degli esercizi, rifatta sui tentativi di adesso.
 
     Si ricalcola perché le righe salvate non seguono ancora un ritiro né un
-    esercizio tolto. La pagina non la salva (ADR-099, «Limiti»).
+    esercizio tolto (ADR-099, «Limiti»).
     """
-    return GaraChallengeService.update_gara_classification(gara.id) if esercizi else []
+    return GaraChallengeService.classifica_di_adesso(gara.id) if esercizi else []
 
 
 def esercizi_da_registrare(
