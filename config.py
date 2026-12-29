@@ -5,37 +5,6 @@ from datetime import timedelta
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-def _compute_asset_version() -> str:
-    """Cache-buster derivato dal file statico modificato più di recente.
-
-    I CSS/JS sono referenziati come `?v=<questo valore>` e in produzione sono
-    serviti con cache lunga: serve quindi un valore che cambi da sé a ogni
-    modifica di un asset, altrimenti i browser resterebbero con file vecchi
-    in cache per un anno. `VERSION` non va bene perché è scritta a mano e
-    nessuno si ricorderebbe di incrementarla dopo un ritocco al CSS.
-
-    Si guardano solo `static/css` e `static/js`: `static/uploads` contiene le
-    immagini caricate dagli utenti, non è codice e cresce senza limiti.
-    Ritorna "0" se le cartelle non esistono (il caching resta corretto: il
-    valore è comunque stabile).
-
-    Si usa `st_mtime_ns` e non `getmtime()`: quest'ultimo andrebbe troncato ai
-    secondi, e due modifiche allo stesso asset nello stesso secondo
-    produrrebbero lo stesso cache-buster — con cache di un anno gli utenti
-    resterebbero sul file vecchio senza modo di accorgersene.
-    """
-    latest = 0
-    for folder in ("css", "js"):
-        base = os.path.join(_BASE_DIR, "static", folder)
-        for root, _dirs, files in os.walk(base):
-            for name in files:
-                try:
-                    latest = max(latest, os.stat(os.path.join(root, name)).st_mtime_ns)
-                except OSError:
-                    continue
-    return str(latest)
-
-
 def _flag(name: str, default: str = "true") -> bool:
     """Legge una variabile d'ambiente booleana con la convenzione del progetto."""
     return os.environ.get(name, default).lower() in ("1", "true", "yes")
@@ -88,10 +57,6 @@ class Config:
     # Il valore compare nel footer di ogni pagina (`templates/base.html`) e
     # nella risposta di `/health`.
     VERSION = "1.91.0"  # x-release-please-version
-
-    # Cache-buster per CSS/JS (vedi _compute_asset_version). Non dipende
-    # dall'ambiente ma dal filesystem, quindi resta qui.
-    ASSET_VERSION = _compute_asset_version()
 
     # Upload configurations
     UPLOAD_BASE_PATH = "static/uploads"
@@ -333,7 +298,7 @@ config = {
 def _align_class_attributes() -> None:
     """Riporta sugli attributi di classe ciò che dice `environment_settings()`.
 
-    Serve a chi legge `Config.APP_NAME` o `Config.ASSET_VERSION` direttamente
+    Serve a chi legge `Config.APP_NAME` direttamente
     (c'è: `models/shared/email_service.py`, e alcuni test). Senza questo
     passaggio quelle classi avrebbero solo i valori non ambientali, e un
     `Config.SECRET_KEY` sarebbe un AttributeError invece di un valore vecchio

@@ -261,9 +261,9 @@ def test_cookie_con_citta_sconosciuta_torna_alla_domanda(app, citta):
 @pytest.mark.integration
 def test_la_mappa_e_servita_da_noi_e_cita_openstreetmap(app, citta):
     _, html = _home(app, "970101:30")
-    assert re.search(r'src="/static/vendor/leaflet/leaflet\.js\?v=[^"]+"', html)
-    assert re.search(r'href="/static/vendor/leaflet/leaflet\.css\?v=[^"]+"', html)
-    assert re.search(r'src="/static/js/mappa_zona\.js\?v=[^"]+"', html)
+    assert 'src="/static/vendor/leaflet/leaflet.js"' in html
+    assert 'href="/static/vendor/leaflet/leaflet.css"' in html
+    assert re.search(r'src="/asset/\w+/js/mappa_zona\.js"', html)
     # Leaflet non arriva da un CDN: ogni riferimento è sotto /static.
     for riferimento in re.findall(r'(?:src|href)="([^"]*leaflet[^"]*)"', html):
         assert riferimento.startswith("/static/vendor/leaflet/"), riferimento

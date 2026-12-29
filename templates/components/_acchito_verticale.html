@@ -26,7 +26,7 @@ Parametri: match, p1_name, p2_name, register_lag_js_func
     </div>
     <button type="button" class="c7-undo" data-lag-reset disabled>{{ _('Ricomincia') }}</button>
 </div>
-<script src="{{ url_for('static', filename='js/board_acchito.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/board_acchito.js') }}"></script>
 <script>
     window.c7BoardAcchito.avvia(document.getElementById('acchitoVerticale'), function (vinto, apre, lato) {
         window[{{ register_lag_js_func|default('registerLag')|tojson }}](vinto, apre, lato);

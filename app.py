@@ -28,6 +28,7 @@ from utils.cataloghi import compila_cataloghi  # noqa: E402
 from utils.database_utils import get_database_stats, get_quick_login_users  # noqa: E402
 
 from utils.status_ui import register_status_filters  # noqa: E402
+from utils.asset import servi_gli_asset  # noqa: E402
 from utils.tempi_di_risposta import misura_i_tempi  # noqa: E402
 
 from sqlalchemy.orm import Session as SASession  # noqa: E402
@@ -240,6 +241,7 @@ def create_app(config_name=None, *, da_script: bool = False):
     # Inizializza estensioni
     db.init_app(app)
     misura_i_tempi(app)
+    servi_gli_asset(app)
     if app.config["LETTURA_UNICA"]:
         leggi_le_pagine_in_una_transazione(app)
     if config_name == "production":
@@ -982,24 +984,6 @@ def create_app(config_name=None, *, da_script: bool = False):
             response.headers["Strict-Transport-Security"] = (
                 "max-age=31536000; includeSubDomains"
             )
-        return response
-
-    # Cache lunga SOLO sugli asset che portano un cache-buster nell'URL: sono
-    # CSS e JS, referenziati in base.html come `?v=ASSET_VERSION`. Modificarli
-    # cambia l'URL, quindi la cache si invalida da se e un anno e' sicuro.
-    #
-    # Il resto di /static/ resta sul default conservativo di Flask. `img/` e
-    # `uploads/` sono referenziati a percorso fisso (es. /static/img/chalk9.png
-    # nel saluto della mascotte): con una cache lunga un aggiornamento non
-    # raggiungerebbe piu i browser, e non ci sarebbe modo di forzarlo.
-    #
-    # E una whitelist e non una blacklist di proposito: una cartella nuova
-    # sotto static/ e al sicuro per default, invece di ereditare in silenzio
-    # una cache che non le si addice.
-    @app.after_request
-    def set_static_cache_policy(response):
-        if request.path.startswith(("/static/css/", "/static/js/")):
-            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return response
 
     # ── Traccia degli accessi ────────────────────────────────────────────

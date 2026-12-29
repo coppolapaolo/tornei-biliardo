@@ -222,14 +222,14 @@
 
 {% block head_extra %}
 {% if vista %}
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}?v={{ config.ASSET_VERSION }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
 {% endif %}
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/dove_giochi.js') }}"></script>
 {% if vista %}
-<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/mappa_zona.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ asset('js/mappa_zona.js') }}"></script>
 {% endif %}
 {% endblock %}

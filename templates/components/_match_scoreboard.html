@@ -410,8 +410,8 @@
     {% endif %}
 </div>
 
-<script src="{{ url_for('static', filename='js/board_acchito.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/board_punteggio.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/board_acchito.js') }}"></script>
+<script src="{{ asset('js/board_punteggio.js') }}"></script>
 <script>
     (function () {
         var board = document.getElementById('matchBoard');

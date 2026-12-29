@@ -321,7 +321,7 @@
   <option value="{{ categoria.name }}"></option>
   {% endfor %}
 </datalist>
-<script src="{{ url_for('static', filename='js/categorie_foglio.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/categorie_foglio.js') }}"></script>
 {% endif %}
 {% endif %}
 

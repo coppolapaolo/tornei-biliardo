@@ -99,23 +99,22 @@ const msg = {{ _("Elimina %(count)s elementi?", count=items|length)|tojson }};
 
 **Rule**: If JavaScript does the interpolation, don't use `%(...)s` in `_()`.
 
-### Ogni CSS e JS locale porta `?v=ASSET_VERSION`
+### CSS e JS locali si citano con `asset()`
 
 ```jinja2
 {# ❌ WRONG - i browser restano sul file vecchio dopo ogni modifica #}
 <script src="{{ url_for('static', filename='js/mio.js') }}"></script>
 
 {# ✅ CORRECT #}
-<script src="{{ url_for('static', filename='js/mio.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/mio.js') }}"></script>
 ```
 
-La cache lunga scatta sul **prefisso dell'URL** (`/static/css/`, `/static/js/`),
-non su chi l'ha scritto: un template fuori da `base.html` la riceve comunque, e
-senza il `?v=` il file nuovo arriva sul server ma non nei browser. È così che
-il 2026-09-21 il disegnatore rifatto sembrava «rimasto allo stile vecchio» in
-produzione. In sviluppo è la stessa trappola: un `reload()` continua a servire
-il JS di prima. Presidio: `tests/new/unit/test_static_asset_cache.py`, che legge
-tutti i template.
+`asset()` dà un indirizzo con l'impronta del contenuto, che il browser tiene un
+anno: modificato il file, l'indirizzo cambia da sé (`utils/asset.py`, ADR-124).
+Con `url_for('static', …)` il file nuovo arriva sul server ma non subito nei
+browser: è così che il 2026-09-21 il disegnatore rifatto sembrava «rimasto allo
+stile vecchio». Presidio: `tests/new/unit/test_asset.py`, che legge tutti i
+template. Immagini e `static/vendor/` restano su `url_for('static', …)`.
 
 ### No Python Imports in Templates
 

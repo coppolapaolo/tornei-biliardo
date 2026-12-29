@@ -10,7 +10,7 @@
 {% block title %}{{ _("Modifica il disegno") }} - {{ challenge.get_display_name() }}{% endblock %}
 
 {% block head_extra %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/drill-builder.css') }}?v={{ config.ASSET_VERSION }}">
+<link rel="stylesheet" href="{{ asset('css/drill-builder.css') }}">
 {% endblock %}
 
 {% block body_class %}c7-tuttoschermo{% endblock %}

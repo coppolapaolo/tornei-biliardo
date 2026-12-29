@@ -336,7 +336,7 @@
 {% block scripts %}
 {{ super() }}
 {# Il conto alla rovescia del limite di tempo (ADR-077). #}
-<script src="{{ url_for('static', filename='js/conto_alla_rovescia.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/conto_alla_rovescia.js') }}"></script>
 {% if schermo.fase.value != 'conclusa' %}
 <script>
   // Lo schermo non si tocca: si ricarica da solo a ogni fatto della gara, e

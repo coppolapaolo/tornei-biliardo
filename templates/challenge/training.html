@@ -200,12 +200,12 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/schermo-acceso.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/da-quanto.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/exercise-variant.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/schermo-acceso.js') }}"></script>
+<script src="{{ asset('js/da-quanto.js') }}"></script>
+<script src="{{ asset('js/exercise-variant.js') }}"></script>
 {% if is_shots %}
-<script src="{{ url_for('static', filename='js/exercise-shots.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/exercise-shots.js') }}"></script>
 {% else %}
-<script src="{{ url_for('static', filename='js/exercise-run.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/exercise-run.js') }}"></script>
 {% endif %}
 {% endblock %}

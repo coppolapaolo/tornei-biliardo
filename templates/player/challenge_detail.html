@@ -281,7 +281,7 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/grafici.js') }}"></script>
 <script>
   window.challengeFavoriteMessages = {
     favAdd: {{ _("Aggiungi ai preferiti")|tojson }},
@@ -289,7 +289,7 @@
     favError: {{ _("Non è stato possibile aggiornare i preferiti.")|tojson }}
   };
 </script>
-<script src="{{ url_for('static', filename='js/challenge-favorite.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/challenge-favorite.js') }}"></script>
 <script>
   window.challengeRatingMessages = {
     removeHint: {{ _("Tocca di nuovo la tua bilia per toglierlo")|tojson }},
@@ -297,7 +297,7 @@
     failed: {{ _("Non è stato possibile registrare il voto.")|tojson }}
   };
 </script>
-<script src="{{ url_for('static', filename='js/challenge-rating.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/challenge-rating.js') }}"></script>
 <script>
 function deleteChallenge() {
     // L'indirizzo lo scrive il server: la stringa scritta a mano diceva

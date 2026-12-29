@@ -199,14 +199,9 @@ regole, presidiate da `tests/new/unit/test_motion_tokens.py`:
    davvero un 390px con tocco, usa Playwright (punto 4).
 2. **`document.body.scrollWidth`** deve essere uguale alla larghezza del
    viewport: se è maggiore, qualcosa sborda.
-3. **Il CSS è servito con `?v=`**: dopo averlo modificato il browser continua a
-   servire la versione vecchia. Forzalo e controlla il risultato con
-   `getComputedStyle`, non a occhio:
-   ```js
-   document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
-     const u = new URL(l.href); u.searchParams.set('cb', String(performance.now())); l.href = u.toString();
-   });
-   ```
+3. **Il CSS ha un indirizzo che cambia col contenuto** (`asset()`, ADR-124):
+   dopo averlo modificato basta ricaricare la pagina. Controlla il risultato con
+   `getComputedStyle`, non a occhio.
 4. **Componenti dietro una media query che il browser pilotato non fa
    scattare** (il tabellone `#8b` sta dietro `orientation: landscape` +
    `pointer: coarse`): si provano con Playwright, che il tocco lo emula

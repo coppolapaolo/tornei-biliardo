@@ -335,7 +335,7 @@
   </div>
 </div>
 {% endif %}
-<script src="{{ url_for('static', filename='js/tpa-referto.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/tpa-referto.js') }}"></script>
 <script>c7TpaReferto.avvia(document.getElementById('tpaReferto'));</script>
 {% endif %}
 {% endblock %}

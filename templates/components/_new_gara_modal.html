@@ -874,13 +874,13 @@
         updateExactNumberAvailability();
     });
 </script>
-<script src="{{ url_for('static', filename='js/x-challenge-picker.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/x_challenge_section.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/campo_gironi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/x-challenge-picker.js') }}"></script>
+<script src="{{ asset('js/x_challenge_section.js') }}"></script>
+<script src="{{ asset('js/campo_gironi.js') }}"></script>
 {# Il formato si sceglie qui solo a piazzamenti: altrove i due file non
    trovano il loro menu ed escono subito. #}
-<script src="{{ url_for('static', filename='js/bracket_options.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/strategia_gara.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/campo_punti.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/preset_modulo.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/bracket_options.js') }}"></script>
+<script src="{{ asset('js/strategia_gara.js') }}"></script>
+<script src="{{ asset('js/campo_punti.js') }}"></script>
+<script src="{{ asset('js/preset_modulo.js') }}"></script>
 {{ foglio_citta() }}
