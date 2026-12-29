@@ -439,7 +439,6 @@ def create_app(config_name=None, *, da_script: bool = False):
             "is_admin": current_user.is_authenticated and current_user.is_admin,
             "unread_notifications_count": unread_count,
             "get_locale": get_locale,
-            "can_view_ratings": current_user.is_authenticated,
         }
 
     # Context processor per enum
