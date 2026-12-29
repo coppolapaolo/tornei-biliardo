@@ -28,6 +28,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   dall'avviso, il sito chiede se se ne vogliono altri così: con un tocco si
   tolgono una sala, un giorno, un gioco o un giocatore. Le proposte restano
   nell'app, e un invito diretto arriva comunque.
+- **Durante la gara un avviso dice contro chi giochi e a che tavolo.** Arriva
+  quando la partita riceve il tavolo, e di nuovo se il direttore lo cambia. Chi
+  aspetta che se ne liberi uno sa intanto chi ha di fronte, e chi ha la X lo sa
+  subito. Si spegne da **Avvisi sul telefono**, voce «Il tuo turno».
 - **Le schede fanno vedere cosa c'è dentro e dove sei forte.** Ogni scheda ha i
   disegni dei suoi esercizi, ognuno con la sua bilia, e la linea delle ultime
   sedute. Nel registro un radar ha una punta per esercizio, con l'ultima seduta

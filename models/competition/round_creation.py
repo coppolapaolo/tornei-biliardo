@@ -416,6 +416,7 @@ class RoundCreationService:
         """
         from models.competition.pendenze_turno import verifica_turno_chiuso
         from models.competition.state_service import StateService
+        from models.match.avvisi_turno import avvisa_del_turno
         from models.match.table_assignment_service import TableAssignmentService
 
         # Il turno prima dev'essere chiuso davvero: partite, prova della X
@@ -456,6 +457,8 @@ class RoundCreationService:
         tables_assigned = TableAssignmentService.assign_tables_to_round(
             gara_id, round_number
         )
+
+        avvisa_del_turno(gara_id, round_number)
 
         # Chi ha la pagina della gara aperta deve vedere il turno comparire:
         # l'evento viaggia con questa transazione (ADR-057).

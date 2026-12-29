@@ -260,9 +260,11 @@ class RoundService:
             gara = StateService.start_playing(gara)
 
         # Assign tables to matches after round creation
+        from models.match.avvisi_turno import avvisa_del_turno
         from models.match.table_assignment_service import TableAssignmentService
 
         TableAssignmentService.assign_tables_to_round(gara_id, round_number=1)
+        avvisa_del_turno(gara_id, 1)
 
         # Chi ha la pagina della gara aperta deve vedere il turno comparire.
         # L'evento viaggia con questa transazione (ADR-057). Con la strategia
