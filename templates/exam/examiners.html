@@ -2,10 +2,15 @@
 
 {% block title %}{{ _("Esaminatori") }}{% endblock %}
 
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('exam.compose_exam', exam_id=exam.id) }}"
+   aria-label="{{ _("Torna a comporre l'esame") }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
 {% block page_title %}{{ _("Esaminatori") }}{% endblock %}
 {% block page_sub %}{{ exam.name }}{% endblock %}
 
 {% block content %}
+<div class="c7-cols c7-cols--pari">
 <section class="c7-stack">
 
   <div class="c7-sechead">
@@ -15,6 +20,7 @@
   <div class="c7-rows">
     {% for user in current %}
     <div class="c7-rows__row">
+      <span class="c7-avatar">{{ user.username[:2]|upper }}</span>
       <div class="c7-rows__main">
         <div class="c7-rows__title">{{ user.username }}</div>
         {% if user.id == exam.examiner_id %}
@@ -24,14 +30,15 @@
       {% if user.id != exam.examiner_id %}
       <form method="POST" action="{{ url_for('exam.remove_examiner', exam_id=exam.id, user_id=user.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" class="btn btn-sm"
-                style="background:var(--c7-err-bg);color:var(--c7-err-ink)">{{ _("Togli") }}</button>
+        <button type="submit" class="btn btn-secondary btn-sm">{{ _("Togli") }}</button>
       </form>
       {% endif %}
     </div>
     {% endfor %}
   </div>
 
+</section>
+<section class="c7-stack c7-cols__alta">
   <div class="c7-sechead"><h2>{{ _("Aggiungi un esaminatore") }}</h2></div>
   {% if candidates %}
   <form method="POST" action="{{ url_for('exam.add_examiner', exam_id=exam.id) }}" class="c7-card">
@@ -42,18 +49,19 @@
       <option value="{{ user.id }}">{{ user.username }}</option>
       {% endfor %}
     </select>
-    <button type="submit" class="btn btn-primary" style="margin-top:12px">{{ _("Aggiungi") }}</button>
+    <button type="submit" class="btn btn-primary w-100" style="margin-top:12px">{{ _("Aggiungi") }}</button>
   </form>
   {% else %}
   {# UJ-1: all'inizio l'unico esaminatore del sistema è il creatore, e la
      schermata deve reggerlo invece di mostrare un menu senza voci. #}
   <div class="c7-empty">
     <div class="c7-empty__ico"><i class="fas fa-user-plus"></i></div>
-    <h2 class="c7-empty__title">{{ _("Nessun candidato") }}</h2>
+    <h2 class="c7-empty__title">{{ _("Nessun altro esaminatore") }}</h2>
     <p class="c7-empty__text">
-      {{ _("Non c'è ancora nessun altro esaminatore da aggiungere: sei l'unico titolare del ruolo.") }}
+      {{ _("Chi ha il ruolo di esaminatore somministra già questo esame.") }}
     </p>
   </div>
   {% endif %}
 </section>
+</div>
 {% endblock %}

@@ -38,6 +38,15 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   quando la partita riceve il tavolo, e di nuovo se il direttore lo cambia. Chi
   aspetta che se ne liberi uno sa intanto chi ha di fronte, e chi ha la X lo sa
   subito. Si spegne da **Avvisi sul telefono**, voce «Il tuo turno».
+- **Gli esami sono una scala.** Chi compone un esame può dargli un livello: gli
+  esami a livelli si vedono uno sopra l'altro, ognuno col suo sigillo, d'oro se
+  è superato. In cima c'è quello che viene adesso, con una bilia per esercizio:
+  piena se sei pronto, da toccare per allenarti se non lo sei. La pagina
+  dell'esame dice in quanti esercizi arrivi dove arriva chi l'ha superato, e
+  quelli che mancano si allenano da lì. Un esame superato ha una pagina che lo
+  festeggia, col disegno di com'è andata, il punto forte e l'esame che viene
+  dopo; uno non superato dice da dove si riparte. Il livello non chiude niente:
+  un esame si può chiedere anche senza aver superato quello prima.
 - **Le schede fanno vedere cosa c'è dentro e dove sei forte.** Ogni scheda ha i
   disegni dei suoi esercizi, ognuno con la sua bilia, e la linea delle ultime
   sedute. Nel registro un radar ha una punta per esercizio, con l'ultima seduta

@@ -14,7 +14,9 @@ from models.base import db, utc_now
 from models.challenge.models import Challenge
 from models.challenge.services import ChallengeService
 from models.exam.models import ExamAttempt, ExamChallengeResult
-from models.exam.preparazione import MIN_SUPERATI, preparazioni, prossimo_esame
+from models.exam.overview import ExamOverview
+from models.exam.preparazione import MIN_SUPERATI, preparazioni
+from models.exam.scala import prossimo_esame, scala
 from models.exam.services import ExamService
 from models.status_enum import ExamAttemptMode, ExamAttemptStatus
 from models.user.models import User
@@ -149,32 +151,114 @@ def test_chi_l_ha_superato_si_dice_da_tre_persone(esaminatore):
         assert [p.di_chi_l_ha_superato for p in punti] == [atteso] * 3
 
 
-def test_il_prossimo_e_quello_a_cui_si_e_piu_vicini(esaminatore):
+def _prossimo(player, esami, esclusi=()):
+    standings = ExamOverview.standings(player.id, [e.id for e in esami])
+    pronto = preparazioni(player.id, esami)
+    return prossimo_esame(esami, pronto, standings, esclusi=esclusi)
+
+
+def test_senza_livelli_il_prossimo_e_quello_a_cui_si_e_piu_vicini(esaminatore):
     lontano, vicino = _esame(esaminatore, "A", 2), _esame(esaminatore, "B", 2)
     vuoto = _esame(esaminatore, "C", 0)
     player = _utente()
     ChallengeService.record_attempt(player.id, _esercizi(vicino)[0].id, score=9)
     esami = [vuoto, lontano, vicino]
-    pronto = preparazioni(player.id, esami)
-    assert prossimo_esame(esami, pronto, esclusi=()) is vicino
-    assert prossimo_esame(esami, pronto, esclusi={vicino.id}) is lontano
-    assert prossimo_esame([vuoto], pronto, esclusi=()) is None
+    assert _prossimo(player, esami) is vicino
+    assert _prossimo(player, esami, {vicino.id}) is lontano
+    assert _prossimo(player, [vuoto]) is None
+
+
+def test_con_i_livelli_viene_il_gradino_dopo_il_piu_alto_superato(esaminatore):
+    uno, due, tre = [_esame(esaminatore, nome, 1) for nome in "CBA"]
+    libero = _esame(esaminatore, "D", 1)
+    for livello, esame in enumerate((uno, due, tre), start=1):
+        esame.level = livello
+    db.session.commit()
+    player, esami = _utente(), [tre, due, uno, libero]
+    ChallengeService.record_attempt(player.id, _esercizi(libero)[0].id, score=10)
+
+    assert _prossimo(player, esami) is uno
+    _in_esame(due, player, 16, passed=True)  # un gradino si può saltare
+    assert _prossimo(player, esami) is tre
+    _in_esame(tre, player, 16, passed=True)
+    assert _prossimo(player, esami) is libero
+
+    standings = ExamOverview.standings(player.id, [e.id for e in esami])
+    gradini, altri = scala(esami, standings, preparazioni(player.id, esami), libero)
+    assert [(g.exam, g.superato) for g in gradini] == [
+        (uno, False),
+        (due, True),
+        (tre, True),
+    ]
+    assert [(g.exam, g.adesso) for g in altri] == [(libero, True)]
+
+
+def test_pronto_e_arrivare_dove_arriva_chi_e_passato(esaminatore):
+    esame, player = _esame(esaminatore, "Uno", 1), _utente()
+
+    def pronto() -> bool:
+        return preparazioni(player.id, [esame])[esame.id].punti[0].pronto
+
+    assert not pronto()
+    ChallengeService.record_attempt(player.id, _esercizi(esame)[0].id, score=7)
+    assert pronto(), "finché non sono passati in tre basta il 70%"
+    for _ in range(MIN_SUPERATI):
+        _in_esame(esame, _utente(), 16, passed=True)  # 80%
+    assert not pronto()
+
+
+def test_pronti_in_tutti_non_c_e_da_dove_cominciare(esaminatore):
+    esame, player = _esame(esaminatore, "Uno", 2), _utente()
+    for esercizio in _esercizi(esame):
+        ChallengeService.record_attempt(player.id, esercizio.id, score=10)
+    pronto = preparazioni(player.id, [esame])[esame.id]
+    assert (pronto.mancano, pronto.comincia_da) == (0, None)
+
+
+def _entra(client, user):
+    db.session.commit()
+    with client.session_transaction() as sess:
+        sess["_user_id"] = user.get_id()
+        sess["_fresh"] = True
+
+
+def test_l_esito_racconta_il_punto_forte_e_cosa_viene_dopo(esaminatore, client):
+    esame, dopo = _esame(esaminatore, "Primo", 3), _esame(esaminatore, "Secondo", 1)
+    esame.level, dopo.level = 1, 2
+    player = _utente()
+    _in_esame(esame, player, 20, passed=True)
+    tentativo = ExamAttempt.query.filter_by(user_id=player.id).one()
+    _entra(client, player)
+
+    pagina = client.get(f"/exam/sessions/{tentativo.id}").get_data(as_text=True)
+    assert "c7-sigillo--grande" in pagina
+    assert 'class="c7-radar"' in pagina
+    assert "Il tuo punto forte" in pagina
+    assert "Secondo" in pagina
+    assert "data-condividi" in pagina
+
+
+def test_chi_non_ha_superato_legge_da_dove_ripartire_senza_sigillo(esaminatore, client):
+    esame, player = _esame(esaminatore, "Primo", 1), _utente()
+    _in_esame(esame, player, 4, passed=False)
+    tentativo = ExamAttempt.query.filter_by(user_id=player.id).one()
+    _entra(client, player)
+
+    pagina = client.get(f"/exam/sessions/{tentativo.id}").get_data(as_text=True)
+    assert "c7-sigillo--grande" not in pagina
+    assert "data-condividi" not in pagina
+    assert f"/challenges/{_esercizi(esame)[0].id}/train" in pagina
 
 
 @pytest.mark.parametrize("quanti", [2, 3])
-def test_le_pagine_lo_mostrano_solo_a_chi_ha_provato(esaminatore, client, quanti):
+def test_la_pagina_lo_mostra_solo_a_chi_ha_provato(esaminatore, client, quanti):
     esame, player = _esame(esaminatore, "Uno", quanti), _utente()
-    db.session.commit()
-    with client.session_transaction() as sess:
-        sess["_user_id"] = player.get_id()
-        sess["_fresh"] = True
+    _entra(client, player)
     segno = 'data-help="esame-come-sei-messo"'
-    indirizzi = ("/exam/", f"/exam/{esame.id}")
-    for indirizzo in indirizzi:
-        assert segno not in client.get(indirizzo).get_data(as_text=True)
+    indirizzo = f"/exam/{esame.id}"
+    assert segno not in client.get(indirizzo).get_data(as_text=True)
 
     ChallengeService.record_attempt(player.id, _esercizi(esame)[0].id, score=5)
-    for indirizzo in indirizzi:
-        pagina = client.get(indirizzo).get_data(as_text=True)
-        assert segno in pagina
-        assert ('class="c7-radar"' in pagina) == (quanti >= 3)
+    pagina = client.get(indirizzo).get_data(as_text=True)
+    assert segno in pagina
+    assert ('class="c7-radar"' in pagina) == (quanti >= 3)

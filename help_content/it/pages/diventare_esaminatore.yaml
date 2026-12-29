@@ -83,14 +83,14 @@ blocks:
 
   - type: text
     text: >-
-      Dall'area **Gestisci esami** crei l'esame — nome, descrizione ed
-      eventualmente un limite di tempo. Poi, dalla pagina dell'esame, tocchi
-      **«Componi»**: nome, esercizi, ordine e quanto vale ciascuno stanno in
-      **una pagina sola, con un salvataggio solo**.
+      Dall'area **Gestisci esami** crei l'esame: basta il **nome**. Si apre subito la pagina dove lo componi, con
+      gli esercizi, il loro ordine e quanto vale ciascuno: **una pagina sola,
+      con un salvataggio solo**. Ci torni dalla pagina dell'esame, con
+      **«Componi»**.
 
   - type: shot
     shot: esame-gestione
-    caption: "L'area di chi somministra gli esami: quelli che ha composto, quanti candidati e il tasso di riuscita."
+    caption: "L'area di chi somministra gli esami: quelli che ha composto, il nome per uno nuovo e quanti ne ha certificati."
 
   - type: text
     text: >-
@@ -114,6 +114,14 @@ blocks:
 
   - type: options
     items:
+      - name: "Livello"
+        values: "da 1 a 9, facoltativo"
+        text: >-
+          Con un livello l'esame diventa un gradino della scala che vedono i
+          giocatori. Senza, sta fra gli altri esami. Il livello mette in ordine
+          e basta: un esame si può chiedere anche senza aver superato quello
+          prima.
+        hint: esame.livello
       - name: "L'ordine degli esercizi"
         text: >-
           Conta: i candidati li affrontano nella sequenza in cui li metti, e
@@ -158,9 +166,8 @@ blocks:
   - type: note
     tone: info
     text: >-
-      Se sei l'unico titolare del ruolo la schermata te lo dice, invece di
-      mostrarti un elenco vuoto da cui non si capirebbe se manca la gente o
-      manca la funzione.
+      Se tutti gli esaminatori somministrano già l'esame, o sei l'unico, la
+      schermata te lo dice.
 
   - type: heading
     id: certificare

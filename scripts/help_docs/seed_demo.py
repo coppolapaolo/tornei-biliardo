@@ -1609,13 +1609,14 @@ def _create_esami(db, director, players, challenges, venue):
 
     esame = ExamService.create_exam(
         actor=director,
-        name="Fondamentali — livello 1",
+        name="Fondamentali",
         description=(
             "Tre gesti di base, uno dopo l'altro: il tiro dal punto, la serie "
             "senza errori e il controllo della battente. Si sostiene da soli "
             "per allenarsi, oppure davanti a un esaminatore per farlo valere."
         ),
     )
+    esame.level = 1
     db.session.commit()
 
     drill_punteggio = ExamService.add_challenge_to_exam(
@@ -1646,7 +1647,7 @@ def _create_esami(db, director, players, challenges, venue):
     #    la guida racconta di `max_score`, che si decide esame per esame.
     secondo = ExamService.create_exam(
         actor=director,
-        name="Controllo — livello 1",
+        name="La battente",
         description=(
             "Prima la serie senza errori, poi il tiro dal punto: qui il tiro "
             "pesa il doppio, e le prove sono due."
@@ -1776,9 +1777,10 @@ def _create_esame_superato(db, director, superati, challenges):
         return
     esame = ExamService.create_exam(
         actor=director,
-        name="Controllo — livello 2",
+        name="Controllo",
         description="Cinque esercizi sulla battente e sul tiro, uno dopo l'altro.",
     )
+    esame.level = 2
     db.session.commit()
     voci = [
         ExamService.add_challenge_to_exam(

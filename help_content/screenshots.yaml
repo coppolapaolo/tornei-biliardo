@@ -463,15 +463,13 @@ shots:
   - id: esame-catalogo
     route: /exam/
     as: Marco Rossi
-    caption: "Gli esami: in cima il prossimo, con quanto si ottiene in ogni esercizio, poi per ognuno cosa sei tu: superato e da chi, provato da solo, mai provato."
+    caption: "Gli esami: in cima il prossimo, con una bilia per esercizio, poi la scala dei livelli coi sigilli e gli altri esami."
 
   - id: esame-dettaglio
     route: /exam/1
     as: Marco Rossi
-    caption: "La pagina di un esame: cosa si fa, gli esercizi numerati nell'ordine in cui si fanno, le tue volte, chi lo somministra e in fondo i due comandi."
+    caption: "La pagina di un esame: in quanti esercizi sei pronto, gli esercizi in ordine col pulsante per allenarti, le tue volte e chi lo somministra."
     viewports: [mobile, desktop]
-    # I due pulsanti stanno sotto la piega: senza la pagina intera la didascalia
-    # prometterebbe qualcosa che nell'immagine non c'e'.
     full_page: true
 
   # Il terzo esame ha cinque esercizi ed è già stato superato da tre persone:
@@ -479,7 +477,7 @@ shots:
   - id: esame-come-sei-messo
     route: /exam/3
     as: Marco Rossi
-    caption: "«Come sei messo»: il disegno con un vertice per esercizio, le tue ultime cinque volte e a quanto è arrivato chi l'ha superato, poi l'elenco e «Comincia da»."
+    caption: "«Come sei messo»: in quanti esercizi sei pronto, e il disegno con le tue ultime cinque volte e quelle di chi l'ha superato."
     clip: '[data-help="esame-come-sei-messo"]'
 
   - id: esame-appuntamento
@@ -511,18 +509,23 @@ shots:
     as: Luca Bianchi
     caption: "Il riepilogo da cui si decide l'esito: il totale, una riga per esercizio con le prove fatte, e i due pulsanti «Non superato» e «Superato»."
 
+  - id: esame-superato
+    route: /exam/sessions/3
+    as: Paolo Greco
+    caption: "Un esame superato: il sigillo del livello, il punteggio, chi l'ha certificato e il disegno con una punta per esercizio."
+
   # «Componi» si fotografa sul secondo esame: sul primo c'è la sessione
   # certificata di Sara, che ne blocca la composizione.
   - id: esame-componi
     route: /exam/2/compose
     as: Luca Bianchi
-    caption: "Comporre un esame: gli esercizi in sequenza, ognuno con quanto vale e quante prove; si trascinano per cambiare l'ordine."
+    caption: "Comporre un esame: gli esercizi in sequenza, ognuno con quanto vale e quante prove, poi il nome, il livello e il tempo."
     full_page: true
 
   - id: esame-gestione
     route: /exam/manage
     as: Luca Bianchi
-    caption: "L'area di chi somministra gli esami: quelli che ha composto, quanti candidati e il tasso di riuscita."
+    caption: "L'area di chi somministra gli esami: quelli che ha composto, il nome per uno nuovo e quanti ne ha certificati."
 
   - id: esame-esaminatori
     route: /exam/1/examiners

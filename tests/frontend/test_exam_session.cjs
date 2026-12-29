@@ -25,7 +25,7 @@ const SRC = fs.readFileSync(
 
 function pagina(valore, massimo) {
   const dom = new JSDOM(
-    `<aside id="examDock">
+    `<aside data-exam-dock>
        <div data-exam-pad data-max="${massimo}">
          <button type="button" data-step="-1"></button>
          <input name="score" value="${valore}">
@@ -82,7 +82,7 @@ function pagina(valore, massimo) {
 // 4. l'altezza del tastierino viene detta al CSS
 {
   const p = pagina(0, 10);
-  const h = p.dom.window.document.documentElement.style.getPropertyValue("--c7-exam-dock-h");
+  const h = p.dom.window.document.documentElement.style.getPropertyValue("--c7-run-dock-h");
   assert.ok(/^\d+px$/.test(h), `attesa un'altezza in px, trovato «${h}»`);
 }
 

@@ -44,10 +44,10 @@
     });
   });
 
-  var dock = document.getElementById('examDock');
+  var dock = document.querySelector('[data-exam-dock]');
   if (dock) {
     var tell = function () {
-      document.documentElement.style.setProperty('--c7-exam-dock-h', dock.offsetHeight + 'px');
+      document.documentElement.style.setProperty('--c7-run-dock-h', dock.offsetHeight + 'px');
     };
     tell();
     window.addEventListener('resize', tell);
