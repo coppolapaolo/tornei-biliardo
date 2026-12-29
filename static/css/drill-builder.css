@@ -65,20 +65,11 @@
   .drill-builder .btn.sm{padding:4px 5px;font-size:calc(11 * var(--c7-tpx))}
   .drill-builder .btn.ghostbtn{background:transparent}
 
-  /* --- La striscia degli strumenti ---------------------------------------
-     Un solo markup per i due formati: da lg e' una griglia dentro il pannello,
-     sotto diventa una striscia che scorre di lato, appiccicata sotto il tavolo.
-     Icona sopra, parola sotto: con la sola icona nessuno indovina «Sposta», e
-     con la sola parola la striscia non ci sta. */
+  /* Icona sopra, parola sotto: con la sola icona nessuno indovina «Richiamo». */
   .drill-builder .tools{display:flex;flex-wrap:wrap;gap:6px}
   .drill-builder .tool{flex:1 1 84px;min-height:52px;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:3px;text-align:center}
   .drill-builder .tool i{font-size:calc(15 * var(--c7-tpx))}
-  .drill-builder .tool--icon{flex:0 0 52px;min-width:52px}
-  /* Il separatore fa due mestieri secondo il formato: nel pannello e' una riga
-     che manda annulla/ripeti/elimina a capo (sono comandi, non strumenti),
-     nella striscia del telefono e' il trattino verticale fra i due gruppi. */
-  .drill-builder .tools__sep{flex:0 0 100%;height:1px;background:var(--db-line);margin:3px 0}
 
   /* Le due forme del bersaglio: la parola sopra dice cosa posa, quella sotto
      che domanda fa — «quanto vicino» o «dentro o fuori». */
@@ -104,6 +95,12 @@
     color:var(--db-ink);font-family:var(--c7-font-mono)}
   .drill-builder .target-values input:focus{outline:1px solid var(--db-accent);border-color:var(--db-accent)}
   .drill-builder .field > span{display:block;color:var(--db-muted);font-size:calc(11 * var(--c7-tpx));margin-bottom:3px;letter-spacing:.04em}
+  /* Un numero col suo meno e il suo piu', in una riga sola. */
+  .drill-builder .db-passo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .drill-builder .db-passo[hidden]{display:none}
+  .drill-builder .db-passo > span{margin:0}
+  .drill-builder .db-passo .row{flex:0 0 auto;gap:6px}
+  .drill-builder .db-passo .btn{flex:0 0 48px;min-height:44px;font-size:calc(18 * var(--c7-tpx))}
   .drill-builder .field b{color:var(--db-ink);font-family:var(--c7-font-mono);font-variant-numeric:tabular-nums}
   .drill-builder #palette{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:2px}
   .drill-builder .pball{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid transparent;
@@ -131,43 +128,95 @@
   .drill-builder #tipsvg{width:104px;height:104px;flex:0 0 104px;cursor:crosshair;touch-action:none}
   .drill-builder #tipinfo{font-size:calc(11.5 * var(--c7-tpx));color:var(--db-muted);line-height:1.6}
   .drill-builder #tipinfo b{color:var(--db-ink);font-weight:700}
-  .drill-builder #shotHint{background:var(--c7-accent-tint);border-left:2px solid var(--db-accent);padding:6px 8px;
-    border-radius:0 4px 4px 0;color:var(--c7-accent-tint-ink);margin:0 0 8px}
   .drill-builder #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(20px);
     background:var(--db-ink);color:var(--c7-on-ink);font-weight:700;padding:8px 16px;border-radius:var(--c7-r-pill);
     opacity:0;pointer-events:none;transition:.22s;z-index:9}
   .drill-builder #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* --- Una cosa alla volta -------------------------------------------------
+     `is-attiva` la mette il JavaScript (`sezioneAperta`): le proprieta' dello
+     strumento in mano o della cosa toccata, mai tutte insieme. */
+  .drill-builder .sec[data-sezione]:not(.is-attiva), .drill-builder [hidden]{display:none}
+  .drill-builder #consiglio{margin:0;font-size:calc(13 * var(--c7-tpx));font-weight:700;line-height:1.35;color:var(--db-ink)}
+  .drill-builder .db-riga{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+  .drill-builder .db-foto{flex:none;max-width:44%;padding:8px 0;font-size:calc(12.5 * var(--c7-tpx));font-weight:700;
+    text-align:right;color:var(--db-accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .c7-nuovo:not(.is-vuoto) .drill-builder .db-foto{display:none}
+  .drill-builder .db-piega > summary{display:flex;align-items:center;justify-content:space-between;
+    min-height:var(--c7-touch);cursor:pointer;list-style:none;font-weight:700;font-size:calc(13 * var(--c7-tpx))}
+  .drill-builder .db-piega > summary::-webkit-details-marker{display:none}
+  .drill-builder .db-piega > summary::after{content:"+";font-size:calc(20 * var(--c7-tpx));color:var(--db-muted)}
+  .drill-builder .db-piega[open] > summary::after{content:"\2212"}
+  .drill-builder .db-bilia{display:grid;place-items:center;height:28px}
+  .drill-builder .tools--primi{flex-wrap:nowrap}
+  .drill-builder .tools--primi .tool{flex:1 1 0;min-width:0;min-height:64px;border:0;border-radius:var(--c7-r-field);
+    padding:6px 2px;font-size:calc(11.5 * var(--c7-tpx));background:transparent;gap:5px}
+  .drill-builder .tools--primi .tool > i{display:grid;place-items:center;height:28px;font-size:calc(18 * var(--c7-tpx-lento))}
+  .drill-builder .tools--primi .tool.on{background:var(--db-ink)}
+  .drill-builder .db-comandi{display:flex;gap:10px;align-items:center}
+  .drill-builder .db-comandi > .btn-primary, .drill-builder .db-comandi > .btn-success{flex:1;min-height:56px;border:0;
+    border-radius:var(--c7-r-field);font-size:calc(16 * var(--c7-tpx));font-weight:800;color:var(--c7-on-ink)}
+  .drill-builder .db-comandi > .btn-primary{background:var(--db-ink)}
+  .drill-builder .db-comandi > .btn-success{background:var(--c7-ok)}
+  .drill-builder .db-tondo{flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;
+    font-size:calc(15 * var(--c7-tpx-lento))}
+  .drill-builder .db-tondo:disabled{opacity:.35;cursor:default}
+  .drill-builder .db-tondo#del{color:var(--c7-err-ink);background:var(--c7-err-bg)}
+  .drill-builder .db-chiedi{width:min(360px,calc(100vw - 32px));padding:20px;border:0;
+    border-radius:var(--c7-r-card);background:var(--db-panel);color:var(--db-ink)}
+  .drill-builder .db-chiedi form{display:grid;gap:12px}
+  .drill-builder .db-chiedi label{font-weight:800;font-size:calc(16 * var(--c7-tpx))}
+  .drill-builder .db-chiedi input[type=text]{min-height:var(--c7-touch);font-size:calc(16 * var(--c7-tpx));padding:0 14px}
+  .drill-builder .db-chiedi .btn{min-height:var(--c7-touch)}
+
   /* --- Il telefono --------------------------------------------------------
-     Fino al 2026-09-20 qui il pannello stava **sopra** il tavolo, alto fino a
-     mezzo schermo: gli strumenti coprivano la pagina e il tavolo finiva sotto
-     la barra «Salva l'esercizio». Ora il tavolo e' in cima, sotto c'e' la
-     striscia degli strumenti, e le proprieta' scorrono sotto ancora — quelle
-     dello strumento acceso, non tutte insieme. Il punto di rottura e' `lg`
-     (992px), lo stesso del resto dell'app, non gli 820px del tool autonomo. */
+     Il tavolo, in verticale, prende tutto quello che resta fra la testata e il
+     foglio degli strumenti. L'altezza di cio' che sta sopra la misura il
+     JavaScript della pagina (`--db-sopra`). */
   @media (max-width:991.98px){
-    .drill-builder{height:auto;overflow:visible}
+    .drill-builder{height:calc(100dvh - var(--db-sopra, 140px));min-height:460px;overflow:hidden;
+      margin:0 calc(-1 * var(--c7-gutter));background:transparent}
     .drill-builder main{flex-direction:column}
-    .drill-builder #stage{order:-1;flex:0 0 auto;padding:10px}
-    .drill-builder #stage svg{max-height:50vh}
-    .drill-builder #panel{width:100%;flex:1 1 auto;max-height:none;overflow:visible;
-      border-right:none;padding:0 12px 12px}
-    .drill-builder #sec-strumenti{position:sticky;top:0;z-index:2;margin:0 -12px 14px;
-      padding:8px 12px;background:var(--db-panel);border-bottom:1px solid var(--db-line)}
-    .drill-builder #sec-strumenti > h2{display:none}
-    .drill-builder .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-    .drill-builder .tools::-webkit-scrollbar{display:none}
-    .drill-builder .tool{flex:0 0 76px;min-height:var(--c7-touch)}
-    .drill-builder .tool--icon{flex:0 0 52px}
-    .drill-builder .tools__sep{flex:0 0 1px;height:auto;align-self:stretch;margin:0 2px}
-    /* Le proprieta' di uno strumento spento non servono a nessuno, e su un
-       telefono sono duecento righe fra il tavolo e quello che cerchi. */
-    .drill-builder #panel:not([data-tool=shot]) #sec-tiro{display:none}
-    .drill-builder #panel:not([data-tool=line]) #sec-linea{display:none}
+    .drill-builder #stage{order:-1;flex:1 1 0;min-height:0;padding:4px 12px 12px;background:transparent}
+    .drill-builder #stage svg{border-radius:14px}
+    .drill-builder #panel{width:100%;flex:0 0 auto;display:flex;flex-direction:column;gap:12px;overflow:visible;
+      border:0;border-radius:var(--c7-r-card-lg) var(--c7-r-card-lg) 0 0;box-shadow:var(--c7-shadow-pop);
+      padding:14px var(--c7-gutter) calc(12px + env(safe-area-inset-bottom, 0px))}
+    .drill-builder .sec{margin:0}
+    .drill-builder .sec > h2{display:none}
+    .drill-builder .sec[data-sezione]{max-height:25dvh;overflow-y:auto}
+    .drill-builder .sec[data-sezione=altro]{flex:none;max-height:none}
+    .drill-builder #sec-strumenti{order:8}
+    .drill-builder .db-comandi{order:9}
+    .drill-builder .db-tondo--lg{display:none}
+    .drill-builder .btn:not(.tool):not(.db-tondo){min-height:40px}
+    .drill-builder label.chk{min-height:36px}
+    /* La tavolozza e' una fila che scorre: due righe di bilie toglierebbero al
+       tavolo quanto basta a non vederlo piu'. */
+    .drill-builder #palette{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--c7-gutter));padding:3px var(--c7-gutter)}
+    .drill-builder .pball{flex:0 0 42px}
+    .drill-builder #regola-bilie{display:none}
+    .drill-builder #sec-altri .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .drill-builder #sec-altri .tool{min-height:56px;font-size:calc(11 * var(--c7-tpx));padding:4px 2px}
+    .drill-builder #forcePresets{display:none}
+    .drill-builder #sec-tiro > .field{margin:0 0 6px}
   }
-  /* Da lg il disegnatore e' un riquadro alto quanto lo schermo, col tavolo al
-     centro: la pagina intera non scorre, scorre il pannello. */
+  /* Da lg il disegnatore e' un riquadro alto quanto lo schermo: il tavolo
+     grande a sinistra, gli strumenti a fianco, e scorre solo il pannello. */
   @media (min-width:992px){
-    .drill-builder{height:min(78vh,760px);border-radius:var(--c7-r-card-lg);overflow:hidden}
+    .drill-builder{height:min(calc(100dvh - var(--db-sopra, 190px) - 28px),980px);min-height:520px;border-radius:var(--c7-r-card-lg);overflow:hidden}
+    .drill-builder #stage{order:-1;padding:22px}
+    .drill-builder #panel{width:348px;flex:0 0 348px;display:flex;flex-direction:column;border:0;padding:16px 16px 0}
+    .drill-builder #panel > *{flex:none}
+    .drill-builder .db-riga{min-height:58px;padding-bottom:10px}
+    .drill-builder .sec[data-sezione=altro]:not(.is-attiva){display:block}
+    .drill-builder #sec-altri{order:1}
+    .drill-builder #sec-altri .tool{flex:1 1 72px}
+    .drill-builder .sec[data-sezione]{order:2}
+    .drill-builder #sec-altri.sec{order:1}
+    .drill-builder .sec.db-piega{order:3;margin:0;border-top:1px solid var(--db-line)}
+    .drill-builder .tool--altro{display:none}
+    .drill-builder .db-comandi{order:9;position:sticky;bottom:0;margin:auto -16px 0;padding:14px 16px;
+      background:var(--db-panel);border-top:1px solid var(--db-line)}
   }
   @media (prefers-reduced-motion:reduce){.drill-builder *{transition:none!important}}

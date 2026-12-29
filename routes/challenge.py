@@ -283,7 +283,8 @@ def _profile_choices():
 def _render_challenge_form(
     mode, *, challenge=None, source=None, draft=None, decision=None
 ):
-    """Il modulo unico: `mode` è «create», «edit» o «duplicate».
+    """Gli stessi campi in due vesti: tre passi per un esercizio nuovo, una
+    pagina sola per modificarlo o duplicarlo.
 
     `decision` rende il foglio «ha già delle prove» già aperto: serve a chi
     arriva senza JavaScript, dove non c'è nessuno che lo apra sopra il modulo.
@@ -296,8 +297,7 @@ def _render_challenge_form(
     subject = challenge or source
     if draft is None and subject is not None:
         draft = draft_from_challenge(subject, as_copy=mode == "duplicate")
-    return render_template(
-        "challenge/form.html",
+    contesto = dict(
         mode=mode,
         challenge=challenge,
         source=source,
@@ -313,6 +313,9 @@ def _render_challenge_form(
         target=target_from_scene(subject.diagram_scene) if subject else None,
         shots_range=(MIN_SHOTS, MAX_SHOTS),
     )
+    if mode == "create":
+        return render_template("challenge/nuovo.html", **contesto)
+    return render_template("challenge/form.html", **contesto)
 
 
 def _save_challenge_form(mode, *, challenge=None, source=None):
@@ -328,6 +331,7 @@ def _save_challenge_form(mode, *, challenge=None, source=None):
         EvidenceDecisionRequired,
         OnEvidence,
     )
+    from models.challenge.diagram import parse_scene
     from routes.challenge_form import describe_decision, parse_challenge_draft
     from utils.image_paths import ImagePathManager
     from utils.route_helpers import http_status_for_exception, is_ajax_request
@@ -390,7 +394,11 @@ def _save_challenge_form(mode, *, challenge=None, source=None):
                     delete_challenge_image(old_image)
         else:
             image = new_image
+            # Un esercizio nuovo nasce disegnato (l'immagine la fa il browser, e
+            # con lei arriva la scena) oppure da una foto, che scena non ne ha.
             scene = None
+            if mode == "create":
+                scene = parse_scene(data.get("diagram_scene"))
             if mode == "duplicate" and not image:
                 image = _copied(source)
                 scene = source.diagram_scene
@@ -399,7 +407,9 @@ def _save_challenge_form(mode, *, challenge=None, source=None):
                     # Le API e i test creano esercizi senza file: storico.
                     image = "default_challenge.jpg"
                 else:
-                    raise ValidationError(_("Serve la foto della disposizione"))
+                    raise ValidationError(
+                        _("Serve il disegno, o una foto della disposizione")
+                    )
             saved = ChallengeAuthoringService.create(
                 draft,
                 image_path=_db_path(image),
@@ -626,81 +636,44 @@ def start_attempt(challenge_id):
             )
 
 
-def _save_from_builder(challenge_id=None):
-    """Salva un drill disegnato: l'immagine **e** la scena, insieme.
+def _save_diagram(challenge):
+    """Salva un disegno ritoccato: l'immagine **e** la scena, insieme.
 
-    Le due cose fanno mestieri diversi e vanno scritte nello stesso gesto. Se
-    si salvasse la sola scena il catalogo non avrebbe niente da mostrare (e
-    ``image_path`` è NOT NULL, quindi il drill non nascerebbe proprio); se si
-    salvasse la sola immagine, correggere una bilia vorrebbe dire ridisegnare
-    tutto da capo — cioè il motivo per cui esiste questa colonna.
+    Le due cose fanno mestieri diversi: senza immagine il catalogo non avrebbe
+    niente da mostrare, senza scena correggere una bilia vorrebbe dire
+    ridisegnare tutto.
 
-    L'immagine arriva **già renderizzata dal browser**: è il builder l'unico
-    posto che sa come va disegnata una scena, e riprodurne le regole lato
-    server significherebbe tenerne due copie destinate a divergere al primo
-    ritocco grafico. Quello che il server non delega è il resto: la scena
-    passa da ``parse_scene``, e il file dall'ordinario ``save_challenge_image``
-    che ridimensiona e normalizza come per qualsiasi foto caricata.
+    L'immagine arriva **già renderizzata dal browser**: il disegnatore è l'unico
+    posto che sa come va resa una scena, e riprodurne le regole qui vorrebbe
+    dire tenerne due copie. La scena invece passa da ``parse_scene``, e il file
+    da ``save_challenge_image`` come qualsiasi foto.
     """
     from models.challenge.authoring import ChallengeAuthoringService
     from models.challenge.diagram import parse_scene
-    from routes.challenge_form import parse_challenge_draft
     from utils.image_paths import ImagePathManager
 
-    data = request.form
-    scene = parse_scene(data.get("diagram_scene"))
+    scene = parse_scene(request.form.get("diagram_scene"))
     if scene is None:
         raise ValidationError(_("Manca il disegno da salvare"))
-
     image_file = request.files.get("image")
     image_filename = save_challenge_image(image_file) if image_file else None
     if not image_filename:
         raise ValidationError(_("L'immagine del disegno non è arrivata"))
-    image_path = ImagePathManager.get_challenge_db_path(image_filename)
 
-    pass_fail_only = (data.get("pass_fail_only") or "false").lower() == "true"
-    description = (data.get("description") or "").strip()
-    if not description:
-        raise ValidationError(_("Servono le istruzioni per chi esegue l'esercizio"))
-    # Facoltativo, ma inviato sempre: la stringa vuota **toglie** il titolo, ed
-    # e' quello che deve succedere a chi svuota la casella e risalva.
-    title = (data.get("title") or "").strip()
-
-    max_score = _parse_max_score(data, pass_fail_only)
-
-    if challenge_id is None:
-        # Nuovo, il disegno manda gli stessi campi del modulo: abilità, livello
-        # e varianti comprese.
-        challenge = ChallengeAuthoringService.create(
-            parse_challenge_draft(data),
-            image_path=image_path,
-            created_by_id=current_user.id,
+    prima = challenge.image_filename
+    try:
+        ChallengeAuthoringService.redraw(
+            challenge.id,
             diagram_scene=scene,
+            image_path=ImagePathManager.get_challenge_db_path(image_filename),
         )
-    else:
-        previous = db.session.get(Challenge, challenge_id)
-        old_image = previous.image_filename if previous else None
-        max_score = _max_score_from_target(previous, scene, max_score)
-        _refuse_meaning_change_from_builder(
-            previous, description, pass_fail_only, max_score
-        )
-        challenge = ChallengeService.update_challenge(
-            challenge_id=challenge_id,
-            title=title,
-            description=description,
-            image_path=image_path,
-            pass_fail_only=pass_fail_only,
-            diagram_scene=scene,
-            max_score=max_score,
-            # Il modulo manda sempre il campo: vuoto vuol dire «togli il
-            # tetto», non «non l'ho toccato».
-            clear_max_score=max_score is None,
-        )
-        # Il disegno precedente non serve più a nessuno: senza questa riga ogni
-        # ritocco lascerebbe un file orfano sul disco, per sempre.
-        if old_image and old_image != image_filename:
-            delete_challenge_image(old_image)
-
+    except ValueError:
+        delete_challenge_image(image_filename)
+        raise
+    # Il disegno di prima non serve più a nessuno: senza questa riga ogni
+    # ritocco lascerebbe un file orfano sul disco, per sempre.
+    if prima and prima != image_filename:
+        delete_challenge_image(prima)
     return {
         "challenge_id": challenge.id,
         "redirect_url": url_for(
@@ -709,106 +682,11 @@ def _save_from_builder(challenge_id=None):
     }
 
 
-def _max_score_from_target(challenge, scene, max_score):
-    """Su un esercizio colpo per colpo il massimo lo dà il bersaglio (ADR-066).
-
-    Il disegnatore è il posto in cui il bersaglio si tocca: cambiare il valore
-    di un anello cambia il massimo, e toglierlo lascerebbe un esercizio che non
-    sa più dare punti a un colpo.
-    """
-    from models.challenge.recording import RecordingMode
-    from models.challenge.target import target_from_scene
-
-    if challenge is None or not (
-        RecordingMode.parse(challenge.recording_mode).is_sequence
-    ):
-        return max_score
-    bersaglio = target_from_scene(scene)
-    if bersaglio is None:
-        raise ValidationError(
-            _(
-                "Questo esercizio si registra colpo per colpo: il bersaglio "
-                "serve. Per toglierlo, cambia prima «Come si registra»."
-            )
-        )
-    return (challenge.shots_count or 0) * bersaglio.max_points
-
-
-def _refuse_meaning_change_from_builder(
-    challenge, description, pass_fail_only, max_score
-):
-    """Dal disegnatore non si cambia il senso di prove già registrate.
-
-    Il disegnatore salva anche istruzioni, tipo e massimo, ma non ha il foglio
-    che chiede «ne faccio una copia?» (#252): senza questo controllo resterebbe
-    una porta sul retro, e il massimo di un esercizio con cento prove si
-    cambierebbe ritoccando una bilia. Qui il disegno si salva sempre; per il
-    resto si manda al modulo, che la domanda la sa fare.
-    """
-    from models.challenge.authoring import ChallengeAuthoringService, ChallengeDraft
-
-    if challenge is None:
-        return
-    # Il disegnatore non tocca il modo di registrare: si confronta col suo.
-    bozza = ChallengeDraft(
-        description=description,
-        pass_fail_only=pass_fail_only,
-        max_score=max_score,
-        recording_mode=challenge.recording_mode,
-        shots_count=challenge.shots_count,
-    )
-    if ChallengeAuthoringService.meaning_changes(
-        challenge, bozza
-    ) and ChallengeAuthoringService.evidence(challenge.id):
-        raise ConflictError(
-            _(
-                "Questo esercizio ha già delle prove: istruzioni e punteggio si "
-                "cambiano da «Modifica l'esercizio», qui salva solo il disegno."
-            )
-        )
-
-
-def _draft_from_query(args):
-    """La bozza che il modulo passa al disegno. Un numero storto non la butta."""
-    from models.challenge.authoring import ChallengeDraft
-    from routes.challenge_form import parse_challenge_draft
-
-    try:
-        return parse_challenge_draft(args)
-    except ValidationError:
-        return ChallengeDraft(
-            title=args.get("title", ""), description=args.get("description", "")
-        )
-
-
-@challenge_bp.route("/builder", methods=["GET", "POST"])
+@challenge_bp.route("/builder")
 @login_required
 def diagram_builder():
-    """Disegna un drill nuovo invece di fotografarlo.
-
-    È l'alternativa al caricamento della foto, non il suo sostituto: chi la
-    foto ce l'ha continua a caricarla dal modulo di creazione.
-    """
-    if request.method == "GET":
-        # Chi arriva da «Non hai una foto?» ha già scritto qualcosa nel modulo
-        # di creazione, e quel modulo se lo porta dietro nella query string.
-        # Leggerlo qui è il pezzo che mancava: senza, il passaggio di consegne
-        # esisteva solo lato JS e il testo appena scritto spariva.
-        return render_template(
-            "challenge/builder.html",
-            challenge=None,
-            prefill=_draft_from_query(request.args),
-            save_url=url_for("challenge.diagram_builder"),
-            cancel_url=url_for("challenge.challenge_catalog"),
-            **_profile_choices(),
-        )
-
-    return handle_ajax_service_action(
-        action=lambda: _save_from_builder(),
-        redirect_url=url_for("challenge.challenge_catalog"),
-        success_message=_("Esercizio creato."),
-        error_prefix=None,
-    )
+    """Disegnare è il primo passo di un esercizio nuovo: l'indirizzo di prima."""
+    return redirect(url_for("challenge.create_challenge"))
 
 
 @challenge_bp.route("/<int:challenge_id>/builder", methods=["GET", "POST"])
@@ -838,13 +716,12 @@ def edit_diagram(challenge_id):
         return render_template(
             "challenge/builder.html",
             challenge=challenge,
-            prefill=None,
             save_url=url_for("challenge.edit_diagram", challenge_id=challenge_id),
             cancel_url=url_for("challenge.challenge_detail", challenge_id=challenge_id),
         )
 
     return handle_ajax_service_action(
-        action=lambda: _save_from_builder(challenge_id),
+        action=lambda: _save_diagram(challenge),
         redirect_url=url_for("challenge.challenge_detail", challenge_id=challenge_id),
         success_message=_("Disegno aggiornato."),
         error_prefix=None,
@@ -1562,28 +1439,6 @@ def _payload_int(data, key, *, required=False):
         if required:
             raise ValueError(f"Invalid integer for field: {key}")
         return None
-
-
-def _parse_max_score(data, pass_fail_only):
-    """Il tetto di punteggio dal modulo: facoltativo, e vuoto vuol dire assente.
-
-    Non usa il kwarg ``type=int`` di MultiDict per la stessa ragione degli
-    altri parser di questo file: su un body JSON quel kwarg solleva TypeError
-    (500), e la casella vuota — il caso normale — arriva come "".
-
-    Su un esercizio superato/non superato il campo si ignora invece di
-    sollevare: la casella e' nascosta dal modulo, quindi un valore che arriva
-    lo stesso e' residuo di un cambio di tipo a schermo, non una richiesta.
-    """
-    if pass_fail_only:
-        return None
-    grezzo = (data.get("max_score") or "").strip() if hasattr(data, "get") else ""
-    if not grezzo:
-        return None
-    try:
-        return int(grezzo)
-    except (TypeError, ValueError):
-        raise ValidationError("Il punteggio massimo deve essere un numero")
 
 
 def _parse_complete_attempt_payload(data):

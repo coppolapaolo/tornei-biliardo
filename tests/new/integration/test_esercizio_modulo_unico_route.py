@@ -441,15 +441,8 @@ def test_un_esercizio_disegnato_tiene_abilita_livello_e_varianti(
         "variant_id": ["", ""],
         "variant_mirrored": ["0", "1"],
     }
-    pagina = client.get("/challenges/builder", query_string=scelte).get_data(
-        as_text=True
-    )
-    assert re.search(r'value="tiro"\s+checked', pagina)
-    assert re.search(r'name="declared_level" value="3"\s+checked', pagina)
-    assert 'name="variant_mirrored" value="1"' in pagina
-
     risposta = client.post(
-        "/challenges/builder",
+        "/challenges/create",
         data={**scelte, "diagram_scene": json.dumps(SCENA), "image": _foto()},
         headers=AJAX,
         content_type="multipart/form-data",
@@ -468,21 +461,11 @@ def test_un_esercizio_disegnato_tiene_abilita_livello_e_varianti(
         ]
 
 
-def test_un_numero_storto_nell_indirizzo_non_perde_le_istruzioni(
-    app, client, upload_dir
-):
-    _login(client, _utente())
-    risposta = client.get("/challenges/builder?description=Battente+ferma&max_score=x")
-    assert risposta.status_code == 200
-    assert "Battente ferma" in risposta.get_data(as_text=True)
-
-
-@pytest.mark.parametrize("strada", ["create", "builder"])
-def test_con_estrazione_nasce_con_estrazione(app, client, upload_dir, strada):
+def test_con_estrazione_nasce_con_estrazione(app, client, upload_dir):
     """`scoring_type=draw` si leggeva come «a punteggio», e le liste andavano perse."""
     _login(client, _utente())
     risposta = client.post(
-        f"/challenges/{strada}",
+        "/challenges/create",
         data={
             **_campi(scoring_type="draw", max_score=""),
             "shots_count": "10",
@@ -499,3 +482,75 @@ def test_con_estrazione_nasce_con_estrazione(app, client, upload_dir, strada):
         c = db.session.get(Challenge, risposta.get_json()["challenge_id"])
         assert (c.recording_mode, c.shots_count, c.max_score) == ("draw", 10, 20)
         assert c.draw_spec
+
+
+def _disegnato(client, **campi):
+    risposta = client.post(
+        "/challenges/create",
+        data={**_campi(**campi), "diagram_scene": campi["scena"], "image": _foto()},
+        headers=AJAX,
+        content_type="multipart/form-data",
+    )
+    assert risposta.status_code == 200, risposta.get_data(as_text=True)
+    return risposta.get_json()["challenge_id"]
+
+
+def _ridisegna(client, challenge_id, scena):
+    return client.post(
+        f"/challenges/{challenge_id}/builder",
+        data={"diagram_scene": scena, "image": _foto()},
+        headers=AJAX,
+        content_type="multipart/form-data",
+    )
+
+
+def _con_bersaglio(*valori):
+    bersaglio = {
+        "type": "target",
+        "id": "t1",
+        "x": 400,
+        "y": 200,
+        "step": 50,
+        "values": list(valori),
+    }
+    return json.dumps({**SCENA, "items": [*SCENA["items"], bersaglio]})
+
+
+def test_ridisegnare_tocca_solo_il_disegno(app, client, upload_dir):
+    """Il disegno di un esercizio con estrazione si apriva e non si salvava."""
+    _login(client, _utente())
+    challenge_id = _disegnato(
+        client,
+        scena=json.dumps(SCENA),
+        scoring_type="draw",
+        max_score="",
+        shots_count="10",
+        draw_sources="sponde: 1 sponda | 2 sponde",
+        draw_outcomes="Mancata = 0\nPresa = 2",
+    )
+    altra = json.dumps({**SCENA, "items": []})
+
+    risposta = _ridisegna(client, challenge_id, altra)
+
+    assert risposta.status_code == 200, risposta.get_data(as_text=True)
+    with app.app_context():
+        c = db.session.get(Challenge, challenge_id)
+        assert json.loads(c.diagram_scene)["items"] == []
+        assert (c.recording_mode, c.shots_count, c.max_score) == ("draw", 10, 20)
+        assert [a.value for a in c.abilita] == ["tiro"]
+
+
+def test_nasce_colpo_per_colpo_dal_bersaglio_disegnato(app, client, upload_dir):
+    """Prima si poteva solo in due tempi: salvare, e poi tornare a modificarlo."""
+    _login(client, _utente())
+    challenge_id = _disegnato(
+        client,
+        scena=_con_bersaglio(3, 2, 1),
+        scoring_type="shots",
+        max_score="",
+        shots_count="10",
+    )
+
+    with app.app_context():
+        c = db.session.get(Challenge, challenge_id)
+        assert (c.recording_mode, c.shots_count, c.max_score) == ("shots", 10, 30)

@@ -10,6 +10,10 @@
    ri-applicare queste due modifiche invece di riconciliare a mano: il file e'
    grosso e la diff sarebbe illeggibile. */
 
+/* Tutto in un guscio: il tool nasce da pagina autonoma e chiama le sue cose
+   `history`, `state`, `E`. Fuori resterebbero globali, e il primo script della
+   pagina che vuole la cronologia del browser troverebbe quella delle mosse. */
+(function(){
 "use strict";
 /* ================================================================
    GEOMETRIA  —  1 diamante = 100 unità
@@ -88,8 +92,17 @@ const state = {
   shotDefaults:{ tip:{x:0,y:0}, elev:0, force:30,
                  showPost:true, showObj:true, showStick:true, showCard:true, showAngle:false },
   aiming:null,
-  sel:null, draft:null, preview:null, drag:null
+  sel:null, draft:null, preview:null, drag:null,
+  /* Sul telefono: il foglio «Altro» aperto al posto delle proprieta'. */
+  altro:false
 };
+/* Sul telefono il tavolo si lavora **in verticale**, perche' e' cosi' che
+   riempie lo schermo; l'immagine salvata segue invece `state.orient`. Sono due
+   domande diverse: come sto lavorando, e come lo vedranno gli altri. */
+const telefono = window.matchMedia ? window.matchMedia("(max-width: 991.98px)") : {matches:false};
+/* Vero solo mentre si compone una scena girata: numeri e scritte si raddrizzano
+   da soli, e la tavolozza — che scena non e' — resta dritta. */
+let girato = false;
 let history = [], future = [], gRoot = null, altDown = false;
 
 const $ = s => document.querySelector(s);
@@ -309,7 +322,7 @@ function simulate(sh){
 /* ================================================================
    DISEGNO — TAVOLO
 =================================================================*/
-function rot(x,y){ return state.orient === "v" ? `rotate(-90 ${x} ${y})` : null; }
+function rot(x,y){ return girato ? `rotate(-90 ${x} ${y})` : null; }
 
 function drawTable(g){
   const th = theme();
@@ -747,7 +760,8 @@ function drawFrame(g, f){
 
 function buildScene(o){
   o = o || {};
-  const vert = state.orient === "v";
+  const vert = state.orient === "v" || (!o.forExport && telefono.matches);
+  girato = vert;
   let tw = vert ? W+2*PAD : L+2*PAD;
   let th = vert ? L+2*PAD : W+2*PAD;
   let minX = vert ? -(W+PAD) : -PAD;
@@ -765,7 +779,9 @@ function buildScene(o){
   }
 
   const shots = effectiveShots();
-  const cards = shots.filter(s=>s.showCard);
+  /* Le schede dei tiri finiscono nell'immagine; mentre si disegna, sul
+     telefono, ruberebbero mezzo schermo al tavolo. */
+  const cards = !o.forExport && telefono.matches ? [] : shots.filter(s=>s.showCard);
   const perRow = Math.max(1, Math.floor((tw-CARD_GAP)/(CARD_W+CARD_GAP)));
   const rows = cards.length ? Math.ceil(cards.length/perRow) : 0;
   const bandH = rows ? rows*(CARD_H+CARD_GAP)+CARD_GAP : 0;
@@ -836,7 +852,7 @@ function buildScene(o){
       arrow:state.lineArrow,opacity:.75});
     pv.forEach(q=>E("circle",{cx:q.x,cy:q.y,r:3.2,fill:SEL},g));
   }
-  if (state.title){
+  if (state.title && (o.forExport || !telefono.matches)){
     const bw = Math.max(80, state.title.length*9.4+24), bx = L-14-bw, by = 12;
     E("rect",{x:bx,y:by,width:bw,height:26,rx:4,fill:"#17181a",opacity:.88},g);
     const t=E("text",{x:bx+bw/2,y:by+18,"text-anchor":"middle",
@@ -856,6 +872,7 @@ function buildScene(o){
         !o.forExport && (state.sel===sh.id || sh.preview));
     });
   }
+  girato = false;
   return {svg, g};
 }
 
@@ -865,20 +882,62 @@ function render(){
   stage.replaceChildren(svg);
   gRoot = g;
   stage.className = "mode-" + state.tool;
-  /* Lo strumento acceso lo sa anche il pannello: su telefono le proprieta'
-     degli strumenti spenti si nascondono (CSS), perche' li' sono duecento
-     righe fra il tavolo e quello che stai cercando. */
-  if (panel) panel.dataset.tool = state.tool;
-  document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("on",b.dataset.tool===state.tool));
+  document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("on",eAcceso(b.dataset.tool)));
   document.querySelectorAll("[data-lstyle]").forEach(b=>b.classList.toggle("on",b.dataset.lstyle===state.lineStyle));
-  $("#shotHint").textContent = state.tool!=="shot"
-    ? T_("hintTool","Attiva Tiro: la traiettoria segue il puntatore e si ricalcola in tempo reale.")
-    : state.aiming
-      ? T_("hintAiming","Muovi per mirare. Premi e rilascia per fissare; tieni premuto e trascina per la mira fine. Esc annulla.")
-      : T_("hintPick","Clicca la biglia da giocare per iniziare a mirare. Clicca un tiro esistente per correggerlo.");
+  const aperta = sezioneAperta();
+  document.querySelectorAll("[data-sezione]").forEach(x=>
+    x.classList.toggle("is-attiva", x.dataset.sezione===aperta));
+  $("#consiglio").textContent = consiglio();
+  $("#undo").disabled = !history.length; $("#redo").disabled = !future.length;
+  $("#del").hidden = !byId(state.sel);
   renderPalette(); renderTip(); syncShotControls(); syncTargetControls();
   syncZoneControls(); syncPositionsControls(); syncShapeButtons();
   syncRailControls(); syncFrameControls();
+  /* Chi ospita il disegnatore ci appende quello che dipende dal disegno: la
+     bozza che si salva da sola, il massimo contato dalle bilie. */
+  stage.dispatchEvent(new CustomEvent("disegno:cambiato",{bubbles:true}));
+}
+
+/* «Fantasma» non e' uno strumento del motore: e' la bilia fantasma gia' presa
+   in mano. Per chi disegna invece e' uno strumento come gli altri. */
+function eAcceso(nome){
+  if (nome === "altro") return state.altro || !["select","shot","target"].includes(state.tool);
+  if (state.altro) return false;
+  if (nome === "ghost") return state.tool==="select" && state.armed==="ghost";
+  if (nome === "select") return state.tool==="select" && state.armed!=="ghost";
+  return state.tool === nome;
+}
+/* Quali proprieta' mostrare: quelle dello strumento in mano o, con «Bilia»,
+   quelle della cosa che si e' toccata. Una alla volta. */
+const SEZIONI = {ball:"bilie", shot:"tiro", target:"bersaglio", zone:"bersaglio",
+  positions:"numeri", rail:"sponda", path:"linea", line:"linea", frame:"inquadratura"};
+function sezioneAperta(){
+  if (state.altro) return "altro";
+  if (state.tool !== "select") return SEZIONI[state.tool] || "nessuna";
+  if (state.armed === "ghost") return "nessuna";
+  const it = byId(state.sel);
+  return (it && SEZIONI[it.type]) || "bilie";
+}
+/* Una riga sola, sempre: che cosa succede se tocco il tavolo adesso. */
+function consiglio(){
+  if (state.altro) return T_("tipAltro","Gli altri strumenti, il tavolo e le posizioni già pronte.");
+  if (state.tool === "shot") return state.aiming
+    ? T_("tipMira","Lascia dove vuoi tirare. Per correggere, tieni premuto e trascina.")
+    : T_("tipTiro","Tocca la bilia da tirare e trascina verso la mira.");
+  if (state.tool === "target") return state.targetShape === "zone"
+    ? T_("tipRiquadro","Tocca dove va il riquadro.")
+    : T_("tipBersaglio","Tocca dove la bianca deve fermarsi.");
+  if (state.tool === "line") return T_("tipLinea","Un tocco per ogni punto, poi «Chiudi linea».");
+  if (state.tool === "text") return T_("tipTesto","Tocca dove va la scritta.");
+  if (state.tool === "callout") return T_("tipRichiamo","Tocca il punto da spiegare.");
+  if (state.tool === "positions") return T_("tipNumeri","Ogni tocco mette il numero dopo.");
+  if (state.tool === "marker") return T_("tipMarcatore","Tocca il punto da segnare.");
+  if (state.tool === "rail") return T_("tipSponda","Tocca la sponda che conta.");
+  if (state.tool === "frame") return T_("tipCornice","Trascina la cornice dagli angoli: decide cosa si vede.");
+  if (state.armed === "ghost") return T_("tipFantasma","Tocca dove arriva la bianca: resta una bilia tratteggiata.");
+  if (state.armed === "cue") return T_("tipBianca","Tocca il tavolo dove parte la bianca.");
+  if (state.armed) return T_("tipBilia","Tocca dove va la bilia, o trascina quelle già messe.");
+  return T_("tipSposta","Scegli una bilia, o trascina quelle sul tavolo.");
 }
 
 /* Il pannello del bersaglio: c'è un bersaglio solo, quindi lavora su quello
@@ -1014,16 +1073,23 @@ function setTargetRings(delta){
 /* ================================================================
    PALETTE E CONTROLLI
 =================================================================*/
-const KINDS = ["cue","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","ghost"];
+const KINDS = ["cue","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15"];
+/* Messa una bilia, in mano c'e' gia' la prossima: chi ne deve mettere nove non
+   torna nove volte alla tavolozza. */
+function prossimaBilia(k){
+  if (k === "ghost") return "ghost";
+  const libera = n => !state.items.some(i=>i.type==="ball" && i.ball===n);
+  return KINDS.slice(KINDS.indexOf(k)+1).find(libera) || null;
+}
 function renderPalette(){
   const box = $("#palette"); box.replaceChildren();
   KINDS.forEach(k=>{
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "pball" + (state.armed===k?" armed":"") +
-      (k!=="ghost" && state.items.some(i=>i.type==="ball"&&i.ball===k) ? " used":"");
+      (state.items.some(i=>i.type==="ball"&&i.ball===k) ? " used":"");
     b.title = k==="cue" ? T_("ballCue","Battente")
-            : k==="ghost" ? T_("ballGhost","Biglia fantasma")
-            : T_("ballN","Biglia") + " " + k;
+            : T_("ballN","Bilia") + " " + k;
     const s = document.createElementNS(NS,"svg");
     s.setAttribute("viewBox","-12 -12 24 24");
     ballSvg(E("g",{},s), k, 0, 0, 10);
@@ -1077,7 +1143,7 @@ function renderTip(){
 const fp = $("#forcePresets");
 FORCE_PRESETS.forEach(p=>{
   const b=document.createElement("button");
-  b.className="btn sm wide"; b.textContent=p.l; b.dataset.force=p.v;
+  b.type="button"; b.className="btn sm wide"; b.textContent=p.l; b.dataset.force=p.v;
   b.onclick=()=>{ $("#force").value=p.v; setShotProp("force",p.v); };
   fp.appendChild(b);
 });
@@ -1137,7 +1203,36 @@ function shotHit(p, sh){
   const res = simulate(sh); if(!res) return false;
   return res.paths.some(path=>nearPoly(p, path.pts, 6));
 }
-function hit(p){
+/* Un dito copre un cerchio di una ventina di pixel, e sul telefono una bilia ne
+   misura dieci: chi la tocca la manca quasi sempre. Quanto si puo' sbagliare,
+   in unita' del tavolo; col mouse zero. */
+function tolleranza(ev, px){
+  if (ev.pointerType !== "touch" || !gRoot) return 0;
+  const scala = Math.hypot(gRoot.getScreenCTM().a, gRoot.getScreenCTM().b) || 1;
+  return px/scala;
+}
+/* La cosa che si puo' prendere piu' vicina al dito, se il dito ne ha mancata
+   una di poco. Contano le cose piccole: bilie, scritte, punti. */
+function vicino(p, tol){
+  let meglio = null;
+  const prova = (it, q, resto)=>{ const d = dist(q,p);
+    if (d <= tol && (!meglio || d < meglio.d)) meglio = {d, preso:Object.assign({it}, resto)}; };
+  for (const it of state.items){
+    if (it.type==="ball" || it.type==="text" || it.type==="marker") prova(it, it);
+    else if (it.type==="path" || it.type==="positions") it.points.forEach((q,v)=>prova(it, q, {vertex:v}));
+    else if (it.type==="callout"){ prova(it, it, {handle:"anchor"}); prova(it, {x:it.tx,y:it.ty}); }
+    else if (it.type==="zone" && state.sel===it.id) zoneCorners(it).forEach(c=>prova(it, c, {handle:c.k}));
+  }
+  return meglio && meglio.preso;
+}
+function hit(p, tol){
+  if (tol){
+    const esatto = hitItems(p);
+    if (!esatto || esatto.it.type==="zone" || esatto.it.type==="shot"){
+      const preso = vicino(p, tol);
+      if (preso) return preso;
+    }
+  }
   const viaBersaglio = ()=>{
     const tg = theTarget();
     return tg && dist(tg,p) <= tg.step*tg.values.length ? {it:tg} : null;
@@ -1217,7 +1312,20 @@ function resizeZone(it, orig, handle, p){
   const y0 = handle[0]==="n" ? fissoY-h : fissoY;
   Object.assign(it, {w, h, x:x0+w/2, y:y0+h/2});
 }
-function ballHit(p){
+function ballVicina(p, tol){
+  let meglio = null;
+  for (const it of state.items){
+    if (it.type!=="ball") continue;
+    const d = dist(it,p);
+    if (d <= Math.max(BR+3, tol) && (!meglio || d < meglio.d)) meglio = {it, d};
+  }
+  return meglio && meglio.it;
+}
+function ballHit(p, tol){
+  if (tol){
+    const preso = vicino(p, tol);
+    if (preso && preso.it.type==="ball" && preso.it.ball!=="ghost") return preso.it;
+  }
   for (let i=state.items.length-1;i>=0;i--){
     const it=state.items[i];
     if (it.type==="ball" && it.ball!=="ghost" && dist(it,p)<=BR+4) return it;
@@ -1229,6 +1337,9 @@ stage.addEventListener("pointerdown", ev=>{
   if (!gRoot) return;
   altDown = ev.altKey;
   const raw = toTable(ev);
+  /* Il tavolo si ridisegna a ogni movimento: senza questa riga il gesto
+     resterebbe appeso all'elemento toccato, che non c'e' piu'. */
+  if (stage.setPointerCapture) try { stage.setPointerCapture(ev.pointerId); } catch (e) { /* gia' finito */ }
   if (ev.button === 2){ ev.preventDefault();
     if (state.draft) finishLine();
     else if (state.aiming){ state.aiming=null; render(); }
@@ -1241,14 +1352,14 @@ stage.addEventListener("pointerdown", ev=>{
       state.aiming.aim = clampPt(raw);
       render(); return;
     }
-    const b = ballHit(raw);
-    if (b){ state.aiming = {shotId:null, cueId:b.id, aim:clampPt(raw), hold:false, free:false};
+    const b = ballHit(raw, tolleranza(ev, 24));
+    if (b){ state.aiming = {shotId:null, cueId:b.id, aim:clampPt(raw), hold:false, free:false, da:raw};
       state.sel=null; render(); return; }
     const sh = state.items.slice().reverse().find(i=>i.type==="shot" && shotHit(raw,i));
     if (sh){ push();
       state.aiming = {shotId:sh.id, cueId:sh.cueId, aim:clampPt(raw), hold:false, free:false};
       state.sel = sh.id; render(); return; }
-    toast(T_("toastPickBall","Clicca una biglia per iniziare a mirare"));
+    toast(T_("toastPickBall","Tocca prima la bilia da tirare"));
     return;
   }
 
@@ -1298,8 +1409,7 @@ stage.addEventListener("pointerdown", ev=>{
     render(); return;
   }
   if (state.tool === "callout"){
-    const t = prompt(T_("calloutNew","Didascalia:"));
-    if (t){
+    chiedi(T_("calloutNew","Didascalia:"), "", t=>{
       push();
       const a = clampFrame(snapPoint(raw,{toBalls:false}));
       /* La didascalia nasce discosta dall'ancora: sovrapposte non si
@@ -1307,7 +1417,8 @@ stage.addEventListener("pointerdown", ev=>{
       const etichetta = clampFrame({x:a.x+1.6*U, y:a.y+0.6*U});
       state.items.push({id:uid(),type:"callout",x:a.x,y:a.y,
         tx:etichetta.x,ty:etichetta.y,text:t.slice(0,CALLOUT_MAX)});
-    }
+      render();
+    });
     state.tool = "select"; render(); return;
   }
   if (state.tool === "marker"){
@@ -1345,19 +1456,27 @@ stage.addEventListener("pointerdown", ev=>{
     }
   }
   if (state.tool === "text"){
-    const t = prompt(T_("textNew","Testo da inserire:"));
-    if (t){ push(); state.items.push({id:uid(),type:"text",text:t,...clampPt(snapPoint(raw,{toBalls:false}))}); }
+    chiedi(T_("textNew","Testo da inserire:"), "", t=>{ push();
+      state.items.push({id:uid(),type:"text",text:t,...clampPt(snapPoint(raw,{toBalls:false}))}); render(); });
     state.tool = "select"; render(); return;
   }
-  if (state.armed){
+  /* Con una bilia in mano il tocco la posa; ma chi tocca una bilia che c'e'
+     gia' la vuole spostare. Il margine qui e' piu' stretto, o non si potrebbe
+     mettere una bilia accanto a un'altra. */
+  const preso = state.armed ? ballVicina(raw, tolleranza(ev, 12)) : null;
+  if (state.armed && !preso){
     push();
     const k = state.armed;
     if (k !== "ghost") state.items = state.items.filter(i=>!(i.type==="ball"&&i.ball===k));
-    state.items.push({id:uid(),type:"ball",ball:k,...snapBall(raw)});
-    state.armed = null; state.sel = null; render(); return;
+    const nuova = {id:uid(),type:"ball",ball:k,...snapBall(raw)};
+    state.items.push(nuova);
+    state.armed = prossimaBilia(k); state.sel = null;
+    /* Finche' il dito e' giu' si puo' ancora aggiustare. */
+    state.drag = {id:nuova.id, start:raw, moved:true, orig:{...nuova}};
+    render(); return;
   }
 
-  const h = hit(raw);
+  const h = preso ? {it:preso} : hit(raw, tolleranza(ev, 22));
   if (h){
     state.sel = h.it.id;
     /* Quale numero di una scala si e' preso: il tocco successivo con lo
@@ -1365,6 +1484,9 @@ stage.addEventListener("pointerdown", ev=>{
        posizione si aggiunge in mezzo senza ribattere le altre. */
     state.selVertex = h.it.type==="positions" ? h.vertex : null;
     state.drag = {id:h.it.id, vertex:h.vertex, handle:h.handle, start:raw, moved:false,
+                  /* Preso di lato, resta di lato: se la bilia saltasse sotto il
+                     dito non la si vedrebbe piu'. */
+                  scarto: h.it.type==="ball" ? sub(h.it, raw) : null,
                   orig:JSON.parse(JSON.stringify(h.it))};
     push();
   } else { state.sel = null; state.selVertex = null; }
@@ -1377,6 +1499,8 @@ window.addEventListener("pointermove", ev=>{
   if (state.tool === "shot" && state.aiming){
     const a = state.aiming, p = clampPt(toTable(ev));
     if (a.hold && a.down && dist(p, a.down) > 2) a.free = true;
+    /* Trascinare dalla bilia e' gia' mirare: al rilascio il tiro si fissa. */
+    if (a.da && dist(p, a.da) > 2*D2) a.tirato = true;
     a.aim = p; render(); return;
   }
   if (state.tool==="line" && state.draft){
@@ -1392,8 +1516,9 @@ window.addEventListener("pointermove", ev=>{
   }
   const p = toTable(ev), d = state.drag, it = byId(d.id);
   if (!it) return;
+  if (!d.moved && dist(p, d.start) < tolleranza(ev, 4)) return;
   d.moved = true;
-  if (it.type==="ball") Object.assign(it, snapBall(p, it.id));
+  if (it.type==="ball") Object.assign(it, snapBall(d.scarto ? add(p, d.scarto) : p, it.id));
   else if (it.type==="text" || it.type==="target" || it.type==="marker")
     Object.assign(it, clampPt(snapPoint(p,{toBalls:false})));
   else if (it.type==="zone"){
@@ -1427,6 +1552,8 @@ window.addEventListener("pointermove", ev=>{
   render();
 });
 window.addEventListener("pointerup", ()=>{
+  if (state.aiming && !state.aiming.hold && state.aiming.tirato) state.aiming.hold = true;
+  else if (state.aiming) state.aiming.da = null;
   if (state.aiming && state.aiming.hold){          /* fissa il tiro */
     const a = state.aiming;
     if (a.shotId){
@@ -1451,12 +1578,11 @@ stage.addEventListener("dblclick", ev=>{
   if (state.draft) return finishLine();
   const h = hit(toTable(ev));
   if (h && h.it.type==="text"){
-    const t = prompt(T_("textEdit","Testo:"), h.it.text);
-    if (t !== null){ push(); h.it.text = t; render(); }
+    chiedi(T_("textEdit","Testo:"), h.it.text, t=>{ push(); h.it.text = t; render(); });
   }
   if (h && h.it.type==="callout"){
-    const t = prompt(T_("calloutEdit","Didascalia:"), h.it.text);
-    if (t !== null){ push(); h.it.text = t.slice(0,CALLOUT_MAX); render(); }
+    chiedi(T_("calloutEdit","Didascalia:"), h.it.text, t=>{ push();
+      h.it.text = t.slice(0,CALLOUT_MAX); render(); });
   }
 });
 stage.addEventListener("contextmenu", e=>e.preventDefault());
@@ -1505,6 +1631,7 @@ const RACKS = {
 };
 function preset(k){
   push(); state.sel=null; state.draft=null; state.aiming=null;
+  state.tool="select"; state.altro=false; state.armed = k==="clear" ? "cue" : null;
   if (k==="clear") state.items = [];
   else if (RACKS[k]) state.items = rack(RACKS[k]);
   else if (k==="break9"){
@@ -1543,30 +1670,45 @@ function preset(k){
    produrre file. L'immagine la costruisce `DrillBuilder.png()` in fondo, e
    finisce al server invece che nei download.
 =================================================================*/
+/* Una scritta da chiedere, nel foglio dell'app e non in quello del browser. */
+function chiedi(domanda, valore, fatto){
+  const d = $("#chiedi"), campo = d.querySelector("input");
+  d.querySelector("label").textContent = domanda;
+  campo.value = valore;
+  d.onclose = ()=>{ const t = campo.value.trim(); if (d.returnValue==="ok" && t) fatto(t); };
+  d.returnValue = ""; d.showModal(); campo.focus();
+}
+
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show");
   clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1900); }
 
 /* ================================================================
    UI
 =================================================================*/
-document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{
-  state.tool=b.dataset.tool; state.armed=null; state.aiming=null;
+function prendi(nome){
+  if (nome === "altro"){ state.altro = !state.altro; render(); return; }
+  const fantasma = nome === "ghost";
+  state.altro = false;
+  state.tool = fantasma ? "select" : nome;
+  state.armed = fantasma && state.armed!=="ghost" ? "ghost" : null;
+  state.aiming = null; state.sel = nome==="positions" ? state.sel : null;
   if(state.tool!=="line"){ state.draft=null; state.preview=null; }
   render();
-});
+}
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>prendi(b.dataset.tool));
 document.querySelectorAll("[data-lstyle]").forEach(b=>b.onclick=()=>{state.lineStyle=b.dataset.lstyle;render();});
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 const sw=$("#swatches");
 LINE_COLORS.forEach(c=>{
   const b=document.createElement("button");
-  b.className="sw"+(c===state.lineColor?" on":""); b.style.background=c; b.title=c;
+  b.type="button"; b.className="sw"+(c===state.lineColor?" on":""); b.style.background=c; b.title=c;
   b.onclick=()=>{state.lineColor=c; sw.querySelectorAll(".sw").forEach(x=>x.classList.remove("on")); b.classList.add("on");};
   sw.appendChild(b);
 });
 const cl=$("#cloths");
 Object.keys(CLOTHS).forEach(k=>{
   const b=document.createElement("button");
-  b.className="cl"+(k===state.cloth?" on":""); b.style.background=CLOTHS[k].cloth; b.title=k;
+  b.type="button"; b.className="cl"+(k===state.cloth?" on":""); b.style.background=CLOTHS[k].cloth; b.title=k;
   b.onclick=()=>{ state.cloth=k;
     cl.querySelectorAll(".cl").forEach(x=>x.classList.remove("on")); b.classList.add("on");
     state.lineColor = CLOTHS[k].ink;
@@ -1693,7 +1835,47 @@ render();
    mostra ovunque. Sono mestieri diversi: da un PNG non si torna alle bilie, e
    una scena non entra in un `<img>`.
 =================================================================*/
+if (telefono.addEventListener) telefono.addEventListener("change", render);
+
+/* Quanta pagina c'e' sopra il disegnatore: testata e passi cambiano altezza
+   col testo ingrandito, e il tavolo deve prendersi esattamente il resto. */
+const radice = stage.closest(".drill-builder");
+function misura(){
+  if (!radice || !radice.offsetParent) return;
+  radice.style.setProperty("--db-sopra", Math.round(radice.getBoundingClientRect().top + window.scrollY) + "px");
+}
+misura();
+window.addEventListener("resize", misura);
+window.addEventListener("load", misura);
+
 window.DrillBuilder = {
+  /* Un tavolo nuovo comincia con la bianca in mano: la prima cosa da fare e'
+     sempre dire da dove si parte. */
+  nuovo(){ applyScene({items:[]}); history=[]; future=[]; state.armed="cue";
+           state.tool="select"; state.altro=false; render(); },
+
+  /* Prende uno strumento: serve a chi manda qui a mettere il bersaglio. */
+  strumento(nome){ if (!eAcceso(nome)) prendi(nome); },
+
+  /* Quante bilie numerate ci sono: e' quasi sempre il punteggio massimo. */
+  numerate(){ return state.items.filter(i=>i.type==="ball" && +i.ball).length; },
+
+  /* Il bersaglio che vale punti, o `null`: la stessa voce che il server legge
+     in `models/challenge/target.py`. */
+  bersaglio(){ return state.items.find(i=>i.type==="target" || (i.type==="zone" && i.value!=null)) || null; },
+
+  /* Il disegno finito, da mettere in una pagina. */
+  figura(){
+    const {svg} = buildScene({forExport:true, includeGrid:false});
+    /* Nella stessa pagina c'e' gia' il tavolo: due ritagli con lo stesso `id`
+       si pestano, e vince quello nascosto. */
+    svg.querySelectorAll("clipPath").forEach(c=>{
+      svg.querySelectorAll(`[clip-path="url(#${c.id})"]`).forEach(x=>x.setAttribute("clip-path",`url(#figura-${c.id})`));
+      c.id = "figura-" + c.id;
+    });
+    return svg;
+  },
+
   /* La scena nel formato che il server sa rileggere (`parse_scene`). */
   scene(){
     return {v:4, title:state.title, orient:state.orient,
@@ -1735,3 +1917,4 @@ window.DrillBuilder = {
       encodeURIComponent(new XMLSerializer().serializeToString(svg));
   }
 };
+})();
