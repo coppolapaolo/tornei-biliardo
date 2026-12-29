@@ -1,14 +1,10 @@
 {% extends "base.html" %}
-{% import "components/_challenge_bits.html" as ch with context %}
-{% from "exam/_come_sei_messo.html" import come_sei_messo with context %}
+{% import "components/_bilie.html" as bilie with context %}
+{% import "components/_grafici.html" as g with context %}
 
-{# Un esame (canvas «TPA ed esercizi», pagina 6 · «Un esame»).
-
-   Cosa si fa, gli esercizi **numerati nell'ordine in cui si fanno**, «Le tue
-   volte», chi lo somministra, e in fondo i due comandi. Le quattro statistiche
-   globali di prima — sostenuti, superati, candidati, in autonomia — su un esame
-   giovane erano quattro zeri e al candidato non dicevano niente: chi somministra
-   le trova, aggregate, in «Gestisci esami». #}
+{# Un esame: come si è messi, e una lista sola degli esercizi nell'ordine in cui
+   si fanno. Chi è pronto ha la spunta, chi manca ha il comando per allenarsi.
+   Accanto le proprie volte, chi lo somministra, e l'appuntamento. #}
 
 {% block title %}{{ exam.name }}{% endblock %}
 
@@ -17,7 +13,7 @@
    aria-label="{{ _('Torna agli esami') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ exam.name }}{% endblock %}
-{% block page_sub %}{{ _("Esame: una sequenza di esercizi") }}{% endblock %}
+{% block page_sub %}{{ _("Esame di stecca") }}{% if exam.level %} <span class="c7-sep">·</span> {{ _("livello %(n)s", n=exam.level) }}{% endif %}{% endblock %}
 {% block page_actions %}
     {% if can_edit and feature_visible('exam.compose_exam') %}
     <a href="{{ url_for('exam.compose_exam', exam_id=exam.id) }}" class="btn btn-secondary" data-help="esame-componi">
@@ -30,41 +26,56 @@
 {# La lista si materializza una volta: ``challenges`` è lazy="dynamic". #}
 {% set exam_challenges = exam.challenges.all() %}
 {% set total = exam_challenges|sum(attribute='effective_max_score') %}
-<section class="c7-stack" style="max-width:720px">
+{% set pronto = preparazione %}
+<div class="c7-cols c7-cols--pari">
+<section class="c7-stack">
 
-  {# ── Cosa si fa ─────────────────────────────────────────────────────── #}
-  <div class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("Cosa si fa") }}</div>
-    {% if exam.description %}<p style="margin:8px 0 0;font-weight:600">{{ exam.description }}</p>{% endif %}
-    <div class="c7-facts">
-      <span class="c7-facts__item">{{ ngettext("%(n)s esercizio", "%(n)s esercizi", exam_challenges|length, n=exam_challenges|length) }}</span>
-      {% if exam_challenges %}
-      <span class="c7-facts__item">{{ _("fino a %(n)s punti", n=total) }}</span>
-      {% endif %}
-      {% if exam.time_limit_minutes %}
-      <span class="c7-facts__item">{{ _("%(n)s minuti al massimo", n=exam.time_limit_minutes) }}</span>
-      {% endif %}
+  {% if exam.description %}<p class="c7-run__brief">{{ exam.description }}</p>{% endif %}
+
+  {# ── Come sei messo ─────────────────────────────────────────────────── #}
+  {% if pronto.provati %}
+  <section class="c7-card" data-grafico data-help="esame-come-sei-messo">
+    <h2 class="c7-kicker">{{ _("Come sei messo") }}</h2>
+    <p class="c7-messo">
+      {%- if not pronto.mancano %}{{ _("Sei pronto in tutti") }}
+      {%- else %}{{ _("Pronto in %(n)s su %(tot)s", n=pronto.pronti, tot=pronto.punti|length) }}{% endif -%}
+    </p>
+    {% if pronto.grafico %}
+    {{ g.radar(pronto.grafico, _("Come sei messo")) }}
+    <div class="c7-legend justify-content-center">
+      <span><i class="c7-radar__chiave"></i>{{ _("le tue ultime cinque volte") }}</span>
+      {% if pronto.con_confronto %}<span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("chi l'ha superato") }}</span>{% endif %}
     </div>
-  </div>
+    <p class="c7-stat__nota text-center" data-lettura aria-live="polite">{{ _("Tocca una bilia per leggerla.") }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
 
-  {{ come_sei_messo(preparazione) }}
-
-  {# ── Gli esercizi, numerati (US-P1) ─────────────────────────────────── #}
-  <div class="c7-sechead"><h2>{{ _("Gli esercizi, nell'ordine in cui si fanno") }}</h2></div>
+  {# ── Gli esercizi, nell'ordine in cui si fanno (US-P1) ──────────────── #}
   {% if exam_challenges %}
-  <div class="c7-rows">
-    {% for ec in exam_challenges %}
+  <div class="c7-rows" >
+    {% for punto in pronto.punti %}
+    {% set ec = punto.voce %}
     <div class="c7-rows__row">
-      <span class="c7-ordinal">{{ loop.index }}</span>
-      {{ ch.thumb(ec.challenge, 48, 'var(--c7-r-chip)') }}
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ ec.challenge.get_display_name() }}</div>
-        <div class="c7-rows__sub">
-          {% if ec.is_pass_fail %}{{ _("superato o no") }}{% else %}{{ _("da 0 a %(n)s", n=ec.effective_max_score) }}{% endif %}
-          <span class="c7-sep">·</span>
-          {% if ec.max_attempts > 1 %}{{ _("%(n)s prove, conta la migliore", n=ec.max_attempts) }}{% else %}{{ _("una prova") }}{% endif %}
-        </div>
-      </div>
+      {{ bilie.una(loop.index, punto.pronto) }}
+      <a class="c7-rows__main" href="{{ url_for('challenge.challenge_detail', challenge_id=ec.challenge_id) }}" style="color:inherit;text-decoration:none">
+        <span class="c7-rows__title d-block">{{ ec.challenge.get_display_name() }}</span>
+        <span class="c7-rows__sub d-block">
+          {%- if punto.quota is none %}{{ punto.cifra }}
+          {%- else %}{{ _("%(n)s di media", n=punto.cifra) }}{% endif -%}
+          {%- if punto.cifra_di_chi_passa %}, {{ _("chi passa fa %(n)s", n=punto.cifra_di_chi_passa) }}{% endif -%}
+        </span>
+        <span class="c7-rows__sub d-block">
+          {%- if ec.is_pass_fail %}{{ _("riuscito o no") }}{% else %}{{ _("da 0 a %(n)s", n=ec.effective_max_score) }}{% endif -%}
+          , {% if ec.max_attempts > 1 %}{{ _("%(n)s prove, conta la migliore", n=ec.max_attempts) }}{% else %}{{ _("una prova") }}{% endif -%}
+        </span>
+      </a>
+      {% if punto.pronto %}
+      <i class="fas fa-check c7-pronto" role="img" aria-label="{{ _('pronto') }}"></i>
+      {% else %}
+      <a class="btn btn-primary btn-sm" href="{{ url_for('challenge.training_session', challenge_id=ec.challenge_id) }}">
+        <i class="fas fa-play"></i>&nbsp;{{ _("Prova") if punto.quota is none else _("Allena") }}</a>
+      {% endif %}
     </div>
     {% endfor %}
   </div>
@@ -75,6 +86,22 @@
     <p class="c7-empty__text">{{ _("Questo esame non contiene ancora nessun esercizio: non è sostenibile.") }}</p>
     {% if can_edit and feature_visible('exam.compose_exam') %}
     <a class="btn btn-primary" href="{{ url_for('exam.compose_exam', exam_id=exam.id) }}">{{ _("Scegli gli esercizi") }}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<div class="c7-stack c7-cols__alta">
+  {# ── Il comando ─────────────────────────────────────────────────────── #}
+  {# Chi lo somministra non può chiederlo a sé stesso: il servizio rifiuta. #}
+  {% set puo_chiedere = examiners and not exam.is_examined_by(current_user.id) and feature_visible('exam.request_form') %}
+  {% if exam_challenges and (open_request or puo_chiedere) %}
+  <div class="c7-comando">
+    {% if open_request %}
+    <a class="btn btn-primary btn-lg w-100" href="{{ url_for('exam.request_detail', request_id=open_request.id) }}">{{ _("Vedi la richiesta") }}</a>
+    {% else %}
+    <a class="btn btn-primary btn-lg w-100" data-help="esame-appuntamento"
+       href="{{ url_for('exam.request_form', exam_id=exam.id) }}">{{ _("Chiedi un appuntamento") }}</a>
     {% endif %}
   </div>
   {% endif %}
@@ -100,7 +127,14 @@
         <div class="c7-rows__sub">{{ _("è il modo per arrivarci preparato") }}</div>
         {% endif %}
       </div>
-      <span class="c7-state c7-state--muted">{{ _("allenamento") }}</span>
+      {% if open_attempt %}
+      <a class="btn btn-secondary btn-sm" href="{{ url_for('exam.session_detail', attempt_id=open_attempt.id) }}">{{ _("Riprendi") }}</a>
+      {% else %}
+      <form method="POST" action="{{ url_for('exam.start_self_practice', exam_id=exam.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary btn-sm" data-help="esame-prova-da-solo">{{ _("Prova da solo") }}</button>
+      </form>
+      {% endif %}
     </div>
     <hr class="c7-divider" style="margin:12px 0">
     <div style="display:flex;align-items:center;gap:12px">
@@ -139,27 +173,15 @@
     {% endfor %}
   </div>
 
-  {# ── I due comandi, in fondo e sempre a portata ─────────────────────── #}
-  {% if exam_challenges %}
-  <div class="c7-actionbar">
-    {% if open_attempt %}
-    <a class="btn btn-primary" href="{{ url_for('exam.session_detail', attempt_id=open_attempt.id) }}">
-      <i class="fas fa-play"></i> {{ _("Riprendi l'allenamento") }}
-    </a>
-    {% else %}
-    <form method="POST" action="{{ url_for('exam.start_self_practice', exam_id=exam.id) }}" style="flex:1;display:flex">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="btn btn-secondary" style="flex:1" data-help="esame-prova-da-solo">{{ _("Prova da solo") }}</button>
-    </form>
-    {% endif %}
-    {% if open_request %}
-    <a class="btn btn-primary" href="{{ url_for('exam.request_detail', request_id=open_request.id) }}">{{ _("Vedi la richiesta") }}</a>
-    {# Chi lo somministra non può chiederlo a sé stesso: il servizio rifiuta. #}
-    {% elif examiners|length > 0 and not exam.is_examined_by(current_user.id) and feature_visible('exam.request_form') %}
-    <a class="btn btn-success" data-help="esame-appuntamento"
-       href="{{ url_for('exam.request_form', exam_id=exam.id) }}">{{ _("Chiedi un appuntamento") }}</a>
-    {% endif %}
-  </div>
-  {% endif %}
-</section>
+  <p class="c7-rows__sub" style="margin:0">
+    {{ _("Fino a %(n)s punti in tutto.", n=total) }}
+    {%- if exam.time_limit_minutes %} {{ _("%(n)s minuti al massimo", n=exam.time_limit_minutes) }}.{% endif %}
+    {{ _("Se è superato lo decide l'esaminatore: una soglia non c'è.") }}
+  </p>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

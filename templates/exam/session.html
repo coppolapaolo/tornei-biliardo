@@ -1,22 +1,24 @@
 {% extends "base.html" %}
-{% import "components/_challenge_bits.html" as ch with context %}
+{% import "components/_bilie.html" as bilie with context %}
+{% import "components/_grafici.html" as g with context %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "sheet/_pezzi.html" as pezzi with context %}
+{% from "components/_sigillo.html" import sigillo with context %}
 
-{# La sessione d'esame (canvas «TPA ed esercizi», pagina 6 · «La sessione» e
-   «L'esito»).
+{# La sessione d'esame.
 
-   Chi scrive i punteggi vede **un esercizio per volta**: la sequenza in alto,
-   il candidato, la disposizione, le prove già fatte, e in basso — agganciato,
-   al posto della nav — il tastierino con la prova che sta per scrivere. Il
-   punteggio compare una volta sola: prima c'erano la cifra già scritta e,
-   accanto, un campo che la ripeteva. Finiti gli esercizi resta il riepilogo,
-   con i due pulsanti dell'esito.
+   Chi scrive i punteggi vede **un esercizio per volta**: le bilie in alto dicono
+   a che punto si è, poi il candidato, la disposizione, le prove già fatte, e in
+   basso, agganciato al posto della nav, il tastierino con la prova che sta per
+   scrivere. Finiti gli esercizi resta il riepilogo, coi due pulsanti dell'esito.
 
-   Chi non scrive (il candidato in una sessione certificata, chiunque a
-   sessione chiusa) vede sempre il riepilogo. Quale esercizio è a fuoco lo
-   decide `models/exam/session_view.py`. #}
+   Chi non scrive (il candidato in una sessione certificata, chiunque a sessione
+   chiusa) vede sempre il riepilogo. Quale esercizio è a fuoco lo decide
+   `models/exam/session_view.py`; com'è andata lo dice `models/exam/esito.py`. #}
 
 {% set awaiting = attempt.status == ExamAttemptStatus.AWAITING_PLAYER_START.value %}
 {% set in_progress = attempt.status == ExamAttemptStatus.IN_PROGRESS.value %}
+{% set chiusa = attempt.status == ExamAttemptStatus.COMPLETED.value %}
 {% set scoring = can_score and focus.step is not none %}
 
 {% block title %}{{ attempt.exam.name }}{% endblock %}
@@ -45,27 +47,28 @@
 {%- endmacro %}
 
 {% block content %}
-<div class="c7-exam{% if can_score %} c7-exam--write{% endif %}">
-<section class="c7-stack c7-exam__main">
+<div class="{{ 'c7-run' if can_score else 'c7-cols c7-cols--pari' }}">
+<section class="c7-stack{{ ' c7-run__main' if can_score }}">
 
   {# ── La sequenza: dove siamo ────────────────────────────────────────── #}
-  <nav class="c7-exam-steps" aria-label="{{ _('Gli esercizi dell\'esame') }}">
+  {% if not chiusa %}
+  <nav class="c7-passi" aria-label="{{ _('Gli esercizi dell\'esame') }}">
     {% for step in focus.steps %}
-    {% set cls = 'is-now' if step.state == StepState.NOW else ('is-done' if step.state == StepState.DONE else '') %}
-    {% if can_score %}
-    <a class="c7-exam-steps__step {{ cls }}"
-       href="{{ url_for('exam.session_detail', attempt_id=attempt.id, at=step.exam_challenge.id) }}"
-       {% if step.state == StepState.NOW %}aria-current="step"{% endif %}>
-    {% else %}
-    <span class="c7-exam-steps__step {{ cls }}">
-    {% endif %}
-      <span class="c7-exam-steps__dot">
-        {%- if step.state == StepState.DONE %}<i class="fas fa-check"></i>{% else %}{{ loop.index }}{% endif -%}
+    {% set adesso = step.state == StepState.NOW %}
+    {% set ec = step.exam_challenge %}
+    {% set nome = ec.challenge.get_display_name() %}
+    {% if can_score %}<a class="c7-passi__uno" href="{{ url_for('exam.session_detail', attempt_id=attempt.id, at=ec.id) }}" aria-label="{{ nome }}" {% if adesso %}aria-current="step"{% endif %}>
+    {%- else %}<span class="c7-passi__uno">{% endif %}
+      {{ bilie.una(loop.index, step.recorded|length > 0, adesso) }}
+      <span>
+        {%- if step.best and ec.is_pass_fail %}{{ _("sì") if step.best.passed else _("no") }}
+        {%- elif step.best %}{{ step.best.score }}
+        {%- elif adesso %}{{ _("adesso") }}{% endif -%}
       </span>
-      <span class="c7-exam-steps__lab">{{ step.exam_challenge.challenge.get_display_name() }}</span>
     {% if can_score %}</a>{% else %}</span>{% endif %}
     {% endfor %}
   </nav>
+  {% endif %}
 
   {# ── L'attesa è uno stato, non una schermata (US-P6) ────────────────── #}
   {% if awaiting %}
@@ -100,18 +103,18 @@
   {# ── L'esercizio a fuoco ──────────────────────────────────────────── #}
   {% set ec = focus.step.exam_challenge %}
   {% if ec.challenge.image_filename %}
-  <div class="c7-diagram c7-diagram--card">
-    <img class="c7-diagram__img" src="{{ challenge_image_url(ec.challenge) }}" alt="">
-  </div>
+  <button type="button" class="c7-panno c7-run__panno" data-ingrandisci aria-label="{{ _('Ingrandisci il disegno') }}">{{ ex.disegno(ec.challenge, ec.challenge.primo_piano) }}</button>
+  {% with challenge = ec.challenge %}{% include "challenge/_lente.html" %}{% endwith %}
   {% endif %}
   <div>
-    <h2 class="c7-exam__title">{{ ec.challenge.get_display_name() }}</h2>
+    <h2 class="c7-consegna__nome">{{ ec.challenge.get_display_name() }}</h2>
     <div class="c7-rows__sub">
       {% if ec.is_pass_fail %}{{ _("Riuscita o no") }}{% else %}{{ _("Da 0 a %(n)s", n=ec.effective_max_score) }}{% endif %}
       {% if ec.max_attempts > 1 %}
       <span class="c7-sep">·</span> {{ _("%(n)s prove, conta la migliore", n=ec.max_attempts) }}
       {% endif %}
     </div>
+    {{ ex.come_si_fa(ec.challenge) }}
   </div>
   {% if ec.max_attempts > 1 %}
   {% set best = focus.step.best %}
@@ -131,16 +134,7 @@
 
   {% else %}
   {# ── Il riepilogo: totale, esercizi, esito ────────────────────────── #}
-  {% if attempt.status == ExamAttemptStatus.COMPLETED.value and certified %}
-  <div class="c7-card c7-card--{{ 'ok' if attempt.passed else 'err' }}">
-    <div class="c7-kicker">{{ attempt.user.username }}</div>
-    <div class="c7-exam__verdict">{{ _("Esame superato") if attempt.passed else _("Esame non superato") }}</div>
-    <div class="c7-slot__where">
-      {% if attempt.examiner %}{{ _("certificato da %(who)s", who=attempt.examiner.username) }}{% endif %}
-      {% if attempt.certified_at %}<span class="c7-sep">·</span> {{ attempt.certified_at|day_friendly(with_time=False) }}{% endif %}
-    </div>
-  </div>
-  {% elif attempt.status == ExamAttemptStatus.ABANDONED.value %}
+  {% if attempt.status == ExamAttemptStatus.ABANDONED.value %}
   <div class="c7-card c7-card--locked">
     <div class="c7-kicker">{{ _("Sessione interrotta") }}</div>
     <div class="c7-slot__note" style="margin-top:6px">{{ _("Senza esito: non è una bocciatura.") }}</div>
@@ -148,29 +142,63 @@
   {% endif %}
 
   {% if not awaiting %}
-  <div class="c7-card c7-card--accent">
-    {# A sessione certificata chiusa il nome sta già nella card dell'esito. #}
-    <div class="c7-kicker">
-      {%- if attempt.status == ExamAttemptStatus.COMPLETED.value and certified %}{{ _("Punteggio") }}
-      {%- else %}{{ attempt.user.username }}{% endif -%}
-    </div>
-    <div class="c7-exam__total">
-      <span class="c7-exam__total-v">{{ attempt.total_score or 0 }}</span>
-      <span class="c7-exam__total-max">{{ _("su %(max)s", max=attempt.max_possible_score or 0) }}</span>
-    </div>
-    {% if in_progress %}
-    <div class="c7-slot__where">{{ _("%(done)s prove su %(all)s", done=progress.completed_attempts, all=progress.total_attempts) }}</div>
+  {% set premiato = chiusa and certified and attempt.passed %}
+  <section class="c7-card c7-card--accent c7-esito" data-grafico data-help="esame-esito">
+    {% if premiato %}{{ sigillo(attempt.exam.level, superato=true, classe='c7-sigillo--grande') }}{% endif %}
+    {% if chiusa and certified %}
+    <h2 class="c7-esito__verdetto">{{ _("Esame superato") if attempt.passed else _("Esame non superato") }}</h2>
+    {% else %}
+    <div class="c7-kicker">{{ _("Da solo") if chiusa else attempt.user.username }}</div>
     {% endif %}
-  </div>
+    <div class="c7-fine__cifra"><b>{{ attempt.total_score or 0 }}</b><span>{{ _("su %(max)s", max=attempt.max_possible_score or 0) }}</span></div>
+    {% if in_progress %}
+    <p class="c7-fine__frase">{{ _("%(done)s prove su %(all)s", done=progress.completed_attempts, all=progress.total_attempts) }}</p>
+    {% elif chiusa and certified %}
+    <p class="c7-fine__frase">
+      {%- if not is_candidate %}{{ attempt.user.username }}<span class="c7-sep"> · </span>{% endif -%}
+      {%- if attempt.examiner %}{{ _("certificato da %(who)s", who=attempt.examiner.username) }}{% endif -%}
+      {%- if attempt.certified_at %}<span class="c7-sep"> · </span>{{ attempt.certified_at|day_friendly(with_time=False) }}{% endif -%}
+    </p>
+    {% endif %}
+    {% if chiusa and esito.radar %}
+    {{ g.radar(esito.radar, _("Com'è andata")) }}
+    <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Tocca una bilia per leggerla.") }}</p>
+    {% endif %}
+  </section>
   {% endif %}
 
+  {% if chiusa %}
+  {% if esito.forte %}
+  {{ pezzi.notizia(esito.forte.numero, _("Il tuo punto forte") if is_candidate else _("Il punto forte"), esito.forte.nome ~ ', ' ~ esito.forte.scritta) }}
+  {% endif %}
+  {% if esito.debole and not attempt.passed %}
+  {{ pezzi.notizia(esito.debole.numero, _("Da qui si riparte"), esito.debole.nome ~ ', ' ~ esito.debole.scritta) }}
+  {% endif %}
+  {% if poi %}
+  <a class="c7-card c7-notizia" href="{{ url_for('exam.exam_detail', exam_id=poi.exam.id) }}" style="color:inherit;text-decoration:none">
+    {{ sigillo(poi.exam.level) }}
+    <span class="flex-fill">
+      <span class="c7-rows__title d-block">{{ _("Poi c'è %(nome)s", nome=poi.exam.name) }}</span>
+      <span class="c7-rows__sub d-block">
+        {%- if poi.preparazione.pronti %}{{ ngettext("Uno dei suoi esercizi lo fai già", "%(num)s dei suoi esercizi li fai già", poi.preparazione.pronti) }}
+        {%- else %}{{ ngettext("%(n)s esercizio", "%(n)s esercizi", poi.preparazione.punti|length, n=poi.preparazione.punti|length) }}{% endif -%}
+      </span>
+    </span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+  {% endif %}
+  {% endif %}
+
+  {% if not can_score %}
+</section>
+<section class="c7-stack c7-cols__alta">
+  {% endif %}
   <div class="c7-rows">
     {% for step in focus.steps %}
     {% set ec = step.exam_challenge %}
     {% set best = step.best %}
     <div class="c7-rows__row">
-      {% if awaiting %}<span class="c7-ordinal">{{ loop.index }}</span>{% endif %}
-      {{ ch.thumb(ec.challenge, 40, 'var(--c7-r-chip)') }}
+      {{ bilie.una(loop.index, awaiting or step.recorded|length > 0) }}
       <div class="c7-rows__main">
         <div class="c7-rows__title">{{ ec.challenge.get_display_name() }}</div>
         <div class="c7-rows__sub">
@@ -178,8 +206,7 @@
             {% if ec.is_pass_fail %}{{ _("riuscita o no") }}{% else %}{{ _("da 0 a %(n)s", n=ec.effective_max_score) }}{% endif %}
             {% if ec.max_attempts > 1 %}<span class="c7-sep">·</span> {{ _("%(n)s prove", n=ec.max_attempts) }}{% endif %}
           {% elif ec.max_attempts > 1 %}
-            {% for slot in step.recorded %}{{ slot_value(ec, slot) }}{% if not loop.last %} · {% endif %}{% endfor %}
-            — {{ _("conta la migliore") }}
+            {% for slot in step.recorded %}{{ slot_value(ec, slot) }}{{ " · " if not loop.last }}{% endfor %}, {{ _("conta la migliore") }}
           {% else %}{{ _("una prova") }}{% endif %}
         </div>
       </div>
@@ -202,6 +229,17 @@
   </button>
   {% endif %}
 
+  {% if chiusa %}
+  <div class="c7-actionbar">
+    {% if is_candidate and certified and attempt.passed %}
+    <button type="button" class="btn btn-secondary" data-copiato="{{ _('Copiato') }}" data-condividi="{{ _("Ho superato l'esame «%(nome)s» con %(n)s punti su %(max)s.", nome=attempt.exam.name, n=attempt.total_score, max=attempt.max_possible_score) }}"><i class="fas fa-share-nodes"></i>&nbsp;{{ _("Condividi") }}</button>
+    {% elif is_candidate and esito.debole %}
+    <a class="btn btn-secondary" href="{{ url_for('challenge.training_session', challenge_id=esito.debole.voce.challenge_id) }}">{{ _("Allenati") }}</a>
+    {% endif %}
+    <a class="btn btn-primary" href="{{ url_for('exam.exam_catalog') if is_candidate else url_for('exam.manage_exams') if is_examiner else url_for('exam.exam_detail', exam_id=attempt.exam_id) }}">{{ _("Chiudi") }}</a>
+  </div>
+  {% endif %}
+
   {% if can_score and certified %}
   <p class="c7-exam__fine">
     {{ _("L'esito è netto: superato oppure no. Nessun voto, nessuna nota. Il punteggio resta nello storico di %(who)s, l'esito lo decidi tu.", who=attempt.user.username) }}
@@ -212,7 +250,7 @@
 
 {# ── Il tastierino, o i pulsanti dell'esito: agganciati in basso sotto lg ── #}
 {% if can_score %}
-<aside class="c7-exam-dock" id="examDock">
+<aside class="c7-run-dock" data-exam-dock>
   {% if scoring %}
   {% set ec = focus.step.exam_challenge %}
   <form method="POST" action="{{ url_for('exam.record_result', attempt_id=attempt.id) }}" class="c7-exam-dock__form">
@@ -331,5 +369,9 @@
 {% endblock %}
 
 {% block scripts %}
+{% if chiusa %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/condividi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endif %}
 {% if can_score %}<script src="{{ url_for('static', filename='js/exam-session.js') }}?v={{ config.ASSET_VERSION }}"></script>{% endif %}
 {% endblock %}

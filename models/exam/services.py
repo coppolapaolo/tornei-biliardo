@@ -51,6 +51,9 @@ logger = logging.getLogger(__name__)
 #: un numero digitato male si pagherebbe su tutti i candidati.
 MAX_ATTEMPTS_PER_CHALLENGE = 20
 
+#: Fin dove arriva la scala degli esami: il sigillo ha una cifra sola.
+MAX_EXAM_LEVEL = 9
+
 
 @dataclass(frozen=True)
 class CompositionItem:
@@ -372,6 +375,7 @@ class ExamService:
         description: Optional[str],
         time_limit_minutes: Optional[int],
         items: Sequence[CompositionItem],
+        level: Optional[int] = None,
     ) -> Exam:
         """Salva nome, limite e **l'intera sequenza**, tutto o niente.
 
@@ -382,8 +386,8 @@ class ExamService:
         chiudono un savepoint, salva soltanto questo), così una voce sbagliata
         non lascia l'esame scritto a metà.
 
-        A differenza di ``update_exam``, qui ``None`` su descrizione e limite
-        di tempo vuol dire **vuoto**, non «non toccare»: la pagina manda sempre
+        A differenza di ``update_exam``, qui ``None`` su descrizione, limite di
+        tempo e livello vuol dire **vuoto**, non «non toccare»: la pagina manda sempre
         tutti i campi, e da ``update_exam`` un limite messo non si toglieva più.
         """
         exam = ExamService.get_exam(exam_id)
@@ -401,6 +405,9 @@ class ExamService:
             raise ValidationError("Il tempo limite deve essere positivo")
         exam.description = (description or "").strip() or None
         exam.time_limit_minutes = time_limit_minutes
+        if level is not None and not 1 <= level <= MAX_EXAM_LEVEL:
+            raise ValidationError(f"Il livello va da 1 a {MAX_EXAM_LEVEL}")
+        exam.level = level
 
         current = {ec.challenge_id for ec in exam.challenges.all()}
         for challenge_id in current - set(requested):

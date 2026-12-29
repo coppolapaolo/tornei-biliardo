@@ -132,6 +132,7 @@ Crea un ADR quando:
 | ADR-116 | [Un esercizio nuovo parte dal tavolo](ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | Accepted | 2026-12-29 |
 | ADR-117 | [Una scheda si legge in quota, con una bilia per voce](ADR-117-una-scheda-si-legge-in-quota.md) | Accepted | 2026-12-29 |
 | ADR-118 | [Le pagine delle sfide le compone un pacchetto di sola lettura](ADR-118-le-pagine-delle-sfide.md) | Accepted | 2026-12-29 |
+| ADR-119 | [Gli esami sono una scala di livelli facoltativi](ADR-119-gli-esami-sono-una-scala.md) | Accepted | 2026-12-29 |
 
 ## Come Creare un Nuovo ADR
 

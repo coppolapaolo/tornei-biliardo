@@ -8,9 +8,11 @@ from models.base import db
 from models.challenge.models import Challenge
 from models.challenge.services import ChallengeService
 from models.exam.overview import ExamOverview, StandingKind
-from models.exam.preparazione import preparazioni, prossimo_esame
+from models.exam.preparazione import preparazioni
+from models.exam.scala import prossimo_esame, scala
 from models.exam.services import (
     MAX_ATTEMPTS_PER_CHALLENGE,
+    MAX_EXAM_LEVEL,
     CompositionItem,
     ExamService,
 )
@@ -51,22 +53,19 @@ def exam_catalog():
         if current_user.is_examiner
         else []
     )
+    prossimo = prossimo_esame(
+        exams,
+        pronto,
+        standings,
+        esclusi={e.id for e in exams if e.is_examined_by(current_user.id)},
+    )
+    gradini, altri = scala(exams, standings, pronto, prossimo)
     return render_template(
         "exam/catalog.html",
-        exams=exams,
-        prossimo=prossimo_esame(
-            exams,
-            pronto,
-            esclusi={
-                exam.id
-                for exam in exams
-                if standings[exam.id].kind is StandingKind.PASSED
-                or exam.is_examined_by(current_user.id)
-            },
-        ),
-        preparazioni=pronto,
+        gradini=gradini,
+        altri=altri,
+        prossimo=next((g for g in [*gradini, *altri] if g.adesso), None),
         my_exam_ids={exam.id for exam in my_exams},
-        standings=standings,
         upcoming=ExamOverview.upcoming_appointments(current_user.id),
         waiting=(
             ExamOverview.requests_waiting_for(current_user.id)
@@ -211,6 +210,7 @@ def _render_compose(exam, items, *, form=None, status=200):
             available=ChallengeService.get_active_challenges(),
             examiners=User.query.filter(User.id.in_(exam.examiner_ids)).all(),
             max_attempts_cap=MAX_ATTEMPTS_PER_CHALLENGE,
+            max_level=MAX_EXAM_LEVEL,
             locked=ExamService.has_open_certified_session(exam),
         ),
         status,
@@ -245,6 +245,7 @@ def save_composition(exam_id: int):
         "name": (request.form.get("name") or "").strip(),
         "description": (request.form.get("description") or "").strip(),
         "time_limit_minutes": (request.form.get("time_limit_minutes") or "").strip(),
+        "level": (request.form.get("level") or "").strip(),
     }
 
     try:
@@ -254,6 +255,7 @@ def save_composition(exam_id: int):
             name=form["name"],
             description=form["description"] or None,
             time_limit_minutes=_int_or_none(form["time_limit_minutes"]),
+            level=_int_or_none(form["level"]),
             items=items,
         )
     except ValueError as error:

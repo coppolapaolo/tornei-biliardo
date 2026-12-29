@@ -47,6 +47,8 @@ class Exam(BaseModel):
 
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     time_limit_minutes = db.Column(db.Integer, nullable=True)
+    #: Il gradino della scala, da 1 in su. Facoltativo (ADR-119).
+    level = db.Column(db.Integer, nullable=True)
 
     challenges = db.relationship(
         "ExamChallenge",

@@ -1177,6 +1177,7 @@
 | `examiner_id` | INTEGER | NO | FK→user.id |  |  |
 | `is_active` | BOOLEAN | NO |  | True |  |
 | `time_limit_minutes` | INTEGER | YES |  |  |  |
+| `level` | INTEGER | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 
