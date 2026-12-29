@@ -154,10 +154,19 @@ class TestLeRotteDelBuilder:
         with client.session_transaction() as sess:
             sess["_user_id"] = director.get_id()
 
-        response = client.get("/challenges/builder")
+        response = client.get("/challenges/create")
 
         assert response.status_code == 200
         assert b"drill-builder" in response.data
+
+    def test_l_indirizzo_di_prima_porta_al_tavolo(self, client, director):
+        with client.session_transaction() as sess:
+            sess["_user_id"] = director.get_id()
+
+        response = client.get("/challenges/builder")
+
+        assert response.status_code == 302
+        assert response.location.endswith("/challenges/create")
 
     def test_disegna_anche_un_giocatore(self, app, client):
         """Un esercizio lo crea chiunque sia registrato (ADR-105)."""
@@ -175,7 +184,7 @@ class TestLeRotteDelBuilder:
         with client.session_transaction() as sess:
             sess["_user_id"] = db.session.get(User, player_id).get_id()
 
-        response = client.get("/challenges/builder")
+        response = client.get("/challenges/create")
 
         assert response.status_code == 200
 
@@ -221,16 +230,20 @@ class TestLeRotteDelBuilder:
         assert response.status_code == 200
         assert b"Spot shot" in response.data
 
-    def test_salvare_senza_disegno_non_crea_niente(self, client, director):
+    def test_salvare_senza_disegno_non_crea_niente(
+        self, app, client, director, monkeypatch
+    ):
         """Il gesto è uno solo: senza scena non nasce nemmeno l'immagine."""
+        # In prova si possono creare esercizi senza immagine: qui serve la regola vera.
+        monkeypatch.setitem(app.config, "TESTING", False)
         prima = Challenge.query.count()
 
         with client.session_transaction() as sess:
             sess["_user_id"] = director.get_id()
 
         response = client.post(
-            "/challenges/builder",
-            data={"description": "Un drill senza disegno"},
+            "/challenges/create",
+            data={"description": "Un drill senza disegno", "scoring_type": "score"},
             headers={"X-Requested-With": "XMLHttpRequest"},
         )
 

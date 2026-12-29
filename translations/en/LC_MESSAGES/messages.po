@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 13:16+0000\n"
+"POT-Creation-Date: 2026-12-29 13:55+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -440,8 +440,9 @@ msgstr ""
 msgid "Questo esercizio ha già delle prove registrate"
 msgstr "This drill already has recorded attempts"
 
-#: models/challenge/authoring.py:270 models/challenge/profile_service.py:94
-#: models/challenge/rating_service.py:61 models/challenge/shot_service.py:86
+#: models/challenge/authoring.py:258 models/challenge/authoring.py:313
+#: models/challenge/profile_service.py:94 models/challenge/rating_service.py:61
+#: models/challenge/shot_service.py:86
 #: models/competition/gara_challenge_service.py:82
 #: models/training_sheet/services.py:271
 #: routes/admin/competition/challenges.py:178
@@ -449,20 +450,36 @@ msgstr "This drill already has recorded attempts"
 msgid "Esercizio non trovato"
 msgstr "Drill not found"
 
-#: models/challenge/authoring.py:287
+#: models/challenge/authoring.py:265
+msgid ""
+"Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
+"toglierlo, cambia prima «Come si conta»."
+msgstr ""
+"This drill is recorded shot by shot: the target is needed. To remove it, "
+"change «How it is scored» first."
+
+#: models/challenge/authoring.py:275
+msgid ""
+"Questo esercizio ha già delle prove, contate con i punti di prima. Per "
+"cambiarli duplicalo, e cambia la copia."
+msgstr ""
+"This drill already has attempts, counted with the previous points. To "
+"change them, duplicate it and change the copy."
+
+#: models/challenge/authoring.py:330
 msgid "Alla copia manca l'immagine"
 msgstr "The copy has no image"
 
-#: models/challenge/authoring.py:337
+#: models/challenge/authoring.py:380
 msgid "Colpo per colpo l'esercizio è a punteggio, non riuscito o no."
 msgstr "Shot by shot the exercise is scored, not passed or failed."
 
-#: models/challenge/authoring.py:343
+#: models/challenge/authoring.py:386
 #, python-format
 msgid "Di' quanti colpi ha una prova: da %(min)s a %(max)s."
 msgstr "Say how many shots an attempt has: from %(min)s to %(max)s."
 
-#: models/challenge/authoring.py:361
+#: models/challenge/authoring.py:404
 msgid ""
 "Colpo per colpo serve un bersaglio: l'esercizio va disegnato, e nel "
 "disegno va messo il bersaglio."
@@ -470,7 +487,7 @@ msgstr ""
 "Shot by shot needs a target: the exercise has to be drawn, and the "
 "drawing has to have the target in it."
 
-#: models/challenge/authoring.py:407 routes/challenge.py:664
+#: models/challenge/authoring.py:450
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr "The drill needs instructions for whoever plays it"
 
@@ -825,11 +842,11 @@ msgstr "You can rate a drill after trying it at least once"
 msgid "Col totale"
 msgstr "With the total"
 
-#: models/challenge/recording.py:53 templates/challenge/form.html:193
+#: models/challenge/recording.py:53
 msgid "Colpo per colpo"
 msgstr "Shot by shot"
 
-#: models/challenge/recording.py:54 templates/challenge/form.html:198
+#: models/challenge/recording.py:54 templates/challenge/_come_si_conta.html:39
 msgid "Con estrazione"
 msgstr "With a draw"
 
@@ -975,12 +992,13 @@ msgstr[1] "%(num)s minutes"
 msgid "Fondamentali"
 msgstr "Fundamentals"
 
-#: models/challenge/vocabulary.py:101 templates/challenge/builder.html:68
-#: templates/challenge/builder.html:114 templates/challenge/builder.html:493
+#: models/challenge/vocabulary.py:101 templates/challenge/_disegnatore.html:29
+#: templates/challenge/_disegnatore.html:77
+#: templates/challenge/_disegnatore.html:362
 msgid "Tiro"
 msgstr "Shot"
 
-#: models/challenge/vocabulary.py:102 templates/challenge/builder.html:490
+#: models/challenge/vocabulary.py:102 templates/challenge/_disegnatore.html:360
 msgid "Battente"
 msgstr "Cue ball"
 
@@ -1024,7 +1042,7 @@ msgstr "draw"
 msgid "spin"
 msgstr "side spin"
 
-#: models/challenge/vocabulary.py:137 templates/challenge/builder.html:494
+#: models/challenge/vocabulary.py:137 templates/challenge/_disegnatore.html:363
 msgid "forza"
 msgstr "power"
 
@@ -6863,8 +6881,8 @@ msgstr "agreed at the table"
 msgid "in triangoli, per categoria"
 msgstr "in racks, by category"
 
-#: models/storia/etichette.py:232 templates/challenge/form.html:83
-#: templates/challenge/form.html:134
+#: models/storia/etichette.py:232 templates/challenge/_racconta.html:30
+#: templates/challenge/_racconta.html:81
 msgid "nessuna"
 msgstr "none"
 
@@ -6892,7 +6910,7 @@ msgstr "as the competition"
 msgid "come l'app"
 msgstr "app default"
 
-#: models/storia/etichette.py:268 templates/challenge/builder.html:320
+#: models/storia/etichette.py:268 templates/challenge/_disegnatore.html:285
 #: templates/components/_tabellone_macros.html:104
 #: templates/direttore/impostazioni.html:89 templates/player/venues.html:31
 msgid "nessuno"
@@ -7989,128 +8007,112 @@ msgstr "The goal could not be saved."
 msgid "Obiettivo lasciato."
 msgstr "Goal left."
 
-#: routes/challenge.py:351
+#: routes/challenge.py:355
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr "The photo is not a readable image"
 
-#: routes/challenge.py:383
+#: routes/challenge.py:387
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr "I created a copy with your changes: the original is untouched."
 
-#: routes/challenge.py:387
+#: routes/challenge.py:391
 msgid "Esercizio aggiornato."
 msgstr "Drill updated."
 
-#: routes/challenge.py:402
-msgid "Serve la foto della disposizione"
-msgstr "A photo of the layout is required"
+#: routes/challenge.py:411
+msgid "Serve il disegno, o una foto della disposizione"
+msgstr "A drawing or a photo of the layout is needed"
 
-#: routes/challenge.py:410
+#: routes/challenge.py:420
 msgid "Copia creata."
 msgstr "Copy created."
 
-#: routes/challenge.py:410 routes/challenge.py:809
+#: routes/challenge.py:420
 msgid "Esercizio creato."
 msgstr "Drill created."
 
-#: routes/challenge.py:584 routes/challenge.py:875 routes/challenge.py:878
+#: routes/challenge.py:594 routes/challenge.py:752 routes/challenge.py:755
 msgid "Questo esercizio non è più disponibile."
 msgstr "This drill is no longer available."
 
-#: routes/challenge.py:589
+#: routes/challenge.py:599
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr "Administrators cannot attempt drills."
 
-#: routes/challenge.py:615
+#: routes/challenge.py:625
 msgid "Tentativo iniziato."
 msgstr "Attempt started."
 
-#: routes/challenge.py:653
+#: routes/challenge.py:657
 msgid "Manca il disegno da salvare"
 msgstr "There is no drawing to save"
 
-#: routes/challenge.py:658
+#: routes/challenge.py:661
 msgid "L'immagine del disegno non è arrivata"
 msgstr "The image of the drawing did not arrive"
 
-#: routes/challenge.py:730
-msgid ""
-"Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
-"toglierlo, cambia prima «Come si registra»."
-msgstr ""
-"This exercise is recorded shot by shot: the target is needed. To remove "
-"it, change «How it is recorded» first."
-
-#: routes/challenge.py:765
-msgid ""
-"Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
-"da «Modifica l'esercizio», qui salva solo il disegno."
-msgstr ""
-"This drill already has attempts: change instructions and scoring from "
-"“Edit drill”; here, save the diagram only."
-
-#: routes/challenge.py:830
+#: routes/challenge.py:708
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr "This drill comes from a photo: there is no drawing to edit."
 
-#: routes/challenge.py:849
+#: routes/challenge.py:726
 msgid "Disegno aggiornato."
 msgstr "Drawing updated."
 
-#: routes/challenge.py:882
+#: routes/challenge.py:759
 msgid "Gli amministratori non provano gli esercizi."
 msgstr "Administrators do not attempt drills."
 
-#: routes/challenge.py:944 routes/challenge.py:1352
+#: routes/challenge.py:821 routes/challenge.py:1229
 msgid "Prova registrata."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:980
+#: routes/challenge.py:857
 msgid "Non c'è nessuna prova da annullare."
 msgstr "There is no attempt to undo."
 
-#: routes/challenge.py:1003 routes/challenge.py:1284
+#: routes/challenge.py:880 routes/challenge.py:1161
 msgid "Prova annullata."
 msgstr "Attempt undone."
 
-#: routes/challenge.py:1157
+#: routes/challenge.py:1034
 msgid "Il punto sul panno non è leggibile."
 msgstr "The point on the cloth cannot be read."
 
-#: routes/challenge.py:1317
+#: routes/challenge.py:1194
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr "There is no open attempt to close."
 
-#: routes/challenge.py:1429 routes/sheet/run.py:274
+#: routes/challenge.py:1306 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr "Notes saved."
 
-#: routes/challenge.py:1662
+#: routes/challenge.py:1517
 msgid "Tentativo registrato."
 msgstr "Attempt recorded."
 
-#: routes/challenge.py:1706 templates/challenge/catalog.html:128
+#: routes/challenge.py:1561 templates/challenge/catalog.html:128
 #: templates/player/challenge_detail.html:286
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr "The favourites could not be updated."
 
-#: routes/challenge.py:1743
+#: routes/challenge.py:1598
 msgid "Voto registrato."
 msgstr "Rating saved."
 
-#: routes/challenge.py:1806
+#: routes/challenge.py:1661
 msgid "Esercizio di gara avviato."
 msgstr "Tournament drill started."
 
-#: routes/challenge.py:1852
+#: routes/challenge.py:1707
 msgid "Esercizio di gara registrato."
 msgstr "Tournament drill recorded."
 
-#: routes/challenge.py:1889
+#: routes/challenge.py:1744
 msgid "Esercizio non trovato."
 msgstr "Drill not found."
 
-#: routes/challenge.py:1902
+#: routes/challenge.py:1757
 msgid "Non hai i permessi per questo esercizio."
 msgstr "You do not have permission for this drill."
 
@@ -10547,7 +10549,9 @@ msgstr "Information"
 
 #: templates/base.html:410 templates/base.html:691
 #: templates/challenge/_lente.html:5 templates/challenge/finished.html:59
-#: templates/challenge/form.html:27 templates/challenge/summary.html:80
+#: templates/challenge/form.html:21 templates/challenge/nuovo.html:24
+#: templates/challenge/nuovo.html:30 templates/challenge/nuovo.html:46
+#: templates/challenge/nuovo.html:108 templates/challenge/summary.html:80
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
@@ -10694,9 +10698,10 @@ msgstr "Close"
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
 #: templates/admin/venue_manager_requests.html:143 templates/base.html:625
-#: templates/base.html:723 templates/challenge/_training_board.html:102
-#: templates/challenge/builder.html:32 templates/challenge/builder.html:459
-#: templates/challenge/form.html:41
+#: templates/base.html:723 templates/challenge/_disegnatore.html:320
+#: templates/challenge/_training_board.html:102
+#: templates/challenge/builder.html:20 templates/challenge/builder.html:26
+#: templates/challenge/form.html:33 templates/challenge/nuovo.html:45
 #: templates/components/_campionato_create_modal.html:35
 #: templates/components/_campionato_edit_form.html:336
 #: templates/components/_gara_edit_form.html:474
@@ -10750,6 +10755,8 @@ msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
 #: templates/admin/gara_create_standalone.html:551 templates/base.html:692
+#: templates/challenge/nuovo.html:53 templates/challenge/nuovo.html:62
+#: templates/challenge/nuovo.html:84
 #: templates/components/_new_gara_modal.html:527
 #: templates/exam/session.html:263
 #: templates/individual_match/tpa_referto.html:167
@@ -11848,7 +11855,7 @@ msgstr ""
 
 #: templates/admin/_vetrina_form.html:41
 #: templates/admin/campionato_vetrina.html:40
-#: templates/admin/venue_detail.html:232 templates/challenge/form.html:299
+#: templates/admin/venue_detail.html:232 templates/challenge/form.html:69
 msgid "Carica solo materiale di cui hai i diritti."
 msgstr "Upload only material you hold the rights to."
 
@@ -12936,9 +12943,9 @@ msgstr ""
 " of every competition without a link of its own."
 
 #: templates/admin/campionato_vetrina.html:88
-#: templates/istruttore/gruppo.html:204
+#: templates/challenge/_racconta.html:6 templates/istruttore/gruppo.html:204
 msgid "Come si chiama"
-msgstr "Label"
+msgstr "What it is called"
 
 #: templates/admin/campionato_vetrina.html:97
 msgid ""
@@ -14718,7 +14725,7 @@ msgid "Annulla: non salvare"
 msgstr "Cancel: don't save"
 
 #: templates/admin/proposta_spostamento.html:44
-#: templates/challenge/form.html:347
+#: templates/challenge/form.html:121
 msgid "Torna al modulo"
 msgstr "Back to the form"
 
@@ -15532,7 +15539,8 @@ msgid "Disposizione dell'esercizio"
 msgstr "Drill layout"
 
 #: templates/challenge/_challenge_detail.html:29
-#: templates/challenge/form.html:186 templates/challenge/training.html:39
+#: templates/challenge/_come_si_conta.html:35
+#: templates/challenge/training.html:39
 msgid "Riuscito o no"
 msgstr "Pass or fail"
 
@@ -15542,7 +15550,6 @@ msgid "A punteggio · su %(max)s"
 msgstr "Scored · out of %(max)s"
 
 #: templates/challenge/_challenge_detail.html:31
-#: templates/challenge/builder.html:416 templates/challenge/form.html:188
 #: templates/challenge/training.html:41 templates/challenge/training.html:42
 #: templates/components/_challenge_bits.html:29
 msgid "A punteggio"
@@ -15571,6 +15578,123 @@ msgstr "variants: %(labels)s"
 msgid "Ingrandisci il disegno"
 msgstr "Enlarge the drawing"
 
+#: templates/challenge/_come_si_conta.html:17
+#: templates/challenge/_training_board.html:80
+#: templates/components/_form_macros.html:84
+#: templates/player/challenge_attempt_detail.html:75
+#: templates/player/gara_challenge_detail.html:94
+msgid "Diminuisci"
+msgstr "Decrease"
+
+#: templates/challenge/_come_si_conta.html:20
+#: templates/challenge/_training_board.html:86
+#: templates/components/_form_macros.html:89
+#: templates/player/challenge_attempt_detail.html:78
+#: templates/player/gara_challenge_detail.html:97
+msgid "Aumenta"
+msgstr "Increase"
+
+#: templates/challenge/_come_si_conta.html:33
+msgid "Alla fine cosa scrivi?"
+msgstr "What do you write at the end?"
+
+#: templates/challenge/_come_si_conta.html:34
+msgid "Quante ne hai imbucate"
+msgstr "How many you pocketed"
+
+#: templates/challenge/_come_si_conta.html:34
+msgid "Un numero, da 0 al massimo"
+msgstr "A number, from 0 to the maximum"
+
+#: templates/challenge/_come_si_conta.html:35
+msgid "Un tocco a ogni tentativo"
+msgstr "One tap per attempt"
+
+#: templates/challenge/_come_si_conta.html:37
+msgid "Dove si ferma la bianca"
+msgstr "Where the cue ball stops"
+
+#: templates/challenge/_come_si_conta.html:37
+msgid "Colpo per colpo, col bersaglio"
+msgstr "Shot by shot, with the target"
+
+#: templates/challenge/_come_si_conta.html:39
+msgid "L'app estrae cosa tirare, a ogni colpo"
+msgstr "The app draws what to shoot, on every shot"
+
+#: templates/challenge/_come_si_conta.html:44
+msgid "Nel disegno non c'è ancora un bersaglio: è lui che dà i punti."
+msgstr "There is no target in the drawing yet: it is what gives the points."
+
+#: templates/challenge/_come_si_conta.html:46
+msgid "Mettilo nel disegno"
+msgstr "Put it in the drawing"
+
+#: templates/challenge/_come_si_conta.html:52
+msgid ""
+"Per segnare dove si ferma la bianca, colpo per colpo, l'esercizio va "
+"disegnato, e nel disegno va messo un bersaglio."
+msgstr ""
+"To mark where the cue ball stops, shot by shot, the drill has to be "
+"drawn, with a target in the drawing."
+
+#: templates/challenge/_come_si_conta.html:60
+msgid "Che cosa estrae l'app"
+msgstr "What the app draws"
+
+#: templates/challenge/_come_si_conta.html:62
+msgid "sponde: 1 sponda | 2 sponde | 3 o più sponde"
+msgstr "cushions: 1 cushion | 2 cushions | 3 or more cushions"
+
+#: templates/challenge/_come_si_conta.html:64
+msgid ""
+"Una lista per riga, «nome: voce | voce | voce». Le liste si pescano "
+"insieme: «3 o più sponde, bilia 7»."
+msgstr ""
+"One list per line, «name: item | item | item». The lists are drawn "
+"together: «3 or more cushions, ball 7»."
+
+#: templates/challenge/_come_si_conta.html:68
+msgid "Come si conta un colpo"
+msgstr "How a shot is counted"
+
+#: templates/challenge/_come_si_conta.html:70
+msgid "Mancata = 0"
+msgstr "Missed = 0"
+
+#: templates/challenge/_come_si_conta.html:72
+msgid ""
+"Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio"
+" massimo è i colpi per l'esito che vale di più."
+msgstr ""
+"One outcome per line, «name = points», from worst to best. The maximum "
+"score is the shots times the outcome that is worth most."
+
+#: templates/challenge/_come_si_conta.html:81
+msgid "Quanti colpi ha una prova?"
+msgstr "How many shots in an attempt?"
+
+#: templates/challenge/_come_si_conta.html:83
+#, python-format
+msgid "il massimo è questo numero per %(n)s, il valore del bersaglio"
+msgstr "the maximum is this number times %(n)s, the value of the target"
+
+#: templates/challenge/_come_si_conta.html:84
+msgid "Di solito dieci"
+msgstr "Usually ten"
+
+#: templates/challenge/_come_si_conta.html:94
+msgid "Quante sono al massimo?"
+msgstr "What is the maximum?"
+
+#: templates/challenge/_come_si_conta.html:95
+msgid "Contate dal disegno."
+msgstr "Counted from the drawing."
+
+#: templates/challenge/_come_si_conta.html:95
+msgid "Lascia vuoto se si va avanti finché si sbaglia"
+msgstr "Leave empty if you keep going until you miss"
+
 #: templates/challenge/_cosa_allena.html:9
 msgid "Cosa allena"
 msgstr "What it trains"
@@ -15588,14 +15712,690 @@ msgstr "With which stroke"
 msgid "zero, uno o più"
 msgstr "none, one or more"
 
-#: templates/challenge/_cosa_allena.html:41 templates/challenge/catalog.html:53
-#: templates/sheet/compose.html:120
-msgid "Livello"
-msgstr "Level"
+#: templates/challenge/_cosa_allena.html:41
+msgid "Quanto è difficile"
+msgstr "How hard it is"
 
 #: templates/challenge/_cosa_allena.html:42
 msgid "1 per chi comincia"
 msgstr "1 for beginners"
+
+#: templates/challenge/_disegnatore.html:27
+#: templates/challenge/_disegnatore.html:361
+msgid "Bilia"
+msgstr "Ball"
+
+#: templates/challenge/_disegnatore.html:31
+msgid "Fantasma"
+msgstr "Ghost"
+
+#: templates/challenge/_disegnatore.html:33
+#: templates/challenge/_disegnatore.html:109
+msgid "Bersaglio"
+msgstr "Target"
+
+#: templates/challenge/_disegnatore.html:35
+msgid "Altro"
+msgstr "More"
+
+#: templates/challenge/_disegnatore.html:42
+msgid "Linea"
+msgstr "Line"
+
+#: templates/challenge/_disegnatore.html:44
+msgid "Testo"
+msgstr "Text"
+
+#: templates/challenge/_disegnatore.html:46
+#: templates/components/_playoff_configurazioni.html:29
+msgid "Posizioni"
+msgstr "Positions"
+
+#: templates/challenge/_disegnatore.html:48
+msgid "Richiamo"
+msgstr "Callout"
+
+#: templates/challenge/_disegnatore.html:50
+msgid "Marcatore"
+msgstr "Marker"
+
+#: templates/challenge/_disegnatore.html:52
+msgid "Sponda"
+msgstr "Cushion"
+
+#: templates/challenge/_disegnatore.html:54
+#: templates/challenge/_disegnatore.html:210
+msgid "Inquadratura"
+msgstr "Framing"
+
+#: templates/challenge/_disegnatore.html:59
+msgid "Bilie"
+msgstr "Balls"
+
+#: templates/challenge/_disegnatore.html:62
+msgid "Calamite e dimensione"
+msgstr "Snapping and size"
+
+#: templates/challenge/_disegnatore.html:63
+msgid "Calamite sponda e bilie"
+msgstr "Snap to cushions and balls"
+
+#: templates/challenge/_disegnatore.html:65
+msgid "Dimensione delle bilie"
+msgstr "Ball size"
+
+#: templates/challenge/_disegnatore.html:67
+msgid "in scala reale — 2,25″"
+msgstr "true to scale — 2.25″"
+
+#: templates/challenge/_disegnatore.html:68
+msgid "più leggibile"
+msgstr "easier to read"
+
+#: templates/challenge/_disegnatore.html:69
+msgid "stile diagramma"
+msgstr "diagram style"
+
+#: templates/challenge/_disegnatore.html:72
+msgid ""
+"Scegli una bilia, poi clicca sul tavolo. Si aggancia alla griglia, alla "
+"sponda e a contatto con le altre; un movimento fine resta libero."
+msgstr ""
+"Pick a ball, then click on the table. It snaps to the grid, to the "
+"cushion and against the other balls; a fine move stays free."
+
+#: templates/challenge/_disegnatore.html:72
+msgid "Alt"
+msgstr "Alt"
+
+#: templates/challenge/_disegnatore.html:72
+msgid "disattiva ogni aggancio."
+msgstr "turns every snap off."
+
+#: templates/challenge/_disegnatore.html:79
+msgid "Forza"
+msgstr "Power"
+
+#: templates/challenge/_disegnatore.html:79
+#: templates/challenge/_disegnatore.html:335
+msgid "medio"
+msgstr "medium"
+
+#: templates/challenge/_disegnatore.html:84
+msgid "Effetto, stecca e cosa si vede"
+msgstr "Spin, cue and what to show"
+
+#: templates/challenge/_disegnatore.html:85
+msgid "Punto di impatto sulla bianca"
+msgstr "Contact point on the cue ball"
+
+#: templates/challenge/_disegnatore.html:92
+msgid "Inclinazione stecca"
+msgstr "Cue elevation"
+
+#: templates/challenge/_disegnatore.html:96
+msgid ""
+"A forza 30 la bilia percorre due lunghezze di tavolo. Il percorso cresce "
+"con il quadrato della forza, si divide fra le bilie all'impatto e cala a "
+"ogni sponda; il cerchio tratteggiato segna il punto di arresto."
+msgstr ""
+"At power 30 the ball travels two table lengths. The path grows with the "
+"square of the power, splits between the balls on contact and drops at "
+"every cushion; the dashed circle marks where it stops."
+
+#: templates/challenge/_disegnatore.html:98
+msgid "Aggancia la mira alla buca"
+msgstr "Snap the aim to the pocket"
+
+#: templates/challenge/_disegnatore.html:99
+msgid "Tieni premuto e trascina per mirare libero, senza aggancio."
+msgstr "Hold and drag to aim freely, with no snapping."
+
+#: templates/challenge/_disegnatore.html:100
+msgid "Traiettoria della bianca"
+msgstr "Cue ball path"
+
+#: templates/challenge/_disegnatore.html:101
+msgid "Traiettorie delle altre bilie"
+msgstr "Object ball paths"
+
+#: templates/challenge/_disegnatore.html:102
+msgid "Stecca sul tavolo"
+msgstr "Cue on the table"
+
+#: templates/challenge/_disegnatore.html:103
+msgid "Scheda del tiro sotto al tavolo"
+msgstr "Shot card below the table"
+
+#: templates/challenge/_disegnatore.html:104
+msgid "Etichetta dell'angolo di taglio"
+msgstr "Cut angle label"
+
+#: templates/challenge/_disegnatore.html:112
+msgid "Cerchi"
+msgstr "Rings"
+
+#: templates/challenge/_disegnatore.html:112
+msgid "quanto vicino"
+msgstr "how close"
+
+#: templates/challenge/_disegnatore.html:114
+msgid "Riquadro"
+msgstr "Box"
+
+#: templates/challenge/_disegnatore.html:114
+msgid "dentro o fuori"
+msgstr "in or out"
+
+#: templates/challenge/_disegnatore.html:117
+msgid ""
+"Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un "
+"secondo tocco lo sposta."
+msgstr ""
+"Tap the cloth where the cue ball should stop. There is one per drawing: a"
+" second tap moves it."
+
+#: templates/challenge/_disegnatore.html:118
+msgid ""
+"Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti"
+" ne servono, e trascinarne gli angoli."
+msgstr ""
+"Tap the cloth: a 2 × 1 diamond box appears. You can add as many as you "
+"need, and drag their corners."
+
+#: templates/challenge/_disegnatore.html:125
+msgid "Largo"
+msgstr "Wide"
+
+#: templates/challenge/_disegnatore.html:125
+msgid "in diamanti · passi da ¼"
+msgstr "in diamonds · ¼ steps"
+
+#: templates/challenge/_disegnatore.html:127
+#: templates/challenge/_disegnatore.html:134
+#: templates/challenge/_disegnatore.html:199
+msgid "Un quarto in meno"
+msgstr "One quarter less"
+
+#: templates/challenge/_disegnatore.html:128
+#: templates/challenge/_disegnatore.html:135
+#: templates/challenge/_disegnatore.html:200
+msgid "Un quarto in più"
+msgstr "One quarter more"
+
+#: templates/challenge/_disegnatore.html:132
+msgid "Alto"
+msgstr "High"
+
+#: templates/challenge/_disegnatore.html:139
+msgid "Ruota di 90°"
+msgstr "Rotate by 90°"
+
+#: templates/challenge/_disegnatore.html:141
+msgid "Riempito"
+msgstr "Filled"
+
+#: templates/challenge/_disegnatore.html:142
+msgid "Numero dentro"
+msgstr "Number inside"
+
+#: templates/challenge/_disegnatore.html:143
+msgid "Vale per il punteggio"
+msgstr "Counts for the score"
+
+#: templates/challenge/_disegnatore.html:145
+msgid "Punti se si ferma dentro"
+msgstr "Points for stopping inside"
+
+#: templates/challenge/_disegnatore.html:147
+#: templates/direttore/_foglio_esercizio.html:47
+msgid "Un punto in meno"
+msgstr "One point less"
+
+#: templates/challenge/_disegnatore.html:148
+#: templates/direttore/_foglio_esercizio.html:52
+msgid "Un punto in più"
+msgstr "One point more"
+
+#: templates/challenge/_disegnatore.html:151
+msgid ""
+"Fuori dal riquadro vale zero. Per usarlo, in «Come si conta» scegli «Dove"
+" si ferma la bianca»."
+msgstr ""
+"Outside the box it is worth zero. To use it, choose «Where the cue ball "
+"stops» in «How it is scored»."
+
+#: templates/challenge/_disegnatore.html:153
+msgid "Togli il riquadro"
+msgstr "Remove the box"
+
+#: templates/challenge/_disegnatore.html:159
+msgid "Spessore degli anelli"
+msgstr "Ring thickness"
+
+#: templates/challenge/_disegnatore.html:161
+#: templates/challenge/_disegnatore.html:282
+msgid "¼ di diamante"
+msgstr "quarter diamond"
+
+#: templates/challenge/_disegnatore.html:162
+#: templates/challenge/_disegnatore.html:283
+msgid "½ diamante"
+msgstr "half diamond"
+
+#: templates/challenge/_disegnatore.html:163
+msgid "¾ di diamante"
+msgstr "¾ diamond"
+
+#: templates/challenge/_disegnatore.html:164
+#: templates/challenge/_disegnatore.html:284
+msgid "1 diamante"
+msgstr "one diamond"
+
+#: templates/challenge/_disegnatore.html:168
+msgid "Anelli"
+msgstr "Rings"
+
+#: templates/challenge/_disegnatore.html:170
+msgid "Un anello in meno"
+msgstr "One ring less"
+
+#: templates/challenge/_disegnatore.html:171
+msgid "Un anello in più"
+msgstr "One ring more"
+
+#: templates/challenge/_disegnatore.html:175
+msgid "Punti, dal centro verso l'esterno"
+msgstr "Points, from the centre outwards"
+
+#: templates/challenge/_disegnatore.html:178
+msgid ""
+"Fuori dagli anelli vale zero. Per usarlo, in «Come si conta» scegli «Dove"
+" si ferma la bianca»."
+msgstr ""
+"Outside the rings it is worth zero. To use it, choose «Where the cue ball"
+" stops» in «How it is scored»."
+
+#: templates/challenge/_disegnatore.html:180
+msgid "Togli il bersaglio"
+msgstr "Remove the target"
+
+#: templates/challenge/_disegnatore.html:186
+msgid "Posizioni numerate"
+msgstr "Numbered positions"
+
+#: templates/challenge/_disegnatore.html:187
+msgid ""
+"Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si "
+"rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno."
+msgstr ""
+"Every tap adds a position after the selected one: the numbers renumber "
+"themselves. They can also sit on the cushion, off the cloth."
+
+#: templates/challenge/_disegnatore.html:188
+msgid "Numera all'indietro"
+msgstr "Number backwards"
+
+#: templates/challenge/_disegnatore.html:190
+msgid "Togli l'ultima"
+msgstr "Remove the last one"
+
+#: templates/challenge/_disegnatore.html:195
+msgid "Tratto di sponda"
+msgstr "Cushion stretch"
+
+#: templates/challenge/_disegnatore.html:197
+msgid "Lungo"
+msgstr "Long"
+
+#: templates/challenge/_disegnatore.html:203
+msgid ""
+"Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra "
+"sponda, tocca lì con lo strumento."
+msgstr ""
+"It slides along its own cushion and never leaves it. To put one on "
+"another cushion, tap there with the tool."
+
+#: templates/challenge/_disegnatore.html:205
+msgid "Togli il tratto"
+msgstr "Remove the stretch"
+
+#: templates/challenge/_disegnatore.html:213
+#: templates/components/_bracket_view.html:43
+#: templates/components/_gara_matches.html:69
+#: templates/components/_gara_matches.html:103
+#: templates/components/_gara_my_match.html:14
+#: templates/components/_match_card.html:47
+#: templates/components/_match_card.html:58
+#: templates/components/_match_card.html:67
+#: templates/components/_match_card.html:77
+#: templates/components/_match_header.html:80
+#: templates/components/_match_result_row.html:135
+#: templates/components/_match_result_row.html:160
+#: templates/components/_tessera_gara.html:204
+#: templates/direttore/_card_partita.html:211
+#: templates/direttore/_card_partita.html:239
+#: templates/direttore/_card_partita.html:246
+#: templates/direttore/_card_partita.html:249
+#: templates/direttore/_fase_gioco.html:255
+#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:72
+#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:112
+#: templates/public/schermo_sala.html:131
+msgid "Tavolo"
+msgstr "Table"
+
+#: templates/challenge/_disegnatore.html:213
+msgid "intero"
+msgstr "whole"
+
+#: templates/challenge/_disegnatore.html:215
+msgid "Mezzo"
+msgstr "Half"
+
+#: templates/challenge/_disegnatore.html:215
+msgid "un lato corto"
+msgstr "one short rail"
+
+#: templates/challenge/_disegnatore.html:219
+msgid "Angolo"
+msgstr "Corner"
+
+#: templates/challenge/_disegnatore.html:219
+msgid "un quarto"
+msgstr "a quarter"
+
+#: templates/challenge/_disegnatore.html:221
+#: templates/individual_match/proposal_detail.html:58
+msgid "Libera"
+msgstr "Free"
+
+#: templates/challenge/_disegnatore.html:221
+msgid "trascini la cornice"
+msgstr "drag the frame"
+
+#: templates/challenge/_disegnatore.html:223
+msgid ""
+"Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga "
+"dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le "
+"bilie fuori restano nel disegno."
+msgstr ""
+"You always draw on the whole table: the frame moves and grows from its "
+"corners, snapped to the diamonds, and only decides what is seen. The "
+"balls outside stay in the drawing."
+
+#: templates/challenge/_disegnatore.html:225
+msgid "Togli l'inquadratura"
+msgstr "Remove the framing"
+
+#: templates/challenge/_disegnatore.html:230
+msgid "Linea libera"
+msgstr "Free line"
+
+#: templates/challenge/_disegnatore.html:236
+msgid "Linea continua"
+msgstr "Solid line"
+
+#: templates/challenge/_disegnatore.html:237
+msgid "Tratteggiata"
+msgstr "Dashed"
+
+#: templates/challenge/_disegnatore.html:240
+msgid "Colore"
+msgstr "Colour"
+
+#: templates/challenge/_disegnatore.html:243
+msgid "Punta a freccia"
+msgstr "Arrow head"
+
+#: templates/challenge/_disegnatore.html:244
+msgid "Bilia fantasma in fondo"
+msgstr "Ghost ball at the end"
+
+#: templates/challenge/_disegnatore.html:246
+msgid "Chiudi linea"
+msgstr "Finish line"
+
+#: templates/challenge/_disegnatore.html:251
+msgid "Posizioni già pronte"
+msgstr "Ready-made positions"
+
+#: templates/challenge/_disegnatore.html:253
+msgid "Triangolo 9-ball"
+msgstr "9-ball rack"
+
+#: templates/challenge/_disegnatore.html:254
+msgid "Triangolo 8-ball"
+msgstr "8-ball rack"
+
+#: templates/challenge/_disegnatore.html:257
+msgid "Triangolo 10-ball"
+msgstr "10-ball rack"
+
+#: templates/challenge/_disegnatore.html:258
+msgid "Break 9-ball"
+msgstr "9-ball break"
+
+#: templates/challenge/_disegnatore.html:261
+msgid "Wagon wheel"
+msgstr "Wagon wheel"
+
+#: templates/challenge/_disegnatore.html:262
+msgid "Linea di stop"
+msgstr "Stop line"
+
+#: templates/challenge/_disegnatore.html:265
+msgid "Esercizio a L"
+msgstr "L drill"
+
+#: templates/challenge/_disegnatore.html:266
+msgid "Svuota"
+msgstr "Clear"
+
+#: templates/challenge/_disegnatore.html:271
+msgid "Il tavolo"
+msgstr "The table"
+
+#: templates/challenge/_disegnatore.html:273
+msgid "Panno"
+msgstr "Cloth"
+
+#: templates/challenge/_disegnatore.html:276
+msgid "Griglia dei diamanti"
+msgstr "Diamond grid"
+
+#: templates/challenge/_disegnatore.html:277
+msgid "Griglia ¼ di diamante"
+msgstr "Quarter-diamond grid"
+
+#: templates/challenge/_disegnatore.html:278
+msgid "Punti e linee standard"
+msgstr "Standard spots and lines"
+
+#: templates/challenge/_disegnatore.html:280
+msgid "Aggancio alla griglia"
+msgstr "Snap to grid"
+
+#: templates/challenge/_disegnatore.html:289
+msgid "Orientamento"
+msgstr "Orientation"
+
+#: templates/challenge/_disegnatore.html:291
+msgid "Orizzontale"
+msgstr "Landscape"
+
+#: templates/challenge/_disegnatore.html:292
+msgid "Verticale"
+msgstr "Portrait"
+
+#: templates/challenge/_disegnatore.html:296
+msgid "Titolo del diagramma"
+msgstr "Diagram title"
+
+#: templates/challenge/_disegnatore.html:297
+msgid "es. Esercizio 1 — Stop shot"
+msgstr "e.g. Drill 1 — Stop shot"
+
+#: templates/challenge/_disegnatore.html:302
+msgid "Annulla mossa"
+msgstr "Undo"
+
+#: templates/challenge/_disegnatore.html:304
+msgid "Ripeti mossa"
+msgstr "Redo"
+
+#: templates/challenge/_disegnatore.html:306
+#: templates/components/_campionato_gare.html:70
+#: templates/components/_campionato_gare.html:75
+#: templates/components/_soft_delete_modal.html:6
+#: templates/components/_soft_delete_modal.html:49
+#: templates/direttore/_squadre_categorie.html:288
+msgid "Elimina"
+msgstr "Delete"
+
+#: templates/challenge/_disegnatore.html:321
+msgid "Va bene"
+msgstr "OK"
+
+#: templates/challenge/_disegnatore.html:333
+msgid "tocco"
+msgstr "feather"
+
+#: templates/challenge/_disegnatore.html:334
+msgid "piano"
+msgstr "soft"
+
+#: templates/challenge/_disegnatore.html:336
+msgid "forte"
+msgstr "hard"
+
+#: templates/challenge/_disegnatore.html:337
+msgid "spacco"
+msgstr "break"
+
+#: templates/challenge/_disegnatore.html:338
+msgid "Tocca prima la bilia da tirare"
+msgstr "Tap the ball to shoot first"
+
+#: templates/challenge/_disegnatore.html:339
+msgid "Gli altri strumenti, il tavolo e le posizioni già pronte."
+msgstr "The other tools, the table and the ready-made positions."
+
+#: templates/challenge/_disegnatore.html:340
+msgid "Lascia dove vuoi tirare. Per correggere, tieni premuto e trascina."
+msgstr "Lift where you want to shoot. To correct it, press and drag."
+
+#: templates/challenge/_disegnatore.html:341
+msgid "Tocca la bilia da tirare e trascina verso la mira."
+msgstr "Tap the ball to shoot and drag towards the aim."
+
+#: templates/challenge/_disegnatore.html:342
+msgid "Tocca dove va il riquadro."
+msgstr "Tap where the box goes."
+
+#: templates/challenge/_disegnatore.html:343
+msgid "Tocca dove la bianca deve fermarsi."
+msgstr "Tap where the cue ball should stop."
+
+#: templates/challenge/_disegnatore.html:344
+msgid "Un tocco per ogni punto, poi «Chiudi linea»."
+msgstr "One tap per point, then «Finish line»."
+
+#: templates/challenge/_disegnatore.html:345
+msgid "Tocca dove va la scritta."
+msgstr "Tap where the label goes."
+
+#: templates/challenge/_disegnatore.html:346
+msgid "Tocca il punto da spiegare."
+msgstr "Tap the point to explain."
+
+#: templates/challenge/_disegnatore.html:347
+msgid "Ogni tocco mette il numero dopo."
+msgstr "Every tap places the next number."
+
+#: templates/challenge/_disegnatore.html:348
+msgid "Tocca il punto da segnare."
+msgstr "Tap the point to mark."
+
+#: templates/challenge/_disegnatore.html:349
+msgid "Tocca la sponda che conta."
+msgstr "Tap the cushion that matters."
+
+#: templates/challenge/_disegnatore.html:350
+msgid "Trascina la cornice dagli angoli: decide cosa si vede."
+msgstr "Drag the frame by its corners: it decides what is shown."
+
+#: templates/challenge/_disegnatore.html:351
+msgid "Tocca dove arriva la bianca: resta una bilia tratteggiata."
+msgstr "Tap where the cue ball arrives: a dashed ball stays there."
+
+#: templates/challenge/_disegnatore.html:352
+msgid "Tocca il tavolo dove parte la bianca."
+msgstr "Tap the table where the cue ball starts."
+
+#: templates/challenge/_disegnatore.html:353
+msgid "Tocca dove va la bilia, o trascina quelle già messe."
+msgstr "Tap where the ball goes, or drag the ones already placed."
+
+#: templates/challenge/_disegnatore.html:354
+msgid "Scegli una bilia, o trascina quelle sul tavolo."
+msgstr "Pick a ball, or drag the ones on the table."
+
+#: templates/challenge/_disegnatore.html:355
+msgid "Testo da inserire:"
+msgstr "Text to add:"
+
+#: templates/challenge/_disegnatore.html:356
+msgid "Testo:"
+msgstr "Text:"
+
+#: templates/challenge/_disegnatore.html:357
+#: templates/challenge/_disegnatore.html:358
+msgid "Didascalia:"
+msgstr "Caption:"
+
+#: templates/challenge/_disegnatore.html:359
+msgid "C'è già un bersaglio: toglilo prima"
+msgstr "There is already a target: remove it first"
+
+#: templates/challenge/_disegnatore.html:364
+msgid "alto"
+msgstr "top"
+
+#: templates/challenge/_disegnatore.html:365
+msgid "basso"
+msgstr "bottom"
+
+#: templates/challenge/_disegnatore.html:366
+msgid "sx"
+msgstr "L"
+
+#: templates/challenge/_disegnatore.html:367
+msgid "dx"
+msgstr "R"
+
+#: templates/challenge/_disegnatore.html:368
+msgid "verticale"
+msgstr "vertical"
+
+#: templates/challenge/_disegnatore.html:369
+msgid "laterale"
+msgstr "side"
+
+#: templates/challenge/_disegnatore.html:370
+msgid "centro"
+msgstr "centre"
+
+#: templates/challenge/_disegnatore.html:371
+msgid "destro"
+msgstr "right"
+
+#: templates/challenge/_disegnatore.html:372
+msgid "sinistro"
+msgstr "left"
+
+#: templates/challenge/_disegnatore.html:373
+msgid "1 = massimo effetto utile"
+msgstr "1 = maximum usable spin"
 
 #: templates/challenge/_exercise_bits.html:20
 #: templates/challenge/catalog.html:55
@@ -15709,6 +16509,122 @@ msgstr "You started from %(n)s."
 #: templates/challenge/_obiettivi.html:45
 msgid "Lascia"
 msgstr "Leave"
+
+#: templates/challenge/_racconta.html:9
+msgid "es. Quattro in fila"
+msgstr "e.g. Four in a row"
+
+#: templates/challenge/_racconta.html:13
+msgid "Cosa si deve fare"
+msgstr "What to do"
+
+#: templates/challenge/_racconta.html:17
+msgid ""
+"es. Palla in mano al primo tiro. Imbuca in sequenza, sempre nella stessa "
+"buca."
+msgstr ""
+"e.g. Ball in hand on the first shot. Pocket them in order, always in the "
+"same pocket."
+
+#: templates/challenge/_racconta.html:27
+msgid "Famiglia e passo"
+msgstr "Family and step"
+
+#: templates/challenge/_racconta.html:28
+msgid "stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile"
+msgstr "stop shot 1 · 2 · 3: the same stroke, harder each time"
+
+#: templates/challenge/_racconta.html:36
+msgid "Famiglia"
+msgstr "Family"
+
+#: templates/challenge/_racconta.html:38
+msgid "es. stop shot"
+msgstr "e.g. stop shot"
+
+#: templates/challenge/_racconta.html:41
+msgid "Passo"
+msgstr "Step"
+
+#: templates/challenge/_racconta.html:53
+msgid "La bianca"
+msgstr "The cue ball"
+
+#: templates/challenge/_racconta.html:54
+msgid "si rimette a ogni tiro, o resta dove si ferma"
+msgstr "replaced for every shot, or left where it stops"
+
+#: templates/challenge/_racconta.html:57
+msgid "si rimette"
+msgstr "replaced"
+
+#: templates/challenge/_racconta.html:58
+msgid "resta"
+msgstr "stays"
+
+#: templates/challenge/_racconta.html:59
+msgid "non detto"
+msgstr "not stated"
+
+#: templates/challenge/_racconta.html:66
+msgid "Non detto"
+msgstr "Not stated"
+
+#: templates/challenge/_racconta.html:66
+msgid "Si rimette"
+msgstr "Replaced"
+
+#: templates/challenge/_racconta.html:66
+msgid "Resta dov'è"
+msgstr "Stays where it is"
+
+#: templates/challenge/_racconta.html:78
+msgid "Varianti"
+msgstr "Variants"
+
+#: templates/challenge/_racconta.html:79
+msgid "destra e sinistra, oppure posizioni A e B: si registrano separate"
+msgstr "right and left, or positions A and B: recorded separately"
+
+#: templates/challenge/_racconta.html:95 templates/challenge/_racconta.html:110
+msgid "Nome della variante"
+msgstr "Variant name"
+
+#: templates/challenge/_racconta.html:96 templates/challenge/_racconta.html:111
+msgid "Togli la variante"
+msgstr "Remove the variant"
+
+#: templates/challenge/_racconta.html:100
+#: templates/challenge/_racconta.html:115
+msgid "è il disegno ribaltato"
+msgstr "is the drawing mirrored"
+
+#: templates/challenge/_racconta.html:110
+msgid "es. destra"
+msgstr "e.g. right"
+
+#: templates/challenge/_racconta.html:120
+msgid "Aggiungi una variante"
+msgstr "Add a variant"
+
+#: templates/challenge/_racconta.html:122
+msgid ""
+"Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
+"regole. Una variante che ha già delle prove si può rinominare, non "
+"togliere."
+msgstr ""
+"They are the same drill, not another one: same layout, same rules. A "
+"variant that already has attempts can be renamed, not removed."
+
+#: templates/challenge/_racconta.html:123
+msgid ""
+"«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
+"serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
+"cui si segnano i colpi."
+msgstr ""
+"«Mirrored» shows the same drawing in a mirror, without redrawing it: it "
+"is there for right and left. With a target, the cloth where shots are "
+"marked is mirrored too."
 
 #: templates/challenge/_run_cloth.html:58
 msgid "Il tavolo: dove si è fermata la bianca"
@@ -15853,20 +16769,6 @@ msgstr "Passed"
 msgid "Non superata"
 msgstr "Not passed"
 
-#: templates/challenge/_training_board.html:80
-#: templates/components/_form_macros.html:84
-#: templates/player/challenge_attempt_detail.html:75
-#: templates/player/gara_challenge_detail.html:94
-msgid "Diminuisci"
-msgstr "Decrease"
-
-#: templates/challenge/_training_board.html:86
-#: templates/components/_form_macros.html:89
-#: templates/player/challenge_attempt_detail.html:78
-#: templates/player/gara_challenge_detail.html:97
-msgid "Aumenta"
-msgstr "Increase"
-
 #: templates/challenge/_training_board.html:90
 #: templates/components/_match_challenge_input.html:63
 msgid "Registra"
@@ -15877,708 +16779,36 @@ msgstr "Record"
 msgid "Prove da spedire:"
 msgstr "Attempts to send:"
 
-#: templates/challenge/builder.html:19 templates/challenge/builder.html:34
-#: templates/challenge/form.html:289
-msgid "Disegna l'esercizio"
-msgstr "Draw the drill"
-
-#: templates/challenge/builder.html:34 templates/challenge/form.html:285
-#: templates/player/challenge_detail.html:244
+#: templates/challenge/builder.html:10 templates/challenge/builder.html:22
+#: templates/challenge/form.html:59 templates/player/challenge_detail.html:244
 msgid "Modifica il disegno"
 msgstr "Edit the drawing"
 
-#: templates/challenge/builder.html:38
-msgid "Disponi le bilie e traccia i tiri: l'immagine la fa l'app"
-msgstr "Set the balls out and draw the shots: the app makes the picture"
-
-#: templates/challenge/builder.html:63
-msgid "Strumenti"
-msgstr "Tools"
-
-#: templates/challenge/builder.html:66
-msgid "Sposta"
-msgstr "Move"
-
-#: templates/challenge/builder.html:70
-msgid "Linea"
-msgstr "Line"
-
-#: templates/challenge/builder.html:72
-msgid "Testo"
-msgstr "Text"
-
-#: templates/challenge/builder.html:74 templates/challenge/builder.html:153
-msgid "Bersaglio"
-msgstr "Target"
-
-#: templates/challenge/builder.html:76
-#: templates/components/_playoff_configurazioni.html:29
-msgid "Posizioni"
-msgstr "Positions"
-
-#: templates/challenge/builder.html:78
-msgid "Richiamo"
-msgstr "Callout"
-
-#: templates/challenge/builder.html:80
-msgid "Marcatore"
-msgstr "Marker"
-
-#: templates/challenge/builder.html:82
-msgid "Sponda"
-msgstr "Cushion"
-
-#: templates/challenge/builder.html:84 templates/challenge/builder.html:265
-msgid "Inquadratura"
-msgstr "Framing"
-
-#: templates/challenge/builder.html:87
-msgid "Annulla mossa"
-msgstr "Undo"
-
-#: templates/challenge/builder.html:90
-msgid "Ripeti mossa"
-msgstr "Redo"
-
-#: templates/challenge/builder.html:93
-#: templates/components/_campionato_gare.html:70
-#: templates/components/_campionato_gare.html:75
-#: templates/components/_soft_delete_modal.html:6
-#: templates/components/_soft_delete_modal.html:49
-#: templates/direttore/_squadre_categorie.html:288
-msgid "Elimina"
-msgstr "Delete"
-
-#: templates/challenge/builder.html:99
-msgid "Biglie"
-msgstr "Balls"
-
-#: templates/challenge/builder.html:101
-msgid "Calamite sponda e biglie"
-msgstr "Snap to cushions and balls"
-
-#: templates/challenge/builder.html:103
-msgid "Dimensione delle biglie"
-msgstr "Ball size"
-
-#: templates/challenge/builder.html:105
-msgid "in scala reale — 2,25″"
-msgstr "true to scale — 2.25″"
-
-#: templates/challenge/builder.html:106
-msgid "più leggibile"
-msgstr "easier to read"
-
-#: templates/challenge/builder.html:107
-msgid "stile diagramma"
-msgstr "diagram style"
-
-#: templates/challenge/builder.html:110
-msgid ""
-"Scegli una biglia, poi clicca sul tavolo. Si aggancia alla griglia, alla "
-"sponda e a contatto con le altre; un movimento fine resta libero."
-msgstr ""
-"Pick a ball, then click on the table. It snaps to the grid, to the "
-"cushion and against the other balls; a fine move stays free."
-
-#: templates/challenge/builder.html:110
-msgid "Alt"
-msgstr "Alt"
-
-#: templates/challenge/builder.html:110
-msgid "disattiva ogni aggancio."
-msgstr "turns every snap off."
-
-#: templates/challenge/builder.html:117
-msgid "Punto di impatto sulla bianca"
-msgstr "Contact point on the cue ball"
-
-#: templates/challenge/builder.html:124
-msgid "Inclinazione stecca"
-msgstr "Cue elevation"
-
-#: templates/challenge/builder.html:129
-msgid "Forza"
-msgstr "Power"
-
-#: templates/challenge/builder.html:129 templates/challenge/builder.html:475
-msgid "medio"
-msgstr "medium"
-
-#: templates/challenge/builder.html:133
-msgid ""
-"A forza 30 la biglia percorre due lunghezze di tavolo. Il percorso cresce"
-" con il quadrato della forza, si divide fra le biglie all'impatto e cala "
-"a ogni sponda; il cerchio tratteggiato segna il punto di arresto."
-msgstr ""
-"At power 30 the ball travels two table lengths. The path grows with the "
-"square of the power, splits between the balls on contact and drops at "
-"every cushion; the dashed circle marks where it stops."
-
-#: templates/challenge/builder.html:135
-msgid "Aggancia la mira alla buca"
-msgstr "Snap the aim to the pocket"
-
-#: templates/challenge/builder.html:136
-msgid "Tieni premuto e trascina per mirare libero, senza aggancio."
-msgstr "Hold and drag to aim freely, with no snapping."
-
-#: templates/challenge/builder.html:137
-msgid "Traiettoria della bianca"
-msgstr "Cue ball path"
-
-#: templates/challenge/builder.html:138
-msgid "Traiettorie delle altre biglie"
-msgstr "Object ball paths"
-
-#: templates/challenge/builder.html:139
-msgid "Stecca sul tavolo"
-msgstr "Cue on the table"
-
-#: templates/challenge/builder.html:140
-msgid "Scheda del tiro sotto al tavolo"
-msgstr "Shot card below the table"
-
-#: templates/challenge/builder.html:141
-msgid "Etichetta dell'angolo di taglio"
-msgstr "Cut angle label"
-
-#: templates/challenge/builder.html:156
-msgid "Cerchi"
-msgstr "Rings"
-
-#: templates/challenge/builder.html:156
-msgid "quanto vicino"
-msgstr "how close"
-
-#: templates/challenge/builder.html:158
-msgid "Riquadro"
-msgstr "Box"
-
-#: templates/challenge/builder.html:158
-msgid "dentro o fuori"
-msgstr "in or out"
-
-#: templates/challenge/builder.html:161
-msgid ""
-"Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un "
-"secondo tocco lo sposta."
-msgstr ""
-"Tap the cloth where the cue ball should stop. There is one per drawing: a"
-" second tap moves it."
-
-#: templates/challenge/builder.html:162
-msgid ""
-"Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti"
-" ne servono, e trascinarne gli angoli."
-msgstr ""
-"Tap the cloth: a 2 × 1 diamond box appears. You can add as many as you "
-"need, and drag their corners."
-
-#: templates/challenge/builder.html:169
-msgid "Largo"
-msgstr "Wide"
-
-#: templates/challenge/builder.html:169
-msgid "in diamanti · passi da ¼"
-msgstr "in diamonds · ¼ steps"
-
-#: templates/challenge/builder.html:171 templates/challenge/builder.html:178
-#: templates/challenge/builder.html:252
-msgid "Un quarto in meno"
-msgstr "One quarter less"
-
-#: templates/challenge/builder.html:172 templates/challenge/builder.html:179
-#: templates/challenge/builder.html:253
-msgid "Un quarto in più"
-msgstr "One quarter more"
-
-#: templates/challenge/builder.html:176
-msgid "Alto"
-msgstr "High"
-
-#: templates/challenge/builder.html:183
-msgid "Ruota di 90°"
-msgstr "Rotate by 90°"
-
-#: templates/challenge/builder.html:185
-msgid "Riempito"
-msgstr "Filled"
-
-#: templates/challenge/builder.html:186
-msgid "Numero dentro"
-msgstr "Number inside"
-
-#: templates/challenge/builder.html:187
-msgid "Vale per il punteggio"
-msgstr "Counts for the score"
-
-#: templates/challenge/builder.html:189
-msgid "Punti se si ferma dentro"
-msgstr "Points for stopping inside"
-
-#: templates/challenge/builder.html:191
-#: templates/direttore/_foglio_esercizio.html:47
-msgid "Un punto in meno"
-msgstr "One point less"
-
-#: templates/challenge/builder.html:192
-#: templates/direttore/_foglio_esercizio.html:52
-msgid "Un punto in più"
-msgstr "One point more"
-
-#: templates/challenge/builder.html:195
-msgid ""
-"Fuori dal riquadro vale zero. Con un bersaglio l'esercizio si può "
-"registrare colpo per colpo: lo scegli in «Modifica l'esercizio»."
-msgstr ""
-"Outside the box it is worth zero. With a target the exercise can be "
-"recorded shot by shot: you choose that in «Edit the exercise»."
-
-#: templates/challenge/builder.html:197
-msgid "Togli il riquadro"
-msgstr "Remove the box"
-
-#: templates/challenge/builder.html:203
-msgid "Spessore degli anelli"
-msgstr "Ring thickness"
-
-#: templates/challenge/builder.html:205 templates/challenge/builder.html:317
-msgid "¼ di diamante"
-msgstr "quarter diamond"
-
-#: templates/challenge/builder.html:206 templates/challenge/builder.html:318
-msgid "½ diamante"
-msgstr "half diamond"
-
-#: templates/challenge/builder.html:207
-msgid "¾ di diamante"
-msgstr "¾ diamond"
-
-#: templates/challenge/builder.html:208 templates/challenge/builder.html:319
-msgid "1 diamante"
-msgstr "one diamond"
-
-#: templates/challenge/builder.html:212
-msgid "Anelli"
-msgstr "Rings"
-
-#: templates/challenge/builder.html:214
-msgid "Un anello in meno"
-msgstr "One ring less"
-
-#: templates/challenge/builder.html:215
-msgid "Un anello in più"
-msgstr "One ring more"
-
-#: templates/challenge/builder.html:219
-msgid "Punti, dal centro verso l'esterno"
-msgstr "Points, from the centre outwards"
-
-#: templates/challenge/builder.html:222
-msgid ""
-"Fuori dagli anelli vale zero. Con un bersaglio l'esercizio si può "
-"registrare colpo per colpo: lo scegli in «Modifica l'esercizio»."
-msgstr ""
-"Outside the rings it is worth zero. With a target the exercise can be "
-"recorded shot by shot: you choose that in «Edit the exercise»."
-
-#: templates/challenge/builder.html:224
-msgid "Togli il bersaglio"
-msgstr "Remove the target"
-
-#: templates/challenge/builder.html:238
-msgid "Posizioni numerate"
-msgstr "Numbered positions"
-
-#: templates/challenge/builder.html:239
-msgid ""
-"Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si "
-"rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno."
-msgstr ""
-"Every tap adds a position after the selected one: the numbers renumber "
-"themselves. They can also sit on the cushion, off the cloth."
-
-#: templates/challenge/builder.html:240
-msgid "Numera all'indietro"
-msgstr "Number backwards"
-
-#: templates/challenge/builder.html:242
-msgid "Togli l'ultima"
-msgstr "Remove the last one"
-
-#: templates/challenge/builder.html:248
-msgid "Tratto di sponda"
-msgstr "Cushion stretch"
-
-#: templates/challenge/builder.html:250
-msgid "Lungo"
-msgstr "Long"
-
-#: templates/challenge/builder.html:256
-msgid ""
-"Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra "
-"sponda, tocca lì con lo strumento."
-msgstr ""
-"It slides along its own cushion and never leaves it. To put one on "
-"another cushion, tap there with the tool."
-
-#: templates/challenge/builder.html:258
-msgid "Togli il tratto"
-msgstr "Remove the stretch"
-
-#: templates/challenge/builder.html:268 templates/challenge/builder.html:306
-#: templates/components/_bracket_view.html:43
-#: templates/components/_gara_matches.html:69
-#: templates/components/_gara_matches.html:103
-#: templates/components/_gara_my_match.html:14
-#: templates/components/_match_card.html:47
-#: templates/components/_match_card.html:58
-#: templates/components/_match_card.html:67
-#: templates/components/_match_card.html:77
-#: templates/components/_match_header.html:80
-#: templates/components/_match_result_row.html:135
-#: templates/components/_match_result_row.html:160
-#: templates/components/_tessera_gara.html:204
-#: templates/direttore/_card_partita.html:211
-#: templates/direttore/_card_partita.html:239
-#: templates/direttore/_card_partita.html:246
-#: templates/direttore/_card_partita.html:249
-#: templates/direttore/_fase_gioco.html:255
-#: templates/direttore/_partite.html:32 templates/direttore/_partite.html:72
-#: templates/direttore/_scripts.html:84 templates/public/schermo_sala.html:112
-#: templates/public/schermo_sala.html:131
-msgid "Tavolo"
-msgstr "Table"
-
-#: templates/challenge/builder.html:268
-msgid "intero"
-msgstr "whole"
-
-#: templates/challenge/builder.html:270
-msgid "Mezzo"
-msgstr "Half"
-
-#: templates/challenge/builder.html:270
-msgid "un lato corto"
-msgstr "one short rail"
-
-#: templates/challenge/builder.html:274
-msgid "Angolo"
-msgstr "Corner"
-
-#: templates/challenge/builder.html:274
-msgid "un quarto"
-msgstr "a quarter"
-
-#: templates/challenge/builder.html:276
-#: templates/individual_match/proposal_detail.html:58
-msgid "Libera"
-msgstr "Free"
-
-#: templates/challenge/builder.html:276
-msgid "trascini la cornice"
-msgstr "drag the frame"
-
-#: templates/challenge/builder.html:278
-msgid ""
-"Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga "
-"dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le "
-"bilie fuori restano nel disegno."
-msgstr ""
-"You always draw on the whole table: the frame moves and grows from its "
-"corners, snapped to the diamonds, and only decides what is seen. The "
-"balls outside stay in the drawing."
-
-#: templates/challenge/builder.html:280
-msgid "Togli l'inquadratura"
-msgstr "Remove the framing"
-
-#: templates/challenge/builder.html:285
-msgid "Linea libera"
-msgstr "Free line"
-
-#: templates/challenge/builder.html:291
-msgid "Linea continua"
-msgstr "Solid line"
-
-#: templates/challenge/builder.html:292
-msgid "Tratteggiata"
-msgstr "Dashed"
-
-#: templates/challenge/builder.html:295
-msgid "Colore"
-msgstr "Colour"
-
-#: templates/challenge/builder.html:298
-msgid "Punta a freccia"
-msgstr "Arrow head"
-
-#: templates/challenge/builder.html:299
-msgid "Biglia fantasma in fondo"
-msgstr "Ghost ball at the end"
-
-#: templates/challenge/builder.html:301
-msgid "Chiudi linea"
-msgstr "Finish line"
-
-#: templates/challenge/builder.html:308
-msgid "Panno"
-msgstr "Cloth"
-
-#: templates/challenge/builder.html:311
-msgid "Griglia dei diamanti"
-msgstr "Diamond grid"
-
-#: templates/challenge/builder.html:312
-msgid "Griglia ¼ di diamante"
-msgstr "Quarter-diamond grid"
-
-#: templates/challenge/builder.html:313
-msgid "Punti e linee standard"
-msgstr "Standard spots and lines"
-
-#: templates/challenge/builder.html:315
-msgid "Aggancio alla griglia"
-msgstr "Snap to grid"
-
-#: templates/challenge/builder.html:324
-msgid "Orientamento"
-msgstr "Orientation"
-
-#: templates/challenge/builder.html:326
-msgid "Orizzontale"
-msgstr "Landscape"
-
-#: templates/challenge/builder.html:327
-msgid "Verticale"
-msgstr "Portrait"
-
-#: templates/challenge/builder.html:331
-msgid "Titolo del diagramma"
-msgstr "Diagram title"
-
-#: templates/challenge/builder.html:332
-msgid "es. Esercizio 1 — Stop shot"
-msgstr "e.g. Drill 1 — Stop shot"
-
-#: templates/challenge/builder.html:337
-msgid "Posizioni standard"
-msgstr "Standard positions"
-
-#: templates/challenge/builder.html:339
-msgid "Triangolo 9-ball"
-msgstr "9-ball rack"
-
-#: templates/challenge/builder.html:340
-msgid "Triangolo 8-ball"
-msgstr "8-ball rack"
-
-#: templates/challenge/builder.html:343
-msgid "Triangolo 10-ball"
-msgstr "10-ball rack"
-
-#: templates/challenge/builder.html:344
-msgid "Break 9-ball"
-msgstr "9-ball break"
-
-#: templates/challenge/builder.html:347
-msgid "Wagon wheel"
-msgstr "Wagon wheel"
-
-#: templates/challenge/builder.html:348
-msgid "Linea di stop"
-msgstr "Stop line"
-
-#: templates/challenge/builder.html:351
-msgid "Esercizio a L"
-msgstr "L drill"
-
-#: templates/challenge/builder.html:352
-msgid "Svuota"
-msgstr "Clear"
-
-#: templates/challenge/builder.html:385 templates/challenge/form.html:55
-#: templates/feedback/nuova.html:39 templates/feedback/tutte.html:16
-msgid "Titolo"
-msgstr "Title"
-
-#: templates/challenge/builder.html:387 templates/challenge/form.html:58
-msgid "es. Progressione lungo sponda"
-msgstr "e.g. Progression along the rail"
-
-#: templates/challenge/builder.html:389
-msgid "Facoltativo: senza, l'esercizio prende il suo numero progressivo."
-msgstr "Optional: without one, the drill takes its sequence number."
-
-#: templates/challenge/builder.html:394
-msgid "Istruzioni per chi la esegue"
-msgstr "Instructions for whoever plays it"
-
-#: templates/challenge/builder.html:398
-msgid "Come si dispongono le bilie e come si conta il punteggio"
-msgstr "How the balls are set up and how the score is counted"
-
-#: templates/challenge/builder.html:400
-msgid "Il disegno mostra la disposizione; qui si scrive la regola."
-msgstr "The drawing shows the layout; the rule goes here."
-
-#: templates/challenge/builder.html:413 templates/sheet/compose.html:230
-msgid "Come si conta"
-msgstr "How it is scored"
-
-#: templates/challenge/builder.html:419
-msgid "Superato o non superato"
-msgstr "Pass or fail"
-
-#: templates/challenge/builder.html:427 templates/challenge/form.html:257
-msgid "Punteggio massimo"
-msgstr "Maximum score"
-
-#: templates/challenge/builder.html:430
-msgid "es. 15"
-msgstr "e.g. 15"
-
-#: templates/challenge/builder.html:432
-msgid "Facoltativo. Lascialo vuoto se la prova non ha un tetto."
-msgstr "Optional. Leave it empty if the drill has no cap."
-
-#: templates/challenge/builder.html:456
-msgid "Salva l'esercizio"
-msgstr "Save the drill"
-
-#: templates/challenge/builder.html:456 templates/challenge/form.html:323
-#: templates/individual_match/availability.html:111
-msgid "Salva le modifiche"
-msgstr "Save changes"
-
-#: templates/challenge/builder.html:473
-msgid "tocco"
-msgstr "feather"
-
-#: templates/challenge/builder.html:474
-msgid "piano"
-msgstr "soft"
-
-#: templates/challenge/builder.html:476
-msgid "forte"
-msgstr "hard"
-
-#: templates/challenge/builder.html:477
-msgid "spacco"
-msgstr "break"
-
-#: templates/challenge/builder.html:478
-msgid ""
-"Attiva Tiro: la traiettoria segue il puntatore e si ricalcola in tempo "
-"reale."
-msgstr "Turn Shot on: the path follows the pointer and is recomputed live."
-
-#: templates/challenge/builder.html:479
-msgid ""
-"Muovi per mirare. Premi e rilascia per fissare; tieni premuto e trascina "
-"per la mira fine. Esc annulla."
-msgstr "Move to aim. Click to set it; hold and drag for fine aim. Esc cancels."
-
-#: templates/challenge/builder.html:480
-msgid ""
-"Clicca la biglia da giocare per iniziare a mirare. Clicca un tiro "
-"esistente per correggerlo."
-msgstr "Click the ball to play to start aiming. Click an existing shot to fix it."
-
-#: templates/challenge/builder.html:481
-msgid "Clicca una biglia per iniziare a mirare"
-msgstr "Click a ball to start aiming"
-
-#: templates/challenge/builder.html:485
-msgid "Testo da inserire:"
-msgstr "Text to add:"
-
-#: templates/challenge/builder.html:486
-msgid "Testo:"
-msgstr "Text:"
-
-#: templates/challenge/builder.html:487 templates/challenge/builder.html:488
-msgid "Didascalia:"
-msgstr "Caption:"
-
-#: templates/challenge/builder.html:489
-msgid "C'è già un bersaglio: toglilo prima"
-msgstr "There is already a target: remove it first"
-
-#: templates/challenge/builder.html:491
-msgid "Biglia fantasma"
-msgstr "Ghost ball"
-
-#: templates/challenge/builder.html:492
-msgid "Biglia"
-msgstr "Ball"
-
-#: templates/challenge/builder.html:495
-msgid "alto"
-msgstr "top"
-
-#: templates/challenge/builder.html:496
-msgid "basso"
-msgstr "bottom"
-
-#: templates/challenge/builder.html:497
-msgid "sx"
-msgstr "L"
-
-#: templates/challenge/builder.html:498
-msgid "dx"
-msgstr "R"
-
-#: templates/challenge/builder.html:499
-msgid "verticale"
-msgstr "vertical"
-
-#: templates/challenge/builder.html:500
-msgid "laterale"
-msgstr "side"
-
-#: templates/challenge/builder.html:501
-msgid "centro"
-msgstr "centre"
-
-#: templates/challenge/builder.html:502
-msgid "destro"
-msgstr "right"
-
-#: templates/challenge/builder.html:503
-msgid "sinistro"
-msgstr "left"
-
-#: templates/challenge/builder.html:504
-msgid "1 = massimo effetto utile"
-msgstr "1 = maximum usable spin"
-
-#: templates/challenge/builder.html:517
+#: templates/challenge/builder.html:32
+msgid "Salva il disegno"
+msgstr "Save the drawing"
+
+#: templates/challenge/builder.html:43
 msgid "Il disegno salvato non si è potuto ricaricare."
 msgstr "The saved drawing could not be reloaded."
 
-#: templates/challenge/builder.html:540
-msgid "Servono le istruzioni: il disegno da solo non dice come si conta."
-msgstr "Instructions are needed: the drawing alone does not say how to score."
-
-#: templates/challenge/builder.html:544
+#: templates/challenge/builder.html:51 templates/challenge/nuovo.html:123
 msgid "Il tavolo è vuoto: disponi almeno una bilia."
 msgstr "The table is empty: set out at least one ball."
 
-#: templates/challenge/builder.html:550
+#: templates/challenge/builder.html:55
 msgid "Salvo…"
 msgstr "Saving…"
 
-#: templates/challenge/builder.html:556
+#: templates/challenge/builder.html:59 templates/challenge/nuovo.html:126
 msgid "Non è stato possibile generare l'immagine dell'esercizio."
 msgstr "The drill image could not be generated."
 
-#: templates/challenge/builder.html:572
+#: templates/challenge/builder.html:71
 msgid "Non è stato possibile salvare l'esercizio."
 msgstr "The drill could not be saved."
 
-#: templates/challenge/builder.html:580
+#: templates/challenge/builder.html:73
 msgid "Non è stato possibile salvare l'esercizio. Riprova."
 msgstr "The drill could not be saved. Try again."
 
@@ -16622,6 +16852,10 @@ msgstr "Never tried"
 msgid "Creati da me"
 msgstr "Created by me"
 
+#: templates/challenge/catalog.html:53 templates/sheet/compose.html:120
+msgid "Livello"
+msgstr "Level"
+
 #: templates/challenge/catalog.html:57 templates/challenge/obiettivo.html:105
 msgid "Gesto"
 msgstr "Stroke"
@@ -16664,7 +16898,7 @@ msgstr ""
 "You are at level %(n)s: here are the drills at your level and one step "
 "up, without those you already master."
 
-#: templates/challenge/catalog.html:96 templates/challenge/form.html:21
+#: templates/challenge/catalog.html:96
 msgid "Nuovo esercizio"
 msgstr "New drill"
 
@@ -16757,292 +16991,213 @@ msgstr "Your goal"
 msgid "Ancora"
 msgstr "Again"
 
-#: templates/challenge/form.html:21 templates/player/challenge_detail.html:235
+#: templates/challenge/form.html:15 templates/player/challenge_detail.html:235
 msgid "Modifica l'esercizio"
 msgstr "Edit drill"
 
-#: templates/challenge/form.html:21
+#: templates/challenge/form.html:15
 msgid "Duplica l'esercizio"
 msgstr "Duplicate drill"
 
-#: templates/challenge/form.html:32
+#: templates/challenge/form.html:26
 #, python-format
 msgid "%(num)s prova registrata"
 msgid_plural "%(num)s prove registrate"
 msgstr[0] "%(num)s recorded attempt"
 msgstr[1] "%(num)s recorded attempts"
 
-#: templates/challenge/form.html:34
+#: templates/challenge/form.html:28
 #, python-format
 msgid "Una copia di «%(name)s»: parte senza prove e senza voti"
 msgstr "A copy of “%(name)s”: it starts with no attempts and no ratings"
 
-#: templates/challenge/form.html:36
-msgid "La disposizione, le regole, che cosa allena"
-msgstr "The layout, the rules, what it trains"
-
-#: templates/challenge/form.html:60
-msgid ""
-"Facoltativo: senza, l'esercizio prende il suo numero progressivo "
-"(Esercizio 12)."
-msgstr "Optional: without one, the drill takes its sequence number (Drill 12)."
-
-#: templates/challenge/form.html:65
-msgid "Come si fa"
-msgstr "How to do it"
-
-#: templates/challenge/form.html:69
-msgid "es. Disponi 10 bilie lungo la sponda lunga e imbucale in sequenza…"
-msgstr "e.g. Line 10 balls along the long rail and pot them in sequence…"
-
-#: templates/challenge/form.html:70
-msgid ""
-"È il testo che il giocatore legge prima di provarci: sii preciso sulle "
-"regole."
-msgstr ""
-"This is the text the player reads before trying: be precise about the "
-"rules."
-
-#: templates/challenge/form.html:80
-msgid "Famiglia e passo"
-msgstr "Family and step"
-
-#: templates/challenge/form.html:81
-msgid "stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile"
-msgstr "stop shot 1 · 2 · 3: the same stroke, harder each time"
-
-#: templates/challenge/form.html:89
-msgid "Famiglia"
-msgstr "Family"
-
-#: templates/challenge/form.html:91
-msgid "es. stop shot"
-msgstr "e.g. stop shot"
-
-#: templates/challenge/form.html:94
-msgid "Passo"
-msgstr "Step"
-
-#: templates/challenge/form.html:106
-msgid "La bianca"
-msgstr "The cue ball"
-
-#: templates/challenge/form.html:107
-msgid "si rimette a ogni tiro, o resta dove si ferma"
-msgstr "replaced for every shot, or left where it stops"
-
-#: templates/challenge/form.html:110
-msgid "si rimette"
-msgstr "replaced"
-
-#: templates/challenge/form.html:111
-msgid "resta"
-msgstr "stays"
-
-#: templates/challenge/form.html:112
-msgid "non detto"
-msgstr "not stated"
-
-#: templates/challenge/form.html:119
-msgid "Non detto"
-msgstr "Not stated"
-
-#: templates/challenge/form.html:119
-msgid "Si rimette"
-msgstr "Replaced"
-
-#: templates/challenge/form.html:119
-msgid "Resta dov'è"
-msgstr "Stays where it is"
-
-#: templates/challenge/form.html:131
-msgid "Varianti"
-msgstr "Variants"
-
-#: templates/challenge/form.html:132
-msgid "destra e sinistra, oppure posizioni A e B: si registrano separate"
-msgstr "right and left, or positions A and B: recorded separately"
-
-#: templates/challenge/form.html:148 templates/challenge/form.html:163
-msgid "Nome della variante"
-msgstr "Variant name"
-
-#: templates/challenge/form.html:149 templates/challenge/form.html:164
-msgid "Togli la variante"
-msgstr "Remove the variant"
-
-#: templates/challenge/form.html:153 templates/challenge/form.html:168
-msgid "è il disegno ribaltato"
-msgstr "is the drawing mirrored"
-
-#: templates/challenge/form.html:163
-msgid "es. destra"
-msgstr "e.g. right"
-
-#: templates/challenge/form.html:173
-msgid "Aggiungi una variante"
-msgstr "Add a variant"
-
-#: templates/challenge/form.html:175
-msgid ""
-"Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
-"regole. Una variante che ha già delle prove si può rinominare, non "
-"togliere."
-msgstr ""
-"They are the same drill, not another one: same layout, same rules. A "
-"variant that already has attempts can be renamed, not removed."
-
-#: templates/challenge/form.html:176
-msgid ""
-"«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: "
-"serve per destra e sinistra. Con un bersaglio si gira anche il panno su "
-"cui si segnano i colpi."
-msgstr ""
-"«Mirrored» shows the same drawing in a mirror, without redrawing it: it "
-"is there for right and left. With a target, the cloth where shots are "
-"marked is mirrored too."
-
-#: templates/challenge/form.html:187
-msgid "un tocco per prova"
-msgstr "one tap per attempt"
-
-#: templates/challenge/form.html:189
-msgid "un numero a fine prova"
-msgstr "one number at the end of the attempt"
-
-#: templates/challenge/form.html:194
-msgid "dove si ferma la bianca, a ogni colpo"
-msgstr "where the cue ball stops, on every shot"
-
-#: templates/challenge/form.html:199
-msgid "l'app estrae la consegna a ogni colpo"
-msgstr "the app draws the task on every shot"
-
-#: templates/challenge/form.html:201
-msgid "Come si registra"
-msgstr "How it is recorded"
-
-#: templates/challenge/form.html:210
-msgid "Colpi di una prova"
-msgstr "Shots in an attempt"
-
-#: templates/challenge/form.html:212
-#, python-format
-msgid "il massimo è questo numero per %(n)s, il riquadro del disegno"
-msgstr "the maximum is this number times %(n)s, the box in the drawing"
-
-#: templates/challenge/form.html:213
-#, python-format
-msgid "il massimo è questo numero per %(n)s, il centro del bersaglio"
-msgstr "the maximum is this number times %(n)s, the centre of the target"
-
-#: templates/challenge/form.html:214
-msgid "il massimo lo dà il bersaglio del disegno"
-msgstr "the maximum comes from the target in the drawing"
-
-#: templates/challenge/form.html:225
-msgid ""
-"Per registrarlo colpo per colpo — dove si ferma la bianca, a ogni colpo —"
-" l'esercizio va disegnato, e nel disegno va messo un bersaglio."
-msgstr ""
-"To record it shot by shot — where the cue ball stops, on every shot — the"
-" exercise has to be drawn, and the drawing has to have a target in it."
-
-#: templates/challenge/form.html:235
-msgid "Che cosa estrae l'app"
-msgstr "What the app draws"
-
-#: templates/challenge/form.html:238
-msgid "sponde: 1 sponda | 2 sponde | 3 o più sponde"
-msgstr "cushions: 1 cushion | 2 cushions | 3 or more cushions"
-
-#: templates/challenge/form.html:240
-msgid ""
-"Una lista per riga, «nome: voce | voce | voce». Le liste si pescano "
-"insieme: «3 o più sponde, bilia 7»."
-msgstr ""
-"One list per line, «name: item | item | item». The lists are drawn "
-"together: «3 or more cushions, ball 7»."
-
-#: templates/challenge/form.html:244
-msgid "Come si conta un colpo"
-msgstr "How a shot is counted"
-
-#: templates/challenge/form.html:246
-msgid "Mancata = 0"
-msgstr "Missed = 0"
-
-#: templates/challenge/form.html:248
-msgid ""
-"Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio"
-" massimo è i colpi per l'esito che vale di più."
-msgstr ""
-"One outcome per line, «name = points», from worst to best. The maximum "
-"score is the shots times the outcome that is worth most."
-
-#: templates/challenge/form.html:258
-msgid "lascia vuoto se si va avanti finché si sbaglia"
-msgstr "leave empty if you keep going until you miss"
-
-#: templates/challenge/form.html:268
-msgid "La disposizione"
-msgstr "The layout"
-
-#: templates/challenge/form.html:275
+#: templates/challenge/form.html:51 templates/challenge/nuovo.html:57
 msgid "Anteprima della foto"
 msgstr "Photo preview"
 
-#: templates/challenge/form.html:293
+#: templates/challenge/form.html:63
 msgid "Usa una foto"
 msgstr "Use a photo"
 
-#: templates/challenge/form.html:298
+#: templates/challenge/form.html:68
 msgid "Senza una foto nuova resta quella di adesso."
 msgstr "Without a new photo the current one stays."
 
-#: templates/challenge/form.html:298
-msgid "Serve a riprodurre il tavolo: fotografalo dall'alto, JPG o PNG."
-msgstr "It is there to reproduce the table: shoot it from above, JPG or PNG."
-
-#: templates/challenge/form.html:300
+#: templates/challenge/form.html:70
 msgid "Una foto al posto del disegno toglie la possibilità di riaprirlo."
 msgstr ""
 "A photo in place of the diagram means the diagram can no longer be "
 "reopened."
 
-#: templates/challenge/form.html:307
+#: templates/challenge/form.html:81
 msgid "Nel catalogo"
 msgstr "In the catalogue"
 
-#: templates/challenge/form.html:308
+#: templates/challenge/form.html:82
 msgid "Spento, l'esercizio non si propone più a nessuno; le prove fatte restano."
 msgstr ""
 "When off, the drill is no longer offered to anyone; recorded attempts "
 "stay."
 
-#: templates/challenge/form.html:323
+#: templates/challenge/form.html:98
+#: templates/individual_match/availability.html:111
+msgid "Salva le modifiche"
+msgstr "Save changes"
+
+#: templates/challenge/form.html:98
 msgid "Crea la copia"
 msgstr "Create the copy"
 
-#: templates/challenge/form.html:323
-msgid "Crea l'esercizio"
-msgstr "Create the drill"
-
-#: templates/challenge/form.html:328
+#: templates/challenge/form.html:103
 msgid "Crea la copia e apri il disegno"
 msgstr "Create the copy and open the diagram"
 
-#: templates/challenge/form.html:345
+#: templates/challenge/form.html:119
 msgid "Crea una copia e modifica quella"
 msgstr "Create a copy and edit that one"
 
-#: templates/challenge/form.html:346
+#: templates/challenge/form.html:120
 msgid "Modifica comunque questo"
 msgstr "Edit this one anyway"
 
-#: templates/challenge/form.html:359
+#: templates/challenge/form.html:132 templates/challenge/nuovo.html:120
 msgid "Non è stato possibile salvare. Riprova."
 msgstr "Could not save. Try again."
+
+#: templates/challenge/nuovo.html:13
+msgid "Disegna"
+msgstr "Draw"
+
+#: templates/challenge/nuovo.html:13
+msgid "Racconta"
+msgstr "Describe"
+
+#: templates/challenge/nuovo.html:13 templates/sheet/compose.html:230
+msgid "Come si conta"
+msgstr "How it is scored"
+
+#: templates/challenge/nuovo.html:15 templates/challenge/nuovo.html:26
+msgid "Un esercizio nuovo"
+msgstr "A new drill"
+
+#: templates/challenge/nuovo.html:27
+msgid "Parti dal tavolo"
+msgstr "Start from the table"
+
+#: templates/challenge/nuovo.html:36
+msgid "I tre passi"
+msgstr "The three steps"
+
+#: templates/challenge/nuovo.html:43 templates/challenge/nuovo.html:129
+msgid "Riprendi da dove eri rimasto."
+msgstr "Pick up where you left off."
+
+#: templates/challenge/nuovo.html:44
+msgid "Ricomincia da capo"
+msgstr "Start over"
+
+#: templates/challenge/nuovo.html:52
+msgid "Hai una foto? Usa quella"
+msgstr "Got a photo? Use it"
+
+#: templates/challenge/nuovo.html:59
+msgid ""
+"Carica solo materiale di cui hai i diritti. La foto non resta nella "
+"bozza: se chiudi la pagina, la riscegli."
+msgstr ""
+"Upload only material you have the rights to. The photo is not kept in the"
+" draft: if you close the page, you choose it again."
+
+#: templates/challenge/nuovo.html:61
+msgid "Torna al disegno"
+msgstr "Back to the drawing"
+
+#: templates/challenge/nuovo.html:76
+msgid "Il tuo disegno"
+msgstr "Your drawing"
+
+#: templates/challenge/nuovo.html:76
+msgid "Tocca per cambiarlo"
+msgstr "Tap to change it"
+
+#: templates/challenge/nuovo.html:91
+msgid "Lo vedranno tutti, nel catalogo."
+msgstr "Everyone will see it, in the catalogue."
+
+#: templates/challenge/nuovo.html:93
+msgid "Provalo"
+msgstr "Try it"
+
+#: templates/challenge/nuovo.html:95
+msgid "Pubblica"
+msgstr "Publish"
+
+#: templates/challenge/nuovo.html:106
+msgid "È una prova: qui non si salva niente"
+msgstr "Just a trial: nothing is saved here"
+
+#: templates/challenge/nuovo.html:124
+msgid "Scrivi cosa si deve fare: il disegno da solo non lo dice."
+msgstr "Write what to do: the drawing alone does not say it."
+
+#: templates/challenge/nuovo.html:125
+msgid "Manca il bersaglio: mettilo nel disegno, o scegli un altro modo."
+msgstr "The target is missing: put it in the drawing, or choose another way."
+
+#: templates/challenge/nuovo.html:127
+msgid "Bozza salvata sul telefono"
+msgstr "Draft saved on this phone"
+
+#: templates/challenge/nuovo.html:128
+msgid "Bozza salvata su questo computer"
+msgstr "Draft saved on this computer"
+
+#: templates/challenge/nuovo.html:130
+msgid "Bozza cancellata."
+msgstr "Draft deleted."
+
+#: templates/challenge/nuovo.html:131
+msgid "Esercizio senza nome"
+msgstr "Unnamed drill"
+
+#: templates/challenge/nuovo.html:132
+msgid "Quante ne hai imbucate?"
+msgstr "How many did you pocket?"
+
+#: templates/challenge/nuovo.html:133
+#: templates/direttore/_esercizi_turni.html:59
+#: templates/direttore/_foglio_esercizio.html:34
+#: templates/direttore/_foglio_esercizio.html:105
+#: templates/sheet/_run_dock.html:54
+msgid "Riuscito"
+msgstr "Made it"
+
+#: templates/challenge/nuovo.html:134
+#: templates/direttore/_esercizi_turni.html:60
+#: templates/direttore/_foglio_esercizio.html:38
+#: templates/direttore/_foglio_esercizio.html:106
+msgid "Non riuscito"
+msgstr "Missed"
+
+#: templates/challenge/nuovo.html:135
+msgid "Tocca dove si è fermata la bianca"
+msgstr "Tap where the cue ball stopped"
+
+#: templates/challenge/nuovo.html:136
+msgid "Estrai"
+msgstr "Draw"
+
+#: templates/challenge/nuovo.html:137
+msgid "Da capo"
+msgstr "Again"
+
+#: templates/challenge/nuovo.html:138
+msgid "In tutto"
+msgstr "In all"
+
+#: templates/challenge/nuovo.html:139
+msgid "Scrivi prima che cosa estrae l'app e come si conta un colpo."
+msgstr "First write what the app draws and how a shot is counted."
 
 #: templates/challenge/obiettivo.html:22
 msgid "Imposta un obiettivo"
@@ -24272,19 +24427,6 @@ msgstr "used up"
 msgid "da fare"
 msgstr "to do"
 
-#: templates/direttore/_esercizi_turni.html:59
-#: templates/direttore/_foglio_esercizio.html:34
-#: templates/direttore/_foglio_esercizio.html:105
-#: templates/sheet/_run_dock.html:54
-msgid "Riuscito"
-msgstr "Made it"
-
-#: templates/direttore/_esercizi_turni.html:60
-#: templates/direttore/_foglio_esercizio.html:38
-#: templates/direttore/_foglio_esercizio.html:106
-msgid "Non riuscito"
-msgstr "Missed"
-
 #: templates/direttore/_esercizi_turni.html:61
 msgid "il migliore"
 msgstr "best"
@@ -27417,6 +27559,10 @@ msgstr "Three fields, and we really do read it."
 #: templates/feedback/nuova.html:17
 msgid "Di cosa si tratta"
 msgstr "What it is about"
+
+#: templates/feedback/nuova.html:39 templates/feedback/tutte.html:16
+msgid "Titolo"
+msgstr "Title"
 
 #: templates/feedback/nuova.html:42
 msgid "Es. non riesco a segnare i triangoli dal telefono"

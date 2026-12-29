@@ -414,17 +414,31 @@ blocks:
 
   - type: text
     text: >-
-      Chiunque abbia un account può aggiungere esercizi al catalogo. Il modulo è
-      **uno solo**: serve a crearne uno nuovo, a correggere uno dei tuoi
-      («Modifica l'esercizio», nella sua scheda) e a farne una copia («Duplica»).
+      Chiunque abbia un account può aggiungere esercizi al catalogo: in fondo
+      alla linguetta **Esercizi** c'è **«Nuovo esercizio»**. Si fa in tre passi,
+      e la bozza si salva da sola: se chiudi la pagina, riprendi da dove eri.
 
-  - type: shot
-    shot: challenge-nuova
-    caption: "Il modulo dell'esercizio: titolo, come si fa, cosa allena, con che gesto, livello, come si registra, la disposizione."
+  - type: steps
+    items:
+      - title: "Disegna"
+        text: "Metti le bilie sul tavolo e traccia il tiro, oppure usa una foto. Tutti i comandi sono in [Disegnare un esercizio](/aiuto/giocare/disegnare_un_drill)."
+      - title: "Racconta"
+        text: "Dài un nome all'esercizio, scrivi cosa si deve fare e scegli cosa allena. Obbligatorie sono solo le istruzioni."
+        shot: challenge-nuova
+      - title: "Come si conta"
+        text: "Scegli che cosa si scrive alla fine di una prova. Il numero massimo è già contato dalle bilie del disegno: cambialo se serve."
+        shot: esercizio-come-si-conta
+      - title: "Provalo, poi pubblica"
+        text: "**«Provalo»** mostra l'esercizio come lo vedrà chi lo fa, e non salva niente. **«Pubblica»** lo mette nel catalogo, dove lo vedono tutti."
+
+  - type: text
+    text: >-
+      Un esercizio tuo si corregge da **«Modifica l'esercizio»**, nella sua
+      pagina: gli stessi campi, tutti insieme. Eccoli uno per uno.
 
   - type: options
     items:
-      - name: "Titolo"
+      - name: "Come si chiama"
         values: "facoltativo"
         text: >-
           Il nome con cui la prova si presenta ovunque. Senza, prende il suo
@@ -432,7 +446,7 @@ blocks:
           cominciano tutte con «Disponi le bilie…» nel catalogo non si
           distinguono l'una dall'altra.
         hint: challenge.titolo
-      - name: "Come si fa"
+      - name: "Cosa si deve fare"
         text: >-
           Le istruzioni. **Non c'è un limite di lunghezza**: le regole
           articolate si scrivono per esteso, senza doverle accorciare.
@@ -448,7 +462,7 @@ blocks:
         text: >-
           I colpi con cui si esegue. Quanti ne servono, anche nessuno.
         hint: challenge.gesto
-      - name: "Livello"
+      - name: "Quanto è difficile"
         values: "da 1 a 5, facoltativo"
         text: >-
           Quanto è difficile secondo te. Tocca di nuovo la cifra accesa per non
@@ -475,16 +489,16 @@ blocks:
           destra e sinistra senza disegnare due volte. Con un bersaglio si gira
           anche il panno: si tocca il punto dove la bianca si è fermata davvero,
           e i punti sono gli stessi dalle due parti.
-      - name: "Come si registra"
-        values: "riuscito o no · a punteggio · colpo per colpo · con estrazione"
+      - name: "Alla fine cosa scrivi?"
+        values: "quante ne hai imbucate · riuscito o no · dove si ferma la bianca · con estrazione"
         text: >-
           I quattro modi spiegati in «Quattro modi di contare», col punteggio
-          massimo facoltativo. **Colpo per colpo** compare solo se l'esercizio
-          è disegnato e nel disegno c'è un bersaglio: senza, una riga lo
-          ricorda, perché è il bersaglio — gli anelli, o il riquadro — a dare i
-          punti.
+          massimo facoltativo. **Dove si ferma la bianca** — colpo per colpo —
+          vuole un bersaglio nel disegno, perché è lui a dare i punti: se
+          manca, **«Mettilo nel disegno»** ti porta al tavolo con lo strumento
+          già acceso.
         hint: challenge.punteggio_massimo
-      - name: "Colpi di una prova"
+      - name: "Quanti colpi ha una prova?"
         values: "colpo per colpo e con estrazione"
         text: >-
           Quanti colpi dura una prova. Il punteggio massimo non si scrive: è
@@ -507,14 +521,14 @@ blocks:
     tone: tip
     text: >-
       L'immagine è la parte che conta: una descrizione a parole di dove vanno
-      le bilie viene interpretata da ognuno a modo suo. Una foto del tavolo
-      preparato risolve la questione.
+      le bilie viene interpretata da ognuno a modo suo. Il disegno, o una foto
+      del tavolo preparato, risolve la questione.
 
   - type: note
     tone: warning
     title: "Solo foto di cui hai i diritti"
     text: >-
-      Sotto il campo della foto l'app lo ricorda: **carica solo materiale di
+      Accanto alla foto l'app lo ricorda: **carica solo materiale di
       cui hai i diritti**. Il tavolo che hai preparato e fotografato tu va
       benissimo; la figura presa da un libro o dal sito di qualcun altro no.
 
@@ -561,14 +575,15 @@ blocks:
 
   - type: heading
     id: disegnare
-    title: "Se la foto non ce l'hai"
+    title: "Il disegno, o una foto"
 
   - type: text
     text: >-
-      In fondo al modulo, nella sezione **«La disposizione»**, accanto a «Usa
-      una foto» c'è il pulsante **«Disegna l'esercizio»**: apre un tavolo vuoto
-      su cui disponi le bilie e tracci i tiri, e l'immagine del catalogo la
-      genera il disegno.
+      Un esercizio nuovo si apre **sul tavolo**: disponi le bilie, tracci i
+      tiri, e l'immagine del catalogo la fa il disegno. Se hai già una foto del
+      tavolo preparato, finché il tavolo è vuoto trovi **«Hai una foto? Usa
+      quella»**. In «Modifica l'esercizio» ci sono **«Modifica il disegno»** e
+      **«Usa una foto»**, che toglie il disegno.
 
   - type: text
     text: >-
