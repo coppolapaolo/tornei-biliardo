@@ -1477,7 +1477,7 @@ hints:
     label: "Valuta il passaggio di livello"
     short: "Ha tenuto la soglia per quante sedute di fila la sua scheda ne chiede, e quella scheda dice che a sancirlo sei tu. «Confermo» lo scrive."
     anchor: istruttore-passaggio
-    screens: [istruttore.allievi]
+    screens: [istruttore.allievo]
     page: i_miei_allievi
     section: gradino
 
@@ -1496,6 +1496,30 @@ hints:
     screens: [istruttore.gruppo, istruttore.scheda_gruppo]
     page: i_gruppi_di_allievi
     section: scheda_comune
+
+  - id: istruttore.primo
+    label: "Da chi cominciare"
+    short: "Una persona sola: chi aspetta una tua decisione, altrimenti chi manca da più tempo, altrimenti chi è fermo. Le altre sono in elenco."
+    anchor: istruttore-primo
+    screens: [istruttore.allievi]
+    page: i_miei_allievi
+    section: guardare
+
+  - id: istruttore.sette_giorni
+    label: "I sette giorni"
+    short: "Un rombo d'oro per ogni giorno con una seduta, contando solo le schede che ti ha aperto. Un rombo vuoto non vuol dire che non si è allenato."
+    anchor: istruttore-sette-giorni
+    screens: [istruttore.allievo]
+    page: i_miei_allievi
+    section: allievo
+
+  - id: istruttore.gruppo_di
+    label: "Il gruppo"
+    short: "Tocca un gruppo per metterlo lì: esce da solo da quello in cui era. «Togli dal gruppo» non tocca le schede che ti ha aperto."
+    anchor: istruttore-gruppo-di
+    screens: [istruttore.allievo]
+    page: i_gruppi_di_allievi
+    section: fare
 
 tours:
   - screen: dashboard.dashboard

@@ -1,0 +1,54 @@
+{# templates/istruttore/_pezzi.html — 7c
+   Una persona in un elenco dell'istruttore: iniziali, nome, un fatto, e la linea
+   delle ultime sedute. Tutta la riga apre la sua pagina, dove stanno i gesti. #}
+{% import "components/_grafici.html" as g with context %}
+
+{% macro avatar(persona) -%}
+<span class="c7-avatar c7-avatar--bilia-{{ persona.id % 7 + 1 }}" aria-hidden="true">{{ persona.username[:2]|upper }}</span>
+{%- endmacro %}
+
+{% macro riga(voce, sotto, attesa=none) %}
+<a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('istruttore.allievo', user_id=voce.persona.id) }}">
+  {{ avatar(voce.persona) }}
+  <span class="c7-rows__main">
+    <span class="c7-rows__title d-block">{{ voce.persona.username }}</span>
+    <span class="c7-rows__sub d-block">{{ sotto }}{% if attesa %}<span class="c7-sep"> · </span>{{ _("proposta in attesa") }}{% endif %}</span>
+  </span>
+  {% if voce.linea %}<span class="c7-allievo__linea">{{ g.soglia(voce.linea, _("Le ultime sedute")) }}</span>{% endif %}
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endmacro %}
+
+{# Una sezione: il nome, quanti sono, le righe. #}
+{% macro sezione(titolo, voci, attese={}, aiuto='') %}
+{% if voci %}
+<section>
+  <div class="c7-sechead"><h2>{{ titolo }}</h2><span class="c7-sechead__note">{{ voci|length }}</span></div>
+  <div class="c7-rows">
+    {% for voce in voci %}{{ riga(voce, voce.segnale.frase, attese.get(voce.persona.id)) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# Le schede fra cui scegliere, ognuna coi disegni che ha dentro. #}
+{% macro scelta(schede) %}
+{% import "sheet/_pezzi.html" as pezzi with context %}
+<div class="c7-stack">
+  {% for scheda in schede %}
+  <label class="c7-choice c7-choice--big c7-scelta">
+    <input type="radio" name="sheet_id" value="{{ scheda.id }}" class="d-none" required{% if schede|length == 1 %} checked{% endif %}>
+    <span class="flex-fill" style="min-width:0">
+      {{ pezzi.striscia_di(scheda) }}
+      <span class="c7-choice__title d-block">{{ scheda.name }}</span>
+      <span class="c7-choice__desc d-block">
+        {{ ngettext("%(num)s esercizio", "%(num)s esercizi", scheda.active_items|length) }}
+        {%- if scheda.level %} <span class="c7-sep">·</span> {{ _("livello %(n)s", n=scheda.level) }}{% endif -%}
+        {%- if scheda.has_threshold %} <span class="c7-sep">·</span> {{ _("soglia %(n)s su %(tot)s", n=scheda.threshold, tot=scheda.total) }}{% endif -%}
+      </span>
+    </span>
+    <i class="fas fa-circle-check c7-choice__mark"></i>
+  </label>
+  {% endfor %}
+</div>
+{% endmacro %}

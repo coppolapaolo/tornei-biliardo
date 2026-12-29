@@ -2,6 +2,7 @@
 {% import "challenge/_exercise_bits.html" as ex with context %}
 {% import "components/_bilie.html" as bilie with context %}
 {% import "components/_grafici.html" as g with context %}
+{% from "components/_sponda.html" import sponda with context %}
 
 {# templates/challenge/today.html — 7c
    «Oggi»: la porta dell'allenamento (`models/challenge/oggi.py`).
@@ -79,17 +80,11 @@
       </section>
       {% endif %}
 
-      {# La sponda del tavolo: un rombo per giorno, d'oro se ci si è allenati. #}
-      {% set statistiche = feature_visible('player.statistiche') %}
-      <{{ 'a' if statistiche else 'div' }} class="c7-sponda" data-help="oggi-sette-giorni"
-         {%- if statistiche %} href="{{ url_for('player.statistiche', sezione='allenamento') }}"{% endif %}
-         aria-label="{{ ngettext("Ti sei allenato in %(num)s giorno su sette", "Ti sei allenato in %(num)s giorni su sette", oggi.giorni_allenati) }}">
-        {% for giorno in oggi.settimana %}
-        <span class="c7-sponda__giorno{{ ' is-fatto' if giorno.allenato }}{{ ' is-oggi' if giorno.oggi }}" aria-hidden="true">
-          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/><path d="M18 7l8 11l-8 11l-8 -11z"/></svg>{{ giorno.nome }}
-        </span>
-        {% endfor %}
-      </{{ 'a' if statistiche else 'div' }}>
+      <div data-help="oggi-sette-giorni">
+        {{ sponda(oggi.settimana,
+                  ngettext("Ti sei allenato in %(num)s giorno su sette", "Ti sei allenato in %(num)s giorni su sette", oggi.giorni_allenati),
+                  href=url_for('player.statistiche', sezione='allenamento') if feature_visible('player.statistiche') else '') }}
+      </div>
 
       {% if obiettivi and feature_visible('player.statistiche') %}
       <section class="c7-rows" data-help="oggi-obiettivi">

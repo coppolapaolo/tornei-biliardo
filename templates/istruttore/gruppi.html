@@ -48,10 +48,11 @@
 {% endmacro %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+<div class="c7-stack">
 
   {% if aperti %}
-  <div class="c7-label">{{ _("In corso") }}</div>
+  <div class="c7-sechead"><h2>{{ _("In corso") }}</h2></div>
   <section class="c7-rows">
     {% for gruppo in aperti %}{{ corso(gruppo, false) }}{% endfor %}
   </section>
@@ -66,7 +67,7 @@
   {% endif %}
 
   {% if passati %}
-  <div class="c7-label">{{ _("Lo storico dei tuoi gruppi") }}</div>
+  <div class="c7-sechead"><h2>{{ _("Lo storico dei tuoi gruppi") }}</h2></div>
   <section class="c7-rows">
     {% for gruppo in passati %}{{ corso(gruppo, true, esiti.get(gruppo.id, 0)) }}{% endfor %}
   </section>
@@ -75,6 +76,8 @@
   </p>
   {% endif %}
 
+</div>
+<div class="c7-stack c7-cols__alta">
   {# ── Un gruppo nuovo ────────────────────────────────────────────────── #}
   <form method="POST" action="{{ url_for('istruttore.crea_gruppo') }}"
         class="c7-card c7-stack">
@@ -104,5 +107,6 @@
       <i class="fas fa-plus"></i> {{ _("Crea il gruppo") }}
     </button>
   </form>
+</div>
 </div>
 {% endblock %}

@@ -888,7 +888,13 @@ shots:
   - id: istruttore-allievi
     route: /istruttore/allievi
     as: Andrea Ferri
-    caption: "«I miei allievi»: chi ha appena aperto una scheda, chi è arrivato al passaggio di livello, chi è da guardare e chi va bene, ognuno con sotto un fatto."
+    caption: "«I miei allievi»: in cima la persona da cui cominciare, poi chi è da guardare, chi è appena arrivato, chi cresce e chi va bene, ognuno con sotto un fatto."
+    full_page: true
+
+  - id: istruttore-allievo
+    route: /istruttore/allievi/6
+    as: Andrea Ferri
+    caption: "La pagina di un allievo: l'ultima seduta della scheda che ti ha aperto con la linea di quelle prima, il disegno di dove è forte, i sette giorni, le schede e il gruppo."
     full_page: true
 
   - id: istruttore-dai-scheda
@@ -906,7 +912,7 @@ shots:
   - id: istruttore-gruppo
     route: /istruttore/gruppi/1
     as: Andrea Ferri
-    caption: "Un corso: a che settimana è arrivato, i numeri in cima — quanti allievi, le sedute della settimana, la media del gruppo — la scheda che ha in comune e chi ne fa parte."
+    caption: "Un corso: a che settimana è arrivato, la media del gruppo in cima con quanti allievi e quante sedute, la scheda che ha in comune e chi ne fa parte."
     full_page: true
 
   - id: istruttore-scheda-gruppo
