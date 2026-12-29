@@ -327,7 +327,7 @@ class TestIlPercorsoGaraNonSiTocca:
 class TestLaCorniceDiEsecuzione:
     """Fase 5a: «come sta andando» lo disegna il server, anche senza ricaricare.
 
-    Grafico e frase hanno un disegnatore solo. Se la risposta JSON smettesse di
+    Bilie e frase hanno un disegnatore solo. Se la risposta JSON smettesse di
     portare il pezzo, la pagina resterebbe ferma alla prova di prima senza dare
     nessun errore: per questo si presidia qui.
     """
@@ -340,8 +340,9 @@ class TestLaCorniceDiEsecuzione:
         )
 
         assert "data-run-progress" in html
-        assert "Le prove di oggi" in html
         assert "prima prova" in html
+        assert "c7-biglie" in html
+        assert "data-da-quanto" in html
         # I comandi stanno agganciati in basso al posto della nav flottante.
         assert "data-run-dock" in html
         assert 'class="c7-mobilenav' not in html
@@ -356,9 +357,8 @@ class TestLaCorniceDiEsecuzione:
         ).get_json()
 
         pezzo = payload["progress_html"]
-        assert "seconda prova" in pezzo  # quella che sta per arrivare
-        assert "Prima prova" in pezzo  # quella appena fatta, nell'elenco
-        assert "c7-livechart" in pezzo
+        assert "Oggi, 1 prova" in pezzo
+        assert "media 7" in pezzo
         assert "Record: 7" in pezzo
 
     def test_l_annulla_lo_ridisegna_all_indietro(self, client, player, numeric_drill):
@@ -374,7 +374,7 @@ class TestLaCorniceDiEsecuzione:
 
         assert payload["success"] is True
         assert "prima prova" in payload["progress_html"]
-        assert "c7-livechart" not in payload["progress_html"]
+        assert "media" not in payload["progress_html"]
 
     def test_riuscita_o_no_conta_le_riuscite(self, client, player, pass_fail_drill):
         login(client, player)

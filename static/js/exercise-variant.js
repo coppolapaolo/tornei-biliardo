@@ -25,9 +25,9 @@
   function specchia() {
     var radio = accesa();
     var ribaltata = !!(radio && radio.dataset.mirror === '1');
-    // Il tabellone orizzontale ha la sua copia della figura: si girano tutte.
-    all('.c7-diagram__img').forEach(function (img) {
-      img.classList.toggle('is-mirrored', ribaltata);
+    // Il tabellone orizzontale e la lente hanno la loro copia: si girano tutte.
+    all('[data-disegno]').forEach(function (figura) {
+      figura.classList.toggle('is-mirrored', ribaltata);
     });
     all('[data-cloth]').forEach(function (panno) {
       if (ribaltata) panno.dataset.mirror = root.dataset.mirrorAxis;

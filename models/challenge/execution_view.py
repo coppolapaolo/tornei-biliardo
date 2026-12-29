@@ -19,26 +19,25 @@ impossibile da dire proprio la sera in cui è più vero.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, time
-from typing import List, Optional
+from datetime import date, datetime, time
+from typing import List, Optional, Sequence
 from zoneinfo import ZoneInfo
 
 from flask_babel import gettext as _
 from flask_babel import ngettext
 
 from models.base import utc_now
+from models.grafici.biglie import Biglie, Bilia, biglie
 from utils.local_time import to_local_naive, to_utc_naive
 
-from .live_chart import BarsChart, bars_chart
 from .models import Challenge, ChallengeAttempt
 
 
 @dataclass(frozen=True)
 class TodayAttempt:
-    """Una prova di oggi, come la mostra l'elenco sotto il grafico."""
+    """Una prova di oggi, con quello che serve a raccontarla."""
 
     id: int
-    label: str
     attempted_at: datetime
     score: Optional[int]
     passed: Optional[bool]
@@ -46,35 +45,34 @@ class TodayAttempt:
 
 
 @dataclass(frozen=True)
+class NuovoRecord:
+    valore: int
+    #: Il record battuto, e quando era stato fatto.
+    prima: int
+    del_giorno: date
+
+
+@dataclass(frozen=True)
 class ExecutionProgress:
-    """Il posto di mezzo della cornice: titolo, grafico, frase, elenco."""
+    """Il posto di mezzo della cornice: titolo, bilie, frase."""
 
     kicker: str
-    next_label: str
+    #: La cifra di oggi: la media, o quante sono riuscite. ``None`` senza prove.
+    figure: Optional[str]
     sentence: str
-    chart: Optional[BarsChart]
+    #: Le prove di oggi e i posti delle prossime.
+    grafico: Biglie
+    #: Il nome della linea tratteggiata.
+    solito: Optional[str]
     average: Optional[float]
     best: Optional[int]
+    record: Optional[NuovoRecord]
+    #: Dalla più recente.
     today: List[TodayAttempt] = field(default_factory=list)
 
 
-def _ordinal_label(numero: int) -> str:
-    """«quarta prova»: a parole fin dove si dice, poi in cifre."""
-    a_parole = [
-        _("prima prova"),
-        _("seconda prova"),
-        _("terza prova"),
-        _("quarta prova"),
-        _("quinta prova"),
-        _("sesta prova"),
-        _("settima prova"),
-        _("ottava prova"),
-        _("nona prova"),
-        _("decima prova"),
-    ]
-    if 1 <= numero <= len(a_parole):
-        return a_parole[numero - 1]
-    return _("prova %(n)s", n=numero)
+#: Quanto è lunga la fila delle bilie quando la serata comincia.
+_POSTI = 6
 
 
 def decimal_label(valore: float) -> str:
@@ -115,53 +113,91 @@ def build_progress(
     oggi = [
         TodayAttempt(
             id=p.id,
-            label=_ordinal_label(indice + 1),
             attempted_at=p.attempted_at,
             score=p.score,
             passed=p.passed,
             variant=p.variant.label if p.variant else None,
         )
-        for indice, p in enumerate(di_oggi)
+        for p in reversed(di_oggi)
     ]
-    oggi.reverse()  # la più recente per prima: è quella che si vuole rivedere
-
-    comune = dict(
-        kicker=_("Le prove di oggi"),
-        next_label=_ordinal_label(len(di_oggi) + 1),
-        today=oggi,
+    kicker = (
+        ngettext("Oggi, %(num)s prova", "Oggi, %(num)s prove", len(oggi))
+        if oggi
+        else _("Oggi")
     )
     if challenge.pass_fail_only:
-        return _pass_fail_progress(di_oggi, di_prima, comune)
-    return _score_progress(challenge, di_oggi, di_prima, comune)
+        return _pass_fail_progress(challenge, di_oggi, di_prima, kicker, oggi)
+    return _score_progress(challenge, di_oggi, di_prima, kicker, oggi, tz)
 
 
-def _score_progress(challenge, di_oggi, di_prima, comune) -> ExecutionProgress:
-    punteggi_prima = [p.score for p in di_prima if p.score is not None]
+def bilie_delle_prove(
+    challenge: Challenge,
+    valori: Sequence[int],
+    solito: Optional[float],
+    record: Optional[NuovoRecord],
+    *,
+    posti: int = 0,
+) -> Biglie:
+    """Una bilia per prova, alla quota del suo valore."""
+    netto = challenge.pass_fail_only
+    cima = 1 if netto else (challenge.max_score or max([*valori, solito or 0, 1]))
+    # Il record si accende una volta sola, l'ultima in cui è stato toccato.
+    d_oro = (
+        max(n for n, v in enumerate(valori) if v == record.valore) if record else None
+    )
+    return biglie(
+        [
+            Bilia(
+                scritta=("✓" if v else "✗") if netto else str(v),
+                quota=v / cima,
+                oro=n == d_oro,
+            )
+            for n, v in enumerate(valori)
+        ],
+        None if solito is None else solito / cima,
+        posti=posti,
+    )
+
+
+def _score_progress(challenge, di_oggi, di_prima, kicker, oggi, tz):
+    prima = [p for p in di_prima if p.score is not None]
+    punteggi_prima = [p.score for p in prima]
     punteggi_oggi = [p.score for p in di_oggi if p.score is not None]
     tutti = punteggi_prima + punteggi_oggi
 
     media = sum(punteggi_prima) / len(punteggi_prima) if punteggi_prima else None
-    record = max(tutti) if tutti else None
-
-    grafico = None
-    if punteggi_oggi:
-        grafico = bars_chart(
-            punteggi_oggi,
-            top=challenge.max_score,
-            reference=media,
-            reference_label=(
-                None
-                if media is None
-                else _("la tua media %(avg)s", avg=decimal_label(media))
-            ),
-        )
-
+    migliore = max(tutti) if tutti else None
+    record = _nuovo_record(prima, punteggi_oggi, tz)
     return ExecutionProgress(
-        sentence=_score_sentence(punteggi_oggi, media, record),
-        chart=grafico,
+        kicker=kicker,
+        figure=(
+            _("media %(n)s", n=decimal_label(sum(punteggi_oggi) / len(punteggi_oggi)))
+            if punteggi_oggi
+            else None
+        ),
+        sentence=_score_sentence(punteggi_oggi, media, migliore),
+        grafico=bilie_delle_prove(
+            challenge, punteggi_oggi, media, record, posti=_POSTI
+        ),
+        solito=(
+            None if media is None else _("di solito %(n)s", n=decimal_label(media))
+        ),
         average=media,
-        best=record,
-        **comune,
+        best=migliore,
+        record=record,
+        today=oggi,
+    )
+
+
+def _nuovo_record(prima, oggi: List[int], tz: ZoneInfo) -> Optional[NuovoRecord]:
+    """Il record battuto oggi. La prima volta non batte niente."""
+    if not prima or not oggi:
+        return None
+    vecchio = max(prima, key=lambda p: (p.score, p.attempted_at or datetime.min))
+    if max(oggi) <= vecchio.score or vecchio.attempted_at is None:
+        return None
+    return NuovoRecord(
+        max(oggi), vecchio.score, to_local_naive(vecchio.attempted_at, tz).date()
     )
 
 
@@ -190,23 +226,10 @@ def _score_sentence(oggi: List[int], media: Optional[float], record) -> str:
     return f"{testa} {coda}"
 
 
-def _pass_fail_progress(di_oggi, di_prima, comune) -> ExecutionProgress:
+def _pass_fail_progress(challenge, di_oggi, di_prima, kicker, oggi):
     esiti_oggi = [1 if p.passed else 0 for p in di_oggi]
     esiti_prima = [1 if p.passed else 0 for p in di_prima]
     quota = sum(esiti_prima) / len(esiti_prima) if esiti_prima else None
-
-    grafico = None
-    if esiti_oggi:
-        grafico = bars_chart(
-            esiti_oggi,
-            top=1,
-            reference=quota,
-            reference_label=(
-                None
-                if quota is None
-                else _("di solito %(pct)s su 100", pct=round(quota * 100))
-            ),
-        )
 
     if not esiti_oggi and not esiti_prima:
         frase = _("È la tua prima prova su questo esercizio.")
@@ -226,13 +249,29 @@ def _pass_fail_progress(di_oggi, di_prima, comune) -> ExecutionProgress:
         )
 
     return ExecutionProgress(
-        sentence=frase, chart=grafico, average=quota, best=None, **comune
+        kicker=kicker,
+        figure=(
+            _("%(n)s su %(tot)s", n=sum(esiti_oggi), tot=len(esiti_oggi))
+            if esiti_oggi
+            else None
+        ),
+        sentence=frase,
+        grafico=bilie_delle_prove(challenge, esiti_oggi, quota, None, posti=_POSTI),
+        solito=(
+            None if quota is None else _("di solito %(n)s%%", n=round(quota * 100))
+        ),
+        average=quota,
+        best=None,
+        record=None,
+        today=oggi,
     )
 
 
 __all__ = [
     "ExecutionProgress",
+    "NuovoRecord",
     "TodayAttempt",
+    "bilie_delle_prove",
     "build_progress",
     "decimal_label",
 ]

@@ -25,6 +25,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **Registrare una prova si fa guardando il tavolo.** Ogni prova di oggi è una
+  bilia, più in alto quando è andata meglio, e le prossime sono tratteggiate.
+  Colpo per colpo si vede da vicino la metà del tavolo col bersaglio, e il sito
+  dice da che parte ci si ferma. Alla fine si legge com'è andata, se è la seduta
+  migliore, quanto manca al passo dopo e che esercizio fare adesso. «Tutte le
+  prove» ha una riga per giorno, con la media e le note, e ha preso il posto
+  della vecchia pagina «Tentativo».
 - **«Oggi» ti dice subito che cosa fare, col disegno davanti.** La seduta a metà
   ha una bilia per ogni esercizio, piena se è fatto. Gli ultimi sette giorni sono
   i rombi della sponda, e ogni obiettivo ha il suo arco e porta ad allenarsi.
