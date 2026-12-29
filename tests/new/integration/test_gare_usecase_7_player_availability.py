@@ -23,6 +23,8 @@ from models.individual_match.models import (
 )
 from models.location.models import BilliardHall, DayOfWeek
 from models.individual_match.availability_service import AvailabilityService
+from models.individual_match.proposal_service import ProposalService
+from models.status_enum import Discipline
 from models.base import utc_now
 
 
@@ -327,11 +329,13 @@ class TestUseCasePlayerAvailability:
         assert northside_hall.id in venue_ids
 
         # Step 3: Create match request based on availability
-        match_proposal = AvailabilityService.create_availability_based_match_request(
-            requesting_user_id=player2.id,
-            target_user_id=player1.id,
+        match_proposal = ProposalService.create_direct_proposal(
+            proposer_id=player2.id,
+            invited_user_ids=[player1.id],
             location=downtown_hall.name,
-            message="Saw you're available at Downtown. Want to play?",
+            scheduled_at=utc_now() + timedelta(days=1),
+            discipline=Discipline.EIGHT_BALL.value,
+            description="Saw you're available at Downtown. Want to play?",
         )
 
         assert match_proposal is not None

@@ -1,0 +1,28 @@
+{# templates/components/_settimana.html — i sette giorni sulla sponda del tavolo.
+
+   `settimana` è quella di `models/sfide/trovare.py`: da lunedì, coi nomi
+   nella lingua di chi legge e 0 per domenica. #}
+
+{% macro _rombo() %}<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 7l8 11l-8 11l-8 -11z"/></svg>{% endmacro %}
+
+{# I giorni di un altro: chiari i suoi, d'oro quelli in cui ci sono anch'io. #}
+{% macro giorni_in_comune(settimana, giorni, comuni, etichetta) %}
+<div class="c7-sponda" role="img" aria-label="{{ etichetta }}">
+  {% for g in settimana %}
+  <span class="c7-sponda__giorno{{ ' is-fatto' if g.numero in comuni else (' is-suo' if g.numero in giorni) }}">{{ _rombo() }}{{ g.iniziale }}</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# I miei giorni, da toccare. #}
+{% macro scegli_giorni(settimana, scelti) %}
+<fieldset class="c7-sponda c7-sponda--scegli">
+  <legend class="visually-hidden">{{ _("Giorni") }}</legend>
+  {% for g in settimana %}
+  <label class="c7-sponda__giorno">
+    <input type="checkbox" name="available_days" value="{{ g.numero }}" {{ 'checked' if g.numero in scelti }}>
+    {{ _rombo() }}<span aria-hidden="true">{{ g.iniziale }}</span><span class="visually-hidden">{{ g.nome }}</span>
+  </label>
+  {% endfor %}
+</fieldset>
+{% endmacro %}

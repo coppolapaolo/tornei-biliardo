@@ -6,6 +6,11 @@
 - **Correlati**: ADR-032 (consolidamento availability), ADR-033 (availability
   solo per sala), ADR-028 (allowlist endpoint in prod)
 
+> **Emendamento, 2026-12-29** (ADR-118): «Trova un avversario» usa la zona di chi
+> legge (ADR-088), città più raggio, e non più il GPS effimero con un raggio
+> libero. Le sale senza posizione non hanno una sezione loro: chi ci gioca sta in
+> fondo all'elenco. Le proposte aperte si leggono nella pagina Sfide.
+
 ## Problema
 
 Dopo ADR-033 la discovery dei giocatori e l'eligibility delle proposte aperte

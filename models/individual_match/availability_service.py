@@ -11,18 +11,17 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, time
+from datetime import time
 from typing import List, Optional, Dict, Any
 
 from flask_babel import gettext as _
 
 from models.base import db, transactional, utc_now
 from models.exceptions import ValidationError
-from models.individual_match.models import MatchProposal
 from models.location.models import BilliardHall, UserLocationAvailability
 from models.segnalazione.models import TipoContenuto
 from models.segnalazione.visibilita import in_elenco
-from models.status_enum import Discipline, MatchStatus
+from models.status_enum import MatchStatus
 from models.user.models import User
 
 
@@ -159,19 +158,15 @@ class AvailabilityService:
         return players
 
     @staticmethod
-    def get_venues_with_available_players(
+    def get_declared_availabilities(
         exclude_user_id: Optional[int] = None,
-    ) -> List[Dict[str, Any]]:
-        """Active venues that have at least one available player.
-
-        Each item: venue_id, venue_name, city, latitude, longitude, players.
-        Used by the discovery page; proximity ranking is applied by the caller
-        (ADR-034) using ``utils.geo`` on this already-small working set.
-        """
-        venues = (
-            db.session.query(BilliardHall)
+    ) -> List[tuple[UserLocationAvailability, User]]:
+        """Chi ha detto dove gioca, una riga per sala, solo nelle sale in elenco."""
+        query = (
+            db.session.query(UserLocationAvailability, User)
+            .join(User, UserLocationAvailability.user_id == User.id)
             .join(
-                UserLocationAvailability,
+                BilliardHall,
                 UserLocationAvailability.billiard_hall_id == BilliardHall.id,
             )
             .filter(
@@ -179,27 +174,10 @@ class AvailabilityService:
                 BilliardHall.is_active.is_(True),
                 in_elenco(TipoContenuto.SALA, BilliardHall.id),
             )
-            .distinct()
-            .all()
         )
-
-        result = []
-        for venue in venues:
-            players = AvailabilityService.get_available_players_at_venue(
-                billiard_hall_id=venue.id, exclude_user_id=exclude_user_id
-            )
-            if players:
-                result.append(
-                    {
-                        "venue_id": venue.id,
-                        "venue_name": venue.name,
-                        "city": venue.city,
-                        "latitude": venue.latitude,
-                        "longitude": venue.longitude,
-                        "players": players,
-                    }
-                )
-        return result
+        if exclude_user_id is not None:
+            query = query.filter(User.id != exclude_user_id)
+        return [(voce, giocatore) for voce, giocatore in query]
 
     @staticmethod
     def city_centroid_for(city: str):
@@ -356,34 +334,3 @@ class AvailabilityService:
             return False
         db.session.delete(availability)
         return True
-
-    @staticmethod
-    @transactional(domain="individual_match")
-    def create_availability_based_match_request(
-        requesting_user_id: int,
-        target_user_id: int,
-        location: str,
-        proposed_datetime: Optional[datetime] = None,
-        message: Optional[str] = None,
-    ) -> MatchProposal:
-        """Create a match request based on availability discovery."""
-        from models.individual_match.services import IndividualMatchService
-        from datetime import timedelta
-
-        # Use a future datetime if none provided
-        if proposed_datetime is None:
-            proposed_datetime = utc_now() + timedelta(days=1)
-
-        # Create direct match proposal to target user
-        proposal = IndividualMatchService.create_direct_proposal(
-            proposer_id=requesting_user_id,
-            invited_user_ids=[target_user_id],
-            location=location,
-            scheduled_at=proposed_datetime,
-            description=message or "Richiesta di match basata su disponibilità",
-            discipline=Discipline.EIGHT_BALL.value,
-            distance=7,  # Default
-            is_race_to=True,
-        )
-
-        return proposal

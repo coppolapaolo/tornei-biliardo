@@ -49,12 +49,13 @@ blocks:
 
   - type: shot
     shot: disponibilita
-    caption: "Availability: you pick the venue, the days and the time slot."
+    caption: "«When you usually play»: for each venue, the days on the rail and the times."
 
   - type: text
     text: >-
-      From the **Matches** section, under availability, you say which venues
-      you usually play at and on which days and times. When someone posts an
+      From the **Matches** section open **When you usually play**, pick a
+      venue and tap the days on the rail. If you like, add from what time to
+      what time. With no days it means the whole week. When someone posts an
       open challenge at one of those venues, you get a notification. It is
       entirely optional and can be removed at any point.
 
@@ -71,14 +72,27 @@ blocks:
 
   - type: shot
     shot: trova-giocatori
-    caption: "Searching among players available at the same venues and times."
+    caption: "«Find an opponent»: in gold, the days when you are both there."
 
   - type: text
     text: >-
-      Anyone who has declared their availability shows up to people looking for
-      an opponent at the same venues. From there you go straight to a match
-      proposal: see [Friendly
+      **Find an opponent** shows the people who said where they play, in your
+      area: first those who are there on the same days as you and, with one
+      tap, the nearest ones or those you have never challenged. The balls next
+      to the name are your latest matches, green for the ones you won.
+
+  - type: text
+    text: >-
+      **Challenge** opens the proposal already filled in, with their venue and
+      the first suitable day: you check it and send it. See [Friendly
       matches](/aiuto/giocare/partite_amichevoli).
+
+  - type: text
+    text: >-
+      Looking for someone in particular? Type their name, or the venue's: the
+      search covers everywhere, and also finds those who have not said when
+      they play. The area is a town plus a radius: change it with the button
+      that has a map pin.
 
   - type: heading
     id: gare_vicine
@@ -105,7 +119,7 @@ blocks:
       - q: "Do I have to declare my availability?"
         a: "No. It only serves to make you findable and to show nearby competitions. Without it the app works exactly the same in every other respect."
       - q: "Who can see my availability?"
-        a: "Other players looking for opponents at the same venues. They see the venue and the time slot, nothing else."
+        a: "Other registered players looking for an opponent. They see the venue, the days and the time slot, nothing else."
       - q: "I have changed clubs."
         a: "Update your availability and the town in your profile: from then on you will see competitions in the new area."
       - q: "A venue has wrong details."

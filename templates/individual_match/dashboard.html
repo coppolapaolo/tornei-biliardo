@@ -257,7 +257,7 @@
     <div class="c7-empty__title">{{ _("Qui compariranno i tuoi rivali") }}</div>
     <p class="c7-empty__text">{{ _("Gioca la prima partita: vedrai con chi giochi di più, chi è avanti e da quanto non vi sfidate.") }}</p>
     <div class="c7-empty__actions">
-      <a href="{{ url_for('individual_match.discover_players') }}" class="btn btn-secondary">{{ _("Trova giocatori") }}</a>
+      <a href="{{ url_for('individual_match.discover_players') }}" class="btn btn-secondary">{{ _("Trova un avversario") }}</a>
     </div>
   </div>
   {% endif %}
@@ -278,8 +278,8 @@
     {{ porta(url_for('individual_match.match_list'), _("Tutte le sfide"),
              ngettext("%(num)d giocata", "%(num)d giocate", r.esiti.giocate) if r.esiti.giocate) }}
     {{ porta(url_for('individual_match.proposal_list'), _("Tutte le proposte")) }}
-    {{ porta(url_for('individual_match.discover_players'), _("Trova giocatori")) }}
-    {{ porta(url_for('individual_match.manage_availability'), _("Le mie disponibilità")) }}
+    {{ porta(url_for('individual_match.discover_players'), _("Trova un avversario")) }}
+    {{ porta(url_for('individual_match.manage_availability'), _("Quando giochi di solito")) }}
     {{ porta(url_for('player.statistiche', sezione='partite'), _("Statistiche")) }}
   </section>
 </div>

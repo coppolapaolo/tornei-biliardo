@@ -139,10 +139,14 @@ def giorni_dichiarati(user_ids: Sequence[int]) -> Dict[int, FrozenSet[int]]:
         UserLocationAvailability.user_id.in_(user_ids),
         UserLocationAvailability.is_available.is_(True),
     ):
-        # Una disponibilità senza giorni vale tutta la settimana.
-        dichiarati = json.loads(voce.available_days or "[]") or TUTTI_I_GIORNI
-        giorni[voce.user_id] |= {int(giorno) for giorno in dichiarati}
+        giorni[voce.user_id] |= giorni_di(voce)
     return giorni
+
+
+def giorni_di(voce: UserLocationAvailability) -> FrozenSet[int]:
+    """I giorni di una disponibilità; senza giorni vale tutta la settimana."""
+    dichiarati = json.loads(voce.available_days or "[]")
+    return frozenset(int(giorno) for giorno in dichiarati) or TUTTI_I_GIORNI
 
 
 def _quando_proposto(adesso: datetime) -> datetime:

@@ -5288,6 +5288,13 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 .c7-sponda svg { width: 36px; height: 36px; fill: none; }
 .c7-sponda path { stroke: #8d7a6b; stroke-width: 1.8; }
 .c7-sponda .is-fatto path { fill: var(--c7-oro-vivo); stroke: var(--c7-oro-vivo); }
+.c7-sponda .is-suo path { fill: #d9cdbf; stroke: #d9cdbf; }
+.c7-sponda--scegli { min-width: 0; margin: 0; border: 0; }
+.c7-sponda--scegli .c7-sponda__giorno { position: relative; min-height: var(--c7-touch); cursor: pointer; }
+.c7-sponda--scegli input { position: absolute; opacity: 0; }
+.c7-sponda--scegli .c7-sponda__giorno:has(input:checked) { color: #fff; }
+.c7-sponda--scegli input:checked + svg path { fill: var(--c7-oro-vivo); stroke: var(--c7-oro-vivo); }
+.c7-sponda--scegli input:focus-visible + svg { outline: 2px solid var(--c7-oro-vivo); outline-offset: -2px; border-radius: var(--c7-r-chip); }
 .c7-sponda .is-oggi { color: #fff; }
 .c7-sponda .is-oggi circle { stroke: var(--c7-oro-vivo); stroke-width: 1.6; }
 
@@ -6570,3 +6577,8 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-altro > summary::after { content: "\f078"; margin-left: auto; font: 900 calc(12 * var(--c7-tpx)) "Font Awesome 6 Free"; color: var(--c7-ink-faint); }
 .c7-altro[open] > summary::after { content: "\f077"; }
 .c7-altro > div + div { margin-top: 14px; }
+
+/* «Trova un avversario» e «Quando giochi di solito». */
+.c7-card__togli { flex: none; width: auto; margin: 0; padding-inline: 18px; }
+.c7-trova__cerca { display: flex; gap: 8px; margin-bottom: 12px; }
+.c7-trova__cerca .form-control { flex: 1; min-width: 0; }

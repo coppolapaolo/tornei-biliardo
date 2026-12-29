@@ -77,10 +77,8 @@ class TestAvailabilitySurfaceRoutes:
         self._login(client, player)
         resp = client.get("/match/availability")
         assert resp.status_code == 200
-        # L'invariante e' che la pagina offra di aggiungere una sala: il titolo
-        # e' cambiato con la conversione 7c ("Le mie disponibilita'").
+        # L'invariante è che la pagina offra di aggiungere una sala.
         assert b"/match/availability/venue" in resp.data
-        assert b"disponibilit" in resp.data.lower()
 
     # ---- set venue availability ----
 
@@ -175,35 +173,9 @@ class TestAvailabilitySurfaceRoutes:
         AvailabilityService.set_venue_availability(
             user_id=other_player.id, billiard_hall_id=venue.id
         )
-        resp = client.get(f"/match/availability/discover?venue_id={venue.id}")
+        resp = client.get("/match/availability/discover")
         assert resp.status_code == 200
         assert other_player.username.encode() in resp.data
-
-    # ---- request match ----
-
-    def test_request_availability_match_creates_proposal(
-        self, client, player, other_player, db_session
-    ):
-        from models.individual_match.models import MatchProposal
-
-        self._login(client, player)
-        resp = client.post(
-            f"/match/availability/request-match/{other_player.id}",
-            data={"location": "Sala Centro", "message": "Giochiamo?"},
-        )
-        assert resp.status_code == 302
-        proposal = MatchProposal.query.filter_by(proposer_id=player.id).first()
-        assert proposal is not None
-
-    def test_request_availability_match_requires_location(
-        self, client, player, other_player
-    ):
-        self._login(client, player)
-        resp = client.post(
-            f"/match/availability/request-match/{other_player.id}",
-            data={"location": ""},
-        )
-        assert resp.status_code == 302  # flashed error + redirect
 
 
 @pytest.mark.integration

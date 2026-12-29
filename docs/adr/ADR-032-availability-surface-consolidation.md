@@ -4,6 +4,10 @@
 **Stato**: Accepted
 **Decisori**: Paolo Coppola
 
+> **Emendamento, 2026-12-29** (ADR-118): `request_availability_match` non c'è
+> più. Da «Trova un avversario» si passa a «Fissa una sfida», già piena con la
+> sala e il primo giorno buono dell'altro.
+
 ## Contesto
 
 Il dominio "disponibilità giocatore" (use case 7) era implementato da **due

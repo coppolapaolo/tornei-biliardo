@@ -31,6 +31,11 @@ anche le partite di gara.
   detto di esserci, l'ora da cui si parte e il gioco dell'ultima volta. «A cosa
   giocate» è lo stesso riquadro dell'avvio rapido, e i due moduli diventano una
   configurazione con lo stesso `QuickMatchService.resolve_settings`.
+- `trovare.py`: «Trova un avversario», cioè chi ha detto dove gioca nella zona di
+  chi legge (ADR-088), i giorni in comune e com'è andata le ultime volte. La
+  ricerca per nome vale dappertutto, anche per chi non ha detto niente. «Sfida»
+  apre «Fissa una sfida» già piena: la richiesta diretta, che partiva sempre con
+  palla 8 al 7, non c'è più.
 - `appuntamento.py`: una data con qualcuno, sfida fissata o proposta che aspetta.
   `proposte.py` è la pagina «Proposte», divisa per chi deve rispondere.
 

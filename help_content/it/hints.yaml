@@ -1162,6 +1162,22 @@ hints:
     page: partite_amichevoli
     section: non-giocata
 
+  - id: trova.zona
+    label: "La tua zona"
+    short: "Una città e un raggio: fuori di lì non cerca, a meno che tu non scriva un nome. È la stessa zona delle gare vicine."
+    anchor: trova-zona
+    screens: [individual_match.discover_players]
+    page: sale_e_disponibilita
+    section: trovare
+
+  - id: trova.giorni
+    label: "I tuoi giorni"
+    short: "Quelli che hai detto sala per sala. Servono a mettere in cima chi c'è quando ci sei tu, e a farti trovare."
+    anchor: trova-giorni
+    screens: [individual_match.discover_players]
+    page: sale_e_disponibilita
+    section: disponibilita
+
   - id: sfida.referto_all_avvio
     label: "Tengo il referto TPA"
     short: "Va deciso adesso: il referto si apre prima del primo triangolo, e appena la partita parte si è al segnapunti."
