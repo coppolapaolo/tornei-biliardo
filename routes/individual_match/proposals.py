@@ -26,6 +26,7 @@ from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils.local_time import parse_local_datetime
 from utils.route_helpers import safe_json_error
+from utils.safe_redirect import safe_next_url
 
 from . import individual_match_bp
 from .scored import player_director_or_scorer
@@ -200,13 +201,11 @@ def _intero(data: Mapping[str, Any], campo: str, predefinito: int) -> int:
 def create_proposal():
     """Create new match proposal."""
     if request.method == "GET":
-        if request.args.get("rematch") != "true":
-            return _modulo_della_proposta({})
         avversario = db.session.get(User, request.args.get("opponent_id", 0, type=int))
         return _modulo_della_proposta(
             request.args,
             invitati=[avversario] if avversario else [],
-            rivincita_con=avversario,
+            rivincita_con=avversario if request.args.get("rematch") == "true" else None,
         )
 
     try:
@@ -435,7 +434,10 @@ def decline_proposal(proposal_id):
             return jsonify({"success": True, "message": "Proposta rifiutata"})
         else:
             flash(_("Proposta rifiutata."), "info")
-            return redirect(url_for("individual_match.proposal_list"))
+            return redirect(
+                safe_next_url(request.form.get("next"))
+                or url_for("individual_match.proposal_list")
+            )
 
     except Exception as e:
         if request.is_json:

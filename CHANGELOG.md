@@ -19,6 +19,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **La pagina Sfide, rifatta attorno a quello che devi fare.** In cima gli
+  avversari di sempre: un tocco e la partita comincia. Sotto, quello che aspetta
+  te, con la risposta già lì, poi le date in programma e chi cerca un avversario.
+  La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
+  non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
+  sfida e un gruppo per mese.
 - **Il profilo dice chi sei, le statistiche dicono come giochi.** Il tuo profilo
   ha gli ultimi dodici mesi in quattro numeri, e ogni numero apre la sua sezione
   delle statistiche. Il profilo di un altro giocatore mostra le stesse carte, in

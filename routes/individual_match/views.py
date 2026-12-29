@@ -14,6 +14,8 @@ from flask_babel import gettext as _
 from flask_login import current_user
 
 from models.individual_match.services import IndividualMatchService
+from models.sfide.riepilogo import riepilogo_di
+from models.statistiche.domanda import Domanda
 from models.user.permissions import RoleRequirement
 from utils import admin_required
 
@@ -27,13 +29,9 @@ logger = logging.getLogger(__name__)
 def dashboard():
     """Individual match dashboard for current user."""
     try:
-        from models.individual_match.scored_match_service import ScoredMatchService
-
-        user_data = IndividualMatchService.get_user_dashboard_data(current_user.id)
         return render_template(
             "individual_match/dashboard.html",
-            can_score=ScoredMatchService.can_score(current_user),
-            **user_data,
+            r=riepilogo_di(current_user, Domanda.di(current_user.id)),
         )
     except Exception as e:
         logger.error("Error loading dashboard: %s", e, exc_info=True)

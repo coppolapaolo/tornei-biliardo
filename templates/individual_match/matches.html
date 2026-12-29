@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "components/_match_video.html" as match_video with context %}
+{% import "components/_sfide.html" as sfide with context %}
 
 {% block title %}{{ _("Le mie sfide") }} - {{ config.APP_NAME }}{% endblock %}
 
@@ -11,24 +11,22 @@
 {% endblock %}
 {% block page_title %}{{ _("Le mie sfide") }}{% endblock %}
 {% block page_actions %}
-<a href="{{ url_for('individual_match.quick_match') }}" class="btn btn-primary btn-sm d-none d-lg-inline-flex" data-help="sfida-avvio-rapido">
+<a href="{{ url_for('individual_match.quick_match') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex" data-help="sfida-avvio-rapido">
   <i class="fas fa-play"></i>&nbsp;{{ _("Avvio rapido") }}
 </a>
-<a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
-  <i class="fas fa-plus"></i>&nbsp;{{ _("Nuova proposta") }}
+<a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-primary btn-sm d-none d-lg-inline-flex">
+  <i class="fas fa-calendar-plus"></i>&nbsp;{{ _("Fissa una sfida") }}
 </a>
 {% endblock %}
 
 {% block content %}
-{# Prototipo 9a: lo stato si filtra con i pill in cima, come nell'elenco dei
-   match; disciplina e avversario restano due tendine, che di voci ne hanno
-   troppe per dei pill. #}
+{# Una riga per sfida, un gruppo per mese. Lo stato si filtra con le pillole;
+   disciplina e avversario restano tendine, che hanno troppe voci. #}
 {% if matches %}
 <div class="c7-stack c7-sections">
 
   {# Le partite che aspettano la **tua** firma bloccano le sfide nuove
      (2026-09-14): si dice qui, prima che lo scopra provando. #}
-  {% set da_confermare = matches|selectattr('awaiting_confirmation_from_id', 'equalto', current_user.id)|list %}
   {# Le partite di altri due da confermare non bloccano niente (ADR-084): non
      entrano in questo avviso, stanno nel loro gruppo qui sotto. #}
   {% if da_confermare and feature_visible('individual_match.pending_confirmations') %}
@@ -38,7 +36,7 @@
     <span class="flex-fill" style="font-size:calc(14 * var(--c7-tpx));font-weight:700">
       {{ ngettext("Una partita aspetta la tua conferma: finché resta aperta non puoi lanciare né accettare sfide.",
                   "%(num)d partite aspettano la tua conferma: finché restano aperte non puoi lanciare né accettare sfide.",
-                  da_confermare|length) }}
+                  da_confermare) }}
     </span>
     <i class="fas fa-chevron-right"></i>
   </a>
@@ -66,19 +64,10 @@
        sia `completed` sia `validated`, e le opzioni scritte a mano avevano
        `playing` (lo stato dei match di gara) dove un match individuale ha
        `in_progress` — quel filtro nascondeva tutto. #}
-    <div class="d-flex" style="gap:8px;overflow-x:auto">
-      {% set state_filters = [
-        ('', _('Tutti')),
-        ('da_giocare', _('Da giocare')),
-        ('in_corso', _('In corso')),
-        ('da_confermare', _('Da confermare')),
-        ('giocati', _('Giocati')),
-        ('annullati', _('Annullati'))
-      ] %}
-      {% for value, label in state_filters %}
-      <button type="button" class="c7-pill{{ ' is-active' if loop.first }}" data-state-filter="{{ value }}">
-        {{ label }}
-      </button>
+    <div class="c7-filtri-riga">
+      <button type="button" class="c7-pill is-active" data-state-filter="">{{ _("Tutte") }}</button>
+      {% for gruppo in gruppi %}
+      <button type="button" class="c7-pill" data-state-filter="{{ gruppo.value }}">{{ gruppo.nome }}</button>
       {% endfor %}
     </div>
 
@@ -114,108 +103,12 @@
   </div>
 
   {# ---------- Elenco ---------- #}
-  <div class="c7-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))" id="matchList">
-    {% for match in matches %}
-    {% set opponent = match.player1 if match.player2_id == current_user.id else match.player2 %}
-    {% set state = match.status.value %}
-    {% set is_finished = MatchStatus.is_finished(state) %}
-    {% set my_score = match.player1_score if match.player1_id == current_user.id else match.player2_score %}
-    {% set their_score = match.player2_score if match.player1_id == current_user.id else match.player1_score %}
-    {% set i_won = match.winner_id == current_user.id %}
-    {# In attesa di conferma: una firma c'è, l'altra manca. La si vede da
-       entrambe le parti; chi deve firmare ha anche il pulsante per farlo. #}
-    {# Nella partita di altri due (ADR-084) aspetta la decisione di ciascuno:
-       prima la mia, poi quella dell'altro. Decisa da entrambi senza doppia
-       conferma, per questo elenco è giocata: chi l'ha rifiutata la vede
-       spenta, chi l'ha confermata la vede sua. #}
-    {% set di_un_terzo = match.is_scored_by_third_party %}
-    {% if di_un_terzo %}
-      {% set waiting_for = current_user.id if match.awaits_decision_from(current_user.id)
-                           else (match.opponent_of(current_user.id) if match.is_awaiting_decisions else none) %}
-    {% else %}
-      {% set waiting_for = match.awaiting_confirmation_from_id %}
-    {% endif %}
-    {% set in_lavorazione = di_un_terzo and not match.is_declared_by_scorer and state == MatchStatus.IN_PROGRESS.value %}
-    {% set decisa = di_un_terzo and match.is_declared_by_scorer and not waiting_for and state == MatchStatus.IN_PROGRESS.value %}
-    {% set mia_decisione = match.decision_of(current_user.id) %}
-    {# Giocata fino alla fine e in attesa della firma **dell'altro**: è fra
-       le giocate, non fra quelle in corso (2026-10-18). «Da confermare» resta
-       a chi la firma la deve dare. #}
-    {% set group ='annullati' if state == MatchStatus.CANCELLED.value
-                   else ('giocati' if is_finished or decisa or (waiting_for and waiting_for != current_user.id)
-                   else ('da_confermare' if waiting_for
-                   else ('in_corso' if state == MatchStatus.IN_PROGRESS.value else 'da_giocare'))) %}
-    <article class="c7-card match-card {{ 'c7-dim' if state == MatchStatus.CANCELLED.value }}"
-             data-group="{{ group }}" data-discipline="{{ match.discipline }}"
-             data-opponent="{{ opponent.id if opponent else '' }}">
-      <div class="d-flex align-items-center gap-2">
-        <span class="c7-kicker">{{ match.discipline|discipline_display }}</span>
-        <span style="margin-left:auto">
-          {%- if decisa %}
-          <span class="c7-state {{ 'c7-state--muted' if mia_decisione == 'rejected' else 'c7-state--ok' }}">
-            {{ _('Rifiutata da te') if mia_decisione == 'rejected' else _('Confermata da te') }}
-          </span>
-          {#- La sfida contro un non registrato è chiusa con una firma sola
-              (2026-10-18): lo si dice, invece di sembrare confermata. #}
-          {%- elif match.is_contested %}
-          <span class="c7-state c7-state--warn">{{ _('Contestata') }}</span>
-          {%- elif match.awaits_review_from(current_user.id) %}
-          <span class="c7-state c7-state--warn">{{ _('Da rivedere') }}</span>
-          {%- elif match.is_recorded_by_one %}
-          <span class="c7-state c7-state--muted">{{ _('Registrata da te') }}</span>
-          {%- elif in_lavorazione %}
-          <span class="c7-state c7-state--info">{{ _('La segna %(name)s', name=match.scorer.username if match.scorer else '') }}</span>
-          {%- elif waiting_for %}
-          <span class="c7-state c7-state--warn">{{ _('In attesa di conferma') }}</span>
-          {%- elif state == MatchStatus.IN_PROGRESS.value %}
-          <span class="c7-state c7-state--accent">{{ _('In corso') }}</span>
-          {%- elif is_finished %}
-          <span class="c7-state {{ 'c7-state--ok' if i_won else 'c7-state--muted' }}">
-            {{ _('Hai vinto') if i_won else (_('Hai perso') if match.winner_id else _('Concluso')) }}
-          </span>
-          {%- elif state == MatchStatus.CANCELLED.value %}
-          <span class="c7-state c7-state--err">{{ _('Annullato') }}</span>
-          {%- else %}
-          <span class="c7-state c7-state--warn">{{ _('Da giocare') }}</span>
-          {%- endif %}
-        </span>
-      </div>
-
-      {# Punteggio: il proprio a sinistra, sempre. #}
-      <div class="d-flex align-items-center gap-3" style="margin-top:14px">
-        <div class="flex-fill" style="min-width:0">
-          <div style="font-size:calc(14 * var(--c7-tpx));font-weight:800">{{ current_user.username }}</div>
-          <div style="margin-top:3px;font-size:calc(14 * var(--c7-tpx));font-weight:800;color:var(--c7-ink-muted)">
-            {{ opponent.username if opponent else _('Avversario') }}
-          </div>
-        </div>
-        <div style="text-align:right">
-          <div class="c7-num-lg{{ ' ' if not is_finished else '' }}">{{ my_score or 0 }}</div>
-          <div class="c7-num-lg" style="color:var(--c7-ink-muted)">{{ their_score or 0 }}</div>
-        </div>
-      </div>
-
-      {{ match_video.subtitle(match, length=90) }}
-      <div class="c7-rows__sub" style="margin-top:12px">
-        {%- if match.location_display %}{{ match.location_display }} <span class="c7-sep">·</span> {% endif -%}
-        {{ _('Al') if match.is_race_to else _('Esattamente') }} {{ match.distance }}
-        {%- if match.scheduled_at %}
-        <span class="c7-sep">·</span> {{ match.scheduled_at|datetime_local }}
-        {%- endif %}
-      </div>
-
-      <a href="{{ url_for('individual_match.match_detail', match_id=match.id) }}"
-         class="btn {{ 'btn-primary' if not is_finished else 'btn-secondary' }} w-100" style="margin-top:14px">
-        {%- if state == MatchStatus.SCHEDULED.value %}{{ _("Apri la partita") }}
-        {%- elif waiting_for == current_user.id %}{{ _("Conferma o rifiuta") }}
-        {%- elif waiting_for or decisa %}{{ _("Dettagli") }}
-        {%- elif in_lavorazione %}{{ _("Segui la partita") }}
-        {%- elif state == MatchStatus.IN_PROGRESS.value %}{{ _("Continua") }}
-        {%- else %}{{ _("Dettagli") }}{% endif %}
-      </a>
-    </article>
-    {% endfor %}
-  </div>
+  {% for mese in mesi %}
+  <section data-mese>
+    <h2 class="c7-sfide-mese">{{ mese.nome }}</h2>
+    <div class="c7-rows">{% for riga in mese.righe %}{{ sfide.riga(riga, filtrabile=true) }}{% endfor %}</div>
+  </section>
+  {% endfor %}
 
   {# Nessun risultato dopo il filtro #}
   <div class="c7-empty" id="noMatchesMessage" style="display:none">
@@ -236,7 +129,7 @@
       <i class="fas fa-play"></i> {{ _("Sto giocando adesso") }}
     </a>
     <a href="{{ url_for('individual_match.create_proposal') }}" class="btn btn-secondary">
-      <i class="fas fa-plus"></i> {{ _("Proponi una data") }}
+      <i class="fas fa-calendar-plus"></i> {{ _("Fissa una sfida") }}
     </a>
   </div>
 </div>
@@ -250,7 +143,7 @@
         const pills = document.querySelectorAll('[data-state-filter]');
         const disciplineSel = document.getElementById('disciplineFilter');
         const opponentSel = document.getElementById('opponentFilter');
-        const cards = document.querySelectorAll('.match-card');
+        const cards = document.querySelectorAll('.c7-sfida');
         const empty = document.getElementById('noMatchesMessage');
         let state = '';
 
@@ -260,8 +153,11 @@
                 const ok = (!state || card.dataset.group === state)
                     && (!disciplineSel.value || card.dataset.discipline === disciplineSel.value)
                     && (!opponentSel.value || card.dataset.opponent === opponentSel.value);
-                card.style.display = ok ? '' : 'none';
+                card.hidden = !ok;
                 if (ok) { visible++; }
+            });
+            document.querySelectorAll('[data-mese]').forEach(function (mese) {
+                mese.hidden = !mese.querySelector('.c7-sfida:not([hidden])');
             });
             empty.style.display = visible === 0 ? '' : 'none';
         }

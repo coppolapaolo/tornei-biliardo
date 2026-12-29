@@ -234,3 +234,31 @@
   <circle cx="{{ '%.1f'|format(l.ultimo[0]) }}" cy="{{ '%.1f'|format(l.ultimo[1]) }}" r="5"/>
 </svg>
 {% endmacro %}
+
+
+{# Gli avversari attorno a chi legge: vicino chi hai sfidato da poco, grande
+   chi sfidi spesso, dentro la bilia il vantaggio. `rivali` sono i fatti, uno
+   per bilia; toccarne una apre la sua scheda (`static/js/rivali.js`). #}
+{% macro mappa_rivali(mappa) %}
+{% set d = mappa.disegno %}
+{% set nomi_dei_cerchi = {7: _("una settimana"), 30: _("un mese"), 90: _("tre mesi")} %}
+<svg class="c7-rivali" viewBox="0 0 {{ d.lato|int }} {{ d.lato|int }}" role="group" aria-label="{{ _('I tuoi rivali') }}">
+  {% for cerchio in d.cerchi %}
+  <circle class="c7-rivali__cerchio" cx="{{ d.centro }}" cy="{{ d.centro }}" r="{{ '%.1f'|format(cerchio.raggio) }}"/>
+  <text class="c7-rivali__quando" x="{{ d.centro }}" y="{{ '%.1f'|format(d.centro - cerchio.raggio + 4) }}">{{ nomi_dei_cerchi[cerchio.giorni] }}</text>
+  {% endfor %}
+  <circle class="c7-rivali__tu" cx="{{ d.centro }}" cy="{{ d.centro }}" r="21"/>
+  <text class="c7-rivali__cifra" x="{{ d.centro }}" y="{{ d.centro + 4.5 }}">{{ _("tu") }}</text>
+  {% for r in mappa.rivali %}
+  {% set b = r.bilia %}
+  <g class="c7-rivali__bilia{{ ' is-sopra' if r.vantaggio > 0 else (' is-sotto' if r.vantaggio < 0) }}{{ ' is-on' if loop.first }}"
+     data-rivale="{{ r.giocatore.id }}" tabindex="0" role="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"
+     aria-label="{{ r.giocatore.username }}">
+    <circle class="c7-rivali__tocco" cx="{{ '%.1f'|format(b.x) }}" cy="{{ '%.1f'|format(b.y) }}" r="{{ '%.1f'|format([b.raggio + 5, 24]|max) }}"/>
+    <circle cx="{{ '%.1f'|format(b.x) }}" cy="{{ '%.1f'|format(b.y) }}" r="{{ '%.1f'|format(b.raggio) }}"/>
+    <text class="c7-rivali__cifra" x="{{ '%.1f'|format(b.x) }}" y="{{ '%.1f'|format(b.y + 4.5) }}">{{ r.vantaggio_scritto }}</text>
+    <text class="c7-rivali__nome" x="{{ '%.1f'|format(b.x) }}" y="{{ '%.1f'|format(b.y + b.raggio + 16) }}">{{ r.giocatore.username.split()[0]|truncate(11, true, '…') }}</text>
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}

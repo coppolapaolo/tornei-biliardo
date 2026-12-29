@@ -54,6 +54,6 @@ def test_nel_contenuto_un_solo_collegamento_all_avvio_rapido(app):
 def test_la_tessera_prende_il_colore_del_suo_fondo(app):
     contenuto = _pagina(app)
 
-    tessera = re.search(r'<a class="c7-card c7-card--accent[^>]*>', contenuto)
+    tessera = re.search(r'<section class="c7-card c7-card--accent[^>]*>', contenuto)
     assert tessera is not None
     assert "color:inherit" not in tessera.group(0)
