@@ -215,6 +215,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **Chi nasconde il suo Elo non lo ritrova nella pagina della partita.** Con
+  «Elo» spento nella privacy il numero spariva dal tabellone, ma restava accanto
+  al punteggio nella pagina della partita, davanti a chiunque avesse fatto
+  l'accesso. Ora le due viste seguono la stessa regola. Nelle sfide individuali
+  lì compare l'Elo globale, quello che la sfida muove, e non più quello delle
+  gare.
 - **Le pagine delle sfide e degli esercizi non girano più a vuoto.** Chi le apriva
   senza aver fatto l'accesso, per esempio da un segnalibro a sessione scaduta,
   vedeva l'errore del browser «troppi reindirizzamenti»: la pagina negata

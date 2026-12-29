@@ -20,7 +20,7 @@ from models.competition.models import Gara, Inscription
 from models.individual_match.models import IndividualMatch
 from models.match.models import Match
 from models.player.visibility_service import PlayerVisibilityService
-from models.rating.models import MatchRatingHistory, RatingSystem
+from models.rating.models import MatchRatingHistory, PlayerRating, RatingSystem
 from models.status_enum import Discipline, GaraStatus, MatchStatus
 from models.user.privacy_service import PrivacyService
 from models.user.role_enum import UserRole
@@ -336,3 +336,52 @@ def test_le_gare_nascoste_sono_quelle_dell_iscrizione_nascosta(paolo_e_pietro):
     assert PlayerVisibilityService.gare_nascoste(paolo.id) == set()
     PlayerVisibilityService.hide_inscription(paolo.id, iscrizione.id)
     assert PlayerVisibilityService.gare_nascoste(paolo.id) == {gara.id}
+
+
+def _elo_nella_pagina(pagina):
+    """Gli Elo stampati accanto al punteggio della partita."""
+    return re.findall(r'class="c7-score__elo[^>]*>ELO (\d+)<', pagina)
+
+
+@pytest.mark.integration
+class TestEloNellaPaginaDellaPartita:
+    """Accanto al punteggio vale la regola del tabellone (elo_visibility.py):
+    fino al 2026-12-29 la pagina stampava l'Elo delle gare a chiunque fosse
+    entrato, anche di chi lo aveva nascosto e anche nelle sfide."""
+
+    @pytest.fixture
+    def paolo_e_gianni(self, paolo_e_pietro):
+        paolo, gianni = paolo_e_pietro["paolo"], paolo_e_pietro["gianni"]
+        paolo.elo_rating, gianni.elo_rating = 1537, 1421
+        db.session.commit()
+        return paolo, gianni
+
+    def test_chi_lo_nasconde_lo_vede_solo_lui(
+        self, app, paolo_e_pietro, paolo_e_gianni
+    ):
+        paolo, gianni = paolo_e_gianni
+        pagina = _link_partita(paolo_e_pietro["torneo"])
+        assert _elo_nella_pagina(_get(_client_for(app, gianni), pagina)) == [
+            "1537",
+            "1421",
+        ]
+
+        _mostra(paolo, show_elo=False)
+
+        assert _elo_nella_pagina(_get(_client_for(app, gianni), pagina)) == ["1421"]
+        assert "1537" in _elo_nella_pagina(_get(_client_for(app, paolo), pagina))
+
+    def test_in_una_sfida_c_e_l_elo_globale(self, app, paolo_e_pietro, paolo_e_gianni):
+        paolo, gianni = paolo_e_gianni
+        db.session.add(
+            PlayerRating(
+                user_id=paolo.id,
+                rating_system=RatingSystem.ELO_GLOBAL,
+                rating_value=1290.0,
+            )
+        )
+        db.session.commit()
+
+        pagina = _get(_client_for(app, gianni), _link_sfida(paolo_e_pietro["forfait"]))
+
+        assert _elo_nella_pagina(pagina) == ["1290"], "Gianni non ha un Elo globale"
