@@ -7,6 +7,7 @@ and hidden elements (matches, inscriptions, campionati).
 import pytest
 import uuid
 
+from models.exceptions import ValidationError
 from models.player.visibility_service import PlayerVisibilityService
 from models.user.privacy_models import (
     UserPrivacySetting,
@@ -15,6 +16,7 @@ from models.user.privacy_models import (
     HiddenCampionato,
 )
 from models.user.privacy_service import PrivacyService
+from models.user.visibilita import CAMPI, Visibilita
 from models.base import utc_now
 
 
@@ -115,73 +117,79 @@ def test_inscription(db_session, test_player, test_gara):
     return inscription
 
 
-class TestPrivacyServiceSettings:
-    """Tests for privacy settings CRUD operations."""
+class TestLaScala:
+    """L'ordine dei cerchi **è** la regola: qui sta scritto per esteso."""
 
-    def test_get_privacy_settings_creates_default_when_missing(
+    @pytest.mark.parametrize(
+        "aperto_a, chi_guarda, vede",
+        [
+            (Visibilita.SOLO_IO, Visibilita.SOLO_IO, True),
+            (Visibilita.SOLO_IO, Visibilita.REGISTRATI, False),
+            (Visibilita.SOLO_IO, Visibilita.TUTTI, False),
+            (Visibilita.REGISTRATI, Visibilita.SOLO_IO, True),
+            (Visibilita.REGISTRATI, Visibilita.REGISTRATI, True),
+            (Visibilita.REGISTRATI, Visibilita.TUTTI, False),
+            (Visibilita.TUTTI, Visibilita.SOLO_IO, True),
+            (Visibilita.TUTTI, Visibilita.REGISTRATI, True),
+            (Visibilita.TUTTI, Visibilita.TUTTI, True),
+        ],
+    )
+    def test_un_cerchio_comprende_quelli_piu_stretti(self, aperto_a, chi_guarda, vede):
+        assert aperto_a.comprende(chi_guarda) is vede
+
+    def test_i_contatti_non_si_aprono_a_chi_non_ha_un_account(self):
+        for campo, regola in CAMPI.items():
+            aperto_a_tutti = Visibilita.TUTTI in regola.livelli
+            assert aperto_a_tutti is (campo not in ("email", "phone")), campo
+
+
+class TestLivelli:
+    def test_chi_non_ha_scelto_mostra_solo_l_elo(self, db_session, test_player):
+        """GDPR: si condivide per scelta. L'Elo è l'eccezione dichiarata."""
+        livelli = PrivacyService.livelli_di(test_player.id)
+
+        aperti = {c for c, v in livelli.items() if v is not Visibilita.SOLO_IO}
+        assert aperti == {"elo"}
+        assert livelli["elo"] is Visibilita.REGISTRATI
+        assert UserPrivacySetting.query.count() == 0, "leggere non scrive"
+
+    def test_la_riga_nasce_con_gli_stessi_predefiniti(self, db_session, test_player):
+        prima = PrivacyService.livelli_di(test_player.id)
+        PrivacyService.aggiorna_livelli(test_player.id, {})
+        assert UserPrivacySetting.query.count() == 1
+        assert PrivacyService.livelli_di(test_player.id) == prima
+
+    def test_si_cambiano_solo_i_campi_scelti(self, db_session, test_player):
+        PrivacyService.aggiorna_livelli(
+            test_player.id, {"statistics": Visibilita.TUTTI}
+        )
+        PrivacyService.aggiorna_livelli(
+            test_player.id, {"phone": Visibilita.REGISTRATI}
+        )
+        livelli = PrivacyService.livelli_di(test_player.id)
+        assert livelli["statistics"] is Visibilita.TUTTI
+        assert livelli["phone"] is Visibilita.REGISTRATI
+        assert livelli["email"] is Visibilita.SOLO_IO
+
+    def test_oltre_il_massimo_non_cambia_niente(self, db_session, test_player):
+        with pytest.raises(ValidationError):
+            PrivacyService.aggiorna_livelli(
+                test_player.id,
+                {"statistics": Visibilita.TUTTI, "email": Visibilita.TUTTI},
+            )
+        livelli = PrivacyService.livelli_di(test_player.id)
+        assert livelli["statistics"] is Visibilita.SOLO_IO
+        assert livelli["email"] is Visibilita.SOLO_IO
+
+    def test_la_persona_vede_sempre_il_suo(self, db_session, test_player):
+        assert PrivacyService.can_view_field(test_player, test_player.id, "email")
+        assert not PrivacyService.can_view_field(None, test_player.id, "email")
+
+    def test_un_campo_che_non_esiste_non_passa_in_silenzio(
         self, db_session, test_player
     ):
-        """Should create default settings with all fields private (GDPR compliance)."""
-        settings = PrivacyService.get_privacy_settings(test_player.id)
-
-        assert settings is not None
-        assert settings.user_id == test_player.id
-        # All defaults are False for GDPR compliance (opt-in required)
-        assert settings.show_email is False
-        assert settings.show_phone is False
-        assert settings.show_statistics is False
-        assert settings.show_recent_matches is False
-        assert settings.show_classifications is False
-        assert settings.show_challenge_stats is False
-
-    def test_get_privacy_settings_returns_existing(self, db_session, test_player):
-        """Should return existing settings without creating new ones."""
-        # Create custom settings
-        existing = UserPrivacySetting(
-            user_id=test_player.id,
-            show_email=False,
-            show_phone=False,
-            show_statistics=True,
-            show_recent_matches=True,
-            show_classifications=False,
-            show_challenge_stats=True,
-        )
-        db_session.add(existing)
-        db_session.commit()
-
-        settings = PrivacyService.get_privacy_settings(test_player.id)
-
-        assert settings.id == existing.id
-        assert settings.show_email is False
-        assert settings.show_phone is False
-        assert settings.show_classifications is False
-
-    def test_update_privacy_settings(self, db_session, test_player):
-        """Should update existing settings."""
-        # Ensure settings exist
-        PrivacyService.get_privacy_settings(test_player.id)
-
-        updated = PrivacyService.update_privacy_settings(
-            user_id=test_player.id,
-            show_email=True,  # Enable sharing (opt-in)
-            show_statistics=True,  # Enable sharing (opt-in)
-        )
-
-        assert updated.show_email is True
-        assert updated.show_statistics is True
-        # Other fields should remain at default (False for GDPR)
-        assert updated.show_phone is False
-        assert updated.show_recent_matches is False
-
-    def test_update_privacy_settings_creates_if_missing(self, db_session, test_player):
-        """Should create settings if they don't exist on update."""
-        updated = PrivacyService.update_privacy_settings(
-            user_id=test_player.id,
-            show_email=True,  # Enable sharing (opt-in)
-        )
-
-        assert updated is not None
-        assert updated.show_email is True
+        with pytest.raises(KeyError):
+            PrivacyService.can_view_field(None, test_player.id, "boh")
 
 
 class TestPrivacyServiceHideMatch:

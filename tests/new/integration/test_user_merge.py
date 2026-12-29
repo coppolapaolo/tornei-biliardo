@@ -101,15 +101,15 @@ def test_merge_reassigns_match_and_anonymizes_source(app, db_session):
 def test_merge_dedup_one_to_one_row_no_integrity_error(app, db_session):
     """`user_privacy_setting` ammette una riga per utente: resta la sua."""
     admin, source, target = _user("admin"), _user(), _user()
-    db.session.add(UserPrivacySetting(user_id=source.id, show_elo=False))
-    db.session.add(UserPrivacySetting(user_id=target.id, show_elo=True))
+    db.session.add(UserPrivacySetting(user_id=source.id, elo_visibility="solo_io"))
+    db.session.add(UserPrivacySetting(user_id=target.id, elo_visibility="registrati"))
     db.session.commit()
     source_id, target_id = source.id, target.id
 
     UserMergeService.merge_users(source_id, target_id, admin.id)
 
-    righe = {r.user_id: r.show_elo for r in UserPrivacySetting.query.all()}
-    assert righe == {target_id: True}
+    righe = {r.user_id: r.elo_visibility for r in UserPrivacySetting.query.all()}
+    assert righe == {target_id: "registrati"}
 
 
 def test_merge_head_to_head_aborts_and_rolls_back(app, db_session):

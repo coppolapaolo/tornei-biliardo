@@ -2901,6 +2901,7 @@ def _un_anno_di_statistiche(db) -> None:
     from models.tpa.services import TpaRefertoService
     from models.training_sheet.models import TrainingSession, TrainingSheet
     from models.user.privacy_service import PrivacyService
+    from models.user.visibilita import Visibilita
 
     protagonista = _utente_demo(*DEMO_STATISTICHE)
     rivali = [(_utente_demo(nome, email), f) for nome, email, f in DEMO_RIVALI]
@@ -2909,12 +2910,12 @@ def _un_anno_di_statistiche(db) -> None:
     db.session.commit()
 
     # Mostra tutto: il suo è anche il profilo di un altro giocatore nella guida.
-    PrivacyService.update_privacy_settings(
+    PrivacyService.aggiorna_livelli(
         protagonista.id,
-        show_statistics=True,
-        show_recent_matches=True,
-        show_classifications=True,
-        show_challenge_stats=True,
+        dict.fromkeys(
+            ("statistics", "recent_matches", "classifications", "challenge_stats"),
+            Visibilita.REGISTRATI,
+        ),
     )
 
     caso = random.Random(SEED)

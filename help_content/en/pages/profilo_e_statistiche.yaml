@@ -250,8 +250,8 @@ blocks:
   - type: text
     text: >-
       What others see of your profile is up to you: from the privacy settings
-      you can switch off your statistics, your recent matches, your standings,
-      your drill statistics or your Elo. They go off as whole blocks, not one match at a
+      you choose who sees your statistics, your recent matches, your standings,
+      your drill statistics and your Elo. It works for whole blocks, not one match at a
       time, and the official standings do not change either way. See
       [Privacy and data](/aiuto/account/privacy_e_dati).
 
@@ -333,7 +333,7 @@ blocks:
       - q: "Why does one of my individual matches only appear in «All»?"
         a: "Because only one of the two players has signed it. When the other signs too it moves among the confirmed ones; if they reject it, it leaves the statistics until you correct it."
       - q: "Who can see my email address?"
-        a: "No other player. It is stored encrypted and is only used for the app's own messages."
+        a: "No other player, until you choose \"Players\" in the privacy settings. It is stored encrypted."
       - q: "I asked for the password link more than once: which one works?"
         a: "The one that arrived last. Every new request cancels the earlier ones, so an old link that ended up in the wrong hands is no longer any use. The link lasts a day and works once."
       - q: "Someone got into my account: what do I do?"

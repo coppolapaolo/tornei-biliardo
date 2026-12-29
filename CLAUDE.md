@@ -627,6 +627,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [117](docs/adr/ADR-117-una-scheda-si-legge-in-quota.md) | in una scheda ogni voce vale la **quota** di ciò che era ottenibile (`training_sheet/fatto.py`), e la sua posizione è la sua **bilia** ovunque; radar da tre voci con un massimo; una seduta si confronta solo con quelle **prima**; «Metti in una scheda» apre la composizione e non salva |
 | [118](docs/adr/ADR-118-le-pagine-delle-sfide.md) | le pagine delle sfide le compone `models/sfide/`, che **legge soltanto**: `riepilogo.py` la pagina «Sfide», `elenco.py` una riga per sfida, `rivali.py` la mappa degli avversari, gare comprese |
 | [119](docs/adr/ADR-119-gli-esami-sono-una-scala.md) | gli esami sono una **scala**: `Exam.level` facoltativo, ordina e non chiude niente; il prossimo è il gradino dopo il più alto superato (`models/exam/scala.py`); «pronto» = quanto ottiene chi è passato, o il 70% finché non sono tre, ed è un consiglio, mai una soglia |
+| [121](docs/adr/ADR-121-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
 
 ---
 

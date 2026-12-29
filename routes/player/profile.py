@@ -153,15 +153,14 @@ def view_profile(user_id):
         return redirect(url_for("player.profile"))
 
     is_admin = current_user.is_authenticated and current_user.is_admin
-    privacy = PrivacyService.get_privacy_settings(user_id)
+    sguardo = PrivacyService.sguardo(current_user, user_id)
     visibile = Visibile(
         # La curva racconta anche i risultati: vuole tutti e due i permessi.
-        elo=is_admin
-        or (viewer_id is not None and privacy.show_statistics and privacy.show_elo),
-        numeri=is_admin or privacy.show_statistics,
-        partite=is_admin or privacy.show_recent_matches,
-        piazzamenti=is_admin or privacy.show_classifications,
-        allenamento=is_admin or privacy.show_challenge_stats,
+        elo=sguardo.vede("statistics") and sguardo.vede("elo"),
+        numeri=sguardo.vede("statistics"),
+        partite=sguardo.vede("recent_matches"),
+        piazzamenti=sguardo.vede("classifications"),
+        allenamento=sguardo.vede("challenge_stats"),
     )
     domanda = Domanda.di(
         user_id,
@@ -181,8 +180,7 @@ def view_profile(user_id):
     return render_template(
         "player/profile_pubblico.html",
         user=user,
-        privacy=privacy,
-        is_admin=is_admin,
+        sguardo=sguardo,
         visibile=visibile,
         pagina=pagina,
         domanda=domanda,

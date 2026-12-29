@@ -673,7 +673,9 @@ class TestRevisione:
         assert "partite giocate" not in pagina and "partita giocata" not in pagina
 
         db_session.add(
-            UserPrivacySetting(user_id=organizzatore.id, show_statistics=True)
+            UserPrivacySetting(
+                user_id=organizzatore.id, statistics_visibility="registrati"
+            )
         )
         db_session.commit()
         pagina = client.get(f"/admin/gara/{gara.id}").get_data(as_text=True)

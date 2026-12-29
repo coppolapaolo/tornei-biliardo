@@ -6243,6 +6243,19 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
   .c7-stat--7 .c7-scala .c7-linea__campo { height: 260px; }
 }
 
+/* ---------------------------------------------------------------------------
+   La pagina della privacy (ADR-121): un segmento per campo, dal cerchio più
+   stretto al più largo. In cima, che cosa vuol dire ogni parola.
+   --------------------------------------------------------------------------- */
+.c7-privacy__scala {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px;
+  margin: 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.4;
+}
+.c7-privacy__scala dt { font-weight: 800; }
+.c7-privacy__scala dd { margin: 0; color: var(--c7-ink-muted); }
+.c7-privacy__campo { border: 0; margin: 0; min-width: 0; }
+.c7-privacy__campo .c7-seg { background: var(--c7-bg); margin-top: 12px; }
+
 /* --------------------------------------------------------------------------
    Sfide individuali
    -------------------------------------------------------------------------- */

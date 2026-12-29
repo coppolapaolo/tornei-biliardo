@@ -22,8 +22,10 @@ from models.match.models import Match
 from models.player.visibility_service import PlayerVisibilityService
 from models.rating.models import MatchRatingHistory, PlayerRating, RatingSystem
 from models.status_enum import Discipline, GaraStatus, MatchStatus
+from models.user.privacy_models import UserPrivacySetting
 from models.user.privacy_service import PrivacyService
 from models.user.role_enum import UserRole
+from models.user.visibilita import Visibilita
 
 
 @pytest.fixture(autouse=True)
@@ -183,7 +185,7 @@ def _link_partita(match):
 
 
 def _mostra(user, **scelte):
-    PrivacyService.update_privacy_settings(user.id, **scelte)
+    PrivacyService.aggiorna_livelli(user.id, scelte)
 
 
 def _esiti(pagina):
@@ -254,19 +256,19 @@ class TestIlProfiloDiUnAltro:
         assert _esiti(pagina) is None
 
     def test_i_numeri_seguono_la_vista(self, guarda, paolo_e_pietro):
-        _mostra(paolo_e_pietro["paolo"], show_statistics=True)
+        _mostra(paolo_e_pietro["paolo"], statistics=Visibilita.REGISTRATI)
         assert _esiti(guarda(vista="tornei")) == (1, 0, 0)
         assert _esiti(guarda()) == (2, 1, 0)
         assert _esiti(guarda(vista="tutte")) == (3, 1, 0)
 
     def test_i_numeri_non_portano_l_elenco_delle_partite(self, guarda, paolo_e_pietro):
-        _mostra(paolo_e_pietro["paolo"], show_statistics=True)
+        _mostra(paolo_e_pietro["paolo"], statistics=Visibilita.REGISTRATI)
         pagina = guarda()
         assert _link_sfida(paolo_e_pietro["confermata"]) not in pagina
         assert _link_partita(paolo_e_pietro["torneo"]) not in pagina
 
     def test_l_elenco_ha_gare_e_sfide_e_non_i_numeri(self, guarda, paolo_e_pietro):
-        _mostra(paolo_e_pietro["paolo"], show_recent_matches=True)
+        _mostra(paolo_e_pietro["paolo"], recent_matches=Visibilita.REGISTRATI)
         pagina = guarda()
         assert _link_sfida(paolo_e_pietro["confermata"]) in pagina
         assert _link_partita(paolo_e_pietro["torneo"]) in pagina
@@ -275,7 +277,7 @@ class TestIlProfiloDiUnAltro:
     def test_la_sfida_in_attesa_compare_solo_in_tutte_e_col_suo_segno(
         self, guarda, paolo_e_pietro
     ):
-        _mostra(paolo_e_pietro["paolo"], show_recent_matches=True)
+        _mostra(paolo_e_pietro["paolo"], recent_matches=Visibilita.REGISTRATI)
         attesa = _link_sfida(paolo_e_pietro["attesa"])
         assert attesa not in guarda()
         pagina = guarda(vista="tutte")
@@ -284,7 +286,11 @@ class TestIlProfiloDiUnAltro:
 
     def test_una_partita_nascosta_esce_anche_dai_numeri(self, guarda, paolo_e_pietro):
         paolo, torneo = paolo_e_pietro["paolo"], paolo_e_pietro["torneo"]
-        _mostra(paolo, show_statistics=True, show_recent_matches=True)
+        _mostra(
+            paolo,
+            statistics=Visibilita.REGISTRATI,
+            recent_matches=Visibilita.REGISTRATI,
+        )
         PlayerVisibilityService.hide_match(paolo.id, torneo.id)
         pagina = guarda()
         assert _link_partita(torneo) not in pagina
@@ -297,11 +303,11 @@ class TestIlProfiloDiUnAltro:
         paolo = paolo_e_pietro["paolo"]
         torneo, sfida = paolo_e_pietro["torneo"], paolo_e_pietro["confermata"]
         assert torneo.id == sfida.id, "il caso vale solo se i numeri coincidono"
-        _mostra(paolo, show_recent_matches=True)
+        _mostra(paolo, recent_matches=Visibilita.REGISTRATI)
         PlayerVisibilityService.hide_match(paolo.id, torneo.id)
         assert _link_sfida(sfida) in guarda()
 
-    def test_l_elo_vuole_statistiche_ed_elo_accesi(self, app, guarda, paolo_e_pietro):
+    def test_l_elo_vuole_statistiche_ed_elo_aperti(self, guarda, paolo_e_pietro):
         paolo = paolo_e_pietro["paolo"]
         db.session.add(
             MatchRatingHistory(
@@ -315,16 +321,73 @@ class TestIlProfiloDiUnAltro:
         )
         db.session.commit()
 
-        _mostra(paolo, show_recent_matches=True)
+        _mostra(paolo, recent_matches=Visibilita.REGISTRATI)
         assert "1537" not in guarda()
-        _mostra(paolo, show_statistics=True)
+        _mostra(paolo, statistics=Visibilita.REGISTRATI)
         assert "1537" in guarda()
-        # Chi non è entrato vede i numeri, non l'Elo.
-        ospite = _get(app.test_client(), f"/player/profile/{paolo.id}")
-        assert _esiti(ospite) == (2, 1, 0)
-        assert "1537" not in ospite
-        _mostra(paolo, show_elo=False)
+        _mostra(paolo, elo=Visibilita.SOLO_IO)
         assert "1537" not in guarda()
+
+    def test_ogni_livello_apre_a_chi_deve(self, app, paolo_e_pietro):
+        """La scala intera, su un campo: chi non è entrato, chi lo è, l'admin."""
+        paolo, gianni = paolo_e_pietro["paolo"], paolo_e_pietro["gianni"]
+        admin = _player()
+        admin.role = UserRole.ADMIN.value
+        db.session.commit()
+
+        def chi_vede():
+            url = f"/player/profile/{paolo.id}"
+            client = {
+                "ospite": app.test_client(),
+                "registrato": _client_for(app, gianni),
+                "admin": _client_for(app, admin),
+            }
+            return {chi for chi, c in client.items() if _esiti(_get(c, url))}
+
+        _mostra(paolo, statistics=Visibilita.SOLO_IO)
+        assert chi_vede() == {"admin"}
+        _mostra(paolo, statistics=Visibilita.REGISTRATI)
+        assert chi_vede() == {"admin", "registrato"}
+        _mostra(paolo, statistics=Visibilita.TUTTI)
+        assert chi_vede() == {"admin", "registrato", "ospite"}
+
+    def test_guardare_un_profilo_non_scrive_impostazioni(self, guarda):
+        guarda()
+        assert UserPrivacySetting.query.count() == 0
+
+
+@pytest.mark.integration
+class TestLaPaginaDellaPrivacy:
+    URL = "/player/privacy-settings"
+
+    def test_salva_i_livelli_e_li_ripropone(self, app, paolo_e_pietro):
+        paolo = paolo_e_pietro["paolo"]
+        client = _client_for(app, paolo)
+
+        risposta = client.post(self.URL, data={"statistics": "tutti", "elo": "solo_io"})
+
+        assert risposta.status_code == 302
+        livelli = PrivacyService.livelli_di(paolo.id)
+        assert livelli["statistics"] is Visibilita.TUTTI
+        assert livelli["elo"] is Visibilita.SOLO_IO
+        assert livelli["email"] is Visibilita.SOLO_IO, "non era nel modulo"
+        pagina = _get(client, self.URL)
+        assert 'name="statistics" value="tutti" checked' in pagina
+
+    def test_i_contatti_non_offrono_tutti(self, app, paolo_e_pietro):
+        paolo = paolo_e_pietro["paolo"]
+        client = _client_for(app, paolo)
+        pagina = _get(client, self.URL)
+        assert 'name="phone" value="registrati"' in pagina
+        assert 'name="phone" value="tutti"' not in pagina
+
+        # Nemmeno con una richiesta scritta a mano.
+        client.post(self.URL, data={"phone": "tutti"})
+        assert PrivacyService.livelli_di(paolo.id)["phone"] is Visibilita.SOLO_IO
+
+    def test_un_livello_inventato_e_una_richiesta_sbagliata(self, app, paolo_e_pietro):
+        client = _client_for(app, paolo_e_pietro["paolo"])
+        assert client.post(self.URL, data={"elo": "boh"}).status_code == 400
 
 
 @pytest.mark.integration
@@ -366,7 +429,7 @@ class TestEloNellaPaginaDellaPartita:
             "1421",
         ]
 
-        _mostra(paolo, show_elo=False)
+        _mostra(paolo, elo=Visibilita.SOLO_IO)
 
         assert _elo_nella_pagina(_get(_client_for(app, gianni), pagina)) == ["1421"]
         assert "1537" in _elo_nella_pagina(_get(_client_for(app, paolo), pagina))
