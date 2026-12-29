@@ -22,8 +22,9 @@
 {% endblock %}
 
 {% block content %}
-{# Il disegno e il pulsante, poi la propria storia, poi tutto il resto. #}
-<div class="c7-cols">
+{# Il disegno e il pulsante, poi la propria storia, poi tutto il resto. Sul
+   computer il tavolo sta a sinistra e i propri numeri a destra. #}
+<div class="c7-cols c7-cols--pari">
   <div class="c7-stack">
     {% include "challenge/_challenge_detail.html" %}
     <div class="c7-rows__sub">
@@ -31,15 +32,18 @@
       {{ ex.social(popularity) }}
       {%- if not challenge.is_active %} · {{ _("non più attiva") }}{% endif -%}
     </div>
-    {# L'amministratore non prova gli esercizi: è una funzione di gioco. #}
-    {% if not current_user.is_admin and challenge.is_active %}
-    <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-primary w-100">
-      <i class="fas fa-play"></i>&nbsp;{{ _("Allenati") }}
-    </a>
-    {% endif %}
   </div>
 
-  <div class="c7-stack c7-sections">
+  <div class="c7-stack c7-sections c7-cols__alta">
+
+    {# L'amministratore non prova gli esercizi: è una funzione di gioco. #}
+    {% if not current_user.is_admin and challenge.is_active %}
+    <div class="c7-comando">
+      <a href="{{ url_for('challenge.training_session', challenge_id=challenge.id) }}" class="btn btn-primary btn-lg w-100">
+        <i class="fas fa-play"></i>&nbsp;{{ _("Allenati") }}
+      </a>
+    </div>
+    {% endif %}
 
     {# ---------- La tua storia ---------- #}
     {% if storia.cifra is not none %}
@@ -150,15 +154,14 @@
       {% if difficolta.has_estimate %}
       <div class="c7-rows__row">
         <div class="c7-rows__main">
-          <div class="c7-rows__title">
-            {%- if challenge.declared_level %}{{ _("Livello %(n)s dichiarato", n=challenge.declared_level) }}
-            {%- else %}{{ _("Livello non dichiarato") }}{% endif -%}
-          </div>
+          <div class="c7-rows__title">{{ _("Dai risultati è un livello %(n)s", n=difficolta.level) }}</div>
           <div class="c7-rows__sub">
-            {{- difficolta.sentence or ngettext("dai risultati di %(num)s giocatore", "dai risultati di %(num)s giocatori", difficolta.players) -}}
+            {%- if not challenge.declared_level %}{{ _("chi l'ha creato non ha detto quale sia") }}
+            {%- elif challenge.declared_level == difficolta.level %}{{ _("come dice chi l'ha creato") }}
+            {%- else %}{{ _("chi l'ha creato dice %(n)s", n=challenge.declared_level) }}{% endif -%}
           </div>
         </div>
-        <span class="c7-state c7-state--{{ 'warn' if difficolta.harder else 'ok' }}">{{ _("misurato %(n)s", n=difficolta.level) }}</span>
+        <span class="c7-num-lg">{{ difficolta.quota }}%</span>
       </div>
       {% endif %}
       {% if storia.provato %}
@@ -175,6 +178,9 @@
     </section>
     {% endif %}
 
+  </div>
+
+  <div class="c7-stack c7-sections">
     {# ---------- Il tuo voto (D6): solo chi ha provato ----------
        Le bilie compaiono a chi ha almeno una prova conclusa; agli altri non si
        mostra un comando spento, si dice perché non c'è. Il permesso vero lo
@@ -261,6 +267,14 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script>
+  window.challengeFavoriteMessages = {
+    favAdd: {{ _("Aggiungi ai preferiti")|tojson }},
+    favRemove: {{ _("Rimuovi dai preferiti")|tojson }},
+    favError: {{ _("Non è stato possibile aggiornare i preferiti.")|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/challenge-favorite.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script>
   window.challengeRatingMessages = {
     removeHint: {{ _("Tocca di nuovo la tua bilia per toglierlo")|tojson }},

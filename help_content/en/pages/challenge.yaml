@@ -108,8 +108,11 @@ blocks:
   - type: text
     text: >-
       Tapping a card opens the drill's page. Under the title you read its level
-      and skills. Then come the layout, the instructions, how it is recorded and
-      the **«Practise»** button. Above the button you find who created it, the
+      and skills. On a phone the layout is shown close up, around the balls: the
+      button with the **arrows to the corners** opens the whole table full
+      screen, and the **heart** adds the drill to your favourites. The
+      **«Practise»** button is always in view. Below the instructions you find
+      who created it, the
       **rating** and **how many players tried it**: the two numbers go together,
       because a 4.8 from three people weighs less than a 4.5 from two hundred.
 

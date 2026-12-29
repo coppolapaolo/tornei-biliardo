@@ -220,6 +220,10 @@ def _player_lines(user_id: Optional[int]) -> Dict[int, PlayerLine]:
     return righe
 
 
+def is_favorite(challenge: Challenge, user_id: int) -> bool:
+    return challenge.id in _favorite_ids(user_id)
+
+
 def _favorite_ids(user_id: Optional[int]) -> set[int]:
     if not user_id:
         return set()

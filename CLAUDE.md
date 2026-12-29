@@ -622,6 +622,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [112](docs/adr/ADR-112-l-allenamento-si-confronta-sugli-stessi-esercizi.md) | l'allenamento si confronta **sugli stessi esercizi** fatti in tutti e due i periodi, e ogni esercizio pesa uno (`models/andamento/confronto.py`); vale per il radar e per gli obiettivi su un'abilità; emenda l'ADR-068 |
 | [113](docs/adr/ADR-113-la-seduta-preparata.md) | «Quanto tempo hai?» prepara una seduta: è una scheda con `is_one_off`, nell'elenco solo finché la seduta è aperta; tenerla o modificarla la rende una scheda come le altre. La proposta non scrive niente (`models/training_sheet/preparata.py`) |
 | [114](docs/adr/ADR-114-le-pagine-delle-sfide.md) | le pagine delle sfide le compone `models/sfide/`, che **legge soltanto**: `riepilogo.py` la pagina «Sfide», `elenco.py` una riga per sfida, `rivali.py` la mappa degli avversari, gare comprese |
+| [115](docs/adr/ADR-115-il-disegno-visto-da-vicino.md) | un disegno si ritaglia **solo sapendo dove sono le bilie** (`models/challenge/inquadratura.py`, dalla scena); le foto restano intere (ADR-087); si passa sempre dalla macro `disegno` |
 
 ---
 

@@ -7,6 +7,7 @@ arrivi sulla prova.
 
 from __future__ import annotations
 
+import json
 import re
 import uuid
 
@@ -218,3 +219,60 @@ def test_ho_finito_racconta_oggi_e_la_nota_torna_li(app, client):
     risposta = client.post(nota.group(), data={"notes": "Tavolo 4"})
     assert risposta.location.endswith(fine)
     assert "Tavolo 4" in client.get(fine).get_data(as_text=True)
+
+
+SCENA_NELL_ANGOLO = {
+    "v": 4,
+    "orient": "h",
+    "items": [
+        {"id": "a", "type": "ball", "ball": "cue", "x": 101, "y": 273},
+        {"id": "b", "type": "ball", "ball": "1", "x": 51, "y": 199},
+    ],
+}
+
+
+def test_un_esercizio_disegnato_si_vede_da_vicino(app, client):
+    """La scena dice dove sono le bilie, quindi il ritaglio non ne perde (ADR-115)."""
+    with app.app_context():
+        esercizio = _esercizio(f"Disegnato {uuid.uuid4().hex[:5]}")
+        db.session.get(Challenge, esercizio).diagram_scene = json.dumps(
+            SCENA_NELL_ANGOLO
+        )
+        db.session.commit()
+        player = _utente()
+    _login(client, player)
+
+    pagina = client.get(f"/challenges/{esercizio}").get_data(as_text=True)
+    assert "--larghezza:" in pagina
+    assert "is-intero" not in pagina
+
+
+def test_una_foto_si_vede_intera(app, client):
+    """Di una foto non si sa dove siano le bilie: non si ritaglia (ADR-087)."""
+    with app.app_context():
+        esercizio = _esercizio(f"Foto {uuid.uuid4().hex[:5]}")
+        player = _utente()
+    _login(client, player)
+
+    pagina = client.get(f"/challenges/{esercizio}").get_data(as_text=True)
+    assert "is-intero" in pagina
+    assert "--larghezza:" not in pagina
+
+
+def test_il_cuore_sta_anche_sulla_pagina_dell_esercizio(app, client):
+    with app.app_context():
+        esercizio = _esercizio(f"Cuore {uuid.uuid4().hex[:5]}")
+        player = _utente()
+    _login(client, player)
+
+    indirizzo = f"/challenges/{esercizio}"
+    cuore = re.compile(r"<button[^>]*data-favorite[^>]*>")
+
+    def acceso() -> bool:
+        trovato = cuore.search(client.get(indirizzo).get_data(as_text=True))
+        assert trovato is not None
+        return 'aria-pressed="true"' in trovato.group()
+
+    assert not acceso()
+    client.post(f"{indirizzo}/favorite")
+    assert acceso()

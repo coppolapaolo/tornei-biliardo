@@ -25,6 +25,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **I disegni degli esercizi si vedono da vicino.** Nell'elenco, in «Oggi» e
+  sulla pagina dell'esercizio l'immagine si stringe sulle bilie, così la
+  disposizione si riconosce anche sul telefono; un tocco apre il tavolo a
+  schermo intero, girato per il lungo. Le foto restano intere, perché di una
+  foto l'app non sa dove siano le bilie. Sulla pagina dell'esercizio «Allenati»
+  è sempre a portata di pollice, il cuore c'è anche lì, e sul computer il tavolo
+  sta accanto ai tuoi risultati, più grande sui monitor larghi (ADR-115).
 - **Il profilo dice chi sei, le statistiche dicono come giochi.** Il tuo profilo
   ha gli ultimi dodici mesi in quattro numeri, e ogni numero apre la sua sezione
   delle statistiche. Il profilo di un altro giocatore mostra le stesse carte, in
