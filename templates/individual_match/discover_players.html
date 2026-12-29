@@ -1,217 +1,111 @@
 {% extends "base.html" %}
+{% import "components/_settimana.html" as giorni with context %}
+{% import "components/_sfide.html" as sfide with context %}
+{% from "components/_dove_giochi.html" import foglio_dove_giochi %}
 
-{% block title %}{{ _("Trova giocatori") }} - {{ config.APP_NAME }}{% endblock %}
+{% block title %}{{ _("Trova un avversario") }} - {{ config.APP_NAME }}{% endblock %}
 
 {% block page_back %}
-<a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.manage_availability') }}"
-   aria-label="{{ _('Torna alle disponibilità') }}"><i class="fas fa-arrow-left"></i></a>
+<a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.dashboard') }}"
+   aria-label="{{ _('Torna alle sfide individuali') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
-{% block page_title %}{{ _("Trova giocatori") }}{% endblock %}
-{% block page_sub %}{{ _("Chi è disponibile, sala per sala") }}{% endblock %}
+{% block page_title %}{{ _("Trova un avversario") }}{% endblock %}
+{% block page_sub %}
+{%- if ricerca.testo %}{{ _("Risultati per «%(testo)s»", testo=ricerca.testo) }}
+{%- elif zona %}{{ _("Entro %(km)s km da %(citta)s", km=zona.raggio_km, citta=zona.nome) }}
+{%- else %}{{ _("Chi ha detto dove e quando gioca") }}{% endif %}
+{% endblock %}
 
-{# Richiesta di match a un giocatore trovato: sta chiusa finché non serve —
-   aprirla è una scelta, e aperte tutte insieme la pagina diventa un modulo
-   lungo quanto l'elenco. #}
-{% macro player_row(player, place) %}
-{% set collapse_id = "request-%s-%s"|format(player.user_id, place|replace(' ', '')|replace('.', '')) %}
-<div class="c7-rows__row" style="flex-wrap:wrap">
-  <span class="c7-avatar">{{ player.username[:2]|upper }}</span>
-  <div class="c7-rows__main">
-    <div class="c7-rows__title">{{ player.username }}</div>
-    {% if player.preferred_times %}
-    <div class="c7-rows__sub"><i class="fas fa-clock"></i> <span class="c7-num">{{ player.preferred_times }}</span></div>
-    {% endif %}
-  </div>
-  <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="collapse"
-          data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
-    <i class="fas fa-paper-plane"></i>&nbsp;{{ _("Sfida") }}
-  </button>
-
-  <div class="collapse w-100" id="{{ collapse_id }}">
-    <form method="POST"
-          action="{{ url_for('individual_match.request_availability_match', target_user_id=player.user_id) }}"
-          class="c7-stack" style="gap:12px;margin-top:14px">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <input type="hidden" name="location" value="{{ place }}">
-      <div class="d-flex gap-2">
-        <div class="flex-fill">
-          <label class="form-label" for="{{ collapse_id }}-date">{{ _("Data") }}</label>
-          <input type="date" class="form-control" id="{{ collapse_id }}-date" name="proposed_date">
-        </div>
-        <div style="width:40%">
-          <label class="form-label" for="{{ collapse_id }}-time">{{ _("Ora") }}</label>
-          <input type="time" class="form-control" id="{{ collapse_id }}-time" name="proposed_time">
-        </div>
-      </div>
-      <div>
-        <label class="form-label" for="{{ collapse_id }}-msg">{{ _("Messaggio (opzionale)") }}</label>
-        <input type="text" class="form-control" id="{{ collapse_id }}-msg" name="message"
-               placeholder="{{ _('Ci vediamo lì?') }}">
-      </div>
-      <button type="submit" class="btn btn-primary">
-        <i class="fas fa-paper-plane"></i>&nbsp;{{ _("Invia la richiesta") }}
-      </button>
-    </form>
-  </div>
-</div>
-{% endmacro %}
-
-{% macro venue_group(group) %}
-<section class="c7-stack">
-  <div class="c7-sechead">
-    <h2>{{ group.name }}</h2>
-    {% if group.distance_km is not none %}
-    <span class="c7-sechead__note"><span class="c7-num">{{ group.distance_km }}</span> km</span>
-    {% endif %}
-    <span class="c7-sechead__more" style="pointer-events:none">
-      {{ ngettext("%(n)s giocatore", "%(n)s giocatori", group.players|length, n=group.players|length) }}
+{% macro candidato(c) %}
+<article class="c7-card c7-chiamata">
+  <div class="c7-chiamata__testa">
+    <span class="c7-avatar">{{ c.giocatore.username[:2]|upper }}</span>
+    <div class="flex-fill">
+      <div class="c7-chiamata__titolo">{{ c.giocatore.username }}</div>
+      {% for p in c.presenze[:3] %}
+      <div class="c7-chiamata__sub">{{ p.sala }}{% if p.distanza %} · {{ p.distanza }}{% endif %}{% if p.fascia %} · {{ p.fascia }}{% endif %}</div>
+      {% else %}
+      <div class="c7-chiamata__sub">{{ _("Non ha detto quando gioca") }}</div>
+      {% endfor %}
+    </div>
+    {% if c.ultime %}
+    <span class="c7-esiti align-self-center" role="img" aria-label="{{ _('Fra voi due, le ultime: %(vinte)s vinte su %(num)s', vinte=c.ultime|select('equalto', 'won')|list|length, num=c.ultime|length) }}">
+      {%- for esito in c.ultime %}<i class="is-{{ esito }}"></i>{% endfor -%}
     </span>
+    {% endif %}
   </div>
-  <div class="c7-rows">
-    {% for player in group.players %}{{ player_row(player, group.name) }}{% endfor %}
+  {% if c.giorni %}
+  {% set insieme = _("Ci siete tutti e due: %(giorni)s", giorni=c.comuni_scritti) if c.comuni else _("Nessun giorno in comune") if ricerca.miei_giorni else "" %}
+  {{ giorni.giorni_in_comune(settimana, c.giorni, c.comuni, insieme or c.giorni_scritti) }}
+  {% if insieme %}<p class="c7-stat__nota">{{ insieme }}</p>{% endif %}
+  {% endif %}
+  <div class="c7-chiamata__risposte">
+    <a class="btn btn-primary" href="{{ url_for('individual_match.create_proposal', opponent_id=c.giocatore.id, location=c.sala, scheduled_at=c.quando.isoformat(timespec='minutes') if c.quando) }}">{{ _("Sfida") }}</a>
+    {% if c.ultime %}<a class="btn btn-secondary" href="{{ url_for('individual_match.testa_a_testa', user_id=c.giocatore.id) }}">{{ _("Testa a testa") }}</a>{% endif %}
   </div>
-</section>
+</article>
 {% endmacro %}
 
 {% block content %}
-{# Il prototipo non copre questa schermata: è un elenco con filtri, quindi
-   segue la forma della 8a (elenco gare) — filtri in una card in cima,
-   risultati raggruppati come elenco a righe. #}
-<div class="c7-stack c7-sections">
-
-  {# ---------- Filtri ---------- #}
-  <div class="c7-card">
-    <div class="mb-3">
-      <label for="radius_km" class="form-label">{{ _("Quanto lontano") }}</label>
-      <div class="d-flex gap-2">
-        <input type="number" class="form-control" id="radius_km" name="radius_km"
-               min="1" max="100" value="{{ radius_km }}" style="max-width:110px">
-        <button type="button" class="btn btn-primary flex-fill" onclick="findNearMe()">
-          <i class="fas fa-location-crosshairs"></i>&nbsp;{{ _("Vicino a me") }}
-        </button>
-      </div>
-      <div id="geo-status" class="form-text"></div>
-    </div>
-
-    <form method="GET" action="{{ url_for('individual_match.discover_players') }}">
-      <label for="venue_id" class="form-label">{{ _("Oppure una sala") }}</label>
-      <div class="d-flex gap-2">
-        <select class="form-select" id="venue_id" name="venue_id">
-          <option value="">{{ _("Tutte le sale") }}</option>
-          {% for venue in active_venues %}
-          <option value="{{ venue.id }}" {% if venue_filter == venue.id %}selected{% endif %}>
-            {{ venue.name }}{% if venue.city %} — {{ venue.city }}{% endif %}
-          </option>
-          {% endfor %}
-        </select>
-        <button type="submit" class="btn btn-secondary c7-btn-narrow">{{ _("Filtra") }}</button>
-      </div>
-    </form>
-
-    {% if venue_filter or proximity_active %}
-    <a href="{{ url_for('individual_match.discover_players') }}" class="btn btn-secondary w-100 mt-3">
-      {{ _("Mostra tutte le sale") }}
-    </a>
-    {% endif %}
-  </div>
-
-  {% if proximity_active %}
-  <div class="c7-flash c7-flash--info c7-flash--compact">
-    <span class="c7-flash__ico"><i class="fas fa-location-dot"></i></span>
-    <div class="c7-flash__body">
-      <div class="c7-flash__text">
-        {%- if proximity_origin == 'gps' %}
-        {{ _("Ordinate per distanza dalla tua posizione, entro %(r)s km", r=radius_km) }}
-        {%- else %}
-        {{ _("Posizione non disponibile: uso la tua città, entro %(r)s km", r=radius_km) }}
-        {%- endif %}
-      </div>
-    </div>
-  </div>
-  {% endif %}
-
-  {# ---------- Proposte aperte vicine ---------- #}
-  {% if near_proposals %}
-  <section class="c7-stack">
-    <div class="c7-sechead"><h2>{{ _("Proposte aperte vicino a te") }}</h2></div>
-    <div class="c7-rows">
-      {% for item in near_proposals %}
-      <div class="c7-rows__row">
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ item.proposal.location_display }}</div>
-          <div class="c7-rows__sub">{{ item.proposal.scheduled_at|datetime_local }}</div>
-        </div>
-        <span class="c7-state c7-state--info"><span class="c7-num">{{ item.distance_km }}</span>&nbsp;km</span>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  {# ---------- Risultati ---------- #}
-  {% if not venue_groups and not placeless_groups %}
-  <div class="c7-empty">
-    <div class="c7-empty__ico"><i class="fas fa-compass"></i></div>
-    <div class="c7-empty__title">{{ _("Nessun giocatore disponibile") }}</div>
-    <p class="c7-empty__text">
-      {{ _("Prova ad allargare il raggio o a togliere il filtro sulla sala. Puoi anche segnare le tue disponibilità: chi cerca vede anche te.") }}
-    </p>
-    <div class="c7-empty__actions">
-      <a href="{{ url_for('individual_match.manage_availability') }}" class="btn btn-primary">
-        {{ _("Le mie disponibilità") }}
-      </a>
-    </div>
-  </div>
-  {% endif %}
-
-  {% for group in venue_groups %}{{ venue_group(group) }}{% endfor %}
-
-  {% if placeless_groups %}
-  <section class="c7-stack">
-    <div class="c7-sechead">
-      <h2>{{ _("Sale senza posizione") }}</h2>
-      <span class="c7-sechead__note">{{ _("non ordinabili per distanza") }}</span>
-    </div>
-    {% for group in placeless_groups %}
-    <div class="c7-stack">
-      <div class="c7-label">{{ group.name }}</div>
-      <div class="c7-rows">
-        {% for player in group.players %}{{ player_row(player, group.name) }}{% endfor %}
-      </div>
+{# Sul telefono prima la ricerca e i miei giorni, poi le persone; sul computer
+   le persone a sinistra e il resto accanto. #}
+<div class="c7-cols c7-trova">
+  <div class="c7-stack order-2 order-lg-1">
+    {% for c in ricerca.candidati %}{{ candidato(c) }}{% else %}
+    <div class="c7-empty">
+      <div class="c7-empty__ico"><i class="fas fa-compass"></i></div>
+      {% if ricerca.testo %}
+      <div class="c7-empty__title">{{ _("Nessun giocatore con questo nome") }}</div>
+      <p class="c7-empty__text">{{ _("Prova con una parte del nome, o col nome della sala dove gioca.") }}</p>
+      {% elif ricerca.mostra == 'insieme' %}
+      <div class="c7-empty__title">{{ _("Nessuno negli stessi giorni") }}</div>
+      <p class="c7-empty__text">{{ _("Guarda chi gioca più vicino: a una data ci si mette d'accordo.") }}</p>
+      <div class="c7-empty__actions"><a class="btn btn-primary" href="{{ url_for('individual_match.discover_players', mostra='vicini') }}">{{ _("Più vicini") }}</a></div>
+      {% else %}
+      <div class="c7-empty__title">{{ _("Qui ancora nessuno") }}</div>
+      <p class="c7-empty__text">{{ _("Cerca un giocatore per nome, allarga la zona, o manda una proposta aperta: arriva a chi gioca in quella sala.") }}</p>
+      <div class="c7-empty__actions"><a class="btn btn-primary" href="{{ url_for('individual_match.create_proposal', proposal_type='open') }}">{{ _("Proponi a chiunque") }}</a></div>
+      {% endif %}
     </div>
     {% endfor %}
-  </section>
-  {% endif %}
+  </div>
+
+  <div class="c7-stack order-1 order-lg-2">
+    <section class="c7-card">
+      <form method="GET" class="c7-trova__cerca" role="search">
+        <input type="search" name="q" class="form-control" value="{{ ricerca.testo }}"
+               placeholder="{{ _('Nome o sala') }}" aria-label="{{ _('Cerca per nome o sala') }}">
+        <button type="submit" class="btn btn-secondary" aria-label="{{ _('Cerca') }}"><i class="fas fa-magnifying-glass"></i></button>
+      </form>
+      <div class="d-flex flex-wrap gap-2">
+        {% for scelta in scelte %}
+        {% set attiva = not ricerca.testo and scelta == ricerca.mostra %}
+        <a class="c7-pill{{ ' is-active' if attiva }}" {{ 'aria-current=true' if attiva }}
+           href="{{ url_for('individual_match.discover_players', mostra=scelta.value) }}">{{ scelta.nome }}</a>
+        {% endfor %}
+        <button type="button" class="c7-pill" data-bs-toggle="modal" data-bs-target="#doveGiochi" data-help="trova-zona">
+          <i class="fas fa-location-dot" aria-hidden="true"></i>&nbsp;{{ _("%(citta)s, %(km)s km", citta=zona.nome, km=zona.raggio_km) if zona else _("Dove giochi?") }}
+        </button>
+      </div>
+    </section>
+
+    <section class="c7-card c7-card--accent c7-adesso">
+      {% if ricerca.miei_giorni %}
+      <h2 data-help="trova-giorni">{{ _("Tu ci sei %(giorni)s", giorni=ricerca.miei_giorni_scritti) }}</h2>
+      <p>{{ _("D'oro i giorni che avete in comune. Chi cerca un avversario vede anche te.") }}</p>
+      {% else %}
+      <h2 data-help="trova-giorni">{{ _("Quando giochi di solito?") }}</h2>
+      <p>{{ _("Dillo una volta: vedi chi c'è negli stessi giorni, e chi cerca trova anche te.") }}</p>
+      {% endif %}
+      <a class="btn btn-light w-100 mt-3" href="{{ url_for('individual_match.manage_availability') }}">
+        {{ _("Cambia i tuoi giorni") if ricerca.miei_giorni else _("Scegli sala e giorni") }}
+      </a>
+    </section>
+  </div>
 </div>
+{{ foglio_dove_giochi(citta_vive, modo="zona", next=url_for('individual_match.discover_players'), raggi=raggi, raggio=(zona.raggio_km if zona else None)) }}
 {% endblock %}
 
 {% block scripts %}
-<script>
-function findNearMe() {
-  var radius = document.getElementById('radius_km').value || 20;
-  var status = document.getElementById('geo-status');
-  var base = {{ url_for('individual_match.discover_players')|tojson }};
-  if (!navigator.geolocation) {
-    status.textContent = {{ _("Geolocalizzazione non supportata dal browser.")|tojson }};
-    return;
-  }
-  status.textContent = {{ _("Rilevamento della posizione…")|tojson }};
-  navigator.geolocation.getCurrentPosition(function (pos) {
-    var u = new URL(base, window.location.origin);
-    u.searchParams.set('near_lat', pos.coords.latitude);
-    u.searchParams.set('near_lng', pos.coords.longitude);
-    u.searchParams.set('radius_km', radius);
-    window.location = u.toString();
-  }, function () {
-    var hasCity = {{ has_home_city|tojson }};
-    if (hasCity) {
-      var u = new URL(base, window.location.origin);
-      u.searchParams.set('radius_km', radius);
-      window.location = u.toString();
-    } else {
-      status.textContent = {{ _("Posizione non disponibile. Imposta una città nel profilo o filtra per sala.")|tojson }};
-    }
-  });
-}
-</script>
+<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

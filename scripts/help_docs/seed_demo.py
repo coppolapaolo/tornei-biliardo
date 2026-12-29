@@ -2644,6 +2644,10 @@ def _sfide_terzi_e_riscatti(db, players) -> dict:
 #: schermate la cita per id, quindi non deve cambiare.
 CITTA_DELLA_SALA = ("Udine", 3165072)
 
+#: In che giorni giocano (0 è domenica) e da che ora: settimane diverse, così
+#: in «Trova un avversario» si vedono i giorni in comune.
+QUANDO_GIOCANO = [([2, 4, 6], 20), ([1, 4], 21), ([2, 3, 6], 18), ([0, 5], 17)]
+
 #: Chi organizza da sé la sua prima gara (ADR-089): un utente nuovo, perché il
 #: ruolo che si prende cambierebbe le figure di chiunque altro.
 DEMO_ORGANIZZATORE = ("Matteo Furlan", "matteo.furlan@example.com")
@@ -2687,12 +2691,17 @@ def _citta_e_zona(db, players, venue) -> None:
     citta = db.session.get(Citta, citta_id)
     if citta is None or citta.nome != nome:
         raise RuntimeError(f"{nome} non è più la città {citta_id} dell'elenco")
-    for player in players[1:]:
+    for player, (giorni, dalle) in zip(players[1:], itertools.cycle(QUANDO_GIOCANO)):
         player.home_city = citta.nome
         player.home_city_id = citta.id
         db.session.add(
             UserLocationAvailability(
-                user_id=player.id, billiard_hall_id=venue.id, is_available=True
+                user_id=player.id,
+                billiard_hall_id=venue.id,
+                is_available=True,
+                available_days=json.dumps(giorni),
+                preferred_time_start=time(dalle),
+                preferred_time_end=time(23),
             )
         )
     db.session.commit()

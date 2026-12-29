@@ -44,6 +44,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   Sfide chiede «L'avete giocata?», e dopo sette giorni senza risposta la toglie
   dalle cose da fare. La pagina delle proposte divide chi aspetta te da chi
   aspetti tu, con le proposte chiuse in fondo.
+- **«Trova un avversario» mostra i giorni in cui ci siete tutti e due.** I giorni
+  sono rombi sulla sponda, d'oro quelli in comune; accanto al nome, com'è andata
+  le ultime volte. Si cerca nella tua zona, oppure per nome dappertutto, anche fra
+  chi non ha detto quando gioca. «Sfida» apre la proposta già piena, con la sua
+  sala e il primo giorno buono. «Quando giochi di solito» si compila toccando i
+  rombi.
 - **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
   cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 16:54+0000\n"
+"POT-Creation-Date: 2026-12-29 16:55+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -213,7 +213,6 @@ msgstr ""
 
 #: models/campionato/showcase_view.py:230
 #: models/competition/showcase_view.py:485
-#: templates/individual_match/availability.html:17
 msgid "V"
 msgstr ""
 
@@ -1092,7 +1091,9 @@ msgstr ""
 #: templates/components/_dove_giochi.html:140
 #: templates/components/_sequence_editor.html:76
 #: templates/direttore/_foglio_esercizio.html:107
-#: templates/exam/examiners.html:33 templates/sheet/readers.html:54
+#: templates/exam/examiners.html:33
+#: templates/individual_match/availability.html:51
+#: templates/sheet/readers.html:54
 msgid "Togli"
 msgstr ""
 
@@ -3379,7 +3380,7 @@ msgstr ""
 msgid "Rivedi le partite"
 msgstr ""
 
-#: models/individual_match/availability_service.py:62
+#: models/individual_match/availability_service.py:61
 #, python-format
 msgid "Non ho capito la fascia oraria «%(testo)s». Scrivila come 18:00-22:00."
 msgstr ""
@@ -4703,7 +4704,6 @@ msgid "Nuova Proposta di Partita"
 msgstr ""
 
 #: models/notification/factory.py:259
-#, python-format
 msgid "Ti propone un'altra data"
 msgstr ""
 
@@ -5131,7 +5131,7 @@ msgid "la tua prima gara"
 msgstr ""
 
 #: models/percorsi/registro.py:88 templates/individual_match/dashboard.html:248
-#: templates/individual_match/discover_players.html:27
+#: templates/individual_match/discover_players.html:43
 #: templates/individual_match/match_detail.html:9
 msgid "Sfida"
 msgstr ""
@@ -5872,6 +5872,23 @@ msgstr[1] ""
 msgid "%(giorno)s: %(mio)s–%(suo)s"
 msgstr ""
 
+#: models/sfide/trovare.py:50
+msgid "Quando ci sono anch'io"
+msgstr ""
+
+#: models/sfide/trovare.py:51
+#: templates/individual_match/discover_players.html:63
+msgid "Più vicini"
+msgstr ""
+
+#: models/sfide/trovare.py:52
+msgid "Mai sfidati"
+msgstr ""
+
+#: models/sfide/trovare.py:180
+msgid "tutti i giorni"
+msgstr ""
+
 #: models/squadra/service.py:140
 msgid ""
 "Il primo turno è già partito: il tabellone è estratto e la squadra non è "
@@ -6107,7 +6124,6 @@ msgstr ""
 #: templates/components/_match_info.html:50
 #: templates/components/_nearby_gare.html:130
 #: templates/components/_new_gara_modal.html:138
-#: templates/individual_match/discover_players.html:38
 #: templates/public/garas_list.html:11 templates/public/garas_list.html:39
 msgid "Data"
 msgstr ""
@@ -6117,7 +6133,6 @@ msgstr ""
 #: templates/components/_gara_edit_form.html:46
 #: templates/components/_new_gara_modal.html:144
 #: templates/exam/request_detail.html:92 templates/exam/request_form.html:67
-#: templates/individual_match/discover_players.html:42
 msgid "Ora"
 msgstr ""
 
@@ -9597,48 +9612,29 @@ msgstr ""
 msgid "Richiesta ritirata."
 msgstr ""
 
-#: routes/individual_match/availability.py:89
+#: routes/individual_match/availability.py:98
 msgid "Devi selezionare una sala"
 msgstr ""
 
-#: routes/individual_match/availability.py:109
-#: routes/individual_match/availability.py:154
+#: routes/individual_match/availability.py:118
 #, python-format
 msgid "Sala #%(id)s"
 msgstr ""
 
-#: routes/individual_match/availability.py:114
+#: routes/individual_match/availability.py:123
 #, python-format
 msgid "Disponibilità aggiornata per %(loc)s"
 msgstr ""
 
-#: routes/individual_match/availability.py:226
-msgid "La località è obbligatoria per richiedere una sfida"
-msgstr ""
-
-#: routes/individual_match/availability.py:245
-msgid "Formato data/ora non valido"
-msgstr ""
-
-#: routes/individual_match/availability.py:269
-#, python-format
-msgid "Utente #%(id)s"
-msgstr ""
-
-#: routes/individual_match/availability.py:274
-#, python-format
-msgid "Richiesta di sfida inviata a %(name)s"
-msgstr ""
-
-#: routes/individual_match/availability.py:295
+#: routes/individual_match/availability.py:177
 msgid "Record non trovato"
 msgstr ""
 
-#: routes/individual_match/availability.py:296
+#: routes/individual_match/availability.py:178
 msgid "Disponibilità non trovata"
 msgstr ""
 
-#: routes/individual_match/availability.py:301
+#: routes/individual_match/availability.py:183
 msgid "Disponibilità rimossa"
 msgstr ""
 
@@ -10571,6 +10567,7 @@ msgstr ""
 #: templates/components/_playoff_scoring_form.html:28
 #: templates/components/_preset_modulo.html:47
 #: templates/direttore/_squadre_categorie.html:271
+#: templates/individual_match/availability.html:55
 #: templates/individual_match/edit_match.html:119
 #: templates/istruttore/gruppo.html:166
 #: templates/player/privacy_settings.html:52
@@ -11245,7 +11242,9 @@ msgstr ""
 msgid "Sale, giocatori e gare della tua zona"
 msgstr ""
 
-#: templates/components/_dove_giochi.html:61 templates/vicino_a_te.html:50
+#: templates/components/_dove_giochi.html:61
+#: templates/individual_match/discover_players.html:87
+#: templates/vicino_a_te.html:50
 msgid "Dove giochi?"
 msgstr ""
 
@@ -11709,7 +11708,6 @@ msgstr ""
 
 #: templates/admin/accessi.html:96
 #: templates/components/_history_filters.html:166
-#: templates/individual_match/discover_players.html:107
 #: templates/public/campionatos_list.html:33
 msgid "Filtra"
 msgstr ""
@@ -13022,7 +13020,6 @@ msgid "Classifica esercizi"
 msgstr ""
 
 #: templates/admin/gara_challenge_classification.html:23
-#: templates/individual_match/discover_players.html:67
 #, python-format
 msgid "%(n)s giocatore"
 msgid_plural "%(n)s giocatori"
@@ -14431,7 +14428,7 @@ msgstr ""
 
 #: templates/admin/venue_detail.html:30
 #: templates/components/_a_cosa_giocate.html:92
-#: templates/individual_match/availability.html:125
+#: templates/individual_match/availability.html:70
 #: templates/individual_match/edit_match.html:51
 #: templates/individual_match/scored_match.html:110
 #: templates/player/venue_detail.html:12
@@ -16263,8 +16260,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/challenge/catalog.html:42 templates/help/_ui.html:47
-#: templates/help/search.html:5 templates/public/campionatos_list.html:20
-#: templates/sheet/readers.html:77
+#: templates/help/search.html:5
+#: templates/individual_match/discover_players.html:78
+#: templates/public/campionatos_list.html:20 templates/sheet/readers.html:77
 msgid "Cerca"
 msgstr ""
 
@@ -16471,7 +16469,6 @@ msgid "Spento, l'esercizio non si propone più a nessuno; le prove fatte restano
 msgstr ""
 
 #: templates/challenge/form.html:98
-#: templates/individual_match/availability.html:111
 msgid "Salva le modifiche"
 msgstr ""
 
@@ -21574,6 +21571,11 @@ msgstr ""
 msgid "Nessun esercizio da aggiungere."
 msgstr ""
 
+#: templates/components/_settimana.html:20 templates/player/avvisi.html:39
+#: templates/sheet/compose.html:170
+msgid "Giorni"
+msgstr ""
+
 #: templates/components/_sfide.html:17
 #: templates/public/regolamento_gara.html:20
 #, python-format
@@ -21585,7 +21587,6 @@ msgid "Ci sto"
 msgstr ""
 
 #: templates/components/_sfide.html:35
-#, python-format
 msgid "Altra data"
 msgstr ""
 
@@ -26401,7 +26402,6 @@ msgid ""
 msgstr ""
 
 #: templates/exam/request_form.html:93
-#: templates/individual_match/discover_players.html:52
 msgid "Invia la richiesta"
 msgstr ""
 
@@ -27087,140 +27087,70 @@ msgstr ""
 msgid "Partite recenti"
 msgstr ""
 
-#: templates/individual_match/availability.html:3
-#: templates/individual_match/availability.html:9
-#: templates/individual_match/dashboard.html:282
-#: templates/individual_match/discover_players.html:161
-msgid "Le mie disponibilità"
-msgstr ""
-
-#: templates/individual_match/availability.html:7
-#: templates/individual_match/matches.html:10
-#: templates/individual_match/proposals.html:9
-msgid "Torna alle sfide individuali"
-msgstr ""
-
+#: templates/individual_match/availability.html:4
 #: templates/individual_match/availability.html:10
-msgid "Dove e quando sei disponibile a giocare"
+#: templates/individual_match/dashboard.html:282
+msgid "Quando giochi di solito"
 msgstr ""
 
-#: templates/individual_match/availability.html:13
+#: templates/individual_match/availability.html:8
+msgid "Torna a «Trova un avversario»"
+msgstr ""
+
+#: templates/individual_match/availability.html:11
+msgid "Le tue sale, i giorni e l'ora"
+msgstr ""
+
+#: templates/individual_match/availability.html:14
+#: templates/individual_match/availability.html:88
 #: templates/individual_match/dashboard.html:260
 #: templates/individual_match/dashboard.html:281
-#: templates/individual_match/discover_players.html:3
-#: templates/individual_match/discover_players.html:9
-msgid "Trova giocatori"
+#: templates/individual_match/discover_players.html:6
+#: templates/individual_match/discover_players.html:12
+msgid "Trova un avversario"
 msgstr ""
 
-#: templates/individual_match/availability.html:17
-msgid "L"
+#: templates/individual_match/availability.html:25
+msgid "Dalle"
 msgstr ""
 
-#: templates/individual_match/availability.html:17
-msgid "M"
+#: templates/individual_match/availability.html:29
+msgid "Alle"
 msgstr ""
 
-#: templates/individual_match/availability.html:17
-msgid "G"
+#: templates/individual_match/availability.html:51
+#, python-format
+msgid "Togli %(sala)s"
 msgstr ""
 
-#: templates/individual_match/availability.html:17
-msgid "S"
-msgstr ""
-
-#: templates/individual_match/availability.html:17
-msgid "D"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Dom"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Lun"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Mar"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Mer"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Gio"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Ven"
-msgstr ""
-
-#: templates/individual_match/availability.html:18
-msgid "Sab"
-msgstr ""
-
-#: templates/individual_match/availability.html:40
-msgid "Fascia oraria"
-msgstr ""
-
-#: templates/individual_match/availability.html:43
-msgid "Ora di inizio e di fine, separate da un trattino"
-msgstr ""
-
-#: templates/individual_match/availability.html:58
-msgid "Le tue sale"
+#: templates/individual_match/availability.html:54
+msgid "Nessun giorno scelto: vale tutta la settimana."
 msgstr ""
 
 #: templates/individual_match/availability.html:65
-msgid "Nessuna disponibilità"
-msgstr ""
-
-#: templates/individual_match/availability.html:67
-msgid ""
-"Aggiungi qui sotto la sala dove giochi di solito: gli altri giocatori ti "
-"troveranno e le proposte arriveranno già compatibili."
-msgstr ""
-
-#: templates/individual_match/availability.html:85
-msgid "Tutti i giorni"
-msgstr ""
-
-#: templates/individual_match/availability.html:92
-#: templates/individual_match/availability.html:93
-msgid "Rimuovi questa sala"
-msgstr ""
-
-#: templates/individual_match/availability.html:107
-#: templates/individual_match/availability.html:135
-#: templates/player/avvisi.html:39 templates/sheet/compose.html:170
-msgid "Giorni"
-msgstr ""
-
-#: templates/individual_match/availability.html:119
 msgid "Aggiungi una sala"
 msgstr ""
 
-#: templates/individual_match/availability.html:127
+#: templates/individual_match/availability.html:65
+msgid "In che sala giochi?"
+msgstr ""
+
+#: templates/individual_match/availability.html:72
 msgid "Scegli una sala…"
 msgstr ""
 
-#: templates/individual_match/availability.html:142
+#: templates/individual_match/availability.html:79
 msgid "Aggiungi la sala"
 msgstr ""
 
-#: templates/individual_match/availability.html:149
-msgid "Perché serve"
+#: templates/individual_match/availability.html:86
+msgid "A cosa serve"
 msgstr ""
 
-#: templates/individual_match/availability.html:151
+#: templates/individual_match/availability.html:87
 msgid ""
-"Gli avversari vedono solo i giorni che hai segnato: le proposte arrivano "
-"già compatibili e si chiude in un messaggio."
-msgstr ""
-
-#: templates/individual_match/availability.html:156
-msgid "Trova giocatori disponibili"
+"Chi cerca un avversario vede le tue sale, i giorni e l'ora, e ti propone "
+"una data che può andarti bene. Mai la tua posizione."
 msgstr ""
 
 #: templates/individual_match/create_proposal.html:4
@@ -27235,7 +27165,6 @@ msgstr ""
 
 #: templates/individual_match/create_proposal.html:12
 #: templates/individual_match/proposal_detail.html:64
-#, python-format
 msgid "Proponi un'altra data"
 msgstr ""
 
@@ -27447,7 +27376,6 @@ msgid "La sfida con %(name)s viene annullata, anche per l'altro giocatore."
 msgstr ""
 
 #: templates/individual_match/dashboard.html:139
-#, python-format
 msgid "Non l'abbiamo giocata"
 msgstr ""
 
@@ -27508,6 +27436,7 @@ msgid "Siete pari."
 msgstr ""
 
 #: templates/individual_match/dashboard.html:247
+#: templates/individual_match/discover_players.html:44
 #: templates/individual_match/match_detail.html:264
 msgid "Testa a testa"
 msgstr ""
@@ -27537,86 +27466,113 @@ msgid_plural "%(num)d giocate"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/individual_match/discover_players.html:7
-msgid "Torna alle disponibilità"
-msgstr ""
-
 #: templates/individual_match/discover_players.html:10
-msgid "Chi è disponibile, sala per sala"
+#: templates/individual_match/matches.html:10
+#: templates/individual_match/proposals.html:9
+msgid "Torna alle sfide individuali"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:47
-msgid "Messaggio (opzionale)"
+#: templates/individual_match/discover_players.html:14
+#, python-format
+msgid "Risultati per «%(testo)s»"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:49
-msgid "Ci vediamo lì?"
+#: templates/individual_match/discover_players.html:15
+#, python-format
+msgid "Entro %(km)s km da %(citta)s"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:85
-msgid "Quanto lontano"
+#: templates/individual_match/discover_players.html:16
+msgid "Chi ha detto dove e quando gioca"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:90
-msgid "Vicino a me"
+#: templates/individual_match/discover_players.html:28
+msgid "Non ha detto quando gioca"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:32
+#, python-format
+msgid "Fra voi due, le ultime: %(vinte)s vinte su %(num)s"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:38
+#, python-format
+msgid "Ci siete tutti e due: %(giorni)s"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:38
+msgid "Nessun giorno in comune"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:58
+msgid "Nessun giocatore con questo nome"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:59
+msgid "Prova con una parte del nome, o col nome della sala dove gioca."
+msgstr ""
+
+#: templates/individual_match/discover_players.html:61
+msgid "Nessuno negli stessi giorni"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:62
+msgid "Guarda chi gioca più vicino: a una data ci si mette d'accordo."
+msgstr ""
+
+#: templates/individual_match/discover_players.html:65
+msgid "Qui ancora nessuno"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:66
+msgid ""
+"Cerca un giocatore per nome, allarga la zona, o manda una proposta "
+"aperta: arriva a chi gioca in quella sala."
+msgstr ""
+
+#: templates/individual_match/discover_players.html:67
+msgid "Proponi a chiunque"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:77
+msgid "Nome o sala"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:77
+#: templates/public/storico_gare.html:25
+msgid "Cerca per nome o sala"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:87
+#, python-format
+msgid "%(citta)s, %(km)s km"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:94
+#, python-format
+msgid "Tu ci sei %(giorni)s"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:95
+msgid "D'oro i giorni che avete in comune. Chi cerca un avversario vede anche te."
 msgstr ""
 
 #: templates/individual_match/discover_players.html:97
-msgid "Oppure una sala"
+msgid "Quando giochi di solito?"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:100
-msgid "Tutte le sale"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:113
-msgid "Mostra tutte le sale"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:124
-#, python-format
-msgid "Ordinate per distanza dalla tua posizione, entro %(r)s km"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:126
-#, python-format
-msgid "Posizione non disponibile: uso la tua città, entro %(r)s km"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:136
-msgid "Proposte aperte vicino a te"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:155
-msgid "Nessun giocatore disponibile"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:157
+#: templates/individual_match/discover_players.html:98
 msgid ""
-"Prova ad allargare il raggio o a togliere il filtro sulla sala. Puoi "
-"anche segnare le tue disponibilità: chi cerca vede anche te."
+"Dillo una volta: vedi chi c'è negli stessi giorni, e chi cerca trova "
+"anche te."
 msgstr ""
 
-#: templates/individual_match/discover_players.html:172
-msgid "Sale senza posizione"
+#: templates/individual_match/discover_players.html:101
+msgid "Cambia i tuoi giorni"
 msgstr ""
 
-#: templates/individual_match/discover_players.html:173
-msgid "non ordinabili per distanza"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:195
-msgid "Geolocalizzazione non supportata dal browser."
-msgstr ""
-
-#: templates/individual_match/discover_players.html:198
-msgid "Rilevamento della posizione…"
-msgstr ""
-
-#: templates/individual_match/discover_players.html:212
-msgid ""
-"Posizione non disponibile. Imposta una città nel profilo o filtra per "
-"sala."
+#: templates/individual_match/discover_players.html:101
+msgid "Scegli sala e giorni"
 msgstr ""
 
 #: templates/individual_match/edit_match.html:5
@@ -30855,10 +30811,6 @@ msgstr ""
 
 #: templates/public/storico_gare.html:14
 msgid "Gare e campionati conclusi"
-msgstr ""
-
-#: templates/public/storico_gare.html:25
-msgid "Cerca per nome o sala"
 msgstr ""
 
 #: templates/public/storico_gare.html:33

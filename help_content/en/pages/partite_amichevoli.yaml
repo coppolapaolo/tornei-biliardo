@@ -430,14 +430,14 @@ blocks:
 
   - type: text
     text: >-
-      If you have nobody particular in mind, you can declare **where and when
-      you are available**: which venues you usually play at and on what days
-      and times. Other players available at the same venues will see you when
-      they look for an opponent.
+      If you have nobody particular in mind, say **when you usually play**:
+      at which venues, on what days and at what time. Anyone who opens **Find
+      an opponent** in your area sees you, with the days you have in common
+      already marked. [How it works](/aiuto/giocare/sale_e_disponibilita).
 
   - type: shot
-    shot: sale-biliardo
-    caption: "The list of registered venues: this is where you declare which ones you are available at."
+    shot: trova-giocatori
+    caption: "«Find an opponent»: in gold, the days when you are both there."
 
   - type: note
     tone: tip
