@@ -29,6 +29,8 @@
 {%- if match.location_display %} <span class="c7-sep">·</span> {{ match.location_display }}{% endif %}
 {% endblock %}
 
+{% block notifiche_ogni_ms %}3000{% endblock %}
+
 {% block content %}
 {# Stati tradotti: erano `status.value.replace('_',' ').title()`, cioe'
    "In Progress" e "Scheduled" in inglese. La mappa e' condivisa con la

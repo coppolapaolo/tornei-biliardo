@@ -73,7 +73,6 @@ class TrainingGoalService:
 
     # ── scritture ──────────────────────────────────────────────────────────
     @staticmethod
-    @transactional(domain="obiettivo")
     def refresh(user_id: int) -> List[TrainingGoal]:
         """Timbra gli obiettivi che risultano raggiunti. Restituisce quelli timbrati.
 
@@ -82,15 +81,32 @@ class TrainingGoalService:
         derivata è successa, e lo fa una volta sola per obiettivo. Senza,
         «raggiunto» sarebbe uno stato che si accende e si spegne col variare
         della media, e la data non esisterebbe.
+
+        Prima si legge: quasi sempre non c'è niente da timbrare, e una pagina
+        che non scrive non deve occupare la scrittura del database.
         """
+        if not TrainingGoalService._da_timbrare(user_id):
+            return []
+        return TrainingGoalService._timbra(user_id)
+
+    @staticmethod
+    def _da_timbrare(user_id: int) -> List[TrainingGoal]:
+        """Gli obiettivi aperti che risultano raggiunti adesso."""
+        return [
+            goal
+            for goal in TrainingGoalService.active(user_id)
+            if (corrente := valore_corrente(goal)) is not None
+            and corrente >= goal.target
+        ]
+
+    @staticmethod
+    @transactional(domain="obiettivo")
+    def _timbra(user_id: int) -> List[TrainingGoal]:
         adesso = utc_now()
-        timbrati = []
-        for goal in TrainingGoalService.active(user_id):
-            corrente = valore_corrente(goal)
-            if corrente is not None and corrente >= goal.target:
-                goal.reached_at = adesso
-                timbrati.append(goal)
-        return timbrati
+        raggiunti = TrainingGoalService._da_timbrare(user_id)
+        for goal in raggiunti:
+            goal.reached_at = adesso
+        return raggiunti
 
     @staticmethod
     @transactional(domain="obiettivo")

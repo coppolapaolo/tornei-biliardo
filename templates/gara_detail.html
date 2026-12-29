@@ -27,6 +27,8 @@
 {% block page_sub %}{{ gara_head.sub(gara) }}{% endblock %}
 {% block page_actions %}{{ gara_head.actions(gara) }}{% endblock %}
 
+{% block notifiche_ogni_ms %}3000{% endblock %}
+
 {% block content %}
 {# Phase flags are pre-computed in `models/pagina_gara/`:
    is_ssr_phase, show_ssr_section, is_gara_ending, has_scores. #}

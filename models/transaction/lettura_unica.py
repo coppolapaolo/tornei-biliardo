@@ -9,7 +9,8 @@ Vale solo per chi apre una pagina, e finisce prima di qualsiasi scrittura: chi
 chiede di scrivere tenendo già un blocco di lettura viene rifiutato subito da
 SQLite (ADR-106). Perciò la chiude il gestore delle transazioni quando prende
 il turno, e per le scritture fatte senza di lui la chiude `_prima_di_un_comando`.
-Chiusa, non si riapre: il resto della richiesta legge una query alla volta.
+Chiusa mentre la pagina si compone, non si riapre: il resto della richiesta
+legge una query alla volta.
 """
 
 from __future__ import annotations
@@ -27,12 +28,10 @@ _COMANDI_CHE_LEGGONO = ("SELECT", "WITH", "PRAGMA", "EXPLAIN")
 
 
 def leggi_le_pagine_in_una_transazione(app: Flask) -> None:
-    """Va chiamata dopo gli altri `before_request`: alcuni scrivono."""
-
-    @app.before_request
-    def _apri() -> None:
-        if request.method in ("GET", "HEAD") and request.endpoint != "static":
-            apri_lettura(db.session.connection())
+    """Va chiamata prima di registrare gli altri `before_request`: leggono anche
+    loro, e nei controlli degli aggiornamenti in diretta sono quasi tutto il
+    lavoro."""
+    app.before_request(leggi_in_una_transazione)
 
     @app.teardown_request
     def _chiudi(_errore: BaseException | None) -> None:
@@ -45,6 +44,16 @@ def leggi_le_pagine_in_una_transazione(app: Flask) -> None:
         sessione = db.session()
         if sessione.in_transaction() and sessione.is_active:
             chiudi_lettura(sessione.connection())
+
+
+def leggi_in_una_transazione() -> None:
+    """Se la richiesta apre una pagina, da qui legge in una transazione sola.
+
+    Richiamarla è innocuo, e serve dopo i `before_request` che ogni tanto
+    scrivono: scrivendo hanno chiuso quella aperta all'inizio.
+    """
+    if request.method in ("GET", "HEAD") and request.endpoint != "static":
+        apri_lettura(db.session.connection())
 
 
 def apri_lettura(connessione: Connection) -> None:

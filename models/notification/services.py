@@ -260,24 +260,33 @@ class NotificationService:
         return count
 
     @staticmethod
-    @transactional(domain="notification")
     def mark_pending_as_sent(user_id: int) -> int:
         """Mark all PENDING notifications as SENT for a user.
 
         Called when the user views the notifications page.
         Returns the number of notifications updated.
-        """
-        notifications = Notification.query.filter_by(
-            user_id=user_id, status=NotificationStatus.PENDING
-        ).all()
 
-        count = 0
+        Prima si legge: una pagina che non ha niente da segnare non deve
+        occupare la scrittura del database.
+        """
+        if NotificationService._pending(user_id).first() is None:
+            return 0
+        return NotificationService._mark_pending_as_sent(user_id)
+
+    @staticmethod
+    def _pending(user_id: int):
+        return Notification.query.filter_by(
+            user_id=user_id, status=NotificationStatus.PENDING
+        )
+
+    @staticmethod
+    @transactional(domain="notification")
+    def _mark_pending_as_sent(user_id: int) -> int:
+        notifications = NotificationService._pending(user_id).all()
         for notification in notifications:
             notification.status = NotificationStatus.SENT
             notification.sent_at = utc_now()
-            count += 1
-
-        return count
+        return len(notifications)
 
     @staticmethod
     def get_unread_count(user_id: int) -> int:
@@ -508,7 +517,6 @@ class NotificationService:
         return preference
 
     @staticmethod
-    @transactional(domain="notification")
     def auto_delete_for_user(user_id: int, default_days: Optional[int] = None) -> int:
         """Cancella TUTTE le notifiche scadute dell'utente (qualsiasi tipo).
 
@@ -520,6 +528,8 @@ class NotificationService:
         A differenza di `auto_delete_by_user_preferences` (per-tipo), qui la
         finestra globale si applica a tutti i tipi di notifica (bug 16:
         "cancella tutte quelle scadute").
+
+        Prima si legge, come `mark_pending_as_sent`.
         """
         days = NotificationService.get_global_auto_delete_days(user_id)
         if days is None:
@@ -528,9 +538,16 @@ class NotificationService:
             return 0
 
         cutoff_date = utc_now() - timedelta(days=days)
-        old_notifications = Notification.query.filter(
+        if NotificationService._da_cancellare(user_id, cutoff_date).first() is None:
+            return 0
+        return NotificationService._cancella_vecchie(user_id, cutoff_date)
+
+    @staticmethod
+    def _da_cancellare(user_id: int, prima_di: datetime):
+        """Le notifiche già viste, o scadute, nate prima di quel momento."""
+        return Notification.query.filter(
             Notification.user_id == user_id,
-            Notification.created_at <= cutoff_date,
+            Notification.created_at <= prima_di,
             Notification.status.in_(  # type: ignore[attr-defined]
                 [
                     NotificationStatus.READ,
@@ -538,10 +555,12 @@ class NotificationService:
                     NotificationStatus.EXPIRED,
                 ]
             ),
-        ).all()
+        )
 
-        count = len(old_notifications)
-        for notification in old_notifications:
+    @staticmethod
+    @transactional(domain="notification")
+    def _cancella_vecchie(user_id: int, prima_di: datetime) -> int:
+        vecchie = NotificationService._da_cancellare(user_id, prima_di).all()
+        for notification in vecchie:
             db.session.delete(notification)
-
-        return count
+        return len(vecchie)

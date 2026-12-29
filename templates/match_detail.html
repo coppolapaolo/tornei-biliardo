@@ -21,6 +21,8 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
 {% block page_sub %}{{ match_head.sub(match) }}{% endblock %}
 {% block page_actions %}{{ match_head.actions(match) }}{% endblock %}
 
+{% block notifiche_ogni_ms %}3000{% endblock %}
+
 {% block content %}
 {# Il guscio 7c cambia impaginazione a 992px (compaiono la barra laterale e
    la seconda colonna, sparisce la nav flottante): le alternative

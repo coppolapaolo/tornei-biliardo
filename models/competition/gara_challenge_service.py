@@ -392,6 +392,11 @@ class GaraChallengeService:
         return GaraChallengeClassification.calculate_for_gara(gara_id)
 
     @staticmethod
+    def classifica_di_adesso(gara_id: int) -> List[GaraChallengeClassification]:
+        """La classifica da mostrare, senza salvarla."""
+        return GaraChallengeClassification.calcola(gara_id)
+
+    @staticmethod
     def get_gara_challenge_classification(
         gara_id: int,
     ) -> List[GaraChallengeClassification]:
