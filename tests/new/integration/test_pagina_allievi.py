@@ -229,6 +229,35 @@ def test_il_filtro_per_gruppo_restringe_l_elenco(client, luca, paolo):
     assert fuori.username not in corpo
 
 
+def test_la_riga_apre_la_pagina_dell_allievo_e_li_si_toglie_dal_gruppo(
+    client, luca, paolo
+):
+    _scheda_aperta_a(paolo, luca)
+    gruppo = GruppoService.crea(luca, "Base 1")
+    GruppoService.aggiungi(gruppo.id, luca, paolo.id)
+    _entra(client, luca)
+
+    elenco = client.get(f"/istruttore/gruppi/{gruppo.id}").get_data(as_text=True)
+    assert f"/istruttore/allievi/{paolo.id}" in elenco
+    assert "Togli" not in elenco
+
+    pagina = client.get(f"/istruttore/allievi/{paolo.id}").get_data(as_text=True)
+    assert "Togli dal gruppo" in pagina
+    assert "Dai una scheda" in pagina
+
+    risposta = client.post(
+        f"/istruttore/allievi/{paolo.id}/gruppo", data={"group_id": ""}
+    )
+    assert risposta.headers["Location"].endswith(f"/istruttore/allievi/{paolo.id}")
+    assert gruppo.active_members == []
+
+
+def test_chi_non_ti_e_allievo_non_ha_una_pagina(client, luca, paolo):
+    _entra(client, luca)
+
+    assert client.get(f"/istruttore/allievi/{paolo.id}").status_code == 404
+
+
 # ── produzione ──────────────────────────────────────────────────────────────
 
 

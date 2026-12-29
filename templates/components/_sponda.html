@@ -1,0 +1,13 @@
+{# templates/components/_sponda.html — 7c
+   La sponda del tavolo: un rombo per giorno, d'oro se ci si è allenati.
+   Con `href` è un collegamento. #}
+{% macro sponda(settimana, nome, href='') -%}
+<{{ 'a' if href else 'div' }} class="c7-sponda"
+   {%- if href %} href="{{ href }}"{% else %} role="img"{% endif %} aria-label="{{ nome }}">
+  {% for giorno in settimana %}
+  <span class="c7-sponda__giorno{{ ' is-fatto' if giorno.allenato }}{{ ' is-oggi' if giorno.oggi }}" aria-hidden="true">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/><path d="M18 7l8 11l-8 11l-8 -11z"/></svg>{{ giorno.nome }}
+  </span>
+  {% endfor %}
+</{{ 'a' if href else 'div' }}>
+{%- endmacro %}

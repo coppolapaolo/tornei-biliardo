@@ -10,6 +10,7 @@ ti ha già aperto una scheda, e non aprono niente a nessuno.
 """
 
 from .allievi_view import Allievi, RigaAllievo, Segnale, build_allievi
+from .allievo_view import Allievo, build_allievo
 from .assegnazioni import MAX_MESSAGGIO, AssegnazioneService
 from .gruppi import GruppoService
 from .gruppo_view import (
@@ -31,6 +32,7 @@ from .viste import Legame, allievi_di, istruttori_di
 
 __all__ = [
     "Allievi",
+    "Allievo",
     "AssegnazioneService",
     "EsitoProposta",
     "GruppoService",
@@ -47,6 +49,7 @@ __all__ = [
     "TrainingGroupMember",
     "allievi_di",
     "build_allievi",
+    "build_allievo",
     "build_gruppo",
     "cerca_istruttori",
     "esiti_dei_corsi",

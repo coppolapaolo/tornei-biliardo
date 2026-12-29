@@ -48,7 +48,9 @@ blocks:
           On the group's page, under **«Among those who opened a sheet to
           you»**, there is the list of who is still free: a tap on **«Add»** and
           they are in. Nobody sits in two groups — putting them in one takes
-          them out of the other, with no need to remove them first.
+          them out of the other, with no need to remove them first. Just to
+          remove them, tap their name: on their page there is **«Remove from the
+          group»**.
 
   - type: heading
     id: scheda_comune
@@ -111,7 +113,7 @@ blocks:
 
   - type: shot
     shot: istruttore-gruppo
-    caption: "A course: what week it has reached, the numbers at the top, the sheet it has in common and who is in it."
+    caption: "A course: what week it has reached, the average at the top, the sheet it has in common and who is in it."
 
   - type: options
     items:

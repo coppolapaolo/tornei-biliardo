@@ -3,8 +3,8 @@ section: insegnare
 kind: approfondimento
 audience: [giocatore]
 minutes: 5
-summary: "Who has opened a sheet to you, split into those awaiting a decision, those worth a look and those doing fine — and how to give someone a sheet."
-screens: [istruttore.allievi, istruttore.dai_scheda]
+summary: "Who has opened a sheet to you: who to start with, who is improving, who is doing fine, each person's page and how to give a sheet."
+screens: [istruttore.allievi, istruttore.allievo, istruttore.dai_scheda]
 related: [i_gruppi_di_allievi, diventare_istruttore, aprire_la_scheda_a_un_istruttore]
 
 blocks:
@@ -17,12 +17,19 @@ blocks:
 
   - type: shot
     shot: istruttore-allievi
-    caption: "«My students»: who has just opened a sheet, who has reached a level up, who is worth a look and who is doing fine."
+    caption: "«My students»: the person to start with at the top, then who is worth a look, who is improving and who is doing fine."
 
   - type: text
     text: >-
-      The page splits people into **three**, and repeats at the top those who
-      arrived recently. The three sections are not judgements: they are
+      At the top, in the dark panel, there is **one person only**: the one to
+      start with. It is whoever awaits a decision from you, otherwise whoever
+      has been away longest, otherwise whoever is stuck. Below are the others,
+      split into **four** sections. Tap a row and that person's page opens: the
+      commands are there.
+
+  - type: text
+    text: >-
+      The sections are not judgements: they are
       definitions, and this page writes them out in full — because a list that
       says «is improving» without saying how it decided is a list you cannot
       trust.
@@ -33,9 +40,9 @@ blocks:
 
   - type: text
     text: >-
-      People who opened a sheet to you **in the last seven days**. It is not a
-      fourth section: they are the same people you find further down, repeated
-      at the top because that is the moment when there is something to do — put
+      People who opened a sheet to you **in the last seven days**. It is not an
+      extra section: they are the same people you find in the others, repeated
+      because that is the moment when there is something to do — put
       them in a group, or give them a sheet. After the week, the row disappears
       from here and stays where it was.
 
@@ -48,7 +55,7 @@ blocks:
       There is no estimate here: there is a **threshold that has been held**. A
       sheet can declare a level, how much it takes to pass it, and for how many
       sessions in a row. When the student gets there, and their sheet says a
-      person signs it off, they appear here — with the totals of the last
+      person signs it off, they appear here, and first — with the totals of the last
       sessions and the threshold underneath, so the number can be checked by
       eye.
 
@@ -60,6 +67,10 @@ blocks:
       the threshold on its own, or an instructor. With the threshold on its own
       the level up was stamped the moment it was held, and there is nothing to
       press: that is why those sheets never come here.
+
+  - type: text
+    text: >-
+      On their page you find the two commands:
 
   - type: options
     items:
@@ -107,16 +118,44 @@ blocks:
       **not** absent: they are new, and they belong to the section above.
 
   - type: heading
+    id: crescita
+    title: "Improving"
+
+  - type: text
+    text: >-
+      People who **beat their own best** in their last session. Under the name
+      you see the new total and the previous one. It takes at least two earlier
+      sessions: the second one ever is a record half of the time, and it says
+      nothing. It is a good moment to write to them.
+
+  - type: heading
     id: bene
     title: "All good"
 
   - type: text
     text: >-
       «All good» **is not a measure**: it is the remainder — everyone who is
-      not awaiting a decision and has not set anything off. Precisely because
+      not awaiting a decision, has not set a record and has not set anything off. Precisely because
       the name is generous, under each name there is no judgement but a fact
       you can check: **when they last trained** and **how many sessions they
       have closed in the last four weeks**.
+
+  - type: heading
+    id: allievo
+    title: "A student's page"
+
+  - type: shot
+    shot: istruttore-allievo
+    caption: "A student's page: the last session of the sheet they opened to you, what to go back to and what is rising, the seven days and the group."
+
+  - type: list
+    title: "What you find there"
+    items:
+      - "**The last session** of the sheet, with the line of the earlier ones. If they opened more than one sheet to you, pick which one at the top."
+      - "**Where they are strong, where not**: a drawing with one point per exercise, when there are at least three exercises."
+      - "**What to go back to and what is rising**: the exercises that moved most in the last session."
+      - "**The seven days**: a gold diamond for each day with a session. Only the sheets they opened to you count: an empty diamond does not mean they did not train."
+      - "**The group**: tap one to put them there, or **«Remove from the group»**."
 
   - type: heading
     id: dare
@@ -124,7 +163,7 @@ blocks:
 
   - type: text
     text: >-
-      Beside each student there is **«Give a sheet»**. What you offer is a
+      On each student's page there is **«Give a sheet»**. What you offer is a
       sheet of **yours**, already built: so the first step is to build, under
       **Sheets**, the one you run in the hall — the list of exercises, the «how
       much of it» for each, and level and threshold if you need them.
@@ -147,7 +186,8 @@ blocks:
         text: >-
           A notification goes out. **They decide**: the sheet is only born if
           they take it, and it is born theirs. Until they answer, the row in
-          the list says *waiting*, and you can **withdraw** it.
+          the list says *proposal waiting*; from their page you can **withdraw**
+          it.
 
   - type: note
     tone: warning
@@ -176,10 +216,10 @@ blocks:
           only they can reopen it to you.
       - q: "Is a student showing up twice?"
         a: >-
-          At the top, among those who arrived recently, yes: that section is a
-          repetition. In the three real sections everyone sits in one only, the
-          one of the strongest signal — the level up before anything else, then
-          absence, then a plateau.
+          Among those who arrived recently, yes: that section is a repetition.
+          In the others everyone sits in one only, the one of the strongest
+          signal — the level up before anything else, then absence, then a
+          plateau, then a record.
       - q: "Why can I not see how many sessions they did against the planned ones?"
         a: >-
           Because «planned» does not exist. A sheet declares weeks and days,
@@ -188,5 +228,5 @@ blocks:
       - q: "Do I see my students' overall training picture?"
         a: >-
           No. The link is with the **sheet**: you see the sessions of the
-          sheets they opened to you, and nothing else. Radars, goals and Elo
-          stay theirs.
+          sheets they opened to you, and nothing else. Free training, goals and Elo
+          stay theirs. The drawing on their page is the one of the sheet.

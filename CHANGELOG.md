@@ -44,6 +44,16 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   quando la partita riceve il tavolo, e di nuovo se il direttore lo cambia. Chi
   aspetta che se ne liberi uno sa intanto chi ha di fronte, e chi ha la X lo sa
   subito. Si spegne da **Avvisi sul telefono**, voce «Il tuo turno».
+- **Ogni allievo ha la sua pagina.** Chi insegna apre «I miei allievi» e trova
+  per prima la persona da cui cominciare: chi aspetta un passaggio di livello, o
+  chi manca da più tempo. Sotto c'è una sezione nuova, «In crescita», per chi ha
+  appena superato il suo massimo. Ogni riga apre la pagina di quella persona:
+  l'ultima seduta, il disegno di dove è forte, che cosa va ripreso, i sette
+  giorni, le schede. I comandi stanno lì, compreso «Togli dal gruppo», e
+  l'elenco torna leggibile. La pagina conta solo le schede che l'allievo ha
+  aperto, e lo dice. Rifatte anche le pagine dei gruppi e la scelta della scheda
+  da dare, che ora si vede dai disegni.
+
 - **Gli esami sono una scala.** Chi compone un esame può dargli un livello: gli
   esami a livelli si vedono uno sopra l'altro, ognuno col suo sigillo, d'oro se
   è superato. In cima c'è quello che viene adesso, con una bilia per esercizio:

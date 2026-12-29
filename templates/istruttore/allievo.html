@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+{% import "sheet/_pezzi.html" as pezzi with context %}
+{% from "components/_sponda.html" import sponda with context %}
+
+{# Un allievo (`models/istruttore/allievo_view.py`): com'è messo nella scheda che
+   ti ha aperto, che cosa va ripreso, i suoi sette giorni, e i gesti: dargli una
+   scheda, confermare un passaggio, metterlo in un gruppo o toglierlo.
+
+   Si legge solo dalle schede che ha aperto, e la pagina lo dice (ADR-069). #}
+
+{% block title %}{{ persona.username }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('istruttore.allievi') }}"
+   aria-label="{{ _('Torna agli allievi') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ persona.username }}{% endblock %}
+{% block page_sub %}
+  {%- if vista.riga.gruppo %}{{ vista.riga.gruppo.name }}{% else %}{{ _("Ti ha aperto una scheda") }}{% endif -%}
+{% endblock %}
+
+{% block content %}
+{% set segnale = vista.riga.segnale %}
+{% set registro = vista.registro %}
+<div class="c7-cols c7-cols--pari">
+<div class="c7-stack">
+
+  {# Più schede: una alla volta. #}
+  {% if vista.riga.schede|length > 1 %}
+  <nav class="c7-hscroll" aria-label="{{ _('Quale scheda') }}">
+    {% for scheda in vista.riga.schede %}
+    <a class="c7-pill{{ ' is-active' if scheda.id == vista.scheda.id }}"
+       href="{{ url_for('istruttore.allievo', user_id=persona.id, scheda=scheda.id) }}">{{ scheda.name }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {# ── Come sta andando ───────────────────────────────────────────────── #}
+  <section class="c7-card c7-card--accent c7-ultima">
+    <div class="c7-kicker">{{ vista.scheda.name }}</div>
+    {% if registro.esito %}
+    <div class="c7-ultima__riga">
+      <div class="c7-fine__cifra"><b>{{ registro.esito.cifra }}</b><span>{{ registro.esito.accanto }}</span></div>
+      {% if registro.linea %}{{ g.soglia(registro.linea, _("Le ultime sedute")) }}{% endif %}
+    </div>
+    {% endif %}
+    <p class="c7-fine__frase">{% if segnale.scheda and segnale.scheda.id != vista.scheda.id %}{{ segnale.scheda.name }}: {% endif %}{{ segnale.frase }}</p>
+  </section>
+
+  {% if registro.radar %}
+  <section class="c7-card" data-grafico>
+    <h2 class="c7-kicker">{{ _("Dove è forte, dove no") }}</h2>
+    {{ g.radar(registro.radar, _("Dove è forte, dove no")) }}
+    <div class="c7-legend justify-content-center">
+      <span><i class="c7-radar__chiave"></i>{{ _("l'ultima seduta") }}</span>
+      {% if registro.radar.prima %}<span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("media di prima") }}</span>{% endif %}
+    </div>
+    <p class="c7-stat__nota text-center" data-lettura aria-live="polite">{{ _("Tocca una bilia per leggerla.") }}</p>
+  </section>
+  {% endif %}
+
+  {% if vista.ultima %}
+  {% set giu = vista.ultima.da_riprendere %}
+  {% if giu %}
+  {{ pezzi.notizia(giu.numero, _("%(nome)s va ripreso", nome=giu.nome), _("%(oggi)s, prima %(prima)s.", oggi=giu.oggi.scritta, prima=giu.prima[0].cifra)) }}
+  {% endif %}
+  {% set su = vista.ultima.salito %}
+  {% if su %}
+  {{ pezzi.notizia(su.numero, _("%(nome)s ha fatto il salto", nome=su.nome) if su.salto else _("%(nome)s è in salita", nome=su.nome),
+                   _("%(oggi)s, prima %(prima)s.", oggi=su.oggi.scritta, prima=su.prima[0].cifra)) }}
+  {% endif %}
+  {% endif %}
+</div>
+
+<div class="c7-stack c7-cols__alta">
+  {# ── Il gesto che serve adesso ──────────────────────────────────────── #}
+  {% if segnale.tipo == 'passaggio' %}
+  <section class="c7-card" data-help="istruttore-passaggio">
+    <h2 class="c7-rows__title">{{ _("Ha tenuto la soglia di «%(scheda)s»", scheda=segnale.scheda.name) }}</h2>
+    <p class="c7-rows__sub" style="margin:4px 0 12px">{{ _("La sua scheda dice che il passaggio lo confermi tu. La scheda del livello dopo si dà a parte, anche più avanti.") }}</p>
+    <div class="{{ 'c7-duo' if not attesa }}">
+      <form method="POST" action="{{ url_for('istruttore.conferma_passaggio', user_id=persona.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="sheet_id" value="{{ segnale.scheda.id }}">
+        <button type="submit" class="btn btn-success w-100">{{ _("Confermo") }}</button>
+      </form>
+      {% if not attesa %}
+      <a class="btn btn-secondary" href="{{ url_for('istruttore.dai_scheda', user_id=persona.id, promuove=segnale.scheda.id) }}">{{ _("Dai il livello dopo") }}</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if attesa %}
+  <a class="c7-card c7-notizia" href="{{ url_for('istruttore.dai_scheda', user_id=persona.id) }}" style="color:inherit;text-decoration:none">
+    <span class="c7-tile c7-tile--sm c7-tile--warn"><i class="fas fa-hourglass-half"></i></span>
+    <span class="flex-fill">
+      <span class="c7-rows__title d-block">{{ _("Proposta in attesa") }}</span>
+      <span class="c7-rows__sub d-block">{{ attesa.source_sheet.name if attesa.source_sheet else _("Una scheda") }}</span>
+    </span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+  {% elif segnale.tipo != 'passaggio' %}
+  <div class="c7-comando">
+    <a class="btn btn-primary btn-lg w-100" href="{{ url_for('istruttore.dai_scheda', user_id=persona.id) }}">{{ _("Dai una scheda") }}</a>
+  </div>
+  {% endif %}
+
+  <div data-help="istruttore-sette-giorni">
+    {{ sponda(vista.settimana, ngettext("%(num)s giorno con una seduta, su sette", "%(num)s giorni con una seduta, su sette", vista.giorni_allenati)) }}
+  </div>
+
+  {# ── Le schede che ti fa leggere ────────────────────────────────────── #}
+  <section>
+    <div class="c7-sechead"><h2>{{ _("Le schede che ti fa leggere") }}</h2></div>
+    <div class="c7-rows">
+      {% for scheda in vista.riga.schede %}
+      <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('sheet.detail', sheet_id=scheda.id) }}">
+        <span class="c7-rows__main">
+          <span class="c7-rows__title d-block">{{ scheda.name }}</span>
+          <span class="c7-rows__sub d-block">{{ _("il registro, seduta per seduta") }}</span>
+        </span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="c7-rows__sub" style="margin:8px 0 0">{{ _("Quello che vedi qui viene da queste schede: il resto dell'allenamento resta suo.") }}</p>
+  </section>
+
+  {# ── Il gruppo ──────────────────────────────────────────────────────── #}
+  {% set corrente = vista.riga.gruppo %}
+  {% if corrente or gruppi %}
+  <section class="c7-card" data-help="istruttore-gruppo-di">
+    <h2 class="c7-kicker">{{ _("Il gruppo") }}</h2>
+    <form method="POST" action="{{ url_for('istruttore.assegna_gruppo', user_id=persona.id) }}" class="c7-gruppo-di">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% for corso in gruppi %}
+      {% set qui = corrente and corso.id == corrente.id %}
+      <button type="submit" name="group_id" value="{{ corso.id }}" class="c7-pill{{ ' is-active' if qui }}"
+              {% if qui %}disabled aria-current="true"{% endif %}>{{ corso.name }}</button>
+      {% endfor %}
+      {% if corrente %}
+      <button type="submit" name="group_id" value="" class="btn btn-secondary btn-sm">{{ _("Togli dal gruppo") }}</button>
+      {% endif %}
+    </form>
+  </section>
+  {% elif feature_visible('istruttore.gruppi') %}
+  <a class="btn btn-secondary w-100" href="{{ url_for('istruttore.gruppi') }}">{{ _("Crea un gruppo") }}</a>
+  {% endif %}
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endblock %}

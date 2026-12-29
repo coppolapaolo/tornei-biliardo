@@ -47,7 +47,8 @@ blocks:
           Dalla pagina del gruppo, sotto **«Fra chi ti ha aperto una scheda»**,
           c'è l'elenco di chi è ancora libero: un tocco su **«Aggiungi»** e ci
           è dentro. In due gruppi non si sta — metterlo in uno lo toglie
-          dall'altro, senza doverlo togliere prima.
+          dall'altro, senza doverlo togliere prima. Per toglierlo e basta, tocca
+          il suo nome: nella sua pagina c'è **«Togli dal gruppo»**.
 
   - type: heading
     id: scheda_comune
@@ -107,7 +108,7 @@ blocks:
 
   - type: shot
     shot: istruttore-gruppo
-    caption: "Un corso: a che settimana è arrivato, i numeri in cima, la scheda che ha in comune e chi ne fa parte."
+    caption: "Un corso: a che settimana è arrivato, la media in cima, la scheda che ha in comune e chi ne fa parte."
 
   - type: options
     items:

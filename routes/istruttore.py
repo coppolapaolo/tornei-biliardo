@@ -35,12 +35,14 @@ from models.istruttore import (
     GruppoService,
     allievi_di,
     build_allievi,
+    build_allievo,
     build_gruppo,
     esiti_dei_corsi,
     gia_ce_l_hanno,
 )
 from models.training_sheet import TrainingSheetService
 from models.training_sheet.gradino import GradinoService
+from utils.local_time import resolve_timezone
 from utils.route_helpers import handle_service_action
 
 istruttore_bp = Blueprint("istruttore", __name__, url_prefix="/istruttore")
@@ -83,7 +85,7 @@ def _data(campo: str) -> Optional[date]:
 @istruttore_bp.route("/allievi", methods=["GET"])
 @login_required
 def allievi():
-    """Chi ti ha aperto una scheda, diviso in tre, filtrabile per gruppo."""
+    """Chi ti ha aperto una scheda, diviso in quattro, filtrabile per gruppo."""
     _solo_istruttori()
     gruppo = None
     chiesto = request.args.get("gruppo", type=int)
@@ -95,6 +97,29 @@ def allievi():
         pagina=build_allievi(current_user, gruppo),
         gruppo=gruppo,
         attese=AssegnazioneService.attese_di(current_user.id),
+    )
+
+
+@istruttore_bp.route("/allievi/<int:user_id>", methods=["GET"])
+@login_required
+def allievo(user_id):
+    """Un allievo: com'è messo, che cosa va ripreso, e che cosa fare per lui."""
+    _solo_istruttori()
+    vista = build_allievo(
+        current_user,
+        user_id,
+        resolve_timezone(),
+        sheet_id=request.args.get("scheda", type=int),
+    )
+    if vista is None:
+        abort(404)
+
+    return render_template(
+        "istruttore/allievo.html",
+        vista=vista,
+        persona=vista.riga.persona,
+        attesa=AssegnazioneService.attese_di(current_user.id).get(user_id),
+        gruppi=GruppoService.gruppi_di(current_user.id, aperti=True),
     )
 
 
@@ -112,12 +137,12 @@ def assegna_gruppo(user_id):
 
     # Si torna da dove si è partiti, e «dove» è un numero di gruppo, non un
     # indirizzo: un URL preso dal modulo sarebbe un open redirect, e qui non
-    # serve — i posti da cui si può premere sono due.
+    # serve — i posti da cui si può premere sono due, il gruppo e l'allievo.
     torna = request.form.get("torna", type=int)
     dove = (
         url_for("istruttore.gruppo", group_id=torna)
         if torna
-        else url_for("istruttore.allievi")
+        else url_for("istruttore.allievo", user_id=user_id)
     )
 
     if not group_id:
@@ -200,7 +225,7 @@ def conferma_passaggio(user_id):
     return handle_service_action(
         lambda: GradinoService.conferma(sheet_id, current_user),
         success_message=_("Passaggio confermato."),
-        redirect_url=url_for("istruttore.allievi"),
+        redirect_url=url_for("istruttore.allievo", user_id=user_id),
     )
 
 
@@ -232,7 +257,7 @@ def proponi_scheda(user_id):
         flash(_("Ha già una tua proposta in attesa."), "info")
     else:
         flash(_("Proposta mandata. Decide lui se prenderla."), "success")
-    return redirect(url_for("istruttore.allievi"))
+    return redirect(url_for("istruttore.allievo", user_id=user_id))
 
 
 @istruttore_bp.route("/proposte/<int:assignment_id>/ritira", methods=["POST"])

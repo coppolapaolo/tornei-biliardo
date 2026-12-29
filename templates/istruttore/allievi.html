@@ -1,18 +1,13 @@
 {% extends "base.html" %}
+{% import "istruttore/_pezzi.html" as pezzi with context %}
+{% import "components/_grafici.html" as g with context %}
 
-{# templates/istruttore/allievi.html — 7c
-   «I miei allievi» (canvas «TPA ed esercizi», artboard `IstruttoreAllievi`;
-   ADR-069, D12).
+{# «I miei allievi» (ADR-069, ADR-070): prima chi ha bisogno di te, poi chi
+   cresce, poi gli altri. In cima **una** persona, col comando; le altre in
+   elenco, e i gesti stanno nella pagina di ciascuno.
 
-   Le tre sezioni non sono un giudizio sulle persone: sono tre domande diverse
-   che l'istruttore si fa aprendo la pagina — «a chi devo rispondere?», «chi
-   devo andare a cercare?», «chi va da solo?». Le definizioni stanno in
-   `models/istruttore/allievi_view.py`, scritte per esteso: qui si disegnano
-   soltanto.
-
-   «Tutto bene» è il resto, e sotto ogni nome c'è un fatto — quando si è
-   allenato, quante sedute ha chiuso — mai una valutazione. È la differenza
-   fra un elenco che si può controllare e uno a cui bisogna credere. #}
+   Le sezioni sono fatti, non giudizi: le definizioni stanno per esteso in
+   `models/istruttore/allievi_view.py`. #}
 
 {% block title %}{{ _("I miei allievi") }}{% endblock %}
 
@@ -35,66 +30,18 @@
   {% endif %}
 {% endblock %}
 
-{# «Dai una scheda», o lo stato della proposta che aspetta risposta.
-   Un riquadro e non un pulsante con la sua etichetta: la riga ha già il nome,
-   il fatto e il gruppo, e a 500px un quarto elemento con del testo dentro la
-   spezzerebbe. Il nome della cosa sta nell'`aria-label` e nel `title`. #}
-{% macro dare(voce) %}
-  {% if feature_visible('istruttore.dai_scheda') %}
-    {% set attesa = attese.get(voce.persona.id) %}
-    {% if attesa %}
-    <span class="c7-state c7-state--muted">{{ _("in attesa") }}</span>
-    {% else %}
-    <a class="c7-tile c7-tile--sm c7-tile--neutral"
-       href="{{ url_for('istruttore.dai_scheda', user_id=voce.persona.id) }}"
-       title="{{ _('Dai una scheda a %(chi)s', chi=voce.persona.username) }}"
-       aria-label="{{ _('Dai una scheda a %(chi)s', chi=voce.persona.username) }}">
-      <i class="fas fa-list-check"></i>
-    </a>
-    {% endif %}
-  {% endif %}
-{% endmacro %}
-
-{% macro riga(voce) %}
-  {# Una persona: iniziali, nome, il fatto, e il gruppo in cui metterla.
-     `--wrap` perche' i segnalini qui possono essere due — il gruppo e «in
-     attesa» — e a 390px accanto a un nome non ci stanno: scendono sotto. #}
-  <div class="c7-rows__row c7-rows__row--wrap">
-    <span class="c7-avatar">{{ voce.persona.username[:2]|upper }}</span>
-    <div class="c7-rows__main">
-      <div class="c7-rows__title">{{ voce.persona.username }}</div>
-      <div class="c7-rows__sub">
-        {%- if voce.schede|length > 1 and voce.segnale.scheda -%}
-          {{ voce.segnale.scheda.name }} <span class="c7-sep">·</span>
-        {% endif -%}
-        {{ voce.segnale.frase }}
-      </div>
-    </div>
-    {% if voce.gruppo %}
-    <span class="c7-state c7-state--muted">{{ voce.gruppo.name }}</span>
-    {% endif %}
-    {{ dare(voce) }}
-    <a class="c7-rows__chev" href="{{ url_for('sheet.detail', sheet_id=voce.schede[0].id) }}"
-       aria-label="{{ _('Apri il registro di %(chi)s', chi=voce.persona.username) }}">
-      <i class="fas fa-chevron-right"></i>
-    </a>
-  </div>
-{% endmacro %}
-
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
-
-  {% if pagina.vuota and not gruppo %}
-  <div class="c7-empty">
-    <div class="c7-empty__ico"><i class="fas fa-chalkboard-user"></i></div>
-    <h2 class="c7-empty__title">{{ _("Nessun allievo") }}</h2>
-    <p class="c7-empty__text">
-      {{ _("Qui compaiono le persone che ti hanno aperto una loro scheda. Sei tu a non poterlo chiedere: è una decisione che prendono loro, scheda per scheda.") }}
-    </p>
-  </div>
-  {% else %}
-
-  {# ── Le linguette dei gruppi ────────────────────────────────────────── #}
+{% if pagina.vuota and not gruppo %}
+<div class="c7-empty">
+  <div class="c7-empty__ico"><i class="fas fa-chalkboard-user"></i></div>
+  <h2 class="c7-empty__title">{{ _("Nessun allievo") }}</h2>
+  <p class="c7-empty__text">
+    {{ _("Qui compaiono le persone che ti hanno aperto una loro scheda. Sei tu a non poterlo chiedere: è una decisione che prendono loro, scheda per scheda.") }}
+  </p>
+</div>
+{% else %}
+{% set primo = pagina.primo %}
+<div class="c7-stack">
   {% if pagina.gruppi %}
   <nav class="c7-hscroll" aria-label="{{ _('Filtra per gruppo') }}">
     <a class="c7-pill{{ ' is-active' if not gruppo }}"
@@ -106,98 +53,7 @@
   </nav>
   {% endif %}
 
-  {# ── Chi ti ha appena aperto una scheda ─────────────────────────────── #}
-  {% if pagina.nuovi %}
-  <div class="c7-label">{{ _("Ti hanno appena aperto una scheda") }}</div>
-  <section class="c7-rows">
-    {% for voce in pagina.nuovi %}
-    <div class="c7-rows__row c7-rows__row--wrap">
-      <span class="c7-avatar">{{ voce.persona.username[:2]|upper }}</span>
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ voce.persona.username }}</div>
-        <div class="c7-rows__sub">
-          {{ _("dal %(giorno)s", giorno=voce.legame.dal|day_friendly(with_time=False)) }}
-          <span class="c7-sep">·</span>
-          {{ voce.schede|map(attribute='name')|join(', ') }}
-        </div>
-      </div>
-      {# Il gesto vero — scegliere il gruppo — sta sulla pagina del gruppo, dove
-         c'è l'elenco di chi ci si può mettere. Qui un menu a tendina per
-         persona ripeterebbe lo stesso meccanismo in una seconda forma, e con
-         cinque nomi nuovi occuperebbe lo schermo intero. #}
-      {% if voce.gruppo %}
-      <span class="c7-state c7-state--muted">{{ voce.gruppo.name }}</span>
-      {% elif feature_visible('istruttore.gruppi') %}
-      <a class="btn btn-secondary btn-sm" href="{{ url_for('istruttore.gruppi') }}">
-        {{ _("Metti in un gruppo") }}
-      </a>
-      {% endif %}
-      {{ dare(voce) }}
-    </div>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ── Valuta il passaggio di livello ─────────────────────────────────── #}
-  {% if pagina.passaggio %}
-  <div class="c7-label" data-help="istruttore-passaggio">{{ _("Valuta il passaggio di livello") }}</div>
-  <section class="c7-rows">
-    {% for voce in pagina.passaggio %}
-    <div class="c7-rows__row c7-rows__row--stack">
-      <div class="d-flex align-items-center gap-2 w-100">
-        <span class="c7-avatar">{{ voce.persona.username[:2]|upper }}</span>
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ voce.persona.username }}</div>
-          <div class="c7-rows__sub">
-            {%- if voce.segnale.scheda %}{{ voce.segnale.scheda.name }}
-            <span class="c7-sep">·</span> {% endif -%}
-            {{ voce.segnale.frase }}
-          </div>
-        </div>
-      </div>
-      {# I due gesti del passaggio (D8): il timbro, che vale da solo, e la
-         scheda del gradino dopo, che è facoltativa. Qui hanno lo stesso peso
-         visivo perché sono davvero due decisioni, non una e il suo seguito. #}
-      <div class="c7-duo w-100">
-        <form method="POST"
-              action="{{ url_for('istruttore.conferma_passaggio', user_id=voce.persona.id) }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" name="sheet_id" value="{{ voce.segnale.scheda.id }}">
-          <button type="submit" class="btn btn-primary w-100">{{ _("Confermo") }}</button>
-        </form>
-        {% if feature_visible('istruttore.dai_scheda') %}
-        <a class="btn btn-secondary"
-           href="{{ url_for('istruttore.dai_scheda', user_id=voce.persona.id,
-                            promuove=voce.segnale.scheda.id) }}">
-          {{ _("Dai il livello dopo") }}
-        </a>
-        {% endif %}
-      </div>
-    </div>
-    {% endfor %}
-  </section>
-  <p class="c7-rows__sub" style="margin:0">
-    {{ _("Hanno superato la soglia della loro scheda tante volte di fila quante ne chiede, e la loro scheda dice che a sancirlo sei tu. «Confermo» lo scrive; dare la scheda del livello dopo è un secondo gesto, e può aspettare.") }}
-  </p>
-  {% endif %}
-
-  {# ── Da guardare ────────────────────────────────────────────────────── #}
-  {% if pagina.guardare %}
-  <div class="c7-label">{{ _("Da guardare") }}</div>
-  <section class="c7-rows">
-    {% for voce in pagina.guardare %}{{ riga(voce) }}{% endfor %}
-  </section>
-  {% endif %}
-
-  {# ── Tutto bene ─────────────────────────────────────────────────────── #}
-  {% if pagina.bene %}
-  <div class="c7-label">{{ _("Tutto bene") }}</div>
-  <section class="c7-rows">
-    {% for voce in pagina.bene %}{{ riga(voce) }}{% endfor %}
-  </section>
-  {% endif %}
-
-  {% if gruppo and pagina.vuota %}
+  {% if pagina.vuota %}
   <div class="c7-empty">
     <div class="c7-empty__ico"><i class="fas fa-users"></i></div>
     <h2 class="c7-empty__title">{{ _("Nessuno in questo gruppo") }}</h2>
@@ -205,12 +61,54 @@
       {{ _("Ci si mette chi ti ha già aperto una scheda: un gruppo serve a ordinare gli allievi, non a chiederne di nuovi.") }}
     </p>
     <div class="c7-empty__actions">
-      <a class="btn btn-secondary" href="{{ url_for('istruttore.gruppo', group_id=gruppo.id) }}">
-        {{ _("Apri il gruppo") }}
-      </a>
+      <a class="btn btn-secondary" href="{{ url_for('istruttore.gruppo', group_id=gruppo.id) }}">{{ _("Apri il gruppo") }}</a>
     </div>
   </div>
-  {% endif %}
+  {% else %}
+
+  <div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
+    {% if primo %}
+    {% set passa = primo.segnale.tipo == 'passaggio' %}
+    <section class="c7-card c7-card--accent c7-prossimo" data-help="istruttore-primo">
+      <a class="c7-prossimo__testa" href="{{ url_for('istruttore.allievo', user_id=primo.persona.id) }}">
+        {{ pezzi.avatar(primo.persona) }}
+        <span>
+          <span class="c7-kicker d-block">{{ _("Pronto per il livello dopo") if passa else _("Da sentire per primo") }}</span>
+          <span class="c7-prossimo__nome">{{ primo.persona.username }}</span>
+          <span class="c7-rows__sub d-block">
+            {%- if primo.segnale.scheda %}{{ primo.segnale.scheda.name }}<span class="c7-sep"> · </span>{% endif %}{{ primo.segnale.frase }}
+          </span>
+        </span>
+      </a>
+      {% if primo.linea %}{{ g.soglia(primo.linea, _("Le ultime sedute")) }}{% endif %}
+      <a class="btn btn-primary w-100" href="{{ url_for('istruttore.allievo', user_id=primo.persona.id) }}">
+        {{- _("Valuta il passaggio") if passa else _("Guarda come va") }}</a>
+    </section>
+    {% endif %}
+    {{ pezzi.sezione(_("Valuta il passaggio di livello"), pagina.passaggio|reject('sameas', primo)|list, attese) }}
+    {{ pezzi.sezione(_("Da guardare"), pagina.guardare|reject('sameas', primo)|list, attese) }}
+
+    {# Una ripetizione, non una sezione in più: sono le stesse persone, nella
+       settimana in cui c'è da metterle in un gruppo o dar loro una scheda. #}
+    {% if pagina.nuovi %}
+    <section>
+      <div class="c7-sechead"><h2>{{ _("Ti hanno appena aperto una scheda") }}</h2></div>
+      <div class="c7-rows">
+        {% for voce in pagina.nuovi %}
+        {{ pezzi.riga(voce, _("dal %(giorno)s", giorno=voce.legame.dal|day_friendly(with_time=False)) ~ ', ' ~ voce.schede|map(attribute='name')|join(', '), attese.get(voce.persona.id)) }}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="c7-stack c7-cols__alta">
+    {{ pezzi.sezione(_("In crescita"), pagina.crescita, attese) }}
+    {{ pezzi.sezione(_("Tutto bene"), pagina.bene, attese) }}
+  </div>
+  </div>
   {% endif %}
 </div>
+{% endif %}
 {% endblock %}

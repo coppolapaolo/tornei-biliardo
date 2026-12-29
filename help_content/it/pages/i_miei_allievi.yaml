@@ -3,8 +3,8 @@ section: insegnare
 kind: approfondimento
 audience: [giocatore]
 minutes: 5
-summary: "Chi ti ha aperto una scheda, diviso in chi aspetta una decisione, chi è da guardare e chi va bene — e come si dà una scheda a qualcuno."
-screens: [istruttore.allievi, istruttore.dai_scheda]
+summary: "Chi ti ha aperto una scheda: da chi cominciare, chi cresce, chi va bene, la pagina di ciascuno e come si dà una scheda."
+screens: [istruttore.allievi, istruttore.allievo, istruttore.dai_scheda]
 related: [i_gruppi_di_allievi, diventare_istruttore, aprire_la_scheda_a_un_istruttore]
 
 blocks:
@@ -17,12 +17,19 @@ blocks:
 
   - type: shot
     shot: istruttore-allievi
-    caption: "«I miei allievi»: chi ha appena aperto una scheda, chi è arrivato al passaggio di livello, chi è da guardare e chi va bene."
+    caption: "«I miei allievi»: in cima la persona da cui cominciare, poi chi è da guardare, chi cresce e chi va bene."
 
   - type: text
     text: >-
-      La pagina divide le persone in **tre**, e in cima ripete chi è arrivato
-      da poco. Le tre sezioni non sono giudizi: sono definizioni, e questa
+      In cima, nel riquadro scuro, c'è **una persona sola**: quella da cui
+      cominciare. È chi aspetta una tua decisione, altrimenti chi manca da più
+      tempo, altrimenti chi è fermo. Sotto ci sono gli altri, divisi in
+      **quattro** sezioni. Tocca una riga e si apre la pagina di quella persona:
+      i comandi stanno lì.
+
+  - type: text
+    text: >-
+      Le sezioni non sono giudizi: sono definizioni, e questa
       pagina le scrive per intero — perché un elenco che dice «sta migliorando»
       senza spiegare come lo ha deciso è un elenco di cui non ci si può fidare.
 
@@ -33,8 +40,8 @@ blocks:
   - type: text
     text: >-
       Chi ti ha aperto una scheda **negli ultimi sette giorni**. Non è una
-      quarta sezione: sono le stesse persone che trovi più sotto, ripetute in
-      cima perché è il momento in cui c'è qualcosa da fare — metterle in un
+      sezione in più: sono le stesse persone che trovi nelle altre, ripetute
+      perché è il momento in cui c'è qualcosa da fare — metterle in un
       gruppo, o dare loro una scheda. Passata la settimana, la riga sparisce da
       qui e resta dov'era.
 
@@ -47,7 +54,7 @@ blocks:
       Qui non c'è nessuna stima: c'è una **soglia tenuta**. Una scheda può
       dichiarare un livello, quanto serve fare per superarlo, e per quante
       sedute di fila. Quando l'allievo ci arriva, e la sua scheda dice che a
-      sancirlo è una persona, compare qui — con sotto i totali delle ultime
+      sancirlo è una persona, compare qui, e per prima — con sotto i totali delle ultime
       sedute e la soglia, così il numero si controlla a occhio.
 
   - type: note
@@ -58,6 +65,10 @@ blocks:
       la soglia da sola, oppure un istruttore. Con la soglia da sola il
       passaggio si è già timbrato quando l'ha tenuta, e non c'è niente da
       premere: per questo quelle schede non arrivano qui.
+
+  - type: text
+    text: >-
+      Nella sua pagina trovi i due comandi:
 
   - type: options
     items:
@@ -104,16 +115,44 @@ blocks:
       assente: è nuovo, e sta nella sezione di sopra.
 
   - type: heading
+    id: crescita
+    title: "In crescita"
+
+  - type: text
+    text: >-
+      Chi nell'ultima seduta ha **superato il suo massimo**. Sotto il nome c'è
+      il totale nuovo e quello di prima. Servono almeno due sedute già fatte: la
+      seconda della vita è un record una volta su due, e non dice niente. È il
+      momento buono per scrivergli.
+
+  - type: heading
     id: bene
     title: "Tutto bene"
 
   - type: text
     text: >-
       «Tutto bene» **non è una misura**: è il resto — tutti quelli che non
-      aspettano una decisione e non hanno fatto scattare niente. Proprio perché
+      aspettano una decisione, non hanno fatto un record e non hanno fatto scattare niente. Proprio perché
       il nome è generoso, sotto ogni nome non c'è un giudizio ma un fatto che
       si può controllare: **quando si è allenato l'ultima volta** e **quante
       sedute ha chiuso nelle ultime quattro settimane**.
+
+  - type: heading
+    id: allievo
+    title: "La pagina di un allievo"
+
+  - type: shot
+    shot: istruttore-allievo
+    caption: "La pagina di un allievo: l'ultima seduta della scheda che ti ha aperto, che cosa va ripreso e che cosa sale, i sette giorni e il gruppo."
+
+  - type: list
+    title: "Che cosa ci trovi"
+    items:
+      - "**L'ultima seduta** della scheda, con la linea di quelle prima. Se ti ha aperto più schede, in alto scegli quale."
+      - "**Dove è forte, dove no**: un disegno con una punta per esercizio, quando gli esercizi sono almeno tre."
+      - "**Che cosa va ripreso e che cosa è in salita**: gli esercizi che si sono mossi di più nell'ultima seduta."
+      - "**I sette giorni**: un rombo d'oro per ogni giorno con una seduta. Si contano solo le schede che ti ha aperto: un rombo vuoto non vuol dire che non si è allenato."
+      - "**Il gruppo**: toccane uno per metterlo lì, oppure **«Togli dal gruppo»**."
 
   - type: heading
     id: dare
@@ -121,7 +160,7 @@ blocks:
 
   - type: text
     text: >-
-      Accanto a ogni allievo c'è **«Dai una scheda»**. Si propone una scheda
+      Nella pagina di ogni allievo c'è **«Dai una scheda»**. Si propone una scheda
       **tua**, già composta: il primo passo quindi è comporre in **Schede**
       quella che fai fare in sala — l'elenco degli esercizi, il «quanto farne»
       di ognuno, e se serve livello e soglia.
@@ -143,8 +182,8 @@ blocks:
       - title: "Manda la proposta"
         text: >-
           Parte una notifica. **Decide lui**: la scheda nasce solo se la prende,
-          e nasce sua. Finché non risponde, la riga dell'elenco dice *in
-          attesa*, e puoi **ritirarla**.
+          e nasce sua. Finché non risponde, la riga dell'elenco dice
+          *proposta in attesa*; dalla sua pagina puoi **ritirarla**.
 
   - type: note
     tone: warning
@@ -173,10 +212,10 @@ blocks:
           solo lui.
       - q: "Un allievo compare due volte?"
         a: >-
-          In cima, fra chi è arrivato da poco, sì: quella sezione è una
-          ripetizione. Nelle tre sezioni vere ognuno sta in una sola, quella
-          del segnale più forte — il passaggio prima di tutto, poi l'assenza,
-          poi lo stallo.
+          Fra chi è arrivato da poco, sì: quella sezione è una ripetizione.
+          Nelle altre ognuno sta in una sola, quella del segnale più forte —
+          il passaggio prima di tutto, poi l'assenza, poi lo stallo, poi il
+          record.
       - q: "Perché non vedo quante sedute ha fatto rispetto a quelle previste?"
         a: >-
           Perché «previste» non esiste. Una scheda dichiara le settimane e i
@@ -185,4 +224,6 @@ blocks:
       - q: "Vedo l'andamento generale dei miei allievi?"
         a: >-
           No. Il legame è con la **scheda**: vedi le sedute delle schede che ti
-          hanno aperto, e nient'altro. Radar, obiettivi ed Elo restano loro.
+          hanno aperto, e nient'altro. Allenamento libero, obiettivi ed
+          Elo restano loro. Il disegno che trovi nella sua pagina è quello della
+          scheda.

@@ -19,7 +19,8 @@
 {% block page_sub %}{{ _("Si decide scheda per scheda") }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="{{ 'c7-cols c7-cols--pari' if legami }}">
+<div class="c7-stack">
 
   {% if not legami and not sole %}
   <div class="c7-empty">
@@ -30,10 +31,6 @@
     </p>
   </div>
   {% else %}
-
-  <p class="c7-rows__sub">
-    {{ _("Qui vedi in un colpo solo chi legge cosa. Non è un elenco a parte: un istruttore compare perché gli hai aperto almeno una scheda, e sparisce quando lo togli dall'ultima.") }}
-  </p>
 
   {% for legame in legami %}
   <section class="c7-card">
@@ -64,8 +61,10 @@
   </section>
   {% endfor %}
 
+</div>
+<div class="c7-stack{{ ' c7-cols__alta' if legami }}">
   {% if sole %}
-  <div class="c7-label">{{ _("Non le legge nessuno") }}</div>
+  <div class="c7-sechead"><h2>{{ _("Non le legge nessuno") }}</h2></div>
   <section class="c7-rows">
     {% for scheda in sole %}
     <a class="c7-rows__row" style="color:inherit;text-decoration:none"
@@ -80,6 +79,11 @@
     {% endfor %}
   </section>
   {% endif %}
+  <p class="c7-rows__sub">
+    {{ _("Qui vedi in un colpo solo chi legge cosa. Non è un elenco a parte: un istruttore compare perché gli hai aperto almeno una scheda, e sparisce quando lo togli dall'ultima.") }}
+  </p>
+
   {% endif %}
+</div>
 </div>
 {% endblock %}
