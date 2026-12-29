@@ -161,10 +161,6 @@ class RoleGrantService:
             RoleGrant.revoked_at.is_(None),
         ).first()
 
-    # NB: i metodi di lettura restano **non decorati**. ``@read_only`` è pur
-    # sempre un ``@transactional``: chiamarli da dentro ``create_request``
-    # aprirebbe un savepoint annidato per una lettura, che non serve. (Il
-    # rollback silenzioso che si temeva è corretto dal 2026-09-13, ADR-061.)
     @staticmethod
     def list_holders(role: GrantableRole) -> List[RoleGrant]:
         """Titolari attivi del ruolo, con l'utente e il concedente caricati.

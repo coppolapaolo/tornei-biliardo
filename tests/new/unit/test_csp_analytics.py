@@ -66,7 +66,6 @@ class TestCspConAnalytics:
         csp = _csp(client)
 
         assert "cdn.jsdelivr.net" in csp
-        assert "code.jquery.com" in csp
         assert "cdnjs.cloudflare.com" in csp
         assert "default-src 'self'" in csp
 

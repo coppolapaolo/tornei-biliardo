@@ -23,6 +23,7 @@ load_dotenv(".envrc")  # Load environment variables from .env file
 from config import config  # noqa: E402
 from models import db, User  # noqa: E402
 from utils import create_admin_if_not_exists, UserPermissions  # noqa: E402
+from utils.cache_dei_template import tieni_i_template_compilati  # noqa: E402
 from utils.cataloghi import compila_cataloghi  # noqa: E402
 from utils.database_utils import get_database_stats, get_quick_login_users  # noqa: E402
 
@@ -235,6 +236,8 @@ def create_app(config_name=None, *, da_script: bool = False):
     # Inizializza estensioni
     db.init_app(app)
     misura_i_tempi(app)
+    if config_name == "production":
+        tieni_i_template_compilati(app)
     from models.base import mail
 
     if mail:
@@ -946,7 +949,7 @@ def create_app(config_name=None, *, da_script: bool = False):
         response.headers["X-Content-Type-Options"] = "nosniff"
 
         ga_enabled = bool(app.config.get("GA_MEASUREMENT_ID"))
-        script_src = "'self' 'unsafe-inline' cdn.jsdelivr.net code.jquery.com"
+        script_src = "'self' 'unsafe-inline' cdn.jsdelivr.net"
         # Le tessere della mappa della zona (ADR-092): solo immagini, solo da
         # OpenStreetMap. Leaflet lo serviamo noi, quindi script-src non cambia.
         img_src = f"'self' data: {ORIGINE_TESSERE}"

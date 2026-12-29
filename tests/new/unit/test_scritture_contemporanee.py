@@ -208,6 +208,60 @@ def test_chi_legge_soltanto_non_occupa_il_turno(app_su_file, percorso, giocatore
         assert scrivi() is False
 
 
+class TestChiLeggeSoltanto:
+    """`@read_only` non apre e non chiude niente (emendamento all'ADR-106)."""
+
+    def test_non_fa_rileggere_gli_oggetti_caricati(self, app_su_file, giocatore_id):
+        @read_only()
+        def leggi() -> None:
+            db.session.get(User, giocatore_id)
+
+        with app_su_file.app_context():
+            giocatore = db.session.get(User, giocatore_id)
+            leggi()
+            assert "username" in giocatore.__dict__
+
+    def test_se_scrive_lo_si_dice(self, app_su_file, percorso, giocatore_id):
+        @read_only()
+        def scrive_lo_stesso() -> None:
+            db.session.get(User, giocatore_id).elo_rating = 0
+            db.session.flush()
+
+        with app_su_file.app_context():
+            with pytest.raises(RuntimeError, match="scrive_lo_stesso"):
+                scrive_lo_stesso()
+            db.session.rollback()
+
+    def test_le_modifiche_di_chi_la_chiama_non_sono_sue(
+        self, app_su_file, percorso, giocatore_id
+    ):
+        @read_only()
+        def leggi() -> int:
+            return User.query.count()
+
+        @transactional()
+        def scrivi() -> None:
+            db.session.get(User, giocatore_id).elo_rating = 7
+            leggi()
+
+        with app_su_file.app_context():
+            scrivi()
+
+        assert _sul_database(percorso, "elo_rating") == 7
+
+    def test_un_servizio_chiamato_da_dentro_salva(
+        self, app_su_file, percorso, giocatore_id
+    ):
+        @read_only()
+        def legge_e_chiama() -> None:
+            _aggiungi(giocatore_id, 5)
+
+        with app_su_file.app_context():
+            legge_e_chiama()
+
+        assert _sul_database(percorso, "elo_rating") == ELO_INIZIALE + 5
+
+
 class TestSeLAttesaScade:
     @pytest.fixture(autouse=True)
     def _poca_pazienza(self, monkeypatch):

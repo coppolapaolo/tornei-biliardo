@@ -97,3 +97,18 @@ noto, da solo, trasforma un errore visibile in un dato sbagliato e muto.
 - Presidi: `tests/new/unit/test_scritture_contemporanee.py`, con connessioni
   vere su un database su file, e
   `tests/new/unit/test_transazioni_senza_attese_inutili.py`.
+
+## Emendamento del 2026-12-29: `@read_only` non salva
+
+`@read_only` non prendeva il turno, ma restava un `@transactional`: apriva un
+savepoint e alla fine faceva il commit. Il commit fa dimenticare alla sessione
+gli oggetti già caricati, e la pagina li rileggeva uno per uno: 37 query su 136
+nella dashboard di un giocatore.
+
+Ora non apre e non chiude niente. Due conseguenze volute:
+
+- un `@transactional` chiamato da dentro una lettura è il più esterno, quindi
+  prende il turno e salva da sé;
+- una funzione `@read_only` che scrivesse perderebbe le modifiche in silenzio,
+  quindi solleva `RuntimeError`. Le 34 in uso sono state controllate: leggono
+  soltanto.

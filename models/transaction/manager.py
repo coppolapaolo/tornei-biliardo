@@ -101,6 +101,18 @@ def _e_database_occupato(errore: BaseException) -> bool:
     return codice is not None and codice & 0xFF == sqlite3.SQLITE_BUSY
 
 
+def _database_occupato() -> DatabaseBusyError:
+    return DatabaseBusyError(_("Il sistema è occupato. Riprova fra un momento."))
+
+
+def _ci_sono_modifiche() -> bool:
+    """`True` se la sessione ha scritto qualcosa che nessuno ha ancora salvato."""
+    if db.session.new or db.session.dirty or db.session.deleted:
+        return True
+    connessione = db.session.connection().connection.dbapi_connection
+    return bool(getattr(connessione, "in_transaction", False))
+
+
 @contextmanager
 def savepoint():
     """Un savepoint scritto a mano, al posto di ``db.session.begin_nested()``.
@@ -193,11 +205,9 @@ class TransactionContext:
         self,
         transaction_id: str,
         isolation_level: Optional[TransactionIsolationLevel] = None,
-        read_only: bool = False,
     ):
         self.transaction_id = transaction_id
         self.isolation_level = isolation_level
-        self.read_only = read_only
         self.start_time = time.time()
         self.status = TransactionStatus.ACTIVE
         self.savepoints: List[str] = []
@@ -269,13 +279,12 @@ class TransactionManager:
     def transaction(
         self,
         isolation_level: Optional[TransactionIsolationLevel] = None,
-        read_only: bool = False,
         savepoint_name: Optional[str] = None,
     ):
         """Context manager for database transactions with enhanced features."""
 
         transaction_id = self.generate_transaction_id()
-        context = TransactionContext(transaction_id, isolation_level, read_only)
+        context = TransactionContext(transaction_id, isolation_level)
 
         # Check if we're in a nested transaction managed by TransactionManager
         is_true_nested = self.current_transaction is not None
@@ -301,8 +310,7 @@ class TransactionManager:
                 context.add_savepoint(savepoint_name)
                 logger.debug(f"Created savepoint {savepoint_name}")
             else:
-                if not read_only:
-                    _prendi_il_turno_di_scrittura()
+                _prendi_il_turno_di_scrittura()
                 # Check if there's already an active transaction (e.g., autobegin)
                 if db.session.is_active:
                     # Session has autobegin - create savepoint but remember to
@@ -342,16 +350,6 @@ class TransactionManager:
                             )
                         else:
                             logger.debug("Skipping isolation level setting for SQLite")
-
-                    # Set read-only if specified
-                    if read_only:
-                        # Check if we're using SQLite
-                        # (doesn't support SET TRANSACTION READ ONLY)
-                        if "sqlite" not in str(db.engine.dialect).lower():
-                            db.session.execute(text("SET TRANSACTION READ ONLY"))
-                            logger.debug("Set transaction to read-only")
-                        else:
-                            logger.debug("Skipping read-only setting for SQLite")
 
             # Set as current transaction
             self.current_transaction = context
@@ -461,9 +459,7 @@ class TransactionManager:
             context.status = TransactionStatus.ROLLED_BACK
             if not is_true_nested and _e_database_occupato(e):
                 logger.error("Database occupato oltre l'attesa: salvataggio rifiutato")
-                raise DatabaseBusyError(
-                    _("Il sistema è occupato. Riprova fra un momento.")
-                ) from e
+                raise _database_occupato() from e
             raise
 
         finally:
@@ -482,12 +478,6 @@ class TransactionManager:
             logger.debug(
                 f"Transaction {transaction_id} completed in {metrics.duration_ms:.2f}ms"
             )
-
-    @contextmanager
-    def read_only_transaction(self):
-        """Convenience method for read-only transactions."""
-        with self.transaction(read_only=True) as context:
-            yield context
 
     @contextmanager
     def serializable_transaction(self):
@@ -590,7 +580,6 @@ transaction_manager = TransactionManager()
 
 def transactional(
     isolation_level: Optional[TransactionIsolationLevel] = None,
-    read_only: bool = False,
     domain: Optional[str] = None,
 ):
     """Decorator for automatic transaction management."""
@@ -598,9 +587,7 @@ def transactional(
     def decorator(func: Callable[..., T]) -> Callable[..., T]:
         @wraps(func)
         def wrapper(*args, **kwargs) -> T:
-            with transaction_manager.transaction(
-                isolation_level=isolation_level, read_only=read_only
-            ):
+            with transaction_manager.transaction(isolation_level=isolation_level):
                 if domain:
                     transaction_manager.track_domain_access(domain)
 
@@ -612,8 +599,40 @@ def transactional(
 
 
 def read_only(domain: Optional[str] = None):
-    """Decorator for read-only operations."""
-    return transactional(read_only=True, domain=domain)
+    """Dichiara che la funzione legge soltanto. Non apre e non chiude niente.
+
+    Fino al 2026-12-29 era un `@transactional` che saltava il turno di
+    scrittura, ma alla fine salvava: il commit fa dimenticare alla sessione
+    tutti gli oggetti già caricati, e la pagina li rileggeva uno per uno. Sulla
+    dashboard erano 37 query su 136.
+
+    Siccome non salva, ciò che scrivesse andrebbe perso senza un errore: se la
+    funzione lascia modifiche che prima non c'erano, è un errore di chi l'ha
+    decorata, e lo si dice subito.
+    """
+
+    def decorator(func: Callable[..., T]) -> Callable[..., T]:
+        @wraps(func)
+        def wrapper(*args, **kwargs) -> T:
+            if domain:
+                transaction_manager.track_domain_access(domain)
+            modifiche_di_prima = _ci_sono_modifiche()
+            try:
+                risultato = func(*args, **kwargs)
+            except OperationalError as e:
+                if _e_database_occupato(e):
+                    raise _database_occupato() from e
+                raise
+            if not modifiche_di_prima and _ci_sono_modifiche():
+                raise RuntimeError(
+                    f"{func.__qualname__} è @read_only ma ha modificato il "
+                    "database: usa @transactional, o le modifiche si perdono"
+                )
+            return risultato
+
+        return wrapper
+
+    return decorator
 
 
 def serializable(domain: Optional[str] = None):
