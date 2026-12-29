@@ -231,39 +231,10 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
     }
 
     # 2. Privacy settings
-    try:
-        privacy = PrivacyService.get_privacy_settings(user_id)
-        # refresh isolato: un suo fallimento (es. lock SQLite transitorio nel
-        # thread di export) NON deve far ricadere sul fallback all-False, che
-        # falserebbe l'export GDPR. Si usano comunque i valori reali caricati.
-        try:
-            db.session.refresh(privacy)
-        except Exception as refresh_err:
-            current_app.logger.warning(
-                "Privacy refresh failed for user %s, using loaded values: %s",
-                user_id,
-                refresh_err,
-            )
-        privacy_data = {
-            "show_email": privacy.show_email,
-            "show_phone": privacy.show_phone,
-            "show_statistics": privacy.show_statistics,
-            "show_recent_matches": privacy.show_recent_matches,
-            "show_classifications": privacy.show_classifications,
-            "show_challenge_stats": privacy.show_challenge_stats,
-        }
-    except Exception as e:
-        current_app.logger.warning(
-            f"Could not fetch privacy settings for user {user_id}, using defaults: {e}"
-        )
-        privacy_data = {
-            "show_email": False,
-            "show_phone": False,
-            "show_statistics": False,
-            "show_recent_matches": False,
-            "show_classifications": False,
-            "show_challenge_stats": False,
-        }
+    privacy_data = {
+        campo: livello.value
+        for campo, livello in PrivacyService.livelli_di(user_id).items()
+    }
 
     # 3. Inscriptions
     inscriptions = Inscription.query.filter_by(user_id=user_id).all()

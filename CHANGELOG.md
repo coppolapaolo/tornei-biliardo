@@ -33,6 +33,10 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   foto l'app non sa dove siano le bilie. Sulla pagina dell'esercizio «Allenati»
   è sempre a portata di pollice, il cuore c'è anche lì, e sul computer il tavolo
   sta accanto ai tuoi risultati, più grande sui monitor larghi (ADR-115).
+- **Nella privacy scegli a chi mostrare ogni dato.** Al posto degli interruttori
+  ci sono tre livelli: solo io, giocatori (chi ha un account), tutti. Chi aveva
+  acceso un dato lo ritrova su «giocatori», chi l'aveva spento su «solo io».
+  Email e telefono non si possono mostrare a chi non ha un account (ADR-116).
 - **Il profilo dice chi sei, le statistiche dicono come giochi.** Il tuo profilo
   ha gli ultimi dodici mesi in quattro numeri, e ogni numero apre la sua sezione
   delle statistiche. Il profilo di un altro giocatore mostra le stesse carte, in

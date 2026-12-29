@@ -202,3 +202,10 @@ Per conformità al GDPR Art. 20 (Diritto alla portabilità dei dati), è stato i
 - Tests: `tests/new/unit/test_privacy_service.py` (23 tests)
 - Regression Tests: `tests/new/integration/test_gara_inscriptions_visibility_regression.py` (5 tests)
 - GDPR Export Tests: `tests/new/integration/test_gdpr_export.py` (9 tests)
+
+## Emendamento (2026-12-29)
+
+Gli interruttori ON/OFF sono diventati **livelli** ([ADR-116](ADR-116-livelli-di-privacy.md)).
+Il filtro non sta più nelle route: se un campo si vede lo decide `PrivacyService`,
+amministratore compreso. Le impostazioni non si creano più al primo accesso ma
+al primo salvataggio. Le tabelle degli elementi nascosti restano come sono.

@@ -8,87 +8,41 @@
 {% block page_sub %}{{ _("Decidi cosa vedono gli altri sul tuo profilo.") }}{% endblock %}
 
 {% block content %}
+{# «Giocatori» e non «Registrati»: quella parola è già il pulsante per iscriversi
+   al sito, e con lo stesso msgid in inglese uscirebbe «Register». #}
+{% set nomi = {"solo_io": _("Solo io"), "registrati": _("Giocatori"), "tutti": _("Tutti")} %}
+
+{% macro scelta(campo, titolo, descrizione) %}
+<fieldset class="c7-card c7-privacy__campo" role="radiogroup" aria-labelledby="titolo-{{ campo }}" aria-describedby="descrizione-{{ campo }}">
+  <div class="c7-choice__title" id="titolo-{{ campo }}">{{ titolo }}</div>
+  <div class="c7-choice__desc" id="descrizione-{{ campo }}">{{ descrizione }}</div>
+  <div class="c7-seg">
+    {% for livello in campi[campo].livelli %}
+    <label class="c7-seg__item"><input type="radio" name="{{ campo }}" value="{{ livello.value }}" {{ 'checked' if livello == livelli[campo] }}>{{ nomi[livello.value] }}</label>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endmacro %}
 <div style="max-width: 600px; margin: 0 auto;">
   <form method="POST" action="{{ url_for('player.privacy_settings') }}" class="c7-stack">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
+    <dl class="c7-card c7-privacy__scala">
+      <dt>{{ nomi.solo_io }}</dt><dd>{{ _("Tu, e chi amministra il sito.") }}</dd>
+      <dt>{{ nomi.registrati }}</dt><dd>{{ _("Chi ha un account ed è entrato.") }}</dd>
+      <dt>{{ nomi.tutti }}</dt><dd>{{ _("Chiunque, anche senza account.") }}</dd>
+    </dl>
+
     <div class="c7-label">{{ _("Contatti") }}</div>
-    <div class="c7-stack">
-      <label class="c7-choice" for="show_email">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Email") }}</span>
-          <span class="c7-choice__desc">{{ _("Visibile agli altri giocatori.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_email" name="show_email" style="margin-left: 0;" {% if settings.show_email %}checked{% endif %}>
-        </span>
-      </label>
+    {{ scelta("email", _("Email"), _("Non si può mostrare a chi non ha un account.")) }}
+    {{ scelta("phone", _("Telefono"), _("Utile se organizzi partite fuori gara. Non si può mostrare a chi non ha un account.")) }}
 
-      <label class="c7-choice" for="show_phone">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Telefono") }}</span>
-          <span class="c7-choice__desc">{{ _("Utile se organizzi partite fuori gara.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_phone" name="show_phone" style="margin-left: 0;" {% if settings.show_phone %}checked{% endif %}>
-        </span>
-      </label>
-    </div>
-
-    <div class="c7-label" style="margin-top: 10px;">{{ _("Dati di gioco") }}</div>
-    <div class="c7-stack">
-      <label class="c7-choice" for="show_statistics">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Statistiche") }}</span>
-          <span class="c7-choice__desc">{{ _("Partite vinte e perse, TPA, runout, giorni al tavolo.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_statistics" name="show_statistics" style="margin-left: 0;" {% if settings.show_statistics %}checked{% endif %}>
-        </span>
-      </label>
-
-      <label class="c7-choice" for="show_recent_matches">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Partite recenti") }}</span>
-          <span class="c7-choice__desc">{{ _("Le ultime partite con il risultato.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_recent_matches" name="show_recent_matches" style="margin-left: 0;" {% if settings.show_recent_matches %}checked{% endif %}>
-        </span>
-      </label>
-
-      <label class="c7-choice" for="show_classifications">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Classifiche") }}</span>
-          <span class="c7-choice__desc">{{ _("I tuoi piazzamenti nelle gare.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_classifications" name="show_classifications" style="margin-left: 0;" {% if settings.show_classifications %}checked{% endif %}>
-        </span>
-      </label>
-
-      {# L'unica che nasce accesa: l'Elo e' il numero con cui ci si misura, e
-         sul tabellone della partita serve a tutti e due i giocatori. #}
-      <label class="c7-choice" for="show_elo">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Elo") }}</span>
-          <span class="c7-choice__desc">{{ _("Il tuo punteggio, anche sul tabellone delle partite che giochi.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_elo" name="show_elo" style="margin-left: 0;" {% if settings.show_elo %}checked{% endif %}>
-        </span>
-      </label>
-
-      <label class="c7-choice" for="show_challenge_stats">
-        <span style="flex: 1;">
-          <span class="c7-choice__title">{{ _("Statistiche esercizi") }}</span>
-          <span class="c7-choice__desc">{{ _("Il radar, le prove e i giorni di allenamento.") }}</span>
-        </span>
-        <span class="form-switch form-check" style="padding-left: 0;">
-          <input class="form-check-input" type="checkbox" id="show_challenge_stats" name="show_challenge_stats" style="margin-left: 0;" {% if settings.show_challenge_stats %}checked{% endif %}>
-        </span>
-      </label>
-    </div>
+    <div class="c7-label">{{ _("Dati di gioco") }}</div>
+    {{ scelta("statistics", _("Statistiche"), _("Partite vinte e perse, TPA, runout, giorni al tavolo.")) }}
+    {{ scelta("recent_matches", _("Partite recenti"), _("Le ultime partite con il risultato.")) }}
+    {{ scelta("classifications", _("Classifiche"), _("I tuoi piazzamenti nelle gare.")) }}
+    {{ scelta("elo", _("Elo"), _("Il tuo punteggio, anche sul tabellone delle partite che giochi.")) }}
+    {{ scelta("challenge_stats", _("Statistiche esercizi"), _("Il radar, le prove e i giorni di allenamento.")) }}
 
     <div class="c7-flash c7-flash--info">
       <span class="c7-flash__ico"><i class="fas fa-info"></i></span>

@@ -917,5 +917,21 @@ La lingua viene rilevata automaticamente dalle impostazioni del browser dell'ute
 
 ### Privacy
 
+Ogni giocatore sceglie **a chi** mostrare ogni dato del suo profilo, su una scala ordinata:
+
+| Livello | Chi vede |
+|---|---|
+| **Solo io** | la persona stessa e l'amministratore |
+| **Giocatori** | chi ha un account ed è entrato |
+| **Tutti** | chiunque, anche senza account |
+
+- I dati con un livello sono sette: email, telefono, statistiche, partite recenti, classifiche, Elo, statistiche esercizi.
+- Chi non sceglie niente tiene tutto a «solo io», tranne l'**Elo**, che nasce a «giocatori»: è il numero con cui due avversari si misurano prima di cominciare.
+- **Email e telefono** non arrivano a «tutti».
+- La curva dell'Elo nel profilo racconta anche i risultati: si vede solo a chi vede sia l'Elo sia le statistiche.
+- Nome utente, iscrizioni e risultati ufficiali delle gare restano visibili a tutti.
+
+_Regola nuova del 2026-12-29, decisa dall'utente (#303, ADR-116). Fino a questa data ogni dato era visibile o nascosto; chi l'aveva acceso è passato a «giocatori», chi l'aveva spento a «solo io»._
+
 Le informazioni dell'anagrafica dell'utente sono salvate cifrate.
 La chiave di cifratura è nella configurazione lato server.

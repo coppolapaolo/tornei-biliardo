@@ -7,23 +7,24 @@ elements
 
 from __future__ import annotations
 
-from typing import Dict, Any, TYPE_CHECKING
+from typing import Any, Dict
 
 from ..base import db, BaseModel, utc_now
+from .visibilita import CAMPI, Visibilita
 
-if TYPE_CHECKING:
-    pass
+
+def _colonna(campo: str) -> Any:
+    return db.Column(
+        db.String(20), nullable=False, default=CAMPI[campo].predefinito.value
+    )
 
 
 class UserPrivacySetting(BaseModel):
-    """User privacy preferences for profile visibility.
+    """Fin dove una persona apre ogni campo del suo profilo (ADR-116).
 
-    Controls which data categories are visible to other users
-    on the public profile. Quasi tutte le impostazioni nascono a False
-    (private) per il GDPR: si condivide per scelta esplicita.
-
-    L'eccezione dichiarata e' ``show_elo`` (opt-out) — il perche' e' scritto
-    accanto alla colonna.
+    Una colonna ``<campo>_visibility`` per ogni voce di `CAMPI`, che ne dice
+    predefinito e massimo. Chi non ha mai scelto non ha una riga: per sapere
+    che cosa si vede si passa da `PrivacyService`, mai da qui.
     """
 
     __tablename__ = "user_privacy_setting"
@@ -36,27 +37,13 @@ class UserPrivacySetting(BaseModel):
         unique=True,  # One-to-one relationship
     )
 
-    # Privacy toggles - all default to private for GDPR compliance (opt-in)
-    show_email = db.Column(db.Boolean, nullable=False, default=False)
-    show_phone = db.Column(db.Boolean, nullable=False, default=False)
-    show_statistics = db.Column(db.Boolean, nullable=False, default=False)
-    show_recent_matches = db.Column(db.Boolean, nullable=False, default=False)
-    show_classifications = db.Column(db.Boolean, nullable=False, default=False)
-    show_challenge_stats = db.Column(db.Boolean, nullable=False, default=False)
-
-    #: L'unica preferenza **opt-out** del gruppo, e l'eccezione va spiegata.
-    #: Le altre nascondono dati che il giocatore ha dato di suo (email,
-    #: telefono) o che raccontano come gioca; l'Elo invece e' il numero con cui
-    #: due avversari si misurano prima di cominciare, e sul tabellone della
-    #: partita serve a tutti e due. Nasconderlo di default vorrebbe dire
-    #: spegnere la funzione per chiunque non abbia mai aperto questa pagina —
-    #: cioe' per quasi tutti. Chi non lo vuole lo toglie, e da quel momento non
-    #: si vede piu' da nessuna parte.
-    #:
-    #: Conseguenza per chi legge il dato: `can_view_field(..., "elo")` deve
-    #: rispondere **True** anche quando la riga di impostazioni non esiste
-    #: ancora, al contrario di tutti gli altri campi.
-    show_elo = db.Column(db.Boolean, nullable=False, default=True)
+    email_visibility = _colonna("email")
+    phone_visibility = _colonna("phone")
+    statistics_visibility = _colonna("statistics")
+    recent_matches_visibility = _colonna("recent_matches")
+    classifications_visibility = _colonna("classifications")
+    elo_visibility = _colonna("elo")
+    challenge_stats_visibility = _colonna("challenge_stats")
 
     # Relationship
     user = db.relationship(
@@ -95,17 +82,12 @@ class UserPrivacySetting(BaseModel):
                     raise
         return setting
 
-    def to_dict(self) -> Dict[str, Any]:
-        """Return settings as dictionary for template use."""
-        return {
-            "show_email": self.show_email,
-            "show_phone": self.show_phone,
-            "show_statistics": self.show_statistics,
-            "show_recent_matches": self.show_recent_matches,
-            "show_classifications": self.show_classifications,
-            "show_challenge_stats": self.show_challenge_stats,
-            "show_elo": self.show_elo,
-        }
+    @property
+    def livelli(self) -> Dict[str, Visibilita]:
+        return {c: Visibilita(getattr(self, f"{c}_visibility")) for c in CAMPI}
+
+    def imposta(self, campo: str, livello: Visibilita) -> None:
+        setattr(self, f"{campo}_visibility", livello.value)
 
 
 class HiddenMatch(BaseModel):

@@ -307,18 +307,24 @@ class TestLAllenamentoNelProfiloDiUnAltro:
 
     def test_si_vede_se_la_persona_vuole(self, client, db_session, player):
         from models.user.privacy_service import PrivacyService
+        from models.user.visibilita import Visibilita
 
         _catalog_attempt(player, _challenge(), score=8)
         assert "<h2>Allenamento</h2>" not in self._pagina(client, player)
 
-        PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
+        PrivacyService.aggiorna_livelli(
+            player.id, {"challenge_stats": Visibilita.TUTTI}
+        )
         assert "<h2>Allenamento</h2>" in self._pagina(client, player)
 
     def test_l_esame_certificato_dice_da_chi(
         self, client, db_session, player, examiner
     ):
         from models.user.privacy_service import PrivacyService
+        from models.user.visibilita import Visibilita
 
-        PrivacyService.update_privacy_settings(player.id, show_challenge_stats=True)
+        PrivacyService.aggiorna_livelli(
+            player.id, {"challenge_stats": Visibilita.TUTTI}
+        )
         _exam_attempt(player, examiner)
         assert f"certificato da {examiner.username}" in self._pagina(client, player)

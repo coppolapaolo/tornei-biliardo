@@ -73,9 +73,7 @@ def _partite_visibili(user_id: int, lettore: Lettore) -> Optional[int]:
     Le regole sono quelle del profilo altrui: il numero c'è solo se le
     statistiche sono visibili, e conta lo storico senza le partite nascoste.
     """
-    if not lettore.e_admin and not PrivacyService.can_view_field(
-        lettore.id, user_id, "statistics"
-    ):
+    if not PrivacyService.can_view_field(lettore.utente, user_id, "statistics"):
         return None
     visibili = PlayerHistoryService.filter_visible_entries(
         user_id, lettore.id, partite_di(user_id), is_admin=lettore.e_admin

@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-28 13:43 UTC
+> Last updated: 2026-12-29 12:42 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -183,13 +183,13 @@
 |--------|------|----------|-----|---------|-------------|
 | `id` | INTEGER | NO | PK |  |  |
 | `user_id` | INTEGER | NO | FK→user.id, UQ |  |  |
-| `show_email` | BOOLEAN | NO |  | False |  |
-| `show_phone` | BOOLEAN | NO |  | False |  |
-| `show_statistics` | BOOLEAN | NO |  | False |  |
-| `show_recent_matches` | BOOLEAN | NO |  | False |  |
-| `show_classifications` | BOOLEAN | NO |  | False |  |
-| `show_challenge_stats` | BOOLEAN | NO |  | False |  |
-| `show_elo` | BOOLEAN | NO |  | True |  |
+| `email_visibility` | VARCHAR(20) | NO |  | solo_io |  |
+| `phone_visibility` | VARCHAR(20) | NO |  | solo_io |  |
+| `statistics_visibility` | VARCHAR(20) | NO |  | solo_io |  |
+| `recent_matches_visibility` | VARCHAR(20) | NO |  | solo_io |  |
+| `classifications_visibility` | VARCHAR(20) | NO |  | solo_io |  |
+| `elo_visibility` | VARCHAR(20) | NO |  | registrati |  |
+| `challenge_stats_visibility` | VARCHAR(20) | NO |  | solo_io |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 

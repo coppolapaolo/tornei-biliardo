@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 12:25+0000\n"
+"POT-Creation-Date: 2026-12-29 12:52+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -22,27 +22,27 @@ msgstr ""
 msgid "Accedi per vedere questa pagina."
 msgstr ""
 
-#: app.py:1069 templates/errors/403.html:3
+#: app.py:1072 templates/errors/403.html:3
 msgid "Accesso negato"
 msgstr ""
 
-#: app.py:1087
+#: app.py:1090
 msgid "Non è il tuo turno"
 msgstr ""
 
-#: app.py:1088
+#: app.py:1091
 msgid "Colpo irregolare"
 msgstr ""
 
-#: app.py:1089
+#: app.py:1092
 msgid "Riprova fra un momento"
 msgstr ""
 
-#: app.py:1108
+#: app.py:1111
 msgid "Operazione non consentita"
 msgstr ""
 
-#: app.py:1122
+#: app.py:1125
 msgid "Tiro non valido"
 msgstr ""
 
@@ -440,7 +440,7 @@ msgid ""
 "disegno va messo il bersaglio."
 msgstr ""
 
-#: models/challenge/authoring.py:407 routes/challenge.py:662
+#: models/challenge/authoring.py:407 routes/challenge.py:663
 msgid "Servono le istruzioni per chi esegue l'esercizio"
 msgstr ""
 
@@ -2620,7 +2620,7 @@ msgstr ""
 #: models/dashboard/activity_feedback.py:1083
 #: models/dashboard/activity_feedback.py:1172
 #: templates/components/_profilo_riassunto.html:10
-#: templates/player/privacy_settings.html:74
+#: templates/player/privacy_settings.html:44
 #: templates/player/profile_pubblico.html:44
 msgid "Elo"
 msgstr ""
@@ -5862,7 +5862,7 @@ msgstr ""
 #: models/storia/etichette.py:32 templates/admin/venue_form.html:80
 #: templates/components/_player_personal_info.html:21
 #: templates/components/_user_info_card.html:37
-#: templates/player/privacy_settings.html:29
+#: templates/player/privacy_settings.html:38
 #: templates/player/profile_edit.html:57
 #: templates/player/profile_pubblico.html:110
 #: templates/player/venue_detail.html:63 templates/register.html:28
@@ -5874,7 +5874,7 @@ msgstr ""
 #: templates/auth/forgot_password.html:17
 #: templates/components/_player_personal_info.html:18
 #: templates/components/_user_info_card.html:11
-#: templates/player/privacy_settings.html:19
+#: templates/player/privacy_settings.html:37
 #: templates/player/profile_edit.html:42
 #: templates/player/profile_pubblico.html:106
 #: templates/player/venue_detail.html:70 templates/register.html:23
@@ -7222,6 +7222,10 @@ msgid ""
 " stato registrato: la tua richiesta di riscatto è chiusa."
 msgstr ""
 
+#: models/user/privacy_service.py:62
+msgid "Questo dato non si può mostrare a chi non ha un account."
+msgstr ""
+
 #: models/user/profile_service.py:84
 msgid "I giocatori non registrati li creano direttori e istruttori."
 msgstr ""
@@ -7520,141 +7524,141 @@ msgid ""
 " le tue partite ti aspettano."
 msgstr ""
 
-#: routes/challenge.py:82 routes/challenge.py:115
+#: routes/challenge.py:83 routes/challenge.py:116
 #: templates/direttore/preparazione/_esercizi.html:117
 msgid "Non è stato possibile caricare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:175
+#: routes/challenge.py:176
 msgid "Obiettivo salvato."
 msgstr ""
 
-#: routes/challenge.py:186
+#: routes/challenge.py:187
 msgid "Non è stato possibile salvare l'obiettivo."
 msgstr ""
 
-#: routes/challenge.py:264
+#: routes/challenge.py:265
 msgid "Obiettivo lasciato."
 msgstr ""
 
-#: routes/challenge.py:350
+#: routes/challenge.py:351
 msgid "La foto non è un'immagine che si possa leggere"
 msgstr ""
 
-#: routes/challenge.py:382
+#: routes/challenge.py:383
 msgid "Ho creato una copia con le tue modifiche: l'originale è rimasto com'era."
 msgstr ""
 
-#: routes/challenge.py:386
+#: routes/challenge.py:387
 msgid "Esercizio aggiornato."
 msgstr ""
 
-#: routes/challenge.py:401
+#: routes/challenge.py:402
 msgid "Serve la foto della disposizione"
 msgstr ""
 
-#: routes/challenge.py:409
+#: routes/challenge.py:410
 msgid "Copia creata."
 msgstr ""
 
-#: routes/challenge.py:409 routes/challenge.py:807
+#: routes/challenge.py:410 routes/challenge.py:808
 msgid "Esercizio creato."
 msgstr ""
 
-#: routes/challenge.py:582 routes/challenge.py:873 routes/challenge.py:876
+#: routes/challenge.py:583 routes/challenge.py:874 routes/challenge.py:877
 msgid "Questo esercizio non è più disponibile."
 msgstr ""
 
-#: routes/challenge.py:587
+#: routes/challenge.py:588
 msgid "Gli amministratori non possono provare gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:613
+#: routes/challenge.py:614
 msgid "Tentativo iniziato."
 msgstr ""
 
-#: routes/challenge.py:651
+#: routes/challenge.py:652
 msgid "Manca il disegno da salvare"
 msgstr ""
 
-#: routes/challenge.py:656
+#: routes/challenge.py:657
 msgid "L'immagine del disegno non è arrivata"
 msgstr ""
 
-#: routes/challenge.py:728
+#: routes/challenge.py:729
 msgid ""
 "Questo esercizio si registra colpo per colpo: il bersaglio serve. Per "
 "toglierlo, cambia prima «Come si registra»."
 msgstr ""
 
-#: routes/challenge.py:763
+#: routes/challenge.py:764
 msgid ""
 "Questo esercizio ha già delle prove: istruzioni e punteggio si cambiano "
 "da «Modifica l'esercizio», qui salva solo il disegno."
 msgstr ""
 
-#: routes/challenge.py:828
+#: routes/challenge.py:829
 msgid "Questo esercizio nasce da una foto: non c'è un disegno da modificare."
 msgstr ""
 
-#: routes/challenge.py:847
+#: routes/challenge.py:848
 msgid "Disegno aggiornato."
 msgstr ""
 
-#: routes/challenge.py:880
+#: routes/challenge.py:881
 msgid "Gli amministratori non provano gli esercizi."
 msgstr ""
 
-#: routes/challenge.py:942 routes/challenge.py:1350
+#: routes/challenge.py:943 routes/challenge.py:1351
 msgid "Prova registrata."
 msgstr ""
 
-#: routes/challenge.py:978
+#: routes/challenge.py:979
 msgid "Non c'è nessuna prova da annullare."
 msgstr ""
 
-#: routes/challenge.py:1001 routes/challenge.py:1282
+#: routes/challenge.py:1002 routes/challenge.py:1283
 msgid "Prova annullata."
 msgstr ""
 
-#: routes/challenge.py:1155
+#: routes/challenge.py:1156
 msgid "Il punto sul panno non è leggibile."
 msgstr ""
 
-#: routes/challenge.py:1315
+#: routes/challenge.py:1316
 msgid "Non c'è nessuna prova aperta da chiudere."
 msgstr ""
 
-#: routes/challenge.py:1427 routes/sheet/run.py:274
+#: routes/challenge.py:1428 routes/sheet/run.py:274
 msgid "Note salvate."
 msgstr ""
 
-#: routes/challenge.py:1640
+#: routes/challenge.py:1641
 msgid "Tentativo registrato."
 msgstr ""
 
-#: routes/challenge.py:1684 templates/challenge/catalog.html:128
+#: routes/challenge.py:1685 templates/challenge/catalog.html:128
 #: templates/player/challenge_detail.html:286
 msgid "Non è stato possibile aggiornare i preferiti."
 msgstr ""
 
-#: routes/challenge.py:1721
+#: routes/challenge.py:1722
 msgid "Voto registrato."
 msgstr ""
 
-#: routes/challenge.py:1784
+#: routes/challenge.py:1785
 msgid "Esercizio di gara avviato."
 msgstr ""
 
-#: routes/challenge.py:1830
+#: routes/challenge.py:1831
 msgid "Esercizio di gara registrato."
 msgstr ""
 
-#: routes/challenge.py:1866
+#: routes/challenge.py:1868
 msgid "Esercizio non trovato."
 msgstr ""
 
-#: routes/challenge.py:1876
+#: routes/challenge.py:1881
 msgid "Non hai i permessi per questo esercizio."
 msgstr ""
 
@@ -7799,6 +7803,7 @@ msgstr ""
 #: templates/exam/catalog.html:66 templates/individual_match/dashboard.html:323
 #: templates/individual_match/matches.html:71
 #: templates/istruttore/allievi.html:101
+#: templates/player/privacy_settings.html:13
 #: templates/public/campionatos_list.html:26
 msgid "Tutti"
 msgstr ""
@@ -8914,8 +8919,8 @@ msgstr ""
 #: routes/individual_match/proposals.py:444 routes/individual_match/tpa.py:157
 #: routes/individual_match/tpa.py:178 routes/individual_match/tpa.py:208
 #: routes/individual_match/tpa.py:237 routes/individual_match/tpa.py:268
-#: routes/individual_match/tpa.py:302 routes/individual_match/views.py:40
-#: routes/individual_match/views.py:65 utils/route_helpers.py:28
+#: routes/individual_match/tpa.py:302 routes/individual_match/views.py:41
+#: routes/individual_match/views.py:66 utils/route_helpers.py:37
 msgid "Errore interno del server"
 msgstr ""
 
@@ -9533,11 +9538,11 @@ msgstr ""
 msgid "Referto chiuso."
 msgstr ""
 
-#: routes/individual_match/views.py:74 routes/individual_match/views.py:76
+#: routes/individual_match/views.py:80 routes/individual_match/views.py:83
 msgid "Risorsa non trovata."
 msgstr ""
 
-#: routes/individual_match/views.py:84 routes/individual_match/views.py:86
+#: routes/individual_match/views.py:93 routes/individual_match/views.py:96
 msgid "Accesso negato."
 msgstr ""
 
@@ -9604,31 +9609,31 @@ msgstr ""
 msgid "Grazie: la tua iscrizione è confermata."
 msgstr ""
 
-#: routes/player/exports.py:499
+#: routes/player/exports.py:470
 msgid "Export GDPR Pronto"
 msgstr ""
 
-#: routes/player/exports.py:501
+#: routes/player/exports.py:472
 msgid "Il tuo archivio dati è pronto per il download. Il link scadrà tra 24 ore."
 msgstr ""
 
-#: routes/player/exports.py:503
+#: routes/player/exports.py:474
 msgid "Scarica"
 msgstr ""
 
-#: routes/player/exports.py:504
+#: routes/player/exports.py:475
 msgid "Errore Export GDPR"
 msgstr ""
 
-#: routes/player/exports.py:523
+#: routes/player/exports.py:494
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
 msgstr ""
 
-#: routes/player/exports.py:548
+#: routes/player/exports.py:519
 msgid "Il file di export non esiste o è scaduto."
 msgstr ""
 
-#: routes/player/exports.py:555
+#: routes/player/exports.py:526
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr ""
 
@@ -9696,43 +9701,43 @@ msgstr ""
 msgid "Grazie: la tua partecipazione è confermata."
 msgstr ""
 
-#: routes/player/privacy.py:36
+#: routes/player/privacy.py:35
 msgid "Impostazioni privacy aggiornate con successo."
 msgstr ""
 
-#: routes/player/privacy.py:55
+#: routes/player/privacy.py:58
 msgid "Partita nascosta"
 msgstr ""
 
-#: routes/player/privacy.py:68
+#: routes/player/privacy.py:71
 msgid "Partita visibile"
 msgstr ""
 
-#: routes/player/privacy.py:69
+#: routes/player/privacy.py:72
 msgid "La partita non era nascosta"
 msgstr ""
 
-#: routes/player/privacy.py:81
+#: routes/player/privacy.py:84
 msgid "Gara nascosta"
 msgstr ""
 
-#: routes/player/privacy.py:94
+#: routes/player/privacy.py:97
 msgid "Gara visibile"
 msgstr ""
 
-#: routes/player/privacy.py:95
+#: routes/player/privacy.py:98
 msgid "Gara non era nascosta"
 msgstr ""
 
-#: routes/player/privacy.py:107
+#: routes/player/privacy.py:110
 msgid "Campionato nascosto"
 msgstr ""
 
-#: routes/player/privacy.py:120
+#: routes/player/privacy.py:123
 msgid "Campionato visibile"
 msgstr ""
 
-#: routes/player/privacy.py:121
+#: routes/player/privacy.py:124
 msgid "Campionato non era nascosto"
 msgstr ""
 
@@ -9740,46 +9745,46 @@ msgstr ""
 msgid "Salvato."
 msgstr ""
 
-#: routes/player/profile.py:262
+#: routes/player/profile.py:260
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
 msgstr ""
 
-#: routes/player/profile.py:268
+#: routes/player/profile.py:266
 msgid "Informazioni aggiornate correttamente."
 msgstr ""
 
-#: routes/player/profile.py:273
+#: routes/player/profile.py:271
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr ""
 
-#: routes/player/profile.py:298
+#: routes/player/profile.py:296
 msgid "La tua email è già verificata."
 msgstr ""
 
-#: routes/player/profile.py:307
+#: routes/player/profile.py:305
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr ""
 
-#: routes/player/profile.py:311
+#: routes/player/profile.py:309
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr ""
 
-#: routes/player/profile.py:313
+#: routes/player/profile.py:311
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr ""
 
-#: routes/player/profile.py:328
+#: routes/player/profile.py:326
 msgid "La nuova password e la conferma non coincidono."
 msgstr ""
 
-#: routes/player/profile.py:341
+#: routes/player/profile.py:339
 msgid "Password aggiornata correttamente."
 msgstr ""
 
-#: routes/player/profile.py:343
+#: routes/player/profile.py:341
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
@@ -10237,7 +10242,7 @@ msgstr ""
 #: templates/direttore/_squadre_categorie.html:271
 #: templates/individual_match/edit_match.html:119
 #: templates/istruttore/gruppo.html:223
-#: templates/player/privacy_settings.html:98
+#: templates/player/privacy_settings.html:52
 #: templates/player/profile_edit.html:80 templates/player/roles.html:99
 msgid "Salva"
 msgstr ""
@@ -10418,7 +10423,7 @@ msgstr ""
 #: templates/components/_match_result_row.html:144
 #: templates/components/_match_scoreboard.html:155
 #: templates/components/_multi_set_score_display.html:14
-#: templates/components/_unified_match_score.html:23
+#: templates/components/_unified_match_score.html:22
 #: templates/components/_unified_rack_input.html:27
 #: templates/direttore/_card_partita.html:77
 #: templates/direttore/_card_partita.html:100
@@ -11782,8 +11787,8 @@ msgid "Riconferma %(nome)s"
 msgstr ""
 
 #: templates/admin/campionato_detail.html:228
-#: templates/components/_unified_match_score.html:93
-#: templates/components/_unified_match_score.html:104
+#: templates/components/_unified_match_score.html:97
+#: templates/components/_unified_match_score.html:108
 #: templates/exam/requests.html:28 utils/status_ui.py:239
 msgid "Confermato"
 msgstr ""
@@ -14232,7 +14237,7 @@ msgstr ""
 #: templates/components/_campionato_statistics.html:4
 #: templates/individual_match/dashboard.html:422
 #: templates/player/challenge_detail.html:261
-#: templates/player/privacy_settings.html:42
+#: templates/player/privacy_settings.html:41
 #: templates/player/venue_detail.html:144
 msgid "Statistiche"
 msgstr ""
@@ -18527,6 +18532,7 @@ msgstr ""
 #: templates/components/_gara_matches.html:66
 #: templates/components/_gara_matches.html:100
 #: templates/components/_vicino_a_te.html:151
+#: templates/player/privacy_settings.html:13
 #: templates/public/campionato_detail.html:86
 #: templates/public/vetrina_campionato.html:143
 msgid "Giocatori"
@@ -19543,7 +19549,7 @@ msgid "Interrotta dal direttore prima della distanza"
 msgstr ""
 
 #: templates/components/_match_result_row.html:80
-#: templates/components/_unified_match_score.html:122
+#: templates/components/_unified_match_score.html:126
 #: templates/direttore/_card_partita.html:225
 msgid "a tempo"
 msgstr ""
@@ -21966,30 +21972,30 @@ msgstr ""
 msgid "Crea sfida"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:68
+#: templates/components/_unified_match_score.html:67
 msgid "un giro"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:68
+#: templates/components/_unified_match_score.html:67
 #, python-format
 msgid "%(n)s giri"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:70
+#: templates/components/_unified_match_score.html:69
 msgid "vince chi fa più triangoli"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:113
+#: templates/components/_unified_match_score.html:117
 #, python-format
 msgid "%(n)s set giocati"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:115
+#: templates/components/_unified_match_score.html:119
 #, python-format
 msgid "%(n)s triangoli giocati"
 msgstr ""
 
-#: templates/components/_unified_match_score.html:139
+#: templates/components/_unified_match_score.html:143
 msgid "ha vinto"
 msgstr ""
 
@@ -26216,7 +26222,7 @@ msgid "Sale attive"
 msgstr ""
 
 #: templates/individual_match/admin_overview.html:63
-#: templates/player/privacy_settings.html:52
+#: templates/player/privacy_settings.html:42
 msgid "Partite recenti"
 msgstr ""
 
@@ -28998,77 +29004,95 @@ msgstr ""
 msgid "Decidi cosa vedono gli altri sul tuo profilo."
 msgstr ""
 
-#: templates/player/privacy_settings.html:15
+#: templates/player/privacy_settings.html:13
+msgid "Solo io"
+msgstr ""
+
+#: templates/player/privacy_settings.html:31
+msgid "Tu, e chi amministra il sito."
+msgstr ""
+
+#: templates/player/privacy_settings.html:32
+msgid "Chi ha un account ed è entrato."
+msgstr ""
+
+#: templates/player/privacy_settings.html:33
+msgid "Chiunque, anche senza account."
+msgstr ""
+
+#: templates/player/privacy_settings.html:36
 msgid "Contatti"
 msgstr ""
 
-#: templates/player/privacy_settings.html:20
-msgid "Visibile agli altri giocatori."
-msgstr ""
-
-#: templates/player/privacy_settings.html:30
-msgid "Utile se organizzi partite fuori gara."
+#: templates/player/privacy_settings.html:37
+msgid "Non si può mostrare a chi non ha un account."
 msgstr ""
 
 #: templates/player/privacy_settings.html:38
+msgid ""
+"Utile se organizzi partite fuori gara. Non si può mostrare a chi non ha "
+"un account."
+msgstr ""
+
+#: templates/player/privacy_settings.html:40
 msgid "Dati di gioco"
 msgstr ""
 
-#: templates/player/privacy_settings.html:43
+#: templates/player/privacy_settings.html:41
 msgid "Partite vinte e perse, TPA, runout, giorni al tavolo."
 msgstr ""
 
-#: templates/player/privacy_settings.html:53
+#: templates/player/privacy_settings.html:42
 msgid "Le ultime partite con il risultato."
 msgstr ""
 
-#: templates/player/privacy_settings.html:62
+#: templates/player/privacy_settings.html:43
 msgid "Classifiche"
 msgstr ""
 
-#: templates/player/privacy_settings.html:63
+#: templates/player/privacy_settings.html:43
 msgid "I tuoi piazzamenti nelle gare."
 msgstr ""
 
-#: templates/player/privacy_settings.html:75
+#: templates/player/privacy_settings.html:44
 msgid "Il tuo punteggio, anche sul tabellone delle partite che giochi."
 msgstr ""
 
-#: templates/player/privacy_settings.html:84
+#: templates/player/privacy_settings.html:45
 msgid "Statistiche esercizi"
 msgstr ""
 
-#: templates/player/privacy_settings.html:85
+#: templates/player/privacy_settings.html:45
 msgid "Il radar, le prove e i giorni di allenamento."
 msgstr ""
 
-#: templates/player/privacy_settings.html:95
+#: templates/player/privacy_settings.html:49
 msgid ""
 "Nome utente e partecipazione alle gare restano sempre visibili: senza, le"
 " classifiche non avrebbero senso."
 msgstr ""
 
-#: templates/player/privacy_settings.html:103
+#: templates/player/privacy_settings.html:57
 msgid "I tuoi dati"
 msgstr ""
 
-#: templates/player/privacy_settings.html:104
+#: templates/player/privacy_settings.html:58
 msgid "Scarica una copia di tutto"
 msgstr ""
 
-#: templates/player/privacy_settings.html:106
+#: templates/player/privacy_settings.html:60
 msgid ""
 "Account, partite, iscrizioni, classifiche, esercizi e progressi. È un tuo"
 " diritto (GDPR art. 20)."
 msgstr ""
 
-#: templates/player/privacy_settings.html:109
+#: templates/player/privacy_settings.html:63
 msgid ""
 "L'archivio si prepara in background: ti arriva una notifica quando è "
 "pronto, e il link vale 24 ore."
 msgstr ""
 
-#: templates/player/privacy_settings.html:113
+#: templates/player/privacy_settings.html:67
 msgid "Richiedi l'archivio"
 msgstr ""
 
@@ -31376,11 +31400,11 @@ msgid ""
 "ripeti il tocco."
 msgstr ""
 
-#: utils/elo_visibility.py:70
+#: utils/elo_visibility.py:64
 msgid "Elo competitivo"
 msgstr ""
 
-#: utils/elo_visibility.py:72
+#: utils/elo_visibility.py:66
 msgid "Elo globale"
 msgstr ""
 

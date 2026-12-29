@@ -38,6 +38,7 @@ from .privacy_models import (
     HiddenCampionato,
 )
 from .privacy_service import PrivacyService
+from .visibilita import Visibilita
 
 # Export all public classes and functions
 __all__ = [
@@ -62,6 +63,7 @@ __all__ = [
     "GRANT_POLICY",
     # Privacy models
     "UserPrivacySetting",
+    "Visibilita",
     "HiddenMatch",
     "HiddenInscription",
     "HiddenCampionato",
