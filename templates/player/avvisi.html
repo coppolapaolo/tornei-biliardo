@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "components/_avvisi_push.html" as push with context %}
+
+{% block title %}{{ _("Avvisi sul telefono") }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back" href="{{ url_for('player.notifications') }}" aria-label="{{ _('Torna alle notifiche') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Avvisi sul telefono") }}{% endblock %}
+
+{% block content %}
+<div class="c7-stack" style="max-width: 600px; margin: 0 auto;">
+  {{ push.questo_dispositivo() }}
+
+  <form method="POST" action="{{ url_for('player.scegli_avvisi') }}" class="c7-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for gruppo in gruppi %}
+    {% if loop.changed(gruppo.sezione) %}
+    <div class="c7-label"{% if not loop.first %} style="margin-top: 10px;"{% endif %}>{{ gruppo.sezione }}</div>
+    {% endif %}
+    <label class="c7-choice" for="gruppo-{{ gruppo.chiave }}">
+      <span style="flex: 1;">
+        <span class="c7-choice__title" style="display: block;">{{ gruppo.titolo }}</span>
+        <span class="c7-choice__desc" style="display: block;">{{ gruppo.descrizione }}</span>
+      </span>
+      <span class="form-switch form-check" style="padding-left: 0;">
+        <input class="form-check-input" type="checkbox" id="gruppo-{{ gruppo.chiave }}" name="gruppi" value="{{ gruppo.chiave }}" style="margin-left: 0;" {% if scelte[gruppo.chiave] %}checked{% endif %}>
+      </span>
+    </label>
+    {% endfor %}
+    <p class="text-muted" style="margin: 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">
+      {{ _("La scelta vale per tutti i tuoi dispositivi. Nell'elenco delle notifiche trovi comunque tutto.") }}
+    </p>
+    <button type="submit" class="btn btn-success">{{ _("Salva") }}</button>
+  </form>
+</div>
+{% endblock %}

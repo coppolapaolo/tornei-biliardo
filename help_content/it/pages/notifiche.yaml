@@ -4,8 +4,8 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 3
 summary: "Cosa ti avvisa l'app, dove leggere i messaggi e come tenerne pulito l'elenco."
-screens: [player.notifications]
-related: [iscriversi_a_una_gara, seguire_la_gara]
+screens: [player.notifications, player.avvisi]
+related: [primo_accesso, iscriversi_a_una_gara, seguire_la_gara]
 
 blocks:
   - type: text
@@ -24,8 +24,6 @@ blocks:
 
   - type: options
     items:
-      - name: "Il tuo avversario del turno"
-        text: "Appena il direttore avvia un turno, ricevi il nome di chi affronterai e il tavolo assegnato."
       - name: "Risultati da confermare"
         text: "Quando una partita richiede la tua conferma prima di diventare definitiva. Per le sfide a due arriva alla prima firma dell'avversario, e ti arriva un avviso anche se la ritira. Se il punteggio cambia prima che tu firmi, la richiesta vecchia sparisce e ne arriva una nuova."
       - name: "Proposte di partita"
@@ -70,20 +68,47 @@ blocks:
       letto tutto, tocca «Segna tutte come lette».
 
   - type: heading
-    id: email
-    title: "Notifiche per email"
+    id: telefono
+    title: "Riceverle sul telefono"
 
   - type: text
     text: >-
-      Alcune comunicazioni arrivano anche per email: la verifica
-      dell'indirizzo, il recupero della password e i promemoria delle partite
-      in programma. Le notifiche di gioco, invece, restano dentro l'app.
+      Le notifiche possono arrivarti anche ad app chiusa, appena le attivi.
+      Toccando un avviso arrivi alla pagina di cui parla.
+
+  - type: list
+    title: "Come si attivano"
+    items:
+      - "**iPhone e iPad**: per prima cosa [aggiungi Biliardo alla schermata Home](/aiuto/introduzione/primo_accesso#installare_app). Poi apri l'app dalla nuova icona, accedi, vai in **Notifiche** e **Avvisi sul telefono**, tocca **Attiva gli avvisi** e scegli «Consenti»."
+      - "**Android**: vai in **Notifiche** e **Avvisi sul telefono**, tocca **Attiva gli avvisi** e scegli «Consenti». Funziona dal browser anche senza installare niente."
+      - "**Computer**: come su Android. Gli avvisi arrivano quando il browser è aperto."
+
+  - type: note
+    tone: info
+    title: "Sull'iPhone serve la schermata Home"
+    text: >-
+      Lì gli avvisi arrivano solo all'app aperta dalla sua icona, non al sito
+      aperto in Safari o in Chrome. Serve iOS 16.4 o più recente.
+
+  - type: list
+    title: "Cosa puoi scegliere"
+    items:
+      - "**Quali ricevere**: ogni gruppo di avvisi ha il suo interruttore. La scelta vale per tutti i tuoi dispositivi, e nell'app trovi comunque tutto."
+      - "**Spegni qui**: li toglie solo dal dispositivo che stai usando."
+      - "**Manda una prova**: ti fa vedere subito se arrivano."
+
+  - type: text
+    text: >-
+      Per email arrivano solo la verifica dell'indirizzo e il recupero della
+      password.
 
   - type: faq
     items:
       - q: "Non ricevo notifiche."
-        a: "Controlla di essere iscritto a una gara attiva: la maggior parte delle notifiche riguarda gare in corso. Le notifiche vivono nell'app, non come avvisi del telefono."
+        a: "Controlla di essere iscritto a una gara attiva: la maggior parte delle notifiche riguarda gare in corso. Per averle anche sul telefono attiva gli avvisi, come spiegato qui sopra."
+      - q: "Ho toccato «Non consentire». Come rimedio?"
+        a: "L'app non può richiederlo. Apri le impostazioni del telefono, cerca le notifiche di Biliardo (su Android, se non l'hai installata, quelle del sito nelle impostazioni del browser), consentile e riapri la pagina degli avvisi."
       - q: "Posso disattivarle?"
-        a: "Le notifiche dentro l'app fanno parte del funzionamento e non si disattivano; puoi però impostare la cancellazione automatica di quelle vecchie."
+        a: "Le notifiche dentro l'app fanno parte del funzionamento e non si disattivano; puoi però scegliere quali ricevere sul telefono, e impostare la cancellazione automatica di quelle vecchie."
       - q: "Ho cancellato una notifica per sbaglio."
         a: "Non si recupera, ma non si perde nulla: l'informazione è comunque nella pagina della gara o della partita a cui si riferiva."

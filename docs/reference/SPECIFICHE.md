@@ -237,7 +237,7 @@ A gara **conclusa**, ogni giocatore registrato che ci ha giocato almeno una part
 
 - **Un giocatore, un giudizio per gara**, e un giudizio dato non si cambia.
 - Non giudica chi **organizza o dirige** la gara (titolari, co-direttori, amministratori), non si giudicano le **gare di prova**, e non giudicano i **giocatori non ancora registrati**.
-- A gara conclusa chi può giudicarla riceve una notifica nell'app, nella sua lingua. Niente email, niente notifiche push.
+- A gara conclusa chi può giudicarla riceve una notifica nell'app, nella sua lingua. Niente email. _Nota del 2026-12-29 (ADR-114): fino a questa data anche «niente notifiche push»; ora ogni notifica arriva anche sul telefono a chi ha attivato gli avvisi._
 - Il **voto di chi organizza** è la media dei voti delle gare di cui è titolare (gare singole che ha creato, gare dei campionati che dirige) e si mostra solo da **5 giudizi** in su: prima si legge quanti ne mancano. Si calcola, non si salva.
 - Quando almeno **2** giocatori, e **più della metà di quelli registrati** (nota del 2026-12-27, «La gara di chi non è ancora garante»), dicono che la gara non si è giocata, la gara è **contesa**. Nessun effetto su classifiche e podio. _Nota del 2026-12-20 (ADR-093): fino a quella data la contesa mandava una notifica all'amministratore, che poi decideva. Tolta: la contestazione agisce da sola. Sulla gara di chi non è ancora garante dirlo lo può ogni iscritto e ha gli effetti di «La gara di chi non è ancora garante»; sulle altre gare resta un fatto senza effetti._
 - Nel profilo di chi organizza compaiono le gare dirette fino alla fine, le gare **non disputate** — mai avviate (né annullate) con la data passata da più di **24 ore** *(scelta da confermare)* — e il voto. Anche le non disputate si calcolano.
@@ -835,6 +835,16 @@ Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-1
 - Il **profilo di un altro** mostra le stesse misure, con le stesse regole, e **solo ciò che la persona ha scelto**: «Statistiche» le partite e i loro giorni, «Classifiche» i piazzamenti, «Partite recenti» le ultime 10, «Statistiche esercizi» l'allenamento. L'Elo si vede con «Statistiche» ed «Elo» accesi, e solo a chi è entrato. Una partita o una gara **nascosta** non entra in nessun numero. L'amministratore vede tutto.
 - Le **ore** sono quelle delle sedute chiuse. Una seduta più lunga di **8 ore** è stata dimenticata aperta e non conta.
 - **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
+
+#### Avvisi sul telefono
+
+- **Ogni notifica dell'app arriva anche sul telefono** di chi ha attivato gli avvisi. Fanno eccezione le notifiche nate da una competizione di prova, che restano nell'app.
+- Gli avvisi li attiva la persona, su ciascun dispositivo. Il permesso si chiede solo dopo un suo tocco, mai all'apertura di una pagina.
+- All'inizio arriva tutto. Ognuno può spegnere i **gruppi** di avvisi che non vuole: la scelta vale per tutti i suoi dispositivi, e nell'app la notifica arriva comunque.
+- Chi esce dall'account smette di ricevere gli avvisi su quel dispositivo.
+- Nessuna email.
+
+_Nota del 2026-12-29: regole decise dall'utente (ADR-114). «Le email non le legge nessuno. Solo push. Va bene avvisare tutti, almeno in una prima fase»._
 
 #### Proposta di match
 

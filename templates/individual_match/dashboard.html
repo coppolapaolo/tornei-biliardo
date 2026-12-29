@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "components/_grafici.html" as grafici with context %}
+{% import "components/_avvisi_push.html" as push with context %}
 {% import "components/_match_video.html" as match_video with context %}
 {% import "components/_sfide.html" as sfide with context %}
 
@@ -13,7 +14,7 @@
 {% block content %}
 {# A sinistra quello che si fa, in ordine di fretta: chi hai davanti, la
    partita aperta, quello che aspetta te, le date. A destra chi sono i tuoi
-   avversari e com'è andata (ADR-114). #}
+   avversari e com'è andata (ADR-118). #}
 {% set qui = url_for('individual_match.dashboard') %}
 
 {% macro avversario(sfida) %}{{ (sfida.get_opponent(current_user.id) or {}).username or _('Avversario') }}{% endmacro %}
@@ -62,6 +63,8 @@
     </div>
     {% endif %}
   </section>
+
+  {{ push.invito(_("Sai subito quando qualcuno ti sfida, anche ad app chiusa.")) }}
 
   {# ---------- La partita aperta ---------- #}
   {% for sfida in r.in_corso %}

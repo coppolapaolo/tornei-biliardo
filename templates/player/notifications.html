@@ -16,6 +16,16 @@
 {% endblock %}
 
 {% block content %}
+{% if push_attivo() %}
+<a class="c7-card d-flex align-items-center gap-3" href="{{ url_for('player.avvisi') }}" style="color: inherit; text-decoration: none; margin-bottom: 12px;">
+    <span class="c7-avatar" style="background: var(--c7-bg); color: var(--c7-accent);"><i class="fas fa-mobile-screen"></i></span>
+    <div class="flex-fill" style="min-width: 0;">
+        <div style="font-size: calc(14 * var(--c7-tpx)); font-weight: 800;">{{ _("Avvisi sul telefono") }}</div>
+        <div class="text-muted" style="font-size: calc(12 * var(--c7-tpx)); font-weight: 600; margin-top: 2px;">{{ _("Accendili e scegli quali ricevere.") }}</div>
+    </div>
+    <i class="fas fa-chevron-right" style="font-size: calc(12 * var(--c7-tpx)); color: var(--c7-ink-faint);"></i>
+</a>
+{% endif %}
 <section class="c7-card">
     <form id="auto-delete-form" method="POST" action="{{ url_for('player.update_auto_delete') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -256,7 +256,7 @@ class ProposalService:
                 for destinatario in eligible_user_ids:
                     NotificationFactory.create_bulk_notification(
                         user_ids=[destinatario],
-                        notification_type=NotificationType.MATCH_PROPOSAL,
+                        notification_type=NotificationType.MATCH_OPEN_PROPOSAL,
                         title=_l("Nuova proposta di sfida"),
                         message=lambda uid=destinatario: messaggio(uid),
                         priority=NotificationPriority.NORMAL,

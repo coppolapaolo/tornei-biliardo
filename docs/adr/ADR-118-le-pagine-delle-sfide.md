@@ -1,4 +1,4 @@
-# [114] Le pagine delle sfide le compone un pacchetto di sola lettura
+# [118] Le pagine delle sfide le compone un pacchetto di sola lettura
 
 **Data**: 2026-12-29
 **Stato**: Accepted

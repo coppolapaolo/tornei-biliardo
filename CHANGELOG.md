@@ -25,6 +25,11 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
+  cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
+  arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie
+  quali ricevere. Sull'iPhone serve prima aggiungere Biliardo alla schermata
+  Home. Niente app da scaricare: è sempre il sito (ADR-114).
 - **Un esercizio nuovo comincia dal tavolo, e si fa in tre passi.** Prima il
   disegno stava in fondo a un modulo lungo, in una pagina a parte. Ora si apre
   subito il tavolo, che sul telefono riempie lo schermo: si toccano le bilie, il
