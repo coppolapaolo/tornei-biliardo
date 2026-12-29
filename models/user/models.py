@@ -510,6 +510,16 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
             synchronize_session=False
         )
 
+        # Un amico senza nome non dice più niente a nessuno (ADR-122).
+        from .amicizia import Amicizia
+
+        Amicizia.query.filter(
+            db.or_(
+                Amicizia.richiedente_id == self.id,
+                Amicizia.destinatario_id == self.id,
+            )
+        ).delete(synchronize_session=False)
+
     # ───────────────────
     # Permission helpers
     # ───────────────────

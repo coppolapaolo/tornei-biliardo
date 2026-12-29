@@ -6,6 +6,8 @@
 {% from "components/_nome_giocatore.html" import badge_non_registrato, riscatta %}
 {% import "player/statistiche/_carte.html" as carte with context %}
 
+{% from "components/_amicizia.html" import comandi with context %}
+
 {% macro indirizzo() -%}
 {{ url_for('player.view_profile', user_id=user.id, periodo=kwargs.get('periodo', domanda.periodo).value, vista=domanda.vista.value) }}
 {%- endmacro %}
@@ -13,6 +15,10 @@
 {% block title %}{{ _("Profilo di") }} {{ user.username }}{% endblock %}
 {% block page_title %}{{ user.username }}{% endblock %}
 {% block page_sub %}{{ _("Profilo pubblico") }}{{ badge_non_registrato(user) }}{% endblock %}
+
+{% block page_actions %}
+{% if amicizia %}{{ comandi(user, amicizia.value, url_for('player.view_profile', user_id=user.id)) }}{% endif %}
+{% endblock %}
 
 {% block content %}
 {% if user.is_placeholder %}

@@ -7,6 +7,8 @@ Privacy, account deletion, and export routes have been split into:
 - exports.py: CSV and GDPR data export
 """
 
+from typing import Optional
+
 from flask import (
     render_template,
     request,
@@ -26,6 +28,7 @@ from models.statistiche.domanda import Domanda, Periodo
 from models.statistiche.pagina import pagina_panoramica
 from models.statistiche.pubblica import Visibile, pagina_pubblica
 from models.status_enum import GaraStatus
+from models.user.amicizia_service import AmiciziaService, Rapporto
 from models.user.models import User
 from models.user.permission_service import UserPermissionService
 from models.user.privacy_service import PrivacyService
@@ -80,6 +83,7 @@ def profile():
         riassunto=pagina_panoramica(domanda),
         inscriptions=in_corso,
         esami=_esami_certificati(current_user.id),
+        richieste_di_amicizia=AmiciziaService.richieste_da_valutare(current_user.id),
         conto_organizzatore=_conto_organizzatore(current_user.id),
         community=per_la_community(current_user.id),
     )
@@ -144,6 +148,19 @@ def save_organization():
     )
 
 
+def _amicizia_con(persona: User) -> Optional[Rapporto]:
+    """A che punto è l'amicizia con ``persona``, o ``None`` se non è cosa.
+
+    L'anonimo e l'amministratore non hanno amici, e a chi non ha un account
+    non si può chiedere.
+    """
+    if not current_user.is_authenticated or current_user.is_admin:
+        return None
+    if not AmiciziaService.invitabili([persona.id]):
+        return None
+    return AmiciziaService.rapporto(current_user.id, persona.id)
+
+
 @player_bp.route("/profile/<int:user_id>")
 def view_profile(user_id):
     """Il profilo di un altro: le sue statistiche, per quanto le mostra."""
@@ -186,6 +203,7 @@ def view_profile(user_id):
         domanda=domanda,
         periodi=list(Periodo),
         viste=list(Vista),
+        amicizia=_amicizia_con(user),
         esami=_esami_certificati(user_id) if visibile.allenamento else [],
         conto_organizzatore=_conto_organizzatore(user_id),
         community=per_la_community(user_id),

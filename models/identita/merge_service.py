@@ -145,6 +145,14 @@ class UserMergeService:
 
         fusioni = fondi_tra_utenti(source_id, target_id)
 
+        # ---- FASE 1c: amicizie ----
+        # Anche queste prima del passo generico: due account amici della stessa
+        # persona, o amici fra loro, non stanno su righe che si possano
+        # spostare una alla volta (ADR-122).
+        from models.user.amicizia_service import AmiciziaService
+
+        AmiciziaService.fondi(source_id, target_id)
+
         # ---- FASE 2/3: reassign FK + cleanup tabelle a sola eliminazione ----
         reassigned = UserMergeService._reassign_foreign_keys(source_id, target_id)
         UserMergeService._delete_source_only_rows(source_id)

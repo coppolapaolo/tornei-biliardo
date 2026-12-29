@@ -16,8 +16,9 @@ storico di un giocatore è nell'ordine delle centinaia di righe.
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime
-from typing import Any, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 
 from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import joinedload, selectinload
@@ -116,8 +117,10 @@ def esiti_delle_sfide_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Esit
     return _conta_esiti(_sfide(user_id, vista), vincitore_dichiarato(), user_id)
 
 
-def avversari_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Set[int]:
-    """Gli id di chi ha giocato contro ``user_id``, in gara o in una sfida."""
+def partite_per_avversario(
+    user_id: int, vista: Vista = VISTA_PREDEFINITA
+) -> Dict[int, int]:
+    """Quante partite ha giocato ``user_id`` con ciascun avversario."""
     di_gara = _partite_di_gara(user_id, vista).with_entities(
         Match.player1_id,
         Match.player2_id,
@@ -128,13 +131,19 @@ def avversari_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Set[int]:
     di_sfida = _sfide(user_id, vista).with_entities(
         IndividualMatch.player1_id, IndividualMatch.player2_id
     )
-    giocatori = {
+    # Per riga un insieme: in una partita a tre i primi due stanno sia su
+    # `match` sia su `trio_match`.
+    return Counter(
         giocatore
         for query in (di_gara, di_sfida)
-        for riga in query.distinct()
-        for giocatore in riga
-    }
-    return giocatori - {user_id, None}
+        for riga in query
+        for giocatore in set(riga) - {user_id, None}
+    )
+
+
+def avversari_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Set[int]:
+    """Gli id di chi ha giocato contro ``user_id``, in gara o in una sfida."""
+    return set(partite_per_avversario(user_id, vista))
 
 
 def sale_delle_sfide_di(user_id: int, vista: Vista = VISTA_PREDEFINITA) -> Set[str]:

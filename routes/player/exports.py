@@ -206,6 +206,7 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
     from models.competition.models import Inscription
     from models.classification.models import Classification
     from models.challenge.models import ChallengeAttempt
+    from models.user.amicizia_service import AmiciziaService
     from models.user.privacy_service import PrivacyService
 
     user = db.session.get(User, user_id)
@@ -234,6 +235,18 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
     privacy_data = {
         campo: livello.value
         for campo, livello in PrivacyService.livelli_di(user_id).items()
+    }
+
+    # Gli amici. Delle richieste si dice che ci sono, non che sono state
+    # rifiutate: il no resta di chi l'ha detto (ADR-122).
+    amicizie = AmiciziaService.di(user_id)
+    friends_data = {
+        "friends": [r.altro(user_id).username for r in amicizie if r.is_accettata],
+        "requests_sent": [
+            r.altro(user_id).username
+            for r in amicizie
+            if not r.is_accettata and r.richiedente_id == user_id
+        ],
     }
 
     # 3. Inscriptions
@@ -332,6 +345,7 @@ def _collect_user_data(user_id: int) -> Dict[str, Any]:
         "export_version": "1.0",
         "account": account_data,
         "privacy_settings": privacy_data,
+        "friends": friends_data,
         "inscriptions": inscriptions_data,
         "matches": matches_data,
         "individual_matches": individual_matches_data,

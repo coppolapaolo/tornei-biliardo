@@ -22,6 +22,8 @@ class Visibilita(Enum):
 
     #: La persona stessa e chi amministra il sito.
     SOLO_IO = "solo_io"
+    #: Chi è suo amico (ADR-122).
+    AMICI = "amici"
     #: Chi ha un account ed è entrato.
     REGISTRATI = "registrati"
     #: Chiunque, anche senza account.

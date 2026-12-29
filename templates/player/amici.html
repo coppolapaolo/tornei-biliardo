@@ -1,0 +1,78 @@
+{# templates/player/amici.html — 7c. «I tuoi amici» (ADR-122).
+   Prima ciò che aspetta una risposta, poi gli amici, poi come trovarne altri.
+   `pagina` è una `PaginaAmici` (models/player/amici.py). #}
+{% extends "base.html" %}
+{% from "components/_amicizia.html" import comandi with context %}
+
+{% block title %}{{ _("Amici") }} - {{ current_user.username }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back" href="{{ url_for('player.profile') }}" aria-label="{{ _('Torna al profilo') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Amici") }}{% endblock %}
+{% block page_sub %}{{ _("Vedono quello che nella privacy mostri agli amici.") }}{% endblock %}
+
+{% macro riga(persona, rapporto, sotto=none) %}
+<div class="c7-rows__row">
+  <span class="c7-avatar">{{ persona.username[:2]|upper }}</span>
+  <div class="c7-rows__main">
+    <a class="c7-rows__title" href="{{ url_for('player.view_profile', user_id=persona.id) }}">{{ persona.username }}</a>
+    {% if sotto %}<div class="c7-rows__sub">{{ sotto }}</div>{% endif %}
+  </div>
+  {{ comandi(persona, rapporto, url_for('player.amici')) }}
+</div>
+{% endmacro %}
+
+{% macro elenco(titolo, persone, rapporto) %}
+{% if persone %}
+<div class="c7-label">{{ titolo }}</div>
+<section class="c7-rows">
+  {% for persona in persone %}{{ riga(persona, rapporto) }}{% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack" style="max-width: 720px;">
+  {{ elenco(_("Ti hanno chiesto l'amicizia"), pagina.da_valutare, 'da_rispondere') }}
+
+  {% if pagina.amici %}
+  {{ elenco(_("I tuoi amici"), pagina.amici, 'amici') }}
+  {% else %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-user-group"></i></div>
+    <h2 class="c7-empty__title">{{ _("Ancora nessun amico") }}</h2>
+    <p class="c7-empty__text">{{ _("Agli amici puoi mostrare quello che agli altri giocatori tieni riservato: le statistiche, le partite, il telefono.") }}</p>
+    <div class="c7-empty__actions">
+      <a class="btn btn-secondary" href="{{ url_for('player.privacy_settings') }}">{{ _("Scegli che cosa vedono") }}</a>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if pagina.suggerimenti %}
+  <div class="c7-label">{{ _("Giocate spesso insieme") }}</div>
+  <section class="c7-rows">
+    {% for s in pagina.suggerimenti %}
+    {{ riga(s.persona, 'nessuno', ngettext("%(n)s partita insieme", "%(n)s partite insieme", s.partite, n=s.partite)) }}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="c7-card c7-stack">
+    <div class="c7-kicker">{{ _("Trova una persona") }}</div>
+    <form method="GET" action="{{ url_for('player.amici') }}" class="c7-duo" style="grid-template-columns: minmax(0, 1fr) auto;">
+      <input class="form-control" type="search" name="cerca" value="{{ cercato or '' }}" minlength="2" maxlength="80"
+             placeholder="{{ _('Nome utente') }}" aria-label="{{ _('Trova una persona') }}">
+      <button type="submit" class="btn btn-secondary">{{ _("Cerca") }}</button>
+    </form>
+    {% if trovati %}
+    <div class="c7-rows c7-rows--sunk">
+      {% for persona in trovati %}{{ riga(persona, 'nessuno') }}{% endfor %}
+    </div>
+    {% elif cercato %}
+    <div class="c7-rows__sub">{{ _("Nessun'altra persona con questo nome utente. Servono almeno due lettere.") }}</div>
+    {% endif %}
+  </section>
+
+  {{ elenco(_("Hai chiesto l'amicizia a"), pagina.chieste, 'chiesta') }}
+</div>
+{% endblock %}

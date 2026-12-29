@@ -135,6 +135,7 @@ Crea un ADR quando:
 | ADR-119 | [Gli esami sono una scala di livelli facoltativi](ADR-119-gli-esami-sono-una-scala.md) | Accepted | 2026-12-29 |
 | ADR-120 | [Un allievo ha una pagina, e l'elenco comincia da chi ha bisogno](ADR-120-la-pagina-di-un-allievo.md) | Accepted | 2026-12-29 |
 | ADR-121 | [Livelli di privacy: una scala di cerchi al posto degli interruttori](ADR-121-livelli-di-privacy.md) | Accepted | 2026-12-29 |
+| ADR-122 | [Amici: una richiesta, una risposta, un cerchio della privacy](ADR-122-amici.md) | Accepted | 2026-12-29 |
 
 ## Come Creare un Nuovo ADR
 

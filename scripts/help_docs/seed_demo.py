@@ -2894,6 +2894,20 @@ def _un_anno_di_gare(db, director, venue) -> None:
     log(f"statistiche: un anno di gare per {io.username}")
 
 
+def _amicizie() -> None:
+    """Una richiesta da valutare e due amici; gli altri rivali si suggeriscono."""
+    from models.user.amicizia_service import AmiciziaService
+
+    io = _utente_demo(*DEMO_STATISTICHE)
+    bruno, irene, nicola, *_altri = [
+        _utente_demo(nome, email) for nome, email, _forza in DEMO_RIVALI
+    ]
+    AmiciziaService.chiedi(nicola.id, io.id)
+    for amico in (bruno, irene):
+        AmiciziaService.chiedi(io.id, amico.id)
+        AmiciziaService.accetta(amico.id, io.id)
+
+
 def _un_anno_di_statistiche(db) -> None:
     """Undici mesi di sfide e allenamenti, in ordine di tempo.
 
@@ -3107,6 +3121,7 @@ def main() -> int:
         _un_anno_di_statistiche(db)
         _un_anno_di_gare(db, director, venue)
         _un_anno_di_esercizi(db, challenges)
+        _amicizie()
 
         print("\nFatto. Credenziali dimostrative:")
         print(f"  direttore: {DEMO_DIRECTOR[0]} / {DEMO_PASSWORD}")

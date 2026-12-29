@@ -629,6 +629,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [119](docs/adr/ADR-119-gli-esami-sono-una-scala.md) | gli esami sono una **scala**: `Exam.level` facoltativo, ordina e non chiude niente; il prossimo è il gradino dopo il più alto superato (`models/exam/scala.py`); «pronto» = quanto ottiene chi è passato, o il 70% finché non sono tre, ed è un consiglio, mai una soglia |
 | [120](docs/adr/ADR-120-la-pagina-di-un-allievo.md) | ogni allievo ha una **pagina** (`models/istruttore/allievo_view.py`) e i gesti stanno lì; l'elenco comincia da **una** persona (`Allievi.primo`), «In crescita» = l'ultima seduta supera il massimo di almeno due prima; tutto si legge solo dalle schede aperte, sette giorni compresi |
 | [121](docs/adr/ADR-121-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
+| [122](docs/adr/ADR-122-amici.md) | **amici**: si chiede e si accetta, una riga per coppia (`models/user/amicizia*.py`); un no non si annuncia e può richiedere solo chi l'ha detto; le partite insieme suggeriscono soltanto; serve solo al cerchio `AMICI` della privacy |
 
 ---
 

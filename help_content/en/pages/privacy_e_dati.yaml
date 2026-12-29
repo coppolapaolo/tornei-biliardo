@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "What others see of you, what to show in your public profile, how to download your data and how to close your account."
 screens: [player.privacy_settings, player.delete_account, main.privacy_policy]
-related: [profilo_e_statistiche]
+related: [amici, profilo_e_statistiche]
 
 blocks:
   - type: text
@@ -59,6 +59,8 @@ blocks:
     items:
       - name: "Only me"
         text: "You see it, and whoever runs the site."
+      - name: "Friends"
+        text: "Your friends see it: see [Friends](/aiuto/account/amici)."
       - name: "Players"
         text: "Anyone signed in with an account sees it."
       - name: "All"
@@ -162,7 +164,7 @@ blocks:
       - q: "Can I take my name out of a set of standings?"
         a: "Not while the account is active: standings are the outcome of a public contest. Closing your account replaces the name and the results stay anonymous."
       - q: "Who can see my email address?"
-        a: "No other player, not even competition directors, until you choose \"Players\" in the privacy settings. It is stored encrypted."
+        a: "No other player, not even competition directors, until you choose \"Friends\" or \"Players\" in the privacy settings. It is stored encrypted."
       - q: "What is the difference between the CSV and the full export?"
         a: "The CSV lists the matches you have played, in competitions and in individual challenges, and your drill attempts. Its last column says how well certified each match is: tournament, confirmed or pending. The full export covers everything the app has recorded about you, and is the one that answers a data access request."
       - q: "I have seen a photo that I do not think should be there."

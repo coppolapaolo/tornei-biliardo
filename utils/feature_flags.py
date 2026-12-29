@@ -226,6 +226,11 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.prova_avviso": {"player", "director"},
     "player.apri_notifica": {"player", "director"},
     # Privacy controls (hide/show personal history items + privacy_settings page)
+    "player.amici": {"player", "director"},
+    "player.chiedi_amicizia": {"player", "director"},
+    "player.accetta_amicizia": {"player", "director"},
+    "player.rifiuta_amicizia": {"player", "director"},
+    "player.togli_amico": {"player", "director"},
     "player.privacy_settings": {"player", "director"},
     "player.hide_match": {"player", "director"},
     "player.show_match": {"player", "director"},

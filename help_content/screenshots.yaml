@@ -206,6 +206,11 @@ shots:
     as: Marco Rossi
     caption: "L'elenco delle sale biliardo registrate."
 
+  - id: amici
+    route: /player/amici
+    as: Silvia Riva
+    caption: "La pagina Amici: chi aspetta una risposta, i tuoi amici, chi potresti aggiungere."
+
   - id: privacy-impostazioni
     route: /player/privacy-settings
     as: Marco Rossi

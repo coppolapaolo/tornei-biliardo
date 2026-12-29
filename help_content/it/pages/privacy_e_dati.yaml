@@ -5,7 +5,7 @@ audience: [giocatore]
 minutes: 4
 summary: "Cosa vedono gli altri di te, cosa mostrare nel profilo pubblico, come scaricare i tuoi dati e come chiudere l'account."
 screens: [player.privacy_settings, player.delete_account, main.privacy_policy]
-related: [profilo_e_statistiche]
+related: [amici, profilo_e_statistiche]
 
 blocks:
   - type: text
@@ -58,6 +58,8 @@ blocks:
     items:
       - name: "Solo io"
         text: "Lo vedi tu, e chi amministra il sito."
+      - name: "Amici"
+        text: "Lo vede chi è tuo amico: vedi [Gli amici](/aiuto/account/amici)."
       - name: "Giocatori"
         text: "Lo vede chi ha un account ed è entrato."
       - name: "Tutti"
@@ -164,7 +166,7 @@ blocks:
       - q: "Posso togliere il mio nome da una classifica?"
         a: "No finché l'account è attivo: la classifica è il risultato di una competizione pubblica. Chiudendo l'account il nome viene sostituito e i risultati restano anonimi."
       - q: "Chi può vedere il mio indirizzo email?"
-        a: "Nessun altro giocatore, e nemmeno i direttori di gara, finché non scegli «Giocatori» nelle impostazioni di privacy. È conservato cifrato."
+        a: "Nessun altro giocatore, e nemmeno i direttori di gara, finché non scegli «Amici» o «Giocatori» nelle impostazioni di privacy. È conservato cifrato."
       - q: "Che differenza c'è tra CSV ed export completo?"
         a: "Il CSV è l'elenco delle partite che hai giocato, in gara e nelle sfide, e delle prove. L'ultima colonna dice quanto è certificata ogni partita: di torneo, confermata o in attesa. L'export completo comprende tutto ciò che l'app ha registrato su di te, ed è quello previsto dal diritto di accesso ai dati."
       - q: "Ho visto una foto che secondo me non dovrebbe esserci."

@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-29 15:41 UTC
+> Last updated: 2026-12-29 17:38 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -198,6 +198,25 @@
 
 **Foreign Keys:**
 - `user_id` → `user.id` (ON DELETE CASCADE)
+
+### amicizia
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `richiedente_id` | INTEGER | NO | FK→user.id |  |  |
+| `destinatario_id` | INTEGER | NO | FK→user.id |  |  |
+| `stato` | VARCHAR(12) | NO |  | in_attesa |  |
+| `risposta_il` | DATETIME | YES |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- CHECK: richiedente_id != destinatario_id
+
+**Foreign Keys:**
+- `destinatario_id` → `user.id` (ON DELETE NO ACTION)
+- `richiedente_id` → `user.id` (ON DELETE NO ACTION)
 
 ### hidden_match
 
@@ -2492,5 +2511,5 @@
 
 ## Summary
 
-- **Total tables**: 101
+- **Total tables**: 102
 - **Domains**: 12

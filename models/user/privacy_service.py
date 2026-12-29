@@ -12,6 +12,7 @@ from flask_babel import gettext as _
 
 from ..exceptions import ValidationError
 from ..transaction.manager import transactional
+from .amicizia_service import AmiciziaService
 from .privacy_models import UserPrivacySetting
 from .visibilita import CAMPI, Visibilita
 
@@ -89,4 +90,6 @@ class PrivacyService:
             return Visibilita.TUTTI
         if lettore.id == user_id or lettore.is_admin:
             return Visibilita.SOLO_IO
+        if AmiciziaService.sono_amici(lettore.id, user_id):
+            return Visibilita.AMICI
         return Visibilita.REGISTRATI
