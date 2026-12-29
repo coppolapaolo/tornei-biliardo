@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "istruttore/_pezzi.html" as pezzi with context %}
 
 {# templates/istruttore/dai_scheda.html — 7c
    «Dai una scheda a X» (ADR-071, fase 8d).
@@ -13,14 +14,14 @@
 {% block title %}{{ _("Dai una scheda") }}{% endblock %}
 
 {% block page_back %}
-<a class="c7-head__back d-lg-none" href="{{ url_for('istruttore.allievi') }}"
-   aria-label="{{ _('Torna agli allievi') }}"><i class="fas fa-arrow-left"></i></a>
+<a class="c7-head__back d-lg-none" href="{{ url_for('istruttore.allievo', user_id=allievo.id) }}"
+   aria-label="{{ _('Torna indietro') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ _("Dai una scheda") }}{% endblock %}
 {% block page_sub %}{{ _("a %(chi)s", chi=allievo.username) }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-stack">
 
   {% if attesa %}
   {# Una proposta per volta: dirlo qui, invece di far premere un pulsante che
@@ -59,6 +60,8 @@
         action="{{ url_for('istruttore.proponi_scheda', user_id=allievo.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
+    <div class="c7-cols c7-cols--pari">
+    <div class="c7-stack">
     {% if promossa %}
     <input type="hidden" name="promuove" value="{{ promossa.id }}">
     <section class="c7-inset">
@@ -69,37 +72,26 @@
     </section>
     {% endif %}
 
-    <div class="c7-label">{{ _("Quale gli dai") }}</div>
-    <div class="c7-stack">
-      {% for scheda in schede %}
-      <label class="c7-choice c7-choice--big">
-        <input type="radio" name="sheet_id" value="{{ scheda.id }}" class="d-none" required>
-        <span class="c7-tile c7-tile--round"><i class="fas fa-list-check"></i></span>
-        <span class="flex-fill">
-          <span class="c7-choice__title d-block">{{ scheda.name }}</span>
-          <span class="c7-choice__desc d-block">
-            {{ ngettext("%(num)s esercizio", "%(num)s esercizi", scheda.active_items|length) }}
-            {%- if scheda.level %} <span class="c7-sep">·</span> {{ _("livello %(n)s", n=scheda.level) }}{% endif -%}
-            {%- if scheda.has_threshold %} <span class="c7-sep">·</span> {{ _("soglia %(n)s su %(tot)s", n=scheda.threshold, tot=scheda.total) }}{% endif -%}
-          </span>
-        </span>
-        <i class="fas fa-circle-check c7-choice__mark"></i>
-      </label>
-      {% endfor %}
+    <div class="c7-sechead"><h2>{{ _("Quale gli dai") }}</h2></div>
+    {{ pezzi.scelta(schede) }}
     </div>
 
+    <div class="c7-stack c7-cols__alta">
     <div>
       <label class="c7-label" for="message">{{ _("Due parole, se vuoi") }}</label>
       <textarea class="form-control" id="message" name="message" rows="3" maxlength="500"
                 placeholder="{{ _('Per l’autunno. Fai i giorni A e B.') }}"></textarea>
     </div>
 
-    <button type="submit" class="btn btn-success w-100">{{ _("Manda la proposta") }}</button>
-  </form>
-
+    <div class="c7-comando">
+      <button type="submit" class="btn btn-success btn-lg w-100">{{ _("Manda la proposta") }}</button>
+    </div>
   <p class="c7-rows__sub" style="margin:0">
     {{ _("È una proposta: la scheda nasce solo se %(chi)s la prende, e nasce sua. Decide lui anche se fartela leggere — e può togliertela quando vuole.", chi=allievo.username) }}
   </p>
+    </div>
+    </div>
+  </form>
   {% endif %}
 </div>
 {% endblock %}

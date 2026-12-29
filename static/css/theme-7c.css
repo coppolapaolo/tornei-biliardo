@@ -311,6 +311,8 @@ code, kbd, pre, samp, .font-mono { font-family: var(--c7-font-mono); }
   .c7-mobilenav { display: none; }
   .c7-main { padding-bottom: 0; }
   .c7-content { padding: 0 var(--c7-gutter-lg) 28px; }
+  /* Il contenuto non tocca la riga sotto la testata. */
+  .c7-head ~ main.c7-content { padding-top: 20px; }
   .c7-head { padding: 22px var(--c7-gutter-lg) 20px; border-bottom: 1px solid var(--c7-line); }
   .c7-head__back { display: none; }
   .c7-head__title h1, .c7-head__title .c7-title { font-size: calc(22 * var(--c7-tpx)); }
@@ -5368,9 +5370,32 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 .c7-soglia .is-ultimo { fill: var(--c7-oro-vivo); }
 .c7-soglia__serve { stroke: var(--serve, var(--c7-ink-muted)); stroke-width: 1.5; stroke-dasharray: 5 4; }
 
+/* Le persone di un istruttore: un colore per ciascuna, sempre lo stesso. */
+.c7-avatar--bilia-1 { background: #8a6410; color: #fff; }
+.c7-avatar--bilia-2 { background: #2f5a9e; color: #fff; }
+.c7-avatar--bilia-3 { background: #b03a36; color: #fff; }
+.c7-avatar--bilia-4 { background: #5a3f8f; color: #fff; }
+.c7-avatar--bilia-5 { background: #a8501c; color: #fff; }
+.c7-avatar--bilia-6 { background: #2a7a4d; color: #fff; }
+.c7-avatar--bilia-7 { background: #7a332e; color: #fff; }
+.c7-allievo__linea { flex: none; width: 88px; }
+.c7-allievo__linea circle { r: 11px; }
+.c7-allievo__linea polyline { stroke-width: 6; }
+.c7-allievo__linea .c7-soglia__serve { display: none; }
+.c7-prossimo > .c7-soglia { max-height: 72px; }
+.c7-prossimo__testa .c7-avatar { width: 64px; height: 64px; font-size: calc(22 * var(--c7-tpx-lento)); }
+.c7-gruppo-di { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.c7-gruppo-di .c7-pill { border: 0; }
+.c7-gruppo-di .btn { margin-left: auto; }
+.c7-sheetcard-link { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.c7-scelta { padding: 16px 20px; }
+.c7-scelta .c7-striscia { margin: 0 0 22px; }
+.c7-prossimo > .c7-striscia, .c7-sheetcard-link .c7-striscia, .c7-ultima > .c7-striscia { margin-bottom: 20px; }
+
 /* «Quanto tempo hai?»: quattro risposte, tutte in vista. */
 .c7-tempi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .c7-sechead + .c7-tempi { margin-top: 10px; }
+section > .c7-sechead + .c7-rows { margin-top: 10px; }
 .c7-tempi .c7-chip:not(.is-on) { color: var(--c7-ink); }
 .c7-tempi .c7-chip { font-size: calc(15 * var(--c7-tpx)); font-weight: 800; justify-content: center; min-height: 48px; padding: 0 4px; }
 .c7-card .c7-tempi .c7-chip { background: var(--c7-sunken); }

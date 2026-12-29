@@ -650,6 +650,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # monte. Un istruttore è quasi sempre anche `player`: è il set dei ruoli a
     # decidere, non il primario (ADR-041).
     "istruttore.allievi": {"instructor"},
+    "istruttore.allievo": {"instructor"},
     "istruttore.assegna_gruppo": {"instructor"},
     "istruttore.dai_scheda": {"instructor"},
     "istruttore.conferma_passaggio": {"instructor"},

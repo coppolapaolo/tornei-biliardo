@@ -1,7 +1,7 @@
 """«I miei allievi»: chi ti ha aperto una scheda, e come sta andando.
 
-La pagina divide gli allievi in tre, e **le tre definizioni sono qui dentro,
-scritte per esteso**. È la parte di questo lavoro in cui è più facile inventare
+La pagina divide gli allievi in quattro, e **le quattro definizioni sono qui
+dentro, scritte per esteso**. È la parte di questo lavoro in cui è più facile inventare
 una metrica che sembra vera: «sta migliorando», «è costante», «è a rischio»
 sono frasi che un programma può scrivere con qualunque formula, e nessuno se ne
 accorge finché un istruttore non ci crede.
@@ -17,6 +17,8 @@ Quindi:
   sotto — «non si allena da N giorni» e «da N sedute non supera il suo
   massimo». Nessuno dei due dice perché, e non devono: dicono che c'è qualcosa
   da chiedere;
+* **In crescita** è lo stallo al rovescio: l'ultima seduta ha superato il massimo
+  di prima. È un record, cioè un fatto, e non «sta migliorando»;
 * **Tutto bene** *non è una metrica*: è il resto. Sotto il nome non c'è un
   giudizio ma un fatto verificabile — quando si è allenato l'ultima volta, e
   quante sedute ha chiuso nelle ultime quattro settimane.
@@ -37,6 +39,8 @@ from flask_babel import gettext as _
 from flask_babel import ngettext
 
 from ..base import utc_now
+from ..grafici.soglia import LineaDiSoglia
+from ..training_sheet.elenco import linea_delle_sedute
 from ..training_sheet.gradino import gradino_raggiunto
 from ..training_sheet.measure import LevelUp
 from ..training_sheet.models import TrainingSession, TrainingSheet
@@ -58,6 +62,10 @@ GIORNI_ASSENZA = 14
 #: Quante sedute di fila senza superare il proprio massimo fanno uno stallo.
 SEDUTE_SENZA_MIGLIORARE = 5
 
+#: Quante sedute servono prima di chiamare record la successiva. Con una sola,
+#: metà delle seconde sedute lo sarebbe.
+SEDUTE_PRIMA_DI_UN_RECORD = 2
+
 #: La finestra in cui si contano le sedute per la riga di «Tutto bene».
 GIORNI_FINESTRA = 28
 
@@ -69,6 +77,9 @@ SEDUTE_LETTE = 20
 #: di venti allievi diventa lenta l'anno prossimo, e nessuno guarda una seduta
 #: di due anni fa per dire come sta andando adesso.
 GIORNI_STORICO = 365
+
+#: Quanti punti ha la linea accanto al nome: è larga un pollice.
+SEDUTE_IN_LINEA = 5
 
 #: Quanti totali si mostrano accanto alla soglia.
 NUMERI_MOSTRATI = 3
@@ -84,7 +95,7 @@ class Segnale:
     `register_view._nota_e_tono` restituisce la coppia.
     """
 
-    #: `passaggio` · `assenza` · `stallo` · `sereno`
+    #: `passaggio` · `assenza` · `stallo` · `crescita` · `sereno`
     tipo: str
     frase: str
     tono: str
@@ -101,6 +112,8 @@ class RigaAllievo:
     segnale: Segnale
     iscrizione: Optional[TrainingGroupMember] = None
     nuovo: bool = False
+    #: Le ultime sedute della scheda su cui si sta allenando.
+    linea: Optional[LineaDiSoglia] = None
 
     @property
     def persona(self) -> User:
@@ -122,6 +135,7 @@ class Allievi:
     nuovi: List[RigaAllievo]
     passaggio: List[RigaAllievo]
     guardare: List[RigaAllievo]
+    crescita: List[RigaAllievo]
     bene: List[RigaAllievo]
     gruppi: List[TrainingGroup]
     gruppo: Optional[TrainingGroup] = None
@@ -131,10 +145,15 @@ class Allievi:
         """Tutti gli allievi, nell'ordine in cui la pagina li mostra.
 
         `nuovi` non entra: non è una quarta sezione ma una ripetizione in cima
-        di gente che sta già in una delle tre, e contarla due volte darebbe un
+        di gente che sta già in una sezione, e contarla due volte darebbe un
         totale che non torna con l'elenco.
         """
-        return self.passaggio + self.guardare + self.bene
+        return self.passaggio + self.guardare + self.crescita + self.bene
+
+    @property
+    def primo(self) -> Optional[RigaAllievo]:
+        """Da chi cominciare: chi aspetta una decisione, poi chi manca da più."""
+        return next(iter(self.passaggio + self.guardare), None)
 
     @property
     def totale(self) -> int:
@@ -146,7 +165,7 @@ class Allievi:
 
 
 def build_allievi(instructor: User, gruppo: Optional[TrainingGroup] = None) -> Allievi:
-    """L'elenco degli allievi di questo istruttore, diviso in tre.
+    """L'elenco degli allievi di questo istruttore, diviso in quattro.
 
     Con ``gruppo`` si guarda un corso solo: gli stessi allievi, filtrati a chi
     ne fa parte adesso. Un allievo che non ti fa più leggere niente non compare
@@ -169,6 +188,7 @@ def build_allievi(instructor: User, gruppo: Optional[TrainingGroup] = None) -> A
                 legame=legame,
                 segnale=_segnale(legame, sedute, adesso),
                 iscrizione=iscrizioni.get(legame.persona.id),
+                linea=_linea(legame, sedute),
                 nuovo=(adesso - legame.dal) <= timedelta(days=GIORNI_NUOVI),
             )
         )
@@ -176,14 +196,13 @@ def build_allievi(instructor: User, gruppo: Optional[TrainingGroup] = None) -> A
     return Allievi(
         nuovi=[riga for riga in righe if riga.nuovo],
         passaggio=[riga for riga in righe if riga.segnale.tipo == "passaggio"],
-        guardare=[riga for riga in righe if riga.segnale.tipo in _DA_GUARDARE],
+        guardare=[riga for riga in righe if riga.segnale.tipo == "assenza"]
+        + [riga for riga in righe if riga.segnale.tipo == "stallo"],
+        crescita=[riga for riga in righe if riga.segnale.tipo == "crescita"],
         bene=[riga for riga in righe if riga.segnale.tipo == "sereno"],
         gruppi=GruppoService.gruppi_di(instructor.id, aperti=True),
         gruppo=gruppo,
     )
-
-
-_DA_GUARDARE = frozenset({"assenza", "stallo"})
 
 
 # ── le sedute, in una query sola ────────────────────────────────────────────
@@ -220,7 +239,7 @@ def sedute_per_scheda(sheet_ids: Sequence[int]) -> Dict[int, List[TrainingSessio
     return per_scheda
 
 
-# ── le tre definizioni ──────────────────────────────────────────────────────
+# ── le definizioni ──────────────────────────────────────────────────────
 
 
 def _segnale(
@@ -248,6 +267,11 @@ def _segnale(
         stallo = _stallo(scheda, sedute.get(scheda.id, []))
         if stallo is not None:
             return stallo
+
+    for scheda in legame.schede:
+        crescita = _crescita(scheda, sedute.get(scheda.id, []))
+        if crescita is not None:
+            return crescita
 
     return _sereno(tutte, adesso)
 
@@ -347,6 +371,41 @@ def _stallo(scheda: TrainingSheet, sedute: List[TrainingSession]) -> Optional[Se
     )
 
 
+def _crescita(
+    scheda: TrainingSheet, sedute: List[TrainingSession]
+) -> Optional[Segnale]:
+    """L'ultima seduta ha superato il massimo di tutte quelle prima."""
+    totali = [s.total for s in sedute if s.max_total]
+    if len(totali) <= SEDUTE_PRIMA_DI_UN_RECORD or totali[0] <= max(totali[1:]):
+        return None
+    return Segnale(
+        tipo="crescita",
+        frase=_(
+            "%(nuovo)s, il suo massimo era %(vecchio)s",
+            nuovo=totali[0],
+            vecchio=max(totali[1:]),
+        ),
+        tono="ok",
+        scheda=scheda,
+    )
+
+
+def _linea(
+    legame: Legame, sedute: Dict[int, List[TrainingSession]]
+) -> Optional[LineaDiSoglia]:
+    """La scheda che racconta è quella dell'ultima seduta."""
+    scheda = scheda_in_uso(legame.schede, sedute)
+    return linea_delle_sedute(scheda, sedute.get(scheda.id, [])[:SEDUTE_IN_LINEA])
+
+
+def scheda_in_uso(
+    schede: Sequence[TrainingSheet], sedute: Dict[int, List[TrainingSession]]
+) -> TrainingSheet:
+    """Quella dell'ultima seduta; senza sedute, la prima che ti ha aperto."""
+    con_sedute = [s for s in schede if sedute.get(s.id)]
+    return max(con_sedute, key=lambda s: sedute[s.id][0].ended_at, default=schede[0])
+
+
 def _sereno(tutte: List[TrainingSession], adesso) -> Segnale:
     """Il resto: nessun giudizio, due fatti.
 
@@ -389,10 +448,12 @@ __all__ = [
     "RigaAllievo",
     "Segnale",
     "build_allievi",
+    "scheda_in_uso",
     "sedute_per_scheda",
     "GIORNI_ASSENZA",
     "GIORNI_FINESTRA",
     "GIORNI_NUOVI",
     "SEDUTE_LETTE",
+    "SEDUTE_PRIMA_DI_UN_RECORD",
     "SEDUTE_SENZA_MIGLIORARE",
 ]

@@ -9,7 +9,7 @@ la loro linguetta e qui non si ripetono. Sola lettura.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import List, Optional, Sequence
 from zoneinfo import ZoneInfo
 
@@ -171,6 +171,13 @@ def _settimana(user_id: int, oggi: date, tz: ZoneInfo) -> List[Giorno]:
             TrainingSession.ended_at >= utc_now() - timedelta(days=GIORNI + 1),
         )
     ]
+    return ultimi_giorni(momenti, oggi, tz)
+
+
+def ultimi_giorni(
+    momenti: Sequence[datetime], oggi: date, tz: ZoneInfo
+) -> List[Giorno]:
+    """Gli ultimi sette giorni, e in quali è successo qualcosa."""
     allenati = {to_local_naive(momento, tz).date() for momento in momenti}
     return [
         Giorno(

@@ -1679,7 +1679,7 @@ hints:
     sheet says you are the one who signs it off. «I confirm» writes it down.
   anchor: istruttore-passaggio
   screens:
-  - istruttore.allievi
+  - istruttore.allievo
   page: i_miei_allievi
   section: gradino
 - id: istruttore.media_gruppo
@@ -1701,6 +1701,30 @@ hints:
   - istruttore.scheda_gruppo
   page: i_gruppi_di_allievi
   section: scheda_comune
+- id: istruttore.primo
+  label: Who to start with
+  short: 'One person only: whoever awaits a decision from you, otherwise whoever has been away longest, otherwise whoever is stuck. The others are in the list.'
+  anchor: istruttore-primo
+  screens:
+  - istruttore.allievi
+  page: i_miei_allievi
+  section: guardare
+- id: istruttore.sette_giorni
+  label: The seven days
+  short: 'A gold diamond for each day with a session, counting only the sheets they opened to you. An empty diamond does not mean they did not train.'
+  anchor: istruttore-sette-giorni
+  screens:
+  - istruttore.allievo
+  page: i_miei_allievi
+  section: allievo
+- id: istruttore.gruppo_di
+  label: The group
+  short: 'Tap a group to put them there: they leave the one they were in. «Remove from the group» does not touch the sheets they opened to you.'
+  anchor: istruttore-gruppo-di
+  screens:
+  - istruttore.allievo
+  page: i_gruppi_di_allievi
+  section: fare
 
 tours:
 - screen: dashboard.dashboard

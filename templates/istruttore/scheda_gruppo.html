@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% import "istruttore/_pezzi.html" as pezzi with context %}
+{% import "sheet/_pezzi.html" as schede_pezzi with context %}
 
 {# templates/istruttore/scheda_gruppo.html — 7c
    «La scheda del gruppo» (canvas «TPA ed esercizi», artboard
@@ -22,38 +24,20 @@
 {% block page_sub %}{{ gruppo.name }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="{{ 'c7-cols c7-cols--pari' if vista.scheda }}">
+{% if vista.scheda %}<div class="c7-stack">{% endif %}
 
   {# ── Quella che hanno adesso ────────────────────────────────────────── #}
   {% if vista.scheda %}
-  <section class="c7-card c7-card--accent" data-help="istruttore-scheda-gruppo">
+  <section class="c7-card c7-card--accent c7-ultima" data-help="istruttore-scheda-gruppo">
+    {{ schede_pezzi.striscia_di(vista.scheda.modello) }}
     <div class="c7-kicker">{{ _("Ce l'hanno in comune") }}</div>
-    <h2 style="margin:4px 0 0;font-size:calc(19 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">
-      {{ vista.scheda.modello.name }}
-    </h2>
+    <h2 class="c7-prossimo__nome" style="margin:4px 0 12px">{{ vista.scheda.modello.name }}</h2>
+    <div class="c7-fine__cifra"><b>{{ vista.scheda.prese }}</b><span>{{ _("l'hanno presa, su %(num)s", num=vista.scheda.mandate) }}</span></div>
+    <p class="c7-fine__frase">
+      {{- ngettext("%(num)s te la fa leggere", "%(num)s te la fanno leggere", vista.scheda.lette) }}
+      {%- if vista.scheda.in_attesa %}, {{ ngettext("%(num)s non ha ancora risposto", "%(num)s non hanno ancora risposto", vista.scheda.in_attesa) }}{% endif %}.</p>
   </section>
-
-  {# Fuori dalla card d'accento, come nella pagina del gruppo: i riquadri sono
-     chiari, e dentro il verde scuro non sarebbero di nessun colore. #}
-  <div class="c7-kpis{{ ' c7-kpis--tre' if vista.scheda.in_attesa }}">
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">{{ vista.scheda.prese }}</div>
-      <div class="c7-kpi__l">{{ _("l'hanno presa, su %(num)s", num=vista.scheda.mandate) }}</div>
-    </div>
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">{{ vista.scheda.lette }}</div>
-      <div class="c7-kpi__l">{{ _("te la fanno leggere") }}</div>
-    </div>
-    {% if vista.scheda.in_attesa %}
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">{{ vista.scheda.in_attesa }}</div>
-      <div class="c7-kpi__l">
-        {{ ngettext("non ha ancora risposto", "non hanno ancora risposto",
-                    vista.scheda.in_attesa) }}
-      </div>
-    </div>
-    {% endif %}
-  </div>
 
   {% if vista.scheda.senza %}
   <section class="c7-inset">
@@ -66,6 +50,8 @@
   {% endif %}
   {% endif %}
 
+{% if vista.scheda %}</div>{% endif %}
+<div class="c7-stack{{ ' c7-cols__alta' if vista.scheda }}">
   {# ── Darne una (o darne un'altra) ───────────────────────────────────── #}
   {% if not vista.dentro %}
   <div class="c7-empty">
@@ -109,24 +95,8 @@
         action="{{ url_for('istruttore.proponi_al_gruppo', group_id=gruppo.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <div class="c7-label">{{ _("Quale dai al corso") }}</div>
-    <div class="c7-stack">
-      {% for scheda in schede %}
-      <label class="c7-choice c7-choice--big">
-        <input type="radio" name="sheet_id" value="{{ scheda.id }}" class="d-none" required>
-        <span class="c7-tile c7-tile--round"><i class="fas fa-list-check"></i></span>
-        <span class="flex-fill">
-          <span class="c7-choice__title d-block">{{ scheda.name }}</span>
-          <span class="c7-choice__desc d-block">
-            {{ ngettext("%(num)s esercizio", "%(num)s esercizi", scheda.active_items|length) }}
-            {%- if scheda.level %} <span class="c7-sep">·</span> {{ _("livello %(n)s", n=scheda.level) }}{% endif -%}
-            {%- if scheda.has_threshold %} <span class="c7-sep">·</span> {{ _("soglia %(n)s su %(tot)s", n=scheda.threshold, tot=scheda.total) }}{% endif -%}
-          </span>
-        </span>
-        <i class="fas fa-circle-check c7-choice__mark"></i>
-      </label>
-      {% endfor %}
-    </div>
+    <div class="c7-sechead"><h2>{{ _("Quale dai al corso") }}</h2></div>
+    {{ pezzi.scelta(schede) }}
 
     {# Il passaggio di livello di tutto un corso: la scheda nuova è una per
        tutti, ma la scheda che si lascia indietro è **la sua** — ed è la
@@ -162,5 +132,6 @@
     {{ _("A chi quella scheda ce l'ha già non riparte: si ritroverebbe due volte la stessa.") }}
   </p>
   {% endif %}
+</div>
 </div>
 {% endblock %}

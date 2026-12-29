@@ -19,6 +19,20 @@
 </div>
 {%- endmacro %}
 
+{# La striscia di una scheda che nessuno sta facendo: le bilie sono tutte piene. #}
+{% macro striscia_di(scheda, posti=4) -%}
+{% set voci = scheda.active_items %}
+<div class="c7-striscia" aria-hidden="true">
+  {%- for voce in voci[:posti] %}
+  <span class="c7-striscia__uno">
+    {{ ex.disegno(voce.challenge, voce.challenge.miniatura) }}
+    {% if voci|length > posti and loop.last %}<b class="c7-striscia__altre">+{{ voci|length - posti }}</b>{% endif %}
+    {{ bilie.una(loop.index) }}
+  </span>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
 {# Un esercizio che merita una frase: la bilia, che cosa è successo, i numeri. #}
 {% macro notizia(numero, titolo, sotto) -%}
 <section class="c7-card c7-notizia">

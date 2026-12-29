@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% import "istruttore/_pezzi.html" as pezzi with context %}
+{% import "sheet/_pezzi.html" as schede_pezzi with context %}
 
 {# templates/istruttore/gruppo.html — 7c
    Un gruppo: a che punto è, chi ne fa parte, chi ne è uscito (canvas «TPA ed
    esercizi», artboard `IstruttoreGruppo`; D12).
 
-   I tre numeri dell'artboard ci sono dalla fase 8d₃, perché solo ora esiste
-   una **scheda comune** su cui una media voglia dire qualcosa. Sotto la media
-   c'è sempre scritto su quante schede è fatta: l'istruttore vede solo quelle
+   La media c'è solo con una **scheda comune** su cui voglia dire qualcosa, e
+   sotto c'è sempre scritto su quante schede è fatta: l'istruttore vede solo quelle
    che l'allievo gli fa leggere, e una media su 4 schede di 5 allievi è
    un'altra cosa da una media su 5.
 
@@ -24,142 +25,100 @@
 {% block page_sub %}{{ _("Un gruppo: nome, periodo, allievi") }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+<div class="c7-stack">
 
   {# ── A che punto è ──────────────────────────────────────────────────── #}
   <section class="c7-card{{ ' c7-card--accent' if gruppo.is_open }}">
-    <div class="d-flex align-items-start justify-content-between gap-2">
-      <div>
-        <div class="c7-kicker">
-          {{ _("Gruppo in corso") if gruppo.is_open else _("Gruppo chiuso") }}
-        </div>
-        <h2 style="margin:4px 0 0;font-size:calc(19 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">
-          {{ gruppo.name }}
-        </h2>
-        <div class="c7-rows__sub">
-          {%- if gruppo.started_on %}{{ _("dal %(giorno)s", giorno=gruppo.started_on|date_local) }}{% endif -%}
-          {%- if gruppo.ended_on %} {{ _("al %(giorno)s", giorno=gruppo.ended_on|date_local) }}{% endif -%}
-          {%- if gruppo.started_on or gruppo.ended_on %} <span class="c7-sep">·</span> {% endif -%}
-          {{ ngettext("%(num)s allievo", "%(num)s allievi", vista.quanti) }}
-        </div>
-      </div>
-      {% if gruppo.week_of %}
-      <span class="c7-state {{ 'c7-state--onaccent' if gruppo.is_open else 'c7-state--muted' }}">
-        {%- if gruppo.weeks -%}
-          {{ _("settimana %(n)s di %(tot)s", n=gruppo.week_of, tot=gruppo.weeks) }}
-        {%- else -%}
-          {{ _("settimana %(n)s", n=gruppo.week_of) }}
-        {%- endif -%}
-      </span>
-      {% endif %}
+    <div class="c7-kicker">
+      {%- if not gruppo.is_open %}{{ _("Gruppo chiuso") }}
+      {%- elif gruppo.weeks and gruppo.week_of %}{{ _("settimana %(n)s di %(tot)s", n=gruppo.week_of, tot=gruppo.weeks) }}
+      {%- elif gruppo.week_of %}{{ _("settimana %(n)s", n=gruppo.week_of) }}
+      {%- else %}{{ _("Gruppo in corso") }}{% endif -%}
     </div>
-  </section>
-
-  {# I tre numeri stanno **fuori** dalla card d'accento, come nell'artboard:
-     sono riquadri chiari su fondo pagina, e dentro il verde scuro
-     diventerebbero tre rettangoli di un colore che non è di nessuno. #}
-  <div>
-    <div class="c7-kpis c7-kpis--tre">
-      <div class="c7-kpi">
-        <div class="c7-kpi__v">{{ vista.quanti }}</div>
-        <div class="c7-kpi__l">{{ _("Allievi") }}</div>
-      </div>
-      {% if gruppo.is_open %}
-      <div class="c7-kpi">
-        <div class="c7-kpi__v">{{ vista.sedute_settimana }}</div>
-        <div class="c7-kpi__l">
-          {{ _("Sedute questa settimana") if vista.settimana_del_corso
-             else _("Sedute negli ultimi 7 giorni") }}
-        </div>
-      </div>
-      {% else %}
-      <div class="c7-kpi">
-        <div class="c7-kpi__v">{{ passati|length }}</div>
-        <div class="c7-kpi__l">{{ _("Ne sono usciti") }}</div>
-      </div>
-      {% endif %}
-      {% if vista.media %}
-      <div class="c7-kpi" data-help="istruttore-media-gruppo">
-        <div class="c7-kpi__v">{{ vista.media.valore }}</div>
-        <div class="c7-kpi__l">{{ _("Media del gruppo, su %(su)s", su=vista.media.su) }}</div>
-      </div>
-      {% elif not gruppo.is_open or vista.al_livello_dopo %}
-      <div class="c7-kpi">
-        <div class="c7-kpi__v">{{ vista.al_livello_dopo }}</div>
-        <div class="c7-kpi__l">{{ _("Al livello dopo") }}</div>
-      </div>
-      {% endif %}
-    </div>
-
-    {# Su quante schede è fatta la media: non è una postilla, è il numero che
-       la rende leggibile. #}
     {% if vista.media %}
-    <p class="c7-rows__sub" style="margin:8px 0 0">
-      {{ ngettext("su %(num)s scheda che leggi", "su %(num)s schede che leggi",
-                  vista.media.schede) }}
-      {%- if vista.media.fuori %} <span class="c7-sep">·</span>
-        {{ ngettext("%(num)s non ha ancora fatto numeri",
-                    "%(num)s non hanno ancora fatto numeri", vista.media.fuori) }}
-      {%- endif -%}
+    <div class="c7-fine__cifra" data-help="istruttore-media-gruppo"><b>{{ vista.media.valore }}</b><span>{{ _("su %(su)s di media", su=vista.media.su) }}</span></div>
+    {# Su quante schede è fatta: è il numero che rende leggibile la media. #}
+    <p class="c7-fine__frase">
+      {{ ngettext("su %(num)s scheda che leggi", "su %(num)s schede che leggi", vista.media.schede) }}
+      {%- if vista.media.fuori %}, {{ ngettext("%(num)s non ha ancora fatto numeri", "%(num)s non hanno ancora fatto numeri", vista.media.fuori) }}{%- endif -%}
+    </p>
+    {% elif vista.al_livello_dopo or not gruppo.is_open %}
+    <div class="c7-fine__cifra"><b>{{ vista.al_livello_dopo }}</b><span>{{ _("al livello dopo") }}</span></div>
+    {% endif %}
+    <p class="c7-fine__frase">
+      {{ ngettext("%(num)s allievo", "%(num)s allievi", vista.quanti) }}
+      {%- if gruppo.is_open %}, {{ ngettext("%(num)s seduta questa settimana", "%(num)s sedute questa settimana", vista.sedute_settimana) if vista.settimana_del_corso
+           else ngettext("%(num)s seduta negli ultimi 7 giorni", "%(num)s sedute negli ultimi 7 giorni", vista.sedute_settimana) }}{% endif -%}
+    </p>
+    {% if gruppo.started_on or gruppo.ended_on %}
+    <p class="c7-rows__sub" style="margin:2px 0 0">
+      {%- if gruppo.started_on %}{{ _("dal %(giorno)s", giorno=gruppo.started_on|date_local) }}{% endif -%}
+      {%- if gruppo.ended_on %} {{ _("al %(giorno)s", giorno=gruppo.ended_on|date_local) }}{% endif -%}
     </p>
     {% endif %}
-  </div>
-
-  {# ── La scheda del gruppo ───────────────────────────────────────────── #}
-  <section class="c7-rows">
-    <a class="c7-rows__row" style="color:inherit;text-decoration:none"
-       href="{{ url_for('istruttore.scheda_gruppo', group_id=gruppo.id) }}">
-      <span class="c7-tile c7-tile--sm c7-tile--neutral" data-help="istruttore-scheda-gruppo"><i class="fas fa-list-check"></i></span>
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ _("Scheda del gruppo") }}</div>
-        <div class="c7-rows__sub">
-          {%- if vista.scheda -%}
-            {{ vista.scheda.modello.name }} <span class="c7-sep">·</span>
-            {{ _("l'hanno presa in %(prese)s su %(mandate)s",
-                 prese=vista.scheda.prese, mandate=vista.scheda.mandate) }}
-          {%- else -%}
-            {{ _("nessuna: dai a tutti la stessa, e i numeri si confrontano") }}
-          {%- endif -%}
-        </div>
-      </div>
-      <span class="c7-rows__chev"><i class="fas fa-chevron-right"></i></span>
-    </a>
   </section>
 
-  {# ── Chi ne fa parte ────────────────────────────────────────────────── #}
-  <div class="c7-label">{{ _("Allievi") }}</div>
+  {# ── Chi ne fa parte: la riga apre l'allievo, e «Togli» sta lì ──────── #}
   {% if vista.dentro %}
-  <section class="c7-rows">
-    {% for voce in vista.dentro %}
+  <section>
+    <div class="c7-sechead"><h2>{{ _("Allievi") }}</h2><span class="c7-sechead__note">{{ vista.quanti }}</span></div>
+    <div class="c7-rows">
+      {% for voce in vista.dentro %}{{ pezzi.riga(voce, voce.segnale.frase) }}{% endfor %}
+    </div>
+  </section>
+  {% elif gruppo.is_open %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-users"></i></div>
+    <h2 class="c7-empty__title">{{ _("Ancora nessuno") }}</h2>
+    <p class="c7-empty__text">{{ _("Si mette dentro chi ti ha aperto una scheda.") }}</p>
+  </div>
+  {% endif %}
+
+  {# ── Chi ne è uscito ────────────────────────────────────────────────── #}
+  {% if passati %}
+  <div class="c7-sechead"><h2>{{ _("Ne sono usciti") }}</h2></div>
+  <section class="c7-rows c7-rows--spenta">
+    {% for membro in passati %}
     <div class="c7-rows__row">
-      <span class="c7-avatar">{{ voce.persona.username[:2]|upper }}</span>
+      <span class="c7-avatar c7-avatar--sm">{{ membro.user.username[:2]|upper }}</span>
       <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ voce.persona.username }}</div>
-        <div class="c7-rows__sub">{{ voce.segnale.frase }}</div>
+        <div class="c7-rows__title">{{ membro.user.username }}</div>
+        <div class="c7-rows__sub">
+          {{ _("fino al %(giorno)s", giorno=membro.left_at|date_local) }}
+        </div>
       </div>
-      <form method="POST"
-            action="{{ url_for('istruttore.assegna_gruppo', user_id=voce.persona.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="hidden" name="group_id" value="">
-        <input type="hidden" name="torna" value="{{ gruppo.id }}">
-        <button type="submit" class="btn btn-secondary btn-sm">{{ _("Togli") }}</button>
-      </form>
     </div>
     {% endfor %}
   </section>
-  {% else %}
-  <p class="c7-rows__sub" style="margin:0">
-    {{ _("Ancora nessuno. Si mette dentro chi ti ha aperto una scheda.") }}
-  </p>
+  {% endif %}
+
+</div>
+<div class="c7-stack c7-cols__alta">
+
+  {# ── La scheda del gruppo ───────────────────────────────────────────── #}
+  {% if vista.scheda %}
+  <a class="c7-card c7-sheetcard-link" href="{{ url_for('istruttore.scheda_gruppo', group_id=gruppo.id) }}" data-help="istruttore-scheda-gruppo">
+    {{ schede_pezzi.striscia_di(vista.scheda.modello) }}
+    <span class="c7-kicker d-block">{{ _("Scheda del gruppo") }}</span>
+    <span class="c7-rows__title d-block">{{ vista.scheda.modello.name }}</span>
+    <span class="c7-rows__sub d-block">{{ _("l'hanno presa in %(prese)s su %(mandate)s", prese=vista.scheda.prese, mandate=vista.scheda.mandate) }}</span>
+  </a>
+  {% elif gruppo.is_open %}
+  <section class="c7-card" data-help="istruttore-scheda-gruppo">
+    <h2 class="c7-rows__title">{{ _("Scheda del gruppo") }}</h2>
+    <p class="c7-rows__sub" style="margin:4px 0 12px">{{ _("nessuna: dai a tutti la stessa, e i numeri si confrontano") }}</p>
+    <a class="btn btn-primary w-100" href="{{ url_for('istruttore.scheda_gruppo', group_id=gruppo.id) }}">{{ _("Dai una scheda al corso") }}</a>
+  </section>
   {% endif %}
 
   {# ── Chi ci si può mettere ──────────────────────────────────────────── #}
   {% if gruppo.is_open and vista.fuori %}
-  <div class="c7-label">{{ _("Fra chi ti ha aperto una scheda") }}</div>
+  <div class="c7-sechead"><h2>{{ _("Fra chi ti ha aperto una scheda") }}</h2></div>
   <section class="c7-rows">
     {% for voce in vista.fuori %}
     <div class="c7-rows__row">
-      <span class="c7-avatar">{{ voce.persona.username[:2]|upper }}</span>
+      {{ pezzi.avatar(voce.persona) }}
       <div class="c7-rows__main">
         <div class="c7-rows__title">{{ voce.persona.username }}</div>
         <div class="c7-rows__sub">
@@ -178,27 +137,11 @@
   </section>
   {% endif %}
 
-  {# ── Chi ne è uscito ────────────────────────────────────────────────── #}
-  {% if passati %}
-  <div class="c7-label">{{ _("Ne sono usciti") }}</div>
-  <section class="c7-rows c7-rows--spenta">
-    {% for membro in passati %}
-    <div class="c7-rows__row">
-      <span class="c7-avatar c7-avatar--sm">{{ membro.user.username[:2]|upper }}</span>
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ membro.user.username }}</div>
-        <div class="c7-rows__sub">
-          {{ _("fino al %(giorno)s", giorno=membro.left_at|date_local) }}
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-  </section>
-  {% endif %}
-
+  <details class="c7-card c7-comesifa">
+    <summary><span>{{ _("Cambia nome e date") }}</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
   {# ── Nome, periodo, chiusura ────────────────────────────────────────── #}
   <form method="POST" action="{{ url_for('istruttore.modifica_gruppo', group_id=gruppo.id) }}"
-        class="c7-card c7-stack">
+        class="c7-stack" style="margin-top:14px">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div>
       <label class="c7-label" for="name">{{ _("Come si chiama") }}</label>
@@ -223,6 +166,8 @@
     <button type="submit" class="btn btn-secondary w-100">{{ _("Salva") }}</button>
   </form>
 
+  </details>
+
   {% if gruppo.is_open %}
   <form method="POST" action="{{ url_for('istruttore.chiudi_gruppo', group_id=gruppo.id) }}"
         onsubmit='return confirmSubmit(this, {{ _('Chiudi il corso? Resta nello storico con chi ne faceva parte, e da oggi quelle persone possono entrare in un altro gruppo.')|tojson }}, {confirmText: {{ _("Chiudi il corso")|tojson }}, confirmClass: "btn-danger"})'>
@@ -232,5 +177,6 @@
     </button>
   </form>
   {% endif %}
+</div>
 </div>
 {% endblock %}

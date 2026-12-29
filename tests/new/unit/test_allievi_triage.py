@@ -19,13 +19,14 @@ from __future__ import annotations
 
 import uuid
 from datetime import timedelta
+from zoneinfo import ZoneInfo
 from typing import List, Optional
 
 import pytest
 
 from models.base import db, utc_now
 from models.challenge.models import Challenge
-from models.istruttore import GruppoService, build_allievi
+from models.istruttore import GruppoService, build_allievi, build_allievo
 from models.istruttore.allievi_view import (
     GIORNI_ASSENZA,
     GIORNI_NUOVI,
@@ -49,6 +50,8 @@ SU_QUANTO = 60
 
 
 # ── allestimento ────────────────────────────────────────────────────────────
+
+ROMA = ZoneInfo("Europe/Rome")
 
 
 def _user(role: str = UserRole.PLAYER.value) -> User:
@@ -152,11 +155,15 @@ def admin(db_session):
     return _user(UserRole.ADMIN.value)
 
 
-@pytest.fixture
-def luca(db_session, admin):
+def _istruttore(admin: User) -> User:
     istruttore = _user()
     RoleGrantService.grant(istruttore.id, ISTRUTTORE, admin)
     return istruttore
+
+
+@pytest.fixture
+def luca(db_session, admin):
+    return _istruttore(admin)
 
 
 @pytest.fixture
@@ -165,7 +172,7 @@ def paolo(db_session):
 
 
 def _riga(pagina, allievo: User):
-    tutte = pagina.passaggio + pagina.guardare + pagina.bene
+    tutte = pagina.passaggio + pagina.guardare + pagina.crescita + pagina.bene
     trovate = [riga for riga in tutte if riga.persona.id == allievo.id]
     assert len(trovate) == 1, "un allievo sta in una sezione sola"
     return trovate[0]
@@ -331,7 +338,7 @@ def test_chi_lo_supera_non_e_in_stallo(db_session, luca, paolo):
     scheda = _scheda(paolo, luca)
     _sedute(scheda, paolo, [38, 35, 36, 34, 37, 41], ogni=2)
 
-    assert _riga(build_allievi(luca), paolo).segnale.tipo == "sereno"
+    assert _riga(build_allievi(luca), paolo).segnale.tipo == "crescita"
 
 
 def test_senza_una_seduta_prima_del_blocco_non_si_puo_dire(db_session, luca, paolo):
@@ -361,12 +368,92 @@ def test_l_assenza_viene_prima_dello_stallo(db_session, luca, paolo):
     assert _riga(build_allievi(luca), paolo).segnale.tipo == "assenza"
 
 
+# ── in crescita: l'ultima seduta è un record ────────────────────────────────
+
+
+def test_chi_ha_appena_superato_il_suo_massimo_e_in_crescita(db_session, luca, paolo):
+    scheda = _scheda(paolo, luca)
+    _sedute(scheda, paolo, [30, 38, 34, 41], ogni=3)
+
+    pagina = build_allievi(luca)
+
+    assert [riga.persona.id for riga in pagina.crescita] == [paolo.id]
+    frase = pagina.crescita[0].segnale.frase
+    assert "41" in frase and "38" in frase
+
+
+def test_uguagliare_il_massimo_non_e_superarlo(db_session, luca, paolo):
+    scheda = _scheda(paolo, luca)
+    _sedute(scheda, paolo, [30, 38, 38], ogni=3)
+
+    assert _riga(build_allievi(luca), paolo).segnale.tipo == "sereno"
+
+
+def test_la_seconda_seduta_non_e_ancora_un_record(db_session, luca, paolo):
+    scheda = _scheda(paolo, luca)
+    _sedute(scheda, paolo, [30, 41], ogni=3)
+
+    assert _riga(build_allievi(luca), paolo).segnale.tipo == "sereno"
+
+
+# ── da chi cominciare ───────────────────────────────────────────────────────
+
+
+def test_il_primo_da_sentire_e_chi_manca_non_chi_e_fermo(db_session, luca, paolo):
+    fermo = _user()
+    _sedute(_scheda(fermo, luca), fermo, [38, 35, 36, 34, 37, 33], ogni=2)
+    scheda = _scheda(paolo, luca)
+    _invecchia_il_permesso(scheda, GIORNI_ASSENZA + 1)
+
+    pagina = build_allievi(luca)
+
+    assert pagina.primo.persona.id == paolo.id
+    assert {r.persona.id for r in pagina.guardare} == {paolo.id, fermo.id}
+
+
+def test_se_va_tutto_bene_non_c_e_un_primo(db_session, luca, paolo):
+    _scheda(paolo, luca)
+
+    assert build_allievi(luca).primo is None
+
+
+# ── la pagina di un allievo ─────────────────────────────────────────────────
+
+
+def test_chi_non_ti_ha_aperto_niente_non_ha_una_pagina(db_session, luca, paolo):
+    assert build_allievo(luca, paolo.id, ROMA) is None
+
+
+def test_i_sette_giorni_contano_solo_le_schede_che_ti_ha_aperto(
+    db_session, admin, luca, paolo
+):
+    """Le altre sedute sono sue: ogni conto qui viene da ciò che ha aperto."""
+    _sedute(_scheda(paolo, luca), paolo, [40])
+    _sedute(_scheda(paolo, _istruttore(admin)), paolo, [40, 40, 40], ogni=1)
+
+    vista = build_allievo(luca, paolo.id, ROMA)
+
+    assert vista.giorni_allenati == 1
+    assert len(vista.riga.schede) == 1
+
+
+def test_una_scheda_non_aperta_non_si_ottiene_chiedendola(
+    db_session, admin, luca, paolo
+):
+    aperta = _scheda(paolo, luca)
+    chiusa = _scheda(paolo, _istruttore(admin))
+
+    vista = build_allievo(luca, paolo.id, ROMA, sheet_id=chiusa.id)
+
+    assert vista.scheda.id == aperta.id
+
+
 # ── tutto bene: il resto, con un fatto sotto ────────────────────────────────
 
 
 def test_chi_non_rientra_nelle_prime_due_sta_nel_resto(db_session, luca, paolo):
     scheda = _scheda(paolo, luca)
-    _sedute(scheda, paolo, [30, 34, 38, 41], ogni=3)
+    _sedute(scheda, paolo, [30, 34, 41, 38], ogni=3)
 
     pagina = build_allievi(luca)
 
@@ -375,7 +462,7 @@ def test_chi_non_rientra_nelle_prime_due_sta_nel_resto(db_session, luca, paolo):
 
 def test_sotto_il_nome_c_e_un_fatto_non_un_giudizio(db_session, luca, paolo):
     scheda = _scheda(paolo, luca)
-    _sedute(scheda, paolo, [30, 34, 38, 41], ogni=3)
+    _sedute(scheda, paolo, [30, 34, 41, 38], ogni=3)
 
     frase = _riga(build_allievi(luca), paolo).segnale.frase
 
