@@ -135,6 +135,6 @@
 
 {% block scripts %}
 {{ form_macros_scripts() }}
-<script src="{{ url_for('static', filename='js/a_cosa_giocate.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/fissa_sfida.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/a_cosa_giocate.js') }}"></script>
+<script src="{{ asset('js/fissa_sfida.js') }}"></script>
 {% endblock %}

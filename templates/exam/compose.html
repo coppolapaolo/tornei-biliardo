@@ -156,5 +156,5 @@
   data-seq-vale="{{ challenge.max_score or 10 }}"
 {%- endcall %}
 
-<script src="{{ url_for('static', filename='js/sequence-editor.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/sequence-editor.js') }}"></script>
 {% endblock %}

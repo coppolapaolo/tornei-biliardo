@@ -431,7 +431,7 @@
 {% endblock %}
 
 {% block scripts %}
-{% if fine %}<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>{% endif %}
+{% if fine %}<script src="{{ asset('js/grafici.js') }}"></script>{% endif %}
 <script>
     const matchId = {{ match.id }};
     const currentUserId = {{ current_user.id }};

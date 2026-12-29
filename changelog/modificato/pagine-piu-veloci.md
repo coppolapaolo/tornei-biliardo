@@ -9,3 +9,6 @@
   a ogni ricarica rifaceva e riscriveva la classifica degli esercizi, e i
   punteggi degli altri tavoli aspettavano. La campana delle notifiche si
   controlla ogni tre secondi dove si segue una gara e ogni dieci altrove.
+  I fogli di stile pesano la metà, e il browser li tiene finché non cambiano:
+  prima ogni poche ore tornava a chiedere se erano cambiati, e la pagina
+  aspettava la risposta per disegnarsi.

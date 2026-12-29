@@ -370,8 +370,8 @@
 
 {% block scripts %}
 {% if chiusa %}
-<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/condividi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/grafici.js') }}"></script>
+<script src="{{ asset('js/condividi.js') }}"></script>
 {% endif %}
-{% if can_score %}<script src="{{ url_for('static', filename='js/exam-session.js') }}?v={{ config.ASSET_VERSION }}"></script>{% endif %}
+{% if can_score %}<script src="{{ asset('js/exam-session.js') }}"></script>{% endif %}
 {% endblock %}

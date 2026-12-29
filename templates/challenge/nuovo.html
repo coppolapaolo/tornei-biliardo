@@ -14,7 +14,7 @@
 
 {% block title %}{{ _("Un esercizio nuovo") }} - {{ config.APP_NAME }}{% endblock %}
 {% block head_extra %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/drill-builder.css') }}?v={{ config.ASSET_VERSION }}">
+<link rel="stylesheet" href="{{ asset('css/drill-builder.css') }}">
 {% endblock %}
 {% block body_class %}c7-tuttoschermo{% endblock %}
 {% block app_nav %}{% endblock %}
@@ -139,8 +139,8 @@
     scriviListe: {{ _("Scrivi prima che cosa estrae l'app e come si conta un colpo.")|tojson }}
   };
 </script>
-<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/esercizio-prova.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/esercizio-nuovo.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/challenge-form.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/exercise-profile.js') }}"></script>
+<script src="{{ asset('js/esercizio-prova.js') }}"></script>
+<script src="{{ asset('js/esercizio-nuovo.js') }}"></script>
+<script src="{{ asset('js/challenge-form.js') }}"></script>
 {% endblock %}

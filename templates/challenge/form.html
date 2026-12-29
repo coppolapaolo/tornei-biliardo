@@ -132,6 +132,6 @@
     saveFailed: {{ _("Non è stato possibile salvare. Riprova.")|tojson }}
   };
 </script>
-<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/challenge-form.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/exercise-profile.js') }}"></script>
+<script src="{{ asset('js/challenge-form.js') }}"></script>
 {% endblock %}

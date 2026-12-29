@@ -17,6 +17,8 @@ python-dotenv==1.2.5
 sentry-sdk[flask]>=2.74.0,<3.0.0
 # Gli avvisi sul telefono (ADR-114): cifra e firma i messaggi push.
 pywebpush==2.5.0
+# Toglie i commenti dai fogli di stile prima di spedirli (utils/asset.py).
+rcssmin>=1.2.2,<2.0.0
 Flask-WTF>=1.3.0,<2.0.0
 Flask-Limiter>=4.1.1,<5.0.0
 # Contenuti del mini-sito di aiuto (help_content/*.yaml). Serve in produzione:

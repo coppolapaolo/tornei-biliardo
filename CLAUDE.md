@@ -635,6 +635,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [121](docs/adr/ADR-121-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
 | [122](docs/adr/ADR-122-amici.md) | **amici**: si chiede e si accetta, una riga per coppia (`models/user/amicizia*.py`); un no non si annuncia e può richiedere solo chi l'ha detto; le partite insieme suggeriscono soltanto; serve solo al cerchio `AMICI` della privacy |
 | [123](docs/adr/ADR-123-file-che-non-vanno-in-conflitto.md) | i `.mo` **non si versionano**: li compila l'app all'avvio (`utils/cataloghi.py`); i `.po` sono in ordine alfabetico e senza righe del codice, aggiornati solo da `scripts/aggiorna_traduzioni.py`; una voce del changelog è un file in `changelog/` |
+| [124](docs/adr/ADR-124-css-e-js-all-indirizzo-del-contenuto.md) | CSS e JS si citano con **`asset('css/x.css')`**, che dà un indirizzo con l'impronta del contenuto: il browser lo tiene un anno; lo serve un middleware WSGI (`utils/asset.py`), perché PythonAnywhere non mette `Cache-Control` su `/static/`; icone e caratteri restano sulle CDN, misurate più veloci |
 
 ---
 

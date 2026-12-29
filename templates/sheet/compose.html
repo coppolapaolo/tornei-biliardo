@@ -277,6 +277,6 @@
   data-seq-allowed="{{ misure_ammesse(challenge) }}"
 {%- endcall %}
 
-<script src="{{ url_for('static', filename='js/sequence-editor.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/sheet-compose.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/sequence-editor.js') }}"></script>
+<script src="{{ asset('js/sheet-compose.js') }}"></script>
 {% endblock %}

@@ -160,7 +160,7 @@
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"
         integrity="sha384-cnROoUgVILyibe3J0zhzWoJ9p2WmdnK7j/BOTSWqVDbC1pVw2d+i6Q/1ESKJKCYf" crossorigin="anonymous"></script>
 {{ form_macros_scripts() }}
-<script src="{{ url_for('static', filename='js/a_cosa_giocate.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/a_cosa_giocate.js') }}"></script>
 <script>
     // Stringhe tradotte: sempre |tojson, gli apostrofi italiani romperebbero
     // tutto il JS della pagina.

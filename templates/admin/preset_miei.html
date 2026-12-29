@@ -129,5 +129,5 @@
 
 {% block scripts %}
 {{ super() }}
-<script src="{{ url_for('static', filename='js/preset_miei.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/preset_miei.js') }}"></script>
 {% endblock %}

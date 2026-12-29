@@ -136,7 +136,7 @@ def test_in_produzione_il_debug_mode_resta_spento(monkeypatch):
 @pytest.mark.unit
 def test_gli_attributi_di_classe_esistono_ancora():
     """`models/shared/email_service.py` fa `APP_NAME = Config.APP_NAME`, e
-    alcuni test leggono `Config.ASSET_VERSION` / `Config.GLITCHTIP_DSN`.
+    alcuni test leggono `Config.GLITCHTIP_DSN`.
 
     Spostare i valori dentro un classmethod non deve trasformarli in
     AttributeError: il ciclo di allineamento in fondo a `config.py` li

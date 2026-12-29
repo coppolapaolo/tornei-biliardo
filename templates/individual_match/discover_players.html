@@ -107,5 +107,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/dove_giochi.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ asset('js/dove_giochi.js') }}"></script>
 {% endblock %}
