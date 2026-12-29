@@ -146,7 +146,9 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.api_nearby_gare": {"player", "director"},
     # Profile
     "player.profile": {"player", "director"},
-    "player.view_profile": {"player", "director"},
+    # Anche per chi non ha un account (issue #302): che cosa vede lo decide la
+    # persona, campo per campo (ADR-121).
+    "player.view_profile": {"anonimo", "player", "director"},
     # «Segnala» su sale, gare, esercizi e nomi (ADR-109). Anche senza account:
     # è l'unica strada per dire «È illegale». L'elenco resta all'amministratore.
     "segnala.modulo": {"anonimo", "player", "director"},

@@ -66,7 +66,8 @@ blocks:
       - name: "All"
         text: >-
           Anyone sees it, even without an account. Email and phone do not have
-          this level: spammers would collect them.
+          this level: spammers would collect them. Profiles do not appear in
+          search engines.
 
   - type: note
     tone: info

@@ -954,6 +954,7 @@ Ogni giocatore sceglie **a chi** mostrare ogni dato del suo profilo, su una scal
 - **Email e telefono** non arrivano a «tutti».
 - La curva dell'Elo nel profilo racconta anche i risultati: si vede solo a chi vede sia l'Elo sia le statistiche.
 - Nome utente, iscrizioni e risultati ufficiali delle gare restano visibili a tutti.
+- La pagina del profilo si apre anche **senza account**, e mostra solo i dati a «tutti». I motori di ricerca non la elencano.
 
 _Regola nuova del 2026-12-29, decisa dall'utente (#303, ADR-121). Fino a questa data ogni dato era visibile o nascosto; chi l'aveva acceso è passato a «giocatori», chi l'aveva spento a «solo io»._
 

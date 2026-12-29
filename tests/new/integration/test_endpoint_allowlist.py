@@ -57,6 +57,17 @@ def test_infrastructure_allowlist_names_are_real(app):
     )
 
 
+def test_il_profilo_di_un_giocatore_si_apre_senza_account(app, monkeypatch):
+    """Issue #302: gli iscritti di una gara pubblica portano al loro profilo,
+    e chi non era entrato trovava un 404."""
+    with app.test_request_context():
+        monkeypatch.setitem(app.config, "TESTING", False)
+        monkeypatch.setitem(app.config, "DEBUG_MODE", False)
+        ospite = _FakeUser(is_authenticated=False)
+        assert is_endpoint_visible("player.view_profile", ospite)
+        assert not is_endpoint_visible("player.profile", ospite)
+
+
 def test_request_director_visible_to_player_in_production(app, monkeypatch):
     """Regression: il POST player.request_director deve essere raggiungibile
     dai player in produzione. Senza la entry in ENDPOINT_ROLES era admin-only

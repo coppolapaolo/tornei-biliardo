@@ -61,7 +61,10 @@ e le pagine delle partite chiedevano già un account.
 
 - Un campo nuovo è una voce di `CAMPI`, una colonna e una riga nella pagina.
 - L'amministratore vede l'Elo nascosto anche sul tabellone, come già sul profilo.
-- «Tutti» ha pieno effetto solo quando il profilo si apre agli anonimi (#302).
+- Il profilo si apre a chi non ha un account (#302), e con i predefiniti non
+  mostra dati di gioco. La pagina chiede ai motori di ricerca di non elencarla:
+  chi sceglie «tutti» parla a chi arriva da una gara, non a chi cerca il suo
+  nome.
 
 ## Presidi
 

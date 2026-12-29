@@ -342,7 +342,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
 |-----------|--------|----------|-----------|------|-------------|
 | `/player/profile` | GET | `player.profile` | `@login_required` | UI page | Chi sei, e un riassunto che porta alle statistiche |
-| `/player/profile/<int:user_id>` | GET | `player.view_profile` | `@login_required` | UI page | Profilo di un altro: le statistiche che ha scelto di mostrare |
+| `/player/profile/<int:user_id>` | GET | `player.view_profile` | public | UI page | Profilo di un altro: le statistiche che ha scelto di mostrare |
 | `/player/profile/edit` | GET, POST | `player.edit_profile` | `@login_required` | UI page + action | Modifica profilo |
 | `/player/profile/verify-email` | POST | `player.request_verification_email` | `@login_required` | action | Richiedi re-verifica email |
 | `/player/profile/change_password` | POST | `player.change_password` | `@login_required` | action | Cambio password |
