@@ -558,18 +558,42 @@ hints:
 
   # --- Esami ---------------------------------------------------------------
   - id: esami.prossimo
-    label: "Il prossimo"
-    short: "L'esame a cui sei più vicino, fra quelli che non hai ancora superato."
+    label: "Il tuo prossimo esame"
+    short: "Il gradino dopo il più alto che hai superato. Le bilie piene sono gli esercizi in cui sei pronto: toccane una vuota per allenarti."
     anchor: esami-prossimo
     screens: [exam.exam_catalog]
     page: esami
     section: come_sei_messo
 
+  - id: esami.scala
+    label: "La scala degli esami"
+    short: "Un esame per livello. Il sigillo d'oro è superato, quello scuro è il prossimo. Puoi chiederne uno anche senza aver superato quello prima."
+    anchor: esami-scala
+    screens: [exam.exam_catalog]
+    page: esami
+    section: la_scheda
+
+  - id: esame.esito
+    label: "Com'è andata"
+    short: "Il punteggio e una punta per ogni esercizio. Superato o no lo decide l'esaminatore, non il numero."
+    anchor: esame-esito
+    screens: [exam.session_detail]
+    page: esami
+    section: dopo
+
+  - id: esame.livello
+    label: "Livello"
+    short: "Con un livello l'esame diventa un gradino della scala. Ordina e basta: non serve aver superato quello prima."
+    anchor: esame-livello
+    screens: [exam.compose_exam]
+    page: diventare_esaminatore
+    section: comporre
+
   - id: esame.come_sei_messo
     label: "Come sei messo"
-    short: "Quanto ottieni nelle ultime cinque volte, esercizio per esercizio. I numeri del disegno sono quelli dell'elenco."
+    short: "In quanti esercizi arrivi dove arriva chi l'ha superato, nelle tue ultime cinque volte. I numeri del disegno sono quelli dell'elenco."
     anchor: esame-come-sei-messo
-    screens: [exam.exam_catalog, exam.exam_detail]
+    screens: [exam.exam_detail]
     page: esami
     section: come_sei_messo
 

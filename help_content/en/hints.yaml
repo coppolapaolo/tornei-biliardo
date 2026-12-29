@@ -634,19 +634,46 @@ hints:
   page: creare_un_campionato
   section: punti_posizione
 - id: esami.prossimo
-  label: The next one
-  short: The exam you are closest to, among those you have not passed yet.
+  label: Your next exam
+  short: 'The rung after the highest you have passed. Full balls are the drills you are ready for: tap an
+    empty one to practise.'
   anchor: esami-prossimo
   screens:
   - exam.exam_catalog
   page: esami
   section: come_sei_messo
-- id: esame.come_sei_messo
-  label: How ready you are
-  short: What you get in your last five times, drill by drill. The numbers in the drawing are those of the list.
-  anchor: esame-come-sei-messo
+- id: esami.scala
+  label: The exam ladder
+  short: One exam per level. A gold seal is passed, the dark one is next. You can ask for one even without
+    passing the one before.
+  anchor: esami-scala
   screens:
   - exam.exam_catalog
+  page: esami
+  section: la_scheda
+- id: esame.esito
+  label: How it went
+  short: The score and one corner per drill. Passed or not is up to the examiner, not to the number.
+  anchor: esame-esito
+  screens:
+  - exam.session_detail
+  page: esami
+  section: dopo
+- id: esame.livello
+  label: Level
+  short: 'With a level the exam becomes a rung of the ladder. It only sets the order: the one before need
+    not be passed.'
+  anchor: esame-livello
+  screens:
+  - exam.compose_exam
+  page: diventare_esaminatore
+  section: comporre
+- id: esame.come_sei_messo
+  label: How ready you are
+  short: In how many drills you get what those who passed get, in your last five times. The numbers in the
+    drawing are those of the list.
+  anchor: esame-come-sei-messo
+  screens:
   - exam.exam_detail
   page: esami
   section: come_sei_messo

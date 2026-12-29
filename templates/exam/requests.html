@@ -39,8 +39,9 @@
 {% endmacro %}
 
 {% block content %}
-<section class="c7-stack" style="max-width:720px">
+<div class="{{ 'c7-cols c7-cols--pari' if received and sent }}">
   {% if received %}
+  <section class="c7-stack">
   <div class="c7-sechead">
     <h2>{{ _("Ricevute") }}</h2>
     <span class="c7-sechead__note">{{ received|length }}</span>
@@ -48,9 +49,11 @@
   <div class="c7-rows">
     {% for r in received %}{{ request_row(r, true) }}{% endfor %}
   </div>
+  </section>
   {% endif %}
 
   {% if sent %}
+  <section class="c7-stack c7-cols__alta">
   <div class="c7-sechead">
     <h2>{{ _("Inviate") }}</h2>
     <span class="c7-sechead__note">{{ sent|length }}</span>
@@ -58,6 +61,7 @@
   <div class="c7-rows">
     {% for r in sent %}{{ request_row(r, false) }}{% endfor %}
   </div>
+  </section>
   {% endif %}
 
   {% if not sent and not received %}
@@ -72,5 +76,5 @@
     {% endif %}
   </div>
   {% endif %}
-</section>
+</div>
 {% endblock %}

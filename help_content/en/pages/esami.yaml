@@ -54,12 +54,19 @@ blocks:
 
   - type: text
     text: >-
-      At the top of the exams there is **«The next one»**: the one you are
-      closest to. Below it is **«How ready you are»**, with a number for each
-      drill of the exam. It is what you get in your **last five times**, on your
-      own, in a sheet, in a competition or inside an exam. From three drills up
-      you also see it as a drawing: the wider the shape, the readier you are.
-      **«Start from»** takes you to the drill that is furthest behind.
+      At the top of the exams there is **«Your next exam»**: the one a level
+      above the highest you have passed. It has a ball for each drill: **full if
+      you are ready**, empty if there is still work to do. Tap one to go and
+      practise it. The button below takes you to the drill furthest behind.
+
+  - type: text
+    text: >-
+      On the exam page **«How ready you are»** says in how many drills you are
+      ready. Your **last five times** count, on your own, in a sheet, in a
+      competition or inside an exam. You are ready when you get at least what
+      those who passed the exam get; until three people have passed, when you
+      reach 70% of the maximum. From three drills up you also see it as a
+      drawing: the wider the shape, the better.
 
   - type: shot
     shot: esame-come-sei-messo
@@ -69,7 +76,7 @@ blocks:
     tone: info
     title: "There is no number that is enough"
     text: >-
-      Passed or not is up to the examiner. When at least three people have
+      «Ready» is advice on what to practise. Passed or not is up to the examiner. When at least three people have
       passed the exam, the dashed line in the drawing shows how far they get.
 
   - type: heading
@@ -78,17 +85,21 @@ blocks:
 
   - type: text
     text: >-
-      Right from the catalogue every exam tells you **what you are to it**:
-      "passed", with the date and the name of whoever certified it; "practised
-      alone", with how many times and your best result; or "never tried". At
-      the top, if you have one, is **your next appointment**.
+      Exams with a level form a **ladder**, from the first one up. A gold seal
+      is an exam you passed, with the date and the name of whoever certified it;
+      the dark one is the exam whose turn it is now. Exams without a level are
+      below, under **"Other exams"**. You can ask for an exam even if you have
+      not passed the one before. At the top, if you have one, is **your next
+      appointment**.
 
   - type: text
     text: >-
-      Open the exam and you find, from the top: **what you do**, the drills
-      **numbered in the order you take them** — each with what it is worth and
-      how many attempts you get — then **"Your attempts"**, **who administers
-      it**, and at the bottom the two commands to sit it.
+      Open the exam and you find the drills **numbered in the order you take
+      them**, each with what you get, what it is worth and how many attempts you
+      have. The ones you are ready for have a tick, the others a button to
+      practise. Then **"Your attempts"**, with "Try it on your own", and **who
+      administers it**. The command to ask for an appointment is always within
+      reach.
 
   - type: shot
     shot: esame-dettaglio
@@ -113,7 +124,7 @@ blocks:
     items:
       - title: "Open the exam and tap \"Try it on your own\""
         text: >-
-          It is the button at the bottom left, always within reach. The attempt
+          The button is next to the times you have tried it. The attempt
           opens at once, without asking anyone.
         shot: esame-dettaglio
       - title: "One drill at a time"
@@ -131,7 +142,7 @@ blocks:
       - title: "You can stop and pick it up again"
         text: >-
           If you close the app halfway you lose nothing: back on the exam you
-          find **"Resume training"** and the attempt is where you left it.
+          find **"Resume"** and the attempt is where you left it.
       - title: "Close the training session"
         text: >-
           Once the drills are done the summary appears, with **"Close the
@@ -243,6 +254,17 @@ blocks:
   - type: heading
     id: dopo
     title: "After the exam"
+
+  - type: text
+    text: >-
+      The outcome page tells you how it went: the score, a drawing with one
+      corner per drill, your strong point and, if you passed, the exam that
+      comes next. **"Share"** sends a sentence to whoever you like: the outcome
+      page stays visible only to you and to whoever examined you.
+
+  - type: shot
+    shot: esame-superato
+    caption: "An exam passed: the seal, the score and the drawing of how it went."
 
   - type: list
     items:

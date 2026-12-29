@@ -6,7 +6,7 @@ gesto.
 
 L'esame **non ha una soglia**: chi lo somministra dice superato o no (ADR-042).
 Quindi qui non c'è «quanto serve»; c'è a quanto è arrivato chi l'ha superato,
-quando sono abbastanza da non riconoscere nessuno.
+quando sono abbastanza da non riconoscere nessuno, e chi ci arriva è «pronto».
 """
 
 from __future__ import annotations
@@ -14,9 +14,9 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Collection, Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
-from flask_babel import gettext as _
+from flask_babel import format_decimal, gettext as _
 from sqlalchemy.orm import joinedload
 
 from models.grafici.radar import Radar, Voce, radar
@@ -31,21 +31,52 @@ from .models import Exam, ExamAttempt, ExamChallenge, ExamChallengeResult
 ULTIME = 5
 #: Sotto tre persone, «chi l'ha superato» sarebbe qualcuno.
 MIN_SUPERATI = 3
+#: Finché sono di meno, pronto è chi un esercizio lo fa quasi sempre.
+QUASI_SEMPRE = 70
 
 
 @dataclass(frozen=True)
 class Punto:
     """Un esercizio dell'esame, e quanto riesce a chi guarda."""
 
-    challenge: Challenge
+    voce: ExamChallenge
     #: Da 0 a 100 sulle ultime volte. ``None`` se non l'ha mai provato.
     quota: Optional[int]
     #: La stessa misura per chi l'esame l'ha superato, se sono abbastanza.
     di_chi_l_ha_superato: Optional[int] = None
 
     @property
+    def challenge(self) -> Challenge:
+        challenge: Challenge = self.voce.challenge  # type: ignore[assignment]
+        return challenge
+
+    @property
+    def pronto(self) -> bool:
+        """Se arriva dove arriva chi l'esame l'ha superato.
+
+        È un consiglio su cosa allenare, non una soglia: l'esito lo decide
+        l'esaminatore (ADR-042).
+        """
+        serve = self.di_chi_l_ha_superato
+        return self.quota is not None and self.quota >= (
+            QUASI_SEMPRE if serve is None else serve
+        )
+
+    @property
     def cifra(self) -> str:
-        return _("mai provato") if self.quota is None else f"{self.quota}%"
+        return _("mai provato") if self.quota is None else self._scritta(self.quota)
+
+    @property
+    def cifra_di_chi_passa(self) -> Optional[str]:
+        serve = self.di_chi_l_ha_superato
+        return None if serve is None else self._scritta(serve)
+
+    def _scritta(self, quota: int) -> str:
+        """Nei punti di questo esame; in percento se è riuscito o no."""
+        if self.voce.is_pass_fail:
+            return f"{quota}%"
+        punti = quota * self.voce.effective_max_score / 100
+        return format_decimal(punti, format="0.#")
 
 
 @dataclass(frozen=True)
@@ -55,6 +86,14 @@ class Preparazione:
     @property
     def provati(self) -> int:
         return sum(p.quota is not None for p in self.punti)
+
+    @property
+    def pronti(self) -> int:
+        return sum(p.pronto for p in self.punti)
+
+    @property
+    def mancano(self) -> int:
+        return len(self.punti) - self.pronti
 
     @property
     def media(self) -> float:
@@ -67,9 +106,9 @@ class Preparazione:
 
     @property
     def comincia_da(self) -> Optional[Punto]:
-        """Il punto più debole; un esercizio mai provato viene prima di tutti."""
+        """Il più debole di quelli non pronti; uno mai provato viene prima."""
         return min(
-            self.punti,
+            (p for p in self.punti if not p.pronto),
             key=lambda p: -1 if p.quota is None else p.quota,
             default=None,
         )
@@ -81,14 +120,13 @@ class Preparazione:
             return None
         return radar(
             [
-                # Il numero dell'esercizio nell'esame: i nomi, di fianco al
-                # disegno, non ci stanno. Li dice l'elenco che gli sta sotto.
                 Voce(
-                    nome=str(numero),
+                    nome=p.challenge.get_display_name(),
                     adesso=p.quota or 0,
                     prima=p.di_chi_l_ha_superato,
                     cifra=p.cifra,
                     testo=f"{p.challenge.get_display_name()}: {p.cifra}",
+                    numero=numero,
                 )
                 for numero, p in enumerate(self.punti, start=1)
             ]
@@ -112,7 +150,7 @@ def preparazioni(user_id: int, exams: Sequence[Exam]) -> Dict[int, Preparazione]
         exam_id: Preparazione(
             [
                 Punto(
-                    challenge=voce.challenge,
+                    voce=voce,
                     quota=_media(ultime.get(voce.challenge_id, [])[:ULTIME]),
                     di_chi_l_ha_superato=superati.get(voce.id),
                 )
@@ -121,21 +159,6 @@ def preparazioni(user_id: int, exams: Sequence[Exam]) -> Dict[int, Preparazione]
         )
         for exam_id in ids
     }
-
-
-def prossimo_esame(
-    exams: Sequence[Exam],
-    preparazioni_: Dict[int, Preparazione],
-    *,
-    esclusi: Collection[int],
-) -> Optional[Exam]:
-    """L'esame a cui chi guarda è più vicino, fuori da quelli già ``esclusi``."""
-    candidati = [
-        exam
-        for exam in exams
-        if exam.id not in esclusi and preparazioni_[exam.id].punti
-    ]
-    return max(candidati, key=lambda exam: preparazioni_[exam.id].media, default=None)
 
 
 def _media(quote: Sequence[float]) -> Optional[int]:
@@ -212,4 +235,4 @@ def _di_chi_ha_superato(exam_ids: Sequence[int]) -> Dict[int, int]:
     return {voce_id: media for voce_id, media in medie.items() if media is not None}
 
 
-__all__ = ["Preparazione", "Punto", "preparazioni", "prossimo_esame"]
+__all__ = ["Preparazione", "Punto", "preparazioni"]
