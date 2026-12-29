@@ -285,6 +285,18 @@ non importa nulla dal progetto.
 > attesa (tabella `settings_notice`) e partono al primo giro utile, o dal
 > pulsante «Invia ora» nella pagina di modifica della gara.
 
+## Una pagina è lenta: dove va il tempo
+
+- **Una pagina precisa**: aprila da amministratore e guarda `Server-Timing` nella
+  scheda Rete del browser. Dice quante query ha fatto, quanto tempo ci ha messo
+  il database e quanto la richiesta intera (`utils/tempi_di_risposta.py`). Agli
+  altri utenti l'header non arriva.
+- **Il disco**: `venv/bin/python scripts/misura_disco.py` in una console. Legge
+  soltanto e si lancia col sito acceso; dice quanto costa ogni query fuori e
+  dentro una transazione, e quanto pesa su una pagina intera.
+
+---
+
 ## SQLite su NFS: diagnosticare un `malformed`
 
 Il divieto di `journal_mode=WAL` sta in `CLAUDE.md` perché deve valere sempre
