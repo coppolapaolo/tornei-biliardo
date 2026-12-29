@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 
-{# La seduta (canvas «TPA ed esercizi», pagina 5 · «La seduta» e «La stessa
-   seduta, una voce lunga»; ADR-067).
+{# La seduta (ADR-067).
 
-   La cornice è quella dell'esecuzione di un esercizio (fase 5a) e della
-   sessione d'esame (3d), e le tre parti sono le stesse: la striscia di dove
-   siamo, la voce a fuoco con «come sta andando», e i comandi agganciati in
-   basso al posto della nav. Cambia cosa c'è nei comandi — lo decide la misura
+   La cornice è quella dell'esecuzione di un esercizio: le bilie che dicono a
+   che punto siamo, la voce a fuoco, e i comandi agganciati in basso al posto
+   della nav. Cambia cosa c'è nei comandi — lo decide la misura
    della voce.
 
    I due pezzi che cambiano dopo ogni casella li ridisegna **il server**
@@ -21,10 +19,10 @@
 {% endblock %}
 {% block page_title %}{{ run.sheet.name }}{% endblock %}
 {% block page_sub %}
-  {{ _("Seduta del %(giorno)s", giorno=run.session.started_at|day_friendly(with_time=False)) }}
-  {%- if run.session.day %} <span class="c7-sep">·</span> {{ _("giorno %(g)s", g=run.session.day) }}{% endif -%}
-  {%- if run.steps %} <span class="c7-sep">·</span>
-    {{ _("voce %(n)s di %(tot)s", n=run.index + 1, tot=run.steps|length) }}{% endif -%}
+  {%- if run.steps %}{{ _("Seduta, %(n)s di %(tot)s", n=run.index + 1, tot=run.steps|length) }}
+  {%- else %}{{ _("Seduta") }}{% endif -%}
+  {%- if run.session.day %} <span class="c7-sep">·</span> {{ _("giorno %(g)s", g=run.session.day) }}{% endif %} <span class="c7-sep">·</span>
+  <span class="c7-num" data-da-quanto="seduta-{{ run.session.id }}" role="timer" aria-label="{{ _('Da quanto ti alleni') }}">0:00</span>
 {% endblock %}
 
 {# I comandi stanno agganciati in basso: la nav flottante gli lascia il posto.
@@ -38,7 +36,7 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 
-<div class="c7-exam c7-exam--write"
+<div class="c7-run"
      data-sheet-run
      data-at="{{ run.index }}"
      data-record-url="{{ url_for('sheet.record_cell', session_id=run.session.id) }}"
@@ -49,31 +47,15 @@
      data-msg-error="{{ _('Non è stato possibile segnare la casella.') }}"
      data-msg-session="{{ _('La sessione è scaduta: accedi di nuovo e riprova.') }}">
 
-  <section class="c7-stack c7-exam__main">
-
-    {# ── La striscia: dove siamo ──────────────────────────────────────── #}
-    {% if run.steps %}
-    <nav class="c7-exam-steps" aria-label="{{ _('Le voci della scheda') }}">
-      {% for step in run.steps %}
-      <a class="c7-exam-steps__step {{ 'is-now' if step.index == run.index else ('is-done' if step.done else '') }}"
-         href="{{ url_for('sheet.run', session_id=run.session.id, voce=step.index) }}"
-         {% if step.index == run.index %}aria-current="step"{% endif %}>
-        <span class="c7-exam-steps__dot">
-          {%- if step.done and step.index != run.index %}<i class="fas fa-check"></i>
-          {%- else %}{{ loop.index }}{% endif -%}
-        </span>
-        <span class="c7-exam-steps__lab">{{ step.label }}</span>
-      </a>
-      {% endfor %}
-    </nav>
-    {% endif %}
+  <section class="c7-stack c7-run__main">
 
     <div class="c7-stack" data-run-progress aria-live="polite">
       {% include "sheet/_run_progress.html" %}
     </div>
+    {% if run.item %}{% with challenge = run.item.challenge %}{% include "challenge/_lente.html" %}{% endwith %}{% endif %}
   </section>
 
-  <aside class="c7-exam-dock c7-sheetdock" data-run-dock>
+  <aside class="c7-run-dock c7-sheetdock" data-run-dock>
     {% include "sheet/_run_dock.html" %}
   </aside>
 </div>
@@ -111,5 +93,6 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/schermo-acceso.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/cronometro.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/da-quanto.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/sheet-run.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

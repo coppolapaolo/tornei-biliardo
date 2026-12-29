@@ -279,7 +279,63 @@ def test_il_registro_si_apre_dalla_card(app, client):
 
     pagina = client.get(f"/schede/{sheet_id}").get_data(as_text=True)
     assert "Nessuna seduta" in pagina, "senza sedute il registro lo dice"
-    assert "Nuova seduta" in pagina
+    assert "Comincia una seduta" in pagina
+
+
+def test_da_un_esercizio_si_sceglie_la_scheda_in_cui_metterlo(app, client):
+    with app.app_context():
+        player = _utente()
+        stop = _esercizio("Stop shot")
+        sheet_id = _scheda(player)
+        _scheda(_utente(), nome="Di un altro")
+    _login(client, player)
+
+    pagina = client.get(f"/challenges/{stop}").get_data(as_text=True)
+
+    assert "Metti in una scheda" in pagina
+    assert f"/schede/{sheet_id}/componi?aggiungi={stop}" in pagina
+    assert "Di un altro" not in pagina
+
+
+def test_l_esercizio_aggiunto_e_in_coda_e_non_ancora_salvato(app, client):
+    """Quanto farne non ha un valore proposto: lo dice chi compone (ADR-072)."""
+    with app.app_context():
+        player = _utente()
+        stop = _esercizio("Stop shot")
+        sheet_id = _scheda(player)
+    _login(client, player)
+
+    pagina = client.get(f"/schede/{sheet_id}/componi?aggiungi={stop}").get_data(
+        as_text=True
+    )
+
+    assert f'data-seq-key="{stop}"' in pagina
+    assert "data-sheet-da-dire" in pagina
+    with app.app_context():
+        assert db.session.get(TrainingSheet, sheet_id).items == []
+
+
+def test_un_esercizio_che_non_c_e_lascia_la_scheda_com_era(app, client):
+    with app.app_context():
+        player = _utente()
+        sheet_id = _scheda(player)
+    _login(client, player)
+
+    risposta = client.get(f"/schede/{sheet_id}/componi?aggiungi=999999")
+
+    assert risposta.status_code == 200
+    assert "data-sheet-da-dire" not in risposta.get_data(as_text=True)
+
+
+def test_una_scheda_nuova_puo_cominciare_da_un_esercizio(app, client):
+    with app.app_context():
+        player = _utente()
+        stop = _esercizio("Stop shot")
+    _login(client, player)
+
+    risposta = client.post("/schede/nuova", data={"esercizio": stop})
+
+    assert risposta.location.endswith(f"/componi?aggiungi={stop}")
 
 
 def test_il_registro_di_un_altro_non_esiste(app, client):

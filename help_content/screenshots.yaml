@@ -786,25 +786,31 @@ shots:
   - id: scheda-elenco
     route: /schede/
     as: Marco Rossi
-    caption: "L'elenco delle schede: il nome, quanto serve, l'ultimo totale, la linea delle ultime sedute contro la soglia, e «Riprendi» quando una seduta è rimasta aperta."
+    caption: "L'elenco delle schede: i disegni degli esercizi con la loro bilia, la linea delle ultime sedute contro la soglia, e «Riprendi» quando una seduta è rimasta aperta."
     full_page: true
 
   - id: scheda-componi
     route: /schede/1/componi
     as: Marco Rossi
-    caption: "Comporre una scheda: gli esercizi in ordine, ognuno con la pillola del suo «quanto farne», e sotto gli interruttori di livello, soglia, giorni e durata."
+    caption: "Comporre una scheda: gli esercizi in ordine, ognuno con la pillola del suo «quanto farne», e gli interruttori di livello, soglia, giorni e durata."
     full_page: true
 
   - id: scheda-seduta
     route: /schede/seduta/4
     as: Marco Rossi
-    caption: "La seduta: la striscia delle voci, i due disegni di destra e sinistra, e in basso le due file di tasti «quanti su 5?»."
+    caption: "La seduta: una bilia per voce, i due disegni di destra e sinistra, e in basso le due file di tasti «quanti su 5?»."
     full_page: true
 
   - id: scheda-registro
-    route: /schede/1
+    route: /schede/9
     as: Marco Rossi
-    caption: "Il registro: l'ultima seduta, la media, le volte sopra la soglia, la riga di ogni voce con le ultime tre volte, e l'elenco delle sedute."
+    caption: "Il registro: l'ultima seduta fra le altre, il radar «Dove sei forte», gli esercizi con la loro bilia, e l'elenco delle sedute."
+    full_page: true
+
+  - id: scheda-fine
+    route: /schede/seduta/3/fine
+    as: Marco Rossi
+    caption: "Fine seduta: il risultato col record, l'esercizio che è salito, quello che va ripreso, e voce per voce il confronto con la volta prima."
     full_page: true
 
   # --- Il tuo allenamento: andamento, obiettivi, consigli (fase 7) --------

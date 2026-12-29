@@ -624,6 +624,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [114](docs/adr/ADR-114-avvisi-sul-telefono.md) | ogni notifica va anche **sul telefono** (web push, niente app negli store): parte da sola da `create_notification`, **dopo** il commit e in un thread (`push_sending.py`); si salva ciò che si toglie (`push_exclusion`), per gruppi di `push_kinds.py`; senza `VAPID_PRIVATE_KEY` è tutto spento; su iPhone serve la schermata Home |
 | [115](docs/adr/ADR-115-il-disegno-visto-da-vicino.md) | un disegno si ritaglia **solo sapendo dove sono le bilie** (`models/challenge/inquadratura.py`, dalla scena); le foto restano intere (ADR-087); si passa sempre dalla macro `disegno` |
 | [116](docs/adr/ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | un esercizio nuovo si fa in **tre passi** partendo dal disegnatore; la bozza vive **nel browser** e «Provalo» non registra niente; gli stessi pezzi di modulo servono a creare e a modificare, e «Modifica il disegno» tocca solo il disegno (`redraw`) |
+| [117](docs/adr/ADR-117-una-scheda-si-legge-in-quota.md) | in una scheda ogni voce vale la **quota** di ciò che era ottenibile (`training_sheet/fatto.py`), e la sua posizione è la sua **bilia** ovunque; radar da tre voci con un massimo; una seduta si confronta solo con quelle **prima**; «Metti in una scheda» apre la composizione e non salva |
 
 ---
 

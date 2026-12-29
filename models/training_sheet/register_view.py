@@ -2,8 +2,8 @@
 
 Sul foglio di carta il registro **è** l'andamento: una riga per seduta, e
 guardando la colonna si vede se quell'esercizio sta salendo. Qui è la stessa
-cosa, detta in tre modi — i tre numeri in cima, la riga di ogni voce con le
-ultime volte, e l'elenco delle sedute.
+cosa, detta in quattro modi: l'ultima seduta fra le altre, il radar con una
+bilia per voce, la riga di ogni voce, e l'elenco delle sedute.
 
 Le poche frasi che accompagnano una voce («in crescita», «a sinistra sei
 indietro») sono osservazioni, non diagnosi, e tacciono quando non hanno di che
@@ -18,9 +18,20 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 
+from ..grafici.radar import Radar
+from ..grafici.soglia import LineaDiSoglia
+from .elenco import SEDUTE_IN_LINEA, linea_delle_sedute
+from .fatto import (
+    Esito,
+    Fatto,
+    esito_della_seduta,
+    fatti_della_seduta,
+    minuti_della_seduta,
+)
+from .forze import Forza, radar_della_scheda
 from .measure import SheetMeasure, value_label
 from .models import TrainingSession, TrainingSheet
-from .session_service import TrainingSessionService
+from .session_service import TrainingSessionService, streak_above_threshold
 
 #: Quante sedute si mostrano nella riga di una voce, e su quante si fa la media.
 ULTIME = 3
@@ -36,8 +47,11 @@ SCARTO_LATI = 1.0
 class ItemRow:
     """Una voce nel registro: le ultime volte, e cosa se ne può dire."""
 
+    numero: int
     label: str
     measure: SheetMeasure
+    #: L'ultima volta che è stata fatta: anche tre sedute fa, coi giorni A · B.
+    ultimo: Optional[Fatto]
     values: List[Optional[int]]
     note: str
     tone: str
@@ -54,8 +68,7 @@ class SessionRow:
     filled: int
     slots: int
     minutes: Optional[int]
-    total: int
-    max_total: int
+    esito: Optional[Esito]
     above: bool
 
 
@@ -68,6 +81,9 @@ class Register:
     last_max: Optional[int]
     average: Optional[float]
     above_count: int
+    streak: int
+    linea: Optional[LineaDiSoglia]
+    radar: Optional[Radar]
 
     @property
     def is_empty(self) -> bool:
@@ -77,6 +93,11 @@ class Register:
     def counts(self) -> bool:
         """Se la scheda ha un totale di cui parlare."""
         return bool(self.sheet.total)
+
+    @property
+    def esito(self) -> Optional[Esito]:
+        """L'ultima seduta, in una cifra."""
+        return self.sessions[0].esito if self.sessions else None
 
     @property
     def average_label(self) -> str:
@@ -95,10 +116,12 @@ def build_register(sheet: TrainingSheet, user_id: int, limit: int = 20) -> Regis
     ultime = list(reversed(sedute[:ULTIME]))  # dalla più vecchia alla più recente
     totali = [s.total for s in sedute if s.max_total]
 
+    fatti = [fatti_della_seduta(seduta) for seduta in sedute]
+
     return Register(
         sheet=sheet,
         sessions=righe_sedute,
-        items=_righe_voci(sheet, sedute, ultime),
+        items=_righe_voci(sheet, sedute, ultime, fatti),
         last_total=sedute[0].total if sedute else None,
         last_max=sedute[0].max_total if sedute else None,
         average=(sum(totali[:ULTIME]) / len(totali[:ULTIME])) if totali else None,
@@ -111,23 +134,42 @@ def build_register(sheet: TrainingSheet, user_id: int, limit: int = 20) -> Regis
             if sheet.threshold is not None
             else 0
         ),
+        streak=streak_above_threshold(sheet, sedute),
+        linea=linea_delle_sedute(sheet, sedute[:SEDUTE_IN_LINEA]),
+        radar=radar_della_scheda(
+            [
+                Forza(
+                    numero=numero,
+                    nome=voce.challenge.get_display_name(),
+                    adesso=_ultimo_fatto(fatti, voce.id),
+                    prima=_media_di_prima(fatti, voce.id),
+                )
+                for numero, voce in enumerate(sheet.active_items, start=1)
+            ]
+        ),
     )
+
+
+def _ultimo_fatto(fatti: Sequence[Dict[int, Fatto]], item_id: int) -> Optional[Fatto]:
+    return next((f[item_id] for f in fatti if item_id in f), None)
+
+
+def _media_di_prima(fatti: Sequence[Dict[int, Fatto]], item_id: int) -> Optional[float]:
+    """La quota media delle volte prima dell'ultima."""
+    quote = [f[item_id].quota for f in fatti if item_id in f][1:]
+    note = [q for q in quote if q is not None]
+    return sum(note) / len(note) if note else None
 
 
 def _riga_seduta(sheet: TrainingSheet, seduta: TrainingSession) -> SessionRow:
     compilate = sum(1 for entry in seduta.entries if entry.is_filled)
     caselle = sum(voce.slots for voce in sheet.items_for_day(seduta.day))
-    minuti = None
-    if seduta.ended_at and seduta.started_at:
-        quanti = round((seduta.ended_at - seduta.started_at).total_seconds() / 60)
-        minuti = quanti if quanti >= 1 else None
     return SessionRow(
         session=seduta,
         filled=compilate,
         slots=caselle,
-        minutes=minuti,
-        total=seduta.total,
-        max_total=seduta.max_total,
+        minutes=minuti_della_seduta(seduta),
+        esito=esito_della_seduta(seduta),
         above=sheet.threshold is not None and seduta.total >= sheet.threshold,
     )
 
@@ -136,6 +178,7 @@ def _righe_voci(
     sheet: TrainingSheet,
     tutte: Sequence[TrainingSession],
     ultime: Sequence[TrainingSession],
+    fatti: Sequence[Dict[int, Fatto]],
 ) -> List[ItemRow]:
     """Una riga per voce attiva: le ultime volte, e l'osservazione.
 
@@ -143,12 +186,14 @@ def _righe_voci(
     I loro numeri restano nelle sedute in cui erano state segnate.
     """
     righe: List[ItemRow] = []
-    for voce in sheet.active_items:
+    for numero, voce in enumerate(sheet.active_items, start=1):
         per_seduta = [_somma_voce(seduta, voce.id) for seduta in ultime]
         medie = _medie_per_lato(tutte, voce)
         nota, tono = _nota_e_tono(voce, per_seduta, medie)
         righe.append(
             ItemRow(
+                numero=numero,
+                ultimo=_ultimo_fatto(fatti, voce.id),
                 label=voce.challenge.get_display_name(),
                 measure=voce.measure_kind,
                 values=per_seduta,
@@ -242,6 +287,10 @@ def _nota_e_tono(voce, valori: Sequence[Optional[int]], medie) -> Tuple[str, str
             return _("in crescita"), "ok"
         if scende and pieni[-1] < pieni[0]:
             return _("in calo"), "err"
+        if len(set(pieni)) == 1:
+            if voce.weight and pieni[-1] >= voce.weight:
+                return _("piena da tre sedute"), "ok"
+            return _("ferma da tre sedute"), ""
     if not voce.measure_kind.counts_toward_threshold:
         return _("fuori dalla soglia: non è a riusciti"), ""
     return "", ""

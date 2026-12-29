@@ -1,0 +1,31 @@
+{# templates/sheet/_pezzi.html — 7c
+   Una scheda si riconosce da quello che c'è dentro: i disegni dei suoi
+   esercizi affiancati, ognuno con la bilia del suo numero.
+
+   {% import "sheet/_pezzi.html" as pezzi with context %} #}
+{% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "components/_bilie.html" as bilie with context %}
+
+{# `voci` ha `numero`, `challenge` e `fatta`; `altre` è quante non ci stanno. #}
+{% macro striscia(voci, altre=0) -%}
+<div class="c7-striscia" aria-hidden="true">
+  {%- for voce in voci %}
+  <span class="c7-striscia__uno">
+    {{ ex.disegno(voce.challenge, voce.challenge.miniatura) }}
+    {% if altre and loop.last %}<b class="c7-striscia__altre">+{{ altre }}</b>{% endif %}
+    {{ bilie.una(voce.numero, voce.fatta) }}
+  </span>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{# Un esercizio che merita una frase: la bilia, che cosa è successo, i numeri. #}
+{% macro notizia(numero, titolo, sotto) -%}
+<section class="c7-card c7-notizia">
+  {{ bilie.una(numero) }}
+  <div class="flex-fill" style="min-width:0">
+    <h2 class="c7-rows__title">{{ titolo }}</h2>
+    <p class="c7-rows__sub">{{ sotto }}</p>
+  </div>
+</section>
+{%- endmacro %}

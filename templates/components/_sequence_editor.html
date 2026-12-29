@@ -33,6 +33,7 @@
      {{ seq.picker('seqPicker', available, …) }}
 #}
 {% import "components/_challenge_bits.html" as ch with context %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 
 {# La lista. `vuota` è il testo che compare quando non c'è nessuna voce. #}
 {% macro lista(vuota) -%}
@@ -63,7 +64,7 @@
       <i></i><i></i><i></i>
     </button>
     <span class="c7-seq__thumb" data-seq-slot="thumb">
-      {%- if challenge %}{{ ch.thumb(challenge, 48, 'var(--c7-r-chip)') }}{% endif -%}
+      {%- if challenge %}{{ ex.disegno(challenge, challenge.miniatura) }}{% endif -%}
     </span>
     <div class="c7-seq__text">
       <div class="c7-seq__title" data-seq-fill="title">{{ challenge.get_display_name() if challenge else '' }}</div>
@@ -128,7 +129,7 @@
                   data-seq-key="{{ challenge.id }}"
                   data-seq-title="{{ challenge.get_display_name() }}"
                   {{ caller(challenge) }}>
-            <span data-seq-slot="thumb">{{ ch.thumb(challenge, 48, 'var(--c7-r-chip)') }}</span>
+            <span class="c7-seq-picker__img" data-seq-slot="thumb">{{ ex.disegno(challenge, challenge.miniatura) }}</span>
             <span class="c7-rows__main">
               <span class="c7-rows__title">{{ challenge.get_display_name() }}</span>
               <span class="c7-rows__sub">{{ ch.type_pill(challenge) }}</span>

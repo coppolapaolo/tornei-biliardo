@@ -80,11 +80,13 @@
 
 {% block content %}
 <form method="POST" action="{{ url_for('sheet.save_composition', sheet_id=sheet.id) }}"
-      class="c7-stack" style="max-width:720px"
+      class="c7-cols c7-cols--pari"
+      {% if aperta_su is defined and aperta_su %}data-sheet-da-dire{% endif %}
       data-seq-editor data-seq-picker-id="sheetPicker" data-sheet-compose>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-  <div class="c7-card c7-stack">
+  <div class="c7-stack">
+  <div class="c7-card">
     <div>
       <label class="c7-label" for="name">{{ _("Nome") }}</label>
       <input class="form-control" type="text" id="name" name="name" required maxlength="120"
@@ -110,6 +112,9 @@
 
   {{ seq.aggiungi('sheetPicker', _("Aggiungi un esercizio")) }}
 
+  </div>
+
+  <div class="c7-stack c7-cols__alta">
   {# ── Le opzioni: tutto facoltativo ─────────────────────────────────── #}
   <div class="c7-sechead">
     <h2>{{ _("Se ti servono") }}</h2>
@@ -177,6 +182,7 @@
   <div class="c7-actionbar">
     <a class="btn btn-secondary c7-btn-narrow" href="{{ url_for('sheet.index') }}">{{ _("Annulla") }}</a>
     <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> {{ _("Salva la scheda") }}</button>
+  </div>
   </div>
 </form>
 

@@ -1,13 +1,10 @@
 {% extends "base.html" %}
 
-{# templates/sheet/proposta.html — 7c
-   «Ti propongono una scheda» (ADR-071, fase 8d).
+{% import "components/_bilie.html" as bilie with context %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 
-   Non c'è artboard, e la schermata più vicina per funzione è la card di
-   `sheet/index.html`: una proposta è una scheda che non hai ancora, quindi si
-   disegna come le altre schede — stesso titolo, stesse etichette — e non come
-   un avviso. Il comando sta **dentro la card**, accanto al dato su cui si
-   decide, come l'«Accetto» dell'appuntamento d'esame.
+{# «Ti propongono una scheda» (ADR-071): che cosa c'è dentro, chi la manda e
+   perché, e il comando accanto al dato su cui si decide.
 
    La casella della lettura nasce spuntata: chi ti manda una scheda te la manda
    per seguirti, e senza quel permesso non vedrebbe niente. Resta una scelta —
@@ -23,34 +20,27 @@
 {% block page_sub %}{{ _("da %(chi)s", chi=proposta.instructor.username) }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+<div class="c7-stack">
 
   {# ── La proposta, col suo comando ───────────────────────────────────── #}
-  <section class="c7-card">
+  <section class="c7-card c7-card--accent">
     <div class="c7-kicker">{{ _("Un istruttore ti propone una scheda") }}</div>
-    <h2 style="margin:6px 0 10px;font-size:calc(18 * var(--c7-tpx));font-weight:800;letter-spacing:-.02em">
-      {{ modello.name }}
-    </h2>
-    <div class="c7-chips">
-      <span class="c7-chip">
-        {{ ngettext("%(num)s esercizio", "%(num)s esercizi", modello.active_items|length) }}
-      </span>
-      {%- if modello.level %}<span class="c7-chip">{{ _("livello %(n)s", n=modello.level) }}</span>{% endif -%}
-      {%- if modello.has_threshold %}
-      <span class="c7-chip">{{ _("soglia %(n)s su %(tot)s", n=modello.threshold, tot=modello.total) }}</span>
-      {%- endif -%}
-      {%- if modello.days %}<span class="c7-chip">{{ _("giorni %(g)s", g=modello.days|join(' · ')) }}</span>{% endif -%}
-      {%- if modello.weeks %}<span class="c7-chip">{{ _("%(n)s settimane", n=modello.weeks) }}</span>{% endif -%}
-    </div>
+    <h2 class="c7-consegna__nome" style="margin:6px 0 0">{{ modello.name }}</h2>
+    <p class="c7-rows__sub" style="margin:4px 0 0">
+      {%- if modello.level %}{{ _("Livello %(n)s", n=modello.level) }} <span class="c7-sep">·</span> {% endif -%}
+      {{ ngettext("%(num)s esercizio", "%(num)s esercizi", modello.active_items|length) }}
+      {%- if modello.has_threshold %} <span class="c7-sep">·</span> {{ _("soglia %(n)s su %(tot)s", n=modello.threshold, tot=modello.total) }}{% endif -%}
+      {%- if modello.days %} <span class="c7-sep">·</span> {{ _("giorni %(g)s", g=modello.days|join(' · ')) }}{% endif -%}
+      {%- if modello.weeks %} <span class="c7-sep">·</span> {{ _("%(n)s settimane", n=modello.weeks) }}{% endif -%}
+    </p>
 
     {% if proposta.message %}
-    <div class="c7-inset" style="margin-top:12px">
-      <div class="c7-kicker">{{ _("dice %(chi)s", chi=proposta.instructor.username) }}</div>
-      <p style="margin:4px 0 0;font-size:calc(14 * var(--c7-tpx));line-height:1.5">{{ proposta.message }}</p>
-    </div>
+    <blockquote class="c7-dice">«{{ proposta.message }}»<cite>{{ proposta.instructor.username }}</cite></blockquote>
     {% endif %}
+  </section>
 
-    <form method="POST" style="margin-top:12px"
+    <form method="POST" class="c7-card"
           action="{{ url_for('sheet.accetta_proposta', assignment_id=proposta.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {# L'interruttore della composizione, stessa forma: titolo, spiegazione,
@@ -87,14 +77,21 @@
         {{ _("Prendi la scheda") }}
       </button>
     </form>
-  </section>
+  <form method="POST"
+        action="{{ url_for('sheet.rifiuta_proposta', assignment_id=proposta.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-secondary w-100">{{ _("No, grazie") }}</button>
+  </form>
+</div>
+
+<div class="c7-stack c7-cols__alta">
 
   {# ── Cosa c'è dentro ────────────────────────────────────────────────── #}
   <div class="c7-label">{{ _("Cosa c'è dentro") }}</div>
   <section class="c7-rows">
     {% for voce in modello.active_items %}
     <div class="c7-rows__row">
-      <span class="c7-tile c7-tile--sm c7-tile--neutral">{{ loop.index }}</span>
+      {{ bilie.una(loop.index) }}
       <div class="c7-rows__main">
         <div class="c7-rows__title">
           {{ voce.challenge.get_display_name() if voce.challenge else _("Esercizio") }}
@@ -108,19 +105,14 @@
           {%- if voce.per_variant %} <span class="c7-sep">·</span> {{ _("una parte per volta") }}{% endif -%}
         </div>
       </div>
+      {% if voce.challenge and voce.challenge.image_filename %}<span class="c7-seq-picker__img">{{ ex.disegno(voce.challenge, voce.challenge.miniatura) }}</span>{% endif %}
     </div>
     {% endfor %}
   </section>
 
-  {# ── Dire di no ─────────────────────────────────────────────────────── #}
-  <form method="POST"
-        action="{{ url_for('sheet.rifiuta_proposta', assignment_id=proposta.id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit" class="btn btn-secondary w-100">{{ _("No, grazie") }}</button>
-  </form>
-
   <p class="c7-rows__sub" style="margin:0">
     {{ _("Presa, la scheda è tua: la cambi, la archivi e decidi chi la legge. Quella di %(chi)s resta sua, e le modifiche che ci farà non toccheranno la tua.", chi=proposta.instructor.username) }}
   </p>
+</div>
 </div>
 {% endblock %}
