@@ -61,6 +61,7 @@ class ProposalService:
         is_multi_set: bool = False,
         match_distance: Optional[int] = None,
         match_description: Optional[str] = None,
+        notice: str = "proposal",
     ) -> MatchProposal:
         """Create a direct match proposal to specific players.
 
@@ -68,6 +69,7 @@ class ProposalService:
             distance: Racks per set (or None for free format)
             is_multi_set: Whether match is multi-set
             match_distance: Number of sets to win (only for multi-set)
+            notice: Il ``match_type`` dell'avviso a chi è invitato
         """
         from flask_babel import _
 
@@ -158,7 +160,7 @@ class ProposalService:
                     # l'orario usciva in UTC, con «alle» scritto in italiano.
                     NotificationFactory.create_match_notification(
                         user_id=user_id,
-                        match_type="proposal",
+                        match_type=notice,
                         player_names=[proposer.username if proposer else ""],
                         location_name=location,
                         scheduled_time=scheduled_at,
@@ -375,7 +377,8 @@ class ProposalService:
                 user_id=invitee_id, proposal_id=invitation.proposal_id
             )
         else:
-            invitation.status = InvitationStatus.REJECTED
+            invitation.reject()
+            invitation.proposal.close_if_refused_by_all()
 
         return True
 
@@ -628,6 +631,41 @@ class ProposalService:
         ).first_or_404()
 
         invitation.reject()
+        invitation.proposal.close_if_refused_by_all()
+
+    @staticmethod
+    @transactional(domain="individual_match")
+    def propose_another_date(
+        proposal_id: int, user_id: int, **counter_proposal: Any
+    ) -> MatchProposal:
+        """«Altra data»: l'invito si chiude e ne parte uno nel verso opposto.
+
+        Le due cose riescono insieme o non riesce nessuna: un invito rifiutato
+        senza la proposta che lo sostituisce sarebbe un no che chi risponde non
+        ha detto. Chi aveva proposto riceve un avviso solo, quello della data
+        nuova. Gli altri invitati, se ce n'erano, possono ancora accettare la
+        proposta di partenza.
+
+        ``counter_proposal`` ha i campi di :meth:`create_direct_proposal`.
+        """
+        from flask_babel import _
+        from ..exceptions import ConflictError, NotFoundError
+
+        proposal = db.session.get(MatchProposal, proposal_id)
+        if proposal is None:
+            raise NotFoundError(_("Proposta non trovata"))
+        invitation = proposal.get_invitation_for_user(user_id)
+        if invitation is None or not proposal.can_be_accepted_by(user_id):
+            raise ConflictError(_("A questo invito non si può più rispondere."))
+
+        invitation.reject()
+        proposal.close_if_refused_by_all()
+        return ProposalService.create_direct_proposal(
+            proposer_id=user_id,
+            invited_user_ids=[proposal.proposer_id],
+            notice="another_date",
+            **counter_proposal,
+        )
 
     @staticmethod
     @transactional(domain="individual_match")

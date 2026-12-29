@@ -31,6 +31,15 @@ anche le partite di gara.
   detto di esserci, l'ora da cui si parte e il gioco dell'ultima volta. «A cosa
   giocate» è lo stesso riquadro dell'avvio rapido, e i due moduli diventano una
   configurazione con lo stesso `QuickMatchService.resolve_settings`.
+- `appuntamento.py`: una data con qualcuno, sfida fissata o proposta che aspetta.
+  `proposte.py` è la pagina «Proposte», divisa per chi deve rispondere.
+
+«Altra data» non ha una tabella sua: chiude l'invito e crea la proposta nel verso
+opposto, in una transazione sola (`ProposalService.propose_another_date`). La
+storia della trattativa non resta collegata, ed è voluto: a chi gioca serve
+l'ultima data proposta. «Non giocata» si calcola quando si legge
+(`IndividualMatch.is_unplayed`): nessuno scheduled task la scrive, quindi chi
+comincia la sfida dopo i sette giorni non deve prima riaprirla.
 
 Che cosa si può fare di una sfida o di una proposta resta deciso in
 `models/individual_match/`; quali partite contano, in `models/certificazione.py`.

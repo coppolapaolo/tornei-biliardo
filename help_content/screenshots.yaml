@@ -195,6 +195,12 @@ shots:
     as: Marco Rossi
     caption: "«Fissa una sfida»: con chi, quando e a cosa, e il pulsante che dice cosa parte."
 
+  # L'unica proposta del seed: la riceve Andrea Ferri.
+  - id: proposta-ricevuta
+    route: /match/proposals/1
+    as: Andrea Ferri
+    caption: "Un invito ricevuto: quando, dove e a cosa, e le tre risposte."
+
   - id: sale-biliardo
     route: /admin/venues
     as: Marco Rossi

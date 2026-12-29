@@ -109,6 +109,15 @@ class MatchProposalService:
         return ProposalService.get_user_proposals(user_id)
 
     @staticmethod
+    def propose_another_date(
+        proposal_id: int, user_id: int, **counter_proposal: Any
+    ) -> MatchProposal:
+        """Risponde a un invito con una proposta al posto di un no."""
+        return ProposalService.propose_another_date(
+            proposal_id, user_id, **counter_proposal
+        )
+
+    @staticmethod
     def accept_proposal(proposal_id: int, user_id: int) -> IndividualMatch:
         """Accept a match proposal."""
         return ProposalService.accept_proposal(user_id, proposal_id)
@@ -155,6 +164,8 @@ class MatchProposalService:
             ).first()
             if existing_match and existing_match.status == MatchStatus.SCHEDULED.value:
                 db.session.delete(existing_match)
+
+        proposal.close_if_refused_by_all()
 
         # Chi ha proposto merita la risposta. Accettare avvisa, scadere
         # avvisa, essere scartati per l'accettazione di un altro avvisa:

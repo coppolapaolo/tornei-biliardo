@@ -9,9 +9,10 @@
 <span class="c7-giorno{{ ' is-fissato' if appuntamento.confermato }}"><b>{{ appuntamento.numero }}</b>{{ appuntamento.settimana }}</span>
 {% endmacro %}
 
-{# «21:00 · Sala Centrale · Palla 9, al 7» #}
-{% macro dove_e_a_cosa(voce) -%}
-{{ voce.scheduled_at|time_local }}
+{# «21:00 · Sala Centrale · Palla 9, al 7»; con la data intera dove il
+   foglietto non basta a dire di che mese è. #}
+{% macro dove_e_a_cosa(voce, data_intera=false) -%}
+{{ voce.scheduled_at|datetime_local if data_intera else voce.scheduled_at|time_local }}
 {%- if voce.location_display %} · {{ voce.location_display }}{% endif %} · {{ voce.discipline|discipline_display }}
 {%- if voce.distance %}, {{ _("al %(n)s", n=voce.distance) if voce.is_race_to else _("esattamente %(n)s", n=voce.distance) }}{% endif %}
 {%- endmacro %}
@@ -23,6 +24,60 @@
   {% if ritorno %}<input type="hidden" name="next" value="{{ ritorno }}">{% endif %}
   <button type="submit" class="btn {{ classe }}">{{ testo }}</button>
 </form>
+{% endmacro %}
+
+{# Le tre risposte a un invito. «Altra data» no, se la proposta è aperta a
+   tutti: non è rivolta a nessuno in particolare. #}
+{% macro risposte(proposta, ritorno=none) %}
+<div class="c7-chiamata__risposte">
+  {{ risposta(url_for('individual_match.accept_proposal', proposal_id=proposta.id), _("Ci sto"), 'btn-primary') }}
+  {% if proposta.proposal_type == ProposalType.DIRECT %}
+  <a class="btn btn-secondary" href="{{ url_for('individual_match.create_proposal', altra_data=proposta.id) }}">{{ _("Altra data") }}</a>
+  {{ risposta(url_for('individual_match.decline_proposal', proposal_id=proposta.id), _("No"), 'btn-danger', ritorno) }}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{# Un invito ricevuto, con le risposte. #}
+{% macro invito(a, ritorno) %}
+<article class="c7-card c7-chiamata">
+  <a class="c7-chiamata__testa" href="{{ url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
+    {{ giorno(a) }}
+    <div>
+      <div class="c7-chiamata__titolo">{{ _("%(name)s ti sfida", name=a.con) }}</div>
+      <div class="c7-chiamata__sub">{{ dove_e_a_cosa(a.voce) }}</div>
+    </div>
+  </a>
+  {% if a.voce.description %}<p class="c7-chiamata__messaggio">«{{ a.voce.description|truncate(160) }}»</p>{% endif %}
+  {{ risposte(a.voce, ritorno) }}
+</article>
+{% endmacro %}
+
+{# Una proposta aperta a tutti: si apre, o si accetta da qui. #}
+{% macro cerca_avversario(a) %}
+<div class="c7-rows__row">
+  <a class="c7-chiamata__testa flex-fill" style="min-width:0" href="{{ url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
+    {{ giorno(a) }}
+    <div>
+      <div class="c7-rows__title">{{ a.con }}</div>
+      <div class="c7-rows__sub">{{ dove_e_a_cosa(a.voce) }}</div>
+    </div>
+  </a>
+  {{ risposta(url_for('individual_match.accept_proposal', proposal_id=a.voce.id), _("Ci sto"), 'btn-primary c7-chiamata__breve') }}
+</div>
+{% endmacro %}
+
+{# Una data in una riga: la sfida fissata o la proposta, con lo stato. #}
+{% macro data(a, testo, tono, spento=false) %}
+<a class="c7-rows__row{{ ' c7-dim' if spento }}" href="{{ url_for('individual_match.match_detail', match_id=a.voce.id) if a.confermato else url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
+  {{ giorno(a) }}
+  <div class="c7-rows__main">
+    <div class="c7-rows__title">{{ a.con }}</div>
+    {% if a.confermato %}{{ match_video.subtitle(a.voce, style='margin-top:2px') }}{% endif %}
+    <div class="c7-rows__sub">{{ dove_e_a_cosa(a.voce, data_intera=spento) }}</div>
+  </div>
+  <span class="c7-state c7-state--{{ tono }}">{{ testo }}</span>
+</a>
 {% endmacro %}
 
 {# Una sfida in una riga: quando, con chi, com'è finita. #}

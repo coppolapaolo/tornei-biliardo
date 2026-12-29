@@ -251,6 +251,7 @@ Vedi `docs/adr/ADR-051-quick-start-moves-the-acceptance-to-the-end.md`.
 | Open proposal created | MATCH_PROPOSAL | Chi vi ha finito una sfida e chi vi è disponibile (`AvailabilityService.get_open_proposal_recipients`, ADR-033) |
 | Match imminente (2-3 ore prima) | MATCH_REMINDER | Both players |
 | Direct invitation | MATCH_PROPOSAL | Invited player |
+| «Altra data»: l'invito torna indietro con un giorno nuovo | MATCH_PROPOSAL | Chi aveva proposto (e nessun avviso di rifiuto) |
 | Proposal accepted | MATCH_ACCEPTED | Proposer |
 | Avvio rapido: partita aperta con te | MATCH_ACCEPTED | Avversario |
 | Prima firma del risultato | MATCH_RESULT_TO_CONFIRM | Chi deve ancora firmare (una sola finché non la legge; **scade** quando le firme si azzerano, 2026-10-18) |

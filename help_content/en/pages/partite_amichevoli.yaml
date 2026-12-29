@@ -24,7 +24,7 @@ blocks:
   - type: list
     items:
       - "**Playing right now?**: the opponents you usually play. One tap and you are at the scoreboard."
-      - "**Your turn**: results to confirm, with **That's right**, and invitations, with **I'm in** and **No**."
+      - "**Your turn**: results to confirm, with **That's right**, and invitations, with **I'm in**, **Another date** and **No**, and matches whose day has passed: «Did you play it?»."
       - "**Coming up**: matches with a date and your proposals waiting for an answer, in date order."
       - "**Looking for an opponent**: proposals open to anyone. Whoever taps **I'm in** first takes it."
 
@@ -223,10 +223,23 @@ blocks:
     text: >-
       When someone proposes a match you get a notification. The invitation is
       also at the top of the Matches page, under **Your turn**: answer from
-      there with **I'm in** or **No**. Opening it shows who is proposing,
-      where, when and in what format, and the same two buttons:
-      **Accept** or **Decline**. If you accept, the match joins your list of
-      upcoming ones.
+      there in one of three ways. The same answers are on the invitation's own
+      page, which opens when you tap it and also says until when you can answer.
+
+  - type: shot
+    shot: proposta-ricevuta
+
+  - type: list
+    items:
+      - "**I'm in**: the match is set and goes under **Coming up**, for both of you."
+      - "**Another date**: «Propose another date» opens, with the same game and the same venue. Pick day and time and send it: the invitation you received is closed, and now it is the other player who answers you."
+      - "**No**: whoever invited you gets a notification. Once every invited player has said no, the proposal is closed."
+
+  - type: text
+    text: >-
+      A proposal open to anyone only has **I'm in**. **All proposals** lists the
+      ones waiting for you, the ones you are waiting on and, at the bottom, the
+      **closed** ones.
 
   - type: note
     tone: info
@@ -235,6 +248,19 @@ blocks:
       Every proposal has a deadline, normally a few hours before the planned
       time. After that it lapses on its own: it keeps invitations nobody
       answered from hanging around forever.
+
+  - type: heading
+    id: non-giocata
+    title: "«Did you play it?»"
+
+  - type: text
+    text: >-
+      Once the day of a match you never started has passed, the Matches page
+      asks you about it. **Yes, I'll score it** opens the match, to be scored as
+      usual; **No** cancels it for both of you. If nobody answers, after **seven
+      days** it leaves the to-do list by itself and «My matches» shows it as
+      «Not played». It does not count in the statistics or in the Elo, and if
+      you did play it you can still score it.
 
   - type: heading
     id: giocare
