@@ -662,6 +662,7 @@
             {% if session.get('push_dispositivo_id') %}data-registrato="1"{% endif %}
             data-url-registra="{{ url_for('player.registra_dispositivo') }}"
             data-url-dimentica="{{ url_for('player.dimentica_dispositivo') }}"
+            data-url-scelta="{{ url_for('player.scegli_avviso') }}"
             data-url-prova="{{ url_for('player.prova_avviso') }}"
             data-msg-errore="{{ _('Non è riuscito. Riprova fra poco.') }}"></script>
     {% endif %}

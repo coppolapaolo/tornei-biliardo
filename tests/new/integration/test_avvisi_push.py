@@ -13,7 +13,6 @@ from models.notification.models import (
     NotificationStatus,
     NotificationType,
 )
-from models.notification.push_kinds import GRUPPI
 from models.notification.push_service import PushService
 from scripts.genera_chiave_push import genera_chiave
 
@@ -96,18 +95,44 @@ def test_un_iscrizione_storta_e_un_400(client, persona, corpo):
     assert risposta.get_json()["error"]
 
 
-def test_le_scelte_si_salvano_e_si_rivedono(client, persona):
-    _entra(client, persona)
-    client.post("/player/notifications/avvisi", data={"gruppi": ["inviti"]})
-    assert PushService.scelte(persona.id) == {
-        g.chiave: g.chiave == "inviti" for g in GRUPPI
-    }
-    assert (
-        client.get("/player/notifications/avvisi")
-        .get_data(as_text=True)
-        .count(" checked")
-        == 1
+def _scegli(client, criterio, valore, voluto):
+    return client.post(
+        "/player/notifications/avvisi/scelta",
+        json={"criterio": criterio, "valore": valore, "voluto": voluto},
     )
+
+
+def test_le_scelte_si_salvano_e_si_rivedono(client, persona):
+    def accesi() -> int:
+        pagina = client.get("/player/notifications/avvisi").get_data(as_text=True)
+        return pagina.count(" checked")
+
+    _entra(client, persona)
+    all_inizio = accesi()
+    assert _scegli(client, "gruppo", "aperte", False).status_code == 200
+    assert _scegli(client, "giorno", "1", False).status_code == 200
+    assert accesi() == all_inizio - 2
+    assert _scegli(client, "giorno", "1", True).status_code == 200
+    assert accesi() == all_inizio - 1
+
+
+@pytest.mark.parametrize(
+    "criterio, valore, voluto",
+    [
+        ("gruppo", "inventato", False),
+        ("inventato", "1", False),
+        (None, "1", False),
+        ("giorno", "7", False),
+        ("disciplina", "boccette", False),
+        ("sala", "999999", False),
+        ("giocatore", "x", False),
+        ("giorno", "1", "no"),
+    ],
+)
+def test_una_scelta_che_non_esiste_e_un_400(client, persona, criterio, valore, voluto):
+    _entra(client, persona)
+    assert _scegli(client, criterio, valore, voluto).status_code == 400
+    assert PushService.esclusioni(persona.id) == set()
 
 
 def test_toccare_l_avviso_legge_la_notifica_e_porta_alla_sfida(client, persona):

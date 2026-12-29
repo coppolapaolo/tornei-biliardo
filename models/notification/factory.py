@@ -223,6 +223,7 @@ class NotificationFactory:
         notes: Optional[str] = None,
         match_id: Optional[int] = None,
         proposal_id: Optional[int] = None,
+        tratti: Optional[Dict[str, str]] = None,
     ) -> Optional[Notification]:
         """
         Create match-related notification with standardized content.
@@ -239,6 +240,8 @@ class NotificationFactory:
             notes: Optional additional notes
             match_id: Optional match ID for action URL
             proposal_id: Optional proposal ID for action URL
+            tratti: ciò per cui il destinatario può non volerla sul telefono
+                (``PushService.vuole``)
 
         Returns:
             Created notification or None if failed
@@ -297,6 +300,7 @@ class NotificationFactory:
                     "location_name": location_name,
                     "match_id": match_id,
                     "proposal_id": proposal_id,
+                    "tratti": tratti or {},
                 },
                 action_url=action_url,
                 action_text=action_text,

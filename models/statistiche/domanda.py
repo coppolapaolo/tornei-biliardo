@@ -58,7 +58,12 @@ class Domanda:
     vista: Vista = VISTA_PREDEFINITA
 
     @classmethod
-    def di(cls, user_id: int, periodo: Periodo, vista: Vista) -> "Domanda":
+    def di(
+        cls,
+        user_id: int,
+        periodo: Periodo = Periodo.DODICI_MESI,
+        vista: Vista = VISTA_PREDEFINITA,
+    ) -> "Domanda":
         """La domanda di chi sta aprendo la pagina adesso."""
         fuso = resolve_timezone()
         oggi = to_local_naive(utc_now(), fuso).date()

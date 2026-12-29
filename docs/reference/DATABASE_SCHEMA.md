@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-29 14:17 UTC
+> Last updated: 2026-12-29 15:14 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 

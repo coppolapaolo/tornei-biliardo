@@ -17,15 +17,18 @@ from flask_login import current_user
 from datetime import timedelta
 
 from models.base import db
+from models.individual_match.avvisi import Tratto, scelte_sulla_proposta
 from models.individual_match.services import MatchProposalService
 from models.individual_match.models import MatchProposal, ProposalType
 from models.individual_match.pending_confirmation import PendingConfirmationError
 from models.match.break_rules import DEFAULT_BREAK_RULE, DEFAULT_START_RULE
+from models.notification.push_service import PushService
 from models.status_enum import Discipline
 from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils.local_time import parse_local_datetime
 from utils.route_helpers import safe_json_error
+from utils.safe_redirect import safe_next_url
 
 from . import individual_match_bp
 from .scored import player_director_or_scorer
@@ -67,12 +70,22 @@ def proposal_detail(proposal_id):
             return redirect(url_for("individual_match.proposal_list"))
 
         return render_template(
-            "individual_match/proposal_detail.html", proposal=proposal
+            "individual_match/proposal_detail.html",
+            proposal=proposal,
+            tratti_avviso=_tratti_avviso(proposal),
+            esclusioni=PushService.esclusioni(user_id),
         )
     except Exception as e:
         logger.error("Error loading proposal: %s", e, exc_info=True)
         flash(_("Errore interno del server"), "danger")
         return redirect(url_for("individual_match.proposal_list"))
+
+
+def _tratti_avviso(proposal: MatchProposal) -> list[Tratto]:
+    """Cosa si può togliere dagli avvisi, se la pagina è stata aperta da uno."""
+    if request.args.get("da") != "avviso" or proposal.proposer_id == current_user.id:
+        return []
+    return scelte_sulla_proposta(proposal, current_user.id)
 
 
 @individual_match_bp.route("/players/search")
@@ -200,13 +213,11 @@ def _intero(data: Mapping[str, Any], campo: str, predefinito: int) -> int:
 def create_proposal():
     """Create new match proposal."""
     if request.method == "GET":
-        if request.args.get("rematch") != "true":
-            return _modulo_della_proposta({})
         avversario = db.session.get(User, request.args.get("opponent_id", 0, type=int))
         return _modulo_della_proposta(
             request.args,
             invitati=[avversario] if avversario else [],
-            rivincita_con=avversario,
+            rivincita_con=avversario if request.args.get("rematch") == "true" else None,
         )
 
     try:
@@ -435,7 +446,10 @@ def decline_proposal(proposal_id):
             return jsonify({"success": True, "message": "Proposta rifiutata"})
         else:
             flash(_("Proposta rifiutata."), "info")
-            return redirect(url_for("individual_match.proposal_list"))
+            return redirect(
+                safe_next_url(request.form.get("next"))
+                or url_for("individual_match.proposal_list")
+            )
 
     except Exception as e:
         if request.is_json:
