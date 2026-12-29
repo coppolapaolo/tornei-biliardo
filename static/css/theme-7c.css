@@ -1209,7 +1209,7 @@ a.c7-choice.is-selected { color: var(--c7-accent-ink); }
 /* La variante ribaltata (fase 9c): lo stesso disegno visto dall'altro lato,
    non un secondo disegno da tenere allineato a mano. Il giro è istantaneo —
    è un cambio di stato, non un'animazione da guardare. */
-.c7-diagram__img.is-mirrored { transform: scaleX(-1); }
+[data-disegno].is-mirrored { transform: scaleX(-1); }
 /* Le tre misure in uso: miniatura in riga, card del catalogo, dettaglio. */
 .c7-diagram--thumb { border-radius: var(--c7-r-control); }
 .c7-diagram--card  { aspect-ratio: 16 / 9; }
@@ -4942,9 +4942,11 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
    ruota, e le bilie si vedono grandi il doppio. */
 .c7-lente { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(27, 33, 36, .94); }
 .c7-lente img { position: absolute; top: 50%; left: 50%; max-width: 100vw; max-height: 100dvh; transform: translate(-50%, -50%); }
+.c7-lente img.is-mirrored { transform: translate(-50%, -50%) scaleX(-1); }
 .c7-lente .c7-iconbtn { position: absolute; top: 14px; right: 14px; }
 @media (orientation: portrait) and (max-width: 991.98px) {
   .c7-lente img { max-width: 100dvh; max-height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+  .c7-lente img.is-mirrored { transform: translate(-50%, -50%) rotate(90deg) scaleX(-1); }
 }
 .c7-ex__title { padding-top: 11px; color: inherit; text-decoration: none; font-size: calc(14 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; overflow-wrap: anywhere; }
 /* Il nome è il collegamento di tutta la card; il cuore gli sta sopra. */
@@ -5004,9 +5006,23 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
    sta dentro `.c7-run-dock`.
    -------------------------------------------------------------------------- */
 .c7-run { display: grid; gap: var(--c7-gap); }
-.c7-run__main { min-width: 0; max-width: 720px; }
+.c7-run__main { min-width: 0; }
+.c7-run__panno { width: calc(100% + 2 * var(--c7-gutter)); padding: 0; border: 0; background: none; }
+/* Colpo per colpo il disegno è un promemoria: il posto grande è del panno. */
+.c7-run__promemoria { display: flex; align-items: center; gap: 12px; }
+.c7-run__miniatura { flex: none; width: 92px; padding: 0; border: 0; border-radius: var(--c7-r-chip); overflow: hidden; }
+.c7-comesifa { flex: 1; min-width: 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; line-height: 1.45; color: var(--c7-ink-soft); }
+.c7-comesifa summary { display: flex; align-items: center; gap: 12px; min-height: var(--c7-touch); cursor: pointer; list-style: none; }
+.c7-comesifa summary::-webkit-details-marker { display: none; }
+.c7-comesifa span { flex: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.c7-comesifa[open] span { display: block; }
+.c7-comesifa i { font-size: calc(12 * var(--c7-tpx)); color: var(--c7-ink-faint); transition: transform var(--c7-dur-quick) var(--c7-ease); }
+.c7-comesifa[open] i { transform: rotate(180deg); }
 .c7-run__brief { margin: 0; font-size: calc(15 * var(--c7-tpx)); font-weight: 600; line-height: 1.5; color: var(--c7-ink-soft); }
 .c7-run-dock { display: grid; gap: 12px; align-content: start; }
+.c7-run-dock__domanda { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-run-dock__domanda b { font-size: calc(15 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.01em; color: var(--c7-ink); }
+.c7-run-dock__domanda--sopra { flex-direction: column; align-items: center; gap: 2px; text-align: center; }
 /* Le prove che aspettano la rete (ADR-110): si dice, non si allarma. */
 .c7-run-waiting {
   display: flex; gap: 8px; align-items: baseline; margin: 0;
@@ -5017,7 +5033,10 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 .c7-run-dock__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
 .c7-run-dock .c7-exam-dock__alt:disabled { opacity: .4; cursor: default; }
 @media (min-width: 992px) {
+  .c7-content:has(> .c7-run) { max-width: 1800px; }
   .c7-run { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--c7-gap-lg); align-items: start; }
+  /* Disegno, bilie e frase devono stare insieme nello schermo. */
+  .c7-run__panno { width: 100%; max-width: calc(56dvh * 16 / 9); }
   .c7-run-dock {
     position: sticky; top: 16px; padding: 20px;
     border-radius: var(--c7-r-card); background: var(--c7-card);
@@ -5028,10 +5047,9 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
   .c7-run-dock {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--c7-z-mobnav);
     padding: 14px var(--c7-gutter) calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--c7-bg); border-top: 1px solid var(--c7-line);
+    background: var(--c7-card); border-radius: var(--c7-r-card-lg) var(--c7-r-card-lg) 0 0; box-shadow: var(--c7-shadow-pop);
   }
-  /* Qui il fondo dei comandi è quello della pagina: i tasti salgono di tono. */
-  .c7-run-dock .c7-sheetpad__key { background: var(--c7-card); }
+  .c7-run-dock .c7-exam-verdict { min-height: 68px; }
   /* Il contenuto deve poter scorrere fin sopra i comandi: l'altezza vera la
      misura `exercise-run.js`. */
   body:has(.c7-run-dock) .c7-main { padding-bottom: calc(var(--c7-run-dock-h, 300px) + 16px); }
@@ -5040,31 +5058,27 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 /* Come sta andando: titolo, grafico dal vivo, una frase. */
 .c7-runprog { padding: 12px 14px 10px; }
 .c7-runprog__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.c7-runprog__now { font-size: calc(13 * var(--c7-tpx)); font-weight: 800; }
+.c7-runprog__now { font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
+.c7-runprog--riga { display: flex; align-items: center; gap: 14px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-soft); }
+.c7-runprog__totale { font-size: calc(30 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--c7-ink); font-variant-numeric: tabular-nums; }
 .c7-runprog__say { margin: 2px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; line-height: 1.4; color: var(--c7-ink-muted); }
 .c7-runprog__row { padding: 11px 18px; gap: 12px; }
 .c7-runprog__name { flex: 1 1 auto; min-width: 0; }
-.c7-runprog__when { font-size: calc(12 * var(--c7-tpx)); color: var(--c7-ink-muted); }
 .c7-runprog__score {
   min-width: 34px; text-align: right; font-size: calc(20 * var(--c7-tpx)); font-weight: 800;
   letter-spacing: -.03em; font-variant-numeric: tabular-nums;
 }
-/* Il grafico dal vivo: geometria dal server, colori da qui. */
-/* Il tetto all'altezza serve da lg: il viewBox è proporzionato, e su una
-   colonna larga il grafico diventerebbe più alto del disegno dell'esercizio. */
-.c7-livechart { display: block; width: 100%; height: auto; max-height: 120px; margin-top: 6px; }
-.c7-livechart__base { stroke: var(--c7-line); stroke-width: 1; }
-.c7-livechart__ref { stroke: var(--c7-ink-faint); stroke-width: 1.4; stroke-dasharray: 4 4; }
-.c7-livechart__reflabel { font-family: var(--c7-font); font-size: calc(9 * var(--c7-tpx)); font-weight: 800; fill: var(--c7-ink-muted); }
-.c7-livechart__bar { fill: var(--c7-accent); }
-.c7-livechart__bar.is-now { fill: var(--c7-accent-bright); stroke: var(--c7-accent); stroke-width: 2; }
-.c7-livechart__bar.is-todo { fill: var(--c7-line); }
-
 /* --- Il panno che si tocca, e i colpi (fase 5b, ADR-066) ------------------ */
 /* Due viste dello stesso sistema di coordinate: il tavolo intero e
    l'ingrandimento sul bersaglio. Il verde è quello del disegnatore, non un
    token: è il colore di un panno, non un ruolo dell'interfaccia. */
 .c7-cloth { position: relative; }
+@media (min-width: 992px) {
+  .c7-run .c7-cloth { max-width: calc(64dvh * 86 / 46); }
+  .c7-run .c7-cloth.is-meta { max-width: calc(64dvh * 60 / 46); }
+}
+.c7-cloth__altra { display: block; min-height: 40px; margin: 2px 0 -8px auto; padding: 0 4px; border: 0; background: none; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent); }
+.c7-cloth:has([data-cloth-zoom]:not([hidden])) .c7-cloth__altra { display: none; }
 .c7-cloth__svg {
   display: block; width: 100%; height: auto;
   border-radius: var(--c7-r-card); touch-action: none; cursor: crosshair;
@@ -5074,6 +5088,8 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
    stesso attributo per riportarci il punto toccato. */
 .c7-cloth[data-mirror="x"] .c7-cloth__svg { transform: scaleX(-1); }
 .c7-cloth[data-mirror="y"] .c7-cloth__svg { transform: scaleY(-1); }
+.c7-cloth__legno { fill: var(--c7-legno); }
+.c7-cloth__buca { fill: #14181a; }
 .c7-cloth__rail { fill: #175f80; }
 .c7-cloth__felt { fill: #2f8fc0; }
 .c7-cloth__dia { fill: #fff; opacity: .85; }
@@ -5087,7 +5103,9 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 .c7-cloth__zone { fill: rgba(201, 168, 76, .3); stroke: #fbfaf6; stroke-width: 4; }
 /* I colpi già tirati: la nuvola dei punti d'arrivo, che nessun punteggio
    riassume — si vede a colpo d'occhio se si sbaglia sempre dallo stesso lato. */
-.c7-cloth__shot { fill: #fbfaf6; stroke: #1b2124; stroke-width: 2; opacity: .75; }
+.c7-cloth__shot { fill: #fbfaf6; stroke: #1b2124; stroke-width: 1.5; opacity: .75; }
+.c7-cloth__shot.is-ultimo { opacity: 1; stroke: var(--c7-oro-vivo); stroke-width: 4; }
+.is-readonly .c7-cloth__shot { opacity: .85; stroke: #1b2124; stroke-width: 1.5; }
 .c7-cloth__cue { fill: #fbfaf6; stroke: #1b2124; stroke-width: 3; }
 .c7-cloth__cross { stroke: #1b2124; stroke-width: 1.5; stroke-dasharray: 6 6; opacity: .7; }
 /* L'ingrandimento **prende il posto** del tavolo, non ci si mette sopra: su un
@@ -5103,6 +5121,11 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 @media (max-width: 991.98px) {
   .c7-cloth__zoom .c7-cloth__svg { width: auto; height: 42vh; margin-inline: auto; }
 }
+/* Mentre si corregge il punto si decide solo quello: gli altri comandi, che
+   coprirebbero «Conferma», si fanno da parte. */
+@media (max-width: 991.98px) and (orientation: portrait) {
+  .c7-run:has([data-cloth-zoom]:not([hidden])) .c7-run-dock { display: none; }
+}
 
 /* Il telefono girato: a sinistra l'esercizio, a destra i comandi, a tutta
    altezza. Agganciati in basso ne coprivano quasi tutto lo schermo, e colpo per
@@ -5113,7 +5136,7 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 991.98px) and (pointer: coarse) {
   .c7-run-dock,
   .c7-exam--write .c7-exam-dock {
-    left: 50%; top: 0; border-top: 0; border-left: 1px solid var(--c7-line);
+    left: 50%; top: 0; border-top: 0; border-left: 1px solid var(--c7-line); border-radius: 0; box-shadow: none;
     padding: 12px calc(var(--c7-gutter) + env(safe-area-inset-right, 0px)) 12px 16px;
     align-content: space-evenly; gap: 8px; overflow-y: auto;
   }
@@ -5134,26 +5157,48 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
   body:has(.c7-exam--write) .c7-main { padding-bottom: 16px; }
 
   /* Colpo per colpo resta ciò che serve fra un tiro e l'altro: il panno. */
-  .c7-run__fold, .c7-run[data-shot-url] .c7-livechart { display: none; }
+  .c7-run__promemoria { display: none; }
   /* Con l'ingrandimento aperto anche il conto si fa da parte: «Conferma» deve
      stare nello schermo. */
-  [data-run-progress]:has([data-cloth-zoom]:not([hidden])) .c7-runprog { display: none; }
+  [data-run-progress]:has([data-cloth-zoom]:not([hidden])) :is(.c7-runprog, .c7-colpi) { display: none; }
+  .c7-run .c7-cloth { max-width: calc((100dvh - 150px) * 86 / 46); }
+  .c7-run .c7-cloth.is-meta { max-width: calc((100dvh - 150px) * 60 / 46); }
 }
 
-/* La striscia dei colpi: uno per posto, col suo punteggio. */
-.c7-shots { display: flex; flex-wrap: wrap; gap: 6px; }
-.c7-shots__one {
-  min-width: 30px; height: 30px; padding: 0 6px; border-radius: var(--c7-r-control);
-  display: grid; place-items: center; background: var(--c7-accent); color: var(--c7-accent-ink);
-  font-family: var(--c7-font-mono); font-size: calc(13 * var(--c7-tpx)); font-weight: 800;
-}
-.c7-shots__one.is-miss { background: var(--c7-err-bg); color: var(--c7-err-ink); }
-.c7-shots__one.is-todo { background: var(--c7-line); }
-/* Il disegno dell'esercizio, chiuso in una linguetta mentre si tira. */
-.c7-run__fold > summary {
-  padding: 10px 0; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; color: var(--c7-ink-soft); cursor: pointer;
-}
-.c7-run__fold[open] > summary { color: var(--c7-ink); }
+/* I colpi di una prova, coi punti sotto. Il disegno sta in `_bilie.html`. */
+.c7-colpi { display: grid; grid-template-columns: repeat(var(--posti), minmax(0, 1fr)); gap: 8px 4px; max-width: calc(var(--posti) * 46px); margin: 0; padding: 0; list-style: none; }
+.c7-colpi__uno { display: grid; justify-items: center; align-content: start; gap: 4px; font-size: calc(13 * var(--c7-tpx)); }
+.c7-colpi .c7-numero, .c7-colpi__no { width: min(32px, 100%); height: auto; aspect-ratio: 1; }
+.c7-colpi__no { display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c7-err); color: var(--c7-err); background: #fbfaf6; }
+.c7-colpi .is-vuota { background: none; box-shadow: none; border: 2px dashed var(--bilia); opacity: .7; }
+.c7-colpi .is-vuota.is-adesso { opacity: 1; }
+
+/* La fine di un esercizio. */
+.c7-fine__cifra { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+.c7-fine__cifra b { font-size: calc(68 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.c7-fine__cifra span { font-size: calc(17 * var(--c7-tpx)); font-weight: 700; color: var(--c7-accent-dim); }
+.c7-fine__oro { margin: 4px 0 2px; font-size: calc(18 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; color: var(--c7-oro-vivo); }
+.c7-fine__frase { margin: 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; }
+.c7-fine .c7-colpi { margin-top: 16px; }
+.c7-trecifre { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.c7-trecifre b { display: block; font-size: calc(26 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.c7-trecifre span { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-nota > summary { display: flex; align-items: center; gap: 10px; min-height: 24px; font-size: calc(14 * var(--c7-tpx)); font-weight: 800; cursor: pointer; }
+.c7-nota[open] > summary { margin-bottom: 12px; }
+
+/* Tutte le prove: un giorno per riga, una bilia per prova. */
+.c7-giornata { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; padding: 12px 18px; scroll-margin-top: 80px; }
+.c7-giornata + .c7-giornata { border-top: 1px solid var(--c7-line); }
+.c7-giornata:target { background: var(--c7-sunken); }
+.c7-giornata__bilie { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.c7-prova { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 18px; background: var(--c7-accent); color: var(--c7-accent-ink); font-size: calc(14 * var(--c7-tpx-lento)); font-weight: 800; text-decoration: none; cursor: pointer; }
+.c7-prova.is-record { background: var(--c7-oro-vivo); color: #1b2124; }
+.c7-prova.is-no { background: var(--c7-err-bg); color: var(--c7-err-ink); }
+.c7-prova.is-on { outline: 2px solid var(--c7-ink); outline-offset: 2px; }
+.c7-giornata__dice, .c7-giornata__nota { grid-column: 1 / -1; }
+.c7-giornata__dice { margin: 6px 0 0; font-size: calc(12.5 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-giornata__dice:empty { display: none; }
+.c7-giornata__nota { margin: 6px 0 0; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; font-style: italic; color: var(--c7-ink-soft); }
 
 /* --- La consegna estratta, e la scala degli esiti (fase 5c, #452) --------- */
 /* La consegna è la cosa da leggere prima di tirare: grande, e su una card
@@ -6044,15 +6089,19 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-ventaglio .c7-ventaglio__quota.is-dentro { fill: #1b2124; }
 .c7-ventaglio__nome.is-destra { text-anchor: end; }
 
-/* Sulla card scura della fine di un esercizio. */
-.c7-biglie { display: block; width: 100%; max-width: 480px; height: auto; margin-top: 12px; }
-.c7-biglie__media { stroke: var(--c7-accent-bright); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: .7; }
-.c7-biglie__filo { fill: none; stroke: var(--c7-accent-ink); stroke-width: 2; opacity: .3; }
-.c7-biglie__bilia { fill: var(--c7-accent-ink); }
-.c7-biglie__bilia.is-record { fill: var(--c7-ball-1); }
+/* Le bilie di oggi: scure sulla card chiara mentre ci si allena, chiare su
+   quella scura della fine. */
+.c7-biglie { --filo: var(--c7-accent); --cifra: var(--c7-accent-ink); --solito: var(--c7-ink-muted); display: block; width: 100%; max-width: 480px; height: auto; margin-top: 4px; }
+.c7-card--accent .c7-biglie { --filo: var(--c7-accent-ink); --cifra: #1b2124; --solito: var(--c7-accent-bright); margin-top: 12px; }
+.c7-biglie__media { stroke: var(--solito); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: .7; }
+.c7-biglie__filo { fill: none; stroke: var(--filo); stroke-width: 2; opacity: .4; }
+.c7-biglie__bilia { fill: var(--filo); }
+.c7-biglie__bilia.is-record { fill: var(--c7-oro-vivo); }
+.c7-biglie__vuota { fill: var(--c7-card); stroke: var(--c7-ink-faint); stroke-width: 1.6; stroke-dasharray: 4 4; }
 .c7-biglie text { font-weight: 800; }
-.c7-biglie .c7-biglie__cifra { font-size: calc(13 * var(--c7-tpx)); text-anchor: middle; fill: #1b2124; }
-.c7-biglie .c7-biglie__nome { font-size: calc(11 * var(--c7-tpx)); text-anchor: end; fill: var(--c7-accent-bright); }
+.c7-biglie .c7-biglie__cifra { font-size: calc(13 * var(--c7-tpx)); text-anchor: middle; fill: var(--cifra); }
+.c7-biglie .c7-biglie__bilia.is-record + .c7-biglie__cifra { fill: #1b2124; }
+.c7-biglie .c7-biglie__nome { font-size: calc(11 * var(--c7-tpx)); text-anchor: end; fill: var(--solito); }
 
 .c7-filo { flex: none; width: 104px; height: 44px; }
 .c7-filo polyline { fill: none; stroke: var(--c7-accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }

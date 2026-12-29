@@ -182,7 +182,8 @@ def test_la_pagina_racconta_le_proprie_prove_e_porta_all_elenco(app, client):
     assert f"/challenges/{cid}/prove" in dopo
 
     elenco = client.get(f"/challenges/{cid}/prove").get_data(as_text=True)
-    assert elenco.count("/challenges/attempt/") == 3
+    for punti in (4, 5, 8):
+        assert f"{punti} su 10" in elenco
 
 
 def test_l_elenco_delle_prove_e_solo_il_proprio(app, client):

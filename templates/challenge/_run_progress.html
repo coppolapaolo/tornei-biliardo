@@ -19,40 +19,20 @@
 {% else %}
 
 {% if cloth_target %}
+{% import "components/_bilie.html" as bilie with context %}
+{{ bilie.colpi([], challenge.shots_count) }}
 {% with target = cloth_target, shots = [] %}
 {% include "challenge/_run_cloth.html" %}
 {% endwith %}
 {% endif %}
 
+{% import "components/_grafici.html" as g with context %}
 <section class="c7-card c7-runprog" data-help="allenamento-andamento">
   <div class="c7-runprog__head">
     <span class="c7-label">{{ progress.kicker }}</span>
-    <span class="c7-num c7-runprog__now">{{ progress.next_label }}</span>
+    {% if progress.figure %}<span class="c7-runprog__now">{{ progress.figure }}</span>{% endif %}
   </div>
-  {% if progress.chart %}
-  {% with chart = progress.chart, chart_label = progress.sentence %}
-  {% include "challenge/_run_chart.html" %}
-  {% endwith %}
-  {% endif %}
+  {{ g.biglie(progress.grafico, _("Le prove di oggi"), progress.solito) }}
   <p class="c7-runprog__say">{{ progress.sentence }}</p>
 </section>
-
-{% if progress.today %}
-<section class="c7-rows" aria-label="{{ _('Le prove di oggi') }}">
-  {% for prova in progress.today %}
-  <div class="c7-rows__row c7-runprog__row">
-    <span class="c7-rows__title c7-runprog__name">
-      {{- prova.label|capitalize }}{% if prova.variant %} <span class="c7-sep">·</span> {{ prova.variant }}{% endif -%}
-    </span>
-    <span class="c7-num c7-runprog__when">{{ prova.attempted_at|time_local }}</span>
-    <span class="c7-runprog__score">
-      {%- if challenge.pass_fail_only -%}
-      <i class="fas {{ 'fa-check' if prova.passed else 'fa-xmark' }}" aria-hidden="true"></i>
-      <span class="visually-hidden">{{ _("Superata") if prova.passed else _("Non superata") }}</span>
-      {%- else %}{{ prova.score }}{% endif -%}
-    </span>
-  </div>
-  {% endfor %}
-</section>
-{% endif %}
 {% endif %}

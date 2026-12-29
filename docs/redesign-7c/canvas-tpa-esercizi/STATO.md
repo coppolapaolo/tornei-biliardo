@@ -110,7 +110,7 @@ il turno?» andava a capo e rompeva l'allineamento delle caselle.
 
 | Artboard | Schermata | Template | PR | Stato |
 |---|---|---|---|---|
-| `EseguiPunteggio` | A punteggio, con l'avanzamento dal vivo | `challenge/training.html` + `_run_progress.html` + `_run_chart.html` | #501 (5a) | **fatta il 20/09** — la cornice ha tre posti fissi; il grafico e la frase li disegna il server |
+| `EseguiPunteggio` | A punteggio, con l'avanzamento dal vivo | `challenge/training.html` + `_run_progress.html` | #501 (5a) | **fatta il 20/09** — la cornice ha tre posti fissi; il grafico e la frase li disegna il server |
 | `EseguiColpo` | Colpo per colpo (#183) | `challenge/_run_shots.html`, `_run_cloth.html`, `_run_shots_dock.html` + `static/js/exercise-shots.js` | #503, #504 (5b) | **fatta il 20/09** — il bersaglio è una voce della scena del disegnatore, i punti si persistono sul colpo (ADR-066) |
 | `EseguiZoom` | Il punto preciso (#183) | `challenge/_run_cloth.html` | #504 (5b) | **fatta il 20/09** — il tocco apre, il trascinamento corregge, «Conferma» registra |
 | `EseguiCasuale` | Con estrazione (#452) | `challenge/_run_draw.html` | #507 (5c) | **fatta il 20/09** — consegna a parole e persistita; fuori da esami e gare (#506 per il seme fissato) |
