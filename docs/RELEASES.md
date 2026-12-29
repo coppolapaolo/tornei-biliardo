@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.91.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.91.0...v1.91.1) (2026-12-29)
+
+
+### Prestazioni
+
+* il browser tiene i fogli di stile finché non cambiano ([#909](https://github.com/coppolapaolo/tornei-biliardo/issues/909)) ([fd078f2](https://github.com/coppolapaolo/tornei-biliardo/commit/fd078f23c547ec4d7f238632f81900639b48549c))
+* le pagine non salvano quando si aprono, controlli più leggeri ([#908](https://github.com/coppolapaolo/tornei-biliardo/issues/908)) ([255ba98](https://github.com/coppolapaolo/tornei-biliardo/commit/255ba9830c5013995f1f261295eceb66a513897a))
+* una pagina legge in una transazione sola ([#906](https://github.com/coppolapaolo/tornei-biliardo/issues/906)) ([8dd0e22](https://github.com/coppolapaolo/tornei-biliardo/commit/8dd0e220897b8e67212147a4514ed1720638d734))
+
 ## [1.91.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.90.0...v1.91.0) (2026-12-29)
 
 
