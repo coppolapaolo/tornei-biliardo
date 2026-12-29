@@ -282,6 +282,9 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **L'Elo della vista «Tutte» non perde più una sfida.** Se durante un
+  salvataggio un passaggio accessorio non riusciva e veniva annullato, la sfida
+  appena firmata si salvava ma restava fuori dal calcolo.
 - **Chi nasconde il suo Elo non lo ritrova nella pagina della partita.** Con
   «Elo» spento nella privacy il numero spariva dal tabellone, ma restava accanto
   al punteggio nella pagina della partita, davanti a chiunque avesse fatto

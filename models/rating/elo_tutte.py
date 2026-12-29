@@ -132,7 +132,10 @@ def _prima_del_commit(session: Session) -> None:
 
 
 def _dopo_il_rollback(session: Session) -> None:
-    session.info.pop(_CHIAVE, None)
+    # Annullato solo un savepoint, le sfide toccate prima restano da allineare;
+    # quelle toccate dentro non sono cambiate, e `sincronizza` lo vede da sé.
+    if not session.in_nested_transaction():
+        session.info.pop(_CHIAVE, None)
 
 
 _REGISTRATO = False
