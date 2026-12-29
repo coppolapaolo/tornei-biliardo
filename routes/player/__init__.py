@@ -3,6 +3,7 @@
 
 This package contains all player-related routes decomposed into logical modules:
 - profile: User profile, privacy settings, account management
+- amici: Gli amici e le richieste (ADR-122)
 - competitions: Gara inscriptions, history
 - matches: Match operations, rack management
 - notifications: Notifications, venue manager requests
@@ -22,6 +23,7 @@ player_bp = Blueprint("player", __name__)
 from . import (  # noqa: F401,E402
     profile,
     privacy,
+    amici,
     account,
     exports,
     competitions,

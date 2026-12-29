@@ -32,6 +32,7 @@ DOMAIN_GROUPS = {
         "venue_management",
         "venue_manager_request",
         "user_privacy_setting",
+        "amicizia",
         "hidden_match",
         "hidden_inscription",
         "hidden_campionato",

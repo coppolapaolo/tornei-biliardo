@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 16:46+0000\n"
+"POT-Creation-Date: 2026-12-29 17:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2570,8 +2570,8 @@ msgstr ""
 #: models/dashboard/activity_feedback.py:1083
 #: models/dashboard/activity_feedback.py:1172
 #: templates/components/_profilo_riassunto.html:10
-#: templates/player/privacy_settings.html:44
-#: templates/player/profile_pubblico.html:44
+#: templates/player/privacy_settings.html:45
+#: templates/player/profile_pubblico.html:50
 msgid "Elo"
 msgstr ""
 
@@ -3108,7 +3108,7 @@ msgstr ""
 msgid "%(user)s propone «%(exam)s»: %(slot)s."
 msgstr ""
 
-#: models/exam/request_service.py:689
+#: models/exam/request_service.py:689 models/user/amicizia_service.py:254
 msgid "Rispondi"
 msgstr ""
 
@@ -4028,7 +4028,7 @@ msgid "Il corso non può finire prima di cominciare"
 msgstr ""
 
 #: models/location/gestione.py:95 models/training_sheet/services.py:342
-#: routes/player/profile.py:104
+#: routes/player/profile.py:108
 msgid "Utente non trovato"
 msgstr ""
 
@@ -4846,29 +4846,39 @@ msgstr ""
 msgid "Le gare nella tua zona e le richieste di chi vuole giocare."
 msgstr ""
 
-#: models/notification/push_kinds.py:140 templates/sheet/index.html:13
-msgid "Schede di allenamento"
+#: models/notification/push_kinds.py:140 templates/player/amici.html:7
+#: templates/player/amici.html:11 templates/player/privacy_settings.html:13
+#: templates/player/profile.html:11
+msgid "Amici"
 msgstr ""
 
 #: models/notification/push_kinds.py:141
+msgid "Una richiesta di amicizia, o la risposta alla tua."
+msgstr ""
+
+#: models/notification/push_kinds.py:150 templates/sheet/index.html:13
+msgid "Schede di allenamento"
+msgstr ""
+
+#: models/notification/push_kinds.py:151
 msgid "Quello che succede fra te e i tuoi istruttori o allievi."
 msgstr ""
 
-#: models/notification/push_kinds.py:154
+#: models/notification/push_kinds.py:164
 #: templates/components/_training_rooms.html:28 templates/exam/catalog.html:10
 #: templates/player/history.html:34
 msgid "Esami"
 msgstr ""
 
-#: models/notification/push_kinds.py:155
+#: models/notification/push_kinds.py:165
 msgid "Richieste, appuntamenti ed esiti."
 msgstr ""
 
-#: models/notification/push_kinds.py:175 templates/sheet/readers.html:149
+#: models/notification/push_kinds.py:185 templates/sheet/readers.html:149
 msgid "Tutto il resto"
 msgstr ""
 
-#: models/notification/push_kinds.py:176
+#: models/notification/push_kinds.py:186
 msgid "Ruoli, account, segnalazioni e messaggi del sito."
 msgstr ""
 
@@ -5777,7 +5787,7 @@ msgid "break and run"
 msgstr ""
 
 #: models/sfide/fine.py:144 templates/components/_unified_rack_history.html:51
-#: templates/player/profile_pubblico.html:60
+#: templates/player/profile_pubblico.html:66
 msgid "runout"
 msgstr ""
 
@@ -6155,9 +6165,9 @@ msgstr ""
 #: models/storia/etichette.py:32 templates/admin/venue_form.html:80
 #: templates/components/_player_personal_info.html:21
 #: templates/components/_user_info_card.html:37
-#: templates/player/privacy_settings.html:38
+#: templates/player/privacy_settings.html:39
 #: templates/player/profile_edit.html:57
-#: templates/player/profile_pubblico.html:110
+#: templates/player/profile_pubblico.html:116
 #: templates/player/venue_detail.html:63 templates/register.html:28
 msgid "Telefono"
 msgstr ""
@@ -6167,9 +6177,9 @@ msgstr ""
 #: templates/auth/forgot_password.html:17
 #: templates/components/_player_personal_info.html:18
 #: templates/components/_user_info_card.html:11
-#: templates/player/privacy_settings.html:37
+#: templates/player/privacy_settings.html:38
 #: templates/player/profile_edit.html:42
-#: templates/player/profile_pubblico.html:106
+#: templates/player/profile_pubblico.html:112
 #: templates/player/venue_detail.html:70 templates/register.html:23
 msgid "Email"
 msgstr ""
@@ -6640,7 +6650,7 @@ msgstr ""
 #: templates/components/_detailed_classification.html:85
 #: templates/components/_user_info_card.html:52
 #: templates/dashboard/base.html:19 templates/direttore/_classifica.html:95
-#: templates/player/profile_pubblico.html:119
+#: templates/player/profile_pubblico.html:125
 msgid "Giocatore"
 msgstr ""
 
@@ -7391,6 +7401,44 @@ msgstr ""
 msgid "Il sistema è occupato. Riprova fra un momento."
 msgstr ""
 
+#: models/user/amicizia_service.py:121
+msgid "Non puoi chiedere l'amicizia a te stesso."
+msgstr ""
+
+#: models/user/amicizia_service.py:123
+msgid "Questa persona non ha un account."
+msgstr ""
+
+#: models/user/amicizia_service.py:167
+msgid "Questa persona non è fra i tuoi amici."
+msgstr ""
+
+#: models/user/amicizia_service.py:225
+msgid "Questa richiesta non c'è più."
+msgstr ""
+
+#: models/user/amicizia_service.py:249
+msgid "Richiesta di amicizia"
+msgstr ""
+
+#: models/user/amicizia_service.py:251
+#, python-format
+msgid "%(nome)s ti chiede l'amicizia."
+msgstr ""
+
+#: models/user/amicizia_service.py:268
+msgid "Avete stretto amicizia"
+msgstr ""
+
+#: models/user/amicizia_service.py:270
+#, python-format
+msgid "%(nome)s ha accettato la tua richiesta di amicizia."
+msgstr ""
+
+#: models/user/amicizia_service.py:274
+msgid "Apri il profilo"
+msgstr ""
+
 #: models/user/attivazione.py:206
 #, python-format
 msgid "Attiva il tuo account - %(app)s"
@@ -7531,7 +7579,7 @@ msgid ""
 " stato registrato: la tua richiesta di riscatto è chiusa."
 msgstr ""
 
-#: models/user/privacy_service.py:62
+#: models/user/privacy_service.py:63
 msgid "Questo dato non si può mostrare a chi non ha un account."
 msgstr ""
 
@@ -7731,7 +7779,7 @@ msgstr ""
 
 #: models/user/roles_view.py:55 routes/help.py:60
 #: templates/admin/_elimina_utente.html:17 templates/dashboard/base.html:17
-#: templates/player/profile_pubblico.html:117
+#: templates/player/profile_pubblico.html:123
 msgid "Amministratore"
 msgstr ""
 
@@ -7745,7 +7793,7 @@ msgstr ""
 #: templates/admin/users_list.html:233
 #: templates/admin/venue_manager_requests.html:46
 #: templates/components/_user_info_card.html:40
-#: templates/dashboard/base.html:18 templates/player/profile_pubblico.html:118
+#: templates/dashboard/base.html:18 templates/player/profile_pubblico.html:124
 msgid "Direttore di gara"
 msgstr ""
 
@@ -8299,7 +8347,8 @@ msgstr ""
 msgid "Hai già questo ruolo."
 msgstr ""
 
-#: routes/exam/requests.py:175 routes/role_grant.py:95
+#: routes/exam/requests.py:175 routes/player/amici.py:46
+#: routes/role_grant.py:95
 msgid "Richiesta inviata."
 msgstr ""
 
@@ -8336,8 +8385,8 @@ msgstr ""
 msgid "Segnala questo esercizio"
 msgstr ""
 
-#: routes/segnala.py:32 templates/player/profile.html:36
-#: templates/player/profile_pubblico.html:129
+#: routes/segnala.py:32 templates/player/profile.html:39
+#: templates/player/profile_pubblico.html:135
 msgid "Segnala questo nome"
 msgstr ""
 
@@ -9837,6 +9886,18 @@ msgstr ""
 msgid "Accesso negato."
 msgstr ""
 
+#: routes/player/amici.py:44 routes/player/amici.py:55
+msgid "Adesso siete amici."
+msgstr ""
+
+#: routes/player/amici.py:64
+msgid "Richiesta rifiutata. Chi l'ha mandata non viene avvisato."
+msgstr ""
+
+#: routes/player/amici.py:74
+msgid "Non siete più amici. L'altra persona non viene avvisata."
+msgstr ""
+
 #: routes/player/avvisi.py:116
 msgid "Gli avvisi funzionano"
 msgstr ""
@@ -9916,31 +9977,31 @@ msgstr ""
 msgid "Grazie: la tua iscrizione è confermata."
 msgstr ""
 
-#: routes/player/exports.py:470
+#: routes/player/exports.py:484
 msgid "Export GDPR Pronto"
 msgstr ""
 
-#: routes/player/exports.py:472
+#: routes/player/exports.py:486
 msgid "Il tuo archivio dati è pronto per il download. Il link scadrà tra 24 ore."
 msgstr ""
 
-#: routes/player/exports.py:474
+#: routes/player/exports.py:488
 msgid "Scarica"
 msgstr ""
 
-#: routes/player/exports.py:475
+#: routes/player/exports.py:489
 msgid "Errore Export GDPR"
 msgstr ""
 
-#: routes/player/exports.py:494
+#: routes/player/exports.py:508
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
 msgstr ""
 
-#: routes/player/exports.py:519
+#: routes/player/exports.py:533
 msgid "Il file di export non esiste o è scaduto."
 msgstr ""
 
-#: routes/player/exports.py:526
+#: routes/player/exports.py:540
 msgid "Il file di export è scaduto. Richiedi un nuovo export."
 msgstr ""
 
@@ -10048,50 +10109,50 @@ msgstr ""
 msgid "Campionato non era nascosto"
 msgstr ""
 
-#: routes/player/profile.py:142
+#: routes/player/profile.py:146
 msgid "Salvato."
 msgstr ""
 
-#: routes/player/profile.py:260
+#: routes/player/profile.py:278
 msgid ""
 "Informazioni aggiornate. Abbiamo inviato una nuova email di verifica al "
 "nuovo indirizzo."
 msgstr ""
 
-#: routes/player/profile.py:266
+#: routes/player/profile.py:284
 msgid "Informazioni aggiornate correttamente."
 msgstr ""
 
-#: routes/player/profile.py:271
+#: routes/player/profile.py:289
 msgid "Si è verificato un errore durante l'aggiornamento."
 msgstr ""
 
-#: routes/player/profile.py:296
+#: routes/player/profile.py:314
 msgid "La tua email è già verificata."
 msgstr ""
 
-#: routes/player/profile.py:305
+#: routes/player/profile.py:323
 msgid "Email di verifica inviata. Controlla la tua casella di posta."
 msgstr ""
 
-#: routes/player/profile.py:309
+#: routes/player/profile.py:327
 msgid "Impossibile inviare l'email. Riprova più tardi."
 msgstr ""
 
-#: routes/player/profile.py:311
+#: routes/player/profile.py:329
 #, python-format
 msgid "Errore durante l'invio: %(detail)s"
 msgstr ""
 
-#: routes/player/profile.py:326
+#: routes/player/profile.py:344
 msgid "La nuova password e la conferma non coincidono."
 msgstr ""
 
-#: routes/player/profile.py:339
+#: routes/player/profile.py:357
 msgid "Password aggiornata correttamente."
 msgstr ""
 
-#: routes/player/profile.py:341
+#: routes/player/profile.py:359
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
@@ -10185,7 +10246,7 @@ msgstr ""
 #: templates/challenge/catalog.html:21 templates/challenge/today.html:14
 #: templates/challenge/today.html:15 templates/challenge/training.html:30
 #: templates/components/_training_rooms.html:38 templates/exam/catalog.html:12
-#: templates/player/profile_pubblico.html:74
+#: templates/player/profile_pubblico.html:80
 #: templates/player/statistiche/_guscio.html:29
 #: templates/player/statistiche/panoramica.html:35
 #: templates/sheet/index.html:14
@@ -10557,7 +10618,7 @@ msgstr ""
 #: templates/direttore/_squadre_categorie.html:271
 #: templates/individual_match/edit_match.html:119
 #: templates/istruttore/gruppo.html:166
-#: templates/player/privacy_settings.html:52
+#: templates/player/privacy_settings.html:53
 #: templates/player/profile_edit.html:80 templates/player/roles.html:99
 msgid "Salva"
 msgstr ""
@@ -11206,7 +11267,8 @@ msgstr ""
 
 #: templates/auth/attiva_account.html:26
 #: templates/components/_player_personal_info.html:15
-#: templates/player/profile_pubblico.html:103 templates/register.html:18
+#: templates/player/amici.html:64 templates/player/profile_pubblico.html:109
+#: templates/register.html:18
 msgid "Nome utente"
 msgstr ""
 
@@ -11354,7 +11416,7 @@ msgid "Giocatore non registrato"
 msgstr ""
 
 #: templates/admin/_elimina_utente.html:25
-#: templates/player/delete_account.html:9 templates/player/profile.html:31
+#: templates/player/delete_account.html:9 templates/player/profile.html:34
 msgid "Elimina l'account"
 msgstr ""
 
@@ -11680,7 +11742,7 @@ msgstr ""
 #: templates/admin/accessi.html:135 templates/admin/users_list.html:159
 #: templates/admin/users_list.html:228
 #: templates/components/_user_info_card.html:38
-#: templates/player/profile_pubblico.html:115
+#: templates/player/profile_pubblico.html:121
 msgid "Ruolo"
 msgstr ""
 
@@ -12016,6 +12078,7 @@ msgstr ""
 #: templates/admin/campionato_detail.html:204
 #: templates/admin/campionato_detail.html:242
 #: templates/admin/campionato_detail.html:243
+#: templates/components/_amicizia.html:26
 #: templates/components/_match_scoreboard.html:359
 #: templates/components/_playoff_invitations.html:48
 #: templates/components/_trio_rack_input.html:209
@@ -12037,6 +12100,7 @@ msgstr ""
 #: templates/admin/director_requests.html:36
 #: templates/admin/venue_manager_requests.html:113
 #: templates/admin/venue_manager_requests.html:145
+#: templates/components/_amicizia.html:27
 #: templates/components/_gestione_sala.html:34
 #: templates/components/_gestione_sala.html:37
 #: templates/components/_match_scoreboard.html:362
@@ -13484,7 +13548,7 @@ msgstr ""
 #: templates/components/_gara_edit_form.html:31
 #: templates/components/_user_info_card.html:6
 #: templates/individual_match/match_detail.html:270
-#: templates/player/profile_pubblico.html:101
+#: templates/player/profile_pubblico.html:107
 msgid "Informazioni"
 msgstr ""
 
@@ -14543,7 +14607,7 @@ msgstr ""
 #: templates/components/_campionato_statistics.html:4
 #: templates/individual_match/dashboard.html:296
 #: templates/player/challenge_detail.html:264
-#: templates/player/privacy_settings.html:41
+#: templates/player/privacy_settings.html:42
 #: templates/player/venue_detail.html:144
 msgid "Statistiche"
 msgstr ""
@@ -16253,8 +16317,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/challenge/catalog.html:42 templates/help/_ui.html:47
-#: templates/help/search.html:5 templates/public/campionatos_list.html:20
-#: templates/sheet/readers.html:77
+#: templates/help/search.html:5 templates/player/amici.html:65
+#: templates/public/campionatos_list.html:20 templates/sheet/readers.html:77
 msgid "Cerca"
 msgstr ""
 
@@ -17254,6 +17318,25 @@ msgstr ""
 
 #: templates/components/_amalfi_algorithm_info.html:21
 msgid "Con X"
+msgstr ""
+
+#: templates/components/_amicizia.html:21
+msgid "Chiedi l'amicizia"
+msgstr ""
+
+#: templates/components/_amicizia.html:23 templates/riscatto/giocatore.html:40
+msgid "Richiesta inviata"
+msgstr ""
+
+#: templates/components/_amicizia.html:30
+msgid "Togli dagli amici"
+msgstr ""
+
+#: templates/components/_amicizia.html:30
+#, python-format
+msgid ""
+"%(nome)s non vedrà più quello che mostri agli amici, e tu quello che "
+"mostra ai suoi. Non viene avvisato nessuno."
 msgstr ""
 
 #: templates/components/_avvisi_push.html:7
@@ -19554,7 +19637,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/components/_grafici.html:60
-#: templates/player/profile_pubblico.html:77
+#: templates/player/profile_pubblico.html:83
 #: templates/player/statistiche/allenamento.html:50
 msgid "giorno"
 msgid_plural "giorni"
@@ -20972,7 +21055,7 @@ msgid "Informazioni personali"
 msgstr ""
 
 #: templates/components/_player_personal_info.html:22
-#: templates/player/profile_pubblico.html:111
+#: templates/player/profile_pubblico.html:117
 msgid "Non indicato"
 msgstr ""
 
@@ -20983,7 +21066,7 @@ msgid "Squadra"
 msgstr ""
 
 #: templates/components/_player_personal_info.html:30
-#: templates/player/profile_pubblico.html:113
+#: templates/player/profile_pubblico.html:119
 msgid "Iscritto dal"
 msgstr ""
 
@@ -21028,7 +21111,7 @@ msgid "Registrata da uno"
 msgstr ""
 
 #: templates/components/_player_recent_matches.html:65
-#: templates/player/profile_pubblico.html:40
+#: templates/player/profile_pubblico.html:46
 msgid "Questo giocatore non ha ancora partite da mostrare."
 msgstr ""
 
@@ -21308,7 +21391,7 @@ msgid "%(delta)s in 12 mesi"
 msgstr ""
 
 #: templates/components/_profilo_riassunto.html:18
-#: templates/player/profile_pubblico.html:54
+#: templates/player/profile_pubblico.html:60
 #: templates/player/statistiche/panoramica.html:33
 msgid "vinte e perse"
 msgstr ""
@@ -21500,7 +21583,7 @@ msgstr ""
 #: templates/components/_separated_dashboard_content.html:126
 #: templates/components/_separated_dashboard_content.html:162
 #: templates/components/_storico_seg.html:3 templates/player/history.html:4
-#: templates/player/history.html:9 templates/player/profile.html:10
+#: templates/player/history.html:9 templates/player/profile.html:13
 #: templates/player/statistiche/_guscio.html:20
 #: templates/public/storico_gare.html:2 templates/public/storico_gare.html:13
 msgid "Storico"
@@ -27062,7 +27145,7 @@ msgid "Sale attive"
 msgstr ""
 
 #: templates/individual_match/admin_overview.html:63
-#: templates/player/privacy_settings.html:42
+#: templates/player/privacy_settings.html:43
 msgid "Partite recenti"
 msgstr ""
 
@@ -29327,6 +29410,61 @@ msgstr ""
 msgid "Ripeti la nuova password"
 msgstr ""
 
+#: templates/player/amici.html:9 templates/player/percorsi.html:12
+#: templates/player/privacy_settings.html:5 templates/player/roles.html:18
+#: templates/player/statistiche/_guscio.html:16
+msgid "Torna al profilo"
+msgstr ""
+
+#: templates/player/amici.html:12
+msgid "Vedono quello che nella privacy mostri agli amici."
+msgstr ""
+
+#: templates/player/amici.html:36
+msgid "Ti hanno chiesto l'amicizia"
+msgstr ""
+
+#: templates/player/amici.html:39 templates/player/privacy_settings.html:32
+msgid "I tuoi amici"
+msgstr ""
+
+#: templates/player/amici.html:43
+msgid "Ancora nessun amico"
+msgstr ""
+
+#: templates/player/amici.html:44
+msgid ""
+"Agli amici puoi mostrare quello che agli altri giocatori tieni riservato:"
+" le statistiche, le partite, il telefono."
+msgstr ""
+
+#: templates/player/amici.html:46
+msgid "Scegli che cosa vedono"
+msgstr ""
+
+#: templates/player/amici.html:52
+msgid "Giocate spesso insieme"
+msgstr ""
+
+#: templates/player/amici.html:55
+#, python-format
+msgid "%(n)s partita insieme"
+msgid_plural "%(n)s partite insieme"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/player/amici.html:61 templates/player/amici.html:64
+msgid "Trova una persona"
+msgstr ""
+
+#: templates/player/amici.html:72
+msgid "Nessun'altra persona con questo nome utente. Servono almeno due lettere."
+msgstr ""
+
+#: templates/player/amici.html:76
+msgid "Hai chiesto l'amicizia a"
+msgstr ""
+
 #: templates/player/avvisi.html:7
 msgid "Torna alle notifiche"
 msgstr ""
@@ -29834,11 +29972,6 @@ msgstr ""
 msgid "Che cosa hai provato, e che cosa resta"
 msgstr ""
 
-#: templates/player/percorsi.html:12 templates/player/privacy_settings.html:5
-#: templates/player/roles.html:18 templates/player/statistiche/_guscio.html:16
-msgid "Torna al profilo"
-msgstr ""
-
 #: templates/player/percorsi.html:32
 msgid "Da fare"
 msgstr ""
@@ -29915,86 +30048,90 @@ msgid "Tu, e chi amministra il sito."
 msgstr ""
 
 #: templates/player/privacy_settings.html:32
-msgid "Chi ha un account ed è entrato."
+msgid "Chi ha accettato la tua amicizia, o tu la sua."
 msgstr ""
 
 #: templates/player/privacy_settings.html:33
+msgid "Chi ha un account ed è entrato."
+msgstr ""
+
+#: templates/player/privacy_settings.html:34
 msgid "Chiunque, anche senza account."
 msgstr ""
 
-#: templates/player/privacy_settings.html:36
+#: templates/player/privacy_settings.html:37
 msgid "Contatti"
 msgstr ""
 
-#: templates/player/privacy_settings.html:37
+#: templates/player/privacy_settings.html:38
 msgid "Non si può mostrare a chi non ha un account."
 msgstr ""
 
-#: templates/player/privacy_settings.html:38
+#: templates/player/privacy_settings.html:39
 msgid ""
 "Utile se organizzi partite fuori gara. Non si può mostrare a chi non ha "
 "un account."
 msgstr ""
 
-#: templates/player/privacy_settings.html:40
+#: templates/player/privacy_settings.html:41
 msgid "Dati di gioco"
 msgstr ""
 
-#: templates/player/privacy_settings.html:41
+#: templates/player/privacy_settings.html:42
 msgid "Partite vinte e perse, TPA, runout, giorni al tavolo."
 msgstr ""
 
-#: templates/player/privacy_settings.html:42
+#: templates/player/privacy_settings.html:43
 msgid "Le ultime partite con il risultato."
 msgstr ""
 
-#: templates/player/privacy_settings.html:43
+#: templates/player/privacy_settings.html:44
 msgid "Classifiche"
 msgstr ""
 
-#: templates/player/privacy_settings.html:43
+#: templates/player/privacy_settings.html:44
 msgid "I tuoi piazzamenti nelle gare."
 msgstr ""
 
-#: templates/player/privacy_settings.html:44
+#: templates/player/privacy_settings.html:45
 msgid "Il tuo punteggio, anche sul tabellone delle partite che giochi."
 msgstr ""
 
-#: templates/player/privacy_settings.html:45
+#: templates/player/privacy_settings.html:46
 msgid "Statistiche esercizi"
 msgstr ""
 
-#: templates/player/privacy_settings.html:45
+#: templates/player/privacy_settings.html:46
 msgid "Il radar, le prove e i giorni di allenamento."
 msgstr ""
 
-#: templates/player/privacy_settings.html:49
+#: templates/player/privacy_settings.html:50
 msgid ""
 "Nome utente e partecipazione alle gare restano sempre visibili: senza, le"
 " classifiche non avrebbero senso."
 msgstr ""
 
-#: templates/player/privacy_settings.html:57
+#: templates/player/privacy_settings.html:58
 msgid "I tuoi dati"
 msgstr ""
 
-#: templates/player/privacy_settings.html:58
+#: templates/player/privacy_settings.html:59
 msgid "Scarica una copia di tutto"
 msgstr ""
 
-#: templates/player/privacy_settings.html:60
+#: templates/player/privacy_settings.html:61
 msgid ""
 "Account, partite, iscrizioni, classifiche, esercizi e progressi. È un tuo"
 " diritto (GDPR art. 20)."
 msgstr ""
 
-#: templates/player/privacy_settings.html:63
+#: templates/player/privacy_settings.html:64
 msgid ""
 "L'archivio si prepara in background: ti arriva una notifica quando è "
 "pronto, e il link vale 24 ore."
 msgstr ""
 
-#: templates/player/privacy_settings.html:67
+#: templates/player/privacy_settings.html:68
 msgid "Richiedi l'archivio"
 msgstr ""
 
@@ -30002,11 +30139,11 @@ msgstr ""
 msgid "Il mio profilo"
 msgstr ""
 
-#: templates/player/profile.html:29
+#: templates/player/profile.html:32
 msgid "Azioni irreversibili"
 msgstr ""
 
-#: templates/player/profile.html:30
+#: templates/player/profile.html:33
 msgid ""
 "Eliminando l'account perdi storico, iscrizioni e statistiche. Non si "
 "torna indietro."
@@ -30054,79 +30191,79 @@ msgid ""
 "cambiarla o lasciarla vuota."
 msgstr ""
 
-#: templates/player/profile_pubblico.html:13
+#: templates/player/profile_pubblico.html:15
 msgid "Profilo di"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:15
+#: templates/player/profile_pubblico.html:17
 msgid "Profilo pubblico"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:24
+#: templates/player/profile_pubblico.html:30
 msgid "Non ancora registrato"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:25
+#: templates/player/profile_pubblico.html:31
 msgid ""
 "Questo giocatore l'ha aggiunto un direttore o un istruttore: le sue "
 "partite e le sue classifiche contano come quelle di tutti, ma non ha "
 "ancora un account."
 msgstr ""
 
-#: templates/player/profile_pubblico.html:39
+#: templates/player/profile_pubblico.html:45
 msgid "Niente da mostrare"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:40
+#: templates/player/profile_pubblico.html:46
 msgid "In questo periodo non c'è niente. Prova con un periodo più lungo."
 msgstr ""
 
-#: templates/player/profile_pubblico.html:45
+#: templates/player/profile_pubblico.html:51
 msgid "Un anno al tavolo"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:50
+#: templates/player/profile_pubblico.html:56
 msgid "Le partite"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:54
+#: templates/player/profile_pubblico.html:60
 msgid "vinte, perse e pari"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:57
+#: templates/player/profile_pubblico.html:63
 #, python-format
 msgid "%(n)s referto"
 msgid_plural "%(n)s referti"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/player/profile_pubblico.html:60
+#: templates/player/profile_pubblico.html:66
 #: templates/player/statistiche/partite.html:34
 #, python-format
 msgid "di cui %(n)s break and run"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:67
+#: templates/player/profile_pubblico.html:73
 #, python-format
 msgid "Arriva davanti al %(quota)s%% degli altri"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:67
+#: templates/player/profile_pubblico.html:73
 msgid "I piazzamenti"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:78
+#: templates/player/profile_pubblico.html:84
 #: templates/player/statistiche/allenamento.html:51
 msgid "prova"
 msgid_plural "prove"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/player/profile_pubblico.html:87
+#: templates/player/profile_pubblico.html:93
 msgid "Profilo privato"
 msgstr ""
 
-#: templates/player/profile_pubblico.html:88
+#: templates/player/profile_pubblico.html:94
 msgid "Questo giocatore ha scelto di tenere riservati i propri dati di gioco."
 msgstr ""
 
@@ -31066,10 +31203,6 @@ msgstr ""
 msgid ""
 "Lo conferma uno dei direttori della sua prima gara (%(chi)s): vedrà il "
 "tuo nome utente e la tua email."
-msgstr ""
-
-#: templates/riscatto/giocatore.html:40
-msgid "Richiesta inviata"
 msgstr ""
 
 #: templates/riscatto/giocatore.html:41

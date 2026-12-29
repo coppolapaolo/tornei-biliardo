@@ -858,7 +858,7 @@ _Nota del 2026-12-29: regole decise dall'utente (ADR-114). «Le email non le leg
 
 ##### Proposta con invito per match individuale
 
-Dal profilo utente, invia una proposta di match. Definisce il luogo, data/ora, uno o più giocatori, cercati per nome fra tutti i registrati (quelli con cui ha già giocato si offrono per primi), una data/ora di scadenza della proposta. _Nota del 2026-12-29: fino a questa data si potevano invitare solo gli "amici", che nell'app non sono mai esistiti, e chi si era già incontrato: con un giocatore nuovo non si poteva fissare niente. Regola approvata dal committente. Chi non è registrato non riceve proposte (ADR-085)._ Se l'anticipo scelto per la scadenza è già passato, si può rispondere fino all'ora della sfida. _Nota del 2026-12-29: prima la proposta nasceva già scaduta e nessuno poteva accettarla. Scelta presa nell'implementazione: la specifica non lo diceva._
+Dal profilo utente, invia una proposta di match. Definisce il luogo, data/ora, uno o più giocatori, cercati per nome fra tutti i registrati (quelli con cui ha già giocato si offrono per primi), una data/ora di scadenza della proposta. _Nota del 2026-12-29: fino a questa data si potevano invitare solo gli "amici", che allora nell'app non esistevano (ci sono dalla #304, e non limitano chi si può invitare), e chi si era già incontrato: con un giocatore nuovo non si poteva fissare niente. Regola approvata dal committente. Chi non è registrato non riceve proposte (ADR-085)._ Se l'anticipo scelto per la scadenza è già passato, si può rispondere fino all'ora della sfida. _Nota del 2026-12-29: prima la proposta nasceva già scaduta e nessuno poteva accettarla. Scelta presa nell'implementazione: la specifica non lo diceva._
 I giocatori che hanno ricevuto la proposta di match ricevono una notifica via app. La proposta viene mostrata nella dashboard e nel profilo.
 Se un giocatore rifiuta la proposta prima della scadenza, vinee inviata una notifida all'utente che ha inviato la proposta.
 Se un giocatore accetta la proposta prima della scadenza, viene inviata una notifica all'utente che ha inviato la proposta, tutte le notifiche inviate agli altri giocatori che non hanno risposto vengono cancellate. I due giocatori, quello che ha inviato la proposta e quello che ha accettato vedono il match nella loro dashboard.
@@ -940,6 +940,7 @@ Ogni giocatore sceglie **a chi** mostrare ogni dato del suo profilo, su una scal
 | Livello | Chi vede |
 |---|---|
 | **Solo io** | la persona stessa e l'amministratore |
+| **Amici** | chi è amico della persona (vedi sotto) |
 | **Giocatori** | chi ha un account ed è entrato |
 | **Tutti** | chiunque, anche senza account |
 
@@ -950,6 +951,15 @@ Ogni giocatore sceglie **a chi** mostrare ogni dato del suo profilo, su una scal
 - Nome utente, iscrizioni e risultati ufficiali delle gare restano visibili a tutti.
 
 _Regola nuova del 2026-12-29, decisa dall'utente (#303, ADR-121). Fino a questa data ogni dato era visibile o nascosto; chi l'aveva acceso è passato a «giocatori», chi l'aveva spento a «solo io»._
+
+### Amici
+
+- L'amicizia si **chiede e si accetta**, e vale nei due versi. La richiesta non porta un messaggio.
+- **Accettare** avvisa chi ha chiesto. **Rifiutare** e **togliere** non avvisano nessuno.
+- Dopo un no può richiedere **solo chi ha rifiutato**. Dopo che uno dei due ha tolto l'altro, possono richiedere tutti e due.
+- Da **3 partite** giocate insieme, fra gare e sfide, l'app suggerisce l'amicizia; non la crea mai da sola.
+- Non si chiede a chi non ha ancora un account né all'amministratore.
+- Per ora serve solo alla privacy: non apre le schede di allenamento.
 
 Le informazioni dell'anagrafica dell'utente sono salvate cifrate.
 La chiave di cifratura è nella configurazione lato server.

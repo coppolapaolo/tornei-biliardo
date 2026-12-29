@@ -7,6 +7,9 @@
 {% block page_title %}{{ user.username }}{% endblock %}
 {% block page_sub %}{{ _("Il mio profilo") }}{% endblock %}
 {% block page_actions %}
+{% if feature_visible('player.amici') %}
+<a href="{{ url_for('player.amici') }}" class="btn btn-secondary btn-sm">{{ _("Amici") }}{% if richieste_di_amicizia %} <span class="c7-state c7-state--accent">{{ richieste_di_amicizia }}</span>{% endif %}</a>
+{% endif %}
 <a href="{{ url_for('player.history') }}" class="btn btn-secondary btn-sm">{{ _("Storico") }}</a>
 {% endblock %}
 

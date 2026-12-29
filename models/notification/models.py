@@ -88,6 +88,10 @@ class NotificationType(Enum):
     SHEET_ANSWERED = "sheet_answered"  # L'allievo ha preso la scheda, o no
     SHEET_LEVEL_PASSED = "sheet_level_passed"  # Gradino superato (D8)
 
+    # Amici (ADR-122). Un no e un'amicizia tolta non si annunciano.
+    AMICIZIA_CHIESTA = "amicizia_chiesta"  # Qualcuno ti chiede l'amicizia
+    AMICIZIA_ACCETTATA = "amicizia_accettata"  # Ha accettato la tua richiesta
+
     # Preset dei direttori (ADR-082)
     PRESET_SHARED = "preset_shared"  # Un direttore ti ha mandato un preset
 

@@ -135,6 +135,16 @@ _SCELTI: Tuple[GruppoAvvisi, ...] = (
         ),
     ),
     GruppoAvvisi(
+        chiave="amici",
+        sezione=_ALTRO,
+        titolo=_l("Amici"),
+        descrizione=_l("Una richiesta di amicizia, o la risposta alla tua."),
+        tipi=(
+            NotificationType.AMICIZIA_CHIESTA,
+            NotificationType.AMICIZIA_ACCETTATA,
+        ),
+    ),
+    GruppoAvvisi(
         chiave="schede",
         sezione=_ALTRO,
         titolo=_l("Schede di allenamento"),

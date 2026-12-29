@@ -94,6 +94,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   migliore, quanto manca al passo dopo e che esercizio fare adesso. «Tutte le
   prove» ha una riga per giorno, con la media e le note, e ha preso il posto
   della vecchia pagina «Tentativo».
+- **Gli amici.** Dal profilo di una persona, o dalla pagina «Amici» nel tuo, le
+  chiedi l'amicizia; se accetta vale per tutti e due. Serve a mostrare agli
+  amici ciò che agli altri giocatori tieni riservato, come il telefono: nella
+  privacy c'è il livello «Amici». Chi dice di no non viene annunciato, e solo
+  lui può cambiare idea. Con chi hai giocato almeno tre partite l'app te lo
+  suggerisce, e non fa niente da sola. ADR-122, issue #304.
 - **«Oggi» ti dice subito che cosa fare, col disegno davanti.** La seduta a metà
   ha una bilia per ogni esercizio, piena se è fatto. Gli ultimi sette giorni sono
   i rombi della sponda, e ogni obiettivo ha il suo arco e porta ad allenarsi.

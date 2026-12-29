@@ -1,0 +1,63 @@
+title: "Gli amici"
+section: account
+kind: approfondimento
+audience: [giocatore]
+minutes: 2
+summary: "Chiedere l'amicizia a una persona, rispondere, toglierla, e che cosa cambia per la tua privacy."
+screens: [player.amici]
+related: [privacy_e_dati, profilo_e_statistiche]
+
+blocks:
+  - type: text
+    text: >-
+      Agli amici puoi mostrare quello che agli altri giocatori tieni riservato:
+      le statistiche, le partite, il telefono. Scegli tu che cosa, un dato alla
+      volta, nelle impostazioni di [privacy](/aiuto/account/privacy_e_dati). Se
+      non scegli niente, un amico vede quello che vedono tutti.
+
+  - type: shot
+    shot: amici
+    caption: "La pagina Amici: chi aspetta una risposta, i tuoi amici, chi potresti aggiungere."
+
+  - type: heading
+    id: chiedere
+    title: "Chiedere l'amicizia"
+
+  - type: steps
+    items:
+      - title: "Apri il profilo della persona"
+        text: "Oppure cercala per nome utente nella pagina **Amici**, che trovi nel tuo profilo."
+      - title: "Tocca «Chiedi l'amicizia»"
+        text: "Le arriva una notifica."
+      - title: "Aspetta la risposta"
+        text: "Quando accetta lo sai con una notifica, e da quel momento siete amici tutti e due."
+
+  - type: text
+    text: >-
+      Con chi hai giocato almeno tre partite, in gara o in una sfida, l'app te
+      lo suggerisce. È solo un suggerimento: non aggiunge nessuno da sola.
+
+  - type: heading
+    id: rispondere
+    title: "Rispondere, e togliere un amico"
+
+  - type: text
+    text: >-
+      Le richieste che hai ricevuto stanno in cima alla pagina **Amici**. Se
+      rifiuti, chi ha chiesto non viene avvisato e non può chiederti di nuovo.
+      Se cambi idea, gliela chiedi tu. Anche quando togli un amico non viene
+      avvisato nessuno, ma dopo potete ricominciare tutti e due.
+
+  - type: note
+    tone: info
+    title: "Se dice di no, non te lo diciamo"
+    text: >-
+      La tua richiesta resta fra quelle inviate, che la persona non abbia ancora
+      risposto o che abbia rifiutato.
+
+  - type: faq
+    items:
+      - q: "Un amico vede le mie schede di allenamento?"
+        a: "No. Quelle le legge solo l'istruttore a cui le apri: vedi [Aprire la scheda a un istruttore](/aiuto/giocare/aprire_la_scheda_a_un_istruttore)."
+      - q: "Gli altri vedono chi sono i miei amici?"
+        a: "No, l'elenco lo vedi solo tu."

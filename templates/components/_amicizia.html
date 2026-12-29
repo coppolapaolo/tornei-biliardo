@@ -1,0 +1,32 @@
+{# templates/components/_amicizia.html — 7c
+   I comandi dell'amicizia con una persona (ADR-122). `rapporto` è il valore di
+   un `Rapporto`; `ritorno` è la pagina a cui tornare dopo.
+
+   {% from "components/_amicizia.html" import comandi with context %} #}
+{% macro _modulo(azione, persona, testo, classe, ritorno, conferma=none) %}
+<form method="POST" action="{{ url_for(azione) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="user_id" value="{{ persona.id }}">
+  <input type="hidden" name="next" value="{{ ritorno }}">
+  {% if conferma %}
+  <button type="button" class="btn btn-sm {{ classe }}" onclick='confirmSubmit(this.form, {{ conferma|tojson }}, {confirmText: {{ testo|tojson }}})'>{{ testo }}</button>
+  {% else %}
+  <button type="submit" class="btn btn-sm {{ classe }}">{{ testo }}</button>
+  {% endif %}
+</form>
+{% endmacro %}
+
+{% macro comandi(persona, rapporto, ritorno) %}
+{% if rapporto == 'nessuno' %}
+{{ _modulo('player.chiedi_amicizia', persona, _("Chiedi l'amicizia"), 'btn-primary', ritorno) }}
+{% elif rapporto == 'chiesta' %}
+<span class="c7-state c7-state--muted">{{ _("Richiesta inviata") }}</span>
+{% elif rapporto == 'da_rispondere' %}
+<div class="d-flex gap-2">
+  {{ _modulo('player.accetta_amicizia', persona, _("Accetta"), 'btn-primary', ritorno) }}
+  {{ _modulo('player.rifiuta_amicizia', persona, _("Rifiuta"), 'btn-secondary', ritorno) }}
+</div>
+{% elif rapporto == 'amici' %}
+{{ _modulo('player.togli_amico', persona, _("Togli dagli amici"), 'btn-secondary', ritorno, _("%(nome)s non vedrà più quello che mostri agli amici, e tu quello che mostra ai suoi. Non viene avvisato nessuno.", nome=persona.username)) }}
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,64 @@
+title: "Friends"
+section: account
+kind: approfondimento
+audience: [giocatore]
+minutes: 2
+summary: "Asking someone to be friends, answering, removing a friend, and what it changes for your privacy."
+screens: [player.amici]
+related: [privacy_e_dati, profilo_e_statistiche]
+
+blocks:
+  - type: text
+    text: >-
+      You can show friends what you keep from other players: statistics,
+      matches, phone number. You choose what, one piece of data at a time, in
+      your [privacy](/aiuto/account/privacy_e_dati) settings. If you choose
+      nothing, a friend sees what everyone sees.
+
+  - type: shot
+    shot: amici
+    caption: "The Friends page: who is waiting for an answer, your friends, who you could add."
+
+  - type: heading
+    id: chiedere
+    title: "Asking to be friends"
+
+  - type: steps
+    items:
+      - title: "Open the person's profile"
+        text: "Or search for their username on the **Friends** page, which you find in your profile."
+      - title: "Tap «Ask to be friends»"
+        text: "They get a notification."
+      - title: "Wait for the answer"
+        text: "When they accept you get a notification, and from then on you are friends both ways."
+
+  - type: text
+    text: >-
+      When you have played at least three matches with someone, in competitions
+      or individual matches, the app suggests them. It is only a suggestion: it
+      never adds anyone by itself.
+
+  - type: heading
+    id: rispondere
+    title: "Answering, and removing a friend"
+
+  - type: text
+    text: >-
+      The requests you received are at the top of the **Friends** page. If you
+      decline, the person is not told and cannot ask you again. If you change
+      your mind, you ask them. Nobody is told when you remove a friend either,
+      but afterwards both of you can start again.
+
+  - type: note
+    tone: info
+    title: "If they say no, we don't tell you"
+    text: >-
+      Your request stays among those you sent, whether the person has not
+      answered yet or has declined.
+
+  - type: faq
+    items:
+      - q: "Can a friend see my training sheets?"
+        a: "No. Only the instructor you open them to reads them: see [Opening your sheet to an instructor](/aiuto/giocare/aprire_la_scheda_a_un_istruttore)."
+      - q: "Can others see who my friends are?"
+        a: "No, only you see the list."

@@ -46,6 +46,7 @@ from .user.privacy_models import (
     HiddenInscription,
     HiddenCampionato,
 )
+from .user.amicizia import Amicizia, StatoAmicizia
 from .user.privacy_service import PrivacyService
 
 # PHASE 2 SPRINT 1 COMPLETE: All domains separated
@@ -188,6 +189,8 @@ __all__ = [
     "HiddenMatch",
     "HiddenInscription",
     "HiddenCampionato",
+    "Amicizia",
+    "StatoAmicizia",
     "PrivacyService",
     # Campionato domain models (Phase 2 Sprint 1)
     "Campionato",
