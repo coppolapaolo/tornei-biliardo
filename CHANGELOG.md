@@ -215,6 +215,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Corretto
 
+- **La pagina delle sfide mostra solo quello che aspetta davvero.** «Attendono
+  la tua risposta» elencava anche proposte già accettate, rifiutate o scadute,
+  tutte col pulsante «Accetta». Le proposte aperte degli altri hanno una sezione
+  loro, «Cercano un avversario», col nome di chi cerca. Il tuo punteggio viene
+  sempre per primo: chi non aveva creato la sfida leggeva «hai vinto 1–5». Un
+  errore nella proposta non svuota più il modulo, i messaggi delle sfide non
+  escono più in inglese, e la rivincita non parte più da un'ora già passata.
 - **Un esercizio disegnato tiene tutto quello che si è scelto.** Passando dal
   modulo al disegno si perdevano abilità, gesti, livello, famiglia e varianti, e
   la pagina del disegno non li chiedeva: l'esercizio nasceva senza, e i filtri
