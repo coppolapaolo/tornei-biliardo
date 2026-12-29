@@ -42,6 +42,7 @@ def index():
     return render_template(
         "sheet/index.html",
         schede=schede_in_elenco(current_user.id),
+        date_da=AssegnazioneService.chi_ha_dato(current_user.id),
         proposte=AssegnazioneService.proposte_per(current_user.id),
     )
 
@@ -53,7 +54,8 @@ def create_sheet():
 
     Il nome si scrive lì dentro, insieme al resto: una pagina intera per
     chiedere solo «come si chiama» è un passo in più fra chi ha deciso di
-    cominciare e la prima voce.
+    cominciare e la prima voce. Dalla pagina di un esercizio si arriva con
+    quello già pronto da mettere.
     """
     nome = (request.form.get("name") or "").strip() or _("La mia scheda")
     try:
@@ -61,7 +63,13 @@ def create_sheet():
     except DomainError as errore:
         flash(str(errore), "error")
         return redirect(url_for("sheet.index"))
-    return redirect(url_for("sheet.compose", sheet_id=scheda.id))
+    return redirect(
+        url_for(
+            "sheet.compose",
+            sheet_id=scheda.id,
+            aggiungi=request.form.get("esercizio", type=int),
+        )
+    )
 
 
 @sheet_bp.route("/pronta", methods=["GET"])

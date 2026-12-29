@@ -542,6 +542,7 @@ def challenge_detail(challenge_id):
     from models.challenge.popularity import popularity_for
     from models.challenge.rating_service import ChallengeRatingService
     from models.challenge.storia import confronto, storia
+    from models.training_sheet import TrainingSheetService
     from utils.local_time import resolve_timezone
 
     difficolta = measure(challenge)
@@ -562,6 +563,7 @@ def challenge_detail(challenge_id):
         confronto=confronto(challenge, current_user.id, difficolta),
         preferito=is_favorite(challenge, current_user.id),
         passo_dopo=passo_dopo(challenge, current_user.id),
+        mie_schede=TrainingSheetService.sheets_of(current_user.id),
     )
 
 

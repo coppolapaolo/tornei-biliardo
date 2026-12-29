@@ -32,6 +32,9 @@
       {{ ex.social(popularity) }}
       {%- if not challenge.is_active %} · {{ _("non più attiva") }}{% endif -%}
     </div>
+    {% if not current_user.is_admin and challenge.is_active and feature_visible('sheet.compose') %}
+    {% include "sheet/_metti_in_scheda.html" %}
+    {% endif %}
   </div>
 
   <div class="c7-stack c7-sections c7-cols__alta">

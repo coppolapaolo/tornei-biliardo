@@ -1,16 +1,13 @@
 {% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+{% import "components/_bilie.html" as bilie with context %}
 
-{# Il registro di una scheda (canvas «TPA ed esercizi», pagina 5 · «Il
-   registro»; ADR-067).
+{# Il registro di una scheda (ADR-067): l'ultima seduta fra le altre, dove si è
+   forti, voce per voce, e l'elenco delle sedute. La bilia di una voce è la
+   stessa nel radar e nell'elenco.
 
-   Sul foglio di carta il registro **è** l'andamento: una riga per seduta, e
-   guardando la colonna si vede se quell'esercizio sta salendo. Qui la stessa
-   cosa è detta in tre modi, dal generale al particolare: i tre numeri in cima,
-   la riga di ogni voce con le ultime volte, l'elenco delle sedute.
-
-   È anche la pagina che l'istruttore vedrà quando gli si aprirà la scheda
-   (fase 8): per questo i comandi che cambiano qualcosa compaiono solo a chi la
-   possiede. #}
+   È anche la pagina che vede l'istruttore a cui la scheda è stata aperta: i
+   comandi che cambiano qualcosa compaiono solo a chi la possiede. #}
 
 {% block title %}{{ sheet.name }}{% endblock %}
 
@@ -20,140 +17,162 @@
 {% endblock %}
 {% block page_title %}{{ sheet.name }}{% endblock %}
 {% block page_sub %}
-  {%- if sheet.level %}{{ _("livello %(n)s", n=sheet.level) }}{% endif -%}
-  {%- if sheet.has_threshold %}
-    {% if sheet.level %}<span class="c7-sep">·</span>{% endif %}
-    {{ _("soglia %(n)s su %(tot)s", n=sheet.threshold, tot=sheet.total) }}
-  {%- endif -%}
+  {%- if sheet.level %}{{ _("Livello %(n)s", n=sheet.level) }} <span class="c7-sep">·</span> {% endif -%}
+  {%- if sheet.has_threshold %}{{ _("soglia %(n)s su %(tot)s", n=sheet.threshold, tot=sheet.total) }}
+  {%- else %}{{ ngettext("%(num)s esercizio", "%(num)s esercizi", sheet.active_items|length) }}{% endif -%}
 {% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
 
-  {# Chi legge la scheda di un altro deve saperlo subito: la pagina è identica
-     a quella del proprietario, e senza questa riga si leggerebbe come la
-     propria (ADR-069). #}
-  {% if not can_edit %}
-  <section class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("La scheda di %(chi)s", chi=sheet.owner.username) }}</div>
-    <p style="margin:6px 0 0;font-size:calc(14 * var(--c7-tpx))">
-      {{ _("La leggi perché te l'ha aperta. Vedi le sedute e come procede; non puoi cambiarla né scriverci.") }}
-    </p>
-    <form method="POST" action="{{ url_for('sheet.leave_sheet', sheet_id=sheet.id) }}"
-          style="margin-top:12px"
-          onsubmit='return confirmSubmit(this, {{ _('Smetti di seguire questa scheda? Potrà riaprirtela solo chi la possiede.')|tojson }}, {confirmText: {{ _("Non seguirla più")|tojson }}, confirmClass: "btn-danger"})'>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="btn btn-secondary btn-sm">{{ _("Non seguirla più") }}</button>
-    </form>
-  </section>
-  {% endif %}
+    {# Chi legge la scheda di un altro deve saperlo subito: la pagina è identica
+       a quella del proprietario (ADR-069). #}
+    {% if not can_edit %}
+    <section class="c7-card">
+      <div class="c7-kicker">{{ _("La scheda di %(chi)s", chi=sheet.owner.username) }}</div>
+      <p style="margin:6px 0 0;font-size:calc(14 * var(--c7-tpx))">
+        {{ _("La leggi perché te l'ha aperta. Vedi le sedute e come procede; non puoi cambiarla né scriverci.") }}
+      </p>
+      <form method="POST" action="{{ url_for('sheet.leave_sheet', sheet_id=sheet.id) }}"
+            style="margin-top:12px"
+            onsubmit='return confirmSubmit(this, {{ _('Smetti di seguire questa scheda? Potrà riaprirtela solo chi la possiede.')|tojson }}, {confirmText: {{ _("Non seguirla più")|tojson }}, confirmClass: "btn-danger"})'>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary btn-sm">{{ _("Non seguirla più") }}</button>
+      </form>
+    </section>
+    {% endif %}
 
-  {% if registro.is_empty %}
-  <div class="c7-empty">
-    <div class="c7-empty__ico"><i class="fas fa-table-list"></i></div>
-    <h2 class="c7-empty__title">{{ _("Nessuna seduta") }}</h2>
-    <p class="c7-empty__text">
-      {{ _("Qui compariranno le sedute che fai con questa scheda, e come cambia ogni esercizio nel tempo.") }}
-    </p>
-  </div>
-  {% else %}
-
-  {# ── I tre numeri ───────────────────────────────────────────────────── #}
-  {% if registro.counts %}
-  <div class="c7-kpis">
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">{{ registro.last_total }}</div>
-      <div class="c7-kpi__l">{{ _("L'ultima, su %(n)s", n=registro.last_max) }}</div>
+    {% if registro.is_empty %}
+    <div class="c7-empty">
+      <div class="c7-empty__ico"><i class="fas fa-table-list"></i></div>
+      <h2 class="c7-empty__title">{{ _("Nessuna seduta") }}</h2>
+      <p class="c7-empty__text">
+        {{ _("Qui compariranno le sedute che fai con questa scheda, e come cambia ogni esercizio nel tempo.") }}
+      </p>
     </div>
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">{{ registro.average_label }}</div>
-      <div class="c7-kpi__l">
-        {{ ngettext("Media di %(num)s seduta", "Media di %(num)s sedute",
-                    [registro.sessions|length, 3]|min) }}
+    {% elif registro.esito %}
+
+    {# ── L'ultima seduta, fra le altre ────────────────────────────────── #}
+    <section class="c7-card c7-card--accent c7-ultima" data-help="scheda-ultima-seduta">
+      <div class="c7-kicker">{{ _("L'ultima seduta") }}</div>
+      <div class="c7-ultima__riga">
+        <div class="c7-fine__cifra"><b>{{ registro.esito.cifra }}</b><span>{{ registro.esito.accanto }}</span></div>
+        {% if registro.linea %}{{ g.soglia(registro.linea, _("Le ultime sedute")) }}{% endif %}
       </div>
-    </div>
-    {% if sheet.threshold %}
-    <div class="c7-kpi">
-      <div class="c7-kpi__v">
-        {{ registro.above_count }}<span style="color:var(--c7-ok)"><i class="fas fa-check" style="font-size:calc(14 * var(--c7-tpx))"></i></span>
+      {% if registro.streak %}
+      <p class="c7-fine__oro">{{ ngettext("Sopra la soglia", "Sopra la soglia da %(num)s sedute", registro.streak) }}</p>
+      {% endif %}
+      {% if registro.counts and registro.sessions|length > 1 %}
+      <p class="c7-fine__frase">
+        {{ _("Media delle ultime %(n)s: %(media)s.", n=[registro.sessions|length, 3]|min, media=registro.average_label) }}
+        {%- if sheet.threshold %} {{ ngettext("Sopra la soglia una volta su %(tot)s.", "Sopra la soglia %(num)s volte su %(tot)s.", registro.above_count, tot=registro.sessions|length) }}{% endif %}
+      </p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {# ── Dove sei forte, e voce per voce ──────────────────────────────── #}
+    {% if registro.radar %}
+    <section class="c7-card" data-grafico data-help="scheda-radar">
+      <h2 class="c7-kicker">{{ _("Dove sei forte") if can_edit else _("Dove è forte") }}</h2>
+      {{ g.radar(registro.radar, _("Dove sei forte") if can_edit else _("Dove è forte")) }}
+      <div class="c7-legend justify-content-center">
+        <span><i class="c7-radar__chiave"></i>{{ _("l'ultima seduta") }}</span>
+        {% if registro.radar.prima %}<span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("media di prima") }}</span>{% endif %}
       </div>
-      <div class="c7-kpi__l">{{ _("Volte sopra la soglia") }}</div>
-    </div>
+      <p class="c7-stat__nota text-center" data-lettura aria-live="polite">{{ _("Più la forma è larga, più fai.") }}</p>
+    </section>
+    {% endif %}
+
+    {% if registro.items %}
+    <section class="c7-rows">
+      {% for riga in registro.items %}
+      <div class="c7-rows__row">
+        {{ bilie.una(riga.numero) }}
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ riga.label }}</div>
+          {% if riga.note or riga.values|select('number')|list|length > 1 %}
+          <div class="c7-rows__sub">
+            {%- if riga.note %}<span class="{{ 'c7-summary__v--' ~ riga.tone if riga.tone }}">{{ riga.note }}</span>{% endif -%}
+            {%- if riga.values|select('number')|list|length > 1 %}{% if riga.note %} <span class="c7-sep">·</span> {% endif %}<span class="c7-num">{{ riga.recent_label }}</span>{% endif -%}
+          </div>
+          {% endif %}
+        </div>
+        <span class="c7-voce__cifra">{{ riga.ultimo.scritta if riga.ultimo else _("mai fatta") }}</span>
+      </div>
+      {% endfor %}
+    </section>
     {% endif %}
   </div>
-  {% endif %}
 
-  {# ── Voce per voce ──────────────────────────────────────────────────── #}
-  {% if registro.items %}
-  <div class="c7-sechead">
-    <h2>{{ _("Voce per voce") }}</h2>
-    <span class="c7-sechead__note">{{ _("le ultime tre") }}</span>
-  </div>
-  <section class="c7-rows">
-    {% for riga in registro.items %}
-    <div class="c7-rows__row">
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ riga.label }}</div>
-        {% if riga.note %}
-        <div class="c7-rows__sub{% if riga.tone %} c7-summary__v--{{ riga.tone }}{% endif %}">{{ riga.note }}</div>
-        {% endif %}
-      </div>
-      <span class="c7-num" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-muted)">{{ riga.recent_label }}</span>
-    </div>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ── Le sedute ──────────────────────────────────────────────────────── #}
-  <div class="c7-sechead"><h2>{{ _("Le sedute") }}</h2></div>
-  <section class="c7-rows">
-    {% for riga in registro.sessions %}
-    <a class="c7-rows__row" href="{{ url_for('sheet.session_summary', session_id=riga.session.id) }}"
-       style="color:inherit;text-decoration:none">
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ riga.session.ended_at|day_friendly(with_time=False) }}</div>
-        <div class="c7-rows__sub">
-          {{ _("%(fatte)s caselle su %(tutte)s", fatte=riga.filled, tutte=riga.slots) }}
-          {%- if riga.minutes %} <span class="c7-sep">·</span>
-            {{ ngettext("%(num)s minuto", "%(num)s minuti", riga.minutes) }}{% endif -%}
-          {%- if riga.session.day %} <span class="c7-sep">·</span>
-            {{ _("giorno %(g)s", g=riga.session.day) }}{% endif -%}
-        </div>
-      </div>
-      {% if riga.max_total %}
-      <span class="c7-num-lg{% if riga.above %} c7-summary__v--ok{% endif %}">{{ riga.total }}</span>
-      {% endif %}
-    </a>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {# ── I comandi: solo per chi la possiede ────────────────────────────── #}
-  {% if can_edit %}
-  <div class="c7-duo">
-    <a class="btn btn-secondary" href="{{ url_for('sheet.compose', sheet_id=sheet.id) }}">{{ _("Modifica") }}</a>
-    <form method="POST" action="{{ url_for('sheet.start_session', sheet_id=sheet.id) }}">
+  <div class="c7-stack c7-sections c7-cols__alta">
+    {% if can_edit and sheet.active_items %}
+    <form method="POST" class="c7-comando" action="{{ url_for('sheet.start_session', sheet_id=sheet.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="btn btn-primary w-100" {% if not sheet.active_items %}disabled{% endif %}>
-        {{ _("Riprendi la seduta") if aperta else _("Nuova seduta") }}
-      </button>
+      <button type="submit" class="btn btn-primary btn-lg w-100"><i class="fas fa-play"></i>&nbsp;
+        {{- _("Riprendi la seduta") if aperta else _("Comincia una seduta") }}</button>
     </form>
-  </div>
+    {% endif %}
 
-  <a class="c7-rows__row" style="color:inherit;text-decoration:none;border-radius:var(--c7-r-card);background:var(--c7-card)"
-     href="{{ url_for('sheet.readers', sheet_id=sheet.id) }}">
-    <span class="c7-tile c7-tile--sm {{ 'c7-tile--ok' if lettori else 'c7-tile--locked' }}">
-      <i class="fas {{ 'fa-chalkboard-user' if lettori else 'fa-lock' }}"></i>
-    </span>
-    <div class="c7-rows__main">
-      <div class="c7-rows__title">{{ _("Chi la legge") }}</div>
-      <div class="c7-rows__sub">
-        {%- if lettori %}{{ lettori|map(attribute='user.username')|join(' · ') }}
-        {%- else %}{{ _("solo tua") }}{% endif -%}
+    {# ── Le sedute ────────────────────────────────────────────────────── #}
+    {% if registro.sessions %}
+    <section class="c7-stack" style="gap:10px">
+      <div class="c7-sechead"><h2>{{ _("Le sedute") }}</h2></div>
+      <div class="c7-rows">
+        {% for riga in registro.sessions %}
+        <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('sheet.session_summary', session_id=riga.session.id) }}">
+          <div class="c7-rows__main">
+            <div class="c7-rows__title">{{ riga.session.ended_at|day_friendly(with_time=False) }}</div>
+            <div class="c7-rows__sub">
+              {%- if riga.filled < riga.slots %}{{ _("%(fatte)s caselle su %(tutte)s", fatte=riga.filled, tutte=riga.slots) }}
+              {%- else %}{{ _("completa") }}{% endif -%}
+              {%- if riga.minutes %} <span class="c7-sep">·</span>
+                {{ ngettext("%(num)s minuto", "%(num)s minuti", riga.minutes) }}{% endif -%}
+              {%- if riga.session.day %} <span class="c7-sep">·</span>
+                {{ _("giorno %(g)s", g=riga.session.day) }}{% endif -%}
+            </div>
+          </div>
+          {% if riga.esito %}
+          <span class="c7-num-lg{% if riga.above %} c7-summary__v--ok{% endif %}">{{ riga.esito.cifra }}</span>
+          {% endif %}
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </a>
+        {% endfor %}
       </div>
-    </div>
-    <span class="c7-rows__chev"><i class="fas fa-chevron-right"></i></span>
-  </a>
-  {% endif %}
+    </section>
+    {% endif %}
+
+    {# ── Ciò che si cambia: solo per chi la possiede ──────────────────── #}
+    {% if can_edit %}
+    <section class="c7-rows">
+      <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('sheet.compose', sheet_id=sheet.id) }}">
+        <span class="c7-tile c7-tile--sm c7-tile--neutral"><i class="fas fa-pen"></i></span>
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ _("Cambia la scheda") }}</div>
+          <div class="c7-rows__sub">{{ _("gli esercizi, quanto farne, la soglia") }}</div>
+        </div>
+        <span class="c7-rows__chev"><i class="fas fa-chevron-right"></i></span>
+      </a>
+      <a class="c7-rows__row c7-rows__row--btn" href="{{ url_for('sheet.readers', sheet_id=sheet.id) }}">
+        <span class="c7-tile c7-tile--sm {{ 'c7-tile--ok' if lettori else 'c7-tile--locked' }}">
+          <i class="fas {{ 'fa-chalkboard-user' if lettori else 'fa-lock' }}"></i>
+        </span>
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ _("Chi la legge") }}</div>
+          <div class="c7-rows__sub">
+            {%- if lettori %}{{ lettori|map(attribute='user.username')|join(' · ') }}
+            {%- else %}{{ _("solo tua") }}{% endif -%}
+          </div>
+        </div>
+        <span class="c7-rows__chev"><i class="fas fa-chevron-right"></i></span>
+      </a>
+    </section>
+    {% endif %}
+  </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

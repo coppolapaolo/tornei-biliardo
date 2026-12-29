@@ -1479,6 +1479,55 @@ hints:
   page: fare_una_prova
   section: eliminare
 
+- id: scheda.card
+  label: "A sheet"
+  short: "The drawings are the first drills, each with its ball. The line is your last sessions, the gold dot is the latest. Tap the card for the register, «Start» to train."
+  anchor: scheda-card
+  screens: [sheet.index]
+  page: schede_di_allenamento
+  section: comporre
+- id: scheda.nuova
+  label: "A new sheet"
+  short: "Choose the drills and their order. Level, threshold and days come later, if you need them."
+  anchor: scheda-nuova
+  screens: [sheet.index]
+  page: schede_di_allenamento
+  section: comporre
+- id: scheda.ultima_seduta
+  label: "The last session"
+  short: "How it went, and where it stands among the others: one dot per session, the dashed line is the threshold."
+  anchor: scheda-ultima-seduta
+  screens: [sheet.detail]
+  page: schede_di_allenamento
+  section: registro
+- id: scheda.radar
+  label: "Where you are strong"
+  short: "One point per drill, with the same ball as in the list. Solid is the last session, dashed the average before it. Tap a ball to read it."
+  anchor: scheda-radar
+  screens: [sheet.detail]
+  page: schede_di_allenamento
+  section: registro
+- id: seduta.bilie
+  label: "Where you are"
+  short: "One ball per item: solid when it is done, with the result below. Tap one to go there."
+  anchor: seduta-bilie
+  screens: [sheet.run]
+  page: schede_di_allenamento
+  section: seduta
+- id: seduta.fine_radar
+  label: "Today's session"
+  short: "The result and, from three drills up, today's shape over the previous one."
+  anchor: seduta-fine-radar
+  screens: [sheet.session_summary]
+  page: schede_di_allenamento
+  section: fine
+- id: esercizio.in_scheda
+  label: "Put it in a sheet"
+  short: "Choose one of your sheets, or start a new sheet from this drill. Then say how much of it to do."
+  anchor: esercizio-in-scheda
+  screens: [challenge.challenge_detail]
+  page: schede_di_allenamento
+  section: comporre
 - id: scheda.ordine
   label: The order of the drills
   short: "You will do them in this order, so the warm-up goes first. To change it,

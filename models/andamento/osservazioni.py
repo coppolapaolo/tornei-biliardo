@@ -116,7 +116,7 @@ def _dalle_schede(user_id: int) -> Tuple[List[Osservazione], int]:
     from sqlalchemy.orm import joinedload, selectinload
 
     from ..base import db
-    from ..training_sheet.measure import SheetMeasure
+    from ..training_sheet.fatto import massimo_della_casella
     from ..training_sheet.models import (
         TrainingEntry,
         TrainingSession,
@@ -147,18 +147,7 @@ def _dalle_schede(user_id: int) -> Tuple[List[Osservazione], int]:
             continue
         if entry.attempts:
             continue
-        misura = entry.measure_kind
-        if misura is SheetMeasure.SCORE:
-            # Il massimo lo dice l'esercizio, come nel catalogo: è la stessa
-            # prova, segnata dentro una scheda.
-            quota = _quota(entry.value, challenge.max_score)
-        elif misura.caps_value:
-            # Riusciti e partite vinte: il «su quanto» è quello **di quella
-            # sera**, copiato sulla casella (ADR-067). Rileggerlo dalla voce di
-            # oggi rifarebbe i conti su una scheda che nel frattempo è cambiata.
-            quota = _quota(entry.value, entry.target_amount)
-        else:
-            quota = None
+        quota = _quota(entry.value, massimo_della_casella(entry))
         if quota is None:
             senza_scala += 1
             continue

@@ -1,8 +1,8 @@
 """Fine seduta: com'è andata, confrontata con la volta prima (ADR-067).
 
-La stessa forma di `models/challenge/summary_view.py`: una pagina che si
-riapre, e che dice tre cose — il totale, voce per voce com'è cambiato, e se il
-gradino è superato.
+Una pagina che si riapre, come `models/challenge/summary_view.py`: la cifra, la
+forma di oggi sopra quella della volta prima, che cosa è salito e che cosa va
+ripreso, e se il gradino è superato.
 
 Il confronto è col **prima**: includere la seduta appena chiusa nel record
 direbbe «il tuo meglio» a ogni seduta migliore di niente.
@@ -11,19 +11,34 @@ direbbe «il tuo meglio» a ogni seduta migliore di niente.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 
+from ..grafici.radar import Radar
+from .fatto import (
+    Esito,
+    Fatto,
+    esito_della_seduta,
+    fatti_della_seduta,
+    minuti_della_seduta,
+)
+from .forze import Forza, radar_della_scheda
 from .measure import SheetMeasure, value_label
-from .models import TrainingSession, TrainingSheet
-from .session_service import TrainingSessionService
+from .models import TrainingEntry, TrainingSession, TrainingSheet
+from .session_service import TrainingSessionService, streak_above_threshold
+
+#: Da quanto in su un esercizio «ha fatto il salto», e da quanto in giù «va
+#: ripreso», in quota dell'ottenibile. In mezzo è la differenza di un tiro.
+SALTO = 0.15
+CALO = 0.1
 
 
 @dataclass(frozen=True)
 class Row:
     """Una casella nel riepilogo: quanto oggi, quanto la volta prima."""
 
+    numero: int
     label: str
     side: str
     value: Optional[int]
@@ -54,12 +69,41 @@ class Row:
 
 
 @dataclass(frozen=True)
+class Esercizio:
+    """Una voce coi lati sommati: oggi, e le volte prima dalla più recente."""
+
+    numero: int
+    nome: str
+    oggi: Fatto
+    prima: List[Fatto]
+
+    @property
+    def scarto(self) -> Optional[float]:
+        """Di quanto è cambiato dalla volta prima, in quota dell'ottenibile."""
+        if self.oggi.quota is None or not self.prima or self.prima[0].quota is None:
+            return None
+        return round(self.oggi.quota - self.prima[0].quota, 3)
+
+    @property
+    def salto(self) -> bool:
+        return self.scarto is not None and self.scarto >= SALTO
+
+    @property
+    def massimo(self) -> bool:
+        """Se non era mai andata così bene."""
+        quote = [f.quota for f in self.prima if f.quota is not None]
+        return bool(quote) and (self.oggi.quota or 0) > max(quote)
+
+
+@dataclass(frozen=True)
 class SessionSummary:
     session: TrainingSession
     sheet: TrainingSheet
     rows: List[Row]
+    esercizi: List[Esercizio]
     total: int
     max_total: int
+    esito: Optional[Esito]
     threshold: Optional[int]
     streak: int
     previous_best: Optional[int]
@@ -81,6 +125,26 @@ class SessionSummary:
         )
 
     @property
+    def salito(self) -> Optional[Esercizio]:
+        """L'esercizio cresciuto di più dalla volta prima."""
+        saliti = [e for e in self.esercizi if (e.scarto or 0) > 0]
+        return max(saliti, key=lambda e: e.scarto or 0, default=None)
+
+    @property
+    def da_riprendere(self) -> Optional[Esercizio]:
+        calati = [e for e in self.esercizi if (e.scarto or 0) <= -CALO]
+        return min(calati, key=lambda e: e.scarto or 0, default=None)
+
+    @property
+    def radar(self) -> Optional[Radar]:
+        return radar_della_scheda(
+            [
+                Forza(e.numero, e.nome, e.oggi, e.prima[0].quota if e.prima else None)
+                for e in self.esercizi
+            ]
+        )
+
+    @property
     def step_reached(self) -> bool:
         """Se la soglia è stata tenuta per quante sedute la scheda chiede.
 
@@ -97,72 +161,105 @@ class SessionSummary:
 def build_summary(session: TrainingSession) -> SessionSummary:
     """Il riepilogo di una seduta. Vale anche su una seduta ancora aperta."""
     sheet = session.sheet
-    precedente = _precedente(session)
-    prima = (
-        {(e.item_id, e.variant_id): e for e in precedente.entries} if precedente else {}
-    )
-
-    righe: List[Row] = []
-    for entry in sorted(
-        session.entries,
-        key=lambda e: ((e.item.position if e.item else 0), e.variant_id or 0),
-    ):
-        voce = entry.item
-        variante = entry.variant
-        vecchia = prima.get((entry.item_id, entry.variant_id))
-        righe.append(
-            Row(
-                label=(
-                    voce.challenge.get_display_name()
-                    if voce and voce.challenge
-                    else _("Voce")
-                ),
-                side=variante.label if variante else "",
-                value=entry.value,
-                previous=vecchia.value if vecchia else None,
-                measure=entry.measure_kind,
-                done=entry.done,
-            )
-        )
-
-    chiuse = [
-        s
-        for s in TrainingSessionService.closed_sessions(sheet.id, session.user_id)
-        if s.id != session.id
-    ]
+    prima = _sedute_prima(session)
 
     return SessionSummary(
         session=session,
         sheet=sheet,
-        rows=righe,
+        rows=_righe(session, prima),
+        esercizi=_esercizi(session, prima),
         total=session.total,
         max_total=session.max_total or sheet.total_for_day(session.day),
+        esito=esito_della_seduta(session),
         threshold=sheet.threshold,
-        streak=TrainingSessionService.above_threshold_streak(sheet, session.user_id),
-        previous_best=max((s.total for s in chiuse), default=None),
-        minutes=_minuti(session),
+        streak=streak_above_threshold(
+            sheet, prima if session.is_open else [session, *prima]
+        ),
+        previous_best=max((s.total for s in prima), default=None),
+        minutes=minuti_della_seduta(session),
     )
 
 
-def _precedente(session: TrainingSession) -> Optional[TrainingSession]:
-    return (
-        TrainingSession.query.filter(
-            TrainingSession.sheet_id == session.sheet_id,
-            TrainingSession.user_id == session.user_id,
-            TrainingSession.id != session.id,
-            TrainingSession.ended_at.isnot(None),
+def _sedute_prima(session: TrainingSession) -> List[TrainingSession]:
+    """Le sedute chiuse fino a questa, dalla più recente.
+
+    Chi riapre la fine di una seduta di un mese fa la confronta con quelle che
+    aveva alle spalle allora, non con quelle venute dopo.
+    """
+    return [
+        s
+        for s in TrainingSessionService.closed_sessions(
+            session.sheet_id, session.user_id
         )
-        .order_by(TrainingSession.ended_at.desc())
-        .first()
+        if s.id != session.id
+        and (session.ended_at is None or s.ended_at <= session.ended_at)
+    ]
+
+
+def _righe(session: TrainingSession, prima: Sequence[TrainingSession]) -> List[Row]:
+    numeri = _numeri(session)
+    precedenti: Dict[Tuple[int, Optional[int]], Optional[int]] = {}
+    for seduta in prima:
+        for e in seduta.entries:
+            precedenti.setdefault((e.item_id, e.variant_id), e.value)
+    return [
+        Row(
+            numero=numeri[entry.item_id],
+            label=(
+                entry.item.challenge.get_display_name()
+                if entry.item and entry.item.challenge
+                else _("Voce")
+            ),
+            side=entry.variant.label if entry.variant else "",
+            value=entry.value,
+            previous=precedenti.get((entry.item_id, entry.variant_id)),
+            measure=entry.measure_kind,
+            done=entry.done,
+        )
+        for entry in _in_ordine(session)
+    ]
+
+
+def _in_ordine(session: TrainingSession) -> List[TrainingEntry]:
+    return sorted(
+        session.entries,
+        key=lambda e: ((e.item.position if e.item else 0), e.variant_id or 0),
     )
 
 
-def _minuti(session: TrainingSession) -> Optional[int]:
-    """Quanto è durata. Niente se è aperta o se è durata meno di un minuto."""
-    if session.ended_at is None or session.started_at is None:
-        return None
-    minuti = round((session.ended_at - session.started_at).total_seconds() / 60)
-    return minuti if minuti >= 1 else None
+def _numeri(session: TrainingSession) -> Dict[int, int]:
+    """Il numero della bilia di ogni voce: quello che aveva durante la seduta.
+
+    Le voci tolte dalla scheda dopo quella sera vengono in coda.
+    """
+    numeri: Dict[int, int] = {}
+    for voce in session.sheet.items_for_day(session.day):
+        numeri[voce.id] = len(numeri) + 1
+    for entry in _in_ordine(session):
+        numeri.setdefault(entry.item_id, len(numeri) + 1)
+    return numeri
 
 
-__all__ = ["SessionSummary", "Row", "build_summary"]
+def _esercizi(
+    session: TrainingSession, prima: Sequence[TrainingSession]
+) -> List[Esercizio]:
+    oggi = fatti_della_seduta(session)
+    storia = [fatti_della_seduta(s) for s in prima]
+    numeri = _numeri(session)
+    nomi = {
+        e.item_id: e.item.challenge.get_display_name()
+        for e in session.entries
+        if e.item and e.item.challenge
+    }
+    return [
+        Esercizio(
+            numero=numeri[item_id],
+            nome=nomi.get(item_id, _("Voce")),
+            oggi=fatto,
+            prima=[f[item_id] for f in storia if item_id in f],
+        )
+        for item_id, fatto in sorted(oggi.items(), key=lambda x: numeri[x[0]])
+    ]
+
+
+__all__ = ["Esercizio", "Row", "SessionSummary", "build_summary"]

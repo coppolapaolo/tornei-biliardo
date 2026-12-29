@@ -1,60 +1,55 @@
-{# Il posto di mezzo della seduta: la voce a fuoco e come sta andando.
+{# Il posto di mezzo della seduta: a che punto siamo, la voce a fuoco e come sta
+   andando.
 
    Lo disegna **solo il server**, anche dopo una casella segnata senza
    ricaricare: la risposta JSON porta questo stesso pezzo già pronto e la
    pagina lo sostituisce. Niente `id` qui dentro.
 
-   Il numero grande non c'è: quello che conta mentre si tira è la consegna
-   («5 tiri a destra») e il riferimento della volta prima. Il totale sta in
-   basso, accanto alla soglia, dove non distrae. #}
+   Il numero grande non c'è: quello che conta mentre si tira è la consegna e il
+   riferimento della volta prima. Il totale sta in basso, coi comandi. #}
+{% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "components/_bilie.html" as bilie with context %}
 {% set item = run.item %}
+
+{% if run.steps %}
+<nav class="c7-passi" aria-label="{{ _('Le voci della scheda') }}" data-help="seduta-bilie">
+  {% for step in run.steps %}
+  {% set adesso = step.index == run.index %}
+  <a class="c7-passi__uno{{ ' is-now' if adesso }}" href="{{ url_for('sheet.run', session_id=run.session.id, voce=step.index) }}"
+     aria-label="{{ step.label }}{{ ', ' ~ step.cifra if step.cifra }}" {% if adesso %}aria-current="step"{% endif %}>
+    {{ bilie.una(step.index + 1, step.done, adesso) }}
+    <span>{{ step.cifra or (_("adesso") if adesso else '') }}</span>
+  </a>
+  {% endfor %}
+</nav>
+{% endif %}
 
 {% if item %}
 {# ── La disposizione: una per lato quando i lati sono due ─────────────── #}
 {% if item.challenge.image_filename %}
-<div class="c7-sheetrun__diagrams{% if run.cells|length > 1 %} c7-sheetrun__diagrams--duo{% endif %}">
+<button type="button" class="c7-panno c7-run__panno{{ ' c7-panno--duo' if run.cells|length > 1 }}" data-ingrandisci aria-label="{{ _('Ingrandisci il disegno') }}">
   {% for cell in run.cells %}
-  <figure class="c7-diagram c7-diagram--card">
-    {# Il secondo lato è lo stesso disegno specchiato: è così che si allena, e
-       disegnarne due sarebbe chiedere all'autore la stessa cosa due volte.
-       Se l'immagine manca sparisce, invece di mostrare il testo alternativo —
-       che specchiato si leggerebbe alla rovescia. #}
-    <img class="c7-diagram__img" src="{{ challenge_image_url(item.challenge) }}"
-         alt="{{ _('Disposizione dell\'esercizio') }}"
-         onerror="this.style.display='none'"
-         {% if cell.side and loop.index0 == 1 %}style="transform:scaleX(-1)"{% endif %}>
-    {% if cell.side %}<figcaption class="c7-label">{{ cell.side }}</figcaption>{% endif %}
-  </figure>
+  {# Il secondo lato è lo stesso disegno specchiato: è così che si allena, e
+     disegnarne due sarebbe chiedere all'autore la stessa cosa due volte. #}
+  <span class="c7-panno__lato">
+    <span class="d-block{{ ' is-mirrored' if cell.side and loop.index0 == 1 }}">{{ ex.disegno(item.challenge, item.challenge.miniatura) }}</span>
+    {% if cell.side %}<span class="c7-panno__nome">{{ cell.side }}</span>{% endif %}
+  </span>
   {% endfor %}
-</div>
+</button>
 {% endif %}
 
-<div>
-  <h2 class="c7-exam__title">{{ item.challenge.get_display_name() }}</h2>
-  <div class="c7-rows__sub">
-    {{ item.measure_kind.label }}
-    {%- if run.dose %} <span class="c7-sep">·</span> {{ run.dose }}{% endif -%}
-    {%- if run.cells|length > 1 %} <span class="c7-sep">·</span>
-      {{ _("per lato") }}{% endif -%}
-  </div>
-  <p class="c7-run__brief">{{ item.challenge.description }}</p>
+<div class="c7-consegna">
+  <h2 class="c7-consegna__nome">{{ item.challenge.get_display_name() }}</h2>
+  <p class="c7-rows__sub">
+    {%- if run.dose %}{{ run.dose }}{% else %}{{ item.measure_kind.label }}{% endif -%}
+    {%- if run.cells|length > 1 %} {{ _("per lato") }}{% endif -%}
+    {%- for cell in run.cells if cell.last_time is not none %}
+    {%- if loop.first %}, {{ _("l'ultima volta") }}{% else %},{% endif %} {% if cell.side %}{{ cell.side }} {% endif %}<b class="c7-num">{{ cell.last_time_label }}</b>
+    {%- endfor -%}
+  </p>
+  {{ ex.come_si_fa(item.challenge) }}
 </div>
-
-{# ── Il riferimento: quanto si era fatto la volta prima ───────────────── #}
-{% set con_storico = run.cells|selectattr('last_time')|list %}
-{% if con_storico %}
-<div class="c7-kpis" style="grid-template-columns:repeat({{ run.cells|length }}, 1fr)">
-  {% for cell in run.cells %}
-  <div class="c7-kpi">
-    <div class="c7-kpi__v">{{ cell.last_time_label }}</div>
-    <div class="c7-kpi__l">
-      {%- if cell.side %}{{ _("L'ultima volta, %(lato)s", lato=cell.side) }}
-      {%- else %}{{ _("L'ultima volta") }}{% endif -%}
-    </div>
-  </div>
-  {% endfor %}
-</div>
-{% endif %}
 
 {# ── Le prove a punteggio: quante fatte, e il numero che ne esce ──────── #}
 {% if run.dock in ('scores', 'launch') %}

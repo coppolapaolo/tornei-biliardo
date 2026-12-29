@@ -27,6 +27,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from flask_babel import gettext as _
 
+from .fatto import fatti_della_seduta
 from .measure import SheetMeasure, amount_label, value_label
 from .models import TrainingEntry, TrainingSession, TrainingSheet, TrainingSheetItem
 
@@ -98,6 +99,8 @@ class Step:
     index: int
     done: bool
     label: str
+    #: Quanto si è fatto fin qui, da scrivere sotto la bilia. Vuoto se niente.
+    cifra: str = ""
 
 
 @dataclass(frozen=True)
@@ -116,6 +119,10 @@ class SessionView:
     @property
     def is_first(self) -> bool:
         return self.index <= 0
+
+    @property
+    def prossimo(self) -> Optional[Step]:
+        return None if self.is_last else self.steps[self.index + 1]
 
     @property
     def is_last(self) -> bool:
@@ -165,13 +172,6 @@ class SessionView:
         return score_keys(self.max_score) if self.dock == "scores" else ()
 
     @property
-    def progress_pct(self) -> int:
-        """Quanto della scheda è già fatto, per la barra. Zero se non fa totale."""
-        if not self.max_total:
-            return 0
-        return min(100, round(self.total * 100 / self.max_total))
-
-    @property
     def threshold_label(self) -> str:
         if self.threshold is None:
             return ""
@@ -186,16 +186,7 @@ def build_run(session: TrainingSession, at: Optional[int] = None) -> SessionView
     """
     sheet = session.sheet
     voci = sheet.items_for_day(session.day)
-    caselle_per_voce = {voce.id: _celle(session, voce, {}) for voce in voci}
-    steps = [
-        Step(
-            item=voce,
-            index=posizione,
-            done=all(c.is_filled for c in caselle_per_voce[voce.id]),
-            label=voce.challenge.get_display_name(),
-        )
-        for posizione, voce in enumerate(voci)
-    ]
+    steps = passi_della_seduta(session)
 
     indice = at if at is not None else _prima_vuota(steps)
     if voci:
@@ -219,6 +210,21 @@ def build_run(session: TrainingSession, at: Optional[int] = None) -> SessionView
         max_total=sheet.total_for_day(session.day),
         threshold=sheet.threshold,
     )
+
+
+def passi_della_seduta(session: TrainingSession) -> List[Step]:
+    """Le voci di oggi, nell'ordine in cui si fanno, e quali sono fatte."""
+    fatti = fatti_della_seduta(session)
+    return [
+        Step(
+            item=voce,
+            index=posizione,
+            done=all(c.is_filled for c in _celle(session, voce, {})),
+            label=voce.challenge.get_display_name(),
+            cifra=fatti[voce.id].cifra if voce.id in fatti else "",
+        )
+        for posizione, voce in enumerate(session.sheet.items_for_day(session.day))
+    ]
 
 
 def _prima_vuota(steps: Sequence[Step]) -> int:
@@ -303,4 +309,11 @@ def _ultima_volta(
     }
 
 
-__all__ = ["SessionView", "Cell", "Step", "build_run", "MAX_BUTTONS"]
+__all__ = [
+    "SessionView",
+    "Cell",
+    "Step",
+    "build_run",
+    "passi_della_seduta",
+    "MAX_BUTTONS",
+]

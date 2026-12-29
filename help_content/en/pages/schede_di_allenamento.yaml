@@ -18,14 +18,15 @@ blocks:
 
   - type: shot
     shot: scheda-elenco
-    caption: "Your sheets: where you are, and the line of the last sessions against the threshold."
+    caption: "Your sheets: what is inside, how the last sessions went, and the unfinished session at the top."
 
   - type: text
     text: >-
-      For each sheet you read the last total and how much is needed. From three
-      sessions up, if the sheet has a threshold, the line shows the last eight:
-      the dashed line is the threshold, and the number is green when you have
-      reached it.
+      Each sheet shows the **drawings** of its first drills, each with its
+      numbered ball. Below is the line of your last sessions: one dot per
+      session, the gold one is the latest, the dashed line is the threshold. If
+      you left a session half done, its sheet is at the top: the solid balls are
+      the drills already done, and **«Resume»** takes you back to where you were.
 
   - type: heading
     id: comporre
@@ -33,16 +34,23 @@ blocks:
 
   - type: text
     text: >-
-      **Sheets** is a tab of **Training**. Give the sheet a name and press
-      **«Create and compose»**: the form opens, and from there you add drills
+      **Sheets** is a tab of **Training**. Press **«A new sheet»**: the form
+      opens, and from there you add drills
       with **«Add a drill»**. The order matters — the warm-up goes first — and
       you change it by dragging an item from the handle on the left. The same
       drill can appear twice: the warm-up rake and the one at the end of the
       session are two rows.
 
+  - type: text
+    text: >-
+      You can also start from the drill: on its page **«Put it in a sheet»**
+      lists your sheets, and at the bottom **«A new sheet»**. The sheet opens
+      with the drill already at the end, and asks you right away how much of it
+      to do.
+
   - type: shot
     shot: scheda-componi
-    caption: "Composing: the drills in order, with the optional switches below."
+    caption: "Composing: the drills in order, and the optional switches."
 
   - type: text
     text: >-
@@ -106,14 +114,16 @@ blocks:
 
   - type: text
     text: >-
-      **«Begin»** starts the session: **one item at a time**, with the strip at
-      the top telling you where you are and the controls at the bottom, where
-      the thumb lands. If the item is done on two sides you see two diagrams —
-      the same one, mirrored — and two rows of keys.
+      **«Begin»** starts the session: **one item at a time**. At the top is a
+      ball for each item, solid when it is done and with the result below; the
+      controls are at the bottom, where the thumb lands. If the item is done on
+      two sides you see two drawings, the same one mirrored, and two rows of
+      keys. Tap the drawing to enlarge it. Below the name you read how it went
+      last time.
 
   - type: shot
     shot: scheda-seduta
-    caption: "The session: the item in focus, and «how many out of 5?» for each side."
+    caption: "The session: the balls of the items, the drawing of the two sides, and «how many out of 5?» for each side."
 
   - type: steps
     items:
@@ -129,8 +139,8 @@ blocks:
           number: correct it first if you need to.
       - title: "Move to the next item"
         text: >-
-          The button at the bottom right takes you to the next item. You can also
-          tap an item in the strip at the top to go straight there.
+          The button at the bottom says the name of the next item, and takes you
+          there. You can also tap a ball at the top to go straight there.
       - title: "Close it when you are done"
         text: >-
           On the last item the button becomes **«I am done»**, and takes you to
@@ -152,20 +162,45 @@ blocks:
       **Drills**, with **«Pick the session back up»**.
 
   - type: heading
+    id: fine
+    title: "The end of the session"
+
+  - type: text
+    text: >-
+      **«I am done»** puts the session together. At the top is the result, and
+      if it is your **best** on that sheet it says so. If the sheet has at least
+      three drills that give a score, a **radar** draws today's shape over the
+      previous one.
+
+  - type: shot
+    shot: scheda-fine
+    caption: "End of the session: the result, what went up and what needs work."
+
+  - type: text
+    text: >-
+      Then two lines to take home: the drill that **went up** the most, and the
+      one that **needs work**. If nothing important changed, they do not appear.
+      Below you find today's number next to the previous one, item by item, and
+      **«Add a note»** to write a couple of lines.
+
+  - type: heading
     id: registro
     title: "The register: what the trend says"
 
   - type: text
     text: >-
-      Tapping the name of the sheet opens the **register**, which is the whole
-      paper sheet at a glance: at the top the last session, the average of the
-      last three and how many times you were above the threshold; then one row
-      per item with the last three times; at the bottom the list of sessions,
-      from which each one reopens.
+      Tapping a sheet opens the **register**, which is the whole paper sheet at a
+      glance: the last session among the others, how many sessions you have been
+      above the threshold, and the average of the last three. The radar **«Where
+      you are strong»** has one point per drill: solid is the last session,
+      dashed the average before it. It appears when at least three drills have a
+      maximum score: minutes and «done» have none, so they stay out. A drill has
+      the same ball in the radar and in the list below. Next to them are the
+      sessions, and each one reopens.
 
   - type: shot
     shot: scheda-registro
-    caption: "The register: the three numbers, item by item, and the sessions."
+    caption: "The register: the last session, where you are strong, and the drills one by one."
 
   - type: text
     text: >-
@@ -189,7 +224,7 @@ blocks:
 
   - type: text
     text: >-
-      **«Archive»** takes the sheet off the list without deleting anything: the
+      **«Archive»**, in the three-dot menu, takes the sheet off the list without deleting anything: the
       sessions you did stay, because they are your register.
 
   - type: faq

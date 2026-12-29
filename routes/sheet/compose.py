@@ -55,7 +55,7 @@ def _catalogo() -> List[Challenge]:
     return sorted(esercizi, key=lambda c: c.get_display_name().lower())
 
 
-def _render(sheet, items, *, form=None, status=200):
+def _render(sheet, items, *, form=None, aperta_su=None, status=200):
     return (
         render_template(
             "sheet/compose.html",
@@ -63,6 +63,7 @@ def _render(sheet, items, *, form=None, status=200):
             items=items,
             form=form or {},
             available=_catalogo(),
+            aperta_su=aperta_su,
             measures=list(SheetMeasure),
             aggregations=list(ScoreAggregation),
             level_up_modi=list(LevelUp),
@@ -81,9 +82,38 @@ def _render(sheet, items, *, form=None, status=200):
 @sheet_bp.route("/<int:sheet_id>/componi", methods=["GET"])
 @login_required
 def compose(sheet_id):
-    """La pagina: nome, sequenza, e le opzioni facoltative."""
+    """La pagina: nome, sequenza, e le opzioni facoltative.
+
+    Con ``?aggiungi=<esercizio>`` la sequenza ha in coda quell'esercizio, non
+    ancora salvato: quanto farne lo dice chi compone (ADR-072).
+    """
     sheet = _mia_o_404(sheet_id)
-    return _render(sheet, sheet.active_items)
+    nuovo = _da_aggiungere(request.args.get("aggiungi", type=int))
+    voci = [*sheet.active_items, *([_voce_nuova(nuovo)] if nuovo else [])]
+    return _render(sheet, voci, aperta_su=nuovo)
+
+
+def _da_aggiungere(challenge_id: Optional[int]) -> Optional[Challenge]:
+    if challenge_id is None:
+        return None
+    return (
+        esercizi_in_elenco(current_user.id).filter(Challenge.id == challenge_id).first()
+    )
+
+
+def _voce_nuova(challenge: Challenge) -> Dict[str, Any]:
+    misura = SheetMeasure.for_challenge(challenge)
+    return {
+        "id": None,
+        "challenge": challenge,
+        "measure": misura.value,
+        "measure_kind": misura,
+        "amount": None,
+        "aggregation": None,
+        "per_variant": False,
+        "section": None,
+        "day": None,
+    }
 
 
 @sheet_bp.route("/<int:sheet_id>/componi", methods=["POST"])

@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 
-{# Fine seduta (canvas «TPA ed esercizi», pagina 5 · «Fine seduta»; ADR-067).
+{% import "components/_grafici.html" as g with context %}
+{% import "components/_bilie.html" as bilie with context %}
+{% import "sheet/_pezzi.html" as pezzi with context %}
 
-   Una pagina con un indirizzo suo, come la fine di una prova a colpi: si
-   riapre, e domani il registro ci manderà. Tre cose in ordine — il totale,
-   voce per voce com'è cambiata, e se il gradino è superato — più le note, che
-   si scrivono anche dopo. #}
+{# Fine seduta (ADR-067): la cifra e la forma di oggi sopra quella della volta
+   prima, che cosa è salito e che cosa va ripreso, il gradino, la nota. Ha un
+   indirizzo suo: si riapre, e il registro ci manda. #}
 
 {% block title %}{{ summary.sheet.name }}{% endblock %}
 
@@ -22,142 +23,146 @@
 {% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
 
-  {# ── Il totale ─────────────────────────────────────────────────────── #}
-  {% if summary.counts %}
-  <section class="c7-card c7-card--accent">
-    <div class="c7-kicker">{{ _("Seduta finita") if not session.is_open else _("Come sta andando") }}</div>
-    <div class="c7-exam__total">
-      <span class="c7-exam__total-v">{{ summary.total }}</span>
-      <span class="c7-exam__total-max">{{ _("su %(max)s", max=summary.max_total) }}</span>
-      <span class="flex-fill"></span>
-      {% if summary.threshold %}
-      <span class="c7-state c7-state--onaccent">
-        {{ _("sopra la soglia") if summary.above else _("sotto la soglia") }}
-      </span>
+    {# ── La cifra, e la forma ───────────────────────────────────────────── #}
+    {% if summary.esito %}
+    <section class="c7-card c7-card--accent c7-fine" data-grafico data-help="seduta-fine-radar">
+      <div class="c7-kicker">{{ _("Come sta andando") if session.is_open else _("Seduta finita") }}</div>
+      <div class="c7-fine__cifra"><b>{{ summary.esito.cifra }}</b><span>{{ summary.esito.accanto }}</span></div>
+      {% if summary.counts and summary.is_best and summary.previous_best is not none %}
+      <p class="c7-fine__oro">{{ _("Il tuo record su questa scheda") if mia else _("Il suo record su questa scheda") }}</p>
       {% endif %}
-    </div>
-    <div class="c7-slot__where">
-      {%- if summary.is_best and summary.previous_best is not none %}
-        {% if mia %}{{ _("Il tuo meglio su questa scheda: prima era %(n)s.", n=summary.previous_best) }}
-        {%- else %}{{ _("Il suo meglio su questa scheda: prima era %(n)s.", n=summary.previous_best) }}{% endif %}
-      {%- elif summary.previous_best is not none %}
-        {{ _("La volta prima %(n)s.", n=summary.previous_best) }}
-      {%- else %}{{ _("È la prima seduta di questa scheda.") }}{% endif -%}
-      {%- if summary.above and summary.streak > 1 %}
-        <span class="c7-sep">·</span>
-        {{ ngettext("%(num)s seduta di fila sopra la soglia",
-                    "%(num)s sedute di fila sopra la soglia", summary.streak) }}
-      {%- endif -%}
-    </div>
-  </section>
-  {% endif %}
+      {% if summary.counts %}
+      <p class="c7-fine__frase">
+        {%- if summary.previous_best is none %}{{ _("È la prima seduta di questa scheda.") }}
+        {%- elif summary.is_best %}{{ _("Prima era %(n)s.", n=summary.previous_best) }}
+        {%- else %}{{ _("Il record resta %(n)s.", n=summary.previous_best) }}{% endif -%}
+        {%- if summary.threshold %} {{ _("Sopra la soglia di %(n)s.", n=summary.threshold) if summary.above else _("Sotto la soglia di %(n)s.", n=summary.threshold) }}{% endif -%}
+      </p>
+      {% endif %}
+      {% set forma = summary.radar %}
+      {% if forma %}
+      {{ g.radar(forma, _("La seduta di oggi")) }}
+      <div class="c7-legend justify-content-center">
+        <span><i class="c7-radar__chiave"></i>{{ _("questa seduta") }}</span>
+        {% if forma.prima %}<span><i class="c7-radar__chiave c7-radar__chiave--prima"></i>{{ _("la volta prima") }}</span>{% endif %}
+      </div>
+      <p class="c7-stat__nota text-center" data-lettura aria-live="polite">{{ _("Tocca una bilia per leggerla.") }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+    {# ── Che cosa è cambiato ────────────────────────────────────────────── #}
+    {% set su = summary.salito %}
+    {% if su %}
+    {{ pezzi.notizia(su.numero, _("%(nome)s ha fatto il salto", nome=su.nome) if su.salto else _("%(nome)s è in salita", nome=su.nome),
+                     _("%(oggi)s, prima %(prima)s.", oggi=su.oggi.scritta, prima=su.prima[0].cifra) ~ (' ' ~ (_("È il tuo massimo.") if mia else _("È il suo massimo.")) if su.massimo else '')) }}
+    {% endif %}
+    {% set giu = summary.da_riprendere %}
+    {% if giu %}
+    {{ pezzi.notizia(giu.numero, _("%(nome)s va ripreso", nome=giu.nome),
+                     _("%(oggi)s, prima %(prima)s.", oggi=giu.oggi.scritta, prima=giu.prima[0].cifra) ~ (' ' ~ _("La prossima volta parti da qui.") if mia else '')) }}
+    {% endif %}
 
-  {# ── Voce per voce ─────────────────────────────────────────────────── #}
-  {% if summary.rows %}
-  <section class="c7-rows">
-    {% for row in summary.rows %}
-    <div class="c7-rows__row">
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">
-          {{ row.label }}{% if row.side %} <span class="c7-sep">·</span> {{ row.side }}{% endif %}
+    {# ── Il gradino ────────────────────────────────────────────────────── #}
+    {# Chi lo sancisce lo dice la scheda (D8), e la frase cambia con la
+       risposta: con `auto` è già superato — l'ha timbrato la chiusura di questa
+       seduta — con `instructor` aspetta una persona. #}
+    {% if summary.step_reached %}
+    <div class="c7-flash c7-flash--success">
+      <span class="c7-flash__ico"><i class="fas fa-trophy"></i></span>
+      <div>
+        <div class="c7-flash__title">
+          {%- if summary.sheet.is_passed -%}
+            {%- if mia %}{{ _("Hai superato il livello %(n)s", n=summary.sheet.level) }}
+            {%- else %}{{ _("Ha superato il livello %(n)s", n=summary.sheet.level) }}{% endif -%}
+          {%- else -%}
+            {%- if mia %}{{ _("Hai tenuto la soglia del livello %(n)s", n=summary.sheet.level) }}
+            {%- else %}{{ _("Ha tenuto la soglia del livello %(n)s", n=summary.sheet.level) }}{% endif -%}
+          {%- endif -%}
         </div>
+        {{ ngettext("Una seduta sopra la soglia.", "%(num)s sedute di fila sopra la soglia.", summary.streak) }}
+        {% if mia and not summary.sheet.is_passed %}
+          {{ _("Il passaggio al livello successivo lo confermerà chi ti segue.") }}
+        {% endif %}
       </div>
-      {% if row.previous is not none %}
-      <span class="c7-num" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-ink-muted)">
-        {{ _("prima %(n)s", n=row.previous_label) }}
-      </span>
-      {% endif %}
-      <span class="c7-num-lg{% if row.tone %} c7-summary__v--{{ row.tone }}{% endif %}">
-        {{ row.value_label }}
-      </span>
     </div>
-    {% endfor %}
-  </section>
-  {% else %}
-  <div class="c7-empty">
-    <p class="c7-empty__text">
-      {%- if mia %}{{ _("In questa seduta non hai segnato niente.") }}
-      {%- else %}{{ _("In questa seduta non è stato segnato niente.") }}{% endif -%}
-    </p>
-  </div>
-  {% endif %}
+    {% endif %}
 
-  {# ── Il gradino ────────────────────────────────────────────────────── #}
-  {# Chi lo sancisce lo dice la scheda (D8), e la frase cambia con la
-     risposta: con `auto` è già superato — l'ha timbrato la chiusura di questa
-     seduta — con `instructor` aspetta una persona. #}
-  {% if summary.step_reached %}
-  <div class="c7-flash c7-flash--ok">
-    <span class="c7-flash__ico"><i class="fas fa-trophy"></i></span>
-    <div>
-      <div class="c7-flash__title">
-        {%- if summary.sheet.is_passed -%}
-          {%- if mia %}{{ _("Hai superato il livello %(n)s", n=summary.sheet.level) }}
-          {%- else %}{{ _("Ha superato il livello %(n)s", n=summary.sheet.level) }}{% endif -%}
-        {%- else -%}
-          {%- if mia %}{{ _("Hai tenuto la soglia del livello %(n)s", n=summary.sheet.level) }}
-          {%- else %}{{ _("Ha tenuto la soglia del livello %(n)s", n=summary.sheet.level) }}{% endif -%}
-        {%- endif -%}
+  </div>
+
+  <div class="c7-stack c7-cols__alta">
+    {# ── Voce per voce ──────────────────────────────────────────────────── #}
+    {% if summary.rows %}
+    <section class="c7-rows">
+      {% for row in summary.rows %}
+      <div class="c7-rows__row">
+        {{ bilie.una(row.numero) }}
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">
+            {{ row.label }}{% if row.side %} <span class="c7-sep">·</span> {{ row.side }}{% endif %}
+          </div>
+          {% if row.previous is not none %}<div class="c7-rows__sub">{{ _("prima %(n)s", n=row.previous_label) }}</div>{% endif %}
+        </div>
+        <span class="c7-num-lg{% if row.tone %} c7-summary__v--{{ row.tone }}{% endif %}">{{ row.value_label }}</span>
       </div>
-      {{ ngettext("Una seduta sopra la soglia.", "%(num)s sedute di fila sopra la soglia.", summary.streak) }}
-      {% if mia and not summary.sheet.is_passed %}
-        {{ _("Il passaggio al livello successivo lo confermerà chi ti segue.") }}
-      {% endif %}
-    </div>
-  </div>
-  {% endif %}
-
-  {# ── Le note ───────────────────────────────────────────────────────── #}
-  {# Le scrive chi si allena; le legge chi legge la scheda solo se il
-     proprietario le ha aperte (ADR-069). Una nota chiusa non compare
-     nemmeno vuota: dirne l'esistenza è già dire qualcosa. #}
-  {% if mia %}
-  <form method="POST" action="{{ url_for('sheet.session_notes', session_id=session.id) }}"
-        class="c7-card c7-stack">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div>
-      <label class="c7-label" for="notes">{{ _("Note della seduta") }}</label>
-      <textarea class="form-control" id="notes" name="notes" rows="3"
-                placeholder="{{ _('Tavolo 4. Sul follow a sinistra arrivo corto.') }}">{{ session.notes or '' }}</textarea>
-    </div>
-    <button type="submit" class="btn btn-secondary w-100">{{ _("Salva le note") }}</button>
-  </form>
-  {% elif vedo_le_note and session.notes %}
-  <section class="c7-card">
-    <div class="c7-label">{{ _("Note della seduta") }}</div>
-    <p style="margin:8px 0 0;font-size:calc(14 * var(--c7-tpx));white-space:pre-line">{{ session.notes }}</p>
-  </section>
-  {% endif %}
-
-  {# Preparata per oggi soltanto (ADR-113): se è piaciuta, resta. #}
-  {% if mia and not session.is_open and summary.sheet.is_one_off %}
-  <form method="POST" action="{{ url_for('sheet.keep', sheet_id=summary.sheet.id) }}" class="c7-card c7-stack">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div>
-      <div class="c7-rows__title">{{ _("Ti è piaciuta?") }}</div>
-      <div class="c7-rows__sub">{{ _("Questa scheda era solo per oggi. Tienila, e la ritrovi fra le tue.") }}</div>
-    </div>
-    <button type="submit" class="btn btn-secondary w-100">{{ _("Tieni la scheda") }}</button>
-  </form>
-  {% endif %}
-
-  <div class="c7-duo">
-    {% if not mia %}
-    <a class="btn btn-secondary" href="{{ url_for('sheet.detail', sheet_id=summary.sheet.id) }}">
-      {{ _("Il registro") }}
-    </a>
-    <span></span>
-    {% elif session.is_open %}
-    <a class="btn btn-secondary" href="{{ url_for('sheet.run', session_id=session.id) }}">{{ _("Torna alla seduta") }}</a>
-    <button type="submit" form="sheetClose" class="btn btn-success">{{ _("Ho finito") }}</button>
+      {% endfor %}
+    </section>
     {% else %}
-    <a class="btn btn-secondary" href="{{ url_for('sheet.index') }}">{{ _("Le tue schede") }}</a>
-    <form method="POST" action="{{ url_for('sheet.start_session', sheet_id=summary.sheet.id) }}">
+    <div class="c7-empty">
+      <p class="c7-empty__text">
+        {%- if mia %}{{ _("In questa seduta non hai segnato niente.") }}
+        {%- else %}{{ _("In questa seduta non è stato segnato niente.") }}{% endif -%}
+      </p>
+    </div>
+    {% endif %}
+
+    {# ── Le note ───────────────────────────────────────────────────────── #}
+    {# Le scrive chi si allena; le legge chi legge la scheda solo se il
+       proprietario le ha aperte (ADR-069). Una nota chiusa non compare
+       nemmeno vuota: dirne l'esistenza è già dire qualcosa. #}
+    {% if mia %}
+    <details class="c7-card c7-nota" id="nota" {% if session.notes %}open{% endif %}>
+      <summary><i class="fas fa-pen" aria-hidden="true"></i>{{ _("La tua nota") if session.notes else _("Aggiungi una nota") }}</summary>
+      <form method="POST" action="{{ url_for('sheet.session_notes', session_id=session.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea class="form-control" id="notes" name="notes" rows="3" aria-label="{{ _('Note della seduta') }}"
+                  placeholder="{{ _('Tavolo 4. Sul follow a sinistra arrivo corto.') }}">{{ session.notes or '' }}</textarea>
+        <button type="submit" class="btn btn-secondary w-100" style="margin-top:12px">{{ _("Salva la nota") }}</button>
+      </form>
+    </details>
+    {% elif vedo_le_note and session.notes %}
+    <section class="c7-card">
+      <div class="c7-label">{{ _("Note della seduta") }}</div>
+      <p style="margin:8px 0 0;font-size:calc(14 * var(--c7-tpx));white-space:pre-line">{{ session.notes }}</p>
+    </section>
+    {% endif %}
+
+    {# Preparata per oggi soltanto (ADR-113): se è piaciuta, resta. #}
+    {% if mia and not session.is_open and summary.sheet.is_one_off %}
+    <form method="POST" action="{{ url_for('sheet.keep', sheet_id=summary.sheet.id) }}" class="c7-card c7-stack">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="btn btn-primary w-100">{{ _("Un'altra seduta") }}</button>
+      <div>
+        <div class="c7-rows__title">{{ _("Ti è piaciuta?") }}</div>
+        <div class="c7-rows__sub">{{ _("Questa scheda era solo per oggi. Tienila, e la ritrovi fra le tue.") }}</div>
+      </div>
+      <button type="submit" class="btn btn-secondary w-100">{{ _("Tieni la scheda") }}</button>
     </form>
+    {% endif %}
+
+    {% if not mia %}
+    <a class="btn btn-secondary w-100" href="{{ url_for('sheet.detail', sheet_id=summary.sheet.id) }}">{{ _("Il registro") }}</a>
+    {% elif session.is_open %}
+    <div class="c7-actionbar">
+      <a class="btn btn-secondary" href="{{ url_for('sheet.run', session_id=session.id) }}">{{ _("Torna alla seduta") }}</a>
+      <button type="submit" form="sheetClose" class="btn btn-success">{{ _("Ho finito") }}</button>
+    </div>
+    {% else %}
+    <div class="c7-actionbar">
+      <a class="btn btn-secondary" href="{{ url_for('sheet.detail', sheet_id=summary.sheet.id) }}">{{ _("Il registro") }}</a>
+      <a class="btn btn-primary" href="{{ url_for('challenge.today') }}">{{ _("Chiudi") }}</a>
+    </div>
     {% endif %}
   </div>
 </div>
@@ -167,4 +172,8 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 </form>
 {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}
