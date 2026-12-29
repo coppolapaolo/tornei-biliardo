@@ -858,7 +858,7 @@ _Nota del 2026-12-29: regole decise dall'utente (ADR-114). «Le email non le leg
 
 ##### Proposta con invito per match individuale
 
-Dal profilo utente, invia una proposta di match. Definisce il luogo, data/ora, uno o più giocatori selezionati tra i giocatori "_amici_" o quelli con cui l'utente ha già giocato in passato, una data/ora di scadenza della proposta. 
+Dal profilo utente, invia una proposta di match. Definisce il luogo, data/ora, uno o più giocatori, cercati per nome fra tutti i registrati (quelli con cui ha già giocato si offrono per primi), una data/ora di scadenza della proposta. _Nota del 2026-12-29: fino a questa data si potevano invitare solo gli "amici", che nell'app non sono mai esistiti, e chi si era già incontrato: con un giocatore nuovo non si poteva fissare niente. Regola approvata dal committente. Chi non è registrato non riceve proposte (ADR-085)._ Se l'anticipo scelto per la scadenza è già passato, si può rispondere fino all'ora della sfida. _Nota del 2026-12-29: prima la proposta nasceva già scaduta e nessuno poteva accettarla. Scelta presa nell'implementazione: la specifica non lo diceva._
 I giocatori che hanno ricevuto la proposta di match ricevono una notifica via app. La proposta viene mostrata nella dashboard e nel profilo.
 Se un giocatore rifiuta la proposta prima della scadenza, vinee inviata una notifida all'utente che ha inviato la proposta.
 Se un giocatore accetta la proposta prima della scadenza, viene inviata una notifica all'utente che ha inviato la proposta, tutte le notifiche inviate agli altri giocatori che non hanno risposto vengono cancellate. I due giocatori, quello che ha inviato la proposta e quello che ha accettato vedono il match nella loro dashboard.

@@ -182,29 +182,34 @@ blocks:
     items:
       - title: "Open Matches and tap «Set up a match»"
         text: "On a phone, «Matches» is in the bar at the bottom of the screen."
-      - title: "Choose your opponent"
+      - title: "Who with"
         text: >-
-          Search for the player by name. You can also leave the proposal
-          **open**: players who have already played a friendly match at that
-          venue, or said they are available there, get a notification, and
-          whoever answers first takes it.
+          Tap one of your usual opponents, or search any registered player by
+          name. You can invite more than one: the first to accept plays you.
+          With **Anyone** the proposal is open to everybody, and players who
+          have already played a friendly match at that venue, or said they are
+          available there, get a notification.
         shot: proposta-nuova
-      - title: "Say where and when"
+      - title: "When"
         text: >-
-          Venue, date and time. If the venue is one of those registered in the
-          app, pick it from the list: it will show with its address and number
-          of tables. If you like, also write the **match description**: it
-          moves to the challenge when your opponent accepts. The message
-          further down stays on the proposal instead.
-      - title: "Choose the format"
+          Tap a day of the coming week and a time. The **green dot** marks the
+          days when the player you invite said they are around. For a later
+          date, or another time, open **Another day or another time**.
+      - title: "What you play"
         text: >-
-          Discipline (8-ball, 9-ball…) and distance, that is how many racks it
-          takes to win. These are the same choices as in a competition,
-          explained in [Match
+          Discipline, distance and venue are already those of your last match:
+          tap a tile to change it. These are the same choices as in a
+          competition, explained in [Match
           formats](/aiuto/approfondimenti/formati_di_gioco).
-      - title: "Send it"
+      - title: "Add a line if you like"
         text: >-
-          Your opponent gets a notification and can accept or decline. Either
+          In **Message, description and deadline** you can write something to
+          the player you invite, give the match a name (it moves to the match
+          when they accept) and decide until when they can answer.
+      - title: "Tap the button at the bottom"
+        text: >-
+          It says what you are about to send, for example «Propose Thu 31 to
+          Davide». Your opponent gets a notification and can accept or decline. Either
           way the answer comes back to you: if they accept you find the match
           among the ones to play, if they decline a notification tells you.
           Until they answer the proposal stays «pending» and you can withdraw

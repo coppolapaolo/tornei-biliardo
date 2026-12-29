@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 16:07+0000\n"
+"POT-Creation-Date: 2026-12-29 16:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -144,7 +144,7 @@ msgstr ""
 #: templates/direttore/_menu_turno.html:24 templates/direttore/_partite.html:93
 #: templates/individual_match/dashboard.html:76
 #: templates/individual_match/dashboard.html:225
-#: templates/individual_match/quick_match.html:66
+#: templates/individual_match/quick_match.html:57
 #: templates/istruttore/gruppi.html:54
 #: templates/player/challenge_attempt_detail.html:23
 #: templates/public/campionatos_list.html:27
@@ -2167,7 +2167,6 @@ msgstr ""
 #: models/competition/showcase_view.py:530
 #: models/competition/showcase_view.py:646
 #: templates/admin/_gara_modulo_semplice.html:29
-#: templates/individual_match/create_proposal.html:87
 #: templates/player/playoff_invitation.html:27
 #: templates/public/campionato_detail.html:84
 #: templates/public/vetrina_campionato.html:133
@@ -2177,10 +2176,9 @@ msgstr ""
 #: models/competition/showcase_view.py:540
 #: models/competition/showcase_view.py:646
 #: templates/admin/_gara_modulo_semplice.html:48
-#: templates/individual_match/create_proposal.html:115
+#: templates/components/_a_cosa_giocate.html:65
 #: templates/individual_match/edit_match.html:68
 #: templates/individual_match/match_detail.html:276
-#: templates/individual_match/quick_match.html:128
 #: templates/individual_match/scored_match.html:95
 msgid "Formato"
 msgstr ""
@@ -3466,8 +3464,8 @@ msgid "La tua sfida è programmata per il %(when)s%(location)s"
 msgstr ""
 
 #: models/individual_match/match_lifecycle_service.py:341
-#: models/individual_match/proposal_service.py:271
-#: models/individual_match/proposal_service.py:746
+#: models/individual_match/proposal_service.py:283
+#: models/individual_match/proposal_service.py:758
 msgid "Visualizza"
 msgstr ""
 
@@ -3601,123 +3599,123 @@ msgid ""
 "per nessuno dei due."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:74
-#: models/individual_match/proposal_service.py:202
+#: models/individual_match/proposal_service.py:86
+#: models/individual_match/proposal_service.py:214
 msgid "Non è possibile programmare una sfida nel passato"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:91
+#: models/individual_match/proposal_service.py:103
 msgid "Il giocatore invitato non esiste"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:100
+#: models/individual_match/proposal_service.py:112
 #, python-format
 msgid ""
 "%(nome)s non è ancora registrato: non può ricevere proposte di sfida. Se "
 "state giocando adesso, apri la partita con l'avvio rapido."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:231
-#: models/individual_match/proposal_service.py:576
+#: models/individual_match/proposal_service.py:243
+#: models/individual_match/proposal_service.py:588
 #: models/individual_match/quick_match_service.py:521
 #: models/individual_match/services.py:194 models/notification/factory.py:267
 #: models/notification/factory.py:268
 msgid "Un giocatore"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:249
-#: models/individual_match/proposal_service.py:563
+#: models/individual_match/proposal_service.py:261
+#: models/individual_match/proposal_service.py:575
 #: models/individual_match/quick_match_service.py:516
 #: models/individual_match/services.py:191
 #, python-format
 msgid "a %(loc)s"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:252
+#: models/individual_match/proposal_service.py:264
 #, python-format
 msgid "%(username)s propone una sfida aperta%(location)s il %(date)s"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:263
+#: models/individual_match/proposal_service.py:275
 msgid "Nuova proposta di sfida"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:345
+#: models/individual_match/proposal_service.py:357
 msgid "Giocatore già invitato a questa proposta"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:526
+#: models/individual_match/proposal_service.py:538
 msgid ""
 "Questa proposta non si può più accettare: è scaduta, è stata ritirata o "
 "hai già risposto."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:555
+#: models/individual_match/proposal_service.py:567
 msgid "Proposta già accettata"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:573
+#: models/individual_match/proposal_service.py:585
 msgid "Proposta accettata!"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:575
+#: models/individual_match/proposal_service.py:587
 #, python-format
 msgid "%(player)s ha accettato la tua proposta di sfida%(location)s"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:581
+#: models/individual_match/proposal_service.py:593
 msgid "Vai alla sfida"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:596
+#: models/individual_match/proposal_service.py:608
 msgid "Proposta di sfida chiusa"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:598
+#: models/individual_match/proposal_service.py:610
 #, python-format
 msgid "La proposta di sfida%(location)s è stata accettata da un altro giocatore."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:631
+#: models/individual_match/proposal_service.py:643
 msgid "La proposta la annulla solo chi l'ha fatta."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:635
+#: models/individual_match/proposal_service.py:647
 msgid "Questa proposta è già chiusa: non c'è più niente da annullare."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:665
+#: models/individual_match/proposal_service.py:677
 msgid "Proposta non trovata"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:668
+#: models/individual_match/proposal_service.py:680
 msgid "La proposta la cancella chi l'ha fatta."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:678
+#: models/individual_match/proposal_service.py:690
 msgid ""
 "Da questa proposta è nata una partita: per farla sparire annulla prima "
 "quella."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:737
+#: models/individual_match/proposal_service.py:749
 msgid "Proposta scaduta"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:740
+#: models/individual_match/proposal_service.py:752
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr ""
 
-#: models/individual_match/proposal_service.py:823
+#: models/individual_match/proposal_service.py:835
 msgid "Proposta di sfida aperta"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:831
+#: models/individual_match/proposal_service.py:843
 msgid "Proposta di sfida conclusa"
 msgstr ""
 
-#: models/individual_match/proposal_service.py:833
+#: models/individual_match/proposal_service.py:845
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr ""
@@ -5836,7 +5834,7 @@ msgstr ""
 #: templates/individual_match/match_detail.html:155
 #: templates/individual_match/pending_confirmations.html:47
 #: templates/individual_match/pending_confirmations.html:58
-#: templates/individual_match/quick_match.html:60
+#: templates/individual_match/quick_match.html:51
 #: templates/individual_match/revisione.html:56
 msgid "Avversario"
 msgstr ""
@@ -5998,9 +5996,9 @@ msgid "%(giorno)s, %(nome)s: %(posto)s° su %(giocatori)s"
 msgstr ""
 
 #: models/statistiche/partite.py:169
+#: templates/components/_a_cosa_giocate.html:20
+#: templates/components/_a_cosa_giocate.html:37
 #: templates/components/_player_personal_info.html:25
-#: templates/individual_match/quick_match.html:100
-#: templates/individual_match/quick_match.html:292
 msgid "Non indicata"
 msgstr ""
 
@@ -6056,7 +6054,7 @@ msgstr ""
 #: templates/components/_user_info_card.html:10
 #: templates/components/_user_info_card.html:88
 #: templates/components/_user_info_card.html:90 templates/exam/compose.html:91
-#: templates/individual_match/quick_match.html:223
+#: templates/individual_match/quick_match.html:105
 #: templates/individual_match/scored_match.html:47
 #: templates/individual_match/scored_match.html:60 templates/onboarding.html:92
 #: templates/player/profile_edit.html:26 templates/player/venue_detail.html:49
@@ -6067,6 +6065,7 @@ msgstr ""
 #: models/storia/etichette.py:21 models/storia/etichette.py:22
 #: templates/admin/gara_edit_avviata.html:74
 #: templates/admin/venue_manager_requests.html:31
+#: templates/components/_a_cosa_giocate.html:36
 #: templates/components/_gara_edit_form.html:286
 #: templates/components/_gara_info.html:21
 #: templates/components/_history_filters.html:37
@@ -6077,7 +6076,6 @@ msgstr ""
 #: templates/direttore/_fase_preparazione.html:188
 #: templates/exam/request_detail.html:96 templates/exam/request_form.html:72
 #: templates/individual_match/match_detail.html:288
-#: templates/individual_match/quick_match.html:99
 #: templates/player/my_venue_requests.html:21
 #: templates/public/garas_list.html:12 templates/public/garas_list.html:40
 msgid "Sala"
@@ -6122,7 +6120,7 @@ msgstr ""
 #: templates/admin/gara_edit_avviata.html:102
 #: templates/components/_gara_edit_form.html:460
 #: templates/components/_match_video.html:57 templates/exam/compose.html:96
-#: templates/individual_match/quick_match.html:257
+#: templates/individual_match/quick_match.html:139
 msgid "Descrizione"
 msgstr ""
 
@@ -6247,6 +6245,8 @@ msgstr ""
 #: models/storia/etichette.py:50 templates/admin/_gara_modulo_semplice.html:37
 #: templates/admin/gara_create_standalone.html:190
 #: templates/admin/gara_edit_avviata.html:126
+#: templates/components/_a_cosa_giocate.html:26
+#: templates/components/_a_cosa_giocate.html:52
 #: templates/components/_gara_edit_form.html:419
 #: templates/components/_history_filters.html:23
 #: templates/components/_match_info.html:24
@@ -6255,11 +6255,8 @@ msgstr ""
 #: templates/components/_playoff_config_form.html:41
 #: templates/direttore/preparazione/_turni.html:82
 #: templates/direttore/preparazione/_turni.html:170
-#: templates/individual_match/create_proposal.html:102
 #: templates/individual_match/edit_match.html:60
 #: templates/individual_match/match_detail.html:273
-#: templates/individual_match/quick_match.html:89
-#: templates/individual_match/quick_match.html:115
 #: templates/individual_match/scored_match.html:87
 #: templates/public/garas_list.html:10 templates/public/garas_list.html:34
 msgid "Disciplina"
@@ -6267,15 +6264,14 @@ msgstr ""
 
 #: models/storia/etichette.py:51 templates/admin/_gara_modulo_semplice.html:72
 #: templates/admin/gara_edit_avviata.html:114
+#: templates/components/_a_cosa_giocate.html:31
+#: templates/components/_a_cosa_giocate.html:74
 #: templates/components/_distance_configurator.html:15
 #: templates/components/_player_dashboard_content.html:45
 #: templates/components/_playoff_config_form.html:33
 #: templates/direttore/preparazione/_turni.html:172
-#: templates/individual_match/create_proposal.html:123
 #: templates/individual_match/edit_match.html:75
 #: templates/individual_match/proposal_detail.html:56
-#: templates/individual_match/quick_match.html:94
-#: templates/individual_match/quick_match.html:137
 #: templates/individual_match/scored_match.html:101
 msgid "Distanza"
 msgstr ""
@@ -6323,11 +6319,10 @@ msgstr ""
 #: templates/admin/campionato_wizard_step2.html:186
 #: templates/admin/gara_create_standalone.html:477
 #: templates/admin/gara_edit_avviata.html:149
+#: templates/components/_a_cosa_giocate.html:117
 #: templates/components/_gara_edit_form.html:391
 #: templates/direttore/_dal_campionato.html:38
-#: templates/individual_match/create_proposal.html:172
 #: templates/individual_match/edit_match.html:105
-#: templates/individual_match/quick_match.html:180
 #: templates/individual_match/scored_match.html:124
 msgid "Chi spacca"
 msgstr ""
@@ -9212,9 +9207,9 @@ msgstr ""
 #: routes/admin/competition/rounds.py:949
 #: routes/admin/competition/rounds.py:972 routes/individual_match/matches.py:62
 #: routes/individual_match/matches.py:121
-#: routes/individual_match/proposals.py:49
-#: routes/individual_match/proposals.py:80
-#: routes/individual_match/proposals.py:458 routes/individual_match/tpa.py:157
+#: routes/individual_match/proposals.py:48
+#: routes/individual_match/proposals.py:79
+#: routes/individual_match/proposals.py:413 routes/individual_match/tpa.py:157
 #: routes/individual_match/tpa.py:178 routes/individual_match/tpa.py:208
 #: routes/individual_match/tpa.py:237 routes/individual_match/tpa.py:268
 #: routes/individual_match/tpa.py:302 routes/individual_match/views.py:43
@@ -9748,39 +9743,35 @@ msgid ""
 "Puoi aprire la partita adesso, con l'avvio rapido."
 msgstr ""
 
-#: routes/individual_match/proposals.py:69
+#: routes/individual_match/proposals.py:68
 msgid "Accesso negato a questa proposta."
 msgstr ""
 
-#: routes/individual_match/proposals.py:208
-msgid "La distanza deve essere un numero."
-msgstr ""
-
-#: routes/individual_match/proposals.py:236
+#: routes/individual_match/proposals.py:224
 msgid "Manca la data della sfida."
 msgstr ""
 
-#: routes/individual_match/proposals.py:239
+#: routes/individual_match/proposals.py:227
 msgid "La data della sfida non è valida."
 msgstr ""
 
-#: routes/individual_match/proposals.py:322
+#: routes/individual_match/proposals.py:277
 msgid "Proposta di sfida creata con successo!"
 msgstr ""
 
-#: routes/individual_match/proposals.py:361
+#: routes/individual_match/proposals.py:316
 msgid "Proposta accettata con successo!"
 msgstr ""
 
-#: routes/individual_match/proposals.py:394
+#: routes/individual_match/proposals.py:349
 msgid "Proposta annullata con successo!"
 msgstr ""
 
-#: routes/individual_match/proposals.py:431
+#: routes/individual_match/proposals.py:386
 msgid "Proposta cancellata."
 msgstr ""
 
-#: routes/individual_match/proposals.py:448 routes/sheet/proposte.py:92
+#: routes/individual_match/proposals.py:403 routes/sheet/proposte.py:92
 msgid "Proposta rifiutata."
 msgstr ""
 
@@ -10311,6 +10302,7 @@ msgstr ""
 #: templates/challenge/form.html:21 templates/challenge/nuovo.html:24
 #: templates/challenge/nuovo.html:30 templates/challenge/nuovo.html:46
 #: templates/challenge/nuovo.html:108 templates/challenge/summary.html:80
+#: templates/components/_a_cosa_giocate.html:20
 #: templates/components/_campionato_create_modal.html:7
 #: templates/components/_dove_giochi.html:58
 #: templates/components/_history_drills_tab.html:47
@@ -10320,10 +10312,9 @@ msgstr ""
 #: templates/components/_soft_delete_modal.html:7
 #: templates/direttore/_modali_gioco.html:34 templates/exam/session.html:239
 #: templates/gara_detail.html:283
-#: templates/individual_match/create_proposal.html:18
+#: templates/individual_match/create_proposal.html:10
 #: templates/individual_match/edit_match.html:13
-#: templates/individual_match/quick_match.html:18
-#: templates/individual_match/quick_match.html:291
+#: templates/individual_match/quick_match.html:17
 #: templates/individual_match/scored_match.html:18
 #: templates/player/_change_password_modal.html:8 templates/public_base.html:51
 #: templates/sheet/summary.html:164
@@ -10472,9 +10463,9 @@ msgstr ""
 #: templates/direttore/_modali_gioco.html:117
 #: templates/direttore/_scripts.html:65 templates/exam/compose.html:146
 #: templates/exam/request_form.html:92
-#: templates/individual_match/create_proposal.html:27
+#: templates/individual_match/create_proposal.html:19
 #: templates/individual_match/edit_match.html:20
-#: templates/individual_match/quick_match.html:24
+#: templates/individual_match/quick_match.html:23
 #: templates/individual_match/scored_match.html:24
 #: templates/player/_change_password_modal.html:28
 #: templates/player/delete_account.html:7
@@ -10997,7 +10988,7 @@ msgstr ""
 #: templates/components/_gara_inscriptions.html:91
 #: templates/components/_user_info_card.html:93
 #: templates/components/_user_info_card.html:95
-#: templates/individual_match/quick_match.html:225
+#: templates/individual_match/quick_match.html:107
 #: templates/individual_match/scored_match.html:49
 #: templates/individual_match/scored_match.html:62 templates/onboarding.html:98
 #: templates/player/profile_edit.html:31
@@ -11447,7 +11438,7 @@ msgstr ""
 #: templates/components/_playoff_invitations.html:32
 #: templates/direttore/_fase_preparazione.html:187
 #: templates/feedback/tutte.html:13
-#: templates/individual_match/create_proposal.html:62
+#: templates/individual_match/create_proposal.html:71
 #: templates/player/playoff_invitation.html:23
 msgid "Quando"
 msgstr ""
@@ -12858,10 +12849,9 @@ msgstr ""
 #: templates/admin/campionato_wizard_step2.html:177
 #: templates/admin/gara_create_standalone.html:468
 #: templates/admin/gara_edit_avviata.html:136
+#: templates/components/_a_cosa_giocate.html:109
 #: templates/components/_gara_edit_form.html:370
-#: templates/individual_match/create_proposal.html:164
 #: templates/individual_match/edit_match.html:96
-#: templates/individual_match/quick_match.html:172
 #: templates/individual_match/scored_match.html:116
 msgid "Regola di inizio"
 msgstr ""
@@ -14428,10 +14418,9 @@ msgid "Torna alle sale"
 msgstr ""
 
 #: templates/admin/venue_detail.html:30
+#: templates/components/_a_cosa_giocate.html:92
 #: templates/individual_match/availability.html:125
-#: templates/individual_match/create_proposal.html:88
 #: templates/individual_match/edit_match.html:51
-#: templates/individual_match/quick_match.html:155
 #: templates/individual_match/scored_match.html:110
 #: templates/player/venue_detail.html:12
 msgid "Sala biliardo"
@@ -17038,6 +17027,152 @@ msgstr ""
 msgid "Annulla l'ultima"
 msgstr ""
 
+#: templates/components/_a_cosa_giocate.html:13
+#: templates/components/_a_cosa_giocate.html:20
+#: templates/components/_campo_limite_fase_finale.html:42
+#: templates/direttore/preparazione/_turni.html:121
+msgid "Senza limite"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:14
+#, python-format
+msgid "%(sets)s set da %(racks)s"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:15
+#: templates/direttore/preparazione/_turni.html:206
+#, python-format
+msgid "Al %(n)s"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:16
+#, python-format
+msgid "Esattamente %(n)s"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:20
+#: templates/components/_a_cosa_giocate.html:28
+#: templates/components/_a_cosa_giocate.html:33
+#: templates/components/_a_cosa_giocate.html:38
+#: templates/components/_a_cosa_giocate.html:47
+msgid "Cambia"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:20
+#, python-brace-format
+msgid "Al {n}"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:20
+#, python-brace-format
+msgid "Esattamente {n}"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:20
+#, python-brace-format
+msgid "{sets} set da {n}"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:21
+msgid "A cosa giocate"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:22
+msgid "È già pronto: tocca quello che vuoi cambiare."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:41
+msgid "Apertura"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:66
+#: templates/individual_match/edit_match.html:69
+msgid "Set singolo"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:66
+#: templates/individual_match/edit_match.html:69
+#: templates/individual_match/scored_match.html:96
+msgid "Una partita sola, alla distanza scelta."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:67
+#: templates/direttore/preparazione/_turni.html:111
+#: templates/individual_match/edit_match.html:70
+msgid "Multi-set"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:67
+#: templates/individual_match/edit_match.html:70
+msgid "Più set: vince chi ne conquista N."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:68
+#: templates/individual_match/edit_match.html:71
+#: templates/individual_match/match_detail.html:278
+#: templates/individual_match/scored_match.html:97
+#: templates/public/schermo_sala.html:140
+msgid "Libero"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:68
+#: templates/individual_match/edit_match.html:71
+msgid "Senza limite: la partita si chiude quando volete."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:75
+#: templates/individual_match/edit_match.html:76
+#: templates/individual_match/scored_match.html:102
+msgid "triangoli per vincere"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:79
+#: templates/individual_match/edit_match.html:77
+#: templates/individual_match/scored_match.html:103
+msgid "Come si chiude"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:80
+#: templates/direttore/preparazione/_turni.html:143
+#: templates/individual_match/edit_match.html:78
+#: templates/individual_match/scored_match.html:104
+msgid "Al N"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:80
+#: templates/individual_match/edit_match.html:78
+#: templates/individual_match/scored_match.html:104
+msgid "Vince chi arriva primo alla distanza."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:81
+#: templates/individual_match/edit_match.html:79
+#: templates/individual_match/scored_match.html:105
+msgid "Esattamente N"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:81
+#: templates/individual_match/edit_match.html:79
+#: templates/individual_match/scored_match.html:105
+msgid "Si giocano tutti i triangoli: vince chi ne ha di più."
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:86
+#: templates/individual_match/edit_match.html:84
+msgid "Set da vincere"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:87
+#: templates/individual_match/edit_match.html:85
+msgid "set per vincere la sfida"
+msgstr ""
+
+#: templates/components/_a_cosa_giocate.html:94
+#: templates/individual_match/edit_match.html:53
+#: templates/individual_match/scored_match.html:112
+msgid "es. Sala Regina, Udine"
+msgstr ""
+
 #: templates/components/_acchito_verticale.html:11
 #: templates/components/_acchito_verticale.html:17
 #: templates/components/_match_scoreboard.html:283
@@ -18069,13 +18204,6 @@ msgid ""
 "«esattamente N» triangoli."
 msgstr ""
 
-#: templates/components/_campo_limite_fase_finale.html:42
-#: templates/direttore/preparazione/_turni.html:121
-#: templates/individual_match/quick_match.html:39
-#: templates/individual_match/quick_match.html:293
-msgid "Senza limite"
-msgstr ""
-
 #: templates/components/_campo_limite_fase_finale.html:43
 msgid "Un limite diverso"
 msgstr ""
@@ -18446,7 +18574,6 @@ msgid ""
 msgstr ""
 
 #: templates/components/_distance_configurator.html:26
-#: templates/individual_match/create_proposal.html:139
 msgid "Triangoli per set"
 msgstr ""
 
@@ -18967,7 +19094,8 @@ msgid "Aggiungi iscritto"
 msgstr ""
 
 #: templates/components/_gara_inscriptions.html:74
-#: templates/individual_match/quick_match.html:287
+#: templates/individual_match/create_proposal.html:36
+#: templates/individual_match/quick_match.html:170
 #: templates/individual_match/scored_match.html:152
 msgid "Nessun giocatore con questo nome."
 msgstr ""
@@ -20376,8 +20504,8 @@ msgid "Modifica il video"
 msgstr ""
 
 #: templates/components/_match_video.html:60
-#: templates/individual_match/create_proposal.html:189
-#: templates/individual_match/quick_match.html:259
+#: templates/individual_match/create_proposal.html:113
+#: templates/individual_match/quick_match.html:141
 #: templates/individual_match/scored_match.html:76
 msgid "Es. Finale della prima giornata, serie C"
 msgstr ""
@@ -20657,7 +20785,7 @@ msgid ""
 msgstr ""
 
 #: templates/components/_nome_giocatore.html:31
-#: templates/individual_match/quick_match.html:289
+#: templates/individual_match/quick_match.html:172
 #: templates/individual_match/scored_match.html:156
 msgid "non registrato"
 msgstr ""
@@ -21227,7 +21355,6 @@ msgid "Ha rifiutato"
 msgstr ""
 
 #: templates/components/_proposal_labels.html:49
-#: templates/individual_match/create_proposal.html:44
 msgid "Invito diretto"
 msgstr ""
 
@@ -25425,13 +25552,6 @@ msgstr ""
 msgid "(default)"
 msgstr ""
 
-#: templates/direttore/preparazione/_turni.html:111
-#: templates/individual_match/create_proposal.html:117
-#: templates/individual_match/edit_match.html:70
-#: templates/individual_match/quick_match.html:130
-msgid "Multi-set"
-msgstr ""
-
 #: templates/direttore/preparazione/_turni.html:118
 #: templates/direttore/preparazione/_turni.html:175
 msgid "Limite di tempo"
@@ -25450,16 +25570,7 @@ msgstr ""
 msgid "Minuti diversi"
 msgstr ""
 
-#: templates/direttore/preparazione/_turni.html:143
-#: templates/individual_match/create_proposal.html:129
-#: templates/individual_match/edit_match.html:78
-#: templates/individual_match/quick_match.html:143
-#: templates/individual_match/scored_match.html:104
-msgid "Al N"
-msgstr ""
-
 #: templates/direttore/preparazione/_turni.html:164
-#: templates/individual_match/create_proposal.html:99
 #: templates/individual_match/edit_match.html:48
 #: templates/individual_match/scored_match.html:84
 msgid "Come si gioca"
@@ -25470,12 +25581,6 @@ msgid ""
 "Il turno modificato si distingue con la pastiglia. Gli esercizi si "
 "giocano dopo il turno indicato, mentre gli altri finiscono, e fanno una "
 "classifica a parte."
-msgstr ""
-
-#: templates/direttore/preparazione/_turni.html:206
-#: templates/individual_match/quick_match.html:41
-#, python-format
-msgid "Al %(n)s"
 msgstr ""
 
 #: templates/direttore/preparazione/_turni.html:207
@@ -27096,232 +27201,134 @@ msgstr ""
 msgid "Trova giocatori disponibili"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:5
-#: templates/individual_match/create_proposal.html:20
-#: templates/individual_match/proposals.html:15
-msgid "Nuova proposta"
+#: templates/individual_match/create_proposal.html:4
+#: templates/individual_match/create_proposal.html:12
+#: templates/individual_match/dashboard.html:243
+#: templates/individual_match/matches.html:18
+#: templates/individual_match/matches.html:132
+msgid "Fissa una sfida"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:22
+#: templates/individual_match/create_proposal.html:14
 #, python-format
 msgid "Rivincita con %(name)s"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:23
-msgid "Inviti un altro giocatore a una partita"
+#: templates/individual_match/create_proposal.html:15
+msgid "Con chi, quando e a cosa"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:42
-#: templates/individual_match/scored_match.html:38
-msgid "Chi gioca"
+#: templates/individual_match/create_proposal.html:30
+#, python-brace-format
+msgid "Proponi {quando} a {nome}"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:45
-msgid ""
-"Scegli tu i giocatori: ricevono una notifica e il primo che accetta gioca"
-" con te."
+#: templates/individual_match/create_proposal.html:30
+#, python-brace-format
+msgid "Proponi {quando} a {nome} e {altro}"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:47
-msgid "Aperto a tutti"
+#: templates/individual_match/create_proposal.html:31
+#, python-brace-format
+msgid "Proponi {quando} a {n} giocatori"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:48
-msgid ""
-"Visibile a tutta la community: la prende chi vuole. Utile per trovare "
-"avversari nuovi."
+#: templates/individual_match/create_proposal.html:31
+#, python-brace-format
+msgid "Proponi {quando} a tutti"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:53
-msgid "Giocatori da invitare"
+#: templates/individual_match/create_proposal.html:32
+#, python-brace-format
+msgid "Proponi {quando}"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:55
-#: templates/individual_match/create_proposal.html:227
-msgid "Seleziona giocatori..."
+#: templates/individual_match/create_proposal.html:33
+msgid "Scegli chi vuoi sfidare."
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:56
-msgid "Cerca fra i giocatori con cui hai già giocato"
+#: templates/individual_match/create_proposal.html:33
+msgid "Scegli in che sala giocate."
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:65
+#: templates/individual_match/create_proposal.html:34
+msgid "Quell'ora è già passata: scegline un'altra."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:35
+#, python-brace-format
+msgid "Punto verde: {nome} ha detto di esserci."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:35
+msgid "Punto verde: qualcuno di loro ha detto di esserci."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:36
+msgid "La ricerca non risponde: riprova fra un momento."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:43
+msgid "Con chi"
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:49
+msgid "Chiunque"
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:60
+msgid "La vedono tutti: gioca con te il primo che accetta."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:61
+msgid "Ricevono tutti l'invito: gioca con te il primo che accetta."
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:64
+msgid "Cerca un altro giocatore"
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:86
+msgid "Un altro giorno o un'altra ora"
+msgstr ""
+
+#: templates/individual_match/create_proposal.html:88
 msgid "Data e ora"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:71
-msgid "La proposta scade"
+#: templates/individual_match/create_proposal.html:103
+msgid "Messaggio, descrizione e scadenza"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:74
-msgid "Mai (sfida immediata)"
+#: templates/individual_match/create_proposal.html:105
+msgid "Messaggio per chi inviti"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:75
-msgid "1 ora prima della sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:76
-msgid "2 ore prima della sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:77
-msgid "6 ore prima della sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:78
-msgid "24 ore prima della sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:79
-msgid "48 ore prima della sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:81
-msgid "Dopo quel momento nessuno può più accettarla"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:90
-#: templates/individual_match/edit_match.html:53
-#: templates/individual_match/quick_match.html:157
-#: templates/individual_match/scored_match.html:112
-msgid "es. Sala Regina, Udine"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:94
-msgid "Scegli una sala verificata o scrivine una nuova"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:116
-#: templates/individual_match/edit_match.html:69
-#: templates/individual_match/quick_match.html:129
-msgid "Set singolo"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:116
-#: templates/individual_match/edit_match.html:69
-#: templates/individual_match/quick_match.html:129
-#: templates/individual_match/scored_match.html:96
-msgid "Una partita sola, alla distanza scelta."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:117
-#: templates/individual_match/edit_match.html:70
-#: templates/individual_match/quick_match.html:130
-msgid "Più set: vince chi ne conquista N."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:118
-#: templates/individual_match/edit_match.html:71
-#: templates/individual_match/match_detail.html:278
-#: templates/individual_match/quick_match.html:131
-#: templates/individual_match/scored_match.html:97
-#: templates/public/schermo_sala.html:140
-msgid "Libero"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:118
-#: templates/individual_match/edit_match.html:71
-#: templates/individual_match/quick_match.html:131
-msgid "Senza limite: la partita si chiude quando volete."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:125
-#: templates/individual_match/edit_match.html:76
-#: templates/individual_match/quick_match.html:138
-#: templates/individual_match/scored_match.html:102
-msgid "triangoli per vincere"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:128
-#: templates/individual_match/edit_match.html:77
-#: templates/individual_match/quick_match.html:142
-#: templates/individual_match/scored_match.html:103
-msgid "Come si chiude"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:129
-#: templates/individual_match/edit_match.html:78
-#: templates/individual_match/quick_match.html:143
-#: templates/individual_match/scored_match.html:104
-msgid "Vince chi arriva primo alla distanza."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:130
-#: templates/individual_match/edit_match.html:79
-#: templates/individual_match/quick_match.html:144
-#: templates/individual_match/scored_match.html:105
-msgid "Esattamente N"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:130
-#: templates/individual_match/edit_match.html:79
-#: templates/individual_match/quick_match.html:144
-#: templates/individual_match/scored_match.html:105
-msgid "Si giocano tutti i triangoli: vince chi ne ha di più."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:136
-#: templates/individual_match/edit_match.html:84
-#: templates/individual_match/quick_match.html:149
-msgid "Set da vincere"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:138
-#: templates/individual_match/edit_match.html:85
-#: templates/individual_match/quick_match.html:150
-msgid "set per vincere la sfida"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:141
-msgid "triangoli per vincere un set"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:149
-msgid "Sfida senza limite: la chiuderete a mano quando volete."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:186
-msgid "Descrizione della partita (facoltativa)"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:194
-#: templates/individual_match/discover_players.html:47
-msgid "Messaggio (opzionale)"
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:196
+#: templates/individual_match/create_proposal.html:107
 msgid "Se ti va bene giovedì porto io le bilie…"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:205
-msgid "Invia la proposta"
+#: templates/individual_match/create_proposal.html:110
+msgid "Descrizione della partita"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:208
-msgid "Chi la riceve ha una notifica e decide se accettare"
+#: templates/individual_match/create_proposal.html:116
+msgid "Si può rispondere fino a"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:222
-msgid "Devi selezionare almeno un giocatore per un invito diretto"
+#: templates/individual_match/create_proposal.html:119
+msgid "Sempre, anche dopo l'ora della sfida"
 msgstr ""
 
-#: templates/individual_match/create_proposal.html:223
-msgid "Sei sicuro di voler creare questa proposta di sfida?"
-msgstr ""
+#: templates/individual_match/create_proposal.html:121
+#, python-format
+msgid "%(num)d ora prima"
+msgid_plural "%(num)d ore prima"
+msgstr[0] ""
+msgstr[1] ""
 
-#: templates/individual_match/create_proposal.html:224
-#, python-brace-format
-msgid "Vince chi arriva primo a {distance} triangoli."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:225
-#, python-brace-format
-msgid "Si giocano {distance} triangoli: vince chi ne ha di più."
-msgstr ""
-
-#: templates/individual_match/create_proposal.html:226
-msgid "Non hai ancora giocato con nessuno. Crea prima una proposta aperta!"
+#: templates/individual_match/create_proposal.html:128
+msgid "Proponi la sfida"
 msgstr ""
 
 #: templates/individual_match/dashboard.html:40
@@ -27430,12 +27437,6 @@ msgstr ""
 msgid "Tieni tu il referto TPA: a fine partita confermano loro"
 msgstr ""
 
-#: templates/individual_match/dashboard.html:243
-#: templates/individual_match/matches.html:18
-#: templates/individual_match/matches.html:132
-msgid "Fissa una sfida"
-msgstr ""
-
 #: templates/individual_match/dashboard.html:250
 msgid ""
 "Al centro ci sei tu. Più la bilia è vicina, meno tempo è passato; più è "
@@ -27492,6 +27493,10 @@ msgstr ""
 
 #: templates/individual_match/discover_players.html:10
 msgid "Chi è disponibile, sala per sala"
+msgstr ""
+
+#: templates/individual_match/discover_players.html:47
+msgid "Messaggio (opzionale)"
 msgstr ""
 
 #: templates/individual_match/discover_players.html:49
@@ -27672,17 +27677,17 @@ msgid "La contesto"
 msgstr ""
 
 #: templates/individual_match/match_detail.html:139
-#: templates/individual_match/quick_match.html:242
+#: templates/individual_match/quick_match.html:124
 msgid "Tengo il referto TPA"
 msgstr ""
 
 #: templates/individual_match/match_detail.html:140
-#: templates/individual_match/quick_match.html:243
+#: templates/individual_match/quick_match.html:125
 msgid "Si annota turno per turno e il punteggio viene da lì: niente «+1» a mano."
 msgstr ""
 
 #: templates/individual_match/match_detail.html:142
-#: templates/individual_match/quick_match.html:245
+#: templates/individual_match/quick_match.html:127
 msgid "Va deciso adesso: a triangoli già segnati il referto non si apre più."
 msgstr ""
 
@@ -27868,8 +27873,8 @@ msgid "Le mie sfide"
 msgstr ""
 
 #: templates/individual_match/matches.html:15
-#: templates/individual_match/quick_match.html:6
-#: templates/individual_match/quick_match.html:20
+#: templates/individual_match/quick_match.html:5
+#: templates/individual_match/quick_match.html:19
 msgid "Avvio rapido"
 msgstr ""
 
@@ -28077,6 +28082,10 @@ msgstr ""
 msgid "Proposte di sfida"
 msgstr ""
 
+#: templates/individual_match/proposals.html:15
+msgid "Nuova proposta"
+msgstr ""
+
 #: templates/individual_match/proposals.html:86
 msgid "Aperte"
 msgstr ""
@@ -28143,118 +28152,77 @@ msgid ""
 "compare qui."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:21
+#: templates/individual_match/quick_match.html:20
 msgid "La partita che state giocando adesso"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:40
-#, python-format
-msgid "%(sets)s set da %(racks)s"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:42
-#, python-format
-msgid "Esattamente %(n)s"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:50
+#: templates/individual_match/quick_match.html:41
 msgid "Stai già giocando"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:71
+#: templates/individual_match/quick_match.html:62
 msgid "Se cercavi una di queste, torna lì invece di aprirne un'altra."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:85
-msgid "A cosa giocate"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:91
-#: templates/individual_match/quick_match.html:96
-#: templates/individual_match/quick_match.html:101
-#: templates/individual_match/quick_match.html:110
-#: templates/individual_match/quick_match.html:290
-msgid "Cambia"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:104
-msgid "Apertura"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:192
+#: templates/individual_match/quick_match.html:74
 msgid "Chi hai davanti"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:211
+#: templates/individual_match/quick_match.html:93
 msgid "Un altro giocatore"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:211
+#: templates/individual_match/quick_match.html:93
 msgid "Cerca il giocatore"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:213
-#: templates/individual_match/quick_match.html:286
+#: templates/individual_match/quick_match.html:95
+#: templates/individual_match/quick_match.html:169
 #: templates/individual_match/scored_match.html:42
 #: templates/individual_match/scored_match.html:55
 #: templates/individual_match/scored_match.html:151
 msgid "Cerca per nome..."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:220
+#: templates/individual_match/quick_match.html:102
 #: templates/individual_match/scored_match.html:44
 #: templates/individual_match/scored_match.html:57
 msgid "Non ha un account? Aggiungilo"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:223
+#: templates/individual_match/quick_match.html:105
 msgid "Nome del giocatore da aggiungere"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:225
+#: templates/individual_match/quick_match.html:107
 msgid "Cognome del giocatore da aggiungere"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:229
+#: templates/individual_match/quick_match.html:111
 msgid ""
 "La partita finisce nel suo storico e nel tuo. Se non è registrato si "
 "chiude con la tua firma e conta fra «Tutte»."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:255
+#: templates/individual_match/quick_match.html:137
 msgid "Aggiungi una descrizione"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:268
+#: templates/individual_match/quick_match.html:150
 msgid "Inizia a segnare"
 msgstr ""
 
-#: templates/individual_match/quick_match.html:271
+#: templates/individual_match/quick_match.html:153
 msgid "Nessuno deve accettare: a fine partita confermate il risultato in due."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:285
+#: templates/individual_match/quick_match.html:168
 msgid "Scegli chi hai davanti prima di iniziare."
 msgstr ""
 
-#: templates/individual_match/quick_match.html:288
+#: templates/individual_match/quick_match.html:171
 #: templates/individual_match/scored_match.html:153
 msgid "Scrivi almeno due lettere."
-msgstr ""
-
-#: templates/individual_match/quick_match.html:294
-#, python-brace-format
-msgid "Al {n}"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:295
-#, python-brace-format
-msgid "Esattamente {n}"
-msgstr ""
-
-#: templates/individual_match/quick_match.html:296
-#, python-brace-format
-msgid "{sets} set da {n}"
 msgstr ""
 
 #: templates/individual_match/revisione.html:12
@@ -28335,6 +28303,10 @@ msgstr ""
 
 #: templates/individual_match/scored_match.html:21
 msgid "Tieni tu il referto, loro confermano a fine partita"
+msgstr ""
+
+#: templates/individual_match/scored_match.html:38
+msgid "Chi gioca"
 msgstr ""
 
 #: templates/individual_match/scored_match.html:41

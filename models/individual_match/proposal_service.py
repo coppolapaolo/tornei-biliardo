@@ -28,6 +28,18 @@ from ..location.models import UserLocationAvailability
 logger = logging.getLogger(__name__)
 
 
+def scadenza_della_proposta(scheduled_at: datetime, ore_prima: int) -> datetime:
+    """Fino a quando si può rispondere: ``ore_prima`` della sfida, 0 per sempre.
+
+    Una sfida proposta per stasera con «24 ore prima» nascerebbe già scaduta:
+    in quel caso si può rispondere fino all'ora della sfida.
+    """
+    if ore_prima == 0:
+        return scheduled_at + timedelta(days=365)
+    scadenza = scheduled_at - timedelta(hours=ore_prima)
+    return scadenza if scadenza > utc_now() else scheduled_at
+
+
 class ProposalService:
     """Service for match proposal creation and management."""
 

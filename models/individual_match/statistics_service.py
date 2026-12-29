@@ -17,7 +17,7 @@ from .models import (
 )
 from ..certificazione import Vista
 from ..location.models import BilliardHall, UserLocationAvailability
-from ..partite.lettura import avversari_di, esiti_delle_sfide_di, sfide_di
+from ..partite.lettura import esiti_delle_sfide_di, sfide_di
 from ..status_enum import MatchStatus
 from ..user.models import User
 
@@ -205,39 +205,3 @@ class IndividualMatchStatisticsService:
             )
         }
         return [attivi[id_] for id_ in ordinati if id_ in attivi]
-
-    @staticmethod
-    def get_eligible_opponents(user_id: int) -> List[User]:
-        """Get all unique opponents who can receive a proposal.
-
-        Chi non è ancora registrato (ADR-085) resta fuori: a una proposta non
-        saprebbe rispondere.
-
-        Includes opponents from:
-        - Individual matches (completed/validated)
-        - Tournament/gara matches (completed/validated)
-
-        Returns users ordered alphabetically by username.
-
-        Args:
-            user_id: The user to find opponents for
-
-        Returns:
-            List of registered User objects,
-            ordered alphabetically by username
-        """
-        opponent_ids = avversari_di(user_id)
-
-        if not opponent_ids:
-            return []
-
-        users = (
-            User.query.filter(
-                User.id.in_(list(opponent_ids)),
-                User.deleted_at.is_(None),
-            )
-            .order_by(User.username)
-            .all()
-        )
-
-        return [u for u in users if not u.is_placeholder]

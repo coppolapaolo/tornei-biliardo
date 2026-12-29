@@ -510,7 +510,6 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "individual_match.proposal_detail": {"player", "director"},
     "individual_match.create_proposal": {"player", "director"},
     "individual_match.search_players": {"player", "director"},
-    "individual_match.get_opponents": {"player", "director"},
     "individual_match.accept_proposal": {"player", "director"},
     "individual_match.cancel_proposal": {"player", "director"},
     "individual_match.delete_proposal": {"player", "director"},

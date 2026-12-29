@@ -1134,9 +1134,17 @@ hints:
     label: "A cosa giocate"
     short: "Disciplina, distanza e sala sono già quelle dell'ultima partita. Se vanno bene non tocchi niente; ogni tessera si tocca per cambiarla."
     anchor: sfida-riepilogo-rapido
-    screens: [individual_match.quick_match]
+    screens: [individual_match.quick_match, individual_match.create_proposal]
     page: partite_amichevoli
     section: avvio-rapido
+
+  - id: sfida.con_chi
+    label: "Con chi"
+    short: "Tocca chi vuoi sfidare, o cercalo per nome. Se ne inviti più d'uno gioca il primo che accetta; «Chiunque» apre la proposta a tutti."
+    anchor: fissa-con-chi
+    screens: [individual_match.create_proposal]
+    page: partite_amichevoli
+    section: proporre
 
   - id: sfida.referto_all_avvio
     label: "Tengo il referto TPA"

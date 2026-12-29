@@ -6503,3 +6503,43 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-ripiego .c7-card { padding: 0; background: none; }
 .c7-ripiego .c7-stack { margin-top: 0 !important; }
 .c7-ripiego > .c7-stack { gap: 24px; }
+
+/* --------------------------------------------------------------------------
+   «Fissa una sfida»
+   -------------------------------------------------------------------------- */
+
+/* Le persone in una fila che scorre: si spunta il tondo, non un quadratino. */
+.c7-persone { display: flex; gap: 6px; margin: 12px -4px 0; padding: 4px 4px 2px; overflow-x: auto; scrollbar-width: none; }
+.c7-persona { position: relative; flex: 0 0 74px; display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.c7-persona input { position: absolute; opacity: 0; pointer-events: none; }
+.c7-persona .c7-avatar { width: 54px; height: 54px; background: var(--c7-bg); color: var(--c7-ink-soft); font-size: calc(16 * var(--c7-tpx-lento)); transition: transform var(--c7-dur-quick) var(--c7-ease); }
+.c7-persona:active .c7-avatar { transform: scale(var(--c7-press)); transition-duration: 0ms; }
+.c7-persona:has(input:checked) .c7-avatar { background: var(--c7-ink); color: var(--c7-on-ink); }
+.c7-persona:has(input:focus-visible) .c7-avatar { outline: 2px solid var(--c7-accent); outline-offset: 2px; }
+.c7-persona__nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; }
+.c7-persona:has(input:checked) .c7-persona__nome { font-weight: 800; }
+
+.c7-cerca-persona { margin-top: 12px; }
+.c7-cerca-persona__trovati { margin-top: 6px; padding: 6px; border-radius: var(--c7-r-control); background: var(--c7-bg); font-size: calc(14 * var(--c7-tpx)); }
+.c7-cerca-persona__trovati button { display: block; width: 100%; min-height: var(--c7-touch); padding: 8px 12px; border: 0; background: none; color: var(--c7-ink); font-weight: 700; text-align: left; }
+
+/* La settimana che viene: un tocco sceglie il giorno, il punto dice chi c'è. */
+.c7-settimana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.c7-settimana__giorno {
+  position: relative; min-height: 66px; padding: 8px 0 16px; border: 0; border-radius: var(--c7-r-control);
+  background: var(--c7-bg); color: var(--c7-ink-soft); line-height: 1.15;
+  font-size: calc(12 * var(--c7-tpx-lento)); font-weight: 700;
+}
+.c7-settimana__giorno b { display: block; font-family: var(--c7-font-mono); font-size: calc(18 * var(--c7-tpx-lento)); font-weight: 800; color: var(--c7-ink); }
+.c7-settimana__giorno.is-disponibile::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--c7-ok); }
+.c7-orari { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.c7-orari__ora { min-height: var(--c7-touch); padding: 0; border: 0; border-radius: var(--c7-r-pill); background: var(--c7-bg); color: var(--c7-ink); font-family: var(--c7-font-mono); font-size: calc(14 * var(--c7-tpx)); font-weight: 800; }
+.c7-orari__ora:disabled { opacity: .4; }
+.c7-settimana__giorno[aria-pressed="true"], .c7-settimana__giorno[aria-pressed="true"] b,
+.c7-orari__ora[aria-pressed="true"] { background: var(--c7-ink); color: var(--c7-on-ink); }
+
+/* Una riga che si apre su ciò che si tocca di rado. */
+.c7-altro > summary { min-height: var(--c7-touch); display: flex; align-items: center; gap: 8px; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; cursor: pointer; }
+.c7-altro > summary::after { content: "\f078"; margin-left: auto; font: 900 calc(12 * var(--c7-tpx)) "Font Awesome 6 Free"; color: var(--c7-ink-faint); }
+.c7-altro[open] > summary::after { content: "\f077"; }
+.c7-altro > div + div { margin-top: 14px; }

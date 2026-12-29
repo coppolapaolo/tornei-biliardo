@@ -27,6 +27,10 @@ anche le partite di gara.
   si gioca `fine_di` risponde `None` e la pagina resta il segnapunti. Quando i
   triangoli non danno il punteggio, come dopo un forfait o a set, il racconto e
   il disegno non ci sono.
+- `proporre.py`: «Fissa una sfida», cioè chi si può invitare e in che giorni ha
+  detto di esserci, l'ora da cui si parte e il gioco dell'ultima volta. «A cosa
+  giocate» è lo stesso riquadro dell'avvio rapido, e i due moduli diventano una
+  configurazione con lo stesso `QuickMatchService.resolve_settings`.
 
 Che cosa si può fare di una sfida o di una proposta resta deciso in
 `models/individual_match/`; quali partite contano, in `models/certificazione.py`.

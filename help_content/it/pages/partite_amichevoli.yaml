@@ -183,27 +183,34 @@ blocks:
     items:
       - title: "Apri Sfide e tocca «Fissa una sfida»"
         text: "Su telefono, «Sfide» è nella barra in fondo allo schermo; su computer, «Sfide individuali» nella colonna di sinistra."
-      - title: "Scegli l'avversario"
+      - title: "Con chi"
         text: >-
-          Cerca il giocatore per nome. Puoi anche lasciare la proposta
-          **aperta**: ricevono un avviso i giocatori che in quella sala hanno
-          già giocato un'amichevole o si sono detti disponibili, e la prende
-          chi risponde per primo.
+          Tocca uno degli avversari di sempre, o cerca per nome qualunque
+          giocatore registrato. Puoi invitarne più d'uno: gioca con te il primo
+          che accetta. Con **Chiunque** la proposta è aperta a tutti, e
+          ricevono un avviso i giocatori che in quella sala hanno già giocato
+          un'amichevole o si sono detti disponibili.
         shot: proposta-nuova
-      - title: "Indica dove e quando"
+      - title: "Quando"
         text: >-
-          Sala, data e ora. Se la sala è fra quelle registrate nell'app,
-          sceglila dall'elenco: comparirà con indirizzo e numero di tavoli. Se
-          vuoi, scrivi anche la **descrizione della partita**: passa alla sfida
-          quando l'avversario accetta. Il messaggio, più sotto, resta invece
-          sulla proposta.
-      - title: "Scegli il formato"
+          Tocca un giorno della settimana che viene e un'ora. Il **punto
+          verde** segna i giorni in cui chi inviti ha detto di esserci. Per una
+          data più lontana, o un'altra ora, apri **Un altro giorno o un'altra
+          ora**.
+      - title: "A cosa giocate"
         text: >-
-          Disciplina (palla 8, palla 9…) e distanza, cioè a quanti triangoli si
-          vince. Sono le stesse scelte di una gara, spiegate in [Formati di
+          Disciplina, distanza e sala sono già quelle dell'ultima partita:
+          tocca una tessera per cambiarla. Le scelte sono le stesse di una
+          gara, spiegate in [Formati di
           gioco](/aiuto/approfondimenti/formati_di_gioco).
-      - title: "Invia"
+      - title: "Se vuoi, aggiungi due righe"
         text: >-
+          In **Messaggio, descrizione e scadenza** scrivi qualcosa a chi
+          inviti, dai un nome alla partita (passa alla sfida quando
+          l'avversario accetta) e decidi fino a quando si può rispondere.
+      - title: "Tocca il pulsante in fondo"
+        text: >-
+          Dice cosa stai per mandare, per esempio «Proponi gio 31 a Davide».
           L'avversario riceve una notifica e può accettare o rifiutare. In tutti
           e due i casi ti arriva la risposta: se accetta trovi la partita fra
           quelle da giocare, se rifiuta te lo dice una notifica. Finché non

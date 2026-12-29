@@ -18,6 +18,8 @@ Il primo di questi bordi era rotto, e si vede solo qui: cfr.
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import pytest
 
 from models.base import utc_now
@@ -292,12 +294,18 @@ class TestLaPropostaScaduta:
     def _proposta_scaduta(sfida: SfidaDriver, invitati) -> int:
         """Una proposta la cui finestra è già passata.
 
-        `expires_at = scheduled_at - expires_hours` (route della proposta):
-        un appuntamento a domani con una finestra di due giorni scade *ieri*.
-        Passare da lì e non dal DB è il punto: è così che la finestra si
-        calcola davvero, fusi orari compresi (ADR-043).
+        Dal modulo non si può più ottenere, perché una proposta non nasce
+        scaduta: il tempo che passa si scrive nel DB.
         """
-        return sfida.proponi(invitati, expires_hours="48")
+        from models import db
+        from models.individual_match.models import MatchProposal
+
+        proposta_id = sfida.proponi(invitati)
+        proposta = db.session.get(MatchProposal, proposta_id)
+        assert proposta is not None
+        proposta.expires_at = utc_now() - timedelta(minutes=1)
+        db.session.commit()
+        return proposta_id
 
     def test_scaduta_non_si_accetta_piu(self, sfida: SfidaDriver):
         io_, invitato = sfida.crea_giocatori(2)
@@ -312,11 +320,12 @@ class TestLaPropostaScaduta:
         assert risposta.status_code == 400
         assert sfida.quante_partite() == 0
 
-    def test_la_finestra_e_gia_chiusa_alla_nascita(self, sfida: SfidaDriver):
-        """Il fatto grezzo, per non dipendere dall'orologio del test."""
+    def test_una_proposta_non_nasce_scaduta(self, sfida: SfidaDriver):
+        """«48 ore prima» per una sfida di domani scadeva ieri: l'invito partiva
+        e nessuno poteva accettarlo. Ora si risponde fino all'ora della sfida."""
         io_, invitato = sfida.crea_giocatori(2)
         sfida.entra(io_)
-        proposta_id = self._proposta_scaduta(sfida, [invitato])
+        proposta_id = sfida.proponi([invitato], expires_hours="48")
 
         from models.individual_match.models import MatchProposal
         from models import db
@@ -324,8 +333,8 @@ class TestLaPropostaScaduta:
         db.session.expire_all()
         proposta = db.session.get(MatchProposal, proposta_id)
         assert proposta is not None
-        assert proposta.expires_at < utc_now()
-        assert proposta.is_expired() is True
+        assert proposta.expires_at == proposta.scheduled_at
+        assert proposta.is_expired() is False
 
     def test_una_proposta_viva_invece_si_accetta(self, sfida: SfidaDriver):
         """Il termine di paragone: la stessa strada, con la finestra aperta."""
