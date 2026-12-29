@@ -122,6 +122,7 @@ class IndividualMatchStatisticsService:
             m
             for m in all_matches
             if m.status in [MatchStatus.SCHEDULED, MatchStatus.IN_PROGRESS]
+            and not m.is_unplayed
         ]
         # Una partita che aspetta solo una firma non è «da giocare»: proporre
         # «Continua» su una sfida già finita mandava al segnapunti di una

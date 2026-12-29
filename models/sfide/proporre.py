@@ -11,6 +11,7 @@ from typing import Any, Dict, FrozenSet, List, Mapping, Sequence
 from flask_babel import format_date
 
 from models.base import utc_now
+from models.individual_match.proposal_models import MatchProposal
 from models.individual_match.quick_match_service import QuickMatchService
 from models.individual_match.statistics_service import (
     IndividualMatchStatisticsService,
@@ -99,6 +100,36 @@ def modulo_di(
         adesso=adesso,
         gioco={**QuickMatchService.get_defaults(domanda.user_id), **(gioco or {})},
     )
+
+
+def valori_per_un_altra_data(
+    proposta: MatchProposal, domanda: Domanda
+) -> Dict[str, Any]:
+    """I campi del modulo per chi risponde «Altra data» a ``proposta``.
+
+    Stesso gioco e stessa sala; il giorno dopo, alla stessa ora. Il messaggio
+    no: era di chi ha proposto.
+    """
+    formato = "free" if proposta.distance is None else "single"
+    adesso = to_local_naive(utc_now(), domanda.fuso)
+    il_giorno_dopo = to_local_naive(proposta.scheduled_at, domanda.fuso) + timedelta(
+        days=1
+    )
+    return {
+        "altra_data": proposta.id,
+        "scheduled_at": max(il_giorno_dopo, _quando_proposto(adesso)).isoformat(
+            timespec="minutes"
+        ),
+        "location": proposta.location_display,
+        "discipline": proposta.discipline,
+        "match_format": "multi" if proposta.is_multi_set else formato,
+        "distance": proposta.distance,
+        "match_distance": proposta.match_distance,
+        "is_race_to": proposta.is_race_to,
+        "break_rule": proposta.break_rule,
+        "start_rule": proposta.start_rule,
+        "match_description": proposta.match_description,
+    }
 
 
 def giorni_dichiarati(user_ids: Sequence[int]) -> Dict[int, FrozenSet[int]]:

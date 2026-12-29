@@ -23,6 +23,10 @@ from models.individual_match.pending_confirmation import PendingConfirmationErro
 from models.individual_match.proposal_service import scadenza_della_proposta
 from models.individual_match.quick_match_service import QuickMatchService
 from models.notification.push_service import PushService
+from models.sfide.appuntamento import di_una_proposta
+from models.sfide.proporre import giorni_dichiarati, modulo_di, valori_per_un_altra_data
+from models.sfide.proposte import proposte_di
+from models.statistiche.domanda import Domanda
 from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils.local_time import parse_local_datetime
@@ -41,8 +45,8 @@ logger = logging.getLogger(__name__)
 def proposal_list():
     """List match proposals for current user."""
     try:
-        proposals_data = MatchProposalService.get_user_proposals(current_user.id)
-        return render_template("individual_match/proposals.html", **proposals_data)
+        proposte = proposte_di(Domanda.di(current_user.id))
+        return render_template("individual_match/proposals.html", p=proposte)
     except Exception as e:
         logger.error("Error loading proposals: %s", e, exc_info=True)
         flash(_("Errore interno del server"), "danger")
@@ -73,6 +77,7 @@ def proposal_detail(proposal_id):
             proposal=proposal,
             tratti_avviso=_tratti_avviso(proposal),
             esclusioni=PushService.esclusioni(user_id),
+            appuntamento=di_una_proposta(proposal, Domanda.di(user_id)),
         )
     except Exception as e:
         logger.error("Error loading proposal: %s", e, exc_info=True)
@@ -118,7 +123,6 @@ def search_players():
     )
 
     from models.individual_match.scored_match_service import ScoredMatchService
-    from models.sfide.proporre import giorni_dichiarati
 
     ambito = request.args.get("ambito")
     if ambito == "altri_due" and ScoredMatchService.can_score(current_user):
@@ -159,12 +163,14 @@ def _modulo_della_proposta(
     """Il modulo «Fissa una sfida», coi valori da cui partire.
 
     Sono quelli della partita da rigiocare, oppure quelli appena inviati: un
-    errore non deve costare a chi compila tutto quello che ha scritto.
+    errore non deve costare a chi compila tutto quello che ha scritto. Con
+    ``altra_data`` il modulo risponde a un invito, e a chi va lo dice quello.
     """
     from models.location.sale import elenco_per_i_moduli
-    from models.sfide.proporre import modulo_di
-    from models.statistiche.domanda import Domanda
 
+    invito = _invito_a_cui_rispondo(valori.get("altra_data"))
+    if invito is not None:
+        invitati = [invito.proposer]
     gioco = {k: v for k, v in _come_si_gioca(valori).items() if v is not None}
     modulo = modulo_di(Domanda.di(current_user.id), invitati, gioco)
     return render_template(
@@ -174,7 +180,18 @@ def _modulo_della_proposta(
         sale=elenco_per_i_moduli(),
         valori=valori,
         rematch_opponent=rivincita_con,
+        invito=invito,
     )
+
+
+def _invito_a_cui_rispondo(proposal_id: Any) -> Optional[MatchProposal]:
+    """La proposta a cui si risponde «Altra data», se si può ancora farlo."""
+    if not proposal_id:
+        return None
+    proposta = db.session.get(MatchProposal, int(proposal_id))
+    if proposta is None or not proposta.can_be_accepted_by(current_user.id):
+        return None
+    return proposta if proposta.proposal_type == ProposalType.DIRECT else None
 
 
 def _come_si_gioca(data: Mapping[str, Any]) -> Dict[str, Any]:
@@ -200,6 +217,14 @@ def _come_si_gioca(data: Mapping[str, Any]) -> Dict[str, Any]:
 @RoleRequirement.player_or_director_required
 def create_proposal():
     """Create new match proposal."""
+    if request.method == "GET" and request.args.get("altra_data"):
+        invito = _invito_a_cui_rispondo(request.args.get("altra_data", type=int))
+        if invito is None:
+            flash(_("A questo invito non si può più rispondere."), "warning")
+            return redirect(url_for("individual_match.proposal_list"))
+        return _modulo_della_proposta(
+            valori_per_un_altra_data(invito, Domanda.di(current_user.id))
+        )
     if request.method == "GET":
         avversario = db.session.get(User, request.args.get("opponent_id", 0, type=int))
         return _modulo_della_proposta(
@@ -240,9 +265,7 @@ def create_proposal():
             QuickMatchService.SYSTEM_DEFAULTS, _come_si_gioca(data)
         )
 
-        proposal_data = {
-            "proposer_id": current_user.id,
-            "proposal_type": proposal_type,
+        termini = {
             "location": gioco["location"],
             "billiard_hall_id": gioco["billiard_hall_id"],
             "scheduled_at": scheduled_at,
@@ -256,14 +279,23 @@ def create_proposal():
             "start_rule": gioco["start_rule"],
             "description": data.get("description"),
             "match_description": data.get("match_description"),
-            "invited_user_ids": (
-                [int(uid) for uid in data.getlist("invited_user_ids")]
-                if hasattr(data, "getlist")
-                else data.get("invited_user_ids", [])
-            ),
         }
 
-        proposal = MatchProposalService.create_proposal(**proposal_data)
+        if data.get("altra_data"):
+            proposal = MatchProposalService.propose_another_date(
+                int(data["altra_data"]), current_user.id, **termini
+            )
+        else:
+            proposal = MatchProposalService.create_proposal(
+                proposer_id=current_user.id,
+                proposal_type=proposal_type,
+                invited_user_ids=(
+                    [int(uid) for uid in data.getlist("invited_user_ids")]
+                    if hasattr(data, "getlist")
+                    else data.get("invited_user_ids", [])
+                ),
+                **termini,
+            )
 
         if request.is_json:
             return jsonify(
@@ -281,7 +313,10 @@ def create_proposal():
 
     except PendingConfirmationError as exc:
         return pending_confirmation_response(
-            exc, url_for("individual_match.create_proposal")
+            exc,
+            url_for(
+                "individual_match.create_proposal", altra_data=data.get("altra_data")
+            ),
         )
     except ValueError as e:
         error_msg = str(e)

@@ -9,9 +9,10 @@
 <a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.dashboard') }}"
    aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark"></i></a>
 {% endblock %}
-{% block page_title %}{{ _("Fissa una sfida") }}{% endblock %}
+{% block page_title %}{{ _("Proponi un'altra data") if invito else _("Fissa una sfida") }}{% endblock %}
 {% block page_sub %}
-{%- if rematch_opponent %}{{ _("Rivincita con %(name)s", name=rematch_opponent.username) }}
+{%- if invito %}{{ _("A %(name)s, al posto di %(quando)s", name=invito.proposer.username, quando=invito.scheduled_at|datetime_local) }}
+{%- elif rematch_opponent %}{{ _("Rivincita con %(name)s", name=rematch_opponent.username) }}
 {%- else %}{{ _("Con chi, quando e a cosa") }}{% endif %}
 {% endblock %}
 {% block page_actions %}
@@ -36,10 +37,11 @@
         "vuoto": _("Nessun giocatore con questo nome."), "errore": _("La ricerca non risponde: riprova fra un momento.")
       }|tojson|forceescape }}'>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if invito %}<input type="hidden" name="altra_data" value="{{ invito.id }}">{% endif %}
 
   <div class="c7-stack">
-    {# ---------- Con chi ---------- #}
-    <section class="c7-card">
+    {# ---------- Con chi: chi risponde a un invito lo sa già ---------- #}
+    <section class="c7-card" {{ 'hidden' if invito }}>
       <div class="c7-sechead"><h2 data-help="fissa-con-chi">{{ _("Con chi") }}</h2></div>
       <div class="c7-persone" data-persone>
         {# Se la spunta c'è vale questo `proposal_type`, altrimenti il nascosto. #}

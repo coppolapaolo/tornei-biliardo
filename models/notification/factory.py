@@ -216,7 +216,7 @@ class NotificationFactory:
     @staticmethod
     def create_match_notification(
         user_id: int,
-        match_type: str,  # "proposal", "accepted", "completed", etc.
+        match_type: str,  # "proposal", "another_date", "accepted", "completed"
         player_names: List[str],
         location_name: Optional[str] = None,
         scheduled_time: Optional[Union[str, datetime]] = None,
@@ -249,12 +249,14 @@ class NotificationFactory:
         # Determine notification type and content based on match_type
         type_map = {
             "proposal": NotificationType.MATCH_PROPOSAL,
+            "another_date": NotificationType.MATCH_PROPOSAL,
             "accepted": NotificationType.MATCH_ACCEPTED,
             "completed": NotificationType.TOURNAMENT_RESULTS,  # closest available
         }
 
         titoli = {
             "proposal": _l("Nuova Proposta di Partita"),
+            "another_date": _l("Ti propone un'altra data"),
             "accepted": _l("Proposta Accettata!"),
             "completed": _l("Partita Completata"),
         }

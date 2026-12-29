@@ -33,6 +33,7 @@ class ProposalStatus(Enum):
 
     PENDING = "pending"  # Waiting for responses
     ACCEPTED = "accepted"  # Someone accepted
+    REJECTED = "rejected"  # Every invited player said no
     EXPIRED = "expired"  # Time limit reached
     CANCELLED = "cancelled"  # Cancelled by proposer
 
@@ -187,8 +188,8 @@ class MatchProposal(BaseModel):
     def is_waiting_for_an_answer(self) -> bool:
         """Qualcuno può ancora accettarla.
 
-        Una proposta diretta rifiutata da tutti gli invitati resta ``PENDING``
-        fino alla scadenza, ma non aspetta più nessuno.
+        Gli inviti si guardano lo stesso: fino al 2026-12-29 una proposta
+        rifiutata da tutti restava ``PENDING`` fino alla scadenza.
         """
         if self.status != ProposalStatus.PENDING or self.is_expired():
             return False
@@ -295,6 +296,16 @@ class MatchProposal(BaseModel):
             for invitation in cast(List["ProposalInvitation"], self.invitations):
                 if invitation.status == InvitationStatus.PENDING:
                     invitation.status = InvitationStatus.CANCELLED
+
+    def close_if_refused_by_all(self) -> None:
+        """La chiude se nessuno degli invitati può più accettarla."""
+        if (
+            self.proposal_type == ProposalType.DIRECT
+            and self.status == ProposalStatus.PENDING
+            and not self.is_waiting_for_an_answer
+            and not self.is_expired()
+        ):
+            self.status = ProposalStatus.REJECTED
 
     def expire(self) -> None:
         """Mark proposal as expired."""

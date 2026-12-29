@@ -6,7 +6,7 @@ Split from: models/individual_match/models.py (P3a refactoring)
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional, TYPE_CHECKING
 from enum import Enum
 
@@ -24,6 +24,10 @@ from ..match.break_rules import (
 
 if TYPE_CHECKING:
     from ..user.models import User
+
+#: Dopo quanto una sfida fissata e mai cominciata si considera non giocata
+#: (``SPECIFICHE.md``, «Sfida fissata e non giocata»).
+UNPLAYED_AFTER = timedelta(days=7)
 
 
 class IndividualMatch(BaseModel, BaseMatchMixin):
@@ -971,6 +975,19 @@ class IndividualMatch(BaseModel, BaseMatchMixin):
         if self.billiard_hall:
             return self.billiard_hall.name
         return self.location or ""
+
+    @property
+    def is_unplayed(self) -> bool:
+        """Fissata, mai cominciata, e nessuno l'ha detto entro sette giorni.
+
+        Si calcola e non si scrive: chi la comincia lo stesso, anche dopo, la
+        gioca come le altre. Non conta in nessuna statistica, perché una sfida
+        non cominciata non ci è mai entrata.
+        """
+        return (
+            self.status == MatchStatus.SCHEDULED
+            and self.scheduled_at + UNPLAYED_AFTER < utc_now()
+        )
 
     def start_match(self) -> None:
         """Start the match.

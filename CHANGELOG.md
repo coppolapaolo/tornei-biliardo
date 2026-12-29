@@ -37,6 +37,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   giocatore registrato, cercandolo per nome, anche senza averci mai giocato. Un
   punto verde segna i giorni in cui ha detto di esserci. Una proposta per fra
   mezz'ora non nasce più già scaduta.
+- **A un invito si risponde anche «Altra data».** Accanto a «Ci sto» e «No» c'è
+  la terza risposta: si sceglie un altro giorno, con lo stesso gioco, e la
+  proposta riparte verso chi ti aveva invitato. Una proposta rifiutata da tutti
+  si chiude subito. Passato il giorno di una sfida mai cominciata, la pagina
+  Sfide chiede «L'avete giocata?», e dopo sette giorni senza risposta la toglie
+  dalle cose da fare. La pagina delle proposte divide chi aspetta te da chi
+  aspetti tu, con le proposte chiuse in fondo.
 - **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
   cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie
