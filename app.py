@@ -27,6 +27,7 @@ from utils.cataloghi import compila_cataloghi  # noqa: E402
 from utils.database_utils import get_database_stats, get_quick_login_users  # noqa: E402
 
 from utils.status_ui import register_status_filters  # noqa: E402
+from utils.tempi_di_risposta import misura_i_tempi  # noqa: E402
 
 from sqlalchemy.orm import Session as SASession  # noqa: E402
 from models.soft_delete import register_soft_delete_filters  # noqa: E402
@@ -233,6 +234,7 @@ def create_app(config_name=None, *, da_script: bool = False):
 
     # Inizializza estensioni
     db.init_app(app)
+    misura_i_tempi(app)
     from models.base import mail
 
     if mail:
