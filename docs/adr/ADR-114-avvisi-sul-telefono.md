@@ -34,6 +34,11 @@ Il sito resta uno solo e chi vuole lo installa dalla pagina.
 - **La domanda arriva sulla proposta aperta da un avviso**, «Vuoi continuare a
   ricevere avvisi come questo?», perché è lì che uno sa cosa non vuole. Una
   volta per dispositivo; poi resta una riga che apre le scelte.
+- **Il turno si annuncia quando la partita riceve il tavolo**
+  (`models/match/avvisi_turno.py`), perché è lì che si comincia; all'inizio del
+  turno si avvisa solo chi non l'ha ancora. Lo chiamano i servizi che assegnano
+  i tavoli e creano i turni, e non un evento: la notifica viaggia con la
+  transazione, e un turno annullato si porta via i suoi avvisi.
 - **Il permesso si chiede dopo un tocco**, nella pagina degli avvisi e in quelle
   delle sfide. Chiesto all'apertura si rifiuta d'istinto, e non si può
   richiedere.

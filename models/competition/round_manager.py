@@ -392,7 +392,10 @@ class AdvancedRoundManager:
         StoriaModificheService.registra_turno_annullato(gara_id, round_number, autore)
 
         # Delete all matches in the round
+        from models.match.avvisi_turno import dimentica_i_turni
         from models.match.state_service import MatchStateService
+
+        dimentica_i_turni(gara_id, [round_number])
 
         for match in round_matches:
             # Annulla i delta di rating PRIMA di eliminare il match (le righe
