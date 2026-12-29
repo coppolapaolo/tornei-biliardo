@@ -568,7 +568,6 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "individual_match.set_venue_availability": {"player", "director"},
     "individual_match.remove_venue_availability": {"player", "director"},
     "individual_match.discover_players": {"player", "director"},
-    "individual_match.request_availability_match": {"player", "director"},
     # Admin overview: solo admin (@admin_required).
     "individual_match.admin_overview": set(),
     # === Drill (challenge) ===

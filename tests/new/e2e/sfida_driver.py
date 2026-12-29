@@ -24,11 +24,13 @@ funzionato.
 
 from __future__ import annotations
 
+import html
 import re
 import uuid
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from models import db
 from models.base import utc_now
@@ -466,29 +468,36 @@ class SfidaDriver:
     def trovati(pagina: str) -> list[int]:
         """Gli id dei giocatori elencati nella pagina di scoperta.
 
-        Si leggono dall'`action` del modulo di richiesta, non dal nome: il
+        Si leggono dal comando «Sfida», non dal nome: il
         nome di chi è entrato compare comunque nella barra laterale, quindi
         cercarlo nel testo risponde sempre di sì — anche a chi non è
         nell'elenco.
         """
-        import re
-
-        return [
-            int(x)
-            for x in re.findall(r"/match/availability/request-match/(\d+)", pagina)
-        ]
+        return [int(x) for x in re.findall(r"[?;&]opponent_id=(\d+)", pagina)]
 
     def pagina_scoperta(self, **query: Any) -> str:
         risposta = self.client.get("/match/availability/discover", query_string=query)
         assert risposta.status_code == 200, risposta.status_code
         return risposta.get_data(as_text=True)
 
-    def chiedi_partita(self, destinatario: Giocatore, **campi: Any) -> Any:
-        """La richiesta che parte dalla scoperta: diventa una proposta diretta."""
-        modulo: dict[str, Any] = {"location": "Sala di prova"}
-        modulo.update(campi)
-        return self.client.post(
-            f"/match/availability/request-match/{destinatario.id}", data=modulo
+    def chiedi_partita(self, trovato: Giocatore, pagina: str) -> int:
+        """«Sfida» accanto a chi si è trovato: il modulo già pieno, e si manda.
+
+        Si parte dal collegamento della pagina e si spedisce quello che il
+        modulo propone, senza scrivere niente. Restituisce l'id della proposta.
+        """
+        link = next(
+            html.unescape(x)
+            for x in re.findall(r'href="(/match/proposals/create\?[^"]+)"', pagina)
+            if f"opponent_id={trovato.id}" in html.unescape(x).split("?")[1].split("&")
+        )
+        modulo = self.client.get(link)
+        assert modulo.status_code == 200, modulo.status_code
+        proposti = parse_qs(urlsplit(link).query)
+        return self.proponi(
+            [trovato],
+            location=proposti["location"][0],
+            scheduled_at=proposti["scheduled_at"][0],
         )
 
     def imposta_fuso(self, nome: str) -> Any:

@@ -567,13 +567,13 @@ shots:
 
   - id: disponibilita
     route: /match/availability
-    as: Marco Rossi
-    caption: "Le tue disponibilità: in quali sale e in che giorni sei disposto a giocare."
+    as: Giulia Conti
+    caption: "Quando giochi di solito: le tue sale, i giorni e l'orario."
 
   - id: trova-giocatori
     route: /match/availability/discover
-    as: Marco Rossi
-    caption: "La ricerca di avversari fra chi ha dichiarato le stesse disponibilità."
+    as: Giulia Conti
+    caption: "Trova un avversario: chi gioca nella tua zona, e i giorni in cui ci siete tutti e due."
 
   - id: statistiche-panoramica
     route: /player/statistiche

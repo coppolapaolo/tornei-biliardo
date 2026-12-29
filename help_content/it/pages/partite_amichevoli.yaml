@@ -453,14 +453,14 @@ blocks:
 
   - type: text
     text: >-
-      Se non hai in mente nessuno in particolare, puoi dichiarare **dove e
-      quando sei disponibile**: in quali sale giochi di solito e in che giorni
-      e orari. Gli altri giocatori disponibili nelle stesse sale ti vedranno
-      quando cercano un avversario.
+      Se non hai in mente nessuno in particolare, di' **quando giochi di
+      solito**: in quali sale, in che giorni e a che ora. Chi apre **Trova un
+      avversario** nella tua zona ti vede, coi giorni in cui ci siete tutti e
+      due già segnati. [Come si fa](/aiuto/giocare/sale_e_disponibilita).
 
   - type: shot
-    shot: sale-biliardo
-    caption: "L'elenco delle sale registrate: da qui si dichiara in quali sei disponibile."
+    shot: trova-giocatori
+    caption: "«Trova un avversario»: d'oro i giorni in cui ci siete tutti e due."
 
   - type: note
     tone: tip

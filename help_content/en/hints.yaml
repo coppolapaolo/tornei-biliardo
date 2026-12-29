@@ -1295,6 +1295,24 @@ hints:
   - individual_match.create_proposal
   page: partite_amichevoli
   section: proporre
+- id: trova.zona
+  label: Your area
+  short: 'A town and a radius: it does not search outside them unless you type a name. It is the
+    same area used for nearby competitions.'
+  anchor: trova-zona
+  screens:
+  - individual_match.discover_players
+  page: sale_e_disponibilita
+  section: trovare
+- id: trova.giorni
+  label: Your days
+  short: The ones you gave venue by venue. They put on top the people who are there when you are,
+    and let others find you.
+  anchor: trova-giorni
+  screens:
+  - individual_match.discover_players
+  page: sale_e_disponibilita
+  section: disponibilita
 - id: sfida.altra_data
   label: Another date
   short: 'Same game, another day: the invitation you received is closed and one of yours is sent,

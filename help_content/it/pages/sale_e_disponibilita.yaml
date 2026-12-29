@@ -49,13 +49,14 @@ blocks:
 
   - type: shot
     shot: disponibilita
-    caption: "Le disponibilità: si sceglie la sala, i giorni e la fascia oraria."
+    caption: "«Quando giochi di solito»: per ogni sala, i giorni sulla sponda e l'orario."
 
   - type: text
     text: >-
-      Dalla sezione **Sfide**, alla voce disponibilità, indichi in quali sale
-      giochi di solito e in che giorni e orari. Quando qualcuno propone una
-      sfida aperta in una di quelle sale, ricevi un avviso. È del tutto
+      Dalla sezione **Sfide** apri **Quando giochi di solito**, scegli una
+      sala e tocca i giorni sulla sponda. Se vuoi, aggiungi dalle che ora alle
+      che ora. Senza giorni vale tutta la settimana. Quando qualcuno propone
+      una sfida aperta in una di quelle sale, ricevi un avviso. È del tutto
       facoltativo e si toglie in qualsiasi momento.
 
   - type: note
@@ -71,14 +72,26 @@ blocks:
 
   - type: shot
     shot: trova-giocatori
-    caption: "La ricerca fra i giocatori disponibili nelle stesse sale e negli stessi orari."
+    caption: "«Trova un avversario»: d'oro i giorni in cui ci siete tutti e due."
 
   - type: text
     text: >-
-      Chi ha dichiarato le proprie disponibilità compare a chi cerca un
-      avversario nelle stesse sale. Da lì si passa direttamente a una proposta
-      di partita: vedi [Partite
+      In **Trova un avversario** compare chi ha detto dove gioca, nella tua
+      zona: prima chi c'è negli stessi giorni tuoi, e con un tocco i più
+      vicini o quelli che non hai mai sfidato. Le bilie accanto al nome sono
+      le vostre ultime partite, verdi quelle vinte da te.
+
+  - type: text
+    text: >-
+      **Sfida** apre la proposta già pronta, con la sua sala e il primo giorno
+      buono: controlli e mandi. Vedi [Partite
       amichevoli](/aiuto/giocare/partite_amichevoli).
+
+  - type: text
+    text: >-
+      Cerchi una persona precisa? Scrivi il nome, o quello della sala: la
+      ricerca vale dappertutto, e trova anche chi non ha detto quando gioca.
+      La zona è una città più un raggio: si cambia dal pulsante col segnaposto.
 
   - type: heading
     id: gare_vicine
@@ -105,7 +118,7 @@ blocks:
       - q: "Devo per forza dichiarare le disponibilità?"
         a: "No. Servono solo a farti trovare e a vedere le gare vicine. Senza, l'app funziona uguale in tutto il resto."
       - q: "Chi vede le mie disponibilità?"
-        a: "Gli altri giocatori che cercano avversari nelle stesse sale. Vedono la sala e la fascia oraria, nient'altro."
+        a: "Gli altri giocatori registrati che cercano un avversario. Vedono la sala, i giorni e la fascia oraria, nient'altro."
       - q: "Ho cambiato circolo."
         a: "Modifica le disponibilità e la città nel profilo: da quel momento vedrai le gare della zona nuova."
       - q: "Una sala ha dati sbagliati."
