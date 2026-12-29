@@ -5,7 +5,7 @@
   {% if fine.da_firmare or fine.in_attesa %}
   <div class="c7-duello__stato"><span class="c7-state c7-state--warn">{{ _("In attesa di conferma") }}</span></div>
   {% endif %}
-  {% call sfide.duello(fine.miei, fine.suoi, nome) %}{{ _("a") }}{% endcall %}
+  {% call sfide.duello(fine.miei, fine.suoi, nome, elo_for_match(match, current_user, current_user), elo_for_match(match, fine.altro, current_user)) %}{{ _("a") }}{% endcall %}
 
   {% if fine.da_firmare %}
   <p>{{ _("Il risultato è giusto?") }}</p>

@@ -45,12 +45,21 @@
 </a>
 {% endmacro %}
 
-{# Io e l'altro, con le cifre in grande. In mezzo va quello che scrive chi chiama. #}
-{% macro duello(miei, suoi, altro) %}
+{# Io e l'altro, con le cifre in grande. In mezzo va quello che scrive chi
+   chiama; l'Elo c'è solo se lo passa, già filtrato da `elo_for_match`. #}
+{% macro duello(miei, suoi, altro, mio_elo=none, suo_elo=none) %}
 <div class="c7-duello">
-  <div class="c7-duello__lato{{ ' is-dietro' if miei < suoi }}"><span class="c7-duello__cifra">{{ miei }}</span><span class="c7-duello__nome">{{ _("tu") }}</span></div>
+  {{ _lato(miei, _("tu"), miei < suoi, mio_elo) }}
   <div class="c7-duello__in-mezzo">{{ caller() }}</div>
-  <div class="c7-duello__lato{{ ' is-dietro' if suoi < miei }}"><span class="c7-duello__cifra">{{ suoi }}</span><span class="c7-duello__nome">{{ altro }}</span></div>
+  {{ _lato(suoi, altro, suoi < miei, suo_elo) }}
+</div>
+{% endmacro %}
+
+{% macro _lato(cifra, nome, dietro, elo) %}
+<div class="c7-duello__lato{{ ' is-dietro' if dietro }}">
+  <span class="c7-duello__cifra">{{ cifra }}</span>
+  <span class="c7-duello__nome">{{ nome }}</span>
+  {% if elo %}<span class="c7-score__elo c7-num" title="{{ _('Elo globale') }}">ELO {{ elo }}</span>{% endif %}
 </div>
 {% endmacro %}
 

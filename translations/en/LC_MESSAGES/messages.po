@@ -6040,7 +6040,7 @@ msgstr "Rack %(numero)s: %(chi)s, %(punteggio)s"
 
 #: models/sfide/fine.py:140 templates/components/_grafici.html:280
 #: templates/components/_match_scoreboard.html:129
-#: templates/components/_sfide.html:51
+#: templates/components/_sfide.html:52
 #: templates/direttore/_card_partita.html:281 templates/exam/compose.html:110
 #: templates/exam/request_detail.html:24
 msgid "tu"
@@ -22447,33 +22447,37 @@ msgstr "You won"
 msgid "Hai perso"
 msgstr "You lost"
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:62 utils/elo_visibility.py:72
+msgid "Elo globale"
+msgstr "Global Elo"
+
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(vinte)s e %(perse)s"
 msgstr "%(vinte)s and %(perse)s"
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(num)d vinta"
 msgid_plural "%(num)d vinte"
 msgstr[0] "%(num)d won"
 msgstr[1] "%(num)d won"
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(num)d persa"
 msgid_plural "%(num)d perse"
 msgstr[0] "%(num)d lost"
 msgstr[1] "%(num)d lost"
 
-#: templates/components/_sfide.html:60
+#: templates/components/_sfide.html:69
 #, python-format
 msgid "%(num)d pari"
 msgid_plural "%(num)d pari"
 msgstr[0] "%(num)d drawn"
 msgstr[1] "%(num)d drawn"
 
-#: templates/components/_sfide.html:66
+#: templates/components/_sfide.html:75
 msgid "Gioca adesso"
 msgstr "Play now"
 
@@ -28986,7 +28990,6 @@ msgid "Fra voi due"
 msgstr "Between you two"
 
 #: templates/individual_match/match_detail.html:256
-#, python-format
 msgid "prima di questa, gare comprese"
 msgstr "before this one, competitions included"
 
@@ -28995,7 +28998,6 @@ msgid "Le ultime partite fra voi, dalla più vecchia"
 msgstr "Your latest matches, oldest first"
 
 #: templates/individual_match/match_detail.html:262
-#, python-format
 msgid "È la prima partita fra voi due."
 msgstr "This is the first match between you two."
 
@@ -33791,10 +33793,6 @@ msgstr ""
 #: utils/elo_visibility.py:70
 msgid "Elo competitivo"
 msgstr "Competitive Elo"
-
-#: utils/elo_visibility.py:72
-msgid "Elo globale"
-msgstr "Global Elo"
 
 #: utils/inattivita_admin.py:96
 #, python-format

@@ -5710,7 +5710,7 @@ msgstr ""
 
 #: models/sfide/fine.py:140 templates/components/_grafici.html:280
 #: templates/components/_match_scoreboard.html:129
-#: templates/components/_sfide.html:51
+#: templates/components/_sfide.html:52
 #: templates/direttore/_card_partita.html:281 templates/exam/compose.html:110
 #: templates/exam/request_detail.html:24
 msgid "tu"
@@ -21392,33 +21392,37 @@ msgstr ""
 msgid "Hai perso"
 msgstr ""
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:62 utils/elo_visibility.py:72
+msgid "Elo globale"
+msgstr ""
+
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(vinte)s e %(perse)s"
 msgstr ""
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(num)d vinta"
 msgid_plural "%(num)d vinte"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_sfide.html:59
+#: templates/components/_sfide.html:68
 #, python-format
 msgid "%(num)d persa"
 msgid_plural "%(num)d perse"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_sfide.html:60
+#: templates/components/_sfide.html:69
 #, python-format
 msgid "%(num)d pari"
 msgid_plural "%(num)d pari"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/components/_sfide.html:66
+#: templates/components/_sfide.html:75
 msgid "Gioca adesso"
 msgstr ""
 
@@ -26695,7 +26699,6 @@ msgid "Rigioca adesso"
 msgstr ""
 
 #: templates/individual_match/_fine_partita.html:26
-#, python-format
 msgid "Un'altra sera"
 msgstr ""
 
@@ -27616,7 +27619,6 @@ msgid "Le ultime partite fra voi, dalla più vecchia"
 msgstr ""
 
 #: templates/individual_match/match_detail.html:262
-#, python-format
 msgid "È la prima partita fra voi due."
 msgstr ""
 
@@ -32176,10 +32178,6 @@ msgstr ""
 
 #: utils/elo_visibility.py:70
 msgid "Elo competitivo"
-msgstr ""
-
-#: utils/elo_visibility.py:72
-msgid "Elo globale"
 msgstr ""
 
 #: utils/inattivita_admin.py:96
