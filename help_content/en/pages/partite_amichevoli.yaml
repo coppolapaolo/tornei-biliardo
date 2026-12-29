@@ -19,7 +19,27 @@ blocks:
 
   - type: shot
     shot: match-individuali
-    caption: "The friendly matches section: pending proposals, the ones you received, and matches coming up."
+    caption: "The friendly matches section: who is in front of you, what is waiting for you, the dates coming up and your rivals."
+
+  - type: list
+    items:
+      - "**Playing right now?**: the opponents you usually play. One tap and you are at the scoreboard."
+      - "**Your turn**: results to confirm, with **That's right**, and invitations, with **I'm in** and **No**."
+      - "**Coming up**: matches with a date and your proposals waiting for an answer, in date order."
+      - "**Looking for an opponent**: proposals open to anyone. Whoever taps **I'm in** first takes it."
+
+  - type: heading
+    id: rivali
+    title: "Your rivals"
+
+  - type: text
+    text: >-
+      The map puts you at the centre and around you the six opponents you have
+      played most, in competitions and friendly matches. The **closer** a ball,
+      the more recently you played; the **bigger** it is, the more matches you
+      have played. The number is the difference between matches won and lost
+      against them: green if you are ahead, red if they are. Tap a ball to read
+      the figures, open the history between you two or challenge them.
 
   - type: heading
     id: avvio-rapido
@@ -28,16 +48,20 @@ blocks:
   - type: text
     text: >-
       If your opponent is right there and the cues are already in your hands,
-      there is nothing to propose: tap **Playing right now?** in the Matches section,
-      pick who you are playing, and you are at the scoreboard. Nobody asks you
+      there is nothing to propose. Under **Playing right now?** you find the
+      opponents you usually play: tap who is in front of you and the match
+      starts, with the same game as last time. To change the game or pick
+      another player tap **Others**. Nobody asks you
       when (it is now), and venue, discipline and distance come pre-filled from
       the last match you played.
 
   - type: steps
     items:
-      - title: "Open Matches and tap «Playing right now?»"
+      - title: "Open Matches and tap «Others»"
         text: >-
-          It is the dark card at the top of the section: it opens the quick start.
+          It is in the dark **Playing right now?** card, at the top of the
+          section, and opens the quick start. If you have not played any match
+          yet it is called **Choose your opponent**.
       - title: "Check what you are playing"
         text: >-
           At the top, under «What you are playing», there are three tiles:
@@ -144,7 +168,7 @@ blocks:
 
   - type: steps
     items:
-      - title: "Open Matches and tap «New proposal»"
+      - title: "Open Matches and tap «Set up a match»"
         text: "On a phone, «Matches» is in the bar at the bottom of the screen."
       - title: "Choose your opponent"
         text: >-
@@ -180,8 +204,10 @@ blocks:
 
   - type: text
     text: >-
-      When someone proposes a match you get a notification. Opening it shows
-      who is proposing, where, when and in what format, and two buttons:
+      When someone proposes a match you get a notification. The invitation is
+      also at the top of the Matches page, under **Your turn**: answer from
+      there with **I'm in** or **No**. Opening it shows who is proposing,
+      where, when and in what format, and the same two buttons:
       **Accept** or **Decline**. If you accept, the match joins your list of
       upcoming ones.
 
@@ -247,7 +273,8 @@ blocks:
       signed, the match is over: it can no longer be withdrawn, and its score
       can no longer be changed, neither from the scoreboard nor from the TPA
       scoresheet. Matches waiting for a
-      signature are in the Matches page, under **Awaiting confirmation**.
+      signature are in the Matches page: under **Your turn** if you have to
+      sign, under **Awaiting confirmation** if your opponent has to.
 
   - type: shot
     shot: sfida-ritira

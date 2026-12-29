@@ -40,11 +40,19 @@ def match_list():
         matches = IndividualMatchService.get_user_matches(current_user.id)
         from flask import render_template
 
+        from models.individual_match.pending_confirmation import (
+            PendingConfirmationService,
+        )
         from models.individual_match.revisione import RevisioneService
+        from models.sfide.elenco import Gruppo, elenco_per_mese
+        from models.statistiche.domanda import Domanda
 
         return render_template(
             "individual_match/matches.html",
             matches=matches,
+            mesi=elenco_per_mese(matches, current_user.id, Domanda.di(current_user.id)),
+            gruppi=list(Gruppo),
+            da_confermare=len(PendingConfirmationService.pending_for(current_user.id)),
             # Dopo un riscatto, le partite da riconoscere o contestare
             # (2026-10-18): un avviso in cima, che non blocca niente.
             da_rivedere=len(RevisioneService.da_rivedere(current_user.id)),

@@ -1,0 +1,46 @@
+{# templates/components/_sfide.html — i pezzi delle pagine delle sfide.
+
+   `appuntamento` e `riga` sono le dataclass di `models/sfide/`. #}
+
+{% import "components/_match_video.html" as match_video with context %}
+
+{# Il foglietto col giorno: pieno se la sfida è fissata. #}
+{% macro giorno(appuntamento) %}
+<span class="c7-giorno{{ ' is-fissato' if appuntamento.confermato }}"><b>{{ appuntamento.numero }}</b>{{ appuntamento.settimana }}</span>
+{% endmacro %}
+
+{# «21:00 · Sala Centrale · Palla 9, al 7» #}
+{% macro dove_e_a_cosa(voce) -%}
+{{ voce.scheduled_at|time_local }}
+{%- if voce.location_display %} · {{ voce.location_display }}{% endif %} · {{ voce.discipline|discipline_display }}
+{%- if voce.distance %}, {{ _("al %(n)s", n=voce.distance) if voce.is_race_to else _("esattamente %(n)s", n=voce.distance) }}{% endif %}
+{%- endmacro %}
+
+{# Un pulsante che manda un POST e riporta qui. #}
+{% macro risposta(azione, testo, classe, ritorno=none) %}
+<form method="POST" action="{{ azione }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if ritorno %}<input type="hidden" name="next" value="{{ ritorno }}">{% endif %}
+  <button type="submit" class="btn {{ classe }}">{{ testo }}</button>
+</form>
+{% endmacro %}
+
+{# Una sfida in una riga: quando, con chi, com'è finita. #}
+{% macro riga(r, filtrabile=false) %}
+<a class="c7-rows__row c7-sfida{{ ' c7-dim' if r.gruppo == 'annullati' }}"
+   href="{{ url_for('individual_match.match_detail', match_id=r.sfida.id) }}"
+   {%- if filtrabile %} data-group="{{ r.gruppo.value }}" data-discipline="{{ r.sfida.discipline }}" data-opponent="{{ r.avversario.id if r.avversario else '' }}"{% endif %}>
+  <span class="c7-sfida__data">{{ r.data }}</span>
+  <div class="c7-rows__main">
+    <div class="c7-rows__title">{{ r.avversario.username if r.avversario else _('Avversario') }}</div>
+    {{ match_video.subtitle(r.sfida, style='margin-top:2px') }}
+    <div class="c7-rows__sub">{{ r.sfida.discipline|discipline_display }}{% if r.sfida.location_display %} · {{ r.sfida.location_display }}{% endif %}</div>
+    {% if r.stato %}<span class="c7-state c7-state--{{ r.stato.tono }}" style="margin-top:6px">{{ r.stato.testo }}</span>{% endif %}
+  </div>
+  {% if r.gruppo not in ('da_giocare', 'annullati') %}
+  <span class="c7-sfida__punti{{ ' is-' ~ r.esito if r.esito }}">{{ r.miei }}–{{ r.suoi }}</span>
+  {% if r.esito %}<span class="visually-hidden">{{ {'won': _('Hai vinto'), 'lost': _('Hai perso'), 'tie': _('Pareggio')}[r.esito] }}</span>{% endif %}
+  {% endif %}
+  <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+</a>
+{% endmacro %}

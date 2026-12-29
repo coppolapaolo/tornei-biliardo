@@ -724,11 +724,6 @@ class IndividualMatchService:
         return IndividualMatchStatisticsService.get_user_dashboard_data(user_id)
 
     @staticmethod
-    def get_user_availability(user_id: int) -> Dict[str, Any]:
-        """Get user's availability settings and schedule."""
-        return IndividualMatchStatisticsService.get_user_availability(user_id)
-
-    @staticmethod
     def get_admin_overview() -> Dict[str, Any]:
         """Get admin overview of all individual matches."""
         return IndividualMatchStatisticsService.get_admin_overview()

@@ -19,6 +19,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **La pagina Sfide, rifatta attorno a quello che devi fare.** In cima gli
+  avversari di sempre: un tocco e la partita comincia. Sotto, quello che aspetta
+  te, con la risposta già lì, poi le date in programma e chi cerca un avversario.
+  La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
+  non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
+  sfida e un gruppo per mese.
 - **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
   cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie

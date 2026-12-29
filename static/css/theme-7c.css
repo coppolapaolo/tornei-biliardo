@@ -6266,6 +6266,84 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 }
 
 /* --------------------------------------------------------------------------
+   Sfide individuali
+   -------------------------------------------------------------------------- */
+
+/* «Giochi adesso?»: gli avversari di sempre, un tocco e si comincia. */
+.c7-adesso h2 { margin: 0; font-size: calc(20 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
+.c7-adesso p { margin: 3px 0 0; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; color: var(--c7-accent-dim); }
+.c7-adesso__chi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 16px; }
+.c7-adesso__chi form { display: contents; }
+.c7-adesso__uno {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  min-height: var(--c7-touch); padding: 2px 0; border: 0; background: none;
+  color: var(--c7-accent-ink); text-decoration: none;
+  font-size: calc(12 * var(--c7-tpx)); font-weight: 700;
+  transition: transform var(--c7-dur-quick) var(--c7-ease);
+}
+.c7-adesso__uno:hover { color: var(--c7-accent-ink); }
+.c7-adesso__uno:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
+.c7-adesso__uno .c7-avatar { width: 52px; height: 52px; background: color-mix(in srgb, var(--c7-on-ink) 16%, transparent); font-size: calc(15 * var(--c7-tpx-lento)); }
+.c7-adesso__uno > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Chi non ha ancora avversari di sempre: resta il solo «Scegli l'avversario». */
+.c7-adesso__chi--vuoto { display: flex; }
+.c7-adesso__chi--vuoto .btn { flex: 1; }
+
+/* Il giorno di una sfida, come un foglietto di calendario. */
+.c7-giorno {
+  flex: none; width: 52px; min-height: 56px; padding: 6px 0; border-radius: var(--c7-r-control);
+  display: grid; place-content: center; text-align: center; line-height: 1.1;
+  background: var(--c7-bg); color: var(--c7-ink-soft);
+  font-size: calc(12 * var(--c7-tpx)); font-weight: 700;
+}
+.c7-giorno b { font-family: var(--c7-font-mono); font-size: calc(20 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.04em; color: var(--c7-ink); }
+.c7-giorno.is-fissato, .c7-giorno.is-fissato b { background: var(--c7-accent); color: var(--c7-accent-ink); }
+
+/* Una cosa che aspetta te: chi, che cosa, e la risposta sotto. */
+.c7-chiamata { display: flex; flex-direction: column; gap: 14px; }
+.c7-chiamata__testa { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.c7-chiamata__testa:hover { color: inherit; }
+.c7-chiamata__testa > div { flex: 1; min-width: 0; }
+.c7-chiamata__titolo { font-size: calc(16 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.c7-chiamata__sub { margin-top: 3px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-muted); }
+.c7-chiamata__messaggio { margin: 0; padding: 11px 14px; border-radius: var(--c7-r-control); background: var(--c7-sunken); font-size: calc(14 * var(--c7-tpx)); font-weight: 600; overflow-wrap: anywhere; }
+.c7-chiamata__risposte { display: flex; gap: 8px; }
+.c7-chiamata__risposte > *, .c7-chiamata__risposte .btn { flex: 1; }
+.c7-chiamata__risposte form { display: flex; }
+/* La risposta accanto a una riga d'elenco: piccola, ma si tocca bene. */
+.c7-chiamata__breve { min-height: var(--c7-touch); padding: 0 14px; white-space: nowrap; }
+
+/* La mappa dei rivali. */
+.c7-rivali { display: block; width: 100%; max-width: 400px; margin: 10px auto 0; overflow: visible; }
+.c7-rivali text { font-family: var(--c7-font); font-weight: 700; font-size: calc(12 * var(--c7-tpx-lento)); text-anchor: middle; fill: var(--c7-ink-muted); }
+.c7-rivali__cerchio { fill: none; stroke: var(--c7-line); stroke-dasharray: 2 5; }
+.c7-rivali__quando, .c7-rivali__nome { paint-order: stroke; stroke: var(--c7-card); stroke-width: 5px; }
+.c7-rivali__tu { fill: var(--c7-ink); }
+.c7-rivali__bilia { cursor: pointer; outline: none; }
+.c7-rivali__bilia circle { fill: var(--c7-chart-ink); }
+.c7-rivali__bilia.is-sopra circle { fill: var(--c7-ok); }
+.c7-rivali__bilia.is-sotto circle { fill: var(--c7-err); }
+.c7-rivali .c7-rivali__tocco { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.c7-rivali__bilia.is-on .c7-rivali__tocco { stroke: var(--c7-ink); }
+.c7-rivali__bilia:focus-visible .c7-rivali__tocco { stroke: var(--c7-accent); stroke-dasharray: 5 3; }
+.c7-rivali .c7-rivali__cifra { fill: var(--c7-on-ink); font-weight: 800; font-size: calc(13 * var(--c7-tpx-lento)); }
+.c7-rivali .c7-rivali__nome { fill: var(--c7-ink); }
+.c7-rivale { margin-top: 10px; }
+.c7-rivale p { margin: 0; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; line-height: 1.45; }
+
+/* L'elenco: una riga per sfida, il risultato come una bilia. */
+.c7-sfide-mese { margin: 0; padding: 4px 4px 8px; font-size: calc(14 * var(--c7-tpx)); font-weight: 800; }
+.c7-sfide-mese::first-letter { text-transform: uppercase; }
+.c7-sfida { padding-block: 11px; }
+.c7-sfida[hidden] { display: none; }
+.c7-sfida__data { flex: none; width: 46px; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); }
+.c7-sfida__punti { flex: none; min-width: 58px; padding: 7px 8px; border-radius: var(--c7-r-chip); text-align: center; white-space: nowrap; font-family: var(--c7-font-mono); font-size: calc(15 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.04em; background: var(--c7-bg); color: var(--c7-ink-soft); }
+.c7-sfida__punti.is-won { background: var(--c7-ok-bg); color: var(--c7-ok-ink); }
+.c7-sfida__punti.is-lost { background: var(--c7-err-bg); color: var(--c7-err-ink); }
+.c7-filtri-riga { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.c7-filtri-riga .c7-pill { flex: none; }
+
+/* --------------------------------------------------------------------------
    Un esercizio nuovo, in tre passi (challenge/nuovo.html). Il primo è il tavolo
    a tutto schermo; gli altri due sono un modulo breve, col disegno accanto.
    -------------------------------------------------------------------------- */
