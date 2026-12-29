@@ -1,4 +1,4 @@
-"""La migration dai sette interruttori ai livelli (ADR-119).
+"""La migration dai sette interruttori ai livelli (ADR-121).
 
 Sono scelte di privacy già fatte da persone vere: chi aveva spento un campo non
 deve ritrovarselo aperto, e nessuno deve ritrovarselo aperto a chi non ha un

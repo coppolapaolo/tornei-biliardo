@@ -130,7 +130,7 @@ Crea un ADR quando:
 | ADR-114 | [Gli avvisi arrivano sul telefono, senza un'app negli store](ADR-114-avvisi-sul-telefono.md) | Accepted | 2026-12-29 |
 | ADR-115 | [Il disegno visto da vicino](ADR-115-il-disegno-visto-da-vicino.md) | Accepted | 2026-12-29 |
 | ADR-116 | [Un esercizio nuovo parte dal tavolo](ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | Accepted | 2026-12-29 |
-| ADR-119 | [Livelli di privacy: una scala di cerchi al posto degli interruttori](ADR-119-livelli-di-privacy.md) | Accepted | 2026-12-29 |
+| ADR-121 | [Livelli di privacy: una scala di cerchi al posto degli interruttori](ADR-121-livelli-di-privacy.md) | Accepted | 2026-12-29 |
 
 ## Come Creare un Nuovo ADR
 

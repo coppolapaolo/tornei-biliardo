@@ -1,4 +1,4 @@
-"""Chi vede che cosa del profilo di una persona (ADR-119).
+"""Chi vede che cosa del profilo di una persona (ADR-121).
 
 Una scala sola, dal cerchio più stretto al più largo, fa due mestieri: dice
 fin dove la persona apre un campo, e dice in quale cerchio sta chi guarda. Il

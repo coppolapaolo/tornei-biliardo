@@ -205,7 +205,7 @@ Per conformità al GDPR Art. 20 (Diritto alla portabilità dei dati), è stato i
 
 ## Emendamento (2026-12-29)
 
-Gli interruttori ON/OFF sono diventati **livelli** ([ADR-119](ADR-119-livelli-di-privacy.md)).
+Gli interruttori ON/OFF sono diventati **livelli** ([ADR-121](ADR-121-livelli-di-privacy.md)).
 Il filtro non sta più nelle route: se un campo si vede lo decide `PrivacyService`,
 amministratore compreso. Le impostazioni non si creano più al primo accesso ma
 al primo salvataggio. Le tabelle degli elementi nascosti restano come sono.
