@@ -323,12 +323,10 @@ class TestLaPrimaSchermata:
         assert avversario.username in pagina
 
     def test_l_elenco_avversari_conosce_chi_ho_gia_incontrato(self, sfida: SfidaDriver):
-        """L'elenco che riempie il menù a tendina della proposta.
+        """Il modulo offre le persone contro cui **si è già giocato**.
 
-        Non è la ricerca: sono le persone contro cui **si è già giocato**, ed
-        è la scorciatoia vera, perché in sala si rigioca quasi sempre con le
-        stesse. Chi non si è mai incontrato non ci compare — si trova
-        cercandolo.
+        È la scorciatoia vera, perché in sala si rigioca quasi sempre con le
+        stesse. Chi non si è mai incontrato si trova cercandolo.
         """
         io_, avversario, mai_visto = sfida.crea_giocatori(3)
         sfida.entra(io_)
@@ -341,12 +339,11 @@ class TestLaPrimaSchermata:
         sfida.esci()
 
         sfida.entra(io_)
-        elenco = sfida.client.get("/match/players/opponents").get_json()
+        modulo = sfida.client.get("/match/proposals/create").get_data(as_text=True)
 
-        nomi = [voce["username"] for voce in elenco]
-        assert avversario.username in nomi
-        assert mai_visto.username not in nomi
-        assert io_.username not in nomi
+        assert f'data-nome="{avversario.username}"' in modulo
+        assert f'data-nome="{mai_visto.username}"' not in modulo
+        assert f'data-nome="{io_.username}"' not in modulo
 
 
 # ══════════════════════════════════════════════════════════════════════

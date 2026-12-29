@@ -31,6 +31,12 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   chiede una cosa sola, «Il risultato è giusto?», poi racconta com'è andata
   triangolo per triangolo, di quanto si è mosso l'Elo e a che punto siete voi
   due. Orari, video e dettagli stanno chiusi in fondo.
+- **Fissare una sfida si fa in una schermata.** Gli avversari di sempre, la
+  settimana che viene e il gioco dell'ultima volta sono già lì, e il pulsante in
+  fondo dice cosa parte: «Proponi gio 31 a Davide». Si può invitare qualunque
+  giocatore registrato, cercandolo per nome, anche senza averci mai giocato. Un
+  punto verde segna i giorni in cui ha detto di esserci. Una proposta per fra
+  mezz'ora non nasce più già scaduta.
 - **Le notifiche arrivano sul telefono.** Una sfida, una risposta, una gara che
   cambia: chi attiva gli avvisi lo sa anche ad app chiusa, e toccando l'avviso
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie

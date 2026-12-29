@@ -6,6 +6,7 @@ punteggi nell'ordine di chi aveva creato la sfida («hai vinto 1–5») e i
 messaggi d'errore in inglese; un errore nel modulo lo svuotava.
 """
 
+import re
 import uuid
 from datetime import timedelta
 
@@ -155,6 +156,10 @@ def test_accettare_una_proposta_chiusa_lo_dice_in_italiano(app):
     )
 
 
+def _e_invitato(giocatore, pagina):
+    return re.search(rf'value="{giocatore.id}" data-nome[^>]*checked', pagina)
+
+
 def test_un_errore_non_svuota_il_modulo(app):
     io, altro = _giocatore(), _giocatore()
 
@@ -177,10 +182,10 @@ def test_un_errore_non_svuota_il_modulo(app):
 
     assert "Non è possibile programmare una sfida nel passato" in pagina
     assert f'value="{SALA}"' in pagina
-    assert f'value="{Discipline.TEN_BALL.value}" selected' in pagina
+    assert re.search(rf'value="{Discipline.TEN_BALL.value}"[^>]*checked', pagina)
     assert 'name="distance" value="7"' in pagina
     assert "Porto io le bilie</textarea>" in pagina
-    assert f'"username": "{altro.username}"' in pagina
+    assert _e_invitato(altro, pagina)
 
 
 def test_la_rivincita_non_propone_una_data_passata(app):
@@ -206,4 +211,4 @@ def test_la_rivincita_non_propone_una_data_passata(app):
 
     assert "scheduled_at" not in risposta.location
     modulo = client.get(risposta.location).get_data(as_text=True)
-    assert f'"username": "{altro.username}"' in modulo
+    assert _e_invitato(altro, modulo)

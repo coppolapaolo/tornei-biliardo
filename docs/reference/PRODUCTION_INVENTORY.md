@@ -326,7 +326,6 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 | `/match/proposals` | GET | `individual_match.proposal_list` | `@player_or_director_required` | UI page | Lista proposte match |
 | `/match/proposals/<int:proposal_id>` | GET | `individual_match.proposal_detail` | `@login_required` | UI page | Dettaglio proposta |
 | `/match/players/search` | GET | `individual_match.search_players` | `@player_or_director_required` | JSON API | Ricerca player per proposte |
-| `/match/players/opponents` | GET | `individual_match.get_opponents` | `@player_or_director_required` | JSON API | Lista opponent suggeriti |
 | `/match/proposals/create` | GET, POST | `individual_match.create_proposal` | `@player_or_director_required` | UI page + action | Crea proposta match |
 | `/match/proposals/<int:proposal_id>/accept` | POST | `individual_match.accept_proposal` | `@login_required` | action | Accetta proposta |
 | `/match/proposals/<int:proposal_id>/decline` | POST | `individual_match.decline_proposal` | `@login_required` | action | Rifiuta proposta |

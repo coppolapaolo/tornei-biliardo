@@ -48,7 +48,6 @@ def test_la_gara_storica_senza_regola_resta_al_primo_giocatore(db_session):
     [
         "admin/campionato_wizard_step2.html",
         "admin/gara_create_standalone.html",
-        "individual_match/create_proposal.html",
     ],
 )
 def test_i_moduli_di_creazione_propongono_il_default(template):

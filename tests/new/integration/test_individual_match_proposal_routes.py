@@ -230,12 +230,6 @@ class TestPlayerDiscoveryRoutes:
         assert resp.status_code == 200
         assert target_id in {p["id"] for p in resp.get_json()}
 
-    def test_get_opponents_returns_json(self, app):
-        client = _client_for(app, _player())
-        resp = _get(client, "/match/players/opponents")
-        assert resp.status_code == 200
-        assert isinstance(resp.get_json(), list)
-
 
 @pytest.mark.integration
 class TestMatchLifecycleRoutes:

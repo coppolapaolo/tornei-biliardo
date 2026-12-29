@@ -1,26 +1,18 @@
 {% extends "base.html" %}
-{% from "components/_campo_sala.html" import elenco_sale %}
-{% from "components/_form_macros.html" import choice, stepper, form_macros_scripts %}
+{% from "components/_form_macros.html" import form_macros_scripts %}
 
-{% block title %}{{ _("Nuova proposta") }} - {{ config.APP_NAME }}{% endblock %}
+{% block title %}{{ _("Fissa una sfida") }} - {{ config.APP_NAME }}{% endblock %}
 
-{% block head_extra %}
-<!-- TomSelect: ricerca a completamento per gli inviti diretti -->
-<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet"
-      integrity="sha384-piG3EtH1fBnPi68q4spy+Qgpb0dHK1D1dwk0GaHwFkvmUxYi526bBlk3xJcjEBsD" crossorigin="anonymous">
-{% endblock %}
-
-{# Testata unica del guscio. Il prototipo (9a·2) chiude la schermata con una
-   X, non con una freccia: e' un modulo che si abbandona, non un livello da
-   cui si risale. #}
+{# Una X e non una freccia: è un modulo che si abbandona, non un livello da cui
+   si risale. #}
 {% block page_back %}
 <a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.dashboard') }}"
    aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark"></i></a>
 {% endblock %}
-{% block page_title %}{{ _("Nuova proposta") }}{% endblock %}
+{% block page_title %}{{ _("Fissa una sfida") }}{% endblock %}
 {% block page_sub %}
 {%- if rematch_opponent %}{{ _("Rivincita con %(name)s", name=rematch_opponent.username) }}
-{%- else %}{{ _("Inviti un altro giocatore a una partita") }}{% endif %}
+{%- else %}{{ _("Con chi, quando e a cosa") }}{% endif %}
 {% endblock %}
 {% block page_actions %}
 <a href="{{ url_for('individual_match.dashboard') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
@@ -29,322 +21,118 @@
 {% endblock %}
 
 {% block content %}
-{# Prototipo 9a, seconda schermata: sezioni intitolate, opzioni come card
-   selezionabili, barra d'azione appiccicata in fondo. La schermata propone
-   piu' date fra cui scegliere; qui il dominio ne ha una sola
-   (`scheduled_at`), quindi resta il campo data con la stessa gerarchia. #}
-<div style="max-width:720px">
-  <form id="proposalForm" method="POST" class="c7-stack" style="gap:16px">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{# Tutto in una schermata: gli avversari di sempre, la settimana che viene e
+   come si gioca di solito sono già lì, e il pulsante in fondo dice per esteso
+   cosa parte. Li tiene insieme `static/js/fissa_sfida.js`. #}
+<form id="fissaSfida" method="POST" class="c7-cols c7-cols--pari"
+      data-url-cerca="{{ url_for('individual_match.search_players') }}"
+      data-testi='{{ {
+        "a_uno": _("Proponi {quando} a {nome}"), "a_due": _("Proponi {quando} a {nome} e {altro}"),
+        "a_molti": _("Proponi {quando} a {n} giocatori"), "a_tutti": _("Proponi {quando} a tutti"),
+        "nessuno": _("Proponi {quando}"),
+        "manca_chi": _("Scegli chi vuoi sfidare."), "manca_sala": _("Scegli in che sala giocate."),
+        "passato": _("Quell'ora è già passata: scegline un'altra."),
+        "ce_uno": _("Punto verde: {nome} ha detto di esserci."), "ce_molti": _("Punto verde: qualcuno di loro ha detto di esserci."),
+        "vuoto": _("Nessun giocatore con questo nome."), "errore": _("La ricerca non risponde: riprova fra un momento.")
+      }|tojson|forceescape }}'>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    {# ---------- Chi gioca ---------- #}
-    <div class="c7-card">
-      <div class="c7-sechead mb-3"><h2>{{ _("Chi gioca") }}</h2></div>
-      {{ choice('proposal_type', '', [
-           {'value': 'direct', 'title': _("Invito diretto"),
-            'desc': _("Scegli tu i giocatori: ricevono una notifica e il primo che accetta gioca con te."),
-            'icon': 'fa-user-friends'},
-           {'value': 'open', 'title': _("Aperto a tutti"),
-            'desc': _("Visibile a tutta la community: la prende chi vuole. Utile per trovare avversari nuovi."),
-            'icon': 'fa-globe'}
-         ], selected=valori.proposal_type or 'direct') }}
-
-      <div id="playerInvitations">
-        <label for="playerSelect" class="form-label">{{ _("Giocatori da invitare") }}</label>
-        <select id="playerSelect" name="invited_user_ids" multiple
-                placeholder="{{ _('Seleziona giocatori...') }}"></select>
-        <div class="form-text">{{ _("Cerca fra i giocatori con cui hai già giocato") }}</div>
+  <div class="c7-stack">
+    {# ---------- Con chi ---------- #}
+    <section class="c7-card">
+      <div class="c7-sechead"><h2 data-help="fissa-con-chi">{{ _("Con chi") }}</h2></div>
+      <div class="c7-persone" data-persone>
+        {# Se la spunta c'è vale questo `proposal_type`, altrimenti il nascosto. #}
+        <label class="c7-persona">
+          <input type="checkbox" name="proposal_type" value="open" data-tutti {{ 'checked' if valori.proposal_type == 'open' }}>
+          <span class="c7-avatar"><i class="fas fa-globe"></i></span>
+          <span class="c7-persona__nome">{{ _("Chiunque") }}</span>
+        </label>
+        <input type="hidden" name="proposal_type" value="direct">
+        {% for p in modulo.persone %}
+        <label class="c7-persona">
+          <input type="checkbox" name="invited_user_ids" value="{{ p.id }}" data-nome="{{ p.nome }}" data-giorni="{{ p.giorni|sort|join(',') }}" {{ 'checked' if p.invitato }}>
+          <span class="c7-avatar">{{ p.nome[:2]|upper }}</span>
+          <span class="c7-persona__nome">{{ p.nome }}</span>
+        </label>
+        {% endfor %}
       </div>
-    </div>
+      <p class="c7-stat__nota" style="margin-top:8px" data-nota-tutti hidden>{{ _("La vedono tutti: gioca con te il primo che accetta.") }}</p>
+      <p class="c7-stat__nota" style="margin-top:8px" data-nota-molti hidden>{{ _("Ricevono tutti l'invito: gioca con te il primo che accetta.") }}</p>
+      <div class="c7-cerca-persona">
+        <input type="search" class="form-control" id="cercaGiocatore" autocomplete="off"
+               placeholder="{{ _('Cerca un altro giocatore') }}" aria-label="{{ _('Cerca un altro giocatore') }}">
+        <div class="c7-cerca-persona__trovati" data-trovati aria-live="polite" hidden></div>
+      </div>
+    </section>
 
     {# ---------- Quando ---------- #}
-    <div class="c7-card">
-      <div class="c7-sechead mb-3"><h2>{{ _("Quando") }}</h2></div>
-
-      <div class="mb-3">
-        <label for="scheduled_at" class="form-label">{{ _("Data e ora") }}</label>
+    <section class="c7-card">
+      <div class="c7-sechead"><h2>{{ _("Quando") }}</h2></div>
+      <div class="c7-settimana">
+        {% for g in modulo.giorni %}
+        <button type="button" class="c7-settimana__giorno" data-giorno="{{ g.data.isoformat() }}" data-settimana="{{ g.settimana }}"
+                aria-pressed="false">{{ g.breve }}<b>{{ g.data.day }}</b></button>
+        {% endfor %}
+      </div>
+      <p class="c7-stat__nota" style="margin-top:8px" data-nota-giorni hidden></p>
+      <div class="c7-orari">
+        {% for ora in modulo.orari %}
+        <button type="button" class="c7-orari__ora" data-ora="{{ ora.strftime('%H:%M') }}" aria-pressed="false">{{ ora.strftime('%H:%M') }}</button>
+        {% endfor %}
+      </div>
+      {# Il campo vero è questo: giorni e ore qui sopra non fanno che scriverlo. #}
+      <details class="c7-altro" data-altra-data>
+        <summary>{{ _("Un altro giorno o un'altra ora") }}</summary>
         <input type="datetime-local" class="form-control" id="scheduled_at" name="scheduled_at" required
-               value="{{ valori.scheduled_at or '' }}">
-      </div>
+               aria-label="{{ _('Data e ora') }}"
+               data-adesso="{{ modulo.adesso.isoformat(timespec='minutes') }}"
+               value="{{ valori.scheduled_at or modulo.quando.isoformat(timespec='minutes') }}">
+      </details>
+    </section>
+  </div>
 
+  <div class="c7-stack">
+    {# ---------- A cosa ---------- #}
+    {% include "components/_a_cosa_giocate.html" %}
+
+    {# ---------- Il resto: facoltativo, quindi chiuso ----------
+       Il messaggio parla all'invitato e resta sulla proposta; la descrizione
+       dice che partita è e passa alla sfida quando viene accettata. #}
+    <details class="c7-card c7-altro" {{ 'open' if valori.description or valori.match_description }}>
+      <summary>{{ _("Messaggio, descrizione e scadenza") }}</summary>
       <div>
-        <label for="expires_hours" class="form-label">{{ _("La proposta scade") }}</label>
-        {% set selected_expires = valori.expires_hours or '1' %}
+        <label for="description" class="form-label">{{ _("Messaggio per chi inviti") }}</label>
+        <textarea class="form-control" id="description" name="description" rows="2"
+                  placeholder="{{ _('Se ti va bene giovedì porto io le bilie…') }}">{{ valori.description or '' }}</textarea>
+      </div>
+      <div>
+        <label for="match_description" class="form-label">{{ _("Descrizione della partita") }}</label>
+        <input type="text" class="form-control" id="match_description" name="match_description" maxlength="200"
+               value="{{ valori.match_description or '' }}"
+               placeholder="{{ _('Es. Finale della prima giornata, serie C') }}">
+      </div>
+      <div>
+        <label for="expires_hours" class="form-label">{{ _("Si può rispondere fino a") }}</label>
+        {% set scade = valori.expires_hours or '1' %}
         <select class="form-select" id="expires_hours" name="expires_hours">
-          <option value="0" {% if selected_expires=='0' %}selected{% endif %}>{{ _("Mai (sfida immediata)") }}</option>
-          <option value="1" {% if selected_expires=='1' %}selected{% endif %}>{{ _("1 ora prima della sfida") }}</option>
-          <option value="2" {% if selected_expires=='2' %}selected{% endif %}>{{ _("2 ore prima della sfida") }}</option>
-          <option value="6" {% if selected_expires=='6' %}selected{% endif %}>{{ _("6 ore prima della sfida") }}</option>
-          <option value="24" {% if selected_expires=='24' %}selected{% endif %}>{{ _("24 ore prima della sfida") }}</option>
-          <option value="48" {% if selected_expires=='48' %}selected{% endif %}>{{ _("48 ore prima della sfida") }}</option>
-        </select>
-        <div class="form-text">{{ _("Dopo quel momento nessuno può più accettarla") }}</div>
-      </div>
-    </div>
-
-    {# ---------- Dove ---------- #}
-    <div class="c7-card">
-      <div class="c7-sechead mb-3"><h2>{{ _("Dove") }}</h2></div>
-      <label for="location" class="form-label">{{ _("Sala biliardo") }}</label>
-      <input type="text" class="form-control" id="location" name="location" required
-             placeholder="{{ _('es. Sala Regina, Udine') }}"
-             list="venue-suggestions" autocomplete="off"
-             value="{{ valori.location or '' }}">
-      {{ elenco_sale(sale) }}
-      <div class="form-text">{{ _("Scegli una sala verificata o scrivine una nuova") }}</div>
-    </div>
-
-    {# ---------- Come si gioca ---------- #}
-    <div class="c7-card">
-      <div class="c7-sechead mb-3"><h2>{{ _("Come si gioca") }}</h2></div>
-
-      <div class="mb-3">
-        <label for="discipline" class="form-label">{{ _("Disciplina") }}</label>
-        {# Le opzioni vengono dall'enum `Discipline`: erano scritte a mano
-           col vocabolario storico, quindi questo form era il punto in cui
-           quei valori **entravano** nei dati. #}
-        {% set selected_discipline = (valori.discipline or Discipline.EIGHT_BALL.value) %}
-        <select class="form-select" id="discipline" name="discipline" required>
-          {% for value, label in Discipline.get_choices() %}
-          <option value="{{ value }}" {% if selected_discipline==value %}selected{% endif %}>{{ label }}</option>
+          <option value="0" {{ 'selected' if scade == '0' }}>{{ _("Sempre, anche dopo l'ora della sfida") }}</option>
+          {% for ore in (1, 2, 6, 24, 48) %}
+          <option value="{{ ore }}" {{ 'selected' if scade == ore|string }}>{{ ngettext("%(num)d ora prima", "%(num)d ore prima", ore) }}</option>
           {% endfor %}
         </select>
       </div>
+    </details>
 
-      {% set selected_format = valori.match_format or 'single' %}
-      {{ choice('match_format', _("Formato"), [
-           {'value': 'single', 'title': _("Set singolo"), 'desc': _("Una partita sola, alla distanza scelta."), 'icon': 'fa-dice-one'},
-           {'value': 'multi', 'title': _("Multi-set"), 'desc': _("Più set: vince chi ne conquista N."), 'icon': 'fa-layer-group'},
-           {'value': 'free', 'title': _("Libero"), 'desc': _("Senza limite: la partita si chiude quando volete."), 'icon': 'fa-infinity'}
-         ], selected=selected_format) }}
-
-      {# Configurazione a set singolo #}
-      <div id="singleSetConfig">
-        {{ stepper('distance', _("Distanza"),
-             value=(valori.distance or 5),
-             min=1, max=25, hint=_("triangoli per vincere")) }}
-
-        {% set is_race_to_value = valori.is_race_to or 'true' %}
-        {{ choice('is_race_to', _("Come si chiude"), [
-             {'value': 'true', 'title': _("Al N"), 'desc': _("Vince chi arriva primo alla distanza.")},
-             {'value': 'false', 'title': _("Esattamente N"), 'desc': _("Si giocano tutti i triangoli: vince chi ne ha di più.")}
-           ], selected=is_race_to_value) }}
-      </div>
-
-      {# Configurazione multi-set #}
-      <div id="multiSetConfig" class="d-none">
-        {{ stepper('match_distance', _("Set da vincere"),
-             value=(valori.match_distance or 3),
-             min=1, max=11, hint=_("set per vincere la sfida")) }}
-        {{ stepper('set_distance', _("Triangoli per set"),
-             value=(valori.set_distance or 5),
-             min=1, max=25, hint=_("triangoli per vincere un set")) }}
-      </div>
-
-      {# Formato libero #}
-      <div id="freeFormatConfig" class="d-none">
-        <div class="c7-flash c7-flash--info mb-3">
-          <span class="c7-flash__ico"><i class="fas fa-infinity"></i></span>
-          <div class="c7-flash__body">
-            <div class="c7-flash__text">{{ _("Sfida senza limite: la chiuderete a mano quando volete.") }}</div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        {% set selected_break_rule = valori.break_rule or BreakRule.ALTERNATE.value %}
-        {% set selected_start_rule = valori.start_rule or DEFAULT_START_RULE.value %}
-        {# Le opzioni le detta l'enum, non questo file: `BreakRule` e
-           `StartRule` sono iniettati nel contesto Jinja (`app.py`), e i form
-           di gara e campionato iterano gli stessi. Scritte a mano qui, lo
-           stesso formato finiva per chiamarsi in due modi a seconda della
-           schermata, e «a turno ogni due» non era raggiungibile (ADR-056).
-           Qui non c'è la voce «eredita»: una sfida non ha una gara sopra, il
-           match **è** la radice. #}
-        <label for="start_rule" class="form-label">{{ _("Regola di inizio") }}</label>
-        <select class="form-select" id="start_rule" name="start_rule">
-          {% for rule in StartRule %}
-          <option value="{{ rule.value }}" {% if selected_start_rule == rule.value %}selected{% endif %}>{{ rule.display_name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <div>
-        <label for="break_rule" class="form-label">{{ _("Chi spacca") }}</label>
-        <select class="form-select" id="break_rule" name="break_rule">
-          {% for rule in BreakRule %}
-          <option value="{{ rule.value }}" {% if selected_break_rule == rule.value %}selected{% endif %}>{{ rule.display_name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-    </div>
-
-    {# ---------- Che partita sarà ----------
-       Diversa dal messaggio qui sotto: il messaggio parla all'invitato e resta
-       sulla proposta, la descrizione dice che partita è e passa alla sfida
-       quando viene accettata. #}
-    <div class="c7-card">
-      <label for="match_description" class="form-label">{{ _("Descrizione della partita (facoltativa)") }}</label>
-      <input type="text" class="form-control" id="match_description" name="match_description" maxlength="200"
-             value="{{ valori.match_description or '' }}"
-             placeholder="{{ _('Es. Finale della prima giornata, serie C') }}">
-    </div>
-
-    {# ---------- Messaggio ---------- #}
-    <div class="c7-card">
-      <label for="description" class="form-label">{{ _("Messaggio (opzionale)") }}</label>
-      <textarea class="form-control" id="description" name="description" rows="3"
-                placeholder="{{ _('Se ti va bene giovedì porto io le bilie…') }}">{{ valori.description or '' }}</textarea>
-    </div>
-  </form>
-
-  {# Barra d'azione appiccicata in fondo, come nel prototipo. Il pulsante sta
-     fuori dal form e lo invia con `form=`: dentro la pila finirebbe sopra il
-     margine della card e perderebbe l'aggancio al fondo dello schermo. #}
-  <div class="c7-actionbar c7-actionbar--stack">
-    <button type="submit" form="proposalForm" class="btn btn-primary w-100">
-      <i class="fas fa-paper-plane"></i>&nbsp;{{ _("Invia la proposta") }}
-    </button>
-    <div class="text-center" style="font-size:calc(12 * var(--c7-tpx));font-weight:600;color:var(--c7-ink-muted)">
-      {{ _("Chi la riceve ha una notifica e decide se accettare") }}
+    <div class="c7-comando">
+      <button type="submit" class="btn btn-primary w-100" data-proponi>{{ _("Proponi la sfida") }}</button>
     </div>
   </div>
-</div>
+</form>
 {% endblock %}
 
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"
-        integrity="sha384-cnROoUgVILyibe3J0zhzWoJ9p2WmdnK7j/BOTSWqVDbC1pVw2d+i6Q/1ESKJKCYf" crossorigin="anonymous"></script>
 {{ form_macros_scripts() }}
-<script>
-    // Stringhe tradotte: sempre |tojson, gli apostrofi italiani romperebbero
-    // tutto il JS della pagina.
-    const i18n = {
-        selectPlayerError: {{ _("Devi selezionare almeno un giocatore per un invito diretto")|tojson }},
-        confirmCreate: {{ _("Sei sicuro di voler creare questa proposta di sfida?")|tojson }},
-        formatRaceTo: {{ _("Vince chi arriva primo a {distance} triangoli.")|tojson }},
-        formatExact: {{ _("Si giocano {distance} triangoli: vince chi ne ha di più.")|tojson }},
-        noOpponents: {{ _("Non hai ancora giocato con nessuno. Crea prima una proposta aperta!")|tojson }},
-        selectPlaceholder: {{ _("Seleziona giocatori...")|tojson }}
-    };
-
-    // Chi è già scelto: l'avversario della rivincita, o gli invitati di un invio
-    // non riuscito.
-    const invitati = {{ invitati|tojson }};
-
-    let playerSelect = null;
-
-    function initPlayerSelect() {
-        const selectEl = document.getElementById('playerSelect');
-        if (!selectEl || playerSelect) return;
-
-        playerSelect = new TomSelect(selectEl, {
-            plugins: ['remove_button'],
-            valueField: 'id',
-            labelField: 'username',
-            searchField: ['username'],
-            maxItems: null,
-            create: false,
-            sortField: { field: 'username', direction: 'asc' },
-            placeholder: i18n.selectPlaceholder,
-            render: {
-                option: function (data, escape) {
-                    return '<div class="py-2 px-3"><i class="fas fa-user me-2 text-muted"></i>' + escape(data.username) + '</div>';
-                },
-                item: function (data, escape) {
-                    return '<div><i class="fas fa-user me-1"></i>' + escape(data.username) + '</div>';
-                },
-                no_results: function () {
-                    return '<div class="no-results p-3 text-muted">' + i18n.noOpponents + '</div>';
-                }
-            }
-        });
-
-        fetch({{ url_for("individual_match.get_opponents")|tojson }})
-            .then(response => response.json())
-            .then(opponents => {
-                opponents.forEach(opp => playerSelect.addOption(opp));
-                playerSelect.refreshOptions(false);
-                invitati.forEach(giocatore => {
-                    playerSelect.addOption(giocatore);
-                    playerSelect.addItem(giocatore.id);
-                });
-            })
-            .catch(error => {
-                console.error('Error loading opponents:', error);
-            });
-    }
-
-    function currentValue(name) {
-        const checked = document.querySelector('input[name="' + name + '"]:checked');
-        return checked ? checked.value : null;
-    }
-
-    // Gli inviti diretti si mostrano solo quando servono.
-    function syncProposalType() {
-        const isDirect = currentValue('proposal_type') === 'direct';
-        document.getElementById('playerInvitations').classList.toggle('d-none', !isDirect);
-        if (isDirect) {
-            initPlayerSelect();
-        } else if (playerSelect) {
-            playerSelect.clear();
-        }
-    }
-
-    // Una sola configurazione visibile alla volta: quella del formato scelto.
-    function syncMatchFormat() {
-        const format = currentValue('match_format') || 'single';
-        document.getElementById('singleSetConfig').classList.toggle('d-none', format !== 'single');
-        document.getElementById('multiSetConfig').classList.toggle('d-none', format !== 'multi');
-        document.getElementById('freeFormatConfig').classList.toggle('d-none', format !== 'free');
-    }
-
-    // La descrizione delle due chiusure dice il numero scelto, non "N".
-    function syncFormatExplanation() {
-        const distance = document.getElementById('f-distance').value;
-        const descs = document.querySelectorAll('input[name="is_race_to"]');
-        descs.forEach(radio => {
-            const desc = radio.closest('.c7-choice').querySelector('.c7-choice__desc');
-            if (!desc) return;
-            const template = radio.value === 'true' ? i18n.formatRaceTo : i18n.formatExact;
-            desc.textContent = template.replace(/\{distance\}/g, distance);
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('input[name="proposal_type"]').forEach(r =>
-            r.addEventListener('change', syncProposalType));
-        document.querySelectorAll('input[name="match_format"]').forEach(r =>
-            r.addEventListener('change', syncMatchFormat));
-        document.getElementById('f-distance').addEventListener('change', syncFormatExplanation);
-
-        // Non si propone una partita nel passato, e la proposta tipica e' per
-        // stasera: se il campo e' vuoto parte da fra due ore.
-        const scheduledInput = document.getElementById('scheduled_at');
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        scheduledInput.min = now.toISOString().slice(0, 16);
-        if (!scheduledInput.value) {
-            const defaultTime = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-            scheduledInput.value = defaultTime.toISOString().slice(0, 16);
-        }
-
-        syncProposalType();
-        syncMatchFormat();
-        syncFormatExplanation();
-    });
-
-    document.getElementById('proposalForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        if (currentValue('proposal_type') === 'direct') {
-            const selectedValues = playerSelect ? playerSelect.getValue() : [];
-            if (selectedValues.length === 0) {
-                showError(i18n.selectPlayerError);
-                return;
-            }
-        }
-
-        showConfirm(i18n.confirmCreate, () => this.submit());
-    });
-</script>
+<script src="{{ url_for('static', filename='js/a_cosa_giocate.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/fissa_sfida.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}
