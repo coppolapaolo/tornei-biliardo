@@ -81,6 +81,15 @@ _SCELTI: Tuple[GruppoAvvisi, ...] = (
         tipi=(NotificationType.MATCH_RESULT_TO_CONFIRM,),
     ),
     GruppoAvvisi(
+        chiave="turni",
+        sezione=_GARE,
+        titolo=_l("Il tuo turno"),
+        descrizione=_l("Durante la gara: contro chi giochi e a che tavolo."),
+        tipi=(NotificationType.TURNO_DI_GARA,),
+        # Un tavolo di due ore fa manda nel posto sbagliato.
+        valido_per_secondi=3600,
+    ),
+    GruppoAvvisi(
         chiave="gare",
         sezione=_GARE,
         titolo=_l("Le tue gare"),

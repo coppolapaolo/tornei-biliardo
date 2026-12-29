@@ -156,6 +156,7 @@ interruttore suo, si aggiunge a un gruppo di `push_kinds.py`.
 - Chi crea una notifica può scriverci i **tratti** per cui uno può non volerla
   (`related_entities["tratti"]`): lo fanno le proposte di sfida, con
   `models/individual_match/avvisi.py`.
+- Turno e tavolo durante la gara: `models/match/avvisi_turno.py`.
 - Nei test non parte niente, perché manca `VAPID_PRIVATE_KEY`.
 
 ---

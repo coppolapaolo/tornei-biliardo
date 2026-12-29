@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 15:27+0000\n"
+"POT-Creation-Date: 2026-12-29 15:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1625,16 +1625,16 @@ msgstr ""
 #: models/competition/inscription_service.py:984
 #: models/competition/inscription_service.py:1028
 #: models/competition/participant_reassign_service.py:357
-#: models/competition/round_cancellation.py:36
-#: models/competition/round_cancellation.py:159
-#: models/competition/round_creation.py:439
-#: models/competition/round_creation.py:478
+#: models/competition/round_cancellation.py:37
+#: models/competition/round_cancellation.py:163
+#: models/competition/round_creation.py:440
+#: models/competition/round_creation.py:481
 #: models/competition/round_manager.py:52
 #: models/competition/round_service.py:71 models/competition/services.py:365
 #: models/competition/services.py:905 models/competition/services.py:940
 #: models/competition/services.py:956 models/competition/services.py:1197
 #: models/competition/services.py:1219 models/competition/services.py:1226
-#: models/competition/services.py:1233 models/competition/services.py:1465
+#: models/competition/services.py:1233 models/competition/services.py:1468
 #: models/competition/showcase_service.py:158
 #: models/competition/showcase_service.py:191
 #: models/competition/withdraw_policy_service.py:263
@@ -1803,38 +1803,38 @@ msgstr ""
 msgid "Invito non trovato"
 msgstr ""
 
-#: models/competition/round_cancellation.py:41
+#: models/competition/round_cancellation.py:42
 msgid "Questa operazione è valida solo per il primo turno"
 msgstr ""
 
-#: models/competition/round_cancellation.py:55
+#: models/competition/round_cancellation.py:56
 msgid "Impossibile cancellare l'avvio: ci sono già dei risultati inseriti"
 msgstr ""
 
-#: models/competition/round_cancellation.py:163
+#: models/competition/round_cancellation.py:167
 msgid "La gara deve essere in corso"
 msgstr ""
 
-#: models/competition/round_cancellation.py:167
+#: models/competition/round_cancellation.py:171
 msgid "Non c'è un turno corrente da cancellare"
 msgstr ""
 
-#: models/competition/round_cancellation.py:175
+#: models/competition/round_cancellation.py:179
 msgid "Non ci sono partite del turno corrente da cancellare"
 msgstr ""
 
-#: models/competition/round_cancellation.py:184
+#: models/competition/round_cancellation.py:188
 msgid ""
 "Impossibile cancellare l'avvio: sono già stati inseriti risultati (anche "
 "parziali)"
 msgstr ""
 
-#: models/competition/round_creation.py:492
+#: models/competition/round_creation.py:495
 #, python-format
 msgid "Turno %(turno)s non valido"
 msgstr ""
 
-#: models/competition/round_creation.py:521
+#: models/competition/round_creation.py:524
 #: models/competition/round_service.py:159
 #: models/competition/round_service.py:168
 #: models/competition/round_service.py:233
@@ -1842,7 +1842,7 @@ msgstr ""
 msgid "Strategia di abbinamento «%(nome)s» non trovata"
 msgstr ""
 
-#: models/competition/round_creation.py:543
+#: models/competition/round_creation.py:546
 #, python-format
 msgid ""
 "Il turno %(turno)s della gara %(gara)s non produce accoppiamenti: non c'è"
@@ -1869,7 +1869,7 @@ msgstr ""
 
 #: models/competition/round_manager.py:139
 #: models/competition/round_manager.py:316
-#: models/competition/round_manager.py:446
+#: models/competition/round_manager.py:449
 #: models/competition/spareggio_service.py:672
 #: models/competition/spareggio_service.py:740
 #: models/competition/spareggio_service.py:946
@@ -1935,24 +1935,24 @@ msgid ""
 " il turno."
 msgstr ""
 
-#: models/competition/round_manager.py:436
+#: models/competition/round_manager.py:439
 #, python-format
 msgid "Turno %(turno)s cancellato"
 msgstr ""
 
-#: models/competition/round_manager.py:471
+#: models/competition/round_manager.py:474
 #, python-format
 msgid "Nessuna partita conclusa nel turno %(turno)s"
 msgstr ""
 
-#: models/competition/round_manager.py:515
+#: models/competition/round_manager.py:518
 #, python-format
 msgid "%(num)d partita azzerata."
 msgid_plural "Tutte le %(num)d partite azzerate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: models/competition/round_manager.py:521
+#: models/competition/round_manager.py:524
 #, python-format
 msgid "%(num)d partita azzerata, errori: %(errori)d."
 msgid_plural "%(num)d partite azzerate, errori: %(errori)d."
@@ -4076,6 +4076,50 @@ msgstr ""
 msgid "%(km)s km"
 msgstr ""
 
+#: models/match/avvisi_turno.py:40
+#, python-format
+msgid "Turno %(turno)s: tavolo %(tavolo)s"
+msgstr ""
+
+#: models/match/avvisi_turno.py:45
+#, python-format
+msgid "Giochi con %(avversario)s. Gara: %(gara)s."
+msgstr ""
+
+#: models/match/avvisi_turno.py:92
+#, python-format
+msgid "Turno %(turno)s: hai la X"
+msgstr ""
+
+#: models/match/avvisi_turno.py:95
+#, python-format
+msgid "Non hai un avversario: al suo posto c'è una prova. Gara: %(gara)s."
+msgstr ""
+
+#: models/match/avvisi_turno.py:100
+#, python-format
+msgid "In questo turno non hai un avversario. Gara: %(gara)s."
+msgstr ""
+
+#: models/match/avvisi_turno.py:106
+#, python-format
+msgid "Turno %(turno)s: giochi con %(avversario)s"
+msgstr ""
+
+#: models/match/avvisi_turno.py:112
+#, python-format
+msgid "Ti avvisiamo appena si libera un tavolo. Gara: %(gara)s."
+msgstr ""
+
+#: models/match/avvisi_turno.py:116
+#, python-format
+msgid "Gara: %(gara)s."
+msgstr ""
+
+#: models/match/avvisi_turno.py:138
+msgid "Apri la gara"
+msgstr ""
+
 #: models/match/break_rules.py:67
 msgid "Primo giocatore"
 msgstr ""
@@ -4760,61 +4804,69 @@ msgid "Il tuo avversario ha firmato e aspetta te."
 msgstr ""
 
 #: models/notification/push_kinds.py:86
+msgid "Il tuo turno"
+msgstr ""
+
+#: models/notification/push_kinds.py:87
+msgid "Durante la gara: contro chi giochi e a che tavolo."
+msgstr ""
+
+#: models/notification/push_kinds.py:95
 #: templates/components/_separated_dashboard_content.html:58
 msgid "Le tue gare"
 msgstr ""
 
-#: models/notification/push_kinds.py:87
+#: models/notification/push_kinds.py:96
 msgid "Iscrizioni, cambi di data o di sala, risultati corretti."
 msgstr ""
 
-#: models/notification/push_kinds.py:101
+#: models/notification/push_kinds.py:110
 msgid "Inviti ai playoff"
 msgstr ""
 
-#: models/notification/push_kinds.py:102
+#: models/notification/push_kinds.py:111
 msgid "Ti sei qualificato e devi dire se ci sei."
 msgstr ""
 
-#: models/notification/push_kinds.py:111
+#: models/notification/push_kinds.py:120
 msgid "Gare da giudicare"
 msgstr ""
 
-#: models/notification/push_kinds.py:112
+#: models/notification/push_kinds.py:121
 msgid "A gara conclusa, il voto a com'è andata."
 msgstr ""
 
-#: models/notification/push_kinds.py:118
+#: models/notification/push_kinds.py:127
 msgid "Gare vicino a te"
 msgstr ""
 
-#: models/notification/push_kinds.py:119
+#: models/notification/push_kinds.py:128
 msgid "Le gare nella tua zona e le richieste di chi vuole giocare."
 msgstr ""
 
-#: models/notification/push_kinds.py:131 templates/sheet/index.html:13
+#: models/notification/push_kinds.py:140 templates/sheet/index.html:13
 msgid "Schede di allenamento"
 msgstr ""
 
-#: models/notification/push_kinds.py:132
+#: models/notification/push_kinds.py:141
 msgid "Quello che succede fra te e i tuoi istruttori o allievi."
 msgstr ""
 
-#: models/notification/push_kinds.py:145
+#: models/notification/push_kinds.py:154
 #: templates/components/_training_rooms.html:28 templates/exam/catalog.html:10
 #: templates/player/history.html:34
 msgid "Esami"
 msgstr ""
 
-#: models/notification/push_kinds.py:146
+#: models/notification/push_kinds.py:155
 msgid "Richieste, appuntamenti ed esiti."
 msgstr ""
 
-#: models/notification/push_kinds.py:166 templates/sheet/readers.html:149
+#: models/notification/push_kinds.py:175 templates/sheet/readers.html:149
 msgid "Tutto il resto"
 msgstr ""
 
-#: models/notification/push_kinds.py:167
+#: models/notification/push_kinds.py:176
 msgid "Ruoli, account, segnalazioni e messaggi del sito."
 msgstr ""
 

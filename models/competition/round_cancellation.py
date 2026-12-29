@@ -29,6 +29,7 @@ class RoundCancellationService:
         Utilizzabile solo se il primo turno è stato avviato ma nessun risultato
         è stato inserito.
         """
+        from models.match.avvisi_turno import dimentica_i_turni
         from models.match.models import Match, TrioMatch
 
         gara = db.session.get(Gara, gara_id)
@@ -117,6 +118,8 @@ class RoundCancellationService:
         for match in matches:
             db.session.delete(match)
 
+        dimentica_i_turni(gara_id, sorted({m.round_number for m in matches}))
+
         # Riporta la gara allo stato inscription
         gara.current_round = 0
 
@@ -152,6 +155,7 @@ class RoundCancellationService:
         Decrementa il current_round e rimuove tutte le partite del turno corrente.
         Utilizzabile solo se non sono stati inseriti risultati (anche parziali).
         """
+        from models.match.avvisi_turno import dimentica_i_turni
         from models.match.models import Match, TrioMatch
 
         gara = db.session.get(Gara, gara_id)
@@ -221,6 +225,8 @@ class RoundCancellationService:
         # Rimuovi tutte le partite
         for match in current_round_matches:
             db.session.delete(match)
+
+        dimentica_i_turni(gara_id, [current_round])
 
         # Decrementa il current_round
         gara.current_round = current_round - 1
