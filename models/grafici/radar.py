@@ -3,6 +3,9 @@
 Il vertice più alto sta **in cima** e l'ordine delle voci lo decide chi chiama:
 se è sempre lo stesso, la forma si confronta nel tempo.
 
+Una voce col ``numero`` porta una bilia al posto del nome: chi guarda ritrova la
+stessa bilia nell'elenco accanto.
+
 **Il secondo contorno può avere dei buchi.** Una voce senza un «prima» non vale
 zero: zero vorrebbe dire «andavo malissimo», mentre il fatto è «non si sa». Il
 tratto si disegna solo fra due voci vicine che un «prima» ce l'hanno.
@@ -20,6 +23,8 @@ CENTRO = (LARGHEZZA / 2, 160.0)
 _RAGGIO = 112.0
 _DISTANZA_NOMI = 18.0
 _SOTTO_L_ULTIMO_NOME = 24.0
+RAGGIO_BILIA = 15.0
+_DISTANZA_BILIE = 26.0
 _ANELLI = (25, 50, 75, 100)
 #: Sotto tre voci non c'è una figura: due punti sono un segmento.
 MIN_VOCI = 3
@@ -34,6 +39,7 @@ class Voce:
     #: Quello che si legge accanto al nome, e quello che si legge toccando.
     cifra: str = ""
     testo: str = ""
+    numero: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -46,6 +52,8 @@ class Vertice:
     ancora: str
     #: Lo spicchio da toccare per leggere la voce.
     spicchio: str
+    #: Dove sta la bilia, se la voce ha un numero.
+    bilia: Optional[Tuple[float, float]] = None
 
 
 @dataclass(frozen=True)
@@ -79,8 +87,14 @@ def radar(voci: Sequence[Voce]) -> Optional[Radar]:
             [_punto(i, quante, _quota(v.adesso)) for i, v in enumerate(voci)]
         ),
         prima=_contorno_con_buchi([v.prima for v in voci]),
-        altezza=max(v.nome_y for v in vertici) + _SOTTO_L_ULTIMO_NOME,
+        altezza=max(map(_fondo, vertici)),
     )
+
+
+def _fondo(vertice: Vertice) -> float:
+    if vertice.bilia:
+        return vertice.bilia[1] + RAGGIO_BILIA + 4
+    return vertice.nome_y + _SOTTO_L_ULTIMO_NOME
 
 
 def _quota(valore: float) -> float:
@@ -139,4 +153,9 @@ def _vertice(indice: int, quante: int, voce: Voce) -> Vertice:
         nome_y=nome_y - alza,
         ancora=ancora,
         spicchio=_poligono(spicchio),
+        bilia=(
+            _punto(indice, quante, _RAGGIO + _DISTANZA_BILIE)
+            if voce.numero is not None
+            else None
+        ),
     )

@@ -22,7 +22,8 @@
 {% block page_sub %}{{ sheet.name }}{% endblock %}
 
 {% block content %}
-<div class="c7-stack" style="max-width:720px">
+<div class="c7-cols c7-cols--pari">
+<div class="c7-stack">
 
   <section class="c7-card c7-card--accent">
     <div class="c7-kicker">{{ sheet.name }}</div>
@@ -110,6 +111,9 @@
     {% endif %}
   </section>
 
+</div>
+
+<div class="c7-stack c7-cols__alta">
   {# ── Che cosa vede ──────────────────────────────────────────────────── #}
   <div class="c7-label">{{ _("Cosa vede chi la legge") }}</div>
   <section class="c7-rows">
@@ -151,5 +155,6 @@
   <p class="c7-rows__sub">
     {{ _("Tolto da qui, un istruttore smette subito di vedere questa scheda. Le altre non cambiano.") }}
   </p>
+</div>
 </div>
 {% endblock %}

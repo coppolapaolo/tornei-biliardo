@@ -24,6 +24,14 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   arriva nella pagina giusta. Da **Notifiche → Avvisi sul telefono** si sceglie
   quali ricevere. Sull'iPhone serve prima aggiungere Biliardo alla schermata
   Home. Niente app da scaricare: è sempre il sito (ADR-114).
+- **Le schede fanno vedere cosa c'è dentro e dove sei forte.** Ogni scheda ha i
+  disegni dei suoi esercizi, ognuno con la sua bilia, e la linea delle ultime
+  sedute. Nel registro un radar ha una punta per esercizio, con l'ultima seduta
+  sopra la media di prima. Durante la seduta le bilie in alto dicono a che punto
+  sei, col risultato sotto, e il disegno si ingrandisce. La fine racconta se è un
+  record, che cosa è salito e che cosa va ripreso. Dalla pagina di un esercizio
+  si può metterlo in una scheda. Corretto anche il confronto di una seduta
+  riaperta, che contava pure le sedute venute dopo.
 - **Un esercizio nuovo comincia dal tavolo, e si fa in tre passi.** Prima il
   disegno stava in fondo a un modulo lungo, in una pagina a parte. Ora si apre
   subito il tavolo, che sul telefono riempie lo schermo: si toccano le bilie, il

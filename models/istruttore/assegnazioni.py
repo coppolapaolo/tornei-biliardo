@@ -58,6 +58,17 @@ class AssegnazioneService:
         )
 
     @staticmethod
+    def chi_ha_dato(user_id: int) -> Dict[int, User]:
+        """Di ogni scheda nata da una proposta, l'istruttore che l'ha data."""
+        return {
+            riga.sheet_id: riga.instructor
+            for riga in TrainingAssignment.query.filter(
+                TrainingAssignment.user_id == user_id,
+                TrainingAssignment.sheet_id.isnot(None),
+            )
+        }
+
+    @staticmethod
     def attese_di(instructor_id: int) -> Dict[int, TrainingAssignment]:
         """Per ogni allievo, la proposta che gli hai fatto e che non ha risposto.
 
