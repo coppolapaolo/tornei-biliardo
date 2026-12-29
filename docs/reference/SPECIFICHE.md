@@ -747,6 +747,11 @@ Un esame si può affrontare in due modi:
   il candidato deve **accettare esplicitamente l'inizio** prima che qualsiasi
   punteggio sia registrabile.
 
+_Nota del 2026-12-29 (ADR-119)._ Un esame può avere un **livello**, da 1 a 9, che
+decide chi lo compone. Gli esami a livelli formano una scala: il prossimo è il
+gradino dopo il più alto superato. Il livello mette in ordine e non vincola: un
+esame si chiede anche senza aver superato quello prima.
+
 A comporre e somministrare un esame è un **esaminatore** — un ruolo *concedibile*
 e ortogonale a quello primario (ADR-041), non un `director`: chi lo riceve resta
 player, e continua a iscriversi alle gare e a sostenere esami altrui. Il ruolo lo

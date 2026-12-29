@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-29 15:14 UTC
+> Last updated: 2026-12-29 15:27 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -1177,6 +1177,7 @@
 | `examiner_id` | INTEGER | NO | FK→user.id |  |  |
 | `is_active` | BOOLEAN | NO |  | True |  |
 | `time_limit_minutes` | INTEGER | YES |  |  |  |
+| `level` | INTEGER | YES |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 

@@ -85,14 +85,14 @@ blocks:
 
   - type: text
     text: >-
-      From the **Manage exams** area you create the exam — name, description
-      and possibly a time limit. Then, from the exam's own page, you tap
-      **"Compose"**: name, drills, order and what each one is worth are all on
-      **one page, with a single save**.
+      From the **Manage exams** area you create the exam: a **name** is enough. The page where you compose it opens
+      at once, with the drills, their order and what each one is worth: **one
+      page, with a single save**. You go back to it from the exam's own page,
+      with **"Compose"**.
 
   - type: shot
     shot: esame-gestione
-    caption: "The area for whoever administers exams: the ones they composed, how many candidates, and the pass rate."
+    caption: "The area for whoever administers exams: the ones they composed, the name for a new one, and how many they certified."
 
   - type: text
     text: >-
@@ -116,6 +116,14 @@ blocks:
 
   - type: options
     items:
+      - name: "Level"
+        values: "1 to 9, optional"
+        text: >-
+          With a level the exam becomes a rung of the ladder players see.
+          Without one, it sits among the other exams. The level only sets the
+          order: an exam can be asked for even if the one before has not been
+          passed.
+        hint: esame.livello
       - name: "The order of the drills"
         text: >-
           It matters: candidates face them in the sequence you set, and you can
@@ -160,9 +168,8 @@ blocks:
   - type: note
     tone: info
     text: >-
-      If you are the only holder of the role the screen says so, instead of
-      showing you an empty list from which you could not tell whether the
-      people are missing or the feature is.
+      If every examiner already administers the exam, or you are the only one,
+      the screen says so.
 
   - type: heading
     id: certificare

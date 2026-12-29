@@ -28,7 +28,7 @@ import pytest
 from models.base import db
 from models.challenge.models import Challenge
 from models.exam.models import ExamAttempt, ExamChallengeResult
-from models.exam.services import CompositionItem, ExamService
+from models.exam.services import MAX_EXAM_LEVEL, CompositionItem, ExamService
 from models.exceptions import ConflictError, PermissionDeniedError, ValidationError
 from models.status_enum import ExamAttemptMode, ExamAttemptStatus
 from models.user.models import User
@@ -108,6 +108,30 @@ def _sequence(exam):
 
 
 class TestSaveComposition:
+    def test_il_livello_e_facoltativo_e_sta_fra_uno_e_nove(
+        self, db_session, examiner, composed
+    ):
+        exam, spot, *_ = composed
+        items = [CompositionItem(spot.id, 10, 1)]
+
+        def salva(level):
+            ExamService.save_composition(
+                exam.id,
+                examiner,
+                name="Uno",
+                description=None,
+                time_limit_minutes=None,
+                items=items,
+                level=level,
+            )
+            return ExamService.get_exam(exam.id).level
+
+        assert salva(3) == 3
+        assert salva(None) is None
+        for fuori in (0, MAX_EXAM_LEVEL + 1):
+            with pytest.raises(ValidationError):
+                salva(fuori)
+
     def test_un_salvataggio_solo_riordina_cambia_toglie_e_aggiunge(
         self, db_session, examiner, composed
     ):

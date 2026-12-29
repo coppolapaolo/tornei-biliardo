@@ -9,12 +9,18 @@ l'inizio è rifiutato dal dominio, e queste route si limitano a lasciar passare
 l'eccezione. Le guardie che restano qui sono di sola *visibilità*.
 """
 
+from typing import Optional
+
 from flask import abort, render_template, request, url_for
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 
 from models.base import db
+from models.exam.esito import esito_della_sessione
 from models.exam.models import ExamAttempt
+from models.exam.overview import ExamOverview
+from models.exam.preparazione import preparazioni
+from models.exam.scala import Gradino, prossimo_esame
 from models.exam.services import ExamService
 from models.exam.session_view import OUTCOME, StepState, build_focus
 from models.status_enum import ExamAttemptMode, ExamAttemptStatus
@@ -90,11 +96,22 @@ def session_detail(attempt_id: int):
         certified=certified,
         can_score=can_score,
         focus=focus,
+        esito=esito_della_sessione(focus),
+        poi=_che_viene_dopo(attempt) if is_candidate and attempt.passed else None,
         progress=attempt.get_progress(),
         ExamAttemptStatus=ExamAttemptStatus,
         StepState=StepState,
         OUTCOME=OUTCOME,
     )
+
+
+def _che_viene_dopo(attempt: ExamAttempt) -> Optional[Gradino]:
+    """Superato un esame, quello che gli viene dopo."""
+    exams = ExamService.get_available_exams()
+    standings = ExamOverview.standings(attempt.user_id, [e.id for e in exams])
+    pronto = preparazioni(attempt.user_id, exams)
+    dopo = prossimo_esame(exams, pronto, standings)
+    return Gradino(dopo, standings[dopo.id], pronto[dopo.id]) if dopo else None
 
 
 # ────────────────────────────────────────────────────────────────────────────────

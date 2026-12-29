@@ -1,18 +1,16 @@
 {% extends "base.html" %}
+{% import "components/_bilie.html" as bilie with context %}
+{% from "components/_sigillo.html" import sigillo with context %}
 
-{# Gli esami (canvas «TPA ed esercizi», pagina 6 · «Gli esami»).
-
-   Era un elenco di nomi. Ora ogni esame dice **cosa sei tu per lui** —
-   superato e da chi, provato da solo, mai provato — l'appuntamento più vicino
-   sta in cima, e chi somministra trova subito le richieste che aspettano lui.
-   Tutto viene da `models/exam/overview.py`, che legge soltanto. #}
-
-{% from "exam/_come_sei_messo.html" import come_sei_messo with context %}
+{# Gli esami: l'appuntamento, quello che viene adesso con quanto si è pronti, e
+   la scala dei livelli (ADR-119). Chi un livello non ce l'ha sta sotto. Tutto
+   viene da `models/exam/overview.py`, `preparazione.py` e `scala.py`, che
+   leggono soltanto. #}
 
 {% block title %}{{ _("Esami") }}{% endblock %}
 
 {% block page_title %}{{ _("Allenamento") }}{% endblock %}
-{% block page_sub %}{{ _("Sequenze di esercizi, certificate di persona") }}{% endblock %}
+{% block page_sub %}{{ _("Gli esami di stecca") }}{% endblock %}
 {% block page_actions %}
     {% if current_user.is_authenticated and current_user.is_examiner
           and feature_visible('exam.manage_exams') %}
@@ -20,26 +18,45 @@
     {% endif %}
 {% endblock %}
 
-{% macro stato(standing) -%}
-  {%- if standing.kind == StandingKind.PASSED -%}
-    {{ _("Superato il %(data)s", data=standing.certified_at|date_local) }}
-    {%- if standing.certified_by %}<span class="c7-sep">·</span> {{ _("certificato da %(nome)s", nome=standing.certified_by) }}{% endif -%}
-  {%- elif standing.kind == StandingKind.FAILED -%}
-    {{ _("Non superato il %(data)s", data=standing.certified_at|date_local) }}
-    <span class="c7-sep">·</span> {{ _("si può ripetere") }}
-  {%- elif standing.kind == StandingKind.PRACTICED -%}
-    {{ ngettext("Provato da solo %(n)s volta", "Provato da solo %(n)s volte", standing.practice_count, n=standing.practice_count) }}
-    <span class="c7-sep">·</span> {{ _("il tuo meglio %(p)s su %(m)s", p=standing.best_score, m=standing.best_max) }}
+{% macro stato(g) -%}
+  {%- set s = g.standing -%}
+  {%- set quanti = g.preparazione.punti|length -%}
+  {%- if s.kind == StandingKind.PASSED -%}
+    {{ _("Superato il %(data)s", data=s.certified_at|date_local) }}
+    {%- if s.certified_by %}, {{ _("certificato da %(nome)s", nome=s.certified_by) }}{% endif -%}
+  {%- elif g.adesso and s.kind != StandingKind.FAILED -%}
+    {{ _("Tocca a questo") }}
   {%- else -%}
-    {{ _("Mai provato") }}
+    {{ ngettext("%(n)s esercizio", "%(n)s esercizi", quanti, n=quanti) }}
+    {%- if s.kind == StandingKind.FAILED %}<span class="c7-sep"> · </span>{{ _("non superato, si può ripetere") }}
+    {%- elif s.kind == StandingKind.PRACTICED %}<span class="c7-sep"> · </span>{{ ngettext("provato da solo %(n)s volta", "provato da solo %(n)s volte", s.practice_count, n=s.practice_count) }}{% endif -%}
   {%- endif -%}
+  {%- if g.exam.id in my_exam_ids %}<span class="c7-sep"> · </span>{{ _("lo somministri tu") }}{% endif -%}
 {%- endmacro %}
+
+{% macro gradini_di(lista, scala=false) %}
+<div class="c7-scala{{ ' c7-scala--unita' if scala }}">
+  {% for g in lista %}
+  <a class="c7-scala__uno" href="{{ url_for('exam.exam_detail', exam_id=g.exam.id) }}">
+    {{ sigillo(g.exam.level, g.superato, g.adesso) }}
+    <span class="c7-rows__main">
+      <span class="c7-rows__title d-block">{{ g.exam.name }}</span>
+      <span class="c7-rows__sub d-block">{{ stato(g) }}</span>
+    </span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
 
 {% block content %}
 <section class="c7-stack">
 
   {% set room = 'esami' %}
   {% include "components/_training_rooms.html" %}
+
+  <div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
 
   {# ── Il prossimo appuntamento ───────────────────────────────────────── #}
   {% if upcoming %}
@@ -59,10 +76,10 @@
     </div>
     {# «Tutti» solo se ce n'è più d'uno: con un appuntamento solo porterebbe
        a un elenco di una riga, quella che si sta già guardando. #}
-    {% set altri = upcoming|length > 1 and feature_visible('exam.request_list') %}
-    <div class="{{ 'c7-duo' if altri else '' }}" style="margin-top:14px">
+    {% set altri_app = upcoming|length > 1 and feature_visible('exam.request_list') %}
+    <div class="{{ 'c7-duo' if altri_app else '' }}" style="margin-top:14px">
       <a class="btn btn-primary w-100" href="{{ url_for('exam.request_detail', request_id=next.id) }}">{{ _("Apri") }}</a>
-      {% if altri %}
+      {% if altri_app %}
       <a class="btn btn-secondary w-100" href="{{ url_for('exam.request_list') }}">{{ _("Tutti") }} · <span class="c7-num">{{ upcoming|length }}</span></a>
       {% endif %}
     </div>
@@ -87,73 +104,63 @@
   </a>
   {% endif %}
 
-  {# ── Il prossimo: quello a cui si è più vicini ──────────────────────── #}
+  {# ── Quello che viene adesso, e quanto si è pronti ──────────────────── #}
   {% if prossimo %}
-  {% set pronto = preparazioni[prossimo.id] %}
-  <section class="c7-card{{ ' c7-card--accent' if not upcoming }}" data-help="esami-prossimo">
-    <div class="c7-kicker">{{ _("Il prossimo") }}</div>
-    <h2 class="c7-oggi__title"><a href="{{ url_for('exam.exam_detail', exam_id=prossimo.id) }}" style="color:inherit;text-decoration:none">{{ prossimo.name }}</a></h2>
-    <p class="c7-oggi__sub">
-      {%- if pronto.provati == pronto.punti|length %}{{ _("Hai provato tutti gli esercizi.") }}
-      {%- elif pronto.provati %}{{ _("Hai provato %(n)s esercizi su %(tot)s.", n=pronto.provati, tot=pronto.punti|length) }}
-      {%- else %}{{ ngettext("%(n)s esercizio da provare.", "%(n)s esercizi da provare.", pronto.punti|length, n=pronto.punti|length) }}{% endif -%}
-    </p>
-    <div class="c7-duo">
-      <form method="POST" action="{{ url_for('exam.start_self_practice', exam_id=prossimo.id) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" class="btn btn-secondary w-100">{{ _("Prova da solo") }}</button>
-      </form>
-      {% if feature_visible('exam.request_form') %}
-      <a class="btn btn-primary" href="{{ url_for('exam.request_form', exam_id=prossimo.id) }}">{{ _("Chiedi l'esame") }}</a>
-      {% endif %}
+  {% set pronto = prossimo.preparazione %}
+  {% set quanti = pronto.punti|length %}
+  <section class="c7-card{{ ' c7-card--accent' if not upcoming }} c7-prossimo" data-help="esami-prossimo">
+    <a class="c7-prossimo__testa" href="{{ url_for('exam.exam_detail', exam_id=prossimo.exam.id) }}">
+      {{ sigillo(prossimo.exam.level, superato=true) }}
+      <span>
+        <span class="c7-kicker d-block">{{ _("Il tuo prossimo esame") }}</span>
+        <span class="c7-prossimo__nome">{{ prossimo.exam.name }}</span>
+        <span class="c7-rows__sub d-block">
+          {{ ngettext("%(n)s esercizio.", "%(n)s esercizi.", quanti, n=quanti) }}
+          {% if not pronto.mancano %}{{ _("Sei pronto in tutti.") }}
+          {%- elif pronto.pronti %}{{ _("In %(n)s sei già pronto.", n=pronto.pronti) }}
+          {%- elif pronto.provati %}{{ _("Ne hai provati %(n)s.", n=pronto.provati) }}
+          {%- else %}{{ _("Tutti da provare.") }}{% endif %}
+        </span>
+      </span>
+    </a>
+    <div class="c7-prossimo__bilie">
+      {% for punto in pronto.punti %}
+      <a href="{{ url_for('challenge.training_session', challenge_id=punto.challenge.id) }}"
+         aria-label="{{ punto.challenge.get_display_name() }}: {{ _('pronto') if punto.pronto else punto.cifra }}">{{ bilie.una(loop.index, punto.pronto) }}</a>
+      {% endfor %}
     </div>
+    {% set debole = pronto.comincia_da %}
+    {% if debole %}
+    <a class="btn btn-primary w-100 c7-sheetdock__avanti" href="{{ url_for('challenge.training_session', challenge_id=debole.challenge.id) }}">
+      <i class="fas fa-play"></i>&nbsp; <span>{{ _("Allena %(nome)s", nome=debole.challenge.get_display_name()) }}</span></a>
+    {% elif feature_visible('exam.request_form') %}
+    <a class="btn btn-primary w-100" href="{{ url_for('exam.request_form', exam_id=prossimo.exam.id) }}">{{ _("Chiedi un appuntamento") }}</a>
+    {% endif %}
   </section>
-  {{ come_sei_messo(pronto) }}
   {% endif %}
 
-  {# ── Gli esami ──────────────────────────────────────────────────────── #}
-  {% if exams %}
-  <div class="c7-sechead">
-    <h2>{{ _("Esami disponibili") }}</h2>
-    <span class="c7-sechead__note">{{ exams|length }}</span>
-    {% if not upcoming and feature_visible('exam.request_list') %}
-    <a class="c7-sechead__more" href="{{ url_for('exam.request_list') }}">{{ _("Appuntamenti") }}</a>
-    {% endif %}
+  {% if not upcoming and feature_visible('exam.request_list') %}
+  <a class="btn btn-secondary w-100" href="{{ url_for('exam.request_list') }}"><i class="fas fa-calendar-day"></i>&nbsp; {{ _("I tuoi appuntamenti") }}</a>
+  {% endif %}
   </div>
 
-  <div class="c7-rows">
-    {% for exam in exams %}
-    {% set standing = standings[exam.id] %}
-    {# ``challenges`` è lazy="dynamic": ogni .count() è una query. Una sola
-       per riga, non due. #}
-    {% set drill_count = exam.challenges.count() %}
-    <a class="c7-rows__row" href="{{ url_for('exam.exam_detail', exam_id=exam.id) }}"
-       style="text-decoration:none;color:inherit">
-      {% if standing.kind == StandingKind.PASSED %}
-      <span class="c7-tile c7-tile--sm c7-tile--ok"><i class="fas fa-check"></i></span>
-      {% else %}
-      <span class="c7-tile c7-tile--sm c7-tile--locked"><i class="fas fa-graduation-cap"></i></span>
-      {% endif %}
-      <div class="c7-rows__main">
-        <div class="c7-rows__title">{{ exam.name }}</div>
-        <div class="c7-rows__sub">
-          {{ ngettext("%(n)s esercizio", "%(n)s esercizi", drill_count, n=drill_count) }}
-          <span class="c7-sep">·</span>
-          {{ ngettext("%(n)s esaminatore", "%(n)s esaminatori", exam.examiner_ids|length, n=exam.examiner_ids|length) }}
-          {% if exam.id in my_exam_ids %}<span class="c7-sep">·</span> {{ _("lo somministri tu") }}{% endif %}
-        </div>
-        <div class="c7-rows__sub">{{ stato(standing) }}</div>
-      </div>
-      <i class="fas fa-chevron-right" style="color:var(--c7-ink-faint)"></i>
-    </a>
-    {% endfor %}
-  </div>
-  {% else %}
+  {# ── La scala ───────────────────────────────────────────────────────── #}
+  <div class="c7-stack c7-cols__alta">
+  {% if gradini %}
+  <section class="c7-card" data-help="esami-scala">{{ gradini_di(gradini, scala=true) }}</section>
+  {% endif %}
+  {% if altri %}
+  {% if gradini %}<div class="c7-sechead"><h2>{{ _("Altri esami") }}</h2></div>{% endif %}
+  <section class="c7-card">{{ gradini_di(altri) }}</section>
+  {% endif %}
+  {% if not gradini and not altri %}
   <div class="c7-empty">
     <div class="c7-empty__ico"><i class="fas fa-graduation-cap"></i></div>
     <h2 class="c7-empty__title">{{ _("Nessun esame disponibile") }}</h2>
     <p class="c7-empty__text">{{ _("Non è ancora stato composto nessun esame. Torna più avanti.") }}</p>
   </div>
   {% endif %}
+  </div>
+  </div>
 </section>
 {% endblock %}

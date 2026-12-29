@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 15:14+0000\n"
+"POT-Creation-Date: 2026-12-29 15:27+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -519,7 +519,7 @@ msgid "Non lo provi da %(n)s giorni."
 msgstr "You have not tried it for %(n)s days."
 
 #: models/challenge/consigli.py:214 templates/challenge/_exercise_bits.html:38
-#: templates/challenge/_exercise_bits.html:87 templates/exam/catalog.html:34
+#: templates/challenge/_exercise_bits.html:87
 msgid "Mai provato"
 msgstr "Never tried"
 
@@ -710,7 +710,7 @@ msgstr[1] "in %(num)s attempts"
 #: models/challenge/fine_esercizio.py:144 models/training_sheet/fatto.py:105
 #: templates/challenge/_fine_adesso.html:11 templates/challenge/summary.html:25
 #: templates/challenge/training.html:41 templates/challenge/training.html:172
-#: templates/exam/session.html:238 templates/player/challenge_detail.html:68
+#: templates/exam/session.html:276 templates/player/challenge_detail.html:68
 #: templates/sheet/_run_dock.html:92 templates/sheet/_run_dock.html:122
 #, python-format
 msgid "su %(n)s"
@@ -945,18 +945,20 @@ msgid "La prova si chiude dopo l'ultimo colpo: ne mancano ancora."
 msgstr "The attempt closes after the last shot: there are still some to go."
 
 #: models/challenge/storia.py:171 models/challenge/storia.py:263
-#: models/training_sheet/fatto.py:48 templates/challenge/_exercise_bits.html:91
+#: models/exam/esito.py:34 models/training_sheet/fatto.py:48
+#: templates/challenge/_exercise_bits.html:91
 #: templates/challenge/_exercise_bits.html:92
 #, python-format
 msgid "%(n)s su %(max)s"
 msgstr "%(n)s out of %(max)s"
 
-#: models/challenge/storia.py:261 templates/exam/session.html:42
-#: templates/exam/session.html:187
+#: models/challenge/storia.py:261 models/exam/esito.py:33
+#: templates/exam/session.html:44 templates/exam/session.html:214
 msgid "riuscita"
 msgstr "made"
 
-#: models/challenge/storia.py:261 templates/exam/session.html:187
+#: models/challenge/storia.py:261 models/exam/esito.py:33
+#: templates/exam/session.html:214
 msgid "non riuscita"
 msgstr "missed"
 
@@ -983,7 +985,7 @@ msgid_plural "%(num)s minuti"
 msgstr[0] "%(num)s minute"
 msgstr[1] "%(num)s minutes"
 
-#: models/challenge/vocabulary.py:100
+#: models/challenge/vocabulary.py:100 templates/exam/manage.html:48
 msgid "Fondamentali"
 msgstr "Fundamentals"
 
@@ -1133,7 +1135,7 @@ msgstr "Move down"
 #: templates/components/_dove_giochi.html:140
 #: templates/components/_sequence_editor.html:76
 #: templates/direttore/_foglio_esercizio.html:107
-#: templates/exam/examiners.html:28 templates/istruttore/gruppo.html:145
+#: templates/exam/examiners.html:33 templates/istruttore/gruppo.html:145
 #: templates/sheet/readers.html:54
 msgid "Togli"
 msgstr "Remove"
@@ -3236,7 +3238,7 @@ msgstr "View championship"
 msgid "Rimosso da co-direttore"
 msgstr "Removed as co-director"
 
-#: models/exam/preparazione.py:48 templates/challenge/obiettivo.html:64
+#: models/exam/preparazione.py:67 templates/challenge/obiettivo.html:64
 msgid "mai provato"
 msgstr "never tried"
 
@@ -3269,7 +3271,7 @@ msgstr "Exam request"
 
 #: models/exam/request_service.py:659 models/user/avvisi_riscatto.py:95
 #: models/user/avvisi_riscatto.py:121 models/user/avvisi_riscatto.py:139
-#: templates/exam/detail.html:156 templates/riscatto/giocatore.html:43
+#: templates/exam/detail.html:101 templates/riscatto/giocatore.html:43
 msgid "Vedi la richiesta"
 msgstr "View the request"
 
@@ -3310,11 +3312,11 @@ msgid ""
 "esaminatore."
 msgstr "The request for “%(exam)s” has been taken over by another examiner."
 
-#: models/exam/services.py:970
+#: models/exam/services.py:977
 msgid "L'esame sta per iniziare"
 msgstr "The exam is about to start"
 
-#: models/exam/services.py:972
+#: models/exam/services.py:979
 #, python-format
 msgid ""
 "L'esaminatore ha aperto la sessione di «%(exam)s»: accetta l'inizio per "
@@ -3323,19 +3325,19 @@ msgstr ""
 "The examiner has opened the «%(exam)s» session: accept the start to begin"
 " the assessment."
 
-#: models/exam/services.py:979
+#: models/exam/services.py:986
 msgid "Accetta l'inizio"
 msgstr "Accept the start"
 
-#: models/exam/services.py:987 templates/exam/compose.html:41
+#: models/exam/services.py:994 templates/exam/compose.html:41
 msgid "superato"
 msgstr "passed"
 
-#: models/exam/services.py:987
+#: models/exam/services.py:994
 msgid "non superato"
 msgstr "not passed"
 
-#: models/exam/services.py:991
+#: models/exam/services.py:998
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:92
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:122
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:125
@@ -3343,12 +3345,12 @@ msgstr "not passed"
 msgid "Esame certificato"
 msgstr "Exam certified"
 
-#: models/exam/services.py:993
+#: models/exam/services.py:1000
 #, python-format
 msgid "«%(exam)s»: esito %(outcome)s, certificato da %(examiner)s."
 msgstr "«%(exam)s»: %(outcome)s, certified by %(examiner)s."
 
-#: models/exam/services.py:1004
+#: models/exam/services.py:1011
 msgid "Vedi l'esito"
 msgstr "View the outcome"
 
@@ -5084,7 +5086,7 @@ msgid "Quello che succede fra te e i tuoi istruttori o allievi."
 msgstr "What happens between you and your instructors or students."
 
 #: models/notification/push_kinds.py:145
-#: templates/components/_training_rooms.html:28 templates/exam/catalog.html:12
+#: templates/components/_training_rooms.html:28 templates/exam/catalog.html:10
 #: templates/player/history.html:34
 msgid "Esami"
 msgstr "Exams"
@@ -5407,7 +5409,8 @@ msgid "il tuo primo referto TPA"
 msgstr "your first TPA scoresheet"
 
 #: models/percorsi/registro.py:124 templates/challenge/today.html:49
-#: templates/player/challenge_detail.html:46 templates/vicino_a_te.html:182
+#: templates/exam/session.html:237 templates/player/challenge_detail.html:46
+#: templates/vicino_a_te.html:182
 msgid "Allenati"
 msgstr "Practise"
 
@@ -6264,8 +6267,7 @@ msgstr ""
 #: templates/components/_playoff_configurazioni.html:51
 #: templates/components/_user_info_card.html:10
 #: templates/components/_user_info_card.html:88
-#: templates/components/_user_info_card.html:90 templates/exam/compose.html:63
-#: templates/exam/manage.html:68
+#: templates/components/_user_info_card.html:90 templates/exam/compose.html:91
 #: templates/individual_match/quick_match.html:223
 #: templates/individual_match/scored_match.html:47
 #: templates/individual_match/scored_match.html:60 templates/onboarding.html:92
@@ -6285,7 +6287,7 @@ msgstr "Name"
 #: templates/components/_player_dashboard_content.html:41
 #: templates/components/_playoff_invitations.html:36
 #: templates/direttore/_fase_preparazione.html:188
-#: templates/exam/request_detail.html:96 templates/exam/request_form.html:63
+#: templates/exam/request_detail.html:96 templates/exam/request_form.html:72
 #: templates/individual_match/match_detail.html:284
 #: templates/individual_match/quick_match.html:99
 #: templates/player/my_venue_requests.html:21
@@ -6311,7 +6313,7 @@ msgstr "Date"
 #: templates/admin/gara_edit_avviata.html:68
 #: templates/components/_gara_edit_form.html:46
 #: templates/components/_new_gara_modal.html:144
-#: templates/exam/request_detail.html:92 templates/exam/request_form.html:58
+#: templates/exam/request_detail.html:92 templates/exam/request_form.html:67
 #: templates/individual_match/discover_players.html:42
 msgid "Ora"
 msgstr "Time"
@@ -6331,8 +6333,7 @@ msgstr "Tables"
 #: models/storia/etichette.py:26 templates/admin/campionato_vetrina.html:59
 #: templates/admin/gara_edit_avviata.html:102
 #: templates/components/_gara_edit_form.html:460
-#: templates/components/_match_video.html:57 templates/exam/compose.html:68
-#: templates/exam/manage.html:72
+#: templates/components/_match_video.html:57 templates/exam/compose.html:96
 #: templates/individual_match/quick_match.html:257
 msgid "Descrizione"
 msgstr "Description"
@@ -6991,7 +6992,8 @@ msgstr "app default"
 
 #: models/storia/etichette.py:268 templates/challenge/_disegnatore.html:285
 #: templates/components/_tabellone_macros.html:104
-#: templates/direttore/impostazioni.html:89 templates/player/venues.html:31
+#: templates/direttore/impostazioni.html:89 templates/exam/compose.html:104
+#: templates/player/venues.html:31
 msgid "nessuno"
 msgstr "none"
 
@@ -7037,14 +7039,15 @@ msgid "%(n)s minuti"
 msgstr "%(n)s minutes"
 
 #: models/storia/etichette.py:354 templates/base.html:521
-#: templates/challenge/prove.html:30 templates/player/challenge_detail.html:75
+#: templates/challenge/prove.html:30 templates/exam/session.html:64
+#: templates/player/challenge_detail.html:75
 msgid "sì"
 msgstr "yes"
 
 #: models/storia/etichette.py:354 models/training_sheet/fatto.py:39
 #: models/training_sheet/summary_view.py:63 templates/base.html:521
-#: templates/challenge/prove.html:30 templates/exam/session.html:42
-#: templates/player/challenge_detail.html:75
+#: templates/challenge/prove.html:30 templates/exam/session.html:44
+#: templates/exam/session.html:64 templates/player/challenge_detail.html:75
 msgid "no"
 msgstr "no"
 
@@ -7243,7 +7246,7 @@ msgstr "Made"
 #: models/training_sheet/measure.py:131
 #: templates/components/_match_card.html:166
 #: templates/components/_match_challenge_input.html:59
-#: templates/exam/session.html:154 templates/exam/session.html:236
+#: templates/exam/session.html:274
 msgid "Punteggio"
 msgstr "Score"
 
@@ -7323,7 +7326,7 @@ msgstr "minutes"
 msgid "%(n)s partite"
 msgstr "%(n)s games"
 
-#: models/training_sheet/measure.py:265 templates/exam/session.html:179
+#: models/training_sheet/measure.py:265 templates/exam/session.html:207
 #, python-format
 msgid "%(n)s prove"
 msgstr "%(n)s attempts"
@@ -8360,7 +8363,7 @@ msgstr "Reference"
 #: templates/components/_history_filters.html:89
 #: templates/components/_history_filters.html:121
 #: templates/components/_history_filters.html:152
-#: templates/exam/catalog.html:66 templates/istruttore/allievi.html:101
+#: templates/exam/catalog.html:83 templates/istruttore/allievi.html:101
 #: templates/player/privacy_settings.html:13
 #: templates/public/campionatos_list.html:26
 msgid "Tutti"
@@ -9854,43 +9857,43 @@ msgstr "The match is closed: the withdrawal can no longer be recorded."
 msgid "Risultato corretto. La correzione resta visibile sulla partita."
 msgstr "Result corrected. The correction stays visible on the match."
 
-#: routes/exam/attempts.py:111
+#: routes/exam/attempts.py:128
 msgid "Tentativo aperto: buon allenamento."
 msgstr "Attempt started: enjoy the practice."
 
-#: routes/exam/attempts.py:127
+#: routes/exam/attempts.py:144
 msgid "Sessione aperta: attendi che il candidato accetti."
 msgstr "Session opened: wait for the candidate to accept."
 
-#: routes/exam/attempts.py:140
+#: routes/exam/attempts.py:157
 msgid "Esame iniziato."
 msgstr "Exam started."
 
-#: routes/exam/attempts.py:197
+#: routes/exam/attempts.py:214
 msgid "Esame concluso."
 msgstr "Exam finished."
 
-#: routes/exam/attempts.py:210
+#: routes/exam/attempts.py:227
 msgid "Sessione interrotta."
 msgstr "Session stopped."
 
-#: routes/exam/catalog.py:136
+#: routes/exam/catalog.py:135
 msgid "Esame creato: ora scegli gli esercizi."
 msgstr "Exam created: now choose the drills."
 
-#: routes/exam/catalog.py:148
+#: routes/exam/catalog.py:147
 msgid "Esame disattivato."
 msgstr "Exam disabled."
 
-#: routes/exam/catalog.py:282
+#: routes/exam/catalog.py:284
 msgid "Esame salvato."
 msgstr "Exam saved."
 
-#: routes/exam/catalog.py:324
+#: routes/exam/catalog.py:326
 msgid "Esaminatore aggiunto."
 msgstr "Examiner added."
 
-#: routes/exam/catalog.py:337
+#: routes/exam/catalog.py:339
 msgid "Esaminatore rimosso."
 msgstr "Examiner removed."
 
@@ -10529,7 +10532,7 @@ msgstr "Billiard Halls"
 #: templates/base.html:209 templates/base.html:490
 #: templates/challenge/catalog.html:21 templates/challenge/today.html:13
 #: templates/challenge/today.html:14 templates/challenge/training.html:30
-#: templates/components/_training_rooms.html:38 templates/exam/catalog.html:14
+#: templates/components/_training_rooms.html:38 templates/exam/catalog.html:12
 #: templates/player/profile_pubblico.html:74
 #: templates/player/statistiche/_guscio.html:29
 #: templates/player/statistiche/panoramica.html:35
@@ -10656,7 +10659,8 @@ msgstr "Information"
 #: templates/components/_player_activity_feedback.html:204
 #: templates/components/_saluto_mascotte.html:12
 #: templates/components/_soft_delete_modal.html:7
-#: templates/direttore/_modali_gioco.html:34 templates/gara_detail.html:283
+#: templates/direttore/_modali_gioco.html:34 templates/exam/session.html:239
+#: templates/gara_detail.html:283
 #: templates/individual_match/create_proposal.html:18
 #: templates/individual_match/edit_match.html:13
 #: templates/individual_match/quick_match.html:18
@@ -10807,7 +10811,8 @@ msgstr "Close"
 #: templates/components/_preset_modulo.html:49
 #: templates/components/_soft_delete_modal.html:48
 #: templates/direttore/_modali_gioco.html:117
-#: templates/direttore/_scripts.html:65 templates/exam/compose.html:130
+#: templates/direttore/_scripts.html:65 templates/exam/compose.html:146
+#: templates/exam/request_form.html:92
 #: templates/individual_match/create_proposal.html:27
 #: templates/individual_match/edit_match.html:20
 #: templates/individual_match/quick_match.html:24
@@ -10856,7 +10861,7 @@ msgstr "Read in the guide"
 #: templates/challenge/nuovo.html:53 templates/challenge/nuovo.html:62
 #: templates/challenge/nuovo.html:84
 #: templates/components/_new_gara_modal.html:527
-#: templates/exam/session.html:263
+#: templates/exam/session.html:301
 #: templates/individual_match/tpa_referto.html:167
 msgid "Avanti"
 msgstr "Next"
@@ -11594,7 +11599,7 @@ msgstr "Last updated: August 2026."
 #: templates/direttore/_fase_iscrizioni.html:124
 #: templates/direttore/_fase_preparazione.html:199
 #: templates/direttore/_fase_preparazione.html:204
-#: templates/public/vetrina_campionato.html:79
+#: templates/exam/session.html:235 templates/public/vetrina_campionato.html:79
 #: templates/public/vetrina_campionato.html:226
 #: templates/public/vetrina_gara.html:47 templates/public/vetrina_gara.html:182
 #: templates/public/vetrina_gara.html:195 templates/public_base.html:47
@@ -12672,7 +12677,7 @@ msgstr "Add player..."
 #: templates/components/_playoff_configurazioni.html:64
 #: templates/direttore/preparazione/_direttori.html:92
 #: templates/direttore/preparazione/_esercizi.html:100
-#: templates/exam/examiners.html:45 templates/istruttore/gruppo.html:174
+#: templates/exam/examiners.html:52 templates/istruttore/gruppo.html:174
 msgid "Aggiungi"
 msgstr "Add"
 
@@ -13038,7 +13043,8 @@ msgstr ""
 " of every competition without a link of its own."
 
 #: templates/admin/campionato_vetrina.html:88
-#: templates/challenge/_racconta.html:6 templates/istruttore/gruppo.html:204
+#: templates/challenge/_racconta.html:6 templates/exam/manage.html:46
+#: templates/istruttore/gruppo.html:204
 msgid "Come si chiama"
 msgstr "What it is called"
 
@@ -13513,7 +13519,7 @@ msgstr ""
 #: templates/admin/venue_form.html:12 templates/admin/venue_form.html:23
 #: templates/challenge/_run_cloth.html:108
 #: templates/challenge/statistics.html:11
-#: templates/components/_new_gara_modal.html:522 templates/exam/session.html:27
+#: templates/components/_new_gara_modal.html:522 templates/exam/session.html:29
 #: templates/help/_base.html:18 templates/individual_match/tpa_referto.html:165
 msgid "Indietro"
 msgstr "Back"
@@ -14586,7 +14592,7 @@ msgid "Correggi il risultato"
 msgstr "Correct the result"
 
 #: templates/admin/match_anteprima_correzione.html:117
-#: templates/exam/session.html:259
+#: templates/exam/session.html:297
 msgid "Lascia com'è"
 msgstr "Leave it as it is"
 
@@ -14933,7 +14939,7 @@ msgid "Esaminatore: tutti"
 msgstr "Examiner: all"
 
 #: templates/admin/users_list.html:132 templates/exam/examiners.html:3
-#: templates/exam/examiners.html:5
+#: templates/exam/examiners.html:9
 msgid "Esaminatori"
 msgstr "Examiners"
 
@@ -15669,7 +15675,7 @@ msgstr "variants: %(labels)s"
 
 #: templates/challenge/_challenge_detail.html:46
 #: templates/challenge/training.html:93 templates/challenge/training.html:100
-#: templates/sheet/_run_progress.html:30
+#: templates/exam/session.html:106 templates/sheet/_run_progress.html:30
 msgid "Ingrandisci il disegno"
 msgstr "Enlarge the drawing"
 
@@ -16949,7 +16955,8 @@ msgstr "Never tried"
 msgid "Creati da me"
 msgstr "Created by me"
 
-#: templates/challenge/catalog.html:53 templates/sheet/compose.html:125
+#: templates/challenge/catalog.html:53 templates/exam/compose.html:102
+#: templates/sheet/compose.html:125
 msgid "Livello"
 msgstr "Level"
 
@@ -17042,7 +17049,7 @@ msgid "Togli i filtri"
 msgstr "Clear the filters"
 
 #: templates/challenge/finished.html:7 templates/challenge/finished.html:14
-#: templates/challenge/summary.html:11
+#: templates/challenge/summary.html:11 templates/exam/session.html:164
 msgid "Com'è andata"
 msgstr "How it went"
 
@@ -17320,7 +17327,7 @@ msgstr "What do you want to achieve"
 msgid "Su quale esercizio"
 msgstr "On which drill"
 
-#: templates/challenge/obiettivo.html:61 templates/exam/session.html:159
+#: templates/challenge/obiettivo.html:61 templates/exam/session.html:153
 #, python-format
 msgid "su %(max)s"
 msgstr "out of %(max)s"
@@ -17578,7 +17585,8 @@ msgstr[1] "Still to do: %(voci)s."
 msgid "Hai fatto tutto: manca solo di chiuderla."
 msgstr "You've done everything: just close it."
 
-#: templates/challenge/today.html:37 templates/sheet/index.html:115
+#: templates/challenge/today.html:37 templates/exam/detail.html:131
+#: templates/sheet/index.html:115
 msgid "Riprendi"
 msgstr "Resume"
 
@@ -17684,13 +17692,13 @@ msgstr "How many out of %(n)s?"
 msgid "un tocco registra"
 msgstr "one tap records it"
 
-#: templates/challenge/training.html:167 templates/exam/session.html:231
+#: templates/challenge/training.html:167 templates/exam/session.html:269
 #: templates/sheet/_run_dock.html:87 templates/sheet/_run_dock.html:118
 #: templates/sheet/run.html:75
 msgid "Uno in meno"
 msgstr "One less"
 
-#: templates/challenge/training.html:175 templates/exam/session.html:240
+#: templates/challenge/training.html:175 templates/exam/session.html:278
 #: templates/sheet/_run_dock.html:95 templates/sheet/_run_dock.html:125
 #: templates/sheet/run.html:82
 msgid "Uno in più"
@@ -18923,7 +18931,7 @@ msgstr ""
 "difference. It needs an exact number of racks; the level is written in "
 "the «Categories» list."
 
-#: templates/components/_challenge_bits.html:29 templates/exam/session.html:110
+#: templates/components/_challenge_bits.html:29 templates/exam/session.html:112
 msgid "Riuscita o no"
 msgstr "Pass or fail"
 
@@ -19439,18 +19447,18 @@ msgid "Esami certificati"
 msgstr "Certified exams"
 
 #: templates/components/_esami_certificati.html:14
-#: templates/exam/session.html:139
+#: templates/exam/session.html:159
 #, python-format
 msgid "certificato da %(who)s"
 msgstr "certified by %(who)s"
 
 #: templates/components/_esami_certificati.html:19
-#: templates/exam/session.html:275 templates/exam/session.html:320
+#: templates/exam/session.html:313 templates/exam/session.html:358
 msgid "Superato"
 msgstr "Passed"
 
 #: templates/components/_esami_certificati.html:19
-#: templates/exam/session.html:272 templates/exam/session.html:323
+#: templates/exam/session.html:310 templates/exam/session.html:361
 msgid "Non superato"
 msgstr "Not passed"
 
@@ -20015,7 +20023,7 @@ msgid "La tua partita"
 msgstr "Your match"
 
 #: templates/components/_gara_my_match.html:29
-#: templates/components/_match_card.html:221 templates/exam/catalog.html:64
+#: templates/components/_match_card.html:221 templates/exam/catalog.html:81
 #: templates/player/notifications.html:106
 #: templates/public/campionatos_list.html:71
 #: templates/public/garas_list.html:47 templates/sheet/readers.html:97
@@ -20303,7 +20311,7 @@ msgstr "Your rivals"
 
 #: templates/components/_grafici.html:280
 #: templates/components/_match_scoreboard.html:129
-#: templates/direttore/_card_partita.html:281 templates/exam/compose.html:110
+#: templates/direttore/_card_partita.html:281 templates/exam/compose.html:123
 #: templates/exam/request_detail.html:24
 msgid "tu"
 msgstr "you"
@@ -20469,12 +20477,10 @@ msgid "Vai agli esercizi"
 msgstr "Go to the drills"
 
 #: templates/components/_history_exams_tab.html:21
-#: templates/exam/manage.html:15
 msgid "Esami sostenuti"
 msgstr "Exams taken"
 
 #: templates/components/_history_exams_tab.html:25
-#: templates/exam/manage.html:19
 msgid "Superati"
 msgstr "Passed"
 
@@ -20487,7 +20493,6 @@ msgid "Certificati e superati"
 msgstr "Certified and passed"
 
 #: templates/components/_history_exams_tab.html:41
-#: templates/exam/manage.html:35
 msgid "I tuoi esami"
 msgstr "Your exams"
 
@@ -20508,7 +20513,7 @@ msgid "Apri l'esame"
 msgstr "Open the exam"
 
 #: templates/components/_history_exams_tab.html:86
-#: templates/exam/manage.html:59
+#: templates/exam/manage.html:37
 msgid "Nessun esame"
 msgstr "No exams"
 
@@ -21586,6 +21591,7 @@ msgid "Il tuo risultato"
 msgstr "Your result"
 
 #: templates/components/_player_challenges.html:47
+#: templates/exam/detail.html:77
 msgid "Prova"
 msgstr "Try"
 
@@ -24205,7 +24211,7 @@ msgstr "Trio · %(num)s laps"
 msgid "A set"
 msgstr "Sets"
 
-#: templates/direttore/_card_partita.html:241 templates/exam/session.html:256
+#: templates/direttore/_card_partita.html:241 templates/exam/session.html:294
 #: templates/segnala/avviso.html:49
 msgid "Correggi"
 msgstr "Correct"
@@ -24536,7 +24542,7 @@ msgstr[1] "%(n)d attempts of %(tot)d"
 msgid "finiti"
 msgstr "used up"
 
-#: templates/direttore/_esercizi_turni.html:57 templates/exam/session.html:191
+#: templates/direttore/_esercizi_turni.html:57 templates/exam/session.html:218
 msgid "da fare"
 msgstr "to do"
 
@@ -24557,6 +24563,7 @@ msgstr[0] "%(n)d to record"
 msgstr[1] "%(n)d to record"
 
 #: templates/direttore/_esercizi_turni.html:77 templates/exam/compose.html:25
+#: templates/exam/detail.html:69
 msgid "riuscito o no"
 msgstr "made or missed"
 
@@ -26095,7 +26102,7 @@ msgstr "No entrants in this competition"
 msgid "quota %(fee)s"
 msgstr "fee %(fee)s"
 
-#: templates/direttore/_squadre_categorie.html:75
+#: templates/direttore/_squadre_categorie.html:75 templates/exam/detail.html:16
 #: templates/istruttore/dai_scheda.html:82
 #: templates/istruttore/scheda_gruppo.html:122
 #, python-format
@@ -26417,7 +26424,7 @@ msgstr ""
 
 #: templates/direttore/preparazione/_esercizi.html:35
 #: templates/direttore/preparazione/_esercizi.html:121
-#: templates/exam/session.html:178
+#: templates/exam/session.html:206
 msgid "riuscita o no"
 msgstr "pass or fail"
 
@@ -26437,7 +26444,7 @@ msgid "Togli %(nome)s dalla gara"
 msgstr "Remove %(nome)s from the competition"
 
 #: templates/direttore/preparazione/_esercizi.html:49
-#: templates/exam/detail.html:74
+#: templates/exam/detail.html:85
 msgid "Nessun esercizio"
 msgstr "No drill"
 
@@ -26447,7 +26454,7 @@ msgstr "optional"
 
 #: templates/direttore/preparazione/_esercizi.html:58
 #: templates/direttore/preparazione/_esercizi.html:69
-#: templates/exam/compose.html:136 templates/sheet/compose.html:113
+#: templates/exam/compose.html:152 templates/sheet/compose.html:113
 #: templates/sheet/compose.html:273
 msgid "Aggiungi un esercizio"
 msgstr "Add a drill"
@@ -26768,153 +26775,129 @@ msgstr "Report this problem"
 msgid "Torna indietro"
 msgstr "Go back"
 
-#: templates/exam/_come_sei_messo.html:10
-#: templates/exam/_come_sei_messo.html:12
-msgid "Come sei messo"
-msgstr "How ready you are"
+#: templates/exam/catalog.html:13
+msgid "Gli esami di stecca"
+msgstr "The cue exams"
 
-#: templates/exam/_come_sei_messo.html:14
-msgid "le tue ultime cinque volte"
-msgstr "your last five times"
-
-#: templates/exam/_come_sei_messo.html:16
-msgid "chi l'ha superato"
-msgstr "those who passed it"
-
-#: templates/exam/_come_sei_messo.html:30
-#, python-format
-msgid "Comincia da «%(nome)s»"
-msgstr "Start from «%(nome)s»"
-
-#: templates/exam/_come_sei_messo.html:31
-msgid "È il più indietro."
-msgstr "It is the furthest behind."
-
-#: templates/exam/_come_sei_messo.html:31
-msgid "Non l'hai ancora provato."
-msgstr "You have not tried it yet."
-
-#: templates/exam/catalog.html:15
-msgid "Sequenze di esercizi, certificate di persona"
-msgstr "Sequences of drills, certified in person"
-
-#: templates/exam/catalog.html:19 templates/exam/manage.html:3
-#: templates/exam/manage.html:5
+#: templates/exam/catalog.html:17 templates/exam/manage.html:4
+#: templates/exam/manage.html:10
 msgid "Gestisci esami"
 msgstr "Manage exams"
 
-#: templates/exam/catalog.html:25 templates/exam/detail.html:109
+#: templates/exam/catalog.html:25 templates/exam/detail.html:143
 #, python-format
 msgid "Superato il %(data)s"
 msgstr "Passed on %(data)s"
 
-#: templates/exam/catalog.html:26 templates/exam/detail.html:110
+#: templates/exam/catalog.html:26 templates/exam/detail.html:144
 #, python-format
 msgid "certificato da %(nome)s"
 msgstr "certified by %(nome)s"
 
-#: templates/exam/catalog.html:28 templates/exam/detail.html:112
-#, python-format
-msgid "Non superato il %(data)s"
-msgstr "Not passed on %(data)s"
+#: templates/exam/catalog.html:28
+msgid "Tocca a questo"
+msgstr "This one is next"
 
-#: templates/exam/catalog.html:29
-msgid "si può ripetere"
-msgstr "can be retaken"
-
-#: templates/exam/catalog.html:31
-#, python-format
-msgid "Provato da solo %(n)s volta"
-msgid_plural "Provato da solo %(n)s volte"
-msgstr[0] "Tried on your own %(n)s time"
-msgstr[1] "Tried on your own %(n)s times"
-
-#: templates/exam/catalog.html:32
-#, python-format
-msgid "il tuo meglio %(p)s su %(m)s"
-msgstr "your best %(p)s out of %(m)s"
-
-#: templates/exam/catalog.html:48
-msgid "Il tuo prossimo appuntamento"
-msgstr "Your next appointment"
-
-#: templates/exam/catalog.html:54
-#, python-format
-msgid "con %(nome)s"
-msgstr "with %(nome)s"
-
-#: templates/exam/catalog.html:56
-#, python-format
-msgid "esamini %(nome)s"
-msgstr "you examine %(nome)s"
-
-#: templates/exam/catalog.html:79
-#, python-format
-msgid "%(n)s richiesta aspetta te"
-msgid_plural "%(n)s richieste aspettano te"
-msgstr[0] "%(n)s request is waiting for you"
-msgstr[1] "%(n)s requests are waiting for you"
-
-#: templates/exam/catalog.html:94
-msgid "Il prossimo"
-msgstr "The next one"
-
-#: templates/exam/catalog.html:97
-msgid "Hai provato tutti gli esercizi."
-msgstr "You have tried every drill."
-
-#: templates/exam/catalog.html:98
-#, python-format
-msgid "Hai provato %(n)s esercizi su %(tot)s."
-msgstr "You have tried %(n)s drills out of %(tot)s."
-
-#: templates/exam/catalog.html:99
-#, python-format
-msgid "%(n)s esercizio da provare."
-msgid_plural "%(n)s esercizi da provare."
-msgstr[0] "%(n)s drill to try."
-msgstr[1] "%(n)s drills to try."
-
-#: templates/exam/catalog.html:104 templates/exam/detail.html:152
-msgid "Prova da solo"
-msgstr "Try it on your own"
-
-#: templates/exam/catalog.html:107
-msgid "Chiedi l'esame"
-msgstr "Ask for the exam"
-
-#: templates/exam/catalog.html:117
-msgid "Esami disponibili"
-msgstr "Available exams"
-
-#: templates/exam/catalog.html:120
-msgid "Appuntamenti"
-msgstr "Appointments"
-
-#: templates/exam/catalog.html:140 templates/exam/detail.html:40
-#: templates/exam/manage.html:49
+#: templates/exam/catalog.html:30 templates/exam/manage.html:26
+#: templates/exam/session.html:184
 #, python-format
 msgid "%(n)s esercizio"
 msgid_plural "%(n)s esercizi"
 msgstr[0] "%(n)s drill"
 msgstr[1] "%(n)s drills"
 
-#: templates/exam/catalog.html:142
-#, python-format
-msgid "%(n)s esaminatore"
-msgid_plural "%(n)s esaminatori"
-msgstr[0] "%(n)s examiner"
-msgstr[1] "%(n)s examiners"
+#: templates/exam/catalog.html:31
+msgid "non superato, si può ripetere"
+msgstr "not passed, can be retaken"
 
-#: templates/exam/catalog.html:143
+#: templates/exam/catalog.html:32
+#, python-format
+msgid "provato da solo %(n)s volta"
+msgid_plural "provato da solo %(n)s volte"
+msgstr[0] "tried on your own %(n)s time"
+msgstr[1] "tried on your own %(n)s times"
+
+#: templates/exam/catalog.html:34
 msgid "lo somministri tu"
 msgstr "you administer it"
 
-#: templates/exam/catalog.html:154
+#: templates/exam/catalog.html:65
+msgid "Il tuo prossimo appuntamento"
+msgstr "Your next appointment"
+
+#: templates/exam/catalog.html:71
+#, python-format
+msgid "con %(nome)s"
+msgstr "with %(nome)s"
+
+#: templates/exam/catalog.html:73
+#, python-format
+msgid "esamini %(nome)s"
+msgstr "you examine %(nome)s"
+
+#: templates/exam/catalog.html:96
+#, python-format
+msgid "%(n)s richiesta aspetta te"
+msgid_plural "%(n)s richieste aspettano te"
+msgstr[0] "%(n)s request is waiting for you"
+msgstr[1] "%(n)s requests are waiting for you"
+
+#: templates/exam/catalog.html:115
+msgid "Il tuo prossimo esame"
+msgstr "Your next exam"
+
+#: templates/exam/catalog.html:118
+#, python-format
+msgid "%(n)s esercizio."
+msgid_plural "%(n)s esercizi."
+msgstr[0] "%(n)s drill."
+msgstr[1] "%(n)s drills."
+
+#: templates/exam/catalog.html:119
+msgid "Sei pronto in tutti."
+msgstr "You are ready in all of them."
+
+#: templates/exam/catalog.html:120
+#, python-format
+msgid "In %(n)s sei già pronto."
+msgstr "You are already ready in %(n)s."
+
+#: templates/exam/catalog.html:121
+#, python-format
+msgid "Ne hai provati %(n)s."
+msgstr "You have tried %(n)s."
+
+#: templates/exam/catalog.html:122
+msgid "Tutti da provare."
+msgstr "All still to try."
+
+#: templates/exam/catalog.html:129 templates/exam/detail.html:74
+msgid "pronto"
+msgstr "ready"
+
+#: templates/exam/catalog.html:135
+#, python-format
+msgid "Allena %(nome)s"
+msgstr "Practise %(nome)s"
+
+#: templates/exam/catalog.html:137 templates/exam/detail.html:104
+#: templates/exam/request_form.html:3 templates/exam/request_form.html:9
+msgid "Chiedi un appuntamento"
+msgstr "Ask for an appointment"
+
+#: templates/exam/catalog.html:143
+msgid "I tuoi appuntamenti"
+msgstr "Your appointments"
+
+#: templates/exam/catalog.html:153
+msgid "Altri esami"
+msgstr "Other exams"
+
+#: templates/exam/catalog.html:159
 msgid "Nessun esame disponibile"
 msgstr "No exams available"
 
-#: templates/exam/catalog.html:155
+#: templates/exam/catalog.html:160
 msgid "Non è ancora stato composto nessun esame. Torna più avanti."
 msgstr "No exam has been put together yet. Check back later."
 
@@ -26922,7 +26905,7 @@ msgstr "No exam has been put together yet. Check back later."
 msgid "Componi l'esame"
 msgstr "Compose the exam"
 
-#: templates/exam/compose.html:19
+#: templates/exam/compose.html:19 templates/exam/request_form.html:7
 msgid "Torna all'esame"
 msgstr "Back to the exam"
 
@@ -26955,238 +26938,291 @@ msgstr ""
 "Until it is closed the exam stays the one the candidate agreed to: change"
 " its composition afterwards."
 
-#: templates/exam/compose.html:73 templates/exam/manage.html:76
-msgid "Limite di tempo in minuti (facoltativo)"
-msgstr "Time limit in minutes (optional)"
-
-#: templates/exam/compose.html:80 templates/sheet/compose.html:98
+#: templates/exam/compose.html:64 templates/sheet/compose.html:98
 msgid "Gli esercizi, in ordine"
 msgstr "The drills, in order"
 
-#: templates/exam/compose.html:82
+#: templates/exam/compose.html:66
 #, python-brace-format
 msgid "fino a {n} punti"
 msgstr "up to {n} points"
 
-#: templates/exam/compose.html:85
+#: templates/exam/compose.html:69
 msgid "Ancora nessun esercizio: senza, l'esame non è sostenibile."
 msgstr "No drills yet: without them the exam cannot be sat."
 
-#: templates/exam/compose.html:95
+#: templates/exam/compose.html:79
 msgid "Aggiungi un esercizio dal catalogo"
 msgstr "Add a drill from the catalogue"
 
-#: templates/exam/compose.html:98
+#: templates/exam/compose.html:82
 msgid "«Vale» è quanto l'esercizio pesa in questo esame."
 msgstr "“Worth” is how much the drill weighs in this exam."
 
-#: templates/exam/compose.html:99
+#: templates/exam/compose.html:83
 msgid "Con più di una prova conta la migliore."
 msgstr "With more than one attempt, the best one counts."
 
-#: templates/exam/compose.html:102 templates/exam/detail.html:127
-#: templates/exam/examiners.html:12
+#: templates/exam/compose.html:107
+msgid "Minuti al massimo"
+msgstr "Minutes at most"
+
+#: templates/exam/compose.html:109
+msgid "nessun limite"
+msgstr "no limit"
+
+#: templates/exam/compose.html:112
+msgid ""
+"Con un livello l'esame diventa un gradino della scala. Senza, sta fra gli"
+" altri esami."
+msgstr ""
+"With a level the exam becomes a rung of the ladder. Without one, it sits "
+"among the other exams."
+
+#: templates/exam/compose.html:115 templates/exam/detail.html:161
+#: templates/exam/examiners.html:17
 msgid "Chi lo somministra"
 msgstr "Who administers it"
 
-#: templates/exam/compose.html:111 templates/exam/detail.html:135
+#: templates/exam/compose.html:124 templates/exam/detail.html:169
 msgid "ha composto l'esame"
 msgstr "composed the exam"
 
-#: templates/exam/compose.html:112
+#: templates/exam/compose.html:125
 msgid "co-esaminatore"
 msgstr "co-examiner"
 
-#: templates/exam/compose.html:121
+#: templates/exam/compose.html:134
 msgid "Aggiungi o togli un esaminatore"
 msgstr "Add or remove an examiner"
 
-#: templates/exam/compose.html:122
+#: templates/exam/compose.html:135
 msgid "Salva prima: le modifiche non salvate si perdono."
 msgstr "Save first: unsaved changes are lost."
 
-#: templates/exam/compose.html:131
+#: templates/exam/compose.html:147
 msgid "Salva l'esame"
 msgstr "Save the exam"
 
-#: templates/exam/compose.html:137
+#: templates/exam/compose.html:153
 msgid "Quelli già nell'esame non compaiono."
 msgstr "Drills already in the exam are not listed."
 
-#: templates/exam/detail.html:17 templates/exam/requests.html:8
+#: templates/exam/detail.html:13 templates/exam/manage.html:8
+#: templates/exam/requests.html:8
 msgid "Torna agli esami"
 msgstr "Back to the exams"
 
-#: templates/exam/detail.html:20
-msgid "Esame: una sequenza di esercizi"
-msgstr "Exam: a sequence of drills"
+#: templates/exam/detail.html:16
+msgid "Esame di stecca"
+msgstr "Cue exam"
 
-#: templates/exam/detail.html:24
+#: templates/exam/detail.html:20
 msgid "Componi"
 msgstr "Compose"
 
-#: templates/exam/detail.html:37
-msgid "Cosa si fa"
-msgstr "What you do"
+#: templates/exam/detail.html:38 templates/exam/detail.html:44
+msgid "Come sei messo"
+msgstr "How ready you are"
 
-#: templates/exam/detail.html:42
+#: templates/exam/detail.html:40
+msgid "Sei pronto in tutti"
+msgstr "You are ready in all of them"
+
+#: templates/exam/detail.html:41
 #, python-format
-msgid "fino a %(n)s punti"
-msgstr "up to %(n)s points"
+msgid "Pronto in %(n)s su %(tot)s"
+msgstr "Ready in %(n)s of %(tot)s"
 
-#: templates/exam/detail.html:45
+#: templates/exam/detail.html:46
+msgid "le tue ultime cinque volte"
+msgstr "your last five times"
+
+#: templates/exam/detail.html:47
+msgid "chi l'ha superato"
+msgstr "those who passed it"
+
+#: templates/exam/detail.html:49 templates/exam/session.html:165
+#: templates/sheet/summary.html:52
+msgid "Tocca una bilia per leggerla."
+msgstr "Tap a ball to read it."
+
+#: templates/exam/detail.html:65
 #, python-format
-msgid "%(n)s minuti al massimo"
-msgstr "%(n)s minutes at most"
+msgid "%(n)s di media"
+msgstr "%(n)s on average"
 
-#: templates/exam/detail.html:53
-msgid "Gli esercizi, nell'ordine in cui si fanno"
-msgstr "The drills, in the order they are done"
+#: templates/exam/detail.html:66
+#, python-format
+msgid "chi passa fa %(n)s"
+msgstr "those who pass get %(n)s"
 
-#: templates/exam/detail.html:63
-msgid "superato o no"
-msgstr "passed or not"
-
-#: templates/exam/detail.html:63 templates/exam/session.html:178
+#: templates/exam/detail.html:69 templates/exam/session.html:206
 #, python-format
 msgid "da 0 a %(n)s"
 msgstr "from 0 to %(n)s"
 
-#: templates/exam/detail.html:65 templates/exam/session.html:112
+#: templates/exam/detail.html:70 templates/exam/session.html:114
 #, python-format
 msgid "%(n)s prove, conta la migliore"
 msgstr "%(n)s attempts, the best one counts"
 
-#: templates/exam/detail.html:65 templates/exam/session.html:183
+#: templates/exam/detail.html:70 templates/exam/session.html:210
 msgid "una prova"
 msgstr "one attempt"
 
-#: templates/exam/detail.html:75
+#: templates/exam/detail.html:77
+msgid "Allena"
+msgstr "Practise"
+
+#: templates/exam/detail.html:86
 msgid "Questo esame non contiene ancora nessun esercizio: non è sostenibile."
 msgstr "This exam has no drills yet, so it cannot be sat."
 
-#: templates/exam/detail.html:77 templates/sheet/index.html:118
+#: templates/exam/detail.html:88 templates/exam/manage.html:49
+#: templates/sheet/index.html:118
 msgid "Scegli gli esercizi"
 msgstr "Choose the drills"
 
-#: templates/exam/detail.html:85
+#: templates/exam/detail.html:112
 msgid "Le tue volte"
 msgstr "Your attempts"
 
-#: templates/exam/detail.html:89
+#: templates/exam/detail.html:116
 #, python-format
 msgid "Da solo, %(n)s volta"
 msgid_plural "Da solo, %(n)s volte"
 msgstr[0] "On your own, %(n)s time"
 msgstr[1] "On your own, %(n)s times"
 
-#: templates/exam/detail.html:92
+#: templates/exam/detail.html:119
 #, python-format
 msgid "%(p)s su %(m)s l'ultima"
 msgstr "%(p)s out of %(m)s the last time"
 
-#: templates/exam/detail.html:93
+#: templates/exam/detail.html:120
 #, python-format
 msgid "%(p)s la prima"
 msgstr "%(p)s the first"
 
-#: templates/exam/detail.html:95
+#: templates/exam/detail.html:122
 #, python-format
 msgid "%(p)s su %(m)s"
 msgstr "%(p)s out of %(m)s"
 
-#: templates/exam/detail.html:99
+#: templates/exam/detail.html:126
 msgid "Da solo, mai"
 msgstr "On your own, never"
 
-#: templates/exam/detail.html:100
+#: templates/exam/detail.html:127
 msgid "è il modo per arrivarci preparato"
 msgstr "it is the way to get there prepared"
 
-#: templates/exam/detail.html:103
-msgid "allenamento"
-msgstr "training"
+#: templates/exam/detail.html:135
+msgid "Prova da solo"
+msgstr "Try it on your own"
 
-#: templates/exam/detail.html:113
+#: templates/exam/detail.html:146
+#, python-format
+msgid "Non superato il %(data)s"
+msgstr "Not passed on %(data)s"
+
+#: templates/exam/detail.html:147
 msgid "si può ripetere: chiedi un altro appuntamento"
 msgstr "it can be retaken: ask for another appointment"
 
-#: templates/exam/detail.html:115
+#: templates/exam/detail.html:149
 msgid "Davanti a un esaminatore, mai"
 msgstr "In front of an examiner, never"
 
-#: templates/exam/detail.html:116
+#: templates/exam/detail.html:150
 msgid "è l'unico modo per farlo valere"
 msgstr "it is the only way to make it count"
 
-#: templates/exam/detail.html:120
+#: templates/exam/detail.html:154
 msgid "certificato"
 msgstr "certified"
 
-#: templates/exam/detail.html:147
-msgid "Riprendi l'allenamento"
-msgstr "Resume training"
+#: templates/exam/detail.html:177
+#, python-format
+msgid "Fino a %(n)s punti in tutto."
+msgstr "Up to %(n)s points in all."
 
-#: templates/exam/detail.html:160 templates/exam/request_form.html:3
-#: templates/exam/request_form.html:5
-msgid "Chiedi un appuntamento"
-msgstr "Ask for an appointment"
+#: templates/exam/detail.html:178
+#, python-format
+msgid "%(n)s minuti al massimo"
+msgstr "%(n)s minutes at most"
 
-#: templates/exam/examiners.html:21
+#: templates/exam/detail.html:179
+msgid "Se è superato lo decide l'esaminatore: una soglia non c'è."
+msgstr "Whether it is passed is up to the examiner: there is no threshold."
+
+#: templates/exam/examiners.html:7
+msgid "Torna a comporre l'esame"
+msgstr "Back to composing the exam"
+
+#: templates/exam/examiners.html:27
 msgid "Ha composto l'esame"
 msgstr "Composed the exam"
 
-#: templates/exam/examiners.html:35
+#: templates/exam/examiners.html:42
 msgid "Aggiungi un esaminatore"
 msgstr "Add an examiner"
 
-#: templates/exam/examiners.html:39 templates/feedback/tutte.html:14
+#: templates/exam/examiners.html:46 templates/feedback/tutte.html:14
 msgid "Chi"
 msgstr "Who"
 
-#: templates/exam/examiners.html:52
-msgid "Nessun candidato"
-msgstr "No candidates"
+#: templates/exam/examiners.html:59
+msgid "Nessun altro esaminatore"
+msgstr "No other examiners"
 
-#: templates/exam/examiners.html:54
-msgid ""
-"Non c'è ancora nessun altro esaminatore da aggiungere: sei l'unico "
-"titolare del ruolo."
-msgstr ""
-"There is no other examiner to add yet: you are the only holder of the "
-"role."
+#: templates/exam/examiners.html:61
+msgid "Chi ha il ruolo di esaminatore somministra già questo esame."
+msgstr "Everyone with the examiner role already administers this exam."
 
-#: templates/exam/manage.html:6
-msgid "Gli esami che somministri, e come stanno andando"
-msgstr "The exams you administer, and how they are going"
+#: templates/exam/manage.html:11
+msgid "Gli esami che somministri"
+msgstr "The exams you administer"
 
-#: templates/exam/manage.html:23
-msgid "Candidati distinti"
-msgstr "Distinct candidates"
+#: templates/exam/manage.html:27
+msgid "Mancano gli esercizi"
+msgstr "No drills yet"
 
-#: templates/exam/manage.html:29
-msgid "Tasso di riuscita"
-msgstr "Pass rate"
-
-#: templates/exam/manage.html:60
+#: templates/exam/manage.html:38
 msgid "Comincia componendone uno: una sequenza di esercizi, in ordine."
 msgstr "Start by composing one: a sequence of drills, in order."
 
-#: templates/exam/manage.html:65
+#: templates/exam/manage.html:45
 msgid "Componi un nuovo esame"
 msgstr "Compose a new exam"
 
-#: templates/exam/manage.html:70
-msgid "Fondamentali — livello 1"
-msgstr "Fundamentals — level 1"
+#: templates/exam/manage.html:56
+msgid "Esami che hai certificato"
+msgstr "Exams you certified"
 
-#: templates/exam/manage.html:80
-msgid "Crea l'esame"
-msgstr "Create the exam"
+#: templates/exam/manage.html:59
+#, python-format
+msgid "superato su %(n)s"
+msgid_plural "superati su %(n)s"
+msgstr[0] "passed out of %(n)s"
+msgstr[1] "passed out of %(n)s"
 
-#: templates/exam/manage.html:82
-msgid "Subito dopo scegli gli esercizi e il loro ordine."
-msgstr "Right after, you choose the drills and their order."
+#: templates/exam/manage.html:60
+#, python-format
+msgid "%(num)s candidato in tutto"
+msgid_plural "%(num)s candidati in tutto"
+msgstr[0] "%(num)s candidate in all"
+msgstr[1] "%(num)s candidates in all"
+
+#: templates/exam/manage.html:62
+msgid "Ancora nessuno. Il primo comincia da un appuntamento."
+msgstr "None yet. The first one starts from an appointment."
+
+#: templates/exam/manage.html:66 templates/exam/requests.html:3
+#: templates/exam/requests.html:5
+msgid "Appuntamenti d'esame"
+msgstr "Exam appointments"
 
 #: templates/exam/request_detail.html:14 templates/exam/request_detail.html:20
 msgid "Appuntamento d'esame"
@@ -27258,7 +27294,7 @@ msgstr "The examiner will open the session at exam time."
 msgid "Oppure controproponi"
 msgstr "Or make a counter-proposal"
 
-#: templates/exam/request_detail.html:88 templates/exam/request_form.html:54
+#: templates/exam/request_detail.html:88 templates/exam/request_form.html:63
 #: templates/sheet/compose.html:260
 msgid "Giorno"
 msgstr "Day"
@@ -27331,33 +27367,33 @@ msgstr ""
 msgid "La tengo"
 msgstr "Keep it"
 
-#: templates/exam/request_form.html:12
+#: templates/exam/request_form.html:16
 msgid "Hai già una richiesta in corso"
 msgstr "You already have an open request"
 
-#: templates/exam/request_form.html:15
+#: templates/exam/request_form.html:19
 msgid "Vedi la trattativa"
 msgstr "View the negotiation"
 
-#: templates/exam/request_form.html:21
+#: templates/exam/request_form.html:25
 msgid "Nessun esaminatore"
 msgstr "No examiners"
 
-#: templates/exam/request_form.html:23
+#: templates/exam/request_form.html:27
 msgid ""
 "Questo esame non ha esaminatori a cui rivolgersi, oppure lo somministri "
 "tu."
 msgstr "This exam has no examiner to ask, or you administer it yourself."
 
-#: templates/exam/request_form.html:32
+#: templates/exam/request_form.html:38
 msgid "A chi lo chiedi"
 msgstr "Who you're asking"
 
-#: templates/exam/request_form.html:33
+#: templates/exam/request_form.html:39
 msgid "nessuna scelta = a tutti"
 msgstr "no choice = to everyone"
 
-#: templates/exam/request_form.html:46
+#: templates/exam/request_form.html:53
 msgid ""
 "Se ne interpelli più d'uno, il primo che accetta chiude la richiesta per "
 "gli altri."
@@ -27365,23 +27401,23 @@ msgstr ""
 "If you ask more than one, the first to accept closes the request for the "
 "others."
 
-#: templates/exam/request_form.html:50
+#: templates/exam/request_form.html:59
 msgid "Quando e dove"
 msgstr "When and where"
 
-#: templates/exam/request_form.html:65
+#: templates/exam/request_form.html:74
 msgid "Scegli una sala"
 msgstr "Choose a venue"
 
-#: templates/exam/request_form.html:71 templates/roles/request_form.html:55
+#: templates/exam/request_form.html:80 templates/roles/request_form.html:55
 msgid "Note (facoltative)"
 msgstr "Notes (optional)"
 
-#: templates/exam/request_form.html:73
+#: templates/exam/request_form.html:82
 msgid "Qualcosa da dire all'esaminatore"
 msgstr "Anything to tell the examiner"
 
-#: templates/exam/request_form.html:76
+#: templates/exam/request_form.html:85
 msgid ""
 "È una proposta: l'esaminatore può controproporre un altro orario, e si "
 "continua finché non trovate l'accordo."
@@ -27389,14 +27425,10 @@ msgstr ""
 "It's a proposal: the examiner can counter with another time, and it goes "
 "on until you agree."
 
-#: templates/exam/request_form.html:80
+#: templates/exam/request_form.html:93
 #: templates/individual_match/discover_players.html:52
 msgid "Invia la richiesta"
 msgstr "Send the request"
-
-#: templates/exam/requests.html:3 templates/exam/requests.html:5
-msgid "Appuntamenti d'esame"
-msgstr "Exam appointments"
 
 #: templates/exam/requests.html:10
 msgid "Inviate e ricevute"
@@ -27414,49 +27446,54 @@ msgstr "Under negotiation"
 msgid "Ritirata"
 msgstr "Withdrawn"
 
-#: templates/exam/requests.html:45 templates/individual_match/proposals.html:76
+#: templates/exam/requests.html:46 templates/individual_match/proposals.html:76
 msgid "Ricevute"
 msgstr "Received"
 
-#: templates/exam/requests.html:55 templates/individual_match/proposals.html:81
+#: templates/exam/requests.html:58 templates/individual_match/proposals.html:81
 #: templates/individual_match/proposals.html:242
 msgid "Inviate"
 msgstr "Sent"
 
-#: templates/exam/requests.html:66
+#: templates/exam/requests.html:70
 msgid "Nessun appuntamento"
 msgstr "No appointments"
 
-#: templates/exam/requests.html:68
+#: templates/exam/requests.html:72
 msgid "Quando chiederai di sostenere un esame, la trattativa comparirà qui."
 msgstr "When you ask to sit an exam, the negotiation will show up here."
 
-#: templates/exam/requests.html:71
+#: templates/exam/requests.html:75
 msgid "Vedi gli esami"
 msgstr "View the exams"
 
-#: templates/exam/session.html:31
+#: templates/exam/session.html:33
 msgid "Sessione certificata"
 msgstr "Certified session"
 
-#: templates/exam/session.html:31
+#: templates/exam/session.html:33
 msgid "Allenamento in autonomia"
 msgstr "Practice on your own"
 
-#: templates/exam/session.html:33
+#: templates/exam/session.html:35
 #, python-format
 msgid "%(score)s su %(max)s"
 msgstr "%(score)s out of %(max)s"
 
-#: templates/exam/session.html:52
+#: templates/exam/session.html:55
 msgid "Gli esercizi dell'esame"
 msgstr "The exam drills"
 
-#: templates/exam/session.html:73
+#: templates/exam/session.html:66 templates/exam/session.html:127
+#: templates/sheet/_run_progress.html:21
+msgid "adesso"
+msgstr "just now"
+
+#: templates/exam/session.html:76
 msgid "In attesa del candidato"
 msgstr "Waiting for the candidate"
 
-#: templates/exam/session.html:75
+#: templates/exam/session.html:78
 msgid ""
 "Finché non accetta l'inizio, nessun punteggio è registrabile: nessuno "
 "viene valutato a sua insaputa."
@@ -27464,73 +27501,106 @@ msgstr ""
 "Until they accept the start, no score can be recorded: nobody is assessed"
 " without knowing."
 
-#: templates/exam/session.html:80
+#: templates/exam/session.html:83
 msgid "Accetto: iniziamo"
 msgstr "I accept: let's start"
 
-#: templates/exam/session.html:93
+#: templates/exam/session.html:96
 #, python-format
 msgid "ha accettato l'inizio alle %(time)s"
 msgstr "accepted the start at %(time)s"
 
-#: templates/exam/session.html:95
+#: templates/exam/session.html:98
 msgid "certificata"
 msgstr "certified"
 
-#: templates/exam/session.html:110
+#: templates/exam/session.html:112
 #, python-format
 msgid "Da 0 a %(n)s"
 msgstr "From 0 to %(n)s"
 
-#: templates/exam/session.html:123 templates/sheet/_run_progress.html:71
+#: templates/exam/session.html:126 templates/sheet/_run_progress.html:71
 #, python-format
 msgid "Prova %(n)s"
 msgstr "Attempt %(n)s"
 
-#: templates/exam/session.html:124 templates/sheet/_run_progress.html:21
-msgid "adesso"
-msgstr "just now"
-
-#: templates/exam/session.html:125
+#: templates/exam/session.html:128
 #: templates/player/statistiche/partite.html:114
 msgid "la migliore"
 msgstr "the best"
 
-#: templates/exam/session.html:137
-msgid "Esame superato"
-msgstr "Exam passed"
-
-#: templates/exam/session.html:137
-msgid "Esame non superato"
-msgstr "Exam not passed"
-
-#: templates/exam/session.html:145
+#: templates/exam/session.html:139
 msgid "Sessione interrotta"
 msgstr "Session stopped"
 
-#: templates/exam/session.html:146
+#: templates/exam/session.html:140
 msgid "Senza esito: non è una bocciatura."
 msgstr "No outcome recorded: this is not a fail."
 
-#: templates/exam/session.html:162
+#: templates/exam/session.html:149
+msgid "Esame superato"
+msgstr "Exam passed"
+
+#: templates/exam/session.html:149
+msgid "Esame non superato"
+msgstr "Exam not passed"
+
+#: templates/exam/session.html:151
+msgid "Da solo"
+msgstr "On your own"
+
+#: templates/exam/session.html:155
 #, python-format
 msgid "%(done)s prove su %(all)s"
 msgstr "%(done)s attempts out of %(all)s"
 
-#: templates/exam/session.html:182
+#: templates/exam/session.html:172
+msgid "Il tuo punto forte"
+msgstr "Your strong point"
+
+#: templates/exam/session.html:172
+msgid "Il punto forte"
+msgstr "The strong point"
+
+#: templates/exam/session.html:175
+msgid "Da qui si riparte"
+msgstr "Start again from here"
+
+#: templates/exam/session.html:181
+#, python-format
+msgid "Poi c'è %(nome)s"
+msgstr "Next is %(nome)s"
+
+#: templates/exam/session.html:183
+#, python-format
+msgid "Uno dei suoi esercizi lo fai già"
+msgid_plural "%(num)s dei suoi esercizi li fai già"
+msgstr[0] "You can already do one of its drills"
+msgstr[1] "You can already do %(num)s of its drills"
+
+#: templates/exam/session.html:209
 msgid "conta la migliore"
 msgstr "the best one counts"
 
-#: templates/exam/session.html:191
+#: templates/exam/session.html:218
 msgid "non fatta"
 msgstr "not done"
 
-#: templates/exam/session.html:201 templates/exam/session.html:279
-#: templates/exam/session.html:288
+#: templates/exam/session.html:228 templates/exam/session.html:317
+#: templates/exam/session.html:326
 msgid "Interrompi senza esito"
 msgstr "Stop with no outcome"
 
-#: templates/exam/session.html:207
+#: templates/exam/session.html:235
+msgid "Copiato"
+msgstr "Copied"
+
+#: templates/exam/session.html:235
+#, python-format
+msgid "Ho superato l'esame «%(nome)s» con %(n)s punti su %(max)s."
+msgstr "I passed the exam “%(nome)s” with %(n)s points out of %(max)s."
+
+#: templates/exam/session.html:245
 #, python-format
 msgid ""
 "L'esito è netto: superato oppure no. Nessun voto, nessuna nota. Il "
@@ -27539,59 +27609,59 @@ msgstr ""
 "The outcome is clear-cut: passed or not. No grade, no notes. The score "
 "stays in %(who)s's history, the outcome is your call."
 
-#: templates/exam/session.html:226
+#: templates/exam/session.html:264
 msgid "Non riuscita"
 msgstr "Missed"
 
-#: templates/exam/session.html:227
+#: templates/exam/session.html:265
 msgid "Riuscita"
 msgstr "Made"
 
-#: templates/exam/session.html:243 templates/exam/session.html:256
+#: templates/exam/session.html:281 templates/exam/session.html:294
 #, python-format
 msgid "Correggi la prova %(n)s"
 msgstr "Correct attempt %(n)s"
 
-#: templates/exam/session.html:243
+#: templates/exam/session.html:281
 msgid "Correggi il punteggio"
 msgstr "Correct the score"
 
-#: templates/exam/session.html:244
+#: templates/exam/session.html:282
 #, python-format
 msgid "Registra la prova %(n)s"
 msgstr "Record attempt %(n)s"
 
-#: templates/exam/session.html:245
+#: templates/exam/session.html:283
 #: templates/player/challenge_attempt_detail.html:19
 msgid "Registra il punteggio"
 msgstr "Record the score"
 
-#: templates/exam/session.html:264
+#: templates/exam/session.html:302
 msgid "Salta l'esercizio"
 msgstr "Skip the drill"
 
-#: templates/exam/session.html:265
+#: templates/exam/session.html:303
 #, python-format
 msgid "Rinuncia alla prova %(n)s"
 msgstr "Give up attempt %(n)s"
 
-#: templates/exam/session.html:275
+#: templates/exam/session.html:313
 msgid "certificato da te, oggi"
 msgstr "certified by you, today"
 
-#: templates/exam/session.html:285
+#: templates/exam/session.html:323
 msgid "Chiudi l'allenamento"
 msgstr "Close the training session"
 
-#: templates/exam/session.html:309
+#: templates/exam/session.html:347
 msgid "Torna alla sessione"
 msgstr "Back to the session"
 
-#: templates/exam/session.html:318
+#: templates/exam/session.html:356
 msgid "Certificare l'esame come superato?"
 msgstr "Certify this exam as passed?"
 
-#: templates/exam/session.html:319
+#: templates/exam/session.html:357
 #, python-format
 msgid ""
 "L'esito resta nello storico di %(who)s col tuo nome e la data di oggi. "
@@ -27600,11 +27670,11 @@ msgstr ""
 "The outcome stays in %(who)s's history with your name and today's date. "
 "It cannot be changed afterwards."
 
-#: templates/exam/session.html:321
+#: templates/exam/session.html:359
 msgid "Certificare l'esame come non superato?"
 msgstr "Certify this exam as not passed?"
 
-#: templates/exam/session.html:322
+#: templates/exam/session.html:360
 #, python-format
 msgid ""
 "L'esito resta nello storico di %(who)s col tuo nome e la data di oggi. "
@@ -27613,17 +27683,17 @@ msgstr ""
 "The outcome stays in %(who)s's history with your name and today's date. "
 "Trying again will take a new appointment."
 
-#: templates/exam/session.html:327
+#: templates/exam/session.html:365
 msgid "Interrompere senza esito?"
 msgstr "Stop with no outcome?"
 
-#: templates/exam/session.html:328
+#: templates/exam/session.html:366
 msgid ""
 "La sessione si chiude senza superato né non superato: non è una "
 "bocciatura."
 msgstr "The session closes with neither a pass nor a fail: this is not a failure."
 
-#: templates/exam/session.html:329
+#: templates/exam/session.html:367
 msgid "Interrompi"
 msgstr "Stop"
 
@@ -33506,10 +33576,6 @@ msgstr "this session"
 #: templates/sheet/summary.html:50
 msgid "la volta prima"
 msgstr "the time before"
-
-#: templates/sheet/summary.html:52
-msgid "Tocca una bilia per leggerla."
-msgstr "Tap a ball to read it."
 
 #: templates/sheet/summary.html:59
 #, python-format
