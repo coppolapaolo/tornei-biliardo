@@ -943,6 +943,18 @@ def aperto_ai_giocatori(endpoint: str) -> bool:
     )
 
 
+def basta_accedere(endpoint: str | None, user) -> bool:
+    """True se a chi legge manca solo l'accesso per aprire ``endpoint``.
+
+    Vale per le pagine di ogni giocatore registrato. Quelle riservate a un
+    ruolo restano «non trovate»: un login prometterebbe a chiunque una pagina
+    che poi, quasi sempre, non si apre.
+    """
+    if endpoint is None or user.is_authenticated:
+        return False
+    return aperto_ai_giocatori(endpoint)
+
+
 def _gara_della_richiesta() -> int | None:
     """L'id della gara a cui si riferisce la richiesta corrente, se c'e'.
 

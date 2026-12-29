@@ -272,6 +272,17 @@ ENDPOINT_ROLES = {
 }
 ```
 
+## Emendamento 2026-12-29: chi non è entrato va al login
+
+Una pagina aperta ai giocatori registrati rispondeva 404 anche a chi non aveva
+fatto l'accesso: da un segnalibro, a sessione scaduta, il sito diceva che la
+pagina non esiste. Ora `basta_accedere` riconosce il caso e la richiesta passa
+al login, che riporta all'indirizzo voluto.
+
+- Solo per gli endpoint che ammettono `player`. Quelli riservati a un ruolo
+  restano 404: il login prometterebbe a chiunque una pagina che poi non si apre.
+- Solo per i `GET`: dopo il login si torna con un `GET`.
+
 ## Open Items / Follow-up
 
 Lista dei lavori residui collegati a questa decisione. Aggiornare man mano che si completano (rimuovere voci concluse, aggiungerne di nuove emerse dall'uso reale).

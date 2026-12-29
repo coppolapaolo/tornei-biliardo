@@ -7,6 +7,8 @@ non aveva fatto l'accesso su `/match/` e `/challenges/`, all'amministratore su
 `/match/`.
 """
 
+from urllib.parse import parse_qs, urlsplit
+
 import pytest
 
 from models.user.models import User
@@ -35,13 +37,39 @@ def _entra(client, db_session, role):
 
 
 @pytest.mark.parametrize(
-    "url", ["/match/", "/match/matches/999999", "/challenges/", "/challenges/999999"]
+    "url",
+    [
+        "/match/",
+        "/match/matches/999999",
+        "/challenges/",
+        "/challenges/999999",
+        "/schede/",
+        "/exam/",
+        "/player/statistiche",
+        "/dashboard",
+    ],
 )
-def test_senza_accesso_pagina_non_trovata(client, db_session, produzione, url):
+def test_senza_accesso_si_va_al_login_e_si_torna(client, db_session, produzione, url):
+    risposta = client.get(url)
+
+    assert risposta.status_code == 302
+    destinazione = urlsplit(risposta.headers["Location"])
+    assert destinazione.path == "/auth/login"
+    assert parse_qs(destinazione.query)["next"] == [url]
+
+
+@pytest.mark.parametrize(
+    "url", ["/match/admin/overview", "/exam/manage", "/admin/users"]
+)
+def test_le_pagine_riservate_restano_non_trovate(client, db_session, produzione, url):
     risposta = client.get(url)
 
     assert risposta.status_code == 404
-    assert "/auth/login" in risposta.get_data(as_text=True)
+
+
+def test_un_invio_senza_accesso_non_va_al_login(client, db_session, produzione):
+    """Dopo il login si tornerebbe con un GET a un indirizzo che vuole un POST."""
+    assert client.post("/schede/nuova").status_code == 404
 
 
 @pytest.mark.parametrize("url", ["/match/", "/match/quick"])
