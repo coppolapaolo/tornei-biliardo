@@ -8,7 +8,7 @@ Reduces boilerplate for common patterns:
 """
 
 import logging
-from typing import Any, Callable, Optional, Union
+from typing import Any, Callable, Literal, Optional, Union
 
 from flask import (
     abort,
@@ -57,7 +57,7 @@ def get_or_ajax_404(
 
 
 def torna_alla_sezione(
-    codice: int, messaggio: str, endpoint: str, *, puo_aprirla: bool
+    codice: Literal[403, 404], messaggio: str, endpoint: str, *, puo_aprirla: bool
 ) -> Any:
     """La risposta a un 403 o 404 dentro una sezione del sito.
 
@@ -66,7 +66,10 @@ def torna_alla_sezione(
     negargliela di nuovo, e il reindirizzamento girerebbe su sé stesso.
     """
     if not puo_aprirla:
-        return render_template(f"errors/{codice}.html"), codice
+        # Nomi per esteso: `test_no_orphan_templates` li cerca nel sorgente.
+        if codice == 403:
+            return render_template("errors/403.html"), 403
+        return render_template("errors/404.html"), 404
     flash(messaggio, "danger")
     return redirect(url_for(endpoint))
 
