@@ -34,6 +34,7 @@ MIGRATIONS_DIR = Path(__file__).resolve().parents[3] / "migrations"
 MIGRATION_PATH = MIGRATIONS_DIR / "20260816_exam_schema_rework.py"
 REQUEST_MIGRATION_PATH = MIGRATIONS_DIR / "20260817_add_exam_request_tables.py"
 ATTEMPTS_MIGRATION_PATH = MIGRATIONS_DIR / "20260819_exam_challenge_max_attempts.py"
+LEVEL_MIGRATION_PATH = MIGRATIONS_DIR / "20270101_livello_dell_esame.py"
 
 #: Tabelle del dominio esame, nell'ordine in cui le migration le creano.
 TABLES = (
@@ -73,6 +74,7 @@ def _apply_chain(db_path: Path) -> None:
     _load_migration_module().upgrade_sqlite(str(db_path))
     _load_request_migration_module().upgrade_sqlite(str(db_path))
     _load_attempts_migration_module().upgrade_sqlite(str(db_path))
+    _load(LEVEL_MIGRATION_PATH).upgrade_sqlite(str(db_path))
 
 
 def _columns(conn: sqlite3.Connection, table: str) -> dict[str, tuple]:

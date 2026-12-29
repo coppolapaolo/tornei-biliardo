@@ -46,7 +46,7 @@
 
 {% block content %}
 <form method="POST" action="{{ url_for('exam.save_composition', exam_id=exam.id) }}"
-      class="c7-stack" style="max-width:720px" data-seq-editor data-seq-picker-id="examPicker">
+      class="c7-stack" data-seq-editor data-seq-picker-id="examPicker">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
   {# Detto prima, non al salvataggio: chi riordina dieci voci e poi scopre che
@@ -58,24 +58,8 @@
   </div>
   {% endif %}
 
-  <div class="c7-card c7-stack">
-    <div>
-      <label class="c7-label" for="name">{{ _("Nome") }}</label>
-      <input class="form-control" type="text" id="name" name="name" required maxlength="120"
-             value="{{ form.name if form.name is defined else exam.name }}">
-    </div>
-    <div>
-      <label class="c7-label" for="description">{{ _("Descrizione") }}</label>
-      <input class="form-control" type="text" id="description" name="description"
-             value="{{ form.description if form.description is defined else (exam.description or '') }}">
-    </div>
-    <div>
-      <label class="c7-label" for="time_limit_minutes">{{ _("Limite di tempo in minuti (facoltativo)") }}</label>
-      <input class="form-control" type="number" inputmode="numeric" id="time_limit_minutes" name="time_limit_minutes" min="1"
-             value="{{ form.time_limit_minutes if form.time_limit_minutes is defined else (exam.time_limit_minutes or '') }}">
-    </div>
-  </div>
-
+  <div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
   <div class="c7-sechead">
     <h2 data-help="esame-ordine-drill">{{ _("Gli esercizi, in ordine") }}</h2>
     <span class="c7-sechead__note" data-seq-total
@@ -97,6 +81,35 @@
   <div class="c7-rows__sub">
     <span data-help="esame-punteggio-massimo">{{ _("«Vale» è quanto l'esercizio pesa in questo esame.") }}</span>
     <span data-help="esame-quante-prove">{{ _("Con più di una prova conta la migliore.") }}</span>
+  </div>
+
+  </div>
+
+  <div class="c7-stack c7-cols__alta">
+  <div class="c7-card c7-stack">
+    <div>
+      <label class="c7-label" for="name">{{ _("Nome") }}</label>
+      <input class="form-control" type="text" id="name" name="name" required maxlength="120"
+             value="{{ form.name if form.name is defined else exam.name }}">
+    </div>
+    <div>
+      <label class="c7-label" for="description">{{ _("Descrizione") }}</label>
+      <input class="form-control" type="text" id="description" name="description"
+             value="{{ form.description if form.description is defined else (exam.description or '') }}">
+    </div>
+    <div class="c7-duo">
+      <div>
+        <label class="c7-label" for="level">{{ _("Livello") }}</label>
+        <input class="form-control" type="number" inputmode="numeric" id="level" name="level" min="1" max="{{ max_level }}"
+               placeholder="{{ _('nessuno') }}" data-help="esame-livello" value="{{ form.level if form.level is defined else (exam.level or '') }}">
+      </div>
+      <div>
+        <label class="c7-label" for="time_limit_minutes">{{ _("Minuti al massimo") }}</label>
+        <input class="form-control" type="number" inputmode="numeric" id="time_limit_minutes" name="time_limit_minutes" min="1"
+               placeholder="{{ _('nessun limite') }}" value="{{ form.time_limit_minutes if form.time_limit_minutes is defined else (exam.time_limit_minutes or '') }}">
+      </div>
+    </div>
+    <p class="c7-rows__sub" style="margin:0">{{ _("Con un livello l'esame diventa un gradino della scala. Senza, sta fra gli altri esami.") }}</p>
   </div>
 
   <div class="c7-sechead"><h2>{{ _("Chi lo somministra") }}</h2></div>
@@ -124,6 +137,9 @@
       <i class="fas fa-chevron-right" style="color:var(--c7-ink-faint)"></i>
     </a>
     {% endif %}
+  </div>
+
+  </div>
   </div>
 
   <div class="c7-actionbar">
