@@ -1,8 +1,8 @@
 """La cornice di esecuzione di un esercizio (redesign TPA ed esercizi, fase 5a).
 
 La vista sta in ``models/challenge/execution_view.py`` ed è di sola lettura:
-dice quali prove sono «di oggi», come si chiama quella che sta per arrivare,
-che cosa disegna il grafico dal vivo e quale frase lo accompagna.
+dice quali prove sono «di oggi», a che altezza sta la bilia di ciascuna e quale
+frase le accompagna.
 
 «Oggi» non è un'entità: si ricava dall'ora delle prove, nel fuso di chi legge
 (ADR-043). È il motivo per cui la modalità a punteggio entra nella cornice
@@ -16,7 +16,6 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from models.challenge.execution_view import build_progress
-from models.challenge.live_chart import bars_chart
 from models.challenge.models import Challenge, ChallengeAttempt
 from models.user.models import User
 from models.user.role_enum import UserRole
@@ -86,18 +85,14 @@ class TestOggi:
 
         assert build_progress(c, u.id, tz=ROMA, now=ADESSO).today == []
 
-    def test_la_prossima_prova_ha_un_nome(self, db_session):
+    def test_il_titolo_dice_quante_e_a_che_media(self, db_session):
         u, c = _utente(db_session), _esercizio(db_session)
-        assert build_progress(c, u.id, tz=ROMA, now=ADESSO).next_label == "prima prova"
-        for i in range(3):
-            _prova(db_session, u, c, ADESSO - timedelta(minutes=30 - i), score=6)
-        assert build_progress(c, u.id, tz=ROMA, now=ADESSO).next_label == "quarta prova"
-
-    def test_oltre_la_decima_si_conta_in_cifre(self, db_session):
-        u, c = _utente(db_session), _esercizio(db_session)
-        for i in range(10):
-            _prova(db_session, u, c, ADESSO - timedelta(minutes=30 - i), score=6)
-        assert build_progress(c, u.id, tz=ROMA, now=ADESSO).next_label == "prova 11"
+        vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
+        assert (vista.kicker, vista.figure) == ("Oggi", None)
+        for i, punti in enumerate((6, 7, 7)):
+            _prova(db_session, u, c, ADESSO - timedelta(minutes=30 - i), score=punti)
+        vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
+        assert (vista.kicker, vista.figure) == ("Oggi, 3 prove", "media 6,7")
 
 
 class TestFrase:
@@ -122,7 +117,7 @@ class TestFrase:
         u, c = _utente(db_session), _esercizio(db_session)
         vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
         assert vista.average is None
-        assert vista.chart is None
+        assert vista.solito is None and vista.grafico.posate == []
         assert vista.sentence  # una frase c'è sempre: dice che è la prima volta
 
     def test_riuscita_o_no_conta_le_riuscite(self, db_session):
@@ -133,41 +128,36 @@ class TestFrase:
         vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
 
         assert "2 riuscite su 3" in vista.sentence
+        assert vista.figure == "2 su 3"
+        assert [p.bilia.scritta for p in vista.grafico.posate] == ["✓", "✗", "✓"]
 
 
-class TestGrafico:
-    def test_un_posto_per_prova_e_qualcuno_ancora_vuoto(self):
-        """I posti vuoti dicono che la serata non è finita: mai meno di sei, e
-        sempre almeno due oltre l'ultima prova."""
-        assert len(bars_chart([6, 8], top=10).slots) == 6
-        assert len(bars_chart([5] * 7, top=10).slots) == 9
+class TestLeBilieDiOggi:
+    def test_i_posti_vuoti_dicono_che_la_serata_non_e_finita(self, db_session):
+        u, c = _utente(db_session), _esercizio(db_session)
+        assert len(build_progress(c, u.id, tz=ROMA, now=ADESSO).grafico.vuote) == 6
+        for i in range(12):
+            _prova(db_session, u, c, ADESSO - timedelta(minutes=30 - i), score=5)
+        assert len(build_progress(c, u.id, tz=ROMA, now=ADESSO).grafico.vuote) == 1
 
-    def test_l_ultima_barra_e_quella_accesa(self):
-        g = bars_chart([6, 8, 7], top=10)
-        piene = [s for s in g.slots if s.filled]
-        assert [s.now for s in piene] == [False, False, True]
-
-    def test_la_barra_e_alta_quanto_il_punteggio(self):
-        g = bars_chart([0, 5, 10], top=10)
-        basse, mezze, alte = [s.height for s in g.slots[:3]]
-        assert basse < mezze < alte
-        assert alte == g.plot_height
-
-    def test_senza_tetto_il_fondoscala_e_il_massimo_visto(self):
-        g = bars_chart([3, 30], top=None, reference=12)
-        assert g.slots[1].height == g.plot_height
-
-    def test_la_linea_di_confronto_sta_alla_sua_quota(self):
-        g = bars_chart([5], top=10, reference=5)
-        assert g.reference_y == g.baseline - g.plot_height / 2
-
-    def test_il_grafico_della_vista_usa_la_media_di_prima(self, db_session):
+    def test_la_linea_e_la_media_di_prima(self, db_session):
         u, c = _utente(db_session), _esercizio(db_session)
         _prova(db_session, u, c, ADESSO - timedelta(days=2), score=4)
         _prova(db_session, u, c, ADESSO - timedelta(minutes=3), score=9)
 
         vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
 
-        assert vista.chart is not None
-        assert [s.value for s in vista.chart.slots if s.filled] == [9]
-        assert vista.chart.reference_label == "la tua media 4"
+        assert vista.solito == "di solito 4"
+        assert vista.grafico.riferimento is not None
+        assert vista.grafico.posate[0].y < vista.grafico.riferimento
+
+    def test_il_record_battuto_si_accende(self, db_session):
+        u, c = _utente(db_session), _esercizio(db_session)
+        _prova(db_session, u, c, ADESSO - timedelta(days=2), score=7)
+        for i, punti in enumerate((9, 5)):
+            _prova(db_session, u, c, ADESSO - timedelta(minutes=9 - i), score=punti)
+
+        vista = build_progress(c, u.id, tz=ROMA, now=ADESSO)
+
+        assert vista.record is not None and vista.record.prima == 7
+        assert [p.bilia.oro for p in vista.grafico.posate] == [True, False]

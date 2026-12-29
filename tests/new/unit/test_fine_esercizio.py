@@ -10,7 +10,12 @@ import pytest
 
 from models.base import db, utc_now
 from models.challenge.consigli import prossimo_esercizio
-from models.challenge.fine_esercizio import FineEsercizio, fine_esercizio
+from models.challenge.fine_esercizio import (
+    FineEsercizio,
+    VersoIlPasso,
+    e_adesso,
+    fine_esercizio,
+)
 from models.challenge.models import Challenge, ChallengeAttempt
 from models.challenge.profile_service import ChallengeProfileService
 from models.challenge.vocabulary import Abilita
@@ -134,6 +139,43 @@ class TestRecord:
         ]
 
 
+class TestLaMigliore:
+    def test_batte_ogni_altro_giorno(self, db_session):
+        esercizio, chi = _esercizio(), _giocatore()
+        _prove(esercizio, chi, [5, 7], giorni_fa=3)
+        _prove(esercizio, chi, [6], giorni_fa=2)
+        _prove(esercizio, chi, [7])
+        assert _fine(esercizio, chi).migliore is True
+        _prove(esercizio, chi, [2])
+        assert _fine(esercizio, chi).migliore is False
+
+    def test_con_un_giorno_solo_alle_spalle_non_e_un_primato(self, db_session):
+        esercizio, chi = _esercizio(), _giocatore()
+        _prove(esercizio, chi, [2], giorni_fa=2)
+        _prove(esercizio, chi, [9])
+        assert _fine(esercizio, chi).migliore is False
+
+
+class TestVersoIlPasso:
+    @pytest.mark.parametrize(
+        "quota, pronto, riempito", [(35, False, 50), (80, True, 100)]
+    )
+    def test_dice_quanto_manca(self, quota, pronto, riempito):
+        passo = VersoIlPasso(Challenge(title="x"), quota)
+        assert (passo.pronto, passo.riempito) == (pronto, riempito)
+
+    def test_e_quello_dopo_nella_famiglia(self, db_session):
+        chi, primo, secondo = _giocatore(), _esercizio(), _esercizio()
+        for posto, esercizio in enumerate((primo, secondo), start=1):
+            esercizio.family, esercizio.family_step = "Ferma", posto
+        db.session.commit()
+        passo = e_adesso(primo, chi, 60).passo
+        assert passo is not None
+        assert (passo.challenge.id, passo.pronto) == (secondo.id, False)
+        assert e_adesso(primo, chi, None).passo is None
+        assert e_adesso(secondo, chi, 60).passo is None
+
+
 class TestObiettivo:
     def test_compare_solo_quello_di_questo_esercizio(self, db_session):
         esercizio, altro, chi = _esercizio(), _esercizio(), _giocatore()
@@ -188,6 +230,12 @@ class TestBiglie:
     def test_uno_scarto_piccolo_resta_piccolo(self):
         fila = biglie([Bilia("80", 0.80), Bilia("81", 0.81)])
         assert abs(fila.posate[0].y - fila.posate[1].y) < 5
+
+    def test_i_posti_vuoti_stanno_in_coda_sulla_linea(self):
+        fila = biglie([Bilia("5", 0.5)], 0.7, posti=4)
+        assert len(fila.vuote) == 3
+        assert {y for _x, y in fila.vuote} == {fila.riferimento}
+        assert min(x for x, _y in fila.vuote) > fila.posate[0].x
 
     def test_prove_tutte_uguali_stanno_a_mezza_altezza(self):
         fila = biglie([Bilia("5", 0.5)] * 3, 0.5)

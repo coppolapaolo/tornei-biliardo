@@ -293,7 +293,7 @@ shots:
   - id: fine-esercizio
     route: /challenges/1/train/finished
     as: Marco Rossi
-    caption: "La fine di un esercizio: la media di oggi con una bilia per prova, il confronto con la media di prima e l'obiettivo."
+    caption: "La fine di un esercizio: la media di oggi con una bilia per prova, il confronto con la media di prima, l'obiettivo e l'esercizio da fare adesso."
 
   - id: esercizio-colpi
     route: /challenges/4
@@ -311,13 +311,13 @@ shots:
   - id: allenamento-punteggio
     route: /challenges/1/train
     as: Marco Rossi
-    caption: "La cornice di allenamento a punteggio: la disposizione in alto, il grafico delle prove di oggi, e in basso i numeri da zero a dieci da toccare."
+    caption: "La cornice di allenamento a punteggio: la disposizione in alto, una bilia per ogni prova di oggi, e in basso i numeri da zero a dieci da toccare."
     full_page: true
 
   - id: allenamento-colpo
     route: /challenges/4/train
     as: Marco Rossi
-    caption: "Una prova colpo per colpo a metà: il tavolo con gli anelli del bersaglio e i punti d'arrivo già segnati, la striscia dei colpi con i posti ancora vuoti, «Imbucate» e «Posizione», e in basso «Non è entrata»."
+    caption: "Una prova colpo per colpo a metà: il tavolo con gli anelli del bersaglio e i punti d'arrivo già segnati, una bilia per colpo con quelle ancora da tirare, i punti fatti finora, e in basso «Non è entrata»."
     full_page: true
 
   # Il tocco apre l'ingrandimento. Va toccato davvero (`tap`): il panno ascolta
@@ -326,7 +326,7 @@ shots:
   - id: allenamento-ingrandimento
     route: /challenges/4/train
     as: Marco Rossi
-    caption: "L'ingrandimento sul bersaglio: la battente sul punto toccato, i due mirini che la proiettano sui bordi, «Tavolo intero» e «Conferma»."
+    caption: "L'ingrandimento sul bersaglio: la battente sul punto toccato, i due mirini che la proiettano sui bordi, «Indietro» e «Conferma»."
     tap: ['[data-cloth-full] .c7-cloth__rings']
     wait_for: "[data-cloth-zoom]:not([hidden])"
     clip: "[data-cloth-zoom]"
@@ -340,7 +340,7 @@ shots:
   - id: allenamento-fine
     route: /challenges/train/summary/10
     as: Marco Rossi
-    caption: "La fine della sessione: il punteggio della prova, il tavolo con la nuvola dei punti d'arrivo e la frase che la legge, «Imbucate», «Posizione» e la serie più lunga, e il campo delle note."
+    caption: "La fine della sessione: il punteggio della prova, il tavolo con la nuvola dei punti d'arrivo e la frase che la legge, «Imbucate», «Posizione» e la serie più lunga, e l'esercizio da fare adesso."
     full_page: true
 
   # Il foglio si apre da solo quando il server rifiuta il salvataggio: si

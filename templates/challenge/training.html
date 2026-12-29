@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 
 {# La cornice di esecuzione di un esercizio (canvas «TPA ed esercizi», pagina
    3 · «A punteggio»; fase 5a).
@@ -6,7 +7,7 @@
    Tre posti fissi, uguali per ogni modo di registrare:
 
      1. il disegno dell'esercizio e la sua consegna;
-     2. **come sta andando** — il grafico dal vivo, la frase, le prove di oggi
+     2. **come sta andando** — una bilia per prova e una frase
         (`_run_progress.html`, ridisegnato dal server a ogni prova);
      3. i comandi, agganciati in basso al posto della nav (a fianco da lg).
 
@@ -38,7 +39,8 @@
   {%- if is_pass_fail %}{{ _("Riuscito o no") }}
   {%- elif is_shots %}{{ RecordingMode.parse(challenge.recording_mode).label }} <span class="c7-sep">·</span> {{ _("%(n)s colpi", n=challenge.shots_count) }}
   {%- elif max_score %}{{ _("A punteggio") }} <span class="c7-sep">·</span> {{ _("su %(n)s", n=max_score) }}
-  {%- else %}{{ _("A punteggio") }}{% endif -%}
+  {%- else %}{{ _("A punteggio") }}{% endif %} <span class="c7-sep">·</span>
+  <span class="c7-num" data-da-quanto="{{ challenge.id }}" role="timer" aria-label="{{ _('Da quanto ti alleni') }}">0:00</span>
 {% endblock %}
 
 {# I comandi stanno agganciati in basso: la nav flottante gli lascia il posto.
@@ -82,23 +84,25 @@
 
   <section class="c7-stack c7-run__main">
 
-    {# ---------- 1 · L'esercizio: disegno e consegna ----------
-       Colpo per colpo il disegno si chiude in una linguetta: il panno da
-       toccare vuole lo spazio, e chi tira la disposizione ce l'ha davanti sul
-       tavolo vero. #}
-    {% if is_shots %}<details class="c7-run__fold"><summary>{{ _("Rivedi la disposizione") }}</summary>{% endif %}
-    <div class="c7-diagram c7-diagram--card">
+    {# ---------- 1 · L'esercizio: il disegno da vicino, e come si fa ----------
+       Colpo per colpo il disegno resta piccolo: lo spazio serve al panno da
+       toccare. In entrambi i casi toccandolo si apre a tutto schermo. #}
+    {% if is_shots %}
+    <div class="c7-run__promemoria">
       {% if challenge.image_filename %}
-      <img class="c7-diagram__img" src="{{ challenge_image_url(challenge) }}"
-           alt="{{ _('Disposizione dell\'esercizio') }}"
-           onerror="this.style.display='none'">
-      {% else %}
-      <i class="fas fa-bullseye" style="font-size:calc(28 * var(--c7-tpx-lento))"></i>
+      <button type="button" class="c7-run__miniatura" data-ingrandisci aria-label="{{ _('Ingrandisci il disegno') }}">
+        <span class="d-block" data-disegno>{{ ex.disegno(challenge, challenge.miniatura) }}</span>
+      </button>
       {% endif %}
+      {{ ex.come_si_fa(challenge) }}
     </div>
-
-    <p class="c7-run__brief">{{ challenge.description }}</p>
-    {% if is_shots %}</details>{% endif %}
+    {% else %}
+    <button type="button" class="c7-panno c7-run__panno" {% if challenge.image_filename %}data-ingrandisci{% else %}disabled{% endif %} aria-label="{{ _('Ingrandisci il disegno') }}">
+      <span class="d-block" data-disegno>{{ ex.disegno(challenge, challenge.miniatura, '', _("Disposizione dell'esercizio")) }}</span>
+    </button>
+    {{ ex.come_si_fa(challenge) }}
+    {% endif %}
+    {% include "challenge/_lente.html" %}
 
     {# Da che parte: le varianti dell'esercizio (ADR-065). Pillole a scelta
        singola, con «senza dirlo» accesa di partenza: la variante è
@@ -134,9 +138,6 @@
       {% include "challenge/_run_progress.html" %}
     </div>
 
-    <p class="c7-kicker" style="text-align:center">
-      {{ _("Puoi riprovare quante volte vuoi: resta il tuo risultato migliore.") }}
-    </p>
   </section>
 
   {# ---------- 3 · I comandi ---------- #}
@@ -154,7 +155,7 @@
     </div>
     {% elif score_keys %}
     {# Un tocco, una prova: il numero che si tocca è già la registrazione. #}
-    <div class="c7-label">{{ _("Quanti su %(n)s? Un tocco registra", n=max_score) }}</div>
+    <div class="c7-run-dock__domanda"><b>{{ _("Quanti su %(n)s?", n=max_score) }}</b><span>{{ _("un tocco registra") }}</span></div>
     <div class="c7-sheetpad" data-help="allenamento-punteggio">
       {% for n in score_keys %}
       <button type="button" class="c7-sheetpad__key" data-score="{{ n }}">{{ n }}</button>
@@ -200,6 +201,7 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/schermo-acceso.js') }}?v={{ config.ASSET_VERSION }}"></script>
+<script src="{{ url_for('static', filename='js/da-quanto.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/exercise-variant.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% if is_shots %}
 <script src="{{ url_for('static', filename='js/exercise-shots.js') }}?v={{ config.ASSET_VERSION }}"></script>
