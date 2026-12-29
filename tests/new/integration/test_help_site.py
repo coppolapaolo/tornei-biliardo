@@ -8,9 +8,23 @@ blocchi finiscano in pagina invece di svanire in silenzio.
 
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 import pytest
 
 from utils.help_content import FALLBACK_LOCALE, get_content
+
+INDIRIZZI_DELLE_PAGINE = [
+    f"/aiuto/{pagina.section}/{pagina.slug}"
+    for pagina in get_content(FALLBACK_LOCALE).pages.values()
+]
+
+
+@pytest.fixture(autouse=True)
+def _contenuti_in_cache_come_in_produzione(app, monkeypatch):
+    """In sviluppo ogni richiesta rilegge tutti gli YAML: qui non li cambia
+    nessuno, e rileggerli era quasi tutto il tempo di questo file."""
+    monkeypatch.setitem(app.config, "DEBUG_MODE", False)
 
 
 @pytest.mark.integration
@@ -21,21 +35,23 @@ def test_copertina_accessibile_senza_account(client):
 
 
 @pytest.mark.integration
-def test_tutte_le_pagine_si_aprono(app, client):
-    """Ogni pagina dichiarata nell'indice risponde 200.
+@pytest.mark.parametrize("indirizzo", INDIRIZZI_DELLE_PAGINE)
+def test_ogni_pagina_si_apre_e_si_legge(client, indirizzo):
+    """Ogni pagina dichiarata nell'indice risponde 200, senza metodi al posto
+    dei valori.
 
-    Copre anche gli errori di impaginazione: un blocco con un campo mancante
-    fa fallire il template, e senza questo test se ne accorgerebbe un utente.
+    La risposta copre gli errori di impaginazione: un blocco con un campo
+    mancante fa fallire il template, e senza questo test se ne accorgerebbe un
+    utente.
+
+    Il testo copre un errore che non fa fallire niente: `item.values` su un
+    dizionario Jinja restituisce il metodo `values()`. E' successo: la pagina
+    mostrava «built-in method values of dict object» al posto dei valori
+    ammessi di un'opzione, e non si vede finche' non si guarda quella giusta.
     """
-    with app.app_context():
-        content = get_content(FALLBACK_LOCALE)
-        pagine = [(p.section, p.slug) for p in content.pages.values()]
-
-    for section_id, slug in pagine:
-        response = client.get(f"/aiuto/{section_id}/{slug}")
-        assert (
-            response.status_code == 200
-        ), f"/aiuto/{section_id}/{slug} → {response.status_code}"
+    response = client.get(indirizzo)
+    assert response.status_code == 200
+    assert "built-in method" not in response.get_data(as_text=True)
 
 
 @pytest.mark.integration
@@ -59,23 +75,6 @@ def test_i_blocchi_finiscono_in_pagina(app, client):
     assert "/static/img/help/" in html  # figure
     assert "help-faq" in html  # domande frequenti
     assert "c7-card--" in html  # note
-
-
-@pytest.mark.integration
-def test_nessuna_chiave_letta_come_metodo(app, client):
-    """`item.values` su un dizionario Jinja restituisce il metodo `values()`.
-
-    E' successo: la pagina mostrava «built-in method values of dict object» al
-    posto dei valori ammessi di un'opzione. Il test copre tutte le pagine
-    perche' l'errore e' invisibile finche' non si guarda quella giusta.
-    """
-    with app.app_context():
-        pagine = [
-            (p.section, p.slug) for p in get_content(FALLBACK_LOCALE).pages.values()
-        ]
-    for section_id, slug in pagine:
-        html = client.get(f"/aiuto/{section_id}/{slug}").get_data(as_text=True)
-        assert "built-in method" not in html, f"/aiuto/{section_id}/{slug}"
 
 
 @pytest.mark.integration
@@ -121,18 +120,18 @@ def test_i_link_dei_microaiuti_portano_da_qualche_parte(client):
     sotto la loro sezione (`/aiuto/<sezione>/<slug>`): ogni collegamento
     restituito era un 404. Un indirizzo scritto a mano in Python non ha modo
     di accorgersi che la route ha un'altra forma — questo test si', perche'
-    lo apre invece di guardarlo.
+    lo confronta con gli indirizzi che `test_ogni_pagina_si_apre_e_si_legge`
+    apre davvero.
     """
     content = get_content(FALLBACK_LOCALE)
     provati = 0
     for screen in content.tours:
         payload = client.get(f"/aiuto/api/schermata/{screen}").get_json()
         for hint in payload["hints"]:
-            url = hint["url"]
-            if not url:
+            if not hint["url"]:
                 continue
             provati += 1
-            assert client.get(url).status_code == 200, f"{hint['id']} -> {url}"
+            assert urlsplit(hint["url"]).path in INDIRIZZI_DELLE_PAGINE, hint["id"]
     assert provati, "nessun micro-aiuto rimanda a una pagina: test inutile"
 
 

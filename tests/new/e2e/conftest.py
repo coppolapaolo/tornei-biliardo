@@ -12,6 +12,14 @@ from importlib import import_module
 from sqlalchemy.pool import StaticPool
 
 
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(items):
+    """Prima di xdist, che i gruppi li legge in questo stesso momento."""
+    from allestimenti import raggruppa_per_allestimento
+
+    raggruppa_per_allestimento(items)
+
+
 @pytest.fixture(scope="session")
 def app():
     """Create Flask app with StaticPool for E2E tests."""

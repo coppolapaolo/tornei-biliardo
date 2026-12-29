@@ -102,13 +102,18 @@ class GaraDriver:
     # ── Sessione ────────────────────────────────────────────────────
 
     def entra(self, utente: Utente) -> None:
-        """Login vero, col form vero. Fallisce forte se non ha funzionato."""
+        """Login vero, col form vero. Fallisce forte se non ha funzionato.
+
+        Si ferma al redirect, che è il segno del login riuscito: a credenziali
+        sbagliate la route rimostra il form con un 200. La pagina iniziale non
+        si apre perché ci si collega centinaia di volte per stagione, e
+        disegnarla ogni volta costava quasi metà del tempo di questi test.
+        """
         risposta = self.client.post(
             "/auth/login",
             data={"username": utente.username, "password": PASSWORD},
-            follow_redirects=True,
         )
-        assert risposta.status_code == 200, "login non riuscito"
+        assert risposta.status_code == 302, "login non riuscito"
         self.attuale = utente
 
     def esci(self) -> None:

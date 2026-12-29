@@ -120,11 +120,13 @@ jobs:
       # Actions erano contati: un loro guasto si vedeva solo a chi lanciava la
       # suite in locale. Dal 16/09/2026 il repo e' pubblico e i minuti non
       # sono piu' un vincolo. `-n 4` e non `-n auto`: con piu' worker SQLite
-      # va in deadlock e i test non finiscono piu'.
+      # va in deadlock e i test non finiscono piu'. `loadgroup` tiene sullo
+      # stesso worker i test che si dividono un allestimento caro, cosi' la
+      # stagione si gioca una volta sola (tests/new/e2e/allestimenti.py).
       - name: Run integration and e2e tests
         if: steps.scope.outputs.docs_only != 'true'
         run: |
-          PYTHONPATH=. pytest tests/new/integration/ tests/new/e2e/ -n 4 --tb=short
+          PYTHONPATH=. pytest tests/new/integration/ tests/new/e2e/ -n 4 --dist loadgroup --tb=short
 
       # Il JavaScript deterministico, che il test client di Flask non esegue.
       # Node e' gia' sul runner. `npm install` e non `npm ci`: il lockfile
