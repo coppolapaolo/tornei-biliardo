@@ -26,13 +26,16 @@ The test suite follows a modern pytest-based approach with clear separation betw
 - Test environment configuration
 
 **Key fixture behaviors** (tests/new/conftest.py):
+- **Tables emptied, not recreated** (`database_di_prova.py`): before each test the rows are deleted, which costs a tenth of `drop_all()`/`create_all()`. The tables are rebuilt only when a test left the schema different from the models' one, so a test may still run `DROP`/`ALTER TABLE` freely.
 - **StaticPool**: `SQLALCHEMY_ENGINE_OPTIONS` uses `StaticPool` so all DB connections share the same SQLite in-memory database. Without this, `db.drop_all()` and the Flask test client would get different connections (= different databases), breaking test isolation.
 - **Rate limiter disabled**: `limiter.enabled = False` in setup — prevents `429 Too Many Requests` from test scenarios that log in repeatedly (e.g. e2e tests).
 - **Cache cleared per test**: `cache_manager.clear_all()` runs in the `db_session` fixture. Services like `ClassificationService.get_campionato_standings` are `@cached` (10 minutes) — without clearing, stale data from previous tests leaks into subsequent ones.
-- **Session close vs remove**: Uses `db.session.close()` + explicit commit/rollback before `drop_all()` to ensure no pending transaction blocks DROP TABLE on the StaticPool connection.
+- **Session close vs remove**: Uses `db.session.close()` + explicit commit/rollback before the tables are touched, so that no pending transaction blocks a DROP TABLE on the StaticPool connection.
 
 **E2E fixture override** (tests/new/e2e/conftest.py):
 - E2E tests have their own session-scoped `app` fixture that also sets `StaticPool`. The Flask test client would otherwise create its own DB connection (different from the fixture's), causing all E2E tests after the first to fail with empty databases.
+
+**Setups played once** (tests/new/e2e/allestimenti.py): a costly e2e setup (a whole season, a finished campionato) is declared with `@giocato_una_volta` instead of `@pytest.fixture`. It is played for the first test that asks for it, the database is photographed, and every other test gets the photograph back: tests stay isolated and may change it. It must return ids and `Utente`, never ORM objects. Run e2e with `--dist loadgroup`, which keeps the tests of one setup on the same worker; without it they still pass, only slower.
 
 ## Test Categories
 
@@ -115,7 +118,7 @@ dell'altro *costruito a mano*: `test_avvio_playoff_route.py` scrive
 due metà non lo percorreva nessuno — ed è dove è nato il bug 8 di
 `docs/debug20260528.md`, e dove è stato trovato il secondo (data della gara di
 playoff, `tests/new/unit/test_playoff_gara_date_sequence.py`). L'allestimento
-costa: si usa `campionato_terminato` (quattro gare, ~14 s) solo dove le quattro
+costa: si usa `campionato_terminato` (quattro gare, ~20 s) solo dove le quattro
 gare contano, e `campionato_breve` (una gara) per permessi e vincoli.
 
 **I test `stagione_*`** rispondono a una domanda diversa dalle altre: non «il
@@ -124,7 +127,8 @@ scritti attorno alla configurazione reale di un campionato in programma, e
 tengono i costi separati per livello: la configurazione non gioca partite
 (secondi), le iscrizioni nemmeno, i risultati usano sei giocatori, e solo
 `test_stagione_e2e_stagione.py` gioca le quattro gare con quindici iscritti
-(~27 s per la fixture piena, ~7 s per quella a una gara sola).
+(~30 s per la fixture piena, ~10 s per quella a una gara sola, giocate una
+volta per tutta la suite).
 
 **Il margine dei punteggi varia di proposito.** `GaraDriver._sequenza_rack`
 deriva dall'id della partita quanti rack prende il perdente. Non è un vezzo: se
@@ -194,12 +198,12 @@ Configuration in `pytest.ini` (`[pytest]`, `--strict-markers`: an undeclared mar
 - **Default**: `pytest` (runs all of `tests/new/` — unit, integration, e2e — via `testpaths` in `pytest.ini`)
 - **Unit only**: `pytest tests/new/unit/ -n auto`
 - **Integration only**: `pytest tests/new/integration/ -n 4` — con più worker SQLite va in deadlock e i test non finiscono più
-- **E2E only**: `pytest tests/new/e2e/`
+- **E2E only**: `pytest tests/new/e2e/ -n 4 --dist loadgroup`
 
 ## Development Workflow
 
 ### Continuous Integration
-- CI (`.github/workflows/ci.yml`, job `test-and-typecheck`) runs `black --check` and `flake8`, then the unit tests (`-n auto`), integration and e2e (`-n 4`), `tests/frontend/` (`npm test`) and `pyright`. Until 2026-11 only the unit tests ran there: integration, e2e and frontend failures surfaced only when someone ran them locally.
+- CI (`.github/workflows/ci.yml`, job `test-and-typecheck`) runs `black --check` and `flake8`, then the unit tests (`-n auto`), integration and e2e (`-n 4 --dist loadgroup`), `tests/frontend/` (`npm test`) and `pyright`. Until 2026-11 only the unit tests ran there: integration, e2e and frontend failures surfaced only when someone ran them locally.
 - No pre-commit hooks and no coverage gate are configured.
 
 ## Testing Tools and Libraries

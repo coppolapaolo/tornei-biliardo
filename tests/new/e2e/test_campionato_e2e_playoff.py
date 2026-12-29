@@ -42,6 +42,7 @@ from datetime import date, timedelta
 
 import pytest
 
+from allestimenti import giocato_una_volta
 from campionato_driver import CampionatoDriver
 from models.playoff.models import QualificationStatus
 from models.status_enum import GaraStatus, MatchStatus
@@ -93,7 +94,7 @@ def _allestisci(campionato: CampionatoDriver, quante_gare: int):
     return campionato_id, direttore, giocatori
 
 
-@pytest.fixture
+@giocato_una_volta
 def campionato_terminato(campionato: CampionatoDriver):
     """Quattro gare Amalfi giocate per intero, campionato terminato.
 
@@ -104,7 +105,7 @@ def campionato_terminato(campionato: CampionatoDriver):
     return _allestisci(campionato, GARE)
 
 
-@pytest.fixture
+@giocato_una_volta
 def campionato_breve(campionato: CampionatoDriver):
     """Una gara sola: quanto basta per avere una classifica e dei playoff.
 

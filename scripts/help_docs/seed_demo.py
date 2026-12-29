@@ -3013,7 +3013,8 @@ def _un_anno_di_esercizi(db, challenges) -> None:
         for giorni_fa in range(328, 0, -11):
             quota = a - (a - da) * giorni_fa / 330 + caso.uniform(-0.1, 0.1)
             if esercizio.pass_fail_only:
-                esito = {"passed": caso.random() < quota}
+                riuscita = caso.random() < quota
+                esito = {"passed": riuscita, "score": int(riuscita)}
             else:
                 esito = {"score": round((esercizio.max_score or 10) * quota)}
             db.session.add(

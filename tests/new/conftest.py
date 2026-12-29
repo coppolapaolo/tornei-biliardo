@@ -3,6 +3,8 @@ import pytest
 import uuid
 from importlib import import_module
 
+from database_di_prova import riporta_a_vuoto
+
 
 @pytest.fixture(scope="session", autouse=True)
 def _fast_password_hashing():
@@ -90,7 +92,8 @@ def db_session(app):
 
     # Clear all existing data before each test.
     # With StaticPool (single connection), we must ensure no pending
-    # transaction before DROP TABLE, otherwise SQLite silently ignores it.
+    # transaction before touching the tables: SQLite silently ignores a
+    # DROP TABLE issued inside one.
     try:
         db.session.commit()
     except Exception:
@@ -102,12 +105,11 @@ def db_session(app):
 
     cache_manager.clear_all()
 
-    # Use test_request_context for setup (drop/create tables)
+    # Use test_request_context for setup (emptying the tables)
     # This provides session access for Flask-Babel translations during setup
     with app.test_request_context():
-        # Drop and recreate all tables to ensure complete isolation
-        db.drop_all()
-        db.create_all()
+        # Every test starts from empty tables
+        riporta_a_vuoto(db)
 
         # Configure session to NOT expire objects after commit
         # This prevents DetachedInstanceError in tests
@@ -120,7 +122,7 @@ def db_session(app):
         # (`g._login_user`). The session-scoped `app` fixture keeps a single
         # app context pushed for the whole suite, so that cache survives
         # across tests: a User logged in by one test stays referenced by the
-        # next, detached after this fixture's db.session.remove()/drop_all,
+        # next, detached after this fixture's db.session.remove(),
         # causing DetachedInstanceError when a sibling test's request reads
         # current_user. Clear it before and after each test.
         from flask import g

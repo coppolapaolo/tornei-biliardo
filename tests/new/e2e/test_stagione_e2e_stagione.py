@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import pytest
 
+from allestimenti import giocato_una_volta
 from campionato_driver import CampionatoDriver
 from stagione import (
     CALENDARIO,
@@ -56,7 +57,7 @@ def _gioca_gara(campionato: CampionatoDriver, gara_id: int, direttore, giocatori
     return campionato.chiudi_gara(gara_id)
 
 
-@pytest.fixture
+@giocato_una_volta
 def stagione_completa(campionato: CampionatoDriver):
     """Le quattro gare giocate con quindici iscritti, campionato terminato."""
     direttore = campionato.crea_utente(UserRole.DIRECTOR.value)
@@ -71,7 +72,7 @@ def stagione_completa(campionato: CampionatoDriver):
     return campionato_id, gare, direttore, giocatori
 
 
-@pytest.fixture
+@giocato_una_volta
 def solo_la_quarta(campionato: CampionatoDriver):
     """La sola quarta gara giocata, e il campionato terminato.
 
@@ -88,6 +89,29 @@ def solo_la_quarta(campionato: CampionatoDriver):
     campionato.entra(direttore)
     campionato.termina_campionato(campionato_id)
     return campionato_id, gare[4], direttore, giocatori
+
+
+@giocato_una_volta
+def gara_tutta_pari(campionato: CampionatoDriver):
+    """Seconda gara (palla 9, sei rack) con sei iscritti: finisce tutta in pari."""
+    direttore = campionato.crea_utente(UserRole.DIRECTOR.value)
+    giocatori = campionato.crea_giocatori(6)
+    _campionato_id, gare = crea_stagione(campionato, direttore)
+    gara_id = gare[2]
+
+    campionato.entra(direttore)
+    campionato.apri_iscrizioni(gara_id)
+    campionato.iscrivi_tutti(gara_id, giocatori)
+    campionato.entra(direttore)
+    campionato.avvia_primo_turno(gara_id)
+    for turno in range(1, TURNI + 1):
+        if turno > 1:
+            esito = campionato.avvia_turno(gara_id, turno)
+            assert esito["success"] is True, esito.get("error")
+        campionato.pareggia_turno(gara_id, turno)
+        campionato.pagina_gara(gara_id)
+
+    return gara_id, direttore, giocatori
 
 
 @pytest.mark.e2e
@@ -112,6 +136,18 @@ class TestLaStagioneIntera:
             range(1, ISCRITTI_AL_COMPLETO + 1)
         )
         assert campionato.campionato(campionato_id).terminated_at is not None
+
+    def test_la_pagina_iniziale_regge_una_stagione_intera(
+        self, campionato: CampionatoDriver, stagione_completa
+    ):
+        """Il driver si ferma al redirect del login: la pagina si apre qui,
+        dove ha più cose da raccontare."""
+        _campionato_id, _gare, direttore, giocatori = stagione_completa
+
+        for utente in (direttore, giocatori[0]):
+            campionato.entra(utente)
+            pagina = campionato.client.get("/dashboard", follow_redirects=True)
+            assert pagina.status_code == 200, utente.ruolo
 
     def test_la_classifica_generale_conta_tutte_e_quattro_le_gare(
         self, campionato: CampionatoDriver, stagione_completa
@@ -369,27 +405,6 @@ class TestLoSpareggioFinoAlTerzoPosto:
     fare è esattamente questo, ed è l'unico modo di percorrerlo senza affidarsi
     alla fortuna del sorteggio.
     """
-
-    @pytest.fixture
-    def gara_tutta_pari(self, campionato: CampionatoDriver):
-        direttore = campionato.crea_utente(UserRole.DIRECTOR.value)
-        giocatori = campionato.crea_giocatori(6)
-        _campionato_id, gare = crea_stagione(campionato, direttore)
-        gara_id = gare[2]
-
-        campionato.entra(direttore)
-        campionato.apri_iscrizioni(gara_id)
-        campionato.iscrivi_tutti(gara_id, giocatori)
-        campionato.entra(direttore)
-        campionato.avvia_primo_turno(gara_id)
-        for turno in range(1, TURNI + 1):
-            if turno > 1:
-                esito = campionato.avvia_turno(gara_id, turno)
-                assert esito["success"] is True, esito.get("error")
-            campionato.pareggia_turno(gara_id, turno)
-            campionato.pagina_gara(gara_id)
-
-        return gara_id, direttore, giocatori
 
     def test_tutte_le_partite_sono_pari(
         self, campionato: CampionatoDriver, gara_tutta_pari

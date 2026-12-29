@@ -127,9 +127,8 @@ class SfidaDriver:
         risposta = self.client.post(
             "/auth/login",
             data={"username": giocatore.username, "password": PASSWORD},
-            follow_redirects=True,
         )
-        assert risposta.status_code == 200, "login non riuscito"
+        assert risposta.status_code == 302, "login non riuscito"
         self.attuale = giocatore
 
     def esci(self) -> None:

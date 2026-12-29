@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import pytest
 
+from allestimenti import giocato_una_volta
 from campionato_driver import CampionatoDriver
 from stagione import TURNI, crea_stagione
 from models.user.role_enum import UserRole
@@ -55,7 +56,7 @@ def _gioca_gara(campionato: CampionatoDriver, gara_id: int, direttore, giocatori
         campionato.pagina_gara(gara_id)
 
 
-@pytest.fixture
+@giocato_una_volta
 def gara_dispari(campionato: CampionatoDriver):
     """Prima gara della stagione con sette iscritti, tre turni giocati."""
     direttore = campionato.crea_utente(UserRole.DIRECTOR.value)
@@ -65,7 +66,7 @@ def gara_dispari(campionato: CampionatoDriver):
     return gare[1], direttore, giocatori
 
 
-@pytest.fixture
+@giocato_una_volta
 def gara_pari(campionato: CampionatoDriver):
     """Prima gara della stagione con otto iscritti, tre turni giocati."""
     direttore = campionato.crea_utente(UserRole.DIRECTOR.value)

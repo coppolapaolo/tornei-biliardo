@@ -15,6 +15,7 @@ pytest tests/new/ -n 4
 # Run specific test types
 pytest tests/new/unit/ -n auto          # Unit tests: -n auto OK
 pytest tests/new/integration/ -n 4      # Integration: MUST use -n 4 (SQLite concurrency)
+pytest tests/new/e2e/ -n 4 --dist loadgroup   # E2E: loadgroup = ogni stagione si gioca una volta
 
 # Run single test file
 pytest tests/new/unit/test_specific.py -v -n auto

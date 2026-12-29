@@ -17,6 +17,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -58,8 +59,11 @@ def _seed(db: Path) -> dict:
 
 
 def test_due_esecuzioni_del_seed_danno_gli_stessi_dati(tmp_path):
-    primo = _seed(tmp_path / "primo.db")
-    secondo = _seed(tmp_path / "secondo.db")
+    # Insieme: sono processi separati, su due database separati.
+    with ThreadPoolExecutor() as esecutore:
+        primo, secondo = esecutore.map(
+            _seed, (tmp_path / "primo.db", tmp_path / "secondo.db")
+        )
 
     assert primo["gare"], "il seed non ha creato gare"
     # Il seme del sorteggio c'e' su ogni gara avviata, ed e' lo stesso.
