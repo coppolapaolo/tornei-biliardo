@@ -505,6 +505,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "individual_match.user_statistics": {"player", "director"},
     "individual_match.match_list": {"player", "director"},
     "individual_match.match_detail": {"player", "director"},
+    "individual_match.testa_a_testa": {"player", "director"},
     "individual_match.proposal_list": {"player", "director"},
     "individual_match.proposal_detail": {"player", "director"},
     "individual_match.create_proposal": {"player", "director"},

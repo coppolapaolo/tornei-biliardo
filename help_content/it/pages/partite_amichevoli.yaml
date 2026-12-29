@@ -40,7 +40,19 @@ blocks:
       è passato dall'ultima partita; più è **grande**, più avete giocato. Il
       numero è la differenza fra le partite vinte e quelle perse con lui:
       verde se sei avanti tu, rosso se è avanti l'altro. Tocca una bilia per
-      leggere i conti, aprire lo storico fra voi due o sfidarlo.
+      leggere i conti, aprire il **testa a testa** o sfidarlo.
+
+  - type: text
+    text: >-
+      Il **testa a testa** è la storia fra voi due: quante ne ha vinte ognuno,
+      i triangoli, le partite decise all'ultimo, i conti disciplina per
+      disciplina. Il filo sale quando vinci tu e scende quando vince l'altro;
+      tocca un nodo per rileggere quel risultato. Contano le stesse partite
+      delle statistiche, gare comprese.
+
+  - type: shot
+    shot: testa-a-testa
+    caption: "Il testa a testa: le partite vinte da ognuno, il filo che dice chi era avanti e i conti in triangoli."
 
   - type: heading
     id: avvio-rapido
@@ -239,8 +251,15 @@ blocks:
       A fine partita serve la **conferma di entrambi**. È la differenza
       principale rispetto alle gare: lì c'è un direttore che garantisce il
       risultato, qui garantite voi due. Finché l'avversario non conferma, il
-      risultato resta in attesa; se non è d'accordo può rifiutarlo e si
-      corregge.
+      risultato resta in attesa. Se non è d'accordo tocca **Non è giusto**:
+      l'ultimo triangolo si toglie e si corregge.
+
+  - type: text
+    text: >-
+      La pagina della partita finita racconta anche **com'è andata**: un nodo
+      per triangolo, sopra la linea quando eri avanti tu. Sotto trovi il conto
+      fra voi due e, chiusi, l'elenco dei triangoli e i dettagli con orari e
+      video.
 
   - type: text
     text: >-
@@ -327,10 +346,10 @@ blocks:
           Lo trovi sotto al punteggio. Da quel momento la pagina ti dice che
           hai chiuso e che manca l'altro: finché non risponde, il risultato non
           è definitivo.
-      - title: "L'avversario accetta"
+      - title: "L'avversario conferma"
         text: >-
-          Sul suo telefono compare che hai chiuso la sfida, con **Accetta** e
-          **Rifiuta**. Se accetta la partita è conclusa; se rifiuta, l'ultimo
+          Sul suo telefono compare che hai chiuso la sfida, con **Confermo** e
+          **Non è giusto**. Se conferma la partita è conclusa; altrimenti l'ultimo
           triangolo viene tolto e si torna a giocare.
 
   - type: note
@@ -390,8 +409,8 @@ blocks:
   - type: text
     text: >-
       Capita di segnare la partita mezz'ora dopo averla giocata, o di lasciare
-      il segnapunti aperto a partita finita. Nella pagina della sfida c'è
-      **Orari**: si correggono inizio e fine, e li può sistemare **ognuno dei
+      il segnapunti aperto a partita finita. Nella pagina della sfida, sotto
+      **Dettagli, orari e video**, c'è **Correggi gli orari**: si correggono inizio e fine, e li può sistemare **ognuno dei
       due giocatori** — come per il punteggio, che segnate tutti e due.
 
   - type: heading

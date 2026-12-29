@@ -1098,6 +1098,22 @@ hints:
     page: partite_amichevoli
     section: avvio-rapido
 
+  - id: sfida.fine
+    label: "Fine della sfida"
+    short: "Il risultato vale quando lo confermate tutti e due. Se non torna, «Non è giusto» toglie l'ultimo triangolo e si corregge."
+    anchor: sfida-fine
+    screens: [individual_match.match_detail]
+    page: partite_amichevoli
+    section: giocare
+
+  - id: sfida.testa_a_testa
+    label: "Testa a testa"
+    short: "Quante partite ha vinto ognuno, nelle gare e nelle sfide confermate da entrambi."
+    anchor: testa-a-testa
+    screens: [individual_match.testa_a_testa]
+    page: partite_amichevoli
+    section: rivali
+
   - id: sfida.revisione
     label: "Partite da rivedere"
     short: "Partite registrate contro di te prima che avessi un account. Riconoscile e diventano confermate; contestale e restano a chi le ha registrate. Non c'è fretta."

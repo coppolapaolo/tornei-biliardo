@@ -44,3 +44,36 @@
   <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
 </a>
 {% endmacro %}
+
+{# Io e l'altro, con le cifre in grande. In mezzo va quello che scrive chi
+   chiama; l'Elo c'è solo se lo passa, già filtrato da `elo_for_match`. #}
+{% macro duello(miei, suoi, altro, mio_elo=none, suo_elo=none) %}
+<div class="c7-duello">
+  {{ _lato(miei, _("tu"), miei < suoi, mio_elo) }}
+  <div class="c7-duello__in-mezzo">{{ caller() }}</div>
+  {{ _lato(suoi, altro, suoi < miei, suo_elo) }}
+</div>
+{% endmacro %}
+
+{% macro _lato(cifra, nome, dietro, elo) %}
+<div class="c7-duello__lato{{ ' is-dietro' if dietro }}">
+  <span class="c7-duello__cifra">{{ cifra }}</span>
+  <span class="c7-duello__nome">{{ nome }}</span>
+  {% if elo %}<span class="c7-score__elo c7-num" title="{{ _('Elo globale') }}">ELO {{ elo }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{# «15 vinte e 16 perse, 1 pari» #}
+{% macro conto(esiti) -%}
+{{ _("%(vinte)s e %(perse)s", vinte=ngettext("%(num)d vinta", "%(num)d vinte", esiti.vinte), perse=ngettext("%(num)d persa", "%(num)d perse", esiti.perse)) }}
+{%- if esiti.pari %}, {{ ngettext("%(num)d pari", "%(num)d pari", esiti.pari) }}{% endif %}
+{%- endmacro %}
+
+{# Sfidare di nuovo qualcuno: chi non è registrato non riceve proposte (ADR-085). #}
+{% macro sfida_con(altro, testo, classe="btn-primary") %}
+{% if altro.is_placeholder %}
+<a class="btn {{ classe }}" href="{{ url_for('individual_match.quick_match', opponent_id=altro.id) }}">{{ _("Gioca adesso") }}</a>
+{% else %}
+<a class="btn {{ classe }}" href="{{ url_for('individual_match.create_proposal', opponent_id=altro.id) }}">{{ testo }}</a>
+{% endif %}
+{% endmacro %}

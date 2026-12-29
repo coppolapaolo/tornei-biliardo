@@ -1,0 +1,37 @@
+{# La sfida finita, o arrivata alla distanza: il risultato, che cosa resta da
+   fare, com'è andata. `fine` è la `FinePartita` di `models/sfide/fine.py`. #}
+{% set nome = fine.altro.username %}
+<section class="c7-card c7-card--accent" data-help="sfida-fine">
+  {% if fine.da_firmare or fine.in_attesa %}
+  <div class="c7-duello__stato"><span class="c7-state c7-state--warn">{{ _("In attesa di conferma") }}</span></div>
+  {% endif %}
+  {% call sfide.duello(fine.miei, fine.suoi, nome, elo_for_match(match, current_user, current_user), elo_for_match(match, fine.altro, current_user)) %}{{ _("a") }}{% endcall %}
+
+  {% if fine.da_firmare %}
+  <p>{{ _("Il risultato è giusto?") }}</p>
+  <div class="c7-chiamata__risposte">
+    <button type="button" class="btn btn-success" onclick="confirmResult(this)">{{ _("Confermo %(punteggio)s", punteggio=fine.miei ~ "–" ~ fine.suoi) }}</button>
+    <button type="button" class="btn btn-secondary" onclick="rejectResult(this)">{{ _("Non è giusto") }}</button>
+  </div>
+  {% else %}
+  <p>
+    {{- {'won': _("Hai vinto."), 'lost': _("Ha vinto %(name)s.", name=nome), 'tie': _("Avete pareggiato.")}[fine.esito] }}
+    {% if fine.in_attesa %}{{ _("Manca la conferma di %(name)s.", name=nome) }}
+    {% elif fine.elo is not none %}{{ _("%(punti)s di Elo.", punti=fine.elo_scritto) }}{% endif -%}
+  </p>
+  {% if rigiocabile %}
+  <div class="c7-chiamata__risposte">
+    <a class="btn btn-primary" href="{{ url_for('individual_match.quick_match', opponent_id=fine.altro.id) }}">{{ _("Rigioca adesso") }}</a>
+    {% if not fine.altro.is_placeholder %}
+    <a class="btn btn-secondary" href="{{ url_for('individual_match.rematch', match_id=match.id) }}">{{ _("Un'altra sera") }}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% endif %}
+
+  {# Il triangolo segnato per sbaglio si toglie finché il punteggio si tocca:
+     chi deve ancora firmare lo fa con «Non è giusto». #}
+  {% if ultimo_triangolo and not fine.da_firmare and match.score_can_change and not di_un_terzo and not match.is_multi_set %}
+  <button type="button" class="c7-undo" onclick="removeRack({{ ultimo_triangolo.winner_id }}, this)">{{ _("Annulla ultimo triangolo") }}</button>
+  {% endif %}
+</section>

@@ -39,7 +39,19 @@ blocks:
       the more recently you played; the **bigger** it is, the more matches you
       have played. The number is the difference between matches won and lost
       against them: green if you are ahead, red if they are. Tap a ball to read
-      the figures, open the history between you two or challenge them.
+      the figures, open the **head to head** or challenge them.
+
+  - type: text
+    text: >-
+      The **head to head** is the story between you two: how many each of you
+      has won, the racks, the matches decided by the last one, the figures for
+      each discipline. The line rises when you win and falls when they do; tap
+      a point to read that result again. It counts the same matches as your
+      statistics, competitions included.
+
+  - type: shot
+    shot: testa-a-testa
+    caption: "The head to head: matches won by each, the line that tells who was ahead, and the figures in racks."
 
   - type: heading
     id: avvio-rapido
@@ -241,7 +253,15 @@ blocks:
       At the end the match needs **both players to confirm**. That is the main
       difference from competitions: there, a director vouches for the result;
       here, the two of you do. Until your opponent confirms, the result stays
-      pending; if they disagree they can reject it and you fix it.
+      pending. If they disagree they tap **It's not right**: the last rack is
+      taken back and you fix it.
+
+  - type: text
+    text: >-
+      The page of a finished match also tells **how it went**: one point per
+      rack, above the line when you were ahead. Below it are the figures
+      between you two and, folded away, the list of racks and the details with
+      times and video.
 
   - type: text
     text: >-
@@ -332,10 +352,10 @@ blocks:
           You find it under the score. From that moment the page tells you that
           you closed it and that the other player is missing: until they answer,
           the result is not final.
-      - title: "Your opponent accepts"
+      - title: "Your opponent confirms"
         text: >-
-          On their phone they see that you closed the match, with **Accept** and
-          **Reject**. If they accept, the match is over; if they reject, the last
+          On their phone they see that you closed the match, with **Confirm** and
+          **It's not right**. If they confirm, the match is over; otherwise the last
           rack is taken back and you keep playing.
 
   - type: note
@@ -369,8 +389,8 @@ blocks:
   - type: text
     text: >-
       It happens that you record a match half an hour after playing it, or
-      leave the scoreboard open once it is over. The match page has **Times**:
-      you fix the start and the end, and **either of the two players** can do
+      leave the scoreboard open once it is over. The match page has
+      **Correct the times** under **Details, times and video**: you fix the start and the end, and **either of the two players** can do
       it — just like the score, which you both record.
 
   - type: heading

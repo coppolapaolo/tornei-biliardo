@@ -1239,6 +1239,23 @@ hints:
   - individual_match.match_detail
   page: partite_amichevoli
   section: avvio-rapido
+- id: sfida.fine
+  label: End of the match
+  short: 'The result counts once you both confirm it. If it is wrong, «It''s not right» takes back the last
+    rack so you can fix it.'
+  anchor: sfida-fine
+  screens:
+  - individual_match.match_detail
+  page: partite_amichevoli
+  section: giocare
+- id: sfida.testa_a_testa
+  label: Head to head
+  short: How many matches each of you has won, in competitions and in friendlies confirmed by both.
+  anchor: testa-a-testa
+  screens:
+  - individual_match.testa_a_testa
+  page: partite_amichevoli
+  section: rivali
 - id: sfida.revisione
   label: Matches to review
   short: 'Matches recorded against you before you had an account. Recognise them and they become

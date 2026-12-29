@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import "components/_sfide.html" as sfide with context %}
+{% import "components/_grafici.html" as grafici with context %}
+
+{% block title %}{{ _("Tu e %(name)s", name=t.altro.username) }} - {{ config.APP_NAME }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.dashboard') }}" aria-label="{{ _('Torna alle sfide') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Tu e %(name)s", name=t.altro.username) }}{% endblock %}
+{% block page_sub %}
+{%- if t.dal %}{{ ngettext("%(num)d partita, %(mese)s", "%(num)d partite da %(mese)s", t.esiti.giocate, mese=t.dal|dateformat('MMMM y')) }}{% endif -%}
+{% endblock %}
+
+{% block content %}
+<div class="c7-cols c7-cols--pari">
+  <div class="c7-stack">
+    <section class="c7-card c7-card--accent" data-help="testa-a-testa">
+      {% call sfide.duello(t.esiti.vinte, t.esiti.perse, t.altro.username) %}{{ _("a") }}{% endcall %}
+      {% if t.esiti.pari %}<p>{{ ngettext("e %(num)d finita pari", "e %(num)d finite pari", t.esiti.pari) }}</p>{% endif %}
+      {% if not t.altalena %}<p>{{ _("Non avete ancora giocato: la prima partita apre il conto.") }}</p>{% endif %}
+    </section>
+
+    {% if t.altalena %}
+    <section class="c7-card" data-grafico>
+      <div class="c7-sechead"><h2>{{ _("Chi è avanti, partita per partita") }}</h2></div>
+      <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Il filo sale quando vinci tu, scende quando vince %(name)s. Tocca un nodo per il risultato.", name=t.altro.username) }}</p>
+      {{ grafici.altalena(t.altalena, sfide.conto(t.esiti)|trim, t.altro.username) }}
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="c7-stack">
+    <div class="c7-comando">
+      {{ sfide.sfida_con(t.altro, _("Sfida %(name)s", name=t.altro.username), "btn-primary w-100") }}
+    </div>
+
+    {% if t.altalena %}
+    <section class="c7-card">
+      <div class="c7-sechead"><h2>{{ _("In triangoli") }}</h2></div>
+      <div class="c7-stat__tre">
+        <div><span class="c7-num-lg">{{ t.triangoli_vinti }}–{{ t.triangoli_persi }}</span><span class="c7-stat__nota">{{ _("in tutto") }}</span></div>
+        <div><span class="c7-num-lg">{{ t.all_ultimo.giocate }}</span><span class="c7-stat__nota">{{ ngettext("partita all'ultimo", "partite all'ultimo", t.all_ultimo.giocate) }}</span></div>
+        <div><span class="c7-num-lg">{{ t.all_ultimo.vinte }}</span><span class="c7-stat__nota">{{ _("di queste, tue") }}</span></div>
+      </div>
+      <div style="margin-top:14px">
+        {% for d in t.discipline %}
+        <div class="c7-stat__riga">
+          <span class="c7-stat__chi"><b>{{ d.nome }}</b></span>
+          <span class="c7-stat__saldo">{{ d.esiti.vinte }}–{{ d.esiti.perse }}{% if d.esiti.pari %}–{{ d.esiti.pari }}{% endif %}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="c7-stack">
+      <div class="c7-sechead"><h2>{{ _("Le ultime") }}</h2>
+        <a class="c7-sechead__more" href="{{ url_for('player.history', opponent_id=t.altro.id) }}">{{ _("Tutte") }}</a></div>
+      <div class="c7-rows">
+        {% for p in t.ultime %}
+        {% set v = p.voce %}
+        {% set apri = url_for('individual_match.match_detail', match_id=v.match_id) if v.source == 'individual'
+                      else (url_for('admin.match.match_detail', match_id=v.match_id) if feature_visible('admin.match.match_detail')) %}
+        <{{ 'a' if apri else 'div' }} class="c7-rows__row c7-sfida"{% if apri %} href="{{ apri }}"{% endif %}>
+          <span class="c7-giorno"><b>{{ p.numero }}</b>{{ p.mese }}</span>
+          <div class="c7-rows__main">
+            <div class="c7-rows__title">{{ {'won': _('Hai vinto'), 'lost': _('Hai perso'), 'tie': _('Pareggio')}[v.outcome] }}</div>
+            <div class="c7-rows__sub">{{ v.discipline|discipline_display }}{% if v.competition %} · {{ v.competition }}{% elif v.venue %} · {{ v.venue }}{% endif %}</div>
+          </div>
+          <span class="c7-sfida__punti is-{{ v.outcome }}">{{ v.my_score }}–{{ v.opponent_score }}</span>
+          {% if apri %}<i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>{% endif %}
+        </{{ 'a' if apri else 'div' }}>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/grafici.js') }}?v={{ config.ASSET_VERSION }}"></script>
+{% endblock %}

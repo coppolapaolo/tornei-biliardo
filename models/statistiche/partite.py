@@ -35,7 +35,8 @@ DIFFERENZA_MASSIMA = 250
 
 Passi = Mapping[Tuple[str, int], Passo]
 
-_PASSO_DEL_FILO = {"won": 1, "lost": -1, "tie": 0}
+#: Quanto sposta un testa a testa ogni esito.
+PASSO_DELL_ESITO = {"won": 1, "lost": -1, "tie": 0}
 
 
 @dataclass(frozen=True)
@@ -149,7 +150,7 @@ def avversari(
             nome=gruppo[0].opponents[0],
             esiti=esiti(gruppo),
             ultima=giorno_di(gruppo[0]),
-            filo=filo([_PASSO_DEL_FILO[v.outcome] for v in reversed(gruppo)]),
+            filo=filo([PASSO_DELL_ESITO[v.outcome] for v in reversed(gruppo)]),
         )
         for id_, gruppo in gruppi.items()
     ]
