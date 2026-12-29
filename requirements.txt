@@ -13,7 +13,7 @@ Pillow==13.0.0
 networkx==3.7
 Flask-Babel==4.0.0
 Flask-Mail==0.10.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 sentry-sdk[flask]>=2.74.0,<3.0.0
 # Gli avvisi sul telefono (ADR-114): cifra e firma i messaggi push.
 pywebpush==2.5.0
