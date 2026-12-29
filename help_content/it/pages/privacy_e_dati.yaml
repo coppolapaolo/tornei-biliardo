@@ -25,7 +25,7 @@ blocks:
 
   - type: shot
     shot: privacy-impostazioni
-    caption: "Le impostazioni di privacy: cosa mostrare nel profilo pubblico."
+    caption: "Le impostazioni di privacy: per ogni dato, a chi mostrarlo."
 
   - type: heading
     id: cosa_vedono
@@ -38,37 +38,49 @@ blocks:
           Il nome utente e i risultati sportivi nelle classifiche delle gare a
           cui hai partecipato. Le classifiche sono pubbliche per natura: sono
           il risultato di una competizione.
-      - name: "Visibile se lo decidi tu"
-        text: "Città, squadra, statistiche personali e storico nel profilo pubblico."
-      - name: "Mai visibile ad altri"
-        text: "Email, telefono, password e tutte le tue impostazioni."
+      - name: "Visibile a chi decidi tu"
+        text: "Email, telefono, statistiche, partite recenti, classifiche, Elo e statistiche esercizi, nel tuo profilo."
+      - name: "Mai visibile agli altri giocatori"
+        text: "Password e tutte le tue impostazioni."
 
   - type: heading
     id: nascondere
-    title: "Cosa mostrare nel profilo"
+    title: "A chi mostrare i tuoi dati"
 
   - type: text
     text: >-
-      Dalle impostazioni di privacy decidi quali parti del tuo profilo pubblico
-      restano accese: **statistiche**, **partite recenti**, **classifiche**,
-      **statistiche esercizi** e **Elo**. Ognuna si spegne per intero — non c'è
-      modo di nascondere una singola partita e lasciare le altre.
+      Nelle impostazioni di privacy ogni dato ha il suo livello. Se non scegli
+      niente, a parte l'Elo resta tutto a «Solo io». Un dato si mostra o si
+      nasconde per intero: non c'è modo di nascondere una singola partita e
+      lasciare le altre.
+
+  - type: options
+    items:
+      - name: "Solo io"
+        text: "Lo vedi tu, e chi amministra il sito."
+      - name: "Giocatori"
+        text: "Lo vede chi ha un account ed è entrato."
+      - name: "Tutti"
+        text: >-
+          Lo vede chiunque, anche senza account. Email e telefono non hanno
+          questo livello: li raccoglierebbe chi manda spam.
 
   - type: note
     tone: info
-    title: "L'Elo parte acceso"
+    title: "L'Elo parte da «Giocatori»"
     text: >-
       È l'unica di queste voci che nasce già visibile. L'Elo è il numero con cui
       due giocatori si misurano prima di cominciare, e compare anche sotto il
-      nome nel tabellone della partita: se partisse spento, quel confronto non
-      lo vedrebbe quasi nessuno. Spegnendolo sparisce dappertutto — profilo,
-      tabellone, tutto — tranne che per te.
+      nome nella pagina della partita: se partisse nascosto, quel confronto non
+      lo vedrebbe quasi nessuno. Con «Solo io» sparisce dappertutto, tranne che
+      per te. La curva dell'Elo nel profilo racconta anche i risultati, e la
+      vede solo chi vede anche le statistiche.
 
   - type: note
     tone: warning
     title: "Le classifiche ufficiali non cambiano"
     text: >-
-      Spegnere le partite recenti le toglie dal tuo profilo, **non** dalla
+      Nascondere le partite recenti le toglie dal tuo profilo, **non** dalla
       classifica della gara: quella è il verbale di una competizione a cui
       hanno partecipato altri, e non può essere riscritta da un singolo. Chi
       apre la pagina della gara continuerà a vedere il tuo risultato.
@@ -152,7 +164,7 @@ blocks:
       - q: "Posso togliere il mio nome da una classifica?"
         a: "No finché l'account è attivo: la classifica è il risultato di una competizione pubblica. Chiudendo l'account il nome viene sostituito e i risultati restano anonimi."
       - q: "Chi può vedere il mio indirizzo email?"
-        a: "Nessun altro giocatore, e nemmeno i direttori di gara. È conservato cifrato e serve solo alle comunicazioni dell'app."
+        a: "Nessun altro giocatore, e nemmeno i direttori di gara, finché non scegli «Giocatori» nelle impostazioni di privacy. È conservato cifrato."
       - q: "Che differenza c'è tra CSV ed export completo?"
         a: "Il CSV è l'elenco delle partite che hai giocato, in gara e nelle sfide, e delle prove. L'ultima colonna dice quanto è certificata ogni partita: di torneo, confermata o in attesa. L'export completo comprende tutto ciò che l'app ha registrato su di te, ed è quello previsto dal diritto di accesso ai dati."
       - q: "Ho visto una foto che secondo me non dovrebbe esserci."

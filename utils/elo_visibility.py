@@ -9,9 +9,8 @@ Tre domande che sembrano una sola e non lo sono:
    competitivo su una sfida individuale significherebbe scrivere accanto alla
    partita in corso un numero che quella partita non muovera' mai;
 2. **se si puo' vedere.** Lo decide la privacy del *giocatore mostrato*, non di
-   chi guarda: ``show_elo`` e' l'unica preferenza opt-out, quindi si vede
-   finche' non la si spegne — anche per chi la pagina privacy non l'ha mai
-   aperta (vedi ``PrivacyService.OPT_OUT_FIELDS``);
+   chi guarda. L'Elo e' l'unico campo che nasce aperto ai registrati, anche per
+   chi la pagina privacy non l'ha mai aperta (``models/user/visibilita.py``);
 3. **se esiste.** Un giocatore senza partite chiuse non ha un valore nel pool
    globale: li' non si stampa 1200 di ripiego. Un numero finto accanto a una
    partita vera e' peggio di uno spazio vuoto.
@@ -44,12 +43,7 @@ def elo_for_match(match: Any, player: Any, viewer: Any = None) -> Optional[int]:
 
     from models.user.privacy_service import PrivacyService
 
-    viewer_id = (
-        getattr(viewer, "id", None)
-        if getattr(viewer, "is_authenticated", False)
-        else None
-    )
-    if not PrivacyService.can_view_field(viewer_id, player.id, "elo"):
+    if not PrivacyService.can_view_field(viewer, player.id, "elo"):
         return None
 
     value = (

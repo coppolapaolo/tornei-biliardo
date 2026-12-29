@@ -32,6 +32,7 @@ class _User:
         self.id = user_id
         self.username = username
         self.is_authenticated = authenticated
+        self.is_admin = False
         # I due pool: il tabellone ne mostra uno solo, e quale lo decide il
         # tipo di partita (`utils/elo_visibility.py`).
         self.elo_rating = elo
@@ -309,7 +310,7 @@ class TestLEloAccantoAlNome:
         assert "Elo competitivo" not in html
 
     def test_chi_lo_ha_spento_non_lo_mostra(self, app, db_session):
-        """`show_elo` è opt-out: acceso di suo, e sparisce quando lo si toglie."""
+        """L'Elo nasce aperto, e sparisce quando la persona lo chiude."""
         import uuid
 
         from models.user.models import User
@@ -336,7 +337,7 @@ class TestLEloAccantoAlNome:
         match.player1 = _User(veri[0].id, "Rossi M.")
         match.player2 = _User(veri[1].id, "Bianchi L.")
 
-        db_session.add(UserPrivacySetting(user_id=veri[1].id, show_elo=False))
+        db_session.add(UserPrivacySetting(user_id=veri[1].id, elo_visibility="solo_io"))
         db_session.commit()
 
         html = _render(app, match, user=_User(veri[0].id, "Rossi M."))

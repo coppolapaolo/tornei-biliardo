@@ -26,7 +26,7 @@ blocks:
 
   - type: shot
     shot: privacy-impostazioni
-    caption: "Privacy settings: what to show in your public profile."
+    caption: "Privacy settings: who gets to see each piece of data."
 
   - type: heading
     id: cosa_vedono
@@ -39,37 +39,49 @@ blocks:
           Your username and your sporting results in the standings of
           competitions you took part in. Standings are public by nature: they
           are the outcome of a contest.
-      - name: "Visible if you decide so"
-        text: "Town, team, personal statistics and history in your public profile."
-      - name: "Never visible to others"
-        text: "Email, phone, password and all your settings."
+      - name: "Visible to whoever you choose"
+        text: "Email, phone, statistics, recent matches, standings, Elo and drill statistics, in your profile."
+      - name: "Never visible to other players"
+        text: "Password and all your settings."
 
   - type: heading
     id: nascondere
-    title: "What to show in your profile"
+    title: "Who sees your data"
 
   - type: text
     text: >-
-      From the privacy settings you decide which parts of your public profile
-      stay on: **statistics**, **recent matches**, **standings**, **drill
-      statistics** and **Elo**. Each one goes off as a whole — there is no way
-      to hide a single match and keep the others.
+      In the privacy settings each piece of data has its own level. If you
+      choose nothing, everything except Elo stays on "Only me". Each one is
+      shown or hidden as a whole: there is no way to hide a single match and
+      keep the others.
+
+  - type: options
+    items:
+      - name: "Only me"
+        text: "You see it, and whoever runs the site."
+      - name: "Players"
+        text: "Anyone signed in with an account sees it."
+      - name: "All"
+        text: >-
+          Anyone sees it, even without an account. Email and phone do not have
+          this level: spammers would collect them.
 
   - type: note
     tone: info
-    title: "Elo starts switched on"
+    title: "Elo starts at \"Players\""
     text: >-
       It is the only one of these that is visible from the start. Elo is the
       number two players measure themselves by before the first break, and it
-      also appears under their names on the match scoreboard: if it started off,
-      almost nobody would see that comparison. Switch it off and it disappears
-      everywhere — profile, scoreboard, everywhere — except for you.
+      also appears under their names on the match page: if it started hidden,
+      almost nobody would see that comparison. With "Only me" it disappears
+      everywhere, except for you. The Elo curve in the profile also tells your
+      results, so only those who can see your statistics see it.
 
   - type: note
     tone: warning
     title: "Official standings do not change"
     text: >-
-      Switching off your recent matches removes them from your profile, **not**
+      Hiding your recent matches removes them from your profile, **not**
       from the competition's standings: those are the record of a contest other
       people took part in, and cannot be rewritten by one person. Anyone opening
       the competition page will still see your result.
@@ -150,7 +162,7 @@ blocks:
       - q: "Can I take my name out of a set of standings?"
         a: "Not while the account is active: standings are the outcome of a public contest. Closing your account replaces the name and the results stay anonymous."
       - q: "Who can see my email address?"
-        a: "No other player, not even competition directors. It is stored encrypted and used only for the app's own messages."
+        a: "No other player, not even competition directors, until you choose \"Players\" in the privacy settings. It is stored encrypted."
       - q: "What is the difference between the CSV and the full export?"
         a: "The CSV lists the matches you have played, in competitions and in individual challenges, and your drill attempts. Its last column says how well certified each match is: tournament, confirmed or pending. The full export covers everything the app has recorded about you, and is the one that answers a data access request."
       - q: "I have seen a photo that I do not think should be there."

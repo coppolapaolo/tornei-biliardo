@@ -203,7 +203,7 @@ shots:
   - id: privacy-impostazioni
     route: /player/privacy-settings
     as: Marco Rossi
-    caption: "Le impostazioni di privacy: cosa mostrare agli altri giocatori."
+    caption: "Le impostazioni di privacy: per ogni dato, a chi mostrarlo."
 
   # --- Direttore di gara --------------------------------------------------
   - id: dashboard-direttore

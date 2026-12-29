@@ -1,11 +1,14 @@
 # routes/player/privacy.py
 """Privacy settings and hide/show routes for player profiles."""
 
-from flask import render_template, request, redirect, url_for, flash, jsonify
+from flask import abort, render_template, request, url_for, jsonify
 from flask_login import login_required, current_user
 from flask_babel import _
 
+from models.user.privacy_service import PrivacyService
+from models.user.visibilita import CAMPI, Visibilita
 from utils import player_only
+from utils.route_helpers import handle_service_action
 
 from . import player_bp
 
@@ -17,27 +20,27 @@ from . import player_bp
 @player_only
 def privacy_settings():
     """Gestione impostazioni privacy del profilo."""
-    from models.user.privacy_service import PrivacyService
-
     if request.method == "POST":
-        PrivacyService.update_privacy_settings(
-            user_id=current_user.id,
-            show_email="show_email" in request.form,
-            show_phone="show_phone" in request.form,
-            show_statistics="show_statistics" in request.form,
-            show_recent_matches="show_recent_matches" in request.form,
-            show_classifications="show_classifications" in request.form,
-            show_challenge_stats="show_challenge_stats" in request.form,
-            # Opt-out: la casella non spuntata non arriva nel form, quindi
-            # l'assenza *e'* la scelta di nascondere. Vale per tutte, ma qui
-            # cambia il verso della domanda — vedi `PrivacyService`.
-            show_elo="show_elo" in request.form,
+        try:
+            scelte = {
+                campo: Visibilita(request.form[campo])
+                for campo in CAMPI
+                if campo in request.form
+            }
+        except ValueError:
+            abort(400)
+        return handle_service_action(
+            action=lambda: PrivacyService.aggiorna_livelli(current_user.id, scelte),
+            redirect_url=url_for("player.privacy_settings"),
+            success_message=_("Impostazioni privacy aggiornate con successo."),
+            error_prefix=None,
         )
-        flash(_("Impostazioni privacy aggiornate con successo."), "success")
-        return redirect(url_for("player.privacy_settings"))
 
-    settings = PrivacyService.get_privacy_settings(current_user.id)
-    return render_template("player/privacy_settings.html", settings=settings)
+    return render_template(
+        "player/privacy_settings.html",
+        campi=CAMPI,
+        livelli=PrivacyService.livelli_di(current_user.id),
+    )
 
 
 # ========== Hide/Show AJAX Routes ==========
