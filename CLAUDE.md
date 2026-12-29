@@ -33,8 +33,8 @@ pyright
 black . && flake8
 
 # Internationalization (i18n) — NON copiare i comandi a memoria: invoca la
-# skill `translate`. I flag obbligatori (--ignore-dirs, --ignore-obsolete) e il
-# divieto di usare msgfmt al posto di pybabel stanno lì.
+# skill `translate`. I `.po` si aggiornano con scripts/aggiorna_traduzioni.py,
+# i `.mo` li compila l'app all'avvio e non si versionano (ADR-123).
 
 # Documentation
 python scripts/generate_schema_docs.py          # Regenerate DB schema docs
@@ -134,8 +134,10 @@ codice, e allora le prove girano tutte, in job paralleli che
 > davvero, non è mai un problema: `(#287)` lo mette GitHub e il parser lo
 > conosce.
 
-> `CHANGELOG.md` **resta scritto a mano**: è il racconto. `docs/RELEASES.md` è
-> l'indice generato. Non scambiare i due, e non modificare `Config.VERSION` o
+> Il changelog **resta scritto a mano**: è il racconto. Una voce nuova è un file
+> in `changelog/aggiunto|corretto|modificato/` (vedi `changelog/README.md`), non
+> una riga in `CHANGELOG.md`, dove tutte le PR andrebbero in conflitto.
+> `docs/RELEASES.md` è l'indice generato. Non scambiare i due, e non modificare `Config.VERSION` o
 > `.release-please-manifest.json` a mano (presidio:
 > `tests/new/unit/test_version_single_source.py`).
 
@@ -632,6 +634,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [120](docs/adr/ADR-120-la-pagina-di-un-allievo.md) | ogni allievo ha una **pagina** (`models/istruttore/allievo_view.py`) e i gesti stanno lì; l'elenco comincia da **una** persona (`Allievi.primo`), «In crescita» = l'ultima seduta supera il massimo di almeno due prima; tutto si legge solo dalle schede aperte, sette giorni compresi |
 | [121](docs/adr/ADR-121-livelli-di-privacy.md) | la privacy del profilo è una **scala di cerchi** (solo io, registrati, tutti) in `models/user/visibilita.py`; se un campo si vede lo decide **solo** `PrivacyService` (`sguardo`, `can_view_field`), amministratore compreso; leggere non scrive |
 | [122](docs/adr/ADR-122-amici.md) | **amici**: si chiede e si accetta, una riga per coppia (`models/user/amicizia*.py`); un no non si annuncia e può richiedere solo chi l'ha detto; le partite insieme suggeriscono soltanto; serve solo al cerchio `AMICI` della privacy |
+| [123](docs/adr/ADR-123-file-che-non-vanno-in-conflitto.md) | i `.mo` **non si versionano**: li compila l'app all'avvio (`utils/cataloghi.py`); i `.po` sono in ordine alfabetico e senza righe del codice, aggiornati solo da `scripts/aggiorna_traduzioni.py`; una voce del changelog è un file in `changelog/` |
 
 ---
 

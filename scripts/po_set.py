@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scrive traduzioni in un catalogo `.po` **senza riformattarlo**.
 
-Serve al passo 3 della skill `translate`. Riscrivere il catalogo con
+Serve al passo 2 della skill `translate`. Riscrivere il catalogo con
 `babel.messages.pofile.write_po` funziona, ma riformatta ogni voce: la PR che
 aggiunge dieci stringhe si porta dietro migliaia di righe cambiate, e i
 cataloghi sono già il punto in cui due PR aperte insieme vanno in conflitto.
@@ -12,7 +12,7 @@ Uso:
     # le traduzioni in un file JSON {"msgid italiano": "english msgstr", ...}
     python scripts/po_set.py translations/en/LC_MESSAGES/messages.po nuove.json
 
-    # passo 3-bis: toglie `fuzzy` dalle voci a msgstr vuoto (catalogo italiano)
+    # passo 2-bis: toglie `fuzzy` dalle voci a msgstr vuoto (catalogo italiano)
     python scripts/po_set.py translations/it/LC_MESSAGES/messages.po --clear-empty-fuzzy
 
 Cosa fa a una voce tradotta: riscrive `msgstr` (a capo come li mette Babel),

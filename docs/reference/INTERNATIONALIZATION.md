@@ -79,13 +79,12 @@ translations/
 ├── en/
 │   └── LC_MESSAGES/
 │       ├── messages.po  # Traduzioni inglesi
-│       └── messages.mo  # Compilato
+│       └── messages.mo  # Compilato dall'app all'avvio, non versionato
 ├── it/
 │   └── LC_MESSAGES/
 │       ├── messages.po  # Traduzioni italiane
-│       └── messages.mo  # Compilato
+│       └── messages.mo  # Compilato dall'app all'avvio, non versionato
 babel.cfg                  # Configurazione estrazione
-messages.pot               # Template (generato)
 ```
 
 ---
@@ -93,19 +92,9 @@ messages.pot               # Template (generato)
 ## Workflow Traduzioni
 
 1. **Sviluppo**: Usare `_()` per tutte le stringhe user-facing
-2. **Estrazione**: 
-   ```bash
-   pybabel extract -F babel.cfg -o messages.pot .
-   ```
-3. **Aggiornamento**: 
-   ```bash
-   pybabel update -i messages.pot -d translations
-   ```
-4. **Traduzione**: Modificare i file `.po` nella cartella della lingua
-5. **Compilazione**: 
-   ```bash
-   pybabel compile -d translations
-   ```
+2. **Aggiornamento dei cataloghi**: `python scripts/aggiorna_traduzioni.py`
+3. **Traduzione**: la skill `translate`, che scrive con `scripts/po_set.py`
+4. **Compilazione**: la fa l'app quando parte (`utils/cataloghi.py`, ADR-123)
 
 ---
 
@@ -125,12 +114,11 @@ def get_locale():
 
 ```bash
 # 1. Inizializzare (es. Spagnolo)
-pybabel init -i messages.pot -d translations -l es
+pybabel extract -F babel.cfg --no-location --sort-output -o /tmp/messages.pot .
+pybabel init -i /tmp/messages.pot -d translations -l es
+python scripts/aggiorna_traduzioni.py
 
 # 2. Tradurre translations/es/LC_MESSAGES/messages.po
 
-# 3. Compilare
-pybabel compile -d translations
-
-# 4. Aggiungere 'es' alla lista in get_locale()
+# 3. Aggiungere 'es' alla lista in get_locale()
 ```
