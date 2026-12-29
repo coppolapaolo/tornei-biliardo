@@ -18,6 +18,7 @@ from models.sfide.riepilogo import riepilogo_di
 from models.statistiche.domanda import Domanda
 from models.user.permissions import RoleRequirement
 from utils import admin_required
+from utils.route_helpers import torna_alla_sezione
 
 from . import individual_match_bp
 
@@ -65,14 +66,22 @@ def admin_overview():
 
 
 # Error handlers
+def _puo_aprire_le_sfide() -> bool:
+    """L'amministratore no: non gioca (`player_or_director_required`)."""
+    return current_user.is_authenticated and not current_user.is_admin
+
+
 @individual_match_bp.errorhandler(404)
 def individual_match_not_found(error):
     """Handle 404 errors in individual match blueprint."""
     if request.is_json:
         return jsonify({"success": False, "error": _("Risorsa non trovata.")}), 404
-    else:
-        flash(_("Risorsa non trovata."), "danger")
-        return redirect(url_for("individual_match.dashboard"))
+    return torna_alla_sezione(
+        404,
+        _("Risorsa non trovata."),
+        "individual_match.dashboard",
+        puo_aprirla=_puo_aprire_le_sfide(),
+    )
 
 
 @individual_match_bp.errorhandler(403)
@@ -80,6 +89,9 @@ def individual_match_access_denied(error):
     """Handle 403 errors in individual match blueprint."""
     if request.is_json:
         return jsonify({"success": False, "error": _("Accesso negato.")}), 403
-    else:
-        flash(_("Accesso negato."), "danger")
-        return redirect(url_for("individual_match.dashboard"))
+    return torna_alla_sezione(
+        403,
+        _("Accesso negato."),
+        "individual_match.dashboard",
+        puo_aprirla=_puo_aprire_le_sfide(),
+    )

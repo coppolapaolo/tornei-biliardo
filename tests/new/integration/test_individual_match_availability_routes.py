@@ -71,7 +71,7 @@ class TestAvailabilitySurfaceRoutes:
 
     def test_manage_availability_requires_login(self, client):
         resp = client.get("/match/availability")
-        assert resp.status_code in (302, 401)
+        assert resp.status_code == 403
 
     def test_manage_availability_renders(self, client, player):
         self._login(client, player)

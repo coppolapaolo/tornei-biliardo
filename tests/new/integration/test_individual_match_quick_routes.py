@@ -76,7 +76,7 @@ class TestQuickMatchForm:
     def test_serve_l_autenticazione(self, app):
         resp = app.test_client().get("/match/quick")
 
-        assert resp.status_code in (302, 401)
+        assert resp.status_code == 403
 
 
 @pytest.mark.integration
