@@ -26,6 +26,7 @@ from .catalog_view import (
     build_catalog,
 )
 from .consigli import Advice, build_advice
+from .models import Challenge
 from .training_service import TrainingHistoryService
 
 #: Quante righe ha «Per te»: di più, e si torna a scegliere da un elenco.
@@ -40,15 +41,18 @@ class SedutaAMeta:
     id: int
     nome: str
     cominciata: object
-    fatte: int
-    voci: int
+    #: Una voce, un sì o un no, nell'ordine della scheda.
+    passi: List[bool]
     restano: List[str]
+    #: L'esercizio da cui si riprende: è il disegno in cima alla pagina.
+    prossimo: Optional[Challenge]
 
 
 @dataclass(frozen=True)
 class Giorno:
     data: date
-    lettera: str
+    #: «lun», «mar»: tre lettere, come sul bordo del tavolo.
+    nome: str
     allenato: bool
     oggi: bool
 
@@ -100,14 +104,15 @@ def _seduta_a_meta(user_id: int) -> Optional[SedutaAMeta]:
     )
     if seduta is None:
         return None
-    voci = build_run(seduta).steps
+    corsa = build_run(seduta)
+    voci = corsa.steps
     return SedutaAMeta(
         id=seduta.id,
         nome=seduta.sheet.name,
         cominciata=seduta.started_at,
-        fatte=sum(voce.done for voce in voci),
-        voci=len(voci),
+        passi=[voce.done for voce in voci],
         restano=[voce.label for voce in voci if not voce.done],
+        prossimo=corsa.item.challenge if corsa.item else None,
     )
 
 
@@ -170,7 +175,7 @@ def _settimana(user_id: int, oggi: date, tz: ZoneInfo) -> List[Giorno]:
     return [
         Giorno(
             data=giorno,
-            lettera=str(format_date(giorno, "EEEEE")),
+            nome=str(format_date(giorno, "EEE")),
             allenato=giorno in allenati,
             oggi=giorno == oggi,
         )

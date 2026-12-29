@@ -107,7 +107,10 @@ class TestInCima:
         assert oggi.riprendi is None
         assert oggi.seduta is not None
         assert oggi.seduta.id == seduta.id
-        assert (oggi.seduta.fatte, oggi.seduta.voci) == (0, 2)
+        assert oggi.seduta.passi == [False, False]
+        # In cima c'è il disegno dell'esercizio da cui si riprende.
+        assert oggi.seduta.prossimo is not None
+        assert oggi.seduta.prossimo.title == "Uno"
         assert oggi.seduta.restano == ["Uno", "Due"]
         # L'esercizio non si perde: scende in testa a «Per te».
         assert oggi.per_te[0].challenge.id == provato.id

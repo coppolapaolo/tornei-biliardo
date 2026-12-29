@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
+from models.grafici.forma import Forma, forma
 from models.grafici.ventaglio import Ventaglio, ventaglio
 
 from ..base import db
@@ -28,6 +29,8 @@ from .vocabulary import MAX_LEVEL, MIN_LEVEL, Abilita, Gesto
 # Sotto questa soglia «voto alto» non vuol dire niente.
 RATING_FLOORS = (4, 3)
 RECENT = 3
+#: Quante delle ultime prove disegna una card.
+ULTIME = 5
 
 #: Sopra questa quota, su abbastanza prove, un esercizio è saputo.
 SAPUTO = 90
@@ -117,6 +120,15 @@ class CatalogFilter:
             for v in (self.abilita, self.gesto, self.level, self.min_rating)
         )
 
+    @property
+    def has_details(self) -> bool:
+        """Se è acceso qualcosa che sta dietro il pulsante «Filtri»."""
+        return (
+            any(v is not None for v in (self.gesto, self.level, self.min_rating))
+            or self.sort != CatalogSort.MOST_TRIED
+            or self.scope in (CatalogScope.UNTRIED, CatalogScope.MINE)
+        )
+
 
 @dataclass(frozen=True)
 class PlayerLine:
@@ -130,6 +142,8 @@ class PlayerLine:
     average_pct: Optional[int] = None
     recent_pct: Optional[int] = None
     last_attempted_at: Any = None
+    #: Le ultime prove in piccolo, quando si sa rispetto a che cosa misurarle.
+    forma: Optional[Forma] = None
 
     @property
     def tried(self) -> bool:
@@ -170,7 +184,8 @@ class CatalogView:
     cards: Sequence[ExerciseCard]
     filter: CatalogFilter
     total: int
-    abilita_in_use: int
+    #: Le abilità che nel catalogo ci sono davvero: le altre non si propongono.
+    abilita_in_use: List[Abilita]
     #: Il livello di chi guarda, su cui si regge «Per me».
     livello: int
     counts: Dict[str, int] = field(default_factory=dict)
@@ -183,6 +198,16 @@ def _pct(valori: List[int], massimo: Optional[int]) -> Optional[int]:
     if not valori or not massimo:
         return None
     return round(sum(valori) / (len(valori) * massimo) * 100)
+
+
+def _forma(valori: List[int], massimo: Optional[int]) -> Optional[Forma]:
+    """Le ultime prove, che arrivano dalla più recente. Senza massimo, niente."""
+    if not valori or not massimo:
+        return None
+    # Su «riuscito o no» non c'è un record: ci si riesce o no.
+    record = massimo > 1 and 0 < valori[0] == max(valori)
+    ultime = valori[:ULTIME][::-1]
+    return forma([min(v / massimo, 1.0) for v in ultime], record=record)
 
 
 def _player_lines(user_id: Optional[int]) -> Dict[int, PlayerLine]:
@@ -203,6 +228,7 @@ def _player_lines(user_id: Optional[int]) -> Dict[int, PlayerLine]:
                 attempts=len(entries),
                 passed_count=sum(1 for e in entries if e["passed"]),
                 last_attempted_at=prima["attempted_at"],
+                forma=_forma([int(bool(e["passed"])) for e in entries], 1),
             )
             continue
         righe[challenge_id] = PlayerLine(
@@ -216,6 +242,7 @@ def _player_lines(user_id: Optional[int]) -> Dict[int, PlayerLine]:
                 else None
             ),
             last_attempted_at=prima["attempted_at"],
+            forma=_forma(punteggi, prima["max_score"]),
         )
     return righe
 
@@ -326,7 +353,9 @@ def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
         cards=_sorted([c for c in tutte if _passa(c)], filtro.sort),
         filter=filtro,
         total=len(tutte),
-        abilita_in_use=len({a for c in tutte for a in c.challenge.abilita}),
+        abilita_in_use=[
+            voce for voce in Abilita if any(voce in c.challenge.abilita for c in tutte)
+        ],
         livello=livello,
         counts={
             scope.value: sum(1 for c in tutte if _nella_vista(c, scope))
@@ -338,6 +367,21 @@ def build_catalog(user_id: Optional[int], filtro: CatalogFilter) -> CatalogView:
 # ────────────────────────────────────────────────────────────────────────
 # La scheda di un esercizio
 # ────────────────────────────────────────────────────────────────────────
+def passo_dopo(challenge: Challenge, user_id: Optional[int]) -> Optional[Challenge]:
+    """L'esercizio che viene dopo nella stessa famiglia, se ce n'è uno."""
+    if challenge.family is None or challenge.family_step is None:
+        return None
+    return (
+        esercizi_in_elenco(user_id)
+        .filter(
+            Challenge.family == challenge.family,
+            Challenge.family_step > challenge.family_step,
+        )
+        .order_by(Challenge.family_step, Challenge.id)
+        .first()
+    )
+
+
 @dataclass(frozen=True)
 class VariantLine:
     """Com'è andato chi guarda su **una** variante: destra e sinistra separate."""

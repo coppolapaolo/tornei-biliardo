@@ -80,6 +80,13 @@ class GoalProgress:
         return max(0, min(round(fatto), 100))
 
     @property
+    def quota(self) -> int:
+        """Quanto vale adesso rispetto al traguardo: l'arco attorno alla cifra."""
+        if self.reached:
+            return 100
+        return max(0, min(round((self.current or 0) / self.target * 100), 100))
+
+    @property
     def current_label(self) -> str:
         if self.current is None:
             return "–"

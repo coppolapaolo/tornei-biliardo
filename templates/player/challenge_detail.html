@@ -181,6 +181,18 @@
   </div>
 
   <div class="c7-stack c7-sections">
+    {% if passo_dopo %}
+    <a class="c7-card c7-dopo" href="{{ url_for('challenge.challenge_detail', challenge_id=passo_dopo.id) }}">
+      {{ ex.disegno(passo_dopo, passo_dopo.miniatura, 'c7-dopo__img') }}
+      <span class="flex-fill" style="min-width:0">
+        <span class="c7-kicker d-block">{{ _("Il passo dopo") }}</span>
+        <span class="c7-rows__title d-block">{{ passo_dopo.get_display_name() }}</span>
+        <span class="c7-rows__sub d-block">{{ ex.profile_line(passo_dopo) }}</span>
+      </span>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+
     {# ---------- Il tuo voto (D6): solo chi ha provato ----------
        Le bilie compaiono a chi ha almeno una prova conclusa; agli altri non si
        mostra un comando spento, si dice perché non c'è. Il permesso vero lo

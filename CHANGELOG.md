@@ -19,6 +19,13 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
 
 ### Aggiunto
 
+- **«Oggi» ti dice subito che cosa fare, col disegno davanti.** La seduta a metà
+  ha una bilia per ogni esercizio, piena se è fatto. Gli ultimi sette giorni sono
+  i rombi della sponda, e ogni obiettivo ha il suo arco e porta ad allenarsi.
+  Nell'elenco degli esercizi le abilità si toccano senza aprire i filtri, il
+  cuore sta accanto al nome e un filo di punti mostra le ultime cinque volte. La
+  pagina di un esercizio propone il passo dopo della stessa famiglia. «Diventa
+  Esaminatore» non sta più fra gli esercizi: è nel profilo, alla voce Ruoli.
 - **I disegni degli esercizi si vedono da vicino.** Nell'elenco, in «Oggi» e
   sulla pagina dell'esercizio l'immagine si stringe sulle bilie, così la
   disposizione si riconosce anche sul telefono; un tocco apre il tavolo a

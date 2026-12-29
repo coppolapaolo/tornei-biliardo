@@ -780,7 +780,7 @@ hints:
   section: catalogo
 - id: oggi.seduta
   label: Session left half done
-  short: The sheet you started and did not close, with what is left to do. It resumes from the first empty cell.
+  short: 'The sheet you started and never closed. Full balls are the drills you have done. It resumes from the first empty box.'
   anchor: oggi-seduta
   screens:
   - challenge.today
@@ -820,7 +820,7 @@ hints:
   section: catalogo
 - id: oggi.sette_giorni
   label: Last seven days
-  short: One coloured ball for each day you practised. The circled one is today.
+  short: 'A gold diamond for each day you practised. The circled one is today. Tap the rail to see how you are doing.'
   anchor: oggi-sette-giorni
   screens:
   - challenge.today
@@ -828,7 +828,7 @@ hints:
   section: catalogo
 - id: oggi.obiettivi
   label: Your goals
-  short: Where you are and where you want to get. You change them from «How I am doing».
+  short: 'Where you are and where you want to get. Tap a goal on a drill to practise it. You change them from your statistics, under «Training».'
   anchor: oggi-obiettivi
   screens:
   - challenge.today
@@ -836,7 +836,7 @@ hints:
   section: obiettivi
 - id: esercizi.viste
   label: Which drills
-  short: «For me» keeps those at your level and one step up, without those you already master.
+  short: '«For me» keeps those at your level and one step up, without those you already master. The other entries are your favourites and the skills.'
   anchor: esercizi-viste
   screens:
   - challenge.challenge_catalog

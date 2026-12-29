@@ -266,7 +266,7 @@ shots:
   - id: esercizi-oggi
     route: /challenges/
     as: Marco Rossi
-    caption: "«Oggi», la prima linguetta di Allenamento: la seduta da riprendere, «Per te» con i motivi, le bilie degli ultimi sette giorni e gli obiettivi."
+    caption: "«Oggi», la prima linguetta di Allenamento: la seduta da riprendere col suo disegno, la sponda con gli ultimi sette giorni, gli obiettivi e «Per te» con i motivi."
     full_page: true
 
   # Filtrato apposta: la figura sta accanto al testo che spiega i filtri, e un

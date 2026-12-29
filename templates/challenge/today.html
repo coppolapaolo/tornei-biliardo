@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% import "challenge/_exercise_bits.html" as ex with context %}
+{% import "components/_bilie.html" as bilie with context %}
+{% import "components/_grafici.html" as g with context %}
 
 {# templates/challenge/today.html — 7c
    «Oggi»: la porta dell'allenamento (`models/challenge/oggi.py`).
 
-   Una proposta sola in cima, sulla card scura: la seduta a metà, o l'ultimo
+   Una proposta sola in cima, col suo disegno: la seduta a metà, o l'ultimo
    esercizio, o l'invito a cominciare. Catalogo, schede ed esami hanno la loro
    linguetta: qui non si ripetono. #}
 
@@ -19,34 +21,36 @@
   {% set room = 'oggi' %}
   {% include "components/_training_rooms.html" %}
 
-  <div class="c7-cols">
+  <div class="c7-cols c7-cols--pari">
     <div class="c7-stack">
-
       {% if oggi.seduta %}
-      <section class="c7-card c7-card--accent" data-help="oggi-seduta">
-        <div class="c7-kicker">{{ _("Seduta a metà") }} · {{ _("%(n)s su %(tot)s", n=oggi.seduta.fatte, tot=oggi.seduta.voci) }}</div>
-        <h2 class="c7-oggi__title">{{ oggi.seduta.nome }}</h2>
-        <p class="c7-oggi__sub">
-          {{ _("L'hai cominciata %(quando)s.", quando=oggi.seduta.cominciata|day_friendly) }}
-          {%- if oggi.seduta.restano|length > 3 %} {{ ngettext("Resta %(num)s voce.", "Restano %(num)s voci.", oggi.seduta.restano|length) }}
-          {%- elif oggi.seduta.restano %} {{ _("Da fare: %(voci)s.", voci=oggi.seduta.restano|join(', ')) }}{% endif %}
+      {% call ex.eroe(oggi.seduta.prossimo) %}
+      <div data-help="oggi-seduta">
+        <div class="c7-kicker">{{ _("Seduta a metà") }}</div>
+        <h2 class="c7-eroe__titolo">{{ oggi.seduta.nome }}</h2>
+        {{ bilie.sequenza(oggi.seduta.passi) }}
+        <p class="c7-eroe__sub">
+          {%- if oggi.seduta.restano|length > 2 %}{{ ngettext("Resta %(num)s esercizio.", "Restano %(num)s esercizi.", oggi.seduta.restano|length) }}
+          {%- elif oggi.seduta.restano %}{{ ngettext("Manca %(voci)s.", "Mancano %(voci)s.", oggi.seduta.restano|length, voci=oggi.seduta.restano|join(_(" e "))) }}
+          {%- else %}{{ _("Hai fatto tutto: manca solo di chiuderla.") }}{% endif -%}
         </p>
-        <a href="{{ url_for('sheet.run', session_id=oggi.seduta.id) }}" class="btn btn-primary w-100">{{ _("Riprendi la seduta") }}</a>
-      </section>
+        <a href="{{ url_for('sheet.run', session_id=oggi.seduta.id) }}" class="btn btn-primary w-100"><i class="fas fa-play"></i>&nbsp;{{ _("Riprendi") }}</a>
+      </div>
+      {% endcall %}
       {% elif oggi.riprendi %}
       {% set c = oggi.riprendi.challenge %}
-      <section class="c7-card c7-card--accent" data-help="esercizi-riprendi">
+      {% call ex.eroe(c) %}
+      <div data-help="esercizi-riprendi">
         <div class="c7-kicker">{{ _("Riprendi da qui") }}</div>
-        <h2 class="c7-oggi__title">{{ c.get_display_name() }}</h2>
-        <p class="c7-oggi__sub">
-          {{ _("L'ultima volta: %(when)s.", when=oggi.riprendi.mine.last_attempted_at|day_friendly) }}
-          {{ ex.my_line(oggi.riprendi) }}.
-        </p>
+        <h2 class="c7-eroe__titolo">{{ c.get_display_name() }}</h2>
+        {{ ex.forma(oggi.riprendi) }}
+        <p class="c7-eroe__sub">{{ _("L'ultima volta: %(when)s.", when=oggi.riprendi.mine.last_attempted_at|day_friendly) }}</p>
         <div class="c7-duo">
-          <a href="{{ url_for('challenge.training_session', challenge_id=c.id) }}" class="btn btn-primary">{{ _("Comincia") }}</a>
+          <a href="{{ url_for('challenge.training_session', challenge_id=c.id) }}" class="btn btn-primary"><i class="fas fa-play"></i>&nbsp;{{ _("Allenati") }}</a>
           <a href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}" class="btn btn-secondary">{{ _("La tua storia") }}</a>
         </div>
-      </section>
+      </div>
+      {% endcall %}
       {% elif oggi.catalogo_vuoto %}
       <div class="c7-empty">
         <div class="c7-empty__ico"><i class="fas fa-bullseye"></i></div>
@@ -54,18 +58,20 @@
         <p class="c7-empty__text">{{ _("Non ci sono ancora esercizi da provare.") }}</p>
       </div>
       {% else %}
-      <section class="c7-card c7-card--accent">
+      {% call ex.eroe(oggi.per_te[0].challenge if oggi.per_te else none) %}
         <div class="c7-kicker">{{ _("Per cominciare") }}</div>
-        <h2 class="c7-oggi__title">{{ _("Scegli un esercizio e provalo") }}</h2>
-        <p class="c7-oggi__sub">{{ _("Registri una prova dopo l'altra, e la prossima volta riparti da qui.") }}</p>
+        <h2 class="c7-eroe__titolo">{{ _("Scegli un esercizio e provalo") }}</h2>
+        <p class="c7-eroe__sub">{{ _("Registri una prova dopo l'altra, e la prossima volta riparti da qui.") }}</p>
         <a href="{{ url_for('challenge.challenge_catalog') }}" class="btn btn-primary w-100">{{ _("Vedi gli esercizi") }}</a>
-      </section>
+      {% endcall %}
       {% endif %}
+    </div>
 
-      {% if not oggi.seduta and not oggi.catalogo_vuoto and feature_visible('sheet.prepared') %}
-      <section class="c7-card" data-help="oggi-quanto-tempo">
-        <div class="c7-sechead" style="margin:0"><h2>{{ _("Quanto tempo hai?") }}</h2></div>
-        <div class="c7-tempi" style="margin-top:12px">
+    <div class="c7-stack c7-cols__alta">
+      {% if not oggi.catalogo_vuoto and feature_visible('sheet.prepared') %}
+      <section data-help="oggi-quanto-tempo">
+        <div class="c7-sechead"><h2>{{ _("Quanto tempo hai?") }}</h2></div>
+        <div class="c7-tempi">
           {% for tempo in tempi %}
           <a class="c7-chip" href="{{ url_for('sheet.prepared', minuti=tempo) }}">{{ _("%(n)s min", n=tempo) }}</a>
           {% endfor %}
@@ -73,57 +79,60 @@
       </section>
       {% endif %}
 
-      {# Ogni riga dice perché è lì: un consiglio senza motivo non si segue. #}
-      {% if oggi.per_te %}
-      <section data-help="esercizi-per-oggi">
-        <div class="c7-sechead"><h2>{{ _("Per te") }}</h2></div>
-        <div class="c7-perte">
-          {% for proposta in oggi.per_te %}
-          {% set c = proposta.challenge %}
-          <a class="c7-perte__uno" href="{{ url_for('challenge.training_session', challenge_id=c.id) }}">
-            {{ ex.disegno(c, c.miniatura, 'c7-perte__img') }}
-            <span>
-              <span class="c7-kicker d-block">{{ proposta.kicker }}</span>
-              <span class="c7-rows__title d-block">{{ c.get_display_name() }}</span>
-              <span class="c7-rows__sub d-block">{{ proposta.reason }}</span>
-            </span>
-            <i class="fas fa-play" aria-hidden="true"></i>
-          </a>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
-    </div>
-
-    <div class="c7-stack">
-      <section class="c7-card" data-help="oggi-sette-giorni">
-        <div class="c7-sechead" style="margin:0;justify-content:space-between">
-          <h2>{{ _("Ultimi sette giorni") }}</h2>
-          {% if feature_visible('player.statistiche') %}
-          <a class="c7-sechead__note" href="{{ url_for('player.statistiche', sezione='allenamento') }}">{{ _("Come sto andando") }}</a>
-          {% endif %}
-        </div>
-        <ol class="c7-giorni" aria-label="{{ ngettext("Ti sei allenato in %(num)s giorno su sette", "Ti sei allenato in %(num)s giorni su sette", oggi.giorni_allenati) }}">
-          {% for giorno in oggi.settimana %}
-          <li class="c7-giorni__uno{{ ' is-fatto' if giorno.allenato }}{{ ' is-oggi' if giorno.oggi }}" title="{{ giorno.data|dateformat('EEEE d MMMM') }}">
-            <span class="c7-giorni__bilia"></span>{{ giorno.lettera }}
-          </li>
-          {% endfor %}
-        </ol>
-      </section>
+      {# La sponda del tavolo: un rombo per giorno, d'oro se ci si è allenati. #}
+      {% set statistiche = feature_visible('player.statistiche') %}
+      <{{ 'a' if statistiche else 'div' }} class="c7-sponda" data-help="oggi-sette-giorni"
+         {%- if statistiche %} href="{{ url_for('player.statistiche', sezione='allenamento') }}"{% endif %}
+         aria-label="{{ ngettext("Ti sei allenato in %(num)s giorno su sette", "Ti sei allenato in %(num)s giorni su sette", oggi.giorni_allenati) }}">
+        {% for giorno in oggi.settimana %}
+        <span class="c7-sponda__giorno{{ ' is-fatto' if giorno.allenato }}{{ ' is-oggi' if giorno.oggi }}" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/><path d="M18 7l8 11l-8 11l-8 -11z"/></svg>{{ giorno.nome }}
+        </span>
+        {% endfor %}
+      </{{ 'a' if statistiche else 'div' }}>
 
       {% if obiettivi and feature_visible('player.statistiche') %}
-      <section class="c7-card" data-help="oggi-obiettivi">
-        <div class="c7-sechead" style="margin:0"><h2>{{ _("I tuoi obiettivi") }}</h2></div>
+      <section class="c7-rows" data-help="oggi-obiettivi">
         {% for obiettivo in obiettivi %}
-        <div class="c7-goal__top" style="margin-top:12px">
-          <span class="c7-goal__t">{{ obiettivo.title }}</span>
-          <span class="c7-goal__v c7-num">{{ obiettivo.current_label }} / {{ obiettivo.target }}{{ obiettivo.unit }}</span>
-        </div>
+        {% set esercizio = obiettivo.goal.challenge_id %}
+        <a class="c7-rows__row c7-rows__row--btn" href="
+          {%- if esercizio %}{{ url_for('challenge.training_session', challenge_id=esercizio) }}
+          {%- else %}{{ url_for('player.statistiche', sezione='allenamento', _anchor='obiettivi') }}{% endif -%}">
+          {{ g.arco(obiettivo.quota, obiettivo.current_label, _("di %(n)s", n=obiettivo.target)) }}
+          <span class="c7-rows__main">
+            <span class="c7-kicker d-block">{{ _("Il tuo obiettivo") }}</span>
+            <span class="c7-rows__title d-block">{{ obiettivo.title }}</span>
+            {% if obiettivo.days_left is not none and obiettivo.days_left >= 0 %}
+            <span class="c7-rows__sub d-block">{{ ngettext("manca %(num)s giorno", "mancano %(num)s giorni", obiettivo.days_left) }}</span>
+            {% endif %}
+          </span>
+          <i class="fas fa-{{ 'play' if esercizio else 'chevron-right' }}" aria-hidden="true"></i>
+        </a>
         {% endfor %}
       </section>
       {% endif %}
     </div>
+
+    {# Ogni riga dice perché è lì: un consiglio senza motivo non si segue. #}
+    {% if oggi.per_te %}
+    <section data-help="esercizi-per-oggi">
+      <div class="c7-sechead"><h2>{{ _("Per te") }}</h2></div>
+      <div class="c7-perte">
+        {% for proposta in oggi.per_te %}
+        {% set c = proposta.challenge %}
+        <a class="c7-perte__uno" href="{{ url_for('challenge.training_session', challenge_id=c.id) }}">
+          {{ ex.disegno(c, c.miniatura, 'c7-perte__img') }}
+          <span>
+            <span class="c7-kicker d-block">{{ proposta.kicker }}</span>
+            <span class="c7-rows__title d-block">{{ c.get_display_name() }}</span>
+            <span class="c7-rows__sub d-block">{{ proposta.reason }}</span>
+          </span>
+          <i class="fas fa-play" aria-hidden="true"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}
