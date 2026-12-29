@@ -475,6 +475,32 @@ class ProposalService:
         }
 
     @staticmethod
+    def get_waiting_proposals(user_id: int) -> Dict[str, List[MatchProposal]]:
+        """Le proposte ancora aperte, divise per chi deve muoversi.
+
+        ``get_user_proposals`` è l'archivio e porta ogni stato: usato nel
+        riepilogo, metteva «Accetta» su proposte già accettate, rifiutate o
+        scadute.
+
+        Returns:
+            - received_proposals: gli inviti a cui l'utente può ancora rispondere
+            - sent_proposals: le sue proposte che aspettano una risposta
+            - open_proposals: quelle aperte di altri, che può prendere
+        """
+        proposte = ProposalService.get_user_proposals(user_id, include_expired=False)
+        return {
+            "received_proposals": [
+                p
+                for p in proposte["received_proposals"]
+                if p.can_be_accepted_by(user_id)
+            ],
+            "sent_proposals": [
+                p for p in proposte["sent_proposals"] if p.is_waiting_for_an_answer
+            ],
+            "open_proposals": proposte["open_proposals"],
+        }
+
+    @staticmethod
     @transactional(domain="individual_match")
     def accept_proposal(user_id: int, proposal_id: int) -> IndividualMatch:
         """Accept a match proposal."""
@@ -488,7 +514,12 @@ class ProposalService:
             raise ValueError("Proposta non trovata")
 
         if not proposal.can_be_accepted_by(user_id):
-            raise ValueError("User cannot accept this proposal")
+            raise ValueError(
+                _(
+                    "Questa proposta non si può più accettare: è scaduta, è stata "
+                    "ritirata o hai già risposto."
+                )
+            )
 
         # Accettare è l'altro modo di entrare in una sfida: vale lo stesso
         # blocco del proporne una (2026-09-14). Copre anche l'invito accettato
@@ -583,15 +614,19 @@ class ProposalService:
     @transactional(domain="individual_match")
     def cancel_proposal(user_id: int, proposal_id: int) -> None:
         """Cancel a match proposal."""
+        from flask_babel import _
+
         proposal = db.session.get(MatchProposal, proposal_id)
         if proposal is None:
             raise ValueError("Proposta non trovata")
 
         if proposal.proposer_id != user_id:
-            raise ValueError("Only the proposer can cancel the proposal")
+            raise ValueError(_("La proposta la annulla solo chi l'ha fatta."))
 
         if proposal.status != ProposalStatus.PENDING:
-            raise ValueError("Proposal cannot be cancelled - it's not pending")
+            raise ValueError(
+                _("Questa proposta è già chiusa: non c'è più niente da annullare.")
+            )
 
         proposal.cancel()
 

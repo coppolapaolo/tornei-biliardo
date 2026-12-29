@@ -1,5 +1,7 @@
 """Proposal CRUD and lifecycle routes for individual matches."""
 
+from typing import Any, Mapping, Optional, Sequence
+
 from flask import (
     render_template,
     request,
@@ -20,6 +22,7 @@ from models.individual_match.models import MatchProposal, ProposalType
 from models.individual_match.pending_confirmation import PendingConfirmationError
 from models.match.break_rules import DEFAULT_BREAK_RULE, DEFAULT_START_RULE
 from models.status_enum import Discipline
+from models.user.models import User
 from models.user.permissions import RoleRequirement
 from utils.local_time import parse_local_datetime
 from utils.route_helpers import safe_json_error
@@ -90,8 +93,6 @@ def search_players():
 
     if len(query) < 2:
         return jsonify([])
-
-    from models.user.models import User
 
     # Search by username, exclude current user and soft-deleted users
     users = (
@@ -165,48 +166,47 @@ def get_opponents():
     )
 
 
+def _modulo_della_proposta(
+    valori: Mapping[str, Any],
+    invitati: Sequence[User] = (),
+    rivincita_con: Optional[User] = None,
+) -> str:
+    """Il modulo «Nuova proposta», coi valori da cui partire.
+
+    Sono quelli della partita da rigiocare, oppure quelli appena inviati: un
+    errore non deve costare a chi compila tutto quello che ha scritto.
+    """
+    from models.location.sale import elenco_per_i_moduli
+
+    return render_template(
+        "individual_match/create_proposal.html",
+        sale=elenco_per_i_moduli(),
+        valori=valori,
+        invitati=[{"id": u.id, "username": u.username} for u in invitati],
+        rematch_opponent=rivincita_con,
+    )
+
+
+def _intero(data: Mapping[str, Any], campo: str, predefinito: int) -> int:
+    """Un numero del modulo, con un errore che si capisce se non lo è."""
+    try:
+        return int(data.get(campo, predefinito))
+    except (TypeError, ValueError) as exc:
+        raise ValueError(_("La distanza deve essere un numero.")) from exc
+
+
 @individual_match_bp.route("/proposals/create", methods=["GET", "POST"])
 @RoleRequirement.player_or_director_required
 def create_proposal():
     """Create new match proposal."""
     if request.method == "GET":
-        from models.location.sale import elenco_per_i_moduli
-        from models.user.models import User
-        from models.base import db
-
-        # Check for rematch parameters
-        rematch_opponent = None
-        rematch_params = {}
-
-        if request.args.get("rematch") == "true":
-            opponent_id = request.args.get("opponent_id", type=int)
-            if opponent_id:
-                rematch_opponent = db.session.get(User, opponent_id)
-
-            rematch_params = {
-                "billiard_hall_id": request.args.get("billiard_hall_id", ""),
-                "location": request.args.get("location", ""),
-                "discipline": request.args.get(
-                    "discipline", Discipline.EIGHT_BALL.value
-                ),
-                "match_format": request.args.get("match_format", "single"),
-                "set_distance": request.args.get("set_distance", "5"),
-                "distance": request.args.get("distance", "5"),
-                "is_race_to": request.args.get("is_race_to", "true"),
-                "break_rule": request.args.get("break_rule", DEFAULT_BREAK_RULE.value),
-                "start_rule": request.args.get("start_rule", DEFAULT_START_RULE.value),
-                "is_multi_set": request.args.get("is_multi_set", "false"),
-                "match_distance": request.args.get("match_distance", ""),
-                "is_race_to_sets": request.args.get("is_race_to_sets", "true"),
-                "scheduled_at": request.args.get("scheduled_at", ""),
-                "expires_hours": request.args.get("expires_hours", "1"),
-            }
-
-        return render_template(
-            "individual_match/create_proposal.html",
-            sale=elenco_per_i_moduli(),
-            rematch_opponent=rematch_opponent,
-            rematch_params=rematch_params,
+        if request.args.get("rematch") != "true":
+            return _modulo_della_proposta({})
+        avversario = db.session.get(User, request.args.get("opponent_id", 0, type=int))
+        return _modulo_della_proposta(
+            request.args,
+            invitati=[avversario] if avversario else [],
+            rivincita_con=avversario,
         )
 
     try:
@@ -222,10 +222,10 @@ def create_proposal():
         # mostrata a entrambi i giocatori come le 23:00.
         scheduled_at_str = data.get("scheduled_at")
         if not scheduled_at_str:
-            raise ValueError("Campo scheduled_at mancante")
+            raise ValueError(_("Manca la data della sfida."))
         scheduled_at = parse_local_datetime(scheduled_at_str)
         if scheduled_at is None:
-            raise ValueError("Campo scheduled_at non valido")
+            raise ValueError(_("La data della sfida non è valida."))
 
         # Calculate expiration (default 1 hour before match)
         expires_hours = int(data.get("expires_hours", 1))
@@ -263,13 +263,13 @@ def create_proposal():
             is_race_to = True  # Default, not used for free format
         elif match_format == "multi":
             # Multi-set format
-            distance = int(data.get("set_distance", 5))  # Racks per set
+            distance = _intero(data, "set_distance", 5)  # Racks per set
             is_multi_set = True
-            match_distance = int(data.get("match_distance", 3))  # Sets to win
+            match_distance = _intero(data, "match_distance", 3)  # Sets to win
             is_race_to = True  # Sets are always race-to
         else:
             # Single-set format (default)
-            distance = int(data.get("distance", 5))
+            distance = _intero(data, "distance", 5)
             is_multi_set = False
             match_distance = None
             is_race_to = data.get("is_race_to", "true").lower() == "true"
@@ -318,12 +318,15 @@ def create_proposal():
             exc, url_for("individual_match.create_proposal")
         )
     except ValueError as e:
-        error_msg = f"Error creating proposal: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:
             flash(error_msg, "danger")
-            return render_template("individual_match/create_proposal.html")
+            invitati = User.query.filter(
+                User.id.in_(request.form.getlist("invited_user_ids", type=int))
+            ).all()
+            return _modulo_della_proposta(request.form, invitati=invitati)
 
 
 @individual_match_bp.route("/proposals/<int:proposal_id>/accept", methods=["POST"])
@@ -355,7 +358,7 @@ def accept_proposal(proposal_id):
             exc, url_for("individual_match.proposal_detail", proposal_id=proposal_id)
         )
     except ValueError as e:
-        error_msg = f"Error accepting proposal: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:
@@ -381,7 +384,7 @@ def cancel_proposal(proposal_id):
             return redirect(url_for("individual_match.proposal_list"))
 
     except ValueError as e:
-        error_msg = f"Error cancelling proposal: {str(e)}"
+        error_msg = str(e)
         if request.is_json:
             return jsonify({"success": False, "error": error_msg}), 400
         else:

@@ -137,7 +137,7 @@ class IndividualMatchStatisticsService:
         """
         from .proposal_service import ProposalService
 
-        proposals = ProposalService.get_user_proposals(user_id)
+        proposals = ProposalService.get_waiting_proposals(user_id)
         all_matches = IndividualMatchStatisticsService.get_user_matches(user_id)
         availability = IndividualMatchStatisticsService.get_user_availability(user_id)
 
@@ -200,7 +200,7 @@ class IndividualMatchStatisticsService:
         recent_matches = completed_matches[:5]
 
         return {
-            "proposals": proposals,
+            **proposals,
             "matches": all_matches,
             "active_matches": active_matches,
             "awaiting_matches": awaiting_matches,
