@@ -25,6 +25,16 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
   La mappa «I tuoi rivali» mostra con chi giochi di più, chi è avanti e da quanto
   non vi vedete. «Le mie sfide» è diventato un elenco compatto, una riga per
   sfida e un gruppo per mese.
+- **Un esercizio nuovo comincia dal tavolo, e si fa in tre passi.** Prima il
+  disegno stava in fondo a un modulo lungo, in una pagina a parte. Ora si apre
+  subito il tavolo, che sul telefono riempie lo schermo: si toccano le bilie, il
+  tiro si trascina, e il dito non deve essere preciso. Poi si racconta cosa fare
+  e si sceglie come si conta, con il massimo già contato dalle bilie del
+  disegno. «Dove si ferma la bianca» si sceglie da subito, senza dover salvare e
+  tornare. La bozza resta sul telefono finché non si pubblica, e «Provalo» fa
+  provare l'esercizio senza salvare niente. Corretto anche il disegno degli
+  esercizi con estrazione, che si apriva e non si salvava, e l'anteprima della
+  foto, che restava vuota.
 - **Registrare una prova si fa guardando il tavolo.** Ogni prova di oggi è una
   bilia, più in alto quando è andata meglio, e le prossime sono tratteggiate.
   Colpo per colpo si vede da vicino la metà del tavolo col bersaglio, e il sito

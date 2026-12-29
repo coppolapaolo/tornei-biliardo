@@ -50,7 +50,6 @@ def _client(app, user):
         "/challenges/",
         "/challenges/catalog",
         "/challenges/create",
-        "/challenges/builder",
         "/exam/",
         "/match/",
         "/roles/request/instructor",

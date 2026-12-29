@@ -1,585 +1,76 @@
 {% extends "base.html" %}
 
-{# Il builder dei drill: si disegna la disposizione invece di fotografarla.
+{# «Modifica il disegno»: riapre sul tavolo la disposizione di un esercizio
+   disegnato. Titolo, istruzioni e punteggio stanno in «Modifica l'esercizio»,
+   che sa anche chiedere cosa fare quando ci sono già delle prove.
 
-   Serve a chi propone un drill e non ha una foto del tavolo preparato — e una
-   descrizione a parole di dove vanno le bilie viene interpretata da ognuno a
-   modo suo. Non sostituisce il caricamento della foto: e' l'altra strada.
+   Salvare produce **due** cose: l'immagine, che mostra l'esercizio dappertutto,
+   e la scena, che serve a riaprirlo. Da un'immagine non si torna alle bilie. #}
 
-   Salvare produce **due** cose: l'immagine, che serve a mostrare il drill
-   dappertutto, e la scena JSON, che serve a riaprirlo e correggerlo. Da un PNG
-   non si torna indietro alle bilie.
-
-   Il markup e il foglio di stile vengono dal tool autonomo e sono confinati
-   sotto `.drill-builder`: il tool stila `body`, `header` e soprattutto `.btn`,
-   che nell'app e' di Bootstrap. Senza confine ridisegnerebbe ogni pulsante di
-   ogni schermata. #}
-
-{% block title %}
-{{- _("Disegna l'esercizio") }}{% if challenge %} - {{ challenge.get_display_name() }}{% endif %}
-{%- endblock %}
+{% block title %}{{ _("Modifica il disegno") }} - {{ challenge.get_display_name() }}{% endblock %}
 
 {% block head_extra %}
-{# L'altezza del disegnatore sta nel foglio, non qui: da lg è un riquadro alto
-   quanto lo schermo, sotto è il tavolo in cima e la pagina che scorre. Era una
-   regola sola scritta a mano in questo blocco, e senza il suo punto di rottura
-   teneva il tavolo schiacciato sotto «Salva» sul telefono. #}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/drill-builder.css') }}?v={{ config.ASSET_VERSION }}">
 {% endblock %}
 
+{% block body_class %}c7-tuttoschermo{% endblock %}
+{% block app_nav %}{% endblock %}
 {% block page_back %}
 <a class="c7-head__back d-lg-none" href="{{ cancel_url }}"
    aria-label="{{ _('Annulla') }}"><i class="fas fa-xmark"></i></a>
 {% endblock %}
-{% block page_title %}{{ _("Disegna l'esercizio") if not challenge else _("Modifica il disegno") }}{% endblock %}
-{# «Builder» era l'unica parola di questa schermata che l'app non usa da
-   nessun'altra parte, e la guida non la può nemmeno scrivere: qui si dice
-   esercizio, disegno, tavolo. #}
-{% block page_sub %}{{ _("Disponi le bilie e traccia i tiri: l'immagine la fa l'app") }}{% endblock %}
+{% block page_title %}{{ _("Modifica il disegno") }}{% endblock %}
+{% block page_sub %}{{ challenge.get_display_name() }}{% endblock %}
+{% block page_actions %}
+<a href="{{ cancel_url }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
+  <i class="fas fa-xmark"></i>&nbsp;{{ _("Annulla") }}
+</a>
+{% endblock %}
 
 {% block content %}
-<div class="c7-stack">
-
-  <div class="drill-builder">
-  <main>
-    {# Gli `id` sui riquadri non servono al builder: sono gli appigli dei
-       ritagli in `help_content/screenshots.yaml`, che fotografa una sezione
-       alla volta per le figure della guida. Senza, il manifest dovrebbe
-       contare le posizioni (`.sec:nth-of-type(3)`) e al primo riordino
-       fotograferebbe la sezione sbagliata **senza fallire**: la didascalia
-       direbbe «Tiro» sopra l'immagine del tavolo. #}
-    <div id="panel">
-
-      {# Gli strumenti sono una striscia sola, con lo stesso markup nei due
-         formati: da lg si dispone in griglia dentro il pannello, sotto scorre
-         di lato appiccicata sotto il tavolo. Icona sopra e parola sotto —
-         con la sola icona nessuno indovina «Sposta», con la sola parola la
-         striscia non ci sta.
-
-         `data-help` sta sulla striscia e non sul titolo: il titolo su telefono
-         non c'è, e il micro-aiuto attaccato a un elemento nascosto non si vede
-         proprio dove servirebbe. #}
-      <div class="sec" id="sec-strumenti">
-        <h2>{{ _("Strumenti") }}</h2>
-        <div class="tools" data-help="drill-strumento">
-          <button class="btn tool" data-tool="select">
-            <i class="fas fa-arrow-pointer" aria-hidden="true"></i><span>{{ _("Sposta") }}</span></button>
-          <button class="btn tool" data-tool="shot">
-            <i class="fas fa-location-crosshairs" aria-hidden="true"></i><span>{{ _("Tiro") }}</span></button>
-          <button class="btn tool" data-tool="line">
-            <i class="fas fa-pen-nib" aria-hidden="true"></i><span>{{ _("Linea") }}</span></button>
-          <button class="btn tool" data-tool="text">
-            <i class="fas fa-font" aria-hidden="true"></i><span>{{ _("Testo") }}</span></button>
-          <button class="btn tool" data-tool="target" data-help="drill-bersaglio">
-            <i class="fas fa-bullseye" aria-hidden="true"></i><span>{{ _("Bersaglio") }}</span></button>
-          <button class="btn tool" data-tool="positions" data-help="drill-posizioni">
-            <i class="fas fa-list-ol" aria-hidden="true"></i><span>{{ _("Posizioni") }}</span></button>
-          <button class="btn tool" data-tool="callout" data-help="drill-richiamo">
-            <i class="fas fa-comment-dots" aria-hidden="true"></i><span>{{ _("Richiamo") }}</span></button>
-          <button class="btn tool" data-tool="marker">
-            <i class="far fa-circle-dot" aria-hidden="true"></i><span>{{ _("Marcatore") }}</span></button>
-          <button class="btn tool" data-tool="rail" data-help="drill-sponda">
-            <i class="fas fa-grip-lines" aria-hidden="true"></i><span>{{ _("Sponda") }}</span></button>
-          <button class="btn tool" data-tool="frame" data-help="drill-inquadratura">
-            <i class="far fa-image" aria-hidden="true"></i><span>{{ _("Inquadratura") }}</span></button>
-          <span class="tools__sep" aria-hidden="true"></span>
-          <button class="btn tool tool--icon ghostbtn" id="undo"
-                  title="{{ _('Annulla mossa') }}" aria-label="{{ _('Annulla mossa') }}">
-            <i class="fas fa-rotate-left" aria-hidden="true"></i></button>
-          <button class="btn tool tool--icon ghostbtn" id="redo"
-                  title="{{ _('Ripeti mossa') }}" aria-label="{{ _('Ripeti mossa') }}">
-            <i class="fas fa-rotate-right" aria-hidden="true"></i></button>
-          <button class="btn tool tool--icon ghostbtn" id="del"
-                  title="{{ _('Elimina') }}" aria-label="{{ _('Elimina') }}">
-            <i class="fas fa-trash-can" aria-hidden="true"></i></button>
-        </div>
-      </div>
-
-      <div class="sec" id="sec-biglie">
-        <h2>{{ _("Biglie") }}</h2>
-        <div id="palette"></div>
-        <label class="chk" style="margin-top:6px" data-help="drill-calamite"><input type="checkbox" id="magnets" checked> {{ _("Calamite sponda e biglie") }}</label>
-        <div class="field">
-          <span>{{ _("Dimensione delle biglie") }}</span>
-          <select id="ballScale">
-            <option value="1" selected>{{ _("in scala reale — 2,25″") }}</option>
-            <option value="1.15">+15% ({{ _("più leggibile") }})</option>
-            <option value="1.3">+30% ({{ _("stile diagramma") }})</option>
-          </select>
-        </div>
-        <p class="tip">{{ _("Scegli una biglia, poi clicca sul tavolo. Si aggancia alla griglia, alla sponda e a contatto con le altre; un movimento fine resta libero.") }} <kbd>{{ _("Alt") }}</kbd> {{ _("disattiva ogni aggancio.") }}</p>
-      </div>
-
-      <div class="sec" id="sec-tiro">
-        <h2>{{ _("Tiro") }}</h2>
-        <p class="tip" id="shotHint"></p>
-
-        <div class="field"><span data-help="drill-punto-impatto">{{ _("Punto di impatto sulla bianca") }}</span></div>
-        <div id="tipwrap">
-          <svg id="tipsvg" viewBox="-52 -52 104 104"></svg>
-          <div id="tipinfo"></div>
-        </div>
-
-        <div class="field">
-          <span>{{ _("Inclinazione stecca") }} — <b id="elevVal">0°</b></span>
-          <input type="range" id="elev" min="0" max="60" step="5" value="0">
-        </div>
-
-        <div class="field">
-          <span data-help="drill-forza">{{ _("Forza") }} — <b id="forceVal">30% · {{ _("medio") }}</b></span>
-          <input type="range" id="force" min="5" max="100" step="5" value="30">
-        </div>
-        <div class="row" id="forcePresets"></div>
-        <p class="tip" style="margin-top:6px">{{ _("A forza 30 la biglia percorre due lunghezze di tavolo. Il percorso cresce con il quadrato della forza, si divide fra le biglie all'impatto e cala a ogni sponda; il cerchio tratteggiato segna il punto di arresto.") }}</p>
-
-        <label class="chk"><input type="checkbox" id="pocketSnap" checked> {{ _("Aggancia la mira alla buca") }}</label>
-        <p class="tip" style="margin-top:2px">{{ _("Tieni premuto e trascina per mirare libero, senza aggancio.") }}</p>
-        <label class="chk"><input type="checkbox" id="showPost" checked> {{ _("Traiettoria della bianca") }}</label>
-        <label class="chk"><input type="checkbox" id="showObj" checked> {{ _("Traiettorie delle altre biglie") }}</label>
-        <label class="chk"><input type="checkbox" id="showStick" checked> {{ _("Stecca sul tavolo") }}</label>
-        <label class="chk"><input type="checkbox" id="showCard" checked> {{ _("Scheda del tiro sotto al tavolo") }}</label>
-        <label class="chk"><input type="checkbox" id="showAngle"> {{ _("Etichetta dell'angolo di taglio") }}</label>
-      </div>
-
-      {# Il bersaglio (ADR-066): l'unica voce del disegno che il server legge
-         come dato. Uno per disegno; con un bersaglio l'esercizio si può
-         registrare colpo per colpo.
-
-         Due forme, e fanno due domande diverse: i **cerchi** chiedono quanto
-         vicino, il **riquadro** dentro o fuori. I riquadri sul tavolo possono
-         essere tanti — gli schemi di Billiard University ne hanno quattro —
-         ma uno solo può valere punti. #}
-      <div class="sec" id="sec-bersaglio">
-        <h2>{{ _("Bersaglio") }}</h2>
-        <div class="row">
-          <button class="btn wide shape" type="button" data-shape="rings">
-            <b>{{ _("Cerchi") }}</b><small>{{ _("quanto vicino") }}</small></button>
-          <button class="btn wide shape" type="button" data-shape="zone">
-            <b>{{ _("Riquadro") }}</b><small>{{ _("dentro o fuori") }}</small></button>
-        </div>
-        <p class="tip" id="targetEmpty">
-          <span data-shape-tip="rings">{{ _("Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un secondo tocco lo sposta.") }}</span>
-          <span data-shape-tip="zone" hidden>{{ _("Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti ne servono, e trascinarne gli angoli.") }}</span>
-        </p>
-
-        {# Il riquadro selezionato. Le misure sono in diamanti a passi di un
-           quarto, come la griglia e come gli schemi da cui viene la notazione. #}
-        <div id="zoneControls" hidden>
-          <div class="field">
-            <span>{{ _("Largo") }} — <b id="zoneW">2</b> <span class="tip" style="display:inline">{{ _("in diamanti · passi da ¼") }}</span></span>
-            <div class="row">
-              <button class="btn wide ghostbtn" type="button" id="zoneWMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
-              <button class="btn wide ghostbtn" type="button" id="zoneWPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
-            </div>
-          </div>
-          <div class="field">
-            <span>{{ _("Alto") }} — <b id="zoneH">1</b></span>
-            <div class="row">
-              <button class="btn wide ghostbtn" type="button" id="zoneHMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
-              <button class="btn wide ghostbtn" type="button" id="zoneHPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
-            </div>
-          </div>
-          <div class="row" style="margin-top:6px">
-            <button class="btn wide ghostbtn" type="button" id="zoneRotate">{{ _("Ruota di 90°") }}</button>
-          </div>
-          <label class="chk"><input type="checkbox" id="zoneFilled"> {{ _("Riempito") }}</label>
-          <label class="chk"><input type="checkbox" id="zoneNumber"> {{ _("Numero dentro") }}</label>
-          <label class="chk" data-help="drill-riquadro-punteggio"><input type="checkbox" id="zoneScores"> {{ _("Vale per il punteggio") }}</label>
-          <div class="field" id="zoneValueRow" hidden>
-            <span>{{ _("Punti se si ferma dentro") }} — <b id="zoneValue">1</b></span>
-            <div class="row">
-              <button class="btn wide ghostbtn" type="button" id="zoneValueMinus" aria-label="{{ _('Un punto in meno') }}">−</button>
-              <button class="btn wide ghostbtn" type="button" id="zoneValuePlus" aria-label="{{ _('Un punto in più') }}">+</button>
-            </div>
-          </div>
-          <p class="tip">{{ _("Fuori dal riquadro vale zero. Con un bersaglio l'esercizio si può registrare colpo per colpo: lo scegli in «Modifica l'esercizio».") }}</p>
-          <div class="row" style="margin-top:4px">
-            <button class="btn wide ghostbtn" type="button" id="zoneRemove">{{ _("Togli il riquadro") }}</button>
-          </div>
-        </div>
-
-        <div id="targetControls" hidden>
-          <div class="field">
-            <span>{{ _("Spessore degli anelli") }}</span>
-            <select id="targetStep">
-              <option value="25">{{ _("¼ di diamante") }}</option>
-              <option value="50">{{ _("½ diamante") }}</option>
-              <option value="75">{{ _("¾ di diamante") }}</option>
-              <option value="100">{{ _("1 diamante") }}</option>
-            </select>
-          </div>
-          <div class="field">
-            <span>{{ _("Anelli") }} — <b id="targetRings">3</b></span>
-            <div class="row">
-              <button class="btn wide ghostbtn" type="button" id="targetMinus" aria-label="{{ _('Un anello in meno') }}">−</button>
-              <button class="btn wide ghostbtn" type="button" id="targetPlus" aria-label="{{ _('Un anello in più') }}">+</button>
-            </div>
-          </div>
-          <div class="field">
-            <span>{{ _("Punti, dal centro verso l'esterno") }}</span>
-            <div class="row target-values" id="targetValues"></div>
-          </div>
-          <p class="tip">{{ _("Fuori dagli anelli vale zero. Con un bersaglio l'esercizio si può registrare colpo per colpo: lo scegli in «Modifica l'esercizio».") }}</p>
-          <div class="row" style="margin-top:4px">
-            <button class="btn wide ghostbtn" type="button" id="targetRemove">{{ _("Togli il bersaglio") }}</button>
-          </div>
-        </div>
-      </div>
-
-      {# Le posizioni numerate (#179): una scala ordinata, non numeri sparsi.
-         Compare quando ce n'è una selezionata — finché non si tocca il panno
-         non ha niente da dire.
-
-         `sec-numeri` e non `sec-posizioni`: quel nome ce l'ha già il riquadro
-         delle **posizioni standard**, e due `id` uguali nella stessa pagina
-         sono un guasto silenzioso — il ritaglio della guida fotografava questo
-         riquadro, che di suo è nascosto, invece di quello. #}
-      <div class="sec" id="sec-numeri" hidden>
-        <h2>{{ _("Posizioni numerate") }}</h2>
-        <p class="tip">{{ _("Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno.") }}</p>
-        <label class="chk"><input type="checkbox" id="posReverse"> {{ _("Numera all'indietro") }}</label>
-        <div class="row" style="margin-top:4px">
-          <button class="btn wide ghostbtn" type="button" id="posRemoveLast">{{ _("Togli l'ultima") }}</button>
-        </div>
-      </div>
-
-      {# Il tratto di sponda: compare quando ce n'è uno selezionato. #}
-      <div class="sec" id="sec-sponda" hidden>
-        <h2>{{ _("Tratto di sponda") }}</h2>
-        <div class="field">
-          <span>{{ _("Lungo") }} — <b id="railLen">2</b></span>
-          <div class="row">
-            <button class="btn wide ghostbtn" type="button" id="railMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
-            <button class="btn wide ghostbtn" type="button" id="railPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
-          </div>
-        </div>
-        <p class="tip">{{ _("Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra sponda, tocca lì con lo strumento.") }}</p>
-        <div class="row" style="margin-top:4px">
-          <button class="btn wide ghostbtn" type="button" id="railRemove">{{ _("Togli il tratto") }}</button>
-        </div>
-      </div>
-
-      {# L'inquadratura: si disegna sempre sul tavolo intero, e questa decide
-         solo cosa finisce nell'immagine. Le bilie fuori restano nel disegno. #}
-      <div class="sec" id="sec-inquadratura">
-        <h2>{{ _("Inquadratura") }}</h2>
-        <div class="row">
-          <button class="btn wide shape" type="button" data-frame="full">
-            <b>{{ _("Tavolo") }}</b><small>{{ _("intero") }}</small></button>
-          <button class="btn wide shape" type="button" data-frame="half">
-            <b>{{ _("Mezzo") }}</b><small>{{ _("un lato corto") }}</small></button>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <button class="btn wide shape" type="button" data-frame="corner">
-            <b>{{ _("Angolo") }}</b><small>{{ _("un quarto") }}</small></button>
-          <button class="btn wide shape" type="button" data-frame="free">
-            <b>{{ _("Libera") }}</b><small>{{ _("trascini la cornice") }}</small></button>
-        </div>
-        <p class="tip">{{ _("Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le bilie fuori restano nel disegno.") }}</p>
-        <div class="row" style="margin-top:4px">
-          <button class="btn wide ghostbtn" type="button" id="frameClear" hidden>{{ _("Togli l'inquadratura") }}</button>
-        </div>
-      </div>
-
-      <div class="sec" id="sec-linea">
-        <h2>{{ _("Linea libera") }}</h2>
-        <div class="row">
-          {# «Linea continua» e non «Continua»: il secondo msgid è lo stesso del
-             pulsante che riprende una partita o un esercizio, e in inglese
-             quel pulsante diceva «Solid». Stesso rimedio di «Orari della
-             partita»: il progetto non usa `pgettext`. #}
-          <button class="btn wide" data-lstyle="solid">{{ _("Linea continua") }}</button>
-          <button class="btn wide" data-lstyle="dashed">{{ _("Tratteggiata") }}</button>
-        </div>
-        <div class="field">
-          <span>{{ _("Colore") }}</span>
-          <div class="swatches" id="swatches"></div>
-        </div>
-        <label class="chk"><input type="checkbox" id="lineArrow" checked> {{ _("Punta a freccia") }}</label>
-        <label class="chk"><input type="checkbox" id="lineGhost"> {{ _("Biglia fantasma in fondo") }}</label>
-        <div class="row" style="margin-top:4px">
-          <button class="btn wide" id="finishLine">{{ _("Chiudi linea") }}</button>
-        </div>
-      </div>
-
-      <div class="sec" id="sec-tavolo">
-        <h2>{{ _("Tavolo") }}</h2>
-        <div class="field">
-          <span>{{ _("Panno") }}</span>
-          <div class="cloths" id="cloths"></div>
-        </div>
-        <label class="chk"><input type="checkbox" id="showGrid" checked> {{ _("Griglia dei diamanti") }}</label>
-        <label class="chk"><input type="checkbox" id="showSub"> {{ _("Griglia ¼ di diamante") }}</label>
-        <label class="chk"><input type="checkbox" id="showMarks" checked> {{ _("Punti e linee standard") }}</label>
-        <div class="field">
-          <span>{{ _("Aggancio alla griglia") }}</span>
-          <select id="snapSel">
-            <option value="quarter" selected>{{ _("¼ di diamante") }}</option>
-            <option value="half">{{ _("½ diamante") }}</option>
-            <option value="full">{{ _("1 diamante") }}</option>
-            <option value="off">{{ _("nessuno") }}</option>
-          </select>
-        </div>
-        <div class="field">
-          <span>{{ _("Orientamento") }}</span>
-          <select id="orientSel">
-            <option value="h" selected>{{ _("Orizzontale") }}</option>
-            <option value="v">{{ _("Verticale") }}</option>
-          </select>
-        </div>
-        <div class="field">
-          <span>{{ _("Titolo del diagramma") }}</span>
-          <input type="text" id="titleInput" placeholder="{{ _('es. Esercizio 1 — Stop shot') }}">
-        </div>
-      </div>
-
-      <div class="sec" id="sec-posizioni">
-        <h2 data-help="drill-posizioni-standard">{{ _("Posizioni standard") }}</h2>
-        <div class="row">
-          <button class="btn wide" data-preset="rack9">{{ _("Triangolo 9-ball") }}</button>
-          <button class="btn wide" data-preset="rack8">{{ _("Triangolo 8-ball") }}</button>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <button class="btn wide" data-preset="rack10">{{ _("Triangolo 10-ball") }}</button>
-          <button class="btn wide" data-preset="break9">{{ _("Break 9-ball") }}</button>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <button class="btn wide" data-preset="wagon">{{ _("Wagon wheel") }}</button>
-          <button class="btn wide" data-preset="line">{{ _("Linea di stop") }}</button>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <button class="btn wide" data-preset="lshape">{{ _("Esercizio a L") }}</button>
-          <button class="btn wide" data-preset="clear">{{ _("Svuota") }}</button>
-        </div>
-      </div>
-
-      {# Il pannello «Esporta» del tool autonomo non c'è.
-
-         Lì aveva senso: era una pagina a sé, e l'unico modo di portarsi via il
-         disegno era scaricarlo. Qui il builder è dentro l'applicazione e serve
-         a una cosa sola — mettere il drill nel catalogo. Un pulsante che
-         scarica un PNG o un JSON non porterebbe da nessuna parte, e accanto a
-         «Salva il drill» sarebbe pure un tranello: si crede di aver
-         pubblicato, e invece si ha un file nei download. #}
-
-    </div>
-
-    <div id="stage"></div>
-  </main>
-
-  <div id="toast"></div>
-  </div>
-
-  {# ---------- Cosa serve all'app, oltre al disegno ---------- #}
-  <form id="drillSaveForm" class="c7-card c7-stack" autocomplete="off">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-    {# Un drill che si sta modificando ha i suoi valori; uno nuovo eredita
-       quelli scritti nel modulo di creazione, se si e' arrivati da li'. #}
-    {% set drill_title = challenge.title if challenge else (prefill.title if prefill) %}
-    {% set drill_text = challenge.description if challenge else (prefill.description if prefill) %}
-    {% set drill_pass_fail = challenge.pass_fail_only if challenge else (prefill and prefill.pass_fail_only) %}
-    {% set drill_max = challenge.max_score if challenge else (prefill.max_score if prefill) %}
-
-    <div>
-      <label for="drillTitle" class="form-label" data-help="challenge-titolo">{{ _("Titolo") }}</label>
-      <input type="text" class="form-control" id="drillTitle" name="title" maxlength="120"
-             placeholder="{{ _('es. Progressione lungo sponda') }}" value="{{ drill_title or '' }}">
-      <div class="c7-kicker" style="margin-top:6px">
-        {{ _("Facoltativo: senza, l'esercizio prende il suo numero progressivo.") }}
-      </div>
-    </div>
-
-    <div>
-      <label for="drillDescription" class="form-label" data-help="drill-istruzioni">{{ _("Istruzioni per chi la esegue") }}</label>
-      {# Nessun `maxlength`: la colonna e' TEXT, e il tetto di 1000 caratteri
-         era del solo modulo. #}
-      <textarea class="form-control" id="drillDescription" name="description" rows="6" required
-                placeholder="{{ _('Come si dispongono le bilie e come si conta il punteggio') }}">{{ drill_text or '' }}</textarea>
-      <div class="c7-kicker" style="margin-top:6px">
-        {{ _("Il disegno mostra la disposizione; qui si scrive la regola.") }}
-      </div>
-    </div>
-
-    {# Con estrazione i punti li danno gli esiti scritti nel modulo: qui non c'è
-       niente da scegliere. #}
-    {% if prefill and prefill.recording_mode == 'draw' %}
-    <input type="hidden" name="scoring_type" value="draw">
-    <input type="hidden" name="shots_count" value="{{ prefill.shots_count or '' }}">
-    <input type="hidden" name="draw_sources" value="{{ prefill.draw_sources_text }}">
-    <input type="hidden" name="draw_outcomes" value="{{ prefill.draw_outcomes_text }}">
-    {% else %}
-    <div>
-      <label for="drillScoring" class="form-label">{{ _("Come si conta") }}</label>
-      <select class="form-select" id="drillScoring" name="pass_fail_only">
-        <option value="false" {% if not drill_pass_fail %}selected{% endif %}>
-          {{ _("A punteggio") }}
-        </option>
-        <option value="true" {% if drill_pass_fail %}selected{% endif %}>
-          {{ _("Superato o non superato") }}
-        </option>
-      </select>
-    </div>
-
-    {# Solo per gli esercizi a punteggio, e facoltativo: senza tetto la prova
-       si ripete finche' si sbaglia, ed e' un caso legittimo. #}
-    <div id="drillMaxRow" {% if drill_pass_fail %}style="display:none"{% endif %}>
-      <label for="drillMaxScore" class="form-label" data-help="challenge-punteggio-massimo">{{ _("Punteggio massimo") }}</label>
-      <input type="number" class="form-control" id="drillMaxScore" name="max_score"
-             min="1" max="999" inputmode="numeric"
-             placeholder="{{ _('es. 15') }}" value="{{ drill_max if drill_max is not none else '' }}">
-      <div class="c7-kicker" style="margin-top:6px">
-        {{ _("Facoltativo. Lascialo vuoto se la prova non ha un tetto.") }}
-      </div>
-    </div>
-    {% endif %}
-
-    {% if not challenge %}
-    {% with draft = prefill %}{% include "challenge/_cosa_allena.html" %}{% endwith %}
-    {# Scritti nel modulo, prima di passare al disegno: qui non si vedono, ma
-       si salvano. #}
-    <input type="hidden" name="family" value="{{ prefill.family or '' }}">
-    <input type="hidden" name="family_step" value="{{ prefill.family_step or '' }}">
-    <input type="hidden" name="cue_ball_reset" value="{{ '' if prefill.cue_ball_reset is none else ('1' if prefill.cue_ball_reset else '0') }}">
-    {% for variante in prefill.variants %}
-    <input type="hidden" name="variant_id" value="">
-    <input type="hidden" name="variant_label" value="{{ variante.label }}">
-    <input type="hidden" name="variant_mirrored" value="{{ '1' if variante.mirrored else '0' }}">
-    {% endfor %}
-    {% endif %}
-  </form>
-</div>
-
-<div class="c7-actionbar">
-  <button type="button" class="btn btn-primary w-100" id="saveDrillBtn">
-    <i class="fas fa-floppy-disk"></i>&nbsp;<span id="saveDrillLabel">
-      {{- _("Salva l'esercizio") if not challenge else _("Salva le modifiche") -}}
-    </span>
-  </button>
-  <a href="{{ cancel_url }}" class="btn btn-secondary c7-btn-narrow">{{ _("Annulla") }}</a>
-</div>
+{% set disegnatore_comando %}
+<button type="button" class="btn btn-success" id="salvaDisegno">{{ _("Salva il disegno") }}</button>
+{% endset %}
+{% include "challenge/_disegnatore.html" %}
 {% endblock %}
 
 {% block scripts %}
-{# Le parole che il builder compone da solo. Devono stare **prima** dello
-   script: `FORCE_PRESETS` è un `const` valutato al caricamento, quindi un
-   dizionario definito dopo arriverebbe tardi e quelle cinque etichette
-   resterebbero in italiano — le uniche, il che è peggio di tutte.
-
-   Stanno qui e non nel file .js perché `babel.cfg` estrae solo da `.py` e
-   `.html`: una stringa scritta là non passerebbe mai da `_()`. #}
-<script>
-window.DRILL_BUILDER_I18N = {
-    forceTouch: {{ _("tocco")|tojson }},
-    forceSoft: {{ _("piano")|tojson }},
-    forceMedium: {{ _("medio")|tojson }},
-    forceHard: {{ _("forte")|tojson }},
-    forceBreak: {{ _("spacco")|tojson }},
-    hintTool: {{ _("Attiva Tiro: la traiettoria segue il puntatore e si ricalcola in tempo reale.")|tojson }},
-    hintAiming: {{ _("Muovi per mirare. Premi e rilascia per fissare; tieni premuto e trascina per la mira fine. Esc annulla.")|tojson }},
-    hintPick: {{ _("Clicca la biglia da giocare per iniziare a mirare. Clicca un tiro esistente per correggerlo.")|tojson }},
-    toastPickBall: {{ _("Clicca una biglia per iniziare a mirare")|tojson }},
-    {# Le due domande dello strumento «Testo». Sono `prompt()` del browser, ed
-       erano rimaste in italiano in ogni lingua: il giro da `T_` le rendeva
-       traducibili, ma nessuno le ci aveva fatte passare. #}
-    textNew: {{ _("Testo da inserire:")|tojson }},
-    textEdit: {{ _("Testo:")|tojson }},
-    calloutNew: {{ _("Didascalia:")|tojson }},
-    calloutEdit: {{ _("Didascalia:")|tojson }},
-    toastOneTarget: {{ _("C'è già un bersaglio: toglilo prima")|tojson }},
-    ballCue: {{ _("Battente")|tojson }},
-    ballGhost: {{ _("Biglia fantasma")|tojson }},
-    ballN: {{ _("Biglia")|tojson }},
-    shotN: {{ _("Tiro")|tojson }},
-    force: {{ _("forza")|tojson }},
-    up: {{ _("alto")|tojson }},
-    down: {{ _("basso")|tojson }},
-    leftShort: {{ _("sx")|tojson }},
-    rightShort: {{ _("dx")|tojson }},
-    vertical: {{ _("verticale")|tojson }},
-    lateral: {{ _("laterale")|tojson }},
-    center: {{ _("centro")|tojson }},
-    right: {{ _("destro")|tojson }},
-    left: {{ _("sinistro")|tojson }},
-    spinMax: {{ _("1 = massimo effetto utile")|tojson }}
-};
-</script>
-<script src="{{ url_for('static', filename='js/exercise-profile.js') }}?v={{ config.ASSET_VERSION }}"></script>
-<script src="{{ url_for('static', filename='js/drill-builder.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Se stiamo modificando, il disegno di prima torna sul tavolo. Senza
-    // questo "modifica" vorrebbe dire ridisegnare da capo, che e' il motivo
-    // per cui la scena viene salvata.
-    const preloaded = {{ (challenge.diagram_scene or '')|tojson }};
-    if (preloaded) {
-        try { window.DrillBuilder.load(JSON.parse(preloaded)); }
-        catch (e) { showError({{ _("Il disegno salvato non si è potuto ricaricare.")|tojson }}); }
-    }
+    const salvato = {{ (challenge.diagram_scene or '')|tojson }};
+    let caricato = false;
+    try { caricato = window.DrillBuilder.load(JSON.parse(salvato)); } catch (e) { /* lo si dice sotto */ }
+    if (!caricato) showError({{ _("Il disegno salvato non si è potuto ricaricare.")|tojson }});
 
-    // Il tetto vale solo per gli esercizi a punteggio: cambiando tipo sparisce
-    // e si svuota, cosi' un numero scritto prima di cambiare idea non resta
-    // nel modulo pronto a tornare a galla.
-    const scoring = document.getElementById('drillScoring');
-    const maxRow = document.getElementById('drillMaxRow');
-    const maxInput = document.getElementById('drillMaxScore');
-    if (scoring) scoring.addEventListener('change', function () {
-        const aPunteggio = this.value !== 'true';
-        maxRow.style.display = aPunteggio ? '' : 'none';
-        if (!aPunteggio) maxInput.value = '';
-    });
-
-    const btn = document.getElementById('saveDrillBtn');
-    const label = document.getElementById('saveDrillLabel');
-    const form = document.getElementById('drillSaveForm');
-    const saveUrl = {{ save_url|tojson }};
+    const btn = document.getElementById('salvaDisegno');
+    const parole = btn.textContent;
+    function fermo(errore) { showError(errore); btn.disabled = false; btn.textContent = parole; }
 
     btn.addEventListener('click', function () {
-        const description = form.querySelector('#drillDescription').value.trim();
-        if (!description) {
-            showError({{ _("Servono le istruzioni: il disegno da solo non dice come si conta.")|tojson }});
-            return;
-        }
         if (window.DrillBuilder.isEmpty()) {
             showError({{ _("Il tavolo è vuoto: disponi almeno una bilia.")|tojson }});
             return;
         }
-
         btn.disabled = true;
-        const previous = label.textContent;
-        label.textContent = {{ _("Salvo…")|tojson }};
-
-        // L'immagine si genera qui, dal disegno vero: e' l'unico posto che sa
+        btn.textContent = {{ _("Salvo…")|tojson }};
+        // L'immagine si genera qui, dal disegno vero: è l'unico posto che sa
         // come va reso. Il server la riceve come un normale caricamento.
         window.DrillBuilder.png(2, function (blob) {
-            if (!blob) {
-                showError({{ _("Non è stato possibile generare l'immagine dell'esercizio.")|tojson }});
-                btn.disabled = false; label.textContent = previous;
-                return;
-            }
-            const payload = new FormData(form);
-            payload.append('diagram_scene', JSON.stringify(window.DrillBuilder.scene()));
-            payload.append('image', blob, 'drill.jpg');
-
-            fetch(saveUrl, {
+            if (!blob) return fermo({{ _("Non è stato possibile generare l'immagine dell'esercizio.")|tojson }});
+            const invio = new FormData();
+            invio.append('diagram_scene', JSON.stringify(window.DrillBuilder.scene()));
+            invio.append('image', blob, 'disegno.jpg');
+            fetch({{ save_url|tojson }}, {
                 method: 'POST',
                 headers: {'X-CSRFToken': csrfToken(), 'X-Requested-With': 'XMLHttpRequest'},
-                body: payload
+                body: invio
             })
             .then(r => r.json())
             .then(data => {
-                if (!data.success) {
-                    showError(data.error || {{ _("Non è stato possibile salvare l'esercizio.")|tojson }});
-                    btn.disabled = false; label.textContent = previous;
-                    return;
-                }
-                window.location.href = data.redirect_url;
+                if (data.success) window.location.href = data.redirect_url;
+                else fermo(data.error || {{ _("Non è stato possibile salvare l'esercizio.")|tojson }});
             })
-            .catch(err => {
-                console.error('Error saving drill:', err);
-                showError({{ _("Non è stato possibile salvare l'esercizio. Riprova.")|tojson }});
-                btn.disabled = false; label.textContent = previous;
-            });
+            .catch(() => fermo({{ _("Non è stato possibile salvare l'esercizio. Riprova.")|tojson }}));
         });
     });
 });

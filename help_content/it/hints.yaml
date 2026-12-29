@@ -673,10 +673,10 @@ hints:
     section: catalogo
 
   - id: challenge.titolo
-    label: "Titolo"
+    label: "Come si chiama"
     short: "Il nome con cui la prova compare ovunque. È facoltativo: senza, prende il suo numero — «Esercizio 12»."
     anchor: challenge-titolo
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
     page: challenge
     section: crearle
 
@@ -820,7 +820,7 @@ hints:
     label: "Cosa allena"
     short: "Le abilità che l'esercizio mette alla prova, al più tre: è da qui che il catalogo lo fa trovare a chi cerca «qualcosa sulla posizione». Se non lo sai, lascia vuoto."
     anchor: challenge-abilita
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
     page: challenge
     section: crearle
 
@@ -828,15 +828,15 @@ hints:
     label: "Con che gesto"
     short: "I colpi con cui si esegue: stop, draw, follow… Quanti ne servono, anche nessuno. È un secondo modo di cercare, diverso da «cosa allena»."
     anchor: challenge-gesto
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
     page: challenge
     section: crearle
 
   - id: challenge.livello
-    label: "Livello"
+    label: "Quanto è difficile"
     short: "Quanto è difficile secondo te, da 1 (per chi comincia) a 5. Tocca di nuovo la cifra accesa per non dichiararlo."
     anchor: challenge-livello
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.diagram_builder]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
     page: challenge
     section: crearle
 
@@ -853,7 +853,7 @@ hints:
     label: "Punteggio massimo"
     short: "Fin dove si può arrivare. Facoltativo: lascialo vuoto per le prove che si ripetono finché non sbagli, dove un massimo non esiste."
     anchor: challenge-punteggio-massimo
-    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge, challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
     page: challenge
     section: due_tipi
 
@@ -913,13 +913,21 @@ hints:
     page: challenge
     section: allenarsi
 
-  - id: drill.disegna
-    label: "Disegna l'esercizio"
-    short: "Se la foto del tavolo non ce l'hai, l'esercizio si disegna: disponi le bilie, tracci il tiro, e l'immagine la genera il disegno."
-    anchor: drill-disegna
+  - id: esercizio.passi
+    label: "I tre passi"
+    short: "Il tavolo, le parole, come si conta. Toccane uno per tornarci: quello che hai fatto resta, e la bozza si salva da sola."
+    anchor: esercizio-passi
     screens: [challenge.create_challenge]
     page: challenge
-    section: disegnare
+    section: crearle
+
+  - id: esercizio.provalo
+    label: "Provalo"
+    short: "L'esercizio come lo vedrà chi lo fa, coi punti veri. Non salva niente: serve a capire se le istruzioni bastano."
+    anchor: esercizio-provalo
+    screens: [challenge.create_challenge]
+    page: challenge
+    section: crearle
 
   - id: drill.modifica_disegno
     label: "Modifica il disegno"
@@ -931,9 +939,17 @@ hints:
 
   - id: drill.strumento
     label: "Gli strumenti"
-    short: "Uno alla volta, e quello attivo è scuro: «Sposta» sistema, «Tiro» disegna un tiro, «Linea» traccia un percorso, «Testo» scrive. Su telefono sono la striscia sotto al tavolo, e scorre di lato."
+    short: "Uno alla volta, e quello acceso è scuro. «Bilia» mette le bilie e sposta quello che c'è già, «Tiro» si trascina dalla bilia alla mira. Sul telefono gli altri stanno dietro «Altro»."
     anchor: drill-strumento
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
+    page: disegnare_un_drill
+    section: strumenti
+
+  - id: drill.fantasma
+    label: "La bilia fantasma"
+    short: "Una bilia tratteggiata: segna il punto dove una bilia dovrebbe arrivare. Non conta per il punteggio."
+    anchor: drill-fantasma
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -941,7 +957,7 @@ hints:
     label: "Il bersaglio"
     short: "Dove la bianca deve fermarsi, in due forme: i cerchi chiedono quanto vicino, il riquadro dentro o fuori. Ce n'è uno per disegno, e con un bersaglio l'esercizio si può registrare colpo per colpo."
     anchor: drill-bersaglio
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -949,7 +965,7 @@ hints:
     label: "Vale per il punteggio"
     short: "Fa di questo riquadro il bersaglio: fermarsi dentro vale i punti che scegli, fuori vale zero. I riquadri possono essere tanti, quello che vale punti uno solo."
     anchor: drill-riquadro-punteggio
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -957,7 +973,7 @@ hints:
     label: "Le posizioni numerate"
     short: "Una scala ordinata, non numeri sparsi: ogni tocco aggiunge la posizione dopo quella scelta, e i numeri si rifanno da soli. Possono stare anche sulla sponda, fuori dal panno."
     anchor: drill-posizioni
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -965,7 +981,7 @@ hints:
     label: "Il tratto di sponda"
     short: "Evidenzia il pezzo di sponda che conta — «fermati fra il secondo e il quarto diamante». Scorre lungo la sua sponda e non la lascia."
     anchor: drill-sponda
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -973,7 +989,7 @@ hints:
     label: "L'inquadratura"
     short: "Si disegna sempre sul tavolo intero: la cornice decide solo cosa finisce nell'immagine. Le bilie che restano fuori non si perdono, se un giorno la allarghi."
     anchor: drill-inquadratura
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
@@ -981,15 +997,15 @@ hints:
     label: "Il richiamo"
     short: "Una didascalia legata al punto che commenta: sposti l'una o l'altro e il filo resta attaccato. Due tocchi sulla didascalia per cambiarla."
     anchor: drill-richiamo
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: strumenti
 
   - id: drill.calamite
-    label: "Calamite sponda e biglie"
+    label: "Calamite sponda e bilie"
     short: "La bilia si aggancia da sola a griglia, sponda e altre bilie. Togli il segno di spunta — o tieni premuto Alt — se ti sposta dove non vuoi."
     anchor: drill-calamite
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: bilie
 
@@ -997,7 +1013,7 @@ hints:
     label: "Punto di impatto sulla bianca"
     short: "Il cerchio è la bianca vista di fronte: tocca dove la colpisce la stecca. In mezzo è pieno, in alto o in basso è effetto, ai lati è laterale."
     anchor: drill-punto-impatto
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: tiro
 
@@ -1005,25 +1021,25 @@ hints:
     label: "Forza"
     short: "Quanto forte si colpisce. A forza 30 la bilia percorre due lunghezze di tavolo, e il cerchio tratteggiato segna dove si ferma."
     anchor: drill-forza
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: tiro
 
   - id: drill.posizioni_standard
-    label: "Posizioni standard"
-    short: "Otto disposizioni già pronte, dai triangoli al wagon wheel. Sostituiscono quel che c'è sul tavolo: se sbagli, «Annulla mossa» rimette tutto."
+    label: "Posizioni già pronte"
+    short: "Otto disposizioni già pronte, dai triangoli al wagon wheel. Sostituiscono quel che c'è sul tavolo: se sbagli, la freccia indietro rimette tutto."
     anchor: drill-posizioni-standard
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
+    screens: [challenge.create_challenge, challenge.edit_diagram]
     page: disegnare_un_drill
     section: posizioni
 
   - id: drill.istruzioni
-    label: "Istruzioni per chi la esegue"
+    label: "Cosa si deve fare"
     short: "Il disegno mostra la disposizione, non la regola: come si conta il punteggio va scritto qui, a parole. Senza, l'esercizio non si salva."
     anchor: drill-istruzioni
-    screens: [challenge.diagram_builder, challenge.edit_diagram]
-    page: disegnare_un_drill
-    section: salvare
+    screens: [challenge.create_challenge, challenge.edit_challenge, challenge.duplicate_challenge]
+    page: challenge
+    section: crearle
 
   # --- Avvio rapido delle sfide individuali (issue #176) --------------------
   - id: sfida.avvio_rapido

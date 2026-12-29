@@ -120,6 +120,19 @@ def test_su_telefono_il_disegnatore_non_e_un_riquadro_ad_altezza_fissa():
     )
 
 
+def test_da_computer_gli_altri_strumenti_sono_in_vista():
+    """«Altro» sul computer non c'è: le sue sezioni si vedono senza aprirlo.
+
+    La regola che le mostra deve pesare quanto quella che nasconde le sezioni
+    spente, `:not(.is-attiva)`: senza, linea, testo e posizioni pronte non
+    erano raggiungibili da nessuna parte.
+    """
+    css = _strip_comments(CSS.read_text(encoding="utf-8"))
+    da_lg = css[css.index("@media (min-width:992px)") :]
+    assert ".sec[data-sezione=altro]:not(.is-attiva){display:block}" in da_lg
+    assert ".tool--altro{display:none}" in da_lg
+
+
 @pytest.mark.parametrize("pericoloso", ["body{", "html,body{", "*{", ".btn{"])
 def test_nessuna_regola_globale_del_tool_originale(pericoloso):
     """Le firme del file autonomo: se ricompaiono, è stato incollato grezzo."""
@@ -146,7 +159,10 @@ def test_nessuna_regola_globale_del_tool_originale(pericoloso):
 
 JS = Path(__file__).resolve().parents[3] / "static" / "js" / "drill-builder.js"
 TEMPLATE = (
-    Path(__file__).resolve().parents[3] / "templates" / "challenge" / "builder.html"
+    Path(__file__).resolve().parents[3]
+    / "templates"
+    / "challenge"
+    / "_disegnatore.html"
 )
 
 

@@ -1,0 +1,376 @@
+{% import "components/_bilie.html" as bilie %}
+{# Il disegnatore: il tavolo, e gli strumenti per disporci le bilie.
+
+   Lo usano due pagine, il primo passo di un esercizio nuovo (`nuovo.html`) e
+   «Modifica il disegno» (`builder.html`). Chi lo include può passare
+   `disegnatore_comando`, il markup del comando che chiude la schermata: sta
+   nella stessa riga di «annulla mossa», in fondo. `disegnatore_foto` è l'altra
+   strada, a fianco del consiglio finché il tavolo è vuoto.
+
+   Sul telefono il tavolo riempie lo schermo e sotto c'è un foglio: una riga che
+   dice cosa succede toccando, le proprietà di **una** cosa alla volta (le
+   sceglie `sezioneAperta` nel JavaScript) e i cinque strumenti che servono
+   quasi sempre. Gli altri stanno dietro «Altro». Da lg gli stessi elementi
+   diventano una colonna a fianco del tavolo, con tutti gli strumenti in vista.
+
+   Gli `id` sui riquadri sono gli appigli dei ritagli di
+   `help_content/screenshots.yaml`. Il foglio di stile è confinato sotto
+   `.drill-builder`: senza confine ridisegnerebbe ogni `.btn` dell'app. #}
+<div class="drill-builder">
+  <main>
+    <div id="panel">
+      <div class="db-riga"><p id="consiglio" role="status"></p>{{ disegnatore_foto or '' }}</div>
+
+      <div class="sec" id="sec-strumenti">
+        <div class="tools tools--primi" data-help="drill-strumento">
+          <button type="button" class="btn tool" data-tool="select">
+            <span class="db-bilia" aria-hidden="true">{{ bilie.una(5) }}</span><span>{{ _("Bilia") }}</span></button>
+          <button type="button" class="btn tool" data-tool="shot">
+            <i class="fas fa-arrow-trend-up" aria-hidden="true"></i><span>{{ _("Tiro") }}</span></button>
+          <button type="button" class="btn tool" data-tool="ghost" data-help="drill-fantasma">
+            <i class="far fa-circle" aria-hidden="true"></i><span>{{ _("Fantasma") }}</span></button>
+          <button type="button" class="btn tool" data-tool="target" data-help="drill-bersaglio">
+            <i class="fas fa-bullseye" aria-hidden="true"></i><span>{{ _("Bersaglio") }}</span></button>
+          <button type="button" class="btn tool tool--altro" data-tool="altro">
+            <i class="fas fa-ellipsis" aria-hidden="true"></i><span>{{ _("Altro") }}</span></button>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="altro" id="sec-altri">
+        <div class="tools">
+          <button type="button" class="btn tool" data-tool="line">
+            <i class="fas fa-pen-nib" aria-hidden="true"></i><span>{{ _("Linea") }}</span></button>
+          <button type="button" class="btn tool" data-tool="text">
+            <i class="fas fa-font" aria-hidden="true"></i><span>{{ _("Testo") }}</span></button>
+          <button type="button" class="btn tool" data-tool="positions" data-help="drill-posizioni">
+            <i class="fas fa-list-ol" aria-hidden="true"></i><span>{{ _("Posizioni") }}</span></button>
+          <button type="button" class="btn tool" data-tool="callout" data-help="drill-richiamo">
+            <i class="fas fa-comment-dots" aria-hidden="true"></i><span>{{ _("Richiamo") }}</span></button>
+          <button type="button" class="btn tool" data-tool="marker">
+            <i class="far fa-circle-dot" aria-hidden="true"></i><span>{{ _("Marcatore") }}</span></button>
+          <button type="button" class="btn tool" data-tool="rail" data-help="drill-sponda">
+            <i class="fas fa-grip-lines" aria-hidden="true"></i><span>{{ _("Sponda") }}</span></button>
+          <button type="button" class="btn tool" data-tool="frame" data-help="drill-inquadratura">
+            <i class="far fa-image" aria-hidden="true"></i><span>{{ _("Inquadratura") }}</span></button>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="bilie" id="sec-bilie">
+        <h2>{{ _("Bilie") }}</h2>
+        <div id="palette"></div>
+        <details class="db-piega" id="regola-bilie">
+          <summary>{{ _("Calamite e dimensione") }}</summary>
+        <label class="chk" style="margin-top:6px" data-help="drill-calamite"><input type="checkbox" id="magnets" checked> {{ _("Calamite sponda e bilie") }}</label>
+        <div class="field">
+          <span>{{ _("Dimensione delle bilie") }}</span>
+          <select id="ballScale">
+            <option value="1" selected>{{ _("in scala reale — 2,25″") }}</option>
+            <option value="1.15">+15% ({{ _("più leggibile") }})</option>
+            <option value="1.3">+30% ({{ _("stile diagramma") }})</option>
+          </select>
+        </div>
+        <p class="tip">{{ _("Scegli una bilia, poi clicca sul tavolo. Si aggancia alla griglia, alla sponda e a contatto con le altre; un movimento fine resta libero.") }} <kbd>{{ _("Alt") }}</kbd> {{ _("disattiva ogni aggancio.") }}</p>
+        </details>
+      </div>
+
+      <div class="sec" data-sezione="tiro" id="sec-tiro">
+        <h2>{{ _("Tiro") }}</h2>
+        <div class="field">
+          <span data-help="drill-forza">{{ _("Forza") }} — <b id="forceVal">30% · {{ _("medio") }}</b></span>
+          <input type="range" id="force" min="5" max="100" step="5" value="30">
+        </div>
+        <div class="row" id="forcePresets"></div>
+        <details class="db-piega" id="regola-tiro">
+          <summary>{{ _("Effetto, stecca e cosa si vede") }}</summary>
+        <div class="field"><span data-help="drill-punto-impatto">{{ _("Punto di impatto sulla bianca") }}</span></div>
+        <div id="tipwrap">
+          <svg id="tipsvg" viewBox="-52 -52 104 104"></svg>
+          <div id="tipinfo"></div>
+        </div>
+
+        <div class="field">
+          <span>{{ _("Inclinazione stecca") }} — <b id="elevVal">0°</b></span>
+          <input type="range" id="elev" min="0" max="60" step="5" value="0">
+        </div>
+
+        <p class="tip" style="margin-top:6px">{{ _("A forza 30 la bilia percorre due lunghezze di tavolo. Il percorso cresce con il quadrato della forza, si divide fra le bilie all'impatto e cala a ogni sponda; il cerchio tratteggiato segna il punto di arresto.") }}</p>
+
+        <label class="chk"><input type="checkbox" id="pocketSnap" checked> {{ _("Aggancia la mira alla buca") }}</label>
+        <p class="tip" style="margin-top:2px">{{ _("Tieni premuto e trascina per mirare libero, senza aggancio.") }}</p>
+        <label class="chk"><input type="checkbox" id="showPost" checked> {{ _("Traiettoria della bianca") }}</label>
+        <label class="chk"><input type="checkbox" id="showObj" checked> {{ _("Traiettorie delle altre bilie") }}</label>
+        <label class="chk"><input type="checkbox" id="showStick" checked> {{ _("Stecca sul tavolo") }}</label>
+        <label class="chk"><input type="checkbox" id="showCard" checked> {{ _("Scheda del tiro sotto al tavolo") }}</label>
+        <label class="chk"><input type="checkbox" id="showAngle"> {{ _("Etichetta dell'angolo di taglio") }}</label>
+        </details>
+      </div>
+
+      <div class="sec" data-sezione="bersaglio" id="sec-bersaglio">
+        <h2>{{ _("Bersaglio") }}</h2>
+        <div class="row">
+          <button class="btn wide shape" type="button" data-shape="rings">
+            <b>{{ _("Cerchi") }}</b><small>{{ _("quanto vicino") }}</small></button>
+          <button class="btn wide shape" type="button" data-shape="zone">
+            <b>{{ _("Riquadro") }}</b><small>{{ _("dentro o fuori") }}</small></button>
+        </div>
+        <p class="tip" id="targetEmpty">
+          <span data-shape-tip="rings">{{ _("Tocca il panno dove la bianca deve fermarsi. Ce n'è uno per disegno: un secondo tocco lo sposta.") }}</span>
+          <span data-shape-tip="zone" hidden>{{ _("Tocca il panno: nasce un riquadro da 2 × 1 diamanti. Puoi metterne quanti ne servono, e trascinarne gli angoli.") }}</span>
+        </p>
+
+        {# Il riquadro selezionato. Le misure sono in diamanti a passi di un
+           quarto, come la griglia e come gli schemi da cui viene la notazione. #}
+        <div id="zoneControls" hidden>
+          <div class="field db-passo">
+            <span>{{ _("Largo") }} — <b id="zoneW">2</b> <span class="tip" style="display:inline">{{ _("in diamanti · passi da ¼") }}</span></span>
+            <div class="row">
+              <button class="btn wide ghostbtn" type="button" id="zoneWMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
+              <button class="btn wide ghostbtn" type="button" id="zoneWPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
+            </div>
+          </div>
+          <div class="field db-passo">
+            <span>{{ _("Alto") }} — <b id="zoneH">1</b></span>
+            <div class="row">
+              <button class="btn wide ghostbtn" type="button" id="zoneHMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
+              <button class="btn wide ghostbtn" type="button" id="zoneHPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn wide ghostbtn" type="button" id="zoneRotate">{{ _("Ruota di 90°") }}</button>
+          </div>
+          <label class="chk"><input type="checkbox" id="zoneFilled"> {{ _("Riempito") }}</label>
+          <label class="chk"><input type="checkbox" id="zoneNumber"> {{ _("Numero dentro") }}</label>
+          <label class="chk" data-help="drill-riquadro-punteggio"><input type="checkbox" id="zoneScores"> {{ _("Vale per il punteggio") }}</label>
+          <div class="field db-passo" id="zoneValueRow" hidden>
+            <span>{{ _("Punti se si ferma dentro") }} — <b id="zoneValue">1</b></span>
+            <div class="row">
+              <button class="btn wide ghostbtn" type="button" id="zoneValueMinus" aria-label="{{ _('Un punto in meno') }}">−</button>
+              <button class="btn wide ghostbtn" type="button" id="zoneValuePlus" aria-label="{{ _('Un punto in più') }}">+</button>
+            </div>
+          </div>
+          <p class="tip">{{ _("Fuori dal riquadro vale zero. Per usarlo, in «Come si conta» scegli «Dove si ferma la bianca».") }}</p>
+          <div class="row" style="margin-top:4px">
+            <button class="btn wide ghostbtn" type="button" id="zoneRemove">{{ _("Togli il riquadro") }}</button>
+          </div>
+        </div>
+
+        <div id="targetControls" hidden>
+          <div class="field">
+            <span>{{ _("Spessore degli anelli") }}</span>
+            <select id="targetStep">
+              <option value="25">{{ _("¼ di diamante") }}</option>
+              <option value="50">{{ _("½ diamante") }}</option>
+              <option value="75">{{ _("¾ di diamante") }}</option>
+              <option value="100">{{ _("1 diamante") }}</option>
+            </select>
+          </div>
+          <div class="field db-passo">
+            <span>{{ _("Anelli") }} — <b id="targetRings">3</b></span>
+            <div class="row">
+              <button class="btn wide ghostbtn" type="button" id="targetMinus" aria-label="{{ _('Un anello in meno') }}">−</button>
+              <button class="btn wide ghostbtn" type="button" id="targetPlus" aria-label="{{ _('Un anello in più') }}">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>{{ _("Punti, dal centro verso l'esterno") }}</span>
+            <div class="row target-values" id="targetValues"></div>
+          </div>
+          <p class="tip">{{ _("Fuori dagli anelli vale zero. Per usarlo, in «Come si conta» scegli «Dove si ferma la bianca».") }}</p>
+          <div class="row" style="margin-top:4px">
+            <button class="btn wide ghostbtn" type="button" id="targetRemove">{{ _("Togli il bersaglio") }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="numeri" id="sec-numeri" hidden>
+        <h2>{{ _("Posizioni numerate") }}</h2>
+        <p class="tip">{{ _("Ogni tocco aggiunge una posizione dopo quella selezionata: i numeri si rifanno da soli. Si possono mettere anche sulla sponda, fuori dal panno.") }}</p>
+        <label class="chk"><input type="checkbox" id="posReverse"> {{ _("Numera all'indietro") }}</label>
+        <div class="row" style="margin-top:4px">
+          <button class="btn wide ghostbtn" type="button" id="posRemoveLast">{{ _("Togli l'ultima") }}</button>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="sponda" id="sec-sponda" hidden>
+        <h2>{{ _("Tratto di sponda") }}</h2>
+        <div class="field db-passo">
+          <span>{{ _("Lungo") }} — <b id="railLen">2</b></span>
+          <div class="row">
+            <button class="btn wide ghostbtn" type="button" id="railMinus" aria-label="{{ _('Un quarto in meno') }}">−</button>
+            <button class="btn wide ghostbtn" type="button" id="railPlus" aria-label="{{ _('Un quarto in più') }}">+</button>
+          </div>
+        </div>
+        <p class="tip">{{ _("Scorre lungo la sua sponda e non la lascia. Per metterlo su un'altra sponda, tocca lì con lo strumento.") }}</p>
+        <div class="row" style="margin-top:4px">
+          <button class="btn wide ghostbtn" type="button" id="railRemove">{{ _("Togli il tratto") }}</button>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="inquadratura" id="sec-inquadratura">
+        <h2>{{ _("Inquadratura") }}</h2>
+        <div class="row">
+          <button class="btn wide shape" type="button" data-frame="full">
+            <b>{{ _("Tavolo") }}</b><small>{{ _("intero") }}</small></button>
+          <button class="btn wide shape" type="button" data-frame="half">
+            <b>{{ _("Mezzo") }}</b><small>{{ _("un lato corto") }}</small></button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn wide shape" type="button" data-frame="corner">
+            <b>{{ _("Angolo") }}</b><small>{{ _("un quarto") }}</small></button>
+          <button class="btn wide shape" type="button" data-frame="free">
+            <b>{{ _("Libera") }}</b><small>{{ _("trascini la cornice") }}</small></button>
+        </div>
+        <p class="tip">{{ _("Si disegna sempre sul tavolo intero: la cornice si sposta e si allarga dagli angoli, agganciata ai diamanti, e decide solo cosa si vede. Le bilie fuori restano nel disegno.") }}</p>
+        <div class="row" style="margin-top:4px">
+          <button class="btn wide ghostbtn" type="button" id="frameClear" hidden>{{ _("Togli l'inquadratura") }}</button>
+        </div>
+      </div>
+
+      <div class="sec" data-sezione="linea" id="sec-linea">
+        <h2>{{ _("Linea libera") }}</h2>
+        <div class="row">
+          {# «Linea continua» e non «Continua»: il secondo msgid è lo stesso del
+             pulsante che riprende una partita o un esercizio, e in inglese
+             quel pulsante diceva «Solid». Stesso rimedio di «Orari della
+             partita»: il progetto non usa `pgettext`. #}
+          <button type="button" class="btn wide" data-lstyle="solid">{{ _("Linea continua") }}</button>
+          <button type="button" class="btn wide" data-lstyle="dashed">{{ _("Tratteggiata") }}</button>
+        </div>
+        <div class="field">
+          <span>{{ _("Colore") }}</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="lineArrow" checked> {{ _("Punta a freccia") }}</label>
+        <label class="chk"><input type="checkbox" id="lineGhost"> {{ _("Bilia fantasma in fondo") }}</label>
+        <div class="row" style="margin-top:4px">
+          <button type="button" class="btn wide" id="finishLine">{{ _("Chiudi linea") }}</button>
+        </div>
+      </div>
+
+      <details class="sec db-piega" data-sezione="altro" id="sec-posizioni">
+        <summary data-help="drill-posizioni-standard">{{ _("Posizioni già pronte") }}</summary>
+        <div class="row">
+          <button type="button" class="btn wide" data-preset="rack9">{{ _("Triangolo 9-ball") }}</button>
+          <button type="button" class="btn wide" data-preset="rack8">{{ _("Triangolo 8-ball") }}</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="btn wide" data-preset="rack10">{{ _("Triangolo 10-ball") }}</button>
+          <button type="button" class="btn wide" data-preset="break9">{{ _("Break 9-ball") }}</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="btn wide" data-preset="wagon">{{ _("Wagon wheel") }}</button>
+          <button type="button" class="btn wide" data-preset="line">{{ _("Linea di stop") }}</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="btn wide" data-preset="lshape">{{ _("Esercizio a L") }}</button>
+          <button type="button" class="btn wide" data-preset="clear">{{ _("Svuota") }}</button>
+        </div>
+      </details>
+
+      <details class="sec db-piega" data-sezione="altro" id="sec-tavolo">
+        <summary>{{ _("Il tavolo") }}</summary>
+        <div class="field">
+          <span>{{ _("Panno") }}</span>
+          <div class="cloths" id="cloths"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="showGrid" checked> {{ _("Griglia dei diamanti") }}</label>
+        <label class="chk"><input type="checkbox" id="showSub"> {{ _("Griglia ¼ di diamante") }}</label>
+        <label class="chk"><input type="checkbox" id="showMarks" checked> {{ _("Punti e linee standard") }}</label>
+        <div class="field">
+          <span>{{ _("Aggancio alla griglia") }}</span>
+          <select id="snapSel">
+            <option value="quarter" selected>{{ _("¼ di diamante") }}</option>
+            <option value="half">{{ _("½ diamante") }}</option>
+            <option value="full">{{ _("1 diamante") }}</option>
+            <option value="off">{{ _("nessuno") }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <span>{{ _("Orientamento") }}</span>
+          <select id="orientSel">
+            <option value="h" selected>{{ _("Orizzontale") }}</option>
+            <option value="v">{{ _("Verticale") }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <span>{{ _("Titolo del diagramma") }}</span>
+          <input type="text" id="titleInput" placeholder="{{ _('es. Esercizio 1 — Stop shot') }}">
+        </div>
+      </details>
+
+      <div class="db-comandi">
+        <button type="button" class="btn db-tondo" id="undo" title="{{ _('Annulla mossa') }}" aria-label="{{ _('Annulla mossa') }}">
+          <i class="fas fa-rotate-left" aria-hidden="true"></i></button>
+        <button type="button" class="btn db-tondo db-tondo--lg" id="redo" title="{{ _('Ripeti mossa') }}" aria-label="{{ _('Ripeti mossa') }}">
+          <i class="fas fa-rotate-right" aria-hidden="true"></i></button>
+        <button type="button" class="btn db-tondo" id="del" hidden title="{{ _('Elimina') }}" aria-label="{{ _('Elimina') }}">
+          <i class="fas fa-trash-can" aria-hidden="true"></i></button>
+        {{ disegnatore_comando or '' }}
+      </div>
+    </div>
+
+    <div id="stage"></div>
+  </main>
+
+  <dialog id="chiedi" class="db-chiedi">
+    <form method="dialog">
+      <label for="chiediTesto"></label>
+      <input type="text" id="chiediTesto" autocomplete="off">
+      <div class="row">
+        <button class="btn wide" value="">{{ _("Annulla") }}</button>
+        <button class="btn wide on" value="ok">{{ _("Va bene") }}</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+</div>
+
+{# Le parole che il disegnatore compone da solo. Stanno qui e non nel file .js
+   perché `babel.cfg` estrae solo da `.py` e `.html`, e **prima** dello script
+   perché le etichette della forza si leggono al caricamento. #}
+<script>
+window.DRILL_BUILDER_I18N = {
+    forceTouch: {{ _("tocco")|tojson }},
+    forceSoft: {{ _("piano")|tojson }},
+    forceMedium: {{ _("medio")|tojson }},
+    forceHard: {{ _("forte")|tojson }},
+    forceBreak: {{ _("spacco")|tojson }},
+    toastPickBall: {{ _("Tocca prima la bilia da tirare")|tojson }},
+    tipAltro: {{ _("Gli altri strumenti, il tavolo e le posizioni già pronte.")|tojson }},
+    tipMira: {{ _("Lascia dove vuoi tirare. Per correggere, tieni premuto e trascina.")|tojson }},
+    tipTiro: {{ _("Tocca la bilia da tirare e trascina verso la mira.")|tojson }},
+    tipRiquadro: {{ _("Tocca dove va il riquadro.")|tojson }},
+    tipBersaglio: {{ _("Tocca dove la bianca deve fermarsi.")|tojson }},
+    tipLinea: {{ _("Un tocco per ogni punto, poi «Chiudi linea».")|tojson }},
+    tipTesto: {{ _("Tocca dove va la scritta.")|tojson }},
+    tipRichiamo: {{ _("Tocca il punto da spiegare.")|tojson }},
+    tipNumeri: {{ _("Ogni tocco mette il numero dopo.")|tojson }},
+    tipMarcatore: {{ _("Tocca il punto da segnare.")|tojson }},
+    tipSponda: {{ _("Tocca la sponda che conta.")|tojson }},
+    tipCornice: {{ _("Trascina la cornice dagli angoli: decide cosa si vede.")|tojson }},
+    tipFantasma: {{ _("Tocca dove arriva la bianca: resta una bilia tratteggiata.")|tojson }},
+    tipBianca: {{ _("Tocca il tavolo dove parte la bianca.")|tojson }},
+    tipBilia: {{ _("Tocca dove va la bilia, o trascina quelle già messe.")|tojson }},
+    tipSposta: {{ _("Scegli una bilia, o trascina quelle sul tavolo.")|tojson }},
+    textNew: {{ _("Testo da inserire:")|tojson }},
+    textEdit: {{ _("Testo:")|tojson }},
+    calloutNew: {{ _("Didascalia:")|tojson }},
+    calloutEdit: {{ _("Didascalia:")|tojson }},
+    toastOneTarget: {{ _("C'è già un bersaglio: toglilo prima")|tojson }},
+    ballCue: {{ _("Battente")|tojson }},
+    ballN: {{ _("Bilia")|tojson }},
+    shotN: {{ _("Tiro")|tojson }},
+    force: {{ _("forza")|tojson }},
+    up: {{ _("alto")|tojson }},
+    down: {{ _("basso")|tojson }},
+    leftShort: {{ _("sx")|tojson }},
+    rightShort: {{ _("dx")|tojson }},
+    vertical: {{ _("verticale")|tojson }},
+    lateral: {{ _("laterale")|tojson }},
+    center: {{ _("centro")|tojson }},
+    right: {{ _("destro")|tojson }},
+    left: {{ _("sinistro")|tojson }},
+    spinMax: {{ _("1 = massimo effetto utile")|tojson }}
+};
+</script>
+<script src="{{ url_for('static', filename='js/drill-builder.js') }}?v={{ config.ASSET_VERSION }}"></script>

@@ -146,9 +146,17 @@ html { scroll-behavior: auto !important; }
 #
 # `.c7-exam-dock` fa lo stesso mestiere nella sessione d'esame e nella seduta
 # di una scheda: stessa regola, e senza il footer finiva tagliato a meta'.
+#
+# `.db-comandi` e `.c7-nuovo__piede` sono i comandi in fondo al disegnatore e ai
+# passi di un esercizio nuovo. Il pannello del disegnatore scorre per conto suo:
+# steso, il ritaglio di una sezione la prende tutta.
 OVERLAY_CSS = """
 .c7-mobilenav, .c7-chalky { display: none !important; }
-.c7-actionbar, .c7-head, .c7-run-dock, .c7-exam-dock { position: static !important; }
+.c7-actionbar, .c7-head, .c7-run-dock, .c7-exam-dock,
+.db-comandi, .c7-nuovo__piede { position: static !important; }
+.drill-builder, .drill-builder #panel {
+  height: auto !important; overflow: visible !important;
+}
 body:has(.c7-run-dock) .c7-main,
 body:has(.c7-exam-dock) .c7-main { padding-bottom: 16px !important; }
 """
@@ -554,7 +562,11 @@ def _capture_one(
                     f"«{shot['id']}»: selettore `type` non trovato: "
                     f"{campo['selector']}"
                 )
-            page.fill(campo["selector"], campo["text"])
+            # Una frase si scrive nella lingua della figura; un nome è uno solo.
+            testo = campo["text"]
+            page.fill(
+                campo["selector"], testo[locale] if isinstance(testo, dict) else testo
+            )
             page.wait_for_timeout(300)
 
         for selector in shot.get("tap") or []:

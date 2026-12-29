@@ -623,6 +623,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [113](docs/adr/ADR-113-la-seduta-preparata.md) | «Quanto tempo hai?» prepara una seduta: è una scheda con `is_one_off`, nell'elenco solo finché la seduta è aperta; tenerla o modificarla la rende una scheda come le altre. La proposta non scrive niente (`models/training_sheet/preparata.py`) |
 | [114](docs/adr/ADR-114-le-pagine-delle-sfide.md) | le pagine delle sfide le compone `models/sfide/`, che **legge soltanto**: `riepilogo.py` la pagina «Sfide», `elenco.py` una riga per sfida, `rivali.py` la mappa degli avversari, gare comprese |
 | [115](docs/adr/ADR-115-il-disegno-visto-da-vicino.md) | un disegno si ritaglia **solo sapendo dove sono le bilie** (`models/challenge/inquadratura.py`, dalla scena); le foto restano intere (ADR-087); si passa sempre dalla macro `disegno` |
+| [116](docs/adr/ADR-116-un-esercizio-nuovo-parte-dal-tavolo.md) | un esercizio nuovo si fa in **tre passi** partendo dal disegnatore; la bozza vive **nel browser** e «Provalo» non registra niente; gli stessi pezzi di modulo servono a creare e a modificare, e «Modifica il disegno» tocca solo il disegno (`redraw`) |
 
 ---
 

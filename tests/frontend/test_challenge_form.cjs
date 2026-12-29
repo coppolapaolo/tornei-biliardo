@@ -8,7 +8,9 @@
  * 4. le varianti si aggiungono e si tolgono;
  * 5. un 409 con `needs_decision` apre il foglio, e la scelta rispedisce lo
  *    stesso modulo con `on_evidence`; un invio nuovo riparte da «chiedi»;
- * 6. «Disegna l'esercizio» porta con sé tutto quello che si è scelto.
+ * 6. il meno e il più muovono il numero, fermi al minimo, e da vuoto si parte
+ *    dal minimo;
+ * 7. a salvataggio riuscito parte `esercizio:salvato`, su cui la bozza sparisce.
  *
  * Run:  cd tests/frontend && npm install && npm test
  */
@@ -35,14 +37,15 @@ const HTML = `
   </div>
   <label><input type="radio" name="scoring_type" value="pass_fail"></label>
   <label><input type="radio" name="scoring_type" value="score" checked></label>
-  <div id="maxScoreRow"><input id="max_score" name="max_score" value="10"></div>
+  <div id="maxScoreRow"><button type="button" data-meno="max_score"></button>
+    <input type="number" min="1" max="999" id="max_score" name="max_score" value="10">
+    <button type="button" data-piu="max_score"></button></div>
   <div data-variants>
     <template data-variant-template><div data-variant-row>
       <input type="hidden" name="variant_id" value=""><input name="variant_label">
       <button type="button" data-variant-remove></button></div></template>
     <button type="button" data-variant-add></button>
   </div>
-  <a id="goToBuilder" href="#disegno"></a>
   <button type="submit" id="save"></button>
 </form>
 <div id="evidenceSheet">
@@ -130,21 +133,29 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     assert.strictEqual(w.__errore, "no");
   }
 
-  // 6. passando al disegno si porta dietro tutto, le righe delle varianti in pari
+  // 6. il meno e il più
   {
-    const { doc, w } = pagina([]);
-    doc.querySelector('input[name="abilita"][value="b"]').click();
-    doc.querySelector('input[name="declared_level"][value="2"]').click();
-    doc.querySelector("[data-variant-add]").click();
-    doc.querySelector('input[name="variant_label"]').value = "destra";
-    doc.getElementById("goToBuilder").click();
-    const portati = new URLSearchParams(w.location.hash.split("?")[1]);
-    assert.strictEqual(portati.get("abilita"), "b");
-    assert.strictEqual(portati.get("declared_level"), "2");
-    assert.strictEqual(portati.get("max_score"), "10");
-    assert.strictEqual(portati.get("variant_label"), "destra");
-    assert.strictEqual(portati.get("variant_id"), "");
-    assert.strictEqual(portati.has("on_evidence"), false);
+    const { doc } = pagina([]);
+    const campo = doc.getElementById("max_score");
+    const [meno, piu] = [doc.querySelector("[data-meno]"), doc.querySelector("[data-piu]")];
+    piu.click();
+    assert.strictEqual(campo.value, "11");
+    campo.value = "1";
+    meno.click();
+    assert.strictEqual(campo.value, "1");
+    campo.value = "";
+    piu.click();
+    assert.strictEqual(campo.value, "1");
+  }
+
+  // 7. salvato: chi tiene una bozza lo viene a sapere
+  {
+    const { doc } = pagina([{ status: 200, body: { success: true, redirect_url: "http://x/challenges/1/edit#ok" } }]);
+    let salvato = 0;
+    doc.querySelector("form").addEventListener("esercizio:salvato", () => { salvato += 1; });
+    doc.getElementById("save").click();
+    await tick(); await tick(); await tick();
+    assert.strictEqual(salvato, 1);
   }
 
   console.log("test_challenge_form.cjs: ok");

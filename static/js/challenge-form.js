@@ -1,5 +1,5 @@
 /**
- * Il modulo dell'esercizio (templates/challenge/form.html).
+ * Il modulo dell'esercizio, in tre passi (nuovo.html) o in una pagina (form.html).
  *
  * Il modulo funziona anche senza questo file: tutto quello che fa qui è
  * comodità, tranne una cosa — il foglio «ha già delle prove». Il server si
@@ -67,6 +67,14 @@
     });
   }
 
+  // `data:` e non `blob:`, che la Content Security Policy del sito non ammette:
+  // l'anteprima restava vuota e nessuno lo diceva.
+  window.c7Anteprima = function (file, img) {
+    var lettore = new FileReader();
+    lettore.onload = function () { img.src = lettore.result; };
+    lettore.readAsDataURL(file);
+  };
+
   // ── anteprima della foto: senza, l'immagine sbagliata si scopre dopo ─────
   var imageInput = document.getElementById('image');
   var preview = document.getElementById('imagePreview');
@@ -76,28 +84,22 @@
       var file = imageInput.files && imageInput.files[0];
       preview.hidden = !file;
       if (current) current.hidden = !!file;
-      if (file) preview.querySelector('img').src = URL.createObjectURL(file);
+      if (file) window.c7Anteprima(file, preview.querySelector('img'));
     });
   }
 
-  // ── passare al disegnatore senza perdere quello che si è scritto ─────────
-  var toBuilder = document.getElementById('goToBuilder');
-  if (toBuilder) {
-    toBuilder.addEventListener('click', function (event) {
-      // Tutto il modulo, meno ciò che riguarda questa pagina: un campo
-      // dimenticato qui era una scelta persa senza dirlo.
-      var fuori = ['csrf_token', 'on_evidence', 'then', 'image'];
-      var params = new URLSearchParams();
-      new FormData(form).forEach(function (value, name) {
-        if (fuori.indexOf(name) !== -1) return;
-        // Le righe di una variante viaggiano in liste parallele: lì anche il
-        // vuoto tiene il posto.
-        if (value.trim() || name.indexOf('variant_') === 0) params.append(name, value.trim());
-      });
-      event.preventDefault();
-      window.location.href = toBuilder.href + '?' + params.toString();
-    });
-  }
+  // ── i numeri che si toccano: vuoto più uno fa uno ────────────────────────
+  form.addEventListener('click', function (event) {
+    var tasto = event.target.closest('[data-meno], [data-piu]');
+    if (!tasto) return;
+    var campo = document.getElementById(tasto.dataset.meno || tasto.dataset.piu);
+    var minimo = parseInt(campo.min, 10) || 0;
+    var massimo = parseInt(campo.max, 10) || 999;
+    var adesso = parseInt(campo.value, 10);
+    var nuovo = isNaN(adesso) ? minimo : adesso + (tasto.dataset.piu ? 1 : -1);
+    campo.value = Math.max(minimo, Math.min(massimo, nuovo));
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+  });
 
   // ── salvare, e la domanda quando ci sono già delle prove ─────────────────
   var sheetEl = document.getElementById('evidenceSheet');
@@ -138,6 +140,7 @@
       .then(function (result) {
         sending = false;
         if (result.body && result.body.success) {
+          form.dispatchEvent(new CustomEvent('esercizio:salvato'));
           window.location.href = result.body.redirect_url;
         } else if (result.status === 409 && result.body && result.body.needs_decision) {
           if (!openSheet(result.body)) fail(result.body.title);

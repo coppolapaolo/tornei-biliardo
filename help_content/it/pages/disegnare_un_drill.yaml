@@ -2,27 +2,18 @@ title: "Disegnare un esercizio"
 section: giocare
 kind: tutorial
 audience: [giocatore, direttore]
-minutes: 6
-summary: "Se la foto del tavolo non ce l'hai, l'esercizio si disegna: bilie, tiri, linee e scritte su un tavolo vuoto. L'immagine del catalogo la genera il disegno."
-screens: [challenge.diagram_builder, challenge.edit_diagram]
+minutes: 7
+summary: "Un esercizio nuovo comincia dal tavolo: ci metti le bilie, tracci il tiro, e l'immagine del catalogo la fa il disegno."
+screens: [challenge.create_challenge, challenge.edit_diagram]
 related: [challenge, esami]
 
 blocks:
   - type: text
     text: >-
-      Un esercizio si propone con una **foto del tavolo preparato**. Se la foto
-      non ce l'hai, o se vuoi mostrare anche il tiro e non solo dove stanno le
-      bilie, l'esercizio si può **disegnare**: si dispongono le bilie su un tavolo
-      vuoto, si traccia il tiro, e l'immagine che finirà nel catalogo la genera
-      il disegno.
-
-  - type: note
-    tone: warning
-    title: "È l'alternativa, non il modo consigliato"
-    text: >-
-      Chi la foto ce l'ha continua a caricarla: il tavolo vero resta la cosa
-      più chiara per chi deve riprodurre la disposizione. Il disegno serve a
-      chi la foto non ce l'ha.
+      Un esercizio nuovo comincia dal **tavolo**: ci metti le bilie, tracci il
+      tiro, e l'immagine che finirà nel catalogo la fa il disegno. Così chi si
+      allena vede anche come si tira, e non solo dove stanno le bilie. Se hai
+      già una **foto** del tavolo preparato, puoi usare quella.
 
   - type: heading
     id: aprire
@@ -30,22 +21,19 @@ blocks:
 
   - type: text
     text: >-
-      Si parte dal modulo **«Nuovo esercizio»**, lo stesso di sempre. In fondo,
-      nella sezione **«La disposizione»**, ci sono due pulsanti affiancati:
-      **«Disegna l'esercizio»** e **«Usa una foto»**.
-
-  - type: shot
-    shot: challenge-nuova
-    caption: "«Disegna l'esercizio» è in fondo al modulo, nella sezione «La disposizione», accanto a «Usa una foto»."
+      In **Allenamento**, nella linguetta **Esercizi**, premi **«Nuovo
+      esercizio»**. Si apre subito il tavolo: è il primo di tre passi —
+      **Disegna**, **Racconta**, **Come si conta**. Gli altri due sono spiegati
+      in [Gli esercizi](/aiuto/giocare/challenge#crearle).
 
   - type: note
-    tone: info
+    tone: tip
+    title: "Se hai una foto"
     text: >-
-      Il builder si apre in una **pagina a sé**, ma quello che avevi già scritto
-      nel modulo se lo porta dietro: titolo, istruzioni, punteggio, abilità,
-      gesto e livello li ritrovi già compilati in fondo, sotto il tavolo.
-      Famiglia, bianca e varianti non si vedono, ma si salvano. Non c'è niente
-      da riscrivere.
+      Finché il tavolo è vuoto, accanto al consiglio c'è **«Hai una foto? Usa
+      quella»**. La foto prende il posto del disegno; con **«Torna al disegno»**
+      ci ripensi. Colpo per colpo si può registrare solo un esercizio
+      disegnato, perché i punti li dà il bersaglio.
 
   - type: heading
     id: schermata
@@ -53,22 +41,23 @@ blocks:
 
   - type: text
     text: >-
-      Ci sono due parti: il **tavolo** e il **pannello dei comandi**. Sul
-      telefono il tavolo sta in cima e ci resta, sotto c'è la striscia degli
-      strumenti — scorre di lato, se non ci stanno tutti — e più giù le
-      impostazioni dello strumento acceso. Sul computer stanno affiancati:
-      pannello a sinistra, tavolo a destra.
+      Sul telefono il tavolo è in piedi e riempie lo schermo. Sotto c'è una riga
+      che dice **che cosa succede se tocchi**, poi le scelte dello strumento
+      acceso, gli strumenti, e in fondo **«Avanti»** con la freccia per
+      annullare l'ultima mossa. Sul computer il tavolo è a sinistra e i comandi
+      a destra, tutti in vista.
 
   - type: shot
     shot: drill-builder
-    caption: "Sul telefono: il tavolo in cima, la striscia degli strumenti sotto."
+    caption: "Sul telefono: il tavolo, che cosa succede toccando, e gli strumenti sotto."
 
   - type: note
     tone: tip
     text: >-
-      Il disegno è più comodo da fare **al computer**: il tavolo è grande, il
-      pannello sta tutto sotto gli occhi e si punta con più precisione. Dal
-      telefono si fa, ma è un lavoro di pazienza.
+      Con il dito non serve essere precisi: vale la bilia più vicina a dove
+      tocchi, e le bilie si agganciano da sole ai diamanti e alle sponde. Il
+      disegno sta in piedi solo mentre lavori sul telefono: nel catalogo il
+      tavolo si vede per lungo.
 
   - type: heading
     id: strumenti
@@ -76,26 +65,39 @@ blocks:
 
   - type: text
     text: >-
-      Nella striscia **«Strumenti»** si sceglie cosa si sta facendo. Ne è
-      attivo uno alla volta: quello acceso è scuro.
+      Ne è acceso uno alla volta, ed è quello scuro. Sul telefono ci sono i
+      quattro che servono quasi sempre; gli altri stanno dietro **«Altro»**,
+      insieme alle posizioni già pronte e all'aspetto del tavolo.
 
   - type: shot
     shot: drill-builder-strumenti
     variant: desktop
-    caption: "Gli strumenti: quello attivo è scuro. Sul telefono sono la striscia sotto al tavolo."
+    caption: "I quattro strumenti principali: quello acceso è scuro."
 
   - type: options
     items:
-      - name: "Sposta"
+      - name: "Bilia"
         text: >-
-          È lo strumento di partenza. Serve a prendere quel che è già sul
-          tavolo e spostarlo, e a selezionare una bilia o un tiro per
-          correggerlo.
+          Mette le bilie sul tavolo, e serve anche a spostare quello che c'è già:
+          basta trascinarlo. Toccando una bilia o un tiro lo selezioni, per
+          correggerlo o toglierlo.
       - name: "Tiro"
         text: >-
-          Disegna un tiro: prima si tocca la bilia che si gioca, poi si muove
-          il dito o il puntatore per mirare e si tocca di nuovo per fissare.
-          Toccando un tiro già fatto lo si corregge.
+          Appoggia il dito sulla bilia che si gioca, trascina verso la mira e
+          alza: il tiro è fatto. Vale anche in due tocchi, prima la bilia e poi
+          la mira. Toccando un tiro già fatto lo correggi.
+      - name: "Fantasma"
+        hint: drill-fantasma
+        text: >-
+          Una bilia tratteggiata: segna il punto dove una bilia *dovrebbe*
+          arrivare.
+      - name: "Bersaglio"
+        hint: drill-bersaglio
+        text: >-
+          Dove la bianca deve fermarsi. È l'unica cosa del disegno che l'app
+          legge come un dato: con un bersaglio l'esercizio si può registrare
+          colpo per colpo. Ha due forme, e più sotto c'è la sezione che le
+          spiega.
       - name: "Linea"
         text: >-
           Traccia una linea a mano, punto per punto: serve a segnare una
@@ -104,13 +106,6 @@ blocks:
         text: >-
           Scrive una parola sul tavolo. Chiede cosa scrivere, poi la mette dove
           hai toccato. Per cambiarla, tocca due volte la scritta.
-      - name: "Bersaglio"
-        hint: drill-bersaglio
-        text: >-
-          Dove la bianca deve fermarsi. È l'unica cosa del disegno che l'app
-          legge come un dato: con un bersaglio l'esercizio si può registrare
-          colpo per colpo. Ha due forme, e più sotto c'è la sezione che le
-          spiega.
       - name: "Posizioni"
         hint: drill-posizioni
         text: >-
@@ -137,10 +132,10 @@ blocks:
           la sezione che la spiega.
 
   - type: list
-    title: "Accanto agli strumenti"
+    title: "In fondo, accanto al pulsante"
     items:
-      - "**Annulla mossa** torna indietro di un passo, **Ripeti mossa** rifà quello che hai annullato: sono le due frecce in coda alla striscia."
-      - "Il **cestino** toglie l'elemento selezionato. Sul computer fanno lo stesso i tasti «Canc» e «Backspace»."
+      - "La **freccia indietro** annulla l'ultima mossa. Sul computer accanto c'è quella che la rifà."
+      - "Il **cestino** compare quando selezioni qualcosa, e lo toglie. Sul computer fanno lo stesso i tasti «Canc» e «Backspace»."
       - "Il tasto «Esc» annulla quello che stai facendo: una mira iniziata, una linea a metà."
 
   - type: heading
@@ -149,20 +144,21 @@ blocks:
 
   - type: text
     text: >-
-      Nel riquadro **«Biglie»** scegli la bilia — la bianca, le numerate da 1 a
-      15, o la **bilia fantasma** (quella tratteggiata, che indica un punto
-      dove la bilia *dovrebbe* arrivare) — e poi tocchi il tavolo.
+      Tocca la bilia — la bianca o una da 1 a 15 — e poi il punto del tavolo.
+      Dopo averne messa una, la successiva è **già in mano**: per una fila di
+      bilie basta toccare il tavolo più volte. Quelle già messe sono sbiadite.
+      In **«Calamite e dimensione»** trovi queste due scelte.
 
   - type: options
     items:
-      - name: "Calamite sponda e biglie"
+      - name: "Calamite sponda e bilie"
         values: "attivo"
         text: >-
           La bilia si aggancia da sola alla griglia, alla sponda e a contatto
           con le altre: le disposizioni vengono pulite senza doverle
           aggiustare. Togliendo il segno di spunta la bilia resta esattamente
           dove la lasci.
-      - name: "Dimensione delle biglie"
+      - name: "Dimensione delle bilie"
         values: "in scala reale · +15% · +30%"
         text: >-
           **In scala reale** è quanto sono davvero rispetto al tavolo, ed è
@@ -183,9 +179,10 @@ blocks:
 
   - type: text
     text: >-
-      Il riquadro **«Tiro»** governa come viene disegnato il tiro: dove si
-      colpisce la bianca, con che forza, e cosa mostrare del risultato. Le
-      traiettorie non sono decorazione — le calcola il builder da questi
+      Con lo strumento **«Tiro»** acceso scegli la **forza**. Il resto sta in
+      **«Effetto, stecca e cosa si vede»**: dove si colpisce la bianca e cosa
+      mostrare del risultato. Le
+      traiettorie non sono decorazione — le calcola l'app da questi
       valori.
 
   - type: shot
@@ -216,14 +213,13 @@ blocks:
         values: "attivo"
         text: >-
           La mira si allinea da sola alle buche, che è quello che serve quasi
-          sempre. Per mirare altrove tieni premuto e trascina invece di toccare
-          e basta.
+          sempre. Quando trascini, la mira resta libera.
 
   - type: list
     title: "Cosa far vedere del tiro"
     items:
       - "**Traiettoria della bianca**: dove va la bianca dopo l'impatto."
-      - "**Traiettorie delle altre biglie**: dove vanno le bilie colpite."
+      - "**Traiettorie delle altre bilie**: dove vanno le bilie colpite."
       - "**Stecca sul tavolo**: disegna la stecca, così si capisce da che parte si gioca."
       - "**Scheda del tiro sotto al tavolo**: il riepilogo scritto — effetto, forza, angolo — sotto il disegno."
       - "**Etichetta dell'angolo di taglio**: scrive di quanti gradi è il taglio. Normalmente è spenta."
@@ -372,7 +368,7 @@ blocks:
       - name: "Punta a freccia"
         values: "attivo"
         text: "Mette la freccia in fondo alla linea, così si capisce il verso."
-      - name: "Biglia fantasma in fondo"
+      - name: "Bilia fantasma in fondo"
         text: "Aggiunge una bilia tratteggiata dove la linea finisce: indica dove la bilia deve arrivare."
 
   - type: heading
@@ -381,8 +377,8 @@ blocks:
 
   - type: text
     text: >-
-      Il riquadro **«Tavolo»** non cambia l'esercizio, cambia come si legge il
-      disegno.
+      **«Il tavolo»** — sul telefono dietro «Altro» — non cambia l'esercizio,
+      cambia come si legge il disegno.
 
   - type: options
     items:
@@ -408,77 +404,57 @@ blocks:
       - name: "Orientamento"
         values: "orizzontale · verticale"
         text: >-
-          Il tavolo per lungo o per alto. Verticale sta meglio nelle schermate
-          del telefono, dove l'esercizio verrà guardato.
+          Come si vede il tavolo nell'immagine del catalogo: per lungo o per
+          alto.
       - name: "Titolo del diagramma"
         text: >-
           Una scritta **dentro l'immagine**, in cima al disegno, per esempio
           «Esercizio 1 — Stop shot». È facoltativa, e non va confusa con il campo
-          **«Titolo»** che sta in fondo alla pagina: quello è il nome con cui il
-          esercizio compare nel catalogo, questo è una scritta sul disegno.
+          **«Come si chiama»** del secondo passo: quello è il nome con cui
+          l'esercizio compare nel catalogo, questo è una scritta sul disegno.
 
   - type: heading
     id: posizioni
-    title: "Le posizioni standard"
+    title: "Le posizioni già pronte"
 
   - type: text
     text: >-
-      Il riquadro **«Posizioni standard»** mette sul tavolo una disposizione
-      già pronta, così non si parte mai dal foglio bianco. Quello che c'era
-      prima viene sostituito — e se hai sbagliato, «Annulla mossa» rimette
-      tutto com'era.
+      **«Posizioni già pronte»** — sul telefono dietro «Altro» — mette sul
+      tavolo una disposizione da cui partire. Quello che c'era prima viene
+      sostituito: se hai sbagliato, la freccia indietro rimette tutto com'era.
 
   - type: shot
     shot: drill-builder-posizioni
     variant: desktop
-    caption: "Gli otto schemi pronti del riquadro «Posizioni standard»."
+    caption: "Le «Posizioni già pronte»."
 
   - type: list
     items:
-      - "**Triangoli 9-ball**, **Triangoli 8-ball**, **Triangoli 10-ball**: le bilie raccolte come alla partenza della specialità."
+      - "**Triangolo 9-ball**, **Triangolo 8-ball**, **Triangolo 10-ball**: le bilie raccolte come alla partenza della specialità."
       - "**Break 9-ball**: il triangolo del 9-ball più la bianca in battuta e il tiro di spacco già tracciato."
       - "**Wagon wheel**: una bilia al centro e sette bilie fantasma in ventaglio — l'esercizio classico sulla posizione della bianca."
       - "**Linea di stop**: la bianca e cinque bilie in fila lungo la linea di mezzo."
-      - "**L esercizio**: la bianca e sei bilie disposte a L lungo due sponde."
+      - "**Esercizio a L**: la bianca e sei bilie disposte a L lungo due sponde."
       - "**Svuota**: toglie tutto dal tavolo."
 
   - type: heading
     id: salvare
-    title: "Salvare l'esercizio"
+    title: "Dopo il disegno"
 
   - type: text
     text: >-
-      Sotto al tavolo, prima del pulsante di salvataggio, ci sono le cose che il
-      disegno da solo non può dire.
-
-  - type: steps
-    items:
-      - title: "Dài un nome all'esercizio, se vuoi"
-        text: "Il campo «Titolo» è facoltativo: è il nome con cui l'esercizio si presenta nel catalogo. Senza, prende il suo numero — «Esercizio 12»."
-      - title: "Scrivi le istruzioni"
-        text: "Nel campo «Istruzioni per chi la esegue»: il disegno mostra la disposizione, non la regola. Come si conta il punteggio va scritto a parole, ed è obbligatorio. Lunghe quanto serve: non c'è un limite."
-      - title: "Scegli come si conta"
-        text: "«A punteggio» oppure «Superata o non superata»: le stesse due possibilità del modulo normale."
-      - title: "Di' che cosa allena"
-        text: "«Cosa allena», «Con che gesto» e «Livello» sono facoltativi, ma è con questi che il catalogo fa trovare l'esercizio e lo propone a chi è adatto."
-      - title: "Tocca «Salva l'esercizio»"
-        text: "È il pulsante in fondo alla pagina. L'esercizio entra nel catalogo con l'immagine del disegno, come se l'avessi fotografato. «Annulla» esce senza salvare niente."
-
-  - type: note
-    tone: info
-    text: >-
-      Se le istruzioni sono vuote, o se il tavolo non ha nemmeno una bilia, il
-      salvataggio si ferma e te lo dice: sono le due cose senza cui l'esercizio
-      non sarebbe eseguibile da nessuno.
+      Quando il disegno ti va bene premi **«Avanti»**: scrivi che cosa si deve
+      fare, scegli come si conta e pubblichi. In ogni momento tocchi il disegno,
+      o **«Disegna»** in alto, e torni al tavolo.
 
   - type: note
     tone: tip
-    title: "Il disegno non si scarica"
+    title: "La bozza si salva da sola"
     text: >-
-      Il builder non produce file: non c'è niente da scaricare e niente da
-      ricaricare da disco. Serve a una cosa sola, mettere l'esercizio nel
-      catalogo, e l'unico modo è **«Salva l'esercizio»**. Il disegno resta
-      sull'applicazione, ed è da lì che lo riapri quando vuoi correggerlo.
+      Puoi chiudere la pagina a metà: il disegno e quello che hai scritto
+      restano **sul telefono o sul computer che stai usando**, e riaprendo
+      «Nuovo esercizio» li ritrovi. **«Ricomincia da capo»** svuota tutto, e
+      «Annulla» lo rimette. Solo la foto non resta nella bozza: va riscelta.
 
   - type: heading
     id: correggere
@@ -488,8 +464,9 @@ blocks:
     text: >-
       Un esercizio disegnato si può riaprire. Sulla sua pagina, chi l'ha creato
       trova il pulsante **«Modifica il disegno»**: le bilie tornano sul tavolo
-      come le avevi lasciate, si corregge quel che serve e si tocca **«Salva le
-      modifiche»**.
+      come le avevi lasciate, si corregge quel che serve e si tocca **«Salva il
+      disegno»**. Cambia solo il disegno: nome, istruzioni e il resto si
+      correggono in «Modifica l'esercizio».
 
   - type: note
     tone: info
@@ -500,7 +477,7 @@ blocks:
   - type: faq
     items:
       - q: "Posso disegnare l'esercizio dal telefono?"
-        a: "Sì, tutto funziona: il tavolo resta in cima e gli strumenti sono la striscia sotto, che scorre di lato. Ma il tavolo è piccolo e si punta con meno precisione: se hai un computer a portata, usalo."
+        a: "Sì. Il tavolo riempie lo schermo, i tocchi si agganciano alla bilia più vicina e la bozza si salva da sola. Al computer il tavolo è più grande e i comandi sono tutti in vista."
       - q: "Che differenza c'è fra il bersaglio a cerchi e quello a riquadro?"
         a: "La domanda che fanno. I cerchi dicono **quanto vicino** sei al centro, e ogni anello vale i suoi punti; il riquadro dice **dentro o fuori**, e basta. Si sceglie quello che somiglia all'esercizio: se conta la precisione fine, i cerchi; se conta arrivare in una zona, il riquadro."
       - q: "Posso mettere due bersagli?"
@@ -510,6 +487,6 @@ blocks:
       - q: "Il disegno lo vedono anche gli altri?"
         a: "Vedono l'immagine, come per un esercizio fotografato: il disegno diventa la figura dell'esercizio nel catalogo. Riaprirlo e modificarlo può farlo solo chi l'ha creato."
       - q: "Posso partire da un esercizio esistente e cambiarlo?"
-        a: "Solo se è tuo e se è disegnato: allora c'è «Modifica il disegno». Un esercizio di qualcun altro non si riapre; puoi però rifarne uno tuo partendo da una posizione standard."
-      - q: "Cosa succede se chiudo la pagina senza salvare?"
-        a: "Il disegno si perde. Non c'è una bozza automatica: finché non tocchi «Salva l'esercizio» l'esercizio non esiste."
+        a: "Sì, con «Duplica» nella sua pagina: nasce una copia tua, e se l'originale è disegnato ne ritrovi le bilie. Il disegno di un esercizio lo cambia solo chi l'ha creato."
+      - q: "Cosa succede se chiudo la pagina prima di pubblicare?"
+        a: "Un esercizio nuovo resta in bozza sullo stesso telefono o computer: riapri «Nuovo esercizio» e riprendi. Se invece stavi cambiando il disegno di un esercizio già pubblicato, le modifiche non salvate si perdono."
