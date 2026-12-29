@@ -146,6 +146,10 @@
     </div>
     {% endif %}
 
+    {% if tratti_avviso %}
+    {{ push.domanda(tratti_avviso, esclusioni) }}
+    {% endif %}
+
     {# Cancellare non e' annullare: annullata, la proposta resta scritta e chi
        era stato invitato capisce cos'e' successo. Cancellata, sparisce — ed e'
        quello che serve per la proposta aperta per sbaglio o rimasta li' per

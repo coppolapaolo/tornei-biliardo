@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 14:32+0000\n"
+"POT-Creation-Date: 2026-12-29 14:50+0000\n"
 "PO-Revision-Date: 2025-12-22 21:56+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -3658,8 +3658,8 @@ msgid "La tua sfida è programmata per il %(when)s%(location)s"
 msgstr "Your match is scheduled for %(when)s%(location)s"
 
 #: models/individual_match/match_lifecycle_service.py:341
-#: models/individual_match/proposal_service.py:264
-#: models/individual_match/proposal_service.py:739
+#: models/individual_match/proposal_service.py:271
+#: models/individual_match/proposal_service.py:746
 msgid "Visualizza"
 msgstr "View"
 
@@ -3814,7 +3814,7 @@ msgstr ""
 "longer counts for either of you."
 
 #: models/individual_match/proposal_service.py:74
-#: models/individual_match/proposal_service.py:200
+#: models/individual_match/proposal_service.py:202
 msgid "Non è possibile programmare una sfida nel passato"
 msgstr "A match cannot be scheduled in the past"
 
@@ -3831,36 +3831,36 @@ msgstr ""
 "%(nome)s is not registered yet: they cannot receive match proposals. If "
 "you are playing now, open the match with the quick start."
 
-#: models/individual_match/proposal_service.py:229
-#: models/individual_match/proposal_service.py:569
+#: models/individual_match/proposal_service.py:231
+#: models/individual_match/proposal_service.py:576
 #: models/individual_match/quick_match_service.py:521
-#: models/individual_match/services.py:194 models/notification/factory.py:264
-#: models/notification/factory.py:265
+#: models/individual_match/services.py:194 models/notification/factory.py:267
+#: models/notification/factory.py:268
 msgid "Un giocatore"
 msgstr "One player"
 
-#: models/individual_match/proposal_service.py:246
-#: models/individual_match/proposal_service.py:556
+#: models/individual_match/proposal_service.py:249
+#: models/individual_match/proposal_service.py:563
 #: models/individual_match/quick_match_service.py:516
 #: models/individual_match/services.py:191
 #, python-format
 msgid "a %(loc)s"
 msgstr "at %(loc)s"
 
-#: models/individual_match/proposal_service.py:249
+#: models/individual_match/proposal_service.py:252
 #, python-format
 msgid "%(username)s propone una sfida aperta%(location)s il %(date)s"
 msgstr "%(username)s proposes an open match%(location)s on %(date)s"
 
-#: models/individual_match/proposal_service.py:260
+#: models/individual_match/proposal_service.py:263
 msgid "Nuova proposta di sfida"
 msgstr "New match proposal"
 
-#: models/individual_match/proposal_service.py:338
+#: models/individual_match/proposal_service.py:345
 msgid "Giocatore già invitato a questa proposta"
 msgstr "Player already invited to this proposal"
 
-#: models/individual_match/proposal_service.py:519
+#: models/individual_match/proposal_service.py:526
 msgid ""
 "Questa proposta non si può più accettare: è scaduta, è stata ritirata o "
 "hai già risposto."
@@ -3868,72 +3868,72 @@ msgstr ""
 "This proposal can no longer be accepted: it has expired, was withdrawn, "
 "or you have already answered."
 
-#: models/individual_match/proposal_service.py:548
+#: models/individual_match/proposal_service.py:555
 msgid "Proposta già accettata"
 msgstr "Proposal already accepted"
 
-#: models/individual_match/proposal_service.py:566
+#: models/individual_match/proposal_service.py:573
 msgid "Proposta accettata!"
 msgstr "Proposal accepted!"
 
-#: models/individual_match/proposal_service.py:568
+#: models/individual_match/proposal_service.py:575
 #, python-format
 msgid "%(player)s ha accettato la tua proposta di sfida%(location)s"
 msgstr "%(player)s accepted your match proposal%(location)s"
 
-#: models/individual_match/proposal_service.py:574
+#: models/individual_match/proposal_service.py:581
 msgid "Vai alla sfida"
 msgstr "Go to match"
 
-#: models/individual_match/proposal_service.py:589
+#: models/individual_match/proposal_service.py:596
 msgid "Proposta di sfida chiusa"
 msgstr "Match proposal closed"
 
-#: models/individual_match/proposal_service.py:591
+#: models/individual_match/proposal_service.py:598
 #, python-format
 msgid "La proposta di sfida%(location)s è stata accettata da un altro giocatore."
 msgstr "The match proposal%(location)s has been accepted by another player."
 
-#: models/individual_match/proposal_service.py:624
+#: models/individual_match/proposal_service.py:631
 msgid "La proposta la annulla solo chi l'ha fatta."
 msgstr "Only whoever made the proposal can cancel it."
 
-#: models/individual_match/proposal_service.py:628
+#: models/individual_match/proposal_service.py:635
 msgid "Questa proposta è già chiusa: non c'è più niente da annullare."
 msgstr "This proposal is already closed: there is nothing left to cancel."
 
-#: models/individual_match/proposal_service.py:658
+#: models/individual_match/proposal_service.py:665
 msgid "Proposta non trovata"
 msgstr "Proposal not found"
 
-#: models/individual_match/proposal_service.py:661
+#: models/individual_match/proposal_service.py:668
 msgid "La proposta la cancella chi l'ha fatta."
 msgstr "Only whoever made the proposal can delete it."
 
-#: models/individual_match/proposal_service.py:671
+#: models/individual_match/proposal_service.py:678
 msgid ""
 "Da questa proposta è nata una partita: per farla sparire annulla prima "
 "quella."
 msgstr "This proposal produced a match: cancel that one first to make it go away."
 
-#: models/individual_match/proposal_service.py:730
+#: models/individual_match/proposal_service.py:737
 msgid "Proposta scaduta"
 msgstr "Proposal expired"
 
-#: models/individual_match/proposal_service.py:733
+#: models/individual_match/proposal_service.py:740
 #, python-format
 msgid "La tua proposta di sfida%(location)s è scaduta senza accettazioni."
 msgstr "Your match proposal%(location)s expired without acceptances."
 
-#: models/individual_match/proposal_service.py:816
+#: models/individual_match/proposal_service.py:823
 msgid "Proposta di sfida aperta"
 msgstr "Open match proposal"
 
-#: models/individual_match/proposal_service.py:824
+#: models/individual_match/proposal_service.py:831
 msgid "Proposta di sfida conclusa"
 msgstr "Match proposal concluded"
 
-#: models/individual_match/proposal_service.py:826
+#: models/individual_match/proposal_service.py:833
 #, python-format
 msgid "La proposta di sfida '%(title)s' è stata accettata da un altro giocatore."
 msgstr "The match proposal '%(title)s' has been accepted by another player."
@@ -4096,7 +4096,7 @@ msgid "%(player)s ha rifiutato la tua proposta di sfida%(location)s"
 msgstr "%(player)s declined your match proposal%(location)s"
 
 #: models/individual_match/services.py:201
-#: templates/individual_match/proposal_detail.html:214
+#: templates/individual_match/proposal_detail.html:218
 #: templates/individual_match/proposals.html:266
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:76
 #: tests/new/unit/test_notifiche_lingua_destinatario.py:108
@@ -4930,46 +4930,46 @@ msgstr "The distance of the final phase goes from 1 to %(max)s racks."
 msgid "Aggiornamento Gara"
 msgstr "Competition update"
 
-#: models/notification/factory.py:254
+#: models/notification/factory.py:257
 msgid "Nuova Proposta di Partita"
 msgstr "New match proposal"
 
-#: models/notification/factory.py:255
+#: models/notification/factory.py:258
 msgid "Proposta Accettata!"
 msgstr "Proposal accepted!"
 
-#: models/notification/factory.py:256
+#: models/notification/factory.py:259
 msgid "Partita Completata"
 msgstr "Match completed"
 
-#: models/notification/factory.py:260
+#: models/notification/factory.py:263
 msgid "Aggiornamento Partita"
 msgstr "Match update"
 
-#: models/notification/factory.py:269
+#: models/notification/factory.py:272
 #, python-format
 msgid "presso %(luogo)s"
 msgstr "at %(luogo)s"
 
-#: models/notification/factory.py:272
+#: models/notification/factory.py:275
 #, python-format
 msgid "il %(quando)s"
 msgstr "on %(quando)s"
 
-#: models/notification/factory.py:282
+#: models/notification/factory.py:285
 msgid "Visualizza Partita"
 msgstr "View match"
 
-#: models/notification/factory.py:285
+#: models/notification/factory.py:288
 msgid "Visualizza Proposta"
 msgstr "View proposal"
 
-#: models/notification/factory.py:410
+#: models/notification/factory.py:414
 #, python-format
 msgid "%(enrolled_by)s ti ha iscritto alla gara %(gara_name)s del %(gara_date)s"
 msgstr "%(enrolled_by)s registered you for %(gara_name)s on %(gara_date)s"
 
-#: models/notification/factory.py:420
+#: models/notification/factory.py:424
 msgid "Iscrizione a Gara"
 msgstr "Competition Enrollment"
 
@@ -8825,7 +8825,7 @@ msgstr "Invitations updated: %(ritirati)d withdrawn, %(nuovi)d new."
 msgid "Gli inviti restano come sono."
 msgstr "The invitations stay as they are."
 
-#: routes/admin/campionato.py:1452
+#: routes/admin/campionato.py:1452 routes/player/avvisi.py:67
 msgid "Scelta non valida."
 msgstr "Invalid choice."
 
@@ -9513,9 +9513,9 @@ msgstr "First round started!"
 #: routes/admin/competition/rounds.py:949
 #: routes/admin/competition/rounds.py:972 routes/individual_match/matches.py:62
 #: routes/individual_match/matches.py:119
-#: routes/individual_match/proposals.py:47
-#: routes/individual_match/proposals.py:75
-#: routes/individual_match/proposals.py:446 routes/individual_match/tpa.py:157
+#: routes/individual_match/proposals.py:49
+#: routes/individual_match/proposals.py:80
+#: routes/individual_match/proposals.py:458 routes/individual_match/tpa.py:157
 #: routes/individual_match/tpa.py:178 routes/individual_match/tpa.py:208
 #: routes/individual_match/tpa.py:237 routes/individual_match/tpa.py:268
 #: routes/individual_match/tpa.py:302 routes/individual_match/views.py:39
@@ -10073,39 +10073,39 @@ msgstr ""
 "Your opponent is not registered yet: they cannot receive proposals. You "
 "can open the match now, with the quick start."
 
-#: routes/individual_match/proposals.py:67
+#: routes/individual_match/proposals.py:69
 msgid "Accesso negato a questa proposta."
 msgstr "Access denied to this proposal."
 
-#: routes/individual_match/proposals.py:196
+#: routes/individual_match/proposals.py:208
 msgid "La distanza deve essere un numero."
 msgstr "The distance must be a number."
 
-#: routes/individual_match/proposals.py:224
+#: routes/individual_match/proposals.py:236
 msgid "Manca la data della sfida."
 msgstr "The match date is missing."
 
-#: routes/individual_match/proposals.py:227
+#: routes/individual_match/proposals.py:239
 msgid "La data della sfida non è valida."
 msgstr "The match date is not valid."
 
-#: routes/individual_match/proposals.py:310
+#: routes/individual_match/proposals.py:322
 msgid "Proposta di sfida creata con successo!"
 msgstr "Match proposal created successfully!"
 
-#: routes/individual_match/proposals.py:349
+#: routes/individual_match/proposals.py:361
 msgid "Proposta accettata con successo!"
 msgstr "Proposal accepted successfully!"
 
-#: routes/individual_match/proposals.py:382
+#: routes/individual_match/proposals.py:394
 msgid "Proposta annullata con successo!"
 msgstr "Proposal cancelled successfully!"
 
-#: routes/individual_match/proposals.py:419
+#: routes/individual_match/proposals.py:431
 msgid "Proposta cancellata."
 msgstr "Proposal deleted."
 
-#: routes/individual_match/proposals.py:436 routes/sheet/proposte.py:92
+#: routes/individual_match/proposals.py:448 routes/sheet/proposte.py:92
 msgid "Proposta rifiutata."
 msgstr "Proposal declined."
 
@@ -10171,23 +10171,19 @@ msgstr "Resource not found."
 msgid "Accesso negato."
 msgstr "Access denied."
 
-#: routes/player/avvisi.py:54
-msgid "Scelte salvate."
-msgstr "Choices saved."
-
-#: routes/player/avvisi.py:96
+#: routes/player/avvisi.py:116
 msgid "Gli avvisi funzionano"
 msgstr "Alerts are working"
 
-#: routes/player/avvisi.py:97
+#: routes/player/avvisi.py:117
 msgid "Quando qualcuno ti sfida lo saprai così."
 msgstr "This is how you will know when someone challenges you."
 
-#: routes/player/avvisi.py:103
+#: routes/player/avvisi.py:123
 msgid "L'avviso non è partito. Spegni e riaccendi gli avvisi qui."
 msgstr "The alert was not sent. Turn alerts off and on again here."
 
-#: routes/player/avvisi.py:105
+#: routes/player/avvisi.py:125
 msgid "Avviso spedito."
 msgstr "Alert sent."
 
@@ -10643,7 +10639,7 @@ msgstr "Warning"
 msgid "Informazione"
 msgstr "Information"
 
-#: templates/base.html:410 templates/base.html:691
+#: templates/base.html:410 templates/base.html:692
 #: templates/challenge/_lente.html:5 templates/challenge/finished.html:59
 #: templates/challenge/form.html:21 templates/challenge/nuovo.html:24
 #: templates/challenge/nuovo.html:30 templates/challenge/nuovo.html:46
@@ -10681,7 +10677,7 @@ msgstr "City:"
 #: templates/admin/kpi.html:31 templates/admin/kpi.html:59
 #: templates/admin/kpi.html:69 templates/admin/venue_manager_requests.html:14
 #: templates/base.html:476 templates/components/_vicino_a_te.html:150
-#: templates/vicino_a_te.html:198
+#: templates/player/avvisi.html:39 templates/vicino_a_te.html:198
 msgid "Sale"
 msgstr "Venues"
 
@@ -10780,7 +10776,7 @@ msgstr "Complete Competition"
 msgid "Conferma"
 msgstr "Confirm"
 
-#: templates/base.html:621 templates/base.html:710
+#: templates/base.html:621 templates/base.html:711
 msgid "Close"
 msgstr "Close"
 
@@ -10795,7 +10791,7 @@ msgstr "Close"
 #: templates/admin/gara_edit_avviata.html:307
 #: templates/admin/venue_form.html:297
 #: templates/admin/venue_manager_requests.html:143 templates/base.html:625
-#: templates/base.html:723 templates/challenge/_disegnatore.html:320
+#: templates/base.html:724 templates/challenge/_disegnatore.html:320
 #: templates/challenge/_training_board.html:102
 #: templates/challenge/builder.html:20 templates/challenge/builder.html:26
 #: templates/challenge/form.html:33 templates/challenge/nuovo.html:45
@@ -10838,20 +10834,20 @@ msgstr "Sign in again"
 msgid "Non è stato possibile registrare la prova."
 msgstr "The attempt could not be recorded."
 
-#: templates/base.html:666
+#: templates/base.html:667
 msgid "Non è riuscito. Riprova fra poco."
 msgstr "That did not work. Try again shortly."
 
-#: templates/base.html:689
+#: templates/base.html:690
 msgid "Aiuto"
 msgstr "Help"
 
-#: templates/base.html:690
+#: templates/base.html:691
 msgid "Leggi nella guida"
 msgstr "Read in the guide"
 
 #: templates/admin/campionato_wizard_step1.html:208
-#: templates/admin/gara_create_standalone.html:551 templates/base.html:692
+#: templates/admin/gara_create_standalone.html:551 templates/base.html:693
 #: templates/challenge/nuovo.html:53 templates/challenge/nuovo.html:62
 #: templates/challenge/nuovo.html:84
 #: templates/components/_new_gara_modal.html:527
@@ -10860,45 +10856,45 @@ msgstr "Read in the guide"
 msgid "Avanti"
 msgstr "Next"
 
-#: templates/base.html:693 templates/components/_page_modal.html:31
+#: templates/base.html:694 templates/components/_page_modal.html:31
 msgid "Ho capito"
 msgstr "Got it"
 
-#: templates/base.html:694
+#: templates/base.html:695
 msgid "Salta"
 msgstr "Skip"
 
-#: templates/base.html:695
+#: templates/base.html:696
 #, python-brace-format
 msgid "{n} di {total}"
 msgstr "{n} of {total}"
 
-#: templates/base.html:696
+#: templates/base.html:697
 msgid "Presentazione"
 msgstr "Introduction"
 
-#: templates/base.html:709
+#: templates/base.html:710
 msgid "Save Reset Snapshot"
 msgstr "Save Reset Snapshot"
 
-#: templates/base.html:714
+#: templates/base.html:715
 msgid "Nome snapshot"
 msgstr "Snapshot name"
 
-#: templates/base.html:718
+#: templates/base.html:719
 msgid "Descrizione (opzionale)"
 msgstr "Description (optional)"
 
 #: templates/admin/_vetrina_form.html:96
 #: templates/admin/campionato_detail.html:529
-#: templates/admin/campionato_vetrina.html:100 templates/base.html:724
+#: templates/admin/campionato_vetrina.html:100 templates/base.html:725
 #: templates/components/_match_video.html:74
 #: templates/components/_playoff_config_form.html:91
 #: templates/components/_playoff_scoring_form.html:28
 #: templates/components/_preset_modulo.html:47
 #: templates/direttore/_squadre_categorie.html:271
 #: templates/individual_match/edit_match.html:119
-#: templates/istruttore/gruppo.html:223 templates/player/avvisi.html:34
+#: templates/istruttore/gruppo.html:223
 #: templates/player/privacy_settings.html:98
 #: templates/player/profile_edit.html:80 templates/player/roles.html:99
 msgid "Salva"
@@ -11114,7 +11110,7 @@ msgstr "Drills are technical exercises you can complete during the match."
 #: templates/individual_match/match_detail.html:700
 #: templates/individual_match/match_detail.html:726
 #: templates/individual_match/match_detail.html:765
-#: templates/individual_match/proposal_detail.html:219
+#: templates/individual_match/proposal_detail.html:223
 #: templates/individual_match/proposals.html:269
 #: templates/match_detail.html:208 templates/match_detail.html:240
 #: templates/match_detail.html:276 templates/match_detail.html:309
@@ -12233,6 +12229,7 @@ msgstr "Actions"
 #: templates/admin/accessi.html:207 templates/admin/gara_edit_avviata.html:167
 #: templates/admin/gara_edit_avviata.html:170
 #: templates/admin/users_list.html:247 templates/auth/diagnosi_cookie.html:49
+#: templates/components/_avvisi_push.html:64
 #: templates/components/_gara_edit_form.html:203
 #: templates/components/_gara_edit_form.html:206
 #: templates/components/_new_gara_modal.html:442
@@ -12364,7 +12361,7 @@ msgid "si sta giocando"
 msgstr "being played"
 
 #: templates/admin/campionato_detail.html:135
-#: templates/individual_match/proposal_detail.html:172
+#: templates/individual_match/proposal_detail.html:176
 msgid "Invitati"
 msgstr "Invited"
 
@@ -17807,7 +17804,7 @@ msgid "Vuoi un avviso sul telefono?"
 msgstr "Want an alert on your phone?"
 
 #: templates/components/_avvisi_push.html:26
-#: templates/components/_avvisi_push.html:44
+#: templates/components/_avvisi_push.html:83
 msgid "Attiva gli avvisi"
 msgstr "Turn on alerts"
 
@@ -17815,47 +17812,79 @@ msgstr "Turn on alerts"
 msgid "Sull'iPhone arrivano solo se Biliardo è sulla schermata Home."
 msgstr "On iPhone they only arrive if Biliardo is on the Home Screen."
 
-#: templates/components/_avvisi_push.html:43
+#: templates/components/_avvisi_push.html:62
+msgid "Vuoi continuare a ricevere avvisi come questo?"
+msgstr "Do you want to keep getting alerts like this one?"
+
+#: templates/components/_avvisi_push.html:62
+msgid "Puoi togliere solo quelli che non ti interessano."
+msgstr "You can remove only the ones that do not interest you."
+
+#: templates/components/_avvisi_push.html:65
+msgid "Configura"
+msgstr "Set up"
+
+#: templates/components/_avvisi_push.html:68
+msgid "Configura gli avvisi come questo"
+msgstr "Set up alerts like this one"
+
+#: templates/components/_avvisi_push.html:70
+msgid "Cosa vuoi togliere?"
+msgstr "What do you want to remove?"
+
+#: templates/components/_avvisi_push.html:70
+msgid ""
+"Tocca ciò per cui non vuoi più avvisi sul telefono. Le proposte le trovi "
+"comunque nell'app, e chi le manda non lo sa."
+msgstr ""
+"Tap what you no longer want phone alerts for. You still find the "
+"proposals in the app, and the person sending them is not told."
+
+#: templates/components/_avvisi_push.html:72
+msgid "Tutti gli avvisi"
+msgstr "All alerts"
+
+#: templates/components/_avvisi_push.html:82
 msgid "Qui gli avvisi sono spenti"
 msgstr "Alerts are off here"
 
-#: templates/components/_avvisi_push.html:43
+#: templates/components/_avvisi_push.html:82
 msgid "Accendili per sapere di sfide e gare anche quando l'app è chiusa."
 msgstr ""
 "Turn them on to hear about matches and competitions even when the app is "
 "closed."
 
-#: templates/components/_avvisi_push.html:47
+#: templates/components/_avvisi_push.html:86
 msgid "Qui gli avvisi sono accesi"
 msgstr "Alerts are on here"
 
-#: templates/components/_avvisi_push.html:47
+#: templates/components/_avvisi_push.html:86
 msgid "Vale per questo dispositivo. Sugli altri si accendono da lì."
 msgstr ""
 "This applies to this device. On your other devices, turn them on from "
 "there."
 
-#: templates/components/_avvisi_push.html:49
+#: templates/components/_avvisi_push.html:88
 msgid "Manda una prova"
 msgstr "Send a test"
 
-#: templates/components/_avvisi_push.html:50
+#: templates/components/_avvisi_push.html:89
 msgid "Spegni qui"
 msgstr "Turn off here"
 
-#: templates/components/_avvisi_push.html:54
+#: templates/components/_avvisi_push.html:93
 msgid "Prima metti Biliardo sulla schermata Home"
 msgstr "First add Biliardo to the Home Screen"
 
-#: templates/components/_avvisi_push.html:54
+#: templates/components/_avvisi_push.html:93
 msgid "Sull'iPhone gli avvisi arrivano solo così."
 msgstr "On iPhone that is the only way alerts arrive."
 
-#: templates/components/_avvisi_push.html:58
+#: templates/components/_avvisi_push.html:97
 msgid "Gli avvisi sono bloccati"
 msgstr "Alerts are blocked"
 
-#: templates/components/_avvisi_push.html:58
+#: templates/components/_avvisi_push.html:97
 msgid ""
 "Hai rifiutato il permesso, e da qui non si può richiedere. Cerca Biliardo"
 " fra le notifiche nelle impostazioni del telefono o del browser, "
@@ -17865,11 +17894,11 @@ msgstr ""
 "Find Biliardo under notifications in your phone or browser settings, "
 "allow them and reload the page."
 
-#: templates/components/_avvisi_push.html:61
+#: templates/components/_avvisi_push.html:100
 msgid "Questo browser non riceve avvisi"
 msgstr "This browser does not receive alerts"
 
-#: templates/components/_avvisi_push.html:61
+#: templates/components/_avvisi_push.html:100
 msgid "Prova ad aggiornarlo, o apri il sito con un altro."
 msgstr "Try updating it, or open the site in another one."
 
@@ -19951,7 +19980,7 @@ msgstr "Round menu"
 
 #: templates/components/_gara_matches.html:66
 #: templates/components/_gara_matches.html:100
-#: templates/components/_vicino_a_te.html:151
+#: templates/components/_vicino_a_te.html:151 templates/player/avvisi.html:46
 #: templates/public/campionato_detail.html:86
 #: templates/public/vetrina_campionato.html:143
 msgid "Giocatori"
@@ -28107,7 +28136,7 @@ msgstr "Remove this venue"
 
 #: templates/individual_match/availability.html:107
 #: templates/individual_match/availability.html:135
-#: templates/sheet/compose.html:170
+#: templates/player/avvisi.html:39 templates/sheet/compose.html:170
 msgid "Giorni"
 msgstr "Days"
 
@@ -29145,29 +29174,29 @@ msgstr "Are you sure you want to cancel this proposal?"
 msgid "Annulla la proposta"
 msgstr "Cancel the proposal"
 
-#: templates/individual_match/proposal_detail.html:161
+#: templates/individual_match/proposal_detail.html:165
 #: templates/individual_match/proposals.html:184
 msgid "La proposta sparisce e non si recupera. Procedo?"
 msgstr "The proposal disappears for good. Go ahead?"
 
-#: templates/individual_match/proposal_detail.html:162
+#: templates/individual_match/proposal_detail.html:166
 msgid "Cancella la proposta"
 msgstr "Delete the proposal"
 
-#: templates/individual_match/proposal_detail.html:189
+#: templates/individual_match/proposal_detail.html:193
 msgid "Proposta aperta"
 msgstr "Open proposal"
 
-#: templates/individual_match/proposal_detail.html:191
+#: templates/individual_match/proposal_detail.html:195
 msgid "È visibile a tutta la community: la prende il primo che accetta."
 msgstr "It is visible to the whole community: the first to accept takes it."
 
-#: templates/individual_match/proposal_detail.html:206
+#: templates/individual_match/proposal_detail.html:210
 #: templates/individual_match/proposals.html:256
 msgid "Sei sicuro di voler rifiutare questa proposta?"
 msgstr "Are you sure you want to decline this proposal?"
 
-#: templates/individual_match/proposal_detail.html:224
+#: templates/individual_match/proposal_detail.html:228
 #: templates/individual_match/proposals.html:274
 msgid "Errore durante il rifiuto della proposta"
 msgstr "Error while declining the proposal"
@@ -30355,13 +30384,39 @@ msgstr "Repeat the new password"
 msgid "Torna alle notifiche"
 msgstr "Back to notifications"
 
-#: templates/player/avvisi.html:32
+#: templates/player/avvisi.html:16
 msgid ""
-"La scelta vale per tutti i tuoi dispositivi. Nell'elenco delle notifiche "
-"trovi comunque tutto."
+"Ogni scelta si salva subito e vale per tutti i tuoi dispositivi. "
+"Nell'elenco delle notifiche trovi comunque tutto."
 msgstr ""
-"Your choice applies to all your devices. The notifications list still has"
-" everything."
+"Each choice is saved right away and applies to all your devices. The "
+"notifications list still has everything."
+
+#: templates/player/avvisi.html:34
+msgid "Quali proposte di sfida"
+msgstr "Which match proposals"
+
+#: templates/player/avvisi.html:37
+msgid ""
+"Spegni ciò per cui non vuoi avvisi. Giorni, giochi e sale valgono per le "
+"proposte aperte a tutti: un invito diretto arriva sempre, a meno che tu "
+"non tolga chi lo manda."
+msgstr ""
+"Turn off what you do not want alerts for. Days, games and venues apply to"
+" proposals open to everyone: a direct invitation always arrives, unless "
+"you remove the person sending it."
+
+#: templates/player/avvisi.html:39
+msgid "Giochi"
+msgstr "Games"
+
+#: templates/player/avvisi.html:51
+msgid ""
+"Non hai tolto nessuno. Per farlo apri una sua proposta dall'avviso e "
+"tocca «Configura»."
+msgstr ""
+"You have not removed anyone. To do so, open one of their proposals from "
+"the alert and tap «Set up»."
 
 #: templates/player/challenge_attempt_detail.html:8
 msgid "Tentativo"

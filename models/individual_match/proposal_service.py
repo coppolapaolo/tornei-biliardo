@@ -126,6 +126,7 @@ class ProposalService:
         db.session.flush()
 
         from ..notification.factory import NotificationFactory
+        from .avvisi import tratti_di
 
         proposer = db.session.get(User, proposer_id)
 
@@ -150,6 +151,7 @@ class ProposalService:
                         location_name=location,
                         scheduled_time=scheduled_at,
                         proposal_id=proposal.id,
+                        tratti=tratti_di(proposal, user_id),
                     )
                 except Exception:
                     pass  # Notification failure shouldn't block proposal creation
@@ -236,6 +238,7 @@ class ProposalService:
             if eligible_user_ids:
                 from flask_babel import lazy_gettext as _l
                 from utils.lingua import data_ora_per
+                from .avvisi import tratti_di
 
                 def messaggio(destinatario: int) -> str:
                     # Nella lingua e nel fuso di chi riceve (ADR-062, ADR-043):
@@ -260,6 +263,10 @@ class ProposalService:
                         title=_l("Nuova proposta di sfida"),
                         message=lambda uid=destinatario: messaggio(uid),
                         priority=NotificationPriority.NORMAL,
+                        related_entities={
+                            "proposal_id": proposal.id,
+                            "tratti": tratti_di(proposal, destinatario),
+                        },
                         action_url=f"/match/proposals/{proposal.id}",
                         action_text=_l("Visualizza"),
                         continue_on_error=True,

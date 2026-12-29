@@ -17,10 +17,12 @@ from flask_login import current_user
 from datetime import timedelta
 
 from models.base import db
+from models.individual_match.avvisi import Tratto, scelte_sulla_proposta
 from models.individual_match.services import MatchProposalService
 from models.individual_match.models import MatchProposal, ProposalType
 from models.individual_match.pending_confirmation import PendingConfirmationError
 from models.match.break_rules import DEFAULT_BREAK_RULE, DEFAULT_START_RULE
+from models.notification.push_service import PushService
 from models.status_enum import Discipline
 from models.user.models import User
 from models.user.permissions import RoleRequirement
@@ -68,12 +70,22 @@ def proposal_detail(proposal_id):
             return redirect(url_for("individual_match.proposal_list"))
 
         return render_template(
-            "individual_match/proposal_detail.html", proposal=proposal
+            "individual_match/proposal_detail.html",
+            proposal=proposal,
+            tratti_avviso=_tratti_avviso(proposal),
+            esclusioni=PushService.esclusioni(user_id),
         )
     except Exception as e:
         logger.error("Error loading proposal: %s", e, exc_info=True)
         flash(_("Errore interno del server"), "danger")
         return redirect(url_for("individual_match.proposal_list"))
+
+
+def _tratti_avviso(proposal: MatchProposal) -> list[Tratto]:
+    """Cosa si può togliere dagli avvisi, se la pagina è stata aperta da uno."""
+    if request.args.get("da") != "avviso" or proposal.proposer_id == current_user.id:
+        return []
+    return scelte_sulla_proposta(proposal, current_user.id)
 
 
 @individual_match_bp.route("/players/search")

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import base64
 import binascii
-from typing import Collection, Dict
+from typing import Set, Tuple
 from urllib.parse import urlsplit
 
 from flask_babel import gettext as _
@@ -14,7 +14,7 @@ from models.exceptions import ValidationError
 from ..base import db
 from ..transaction.manager import transactional
 from .models import Notification
-from .push_kinds import GRUPPI, gruppo_di
+from .push_kinds import gruppo_di
 from .push_models import CriterioEsclusione, PushExclusion, PushSubscription
 
 #: I servizi di push dei browser. Il server spedisce all'indirizzo che il
@@ -98,41 +98,39 @@ class PushService:
         return PushSubscription.query.filter_by(user_id=user_id).all()
 
     @staticmethod
-    def scelte(user_id: int) -> Dict[str, bool]:
-        """Per ogni gruppo di avvisi, se è acceso. Chi non ha scelto li ha tutti."""
-        spenti = {e.valore for e in _gruppi_spenti(user_id)}
-        return {g.chiave: g.chiave not in spenti for g in GRUPPI}
+    def esclusioni(user_id: int) -> Set[Tuple[str, str]]:
+        """Ciò che ``user_id`` ha tolto, come coppie criterio e valore."""
+        return {
+            (riga.criterio, riga.valore)
+            for riga in PushExclusion.query.filter_by(user_id=user_id)
+        }
 
     @staticmethod
     @transactional(domain="notification")
-    def scegli(user_id: int, accesi: Collection[str]) -> None:
-        """Accende i gruppi elencati e spegne gli altri.
+    def scegli(
+        user_id: int, criterio: CriterioEsclusione, valore: str, voluto: bool
+    ) -> None:
+        """Toglie dal telefono gli avvisi con questo tratto, o li rimette.
 
         Riguarda solo il telefono: nell'app le notifiche arrivano comunque.
+        Ripeterla non cambia niente.
         """
-        _gruppi_spenti(user_id).delete()
-        db.session.add_all(
-            PushExclusion(
-                user_id=user_id,
-                criterio=CriterioEsclusione.GRUPPO.value,
-                valore=gruppo.chiave,
-            )
-            for gruppo in GRUPPI
-            if gruppo.chiave not in accesi
-        )
+        scelta = {"user_id": user_id, "criterio": criterio.value, "valore": valore}
+        riga = PushExclusion.query.filter_by(**scelta).first()
+        if voluto and riga is not None:
+            db.session.delete(riga)
+        elif not voluto and riga is None:
+            db.session.add(PushExclusion(**scelta))
 
     @staticmethod
     def vuole(notifica: Notification) -> bool:
-        """Se chi riceve la notifica la vuole anche sul telefono."""
+        """Se chi riceve la notifica la vuole anche sul telefono.
+
+        Basta un tratto tolto perché l'avviso non parta. I tratti li scrive
+        sulla notifica chi la crea; senza, conta solo il gruppo.
+        """
         gruppo = gruppo_di(notifica.notification_type)
-        return (
-            _gruppi_spenti(notifica.user_id).filter_by(valore=gruppo.chiave).first()
-            is None
+        tratti = notifica.get_related_entities().get("tratti", {})
+        return PushService.esclusioni(notifica.user_id).isdisjoint(
+            {(CriterioEsclusione.GRUPPO.value, gruppo.chiave), *tratti.items()}
         )
-
-
-def _gruppi_spenti(user_id: int):
-    """La query dei gruppi che ``user_id`` ha spento."""
-    return PushExclusion.query.filter_by(
-        user_id=user_id, criterio=CriterioEsclusione.GRUPPO.value
-    )

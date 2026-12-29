@@ -561,6 +561,11 @@ code, kbd, pre, samp, .font-mono { font-family: var(--c7-font-mono); }
 .c7-pill input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .c7-pill:has(input:checked) { background: var(--c7-ink); color: #fff; font-weight: 800; }
 .c7-pill:has(input:focus-visible) { outline: 2px solid var(--c7-accent); outline-offset: 2px; }
+/* Gli avvisi tolti (ADR-114): spento vuol dire «non arriva», e si legge. */
+.c7-avvisi-tratti .c7-pill { background: var(--c7-bg); max-width: 100%; }
+.c7-avvisi-tratti .c7-pill:has(input:checked) { background: var(--c7-ink); }
+.c7-avvisi-tratti .c7-pill:not(:has(input:checked)) .c7-avvisi-tratti__nome { text-decoration: line-through; }
+.c7-avvisi-tratti__nome { overflow: hidden; text-overflow: ellipsis; }
 
 .badge,
 /* Altezza minima, non fissa: quando l'etichetta va a capo — «Iscrizioni

@@ -94,6 +94,8 @@ blocks:
     title: "What you can choose"
     items:
       - "**Which ones to get**: each group of alerts has its own switch. Your choice applies to all your devices, and in the app you still find everything."
+      - "**Which match proposals**: you can remove a venue, a day of the week, a game or a player. An invitation sent to you in particular still arrives, unless you removed the person sending it. They are not told."
+      - "**Set up, from the alert**: the first time you open a proposal from an alert you are asked whether you want more like it. Tap **Set up** and turn off what does not interest you; after that the option stays below the proposals you open from alerts."
       - "**Turn off here**: removes them only from the device you are using."
       - "**Send a test**: shows you right away whether they arrive."
 

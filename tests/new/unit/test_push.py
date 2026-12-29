@@ -15,7 +15,7 @@ from models.exceptions import ValidationError
 from models.notification import push_sending
 from models.notification.models import NotificationType
 from models.notification.push_kinds import GRUPPI, gruppo_di
-from models.notification.push_models import PushSubscription
+from models.notification.push_models import CriterioEsclusione, PushSubscription
 from models.notification.push_service import PushService
 from models.notification.services import NotificationService
 from models.transaction.manager import savepoint, transactional
@@ -135,22 +135,26 @@ def test_chi_cancella_l_account_non_riceve_piu_niente(isolated_players):
 # ── Le scelte ────────────────────────────────────────────────────────────────
 
 
-def test_all_inizio_arriva_tutto(isolated_players):
-    assert all(PushService.scelte(isolated_players[0].id).values())
+def _togli(user, valore, criterio=CriterioEsclusione.GRUPPO):
+    PushService.scegli(user.id, criterio, valore, voluto=False)
 
 
-def test_si_spegne_un_gruppo_e_si_riaccende(isolated_players):
+def test_all_inizio_non_e_tolto_niente(isolated_players):
+    assert PushService.esclusioni(isolated_players[0].id) == set()
+
+
+def test_si_toglie_e_si_rimette_quante_volte_si_vuole(isolated_players):
     persona, altro = isolated_players[:2]
-    tutti = {g.chiave for g in GRUPPI}
+    gruppo = CriterioEsclusione.GRUPPO
 
-    PushService.scegli(persona.id, tutti - {"aperte"})
-    scelte = PushService.scelte(persona.id)
-    assert scelte.pop("aperte") is False
-    assert all(scelte.values())
-    assert all(PushService.scelte(altro.id).values())
+    _togli(persona, "aperte")
+    _togli(persona, "aperte")
+    assert PushService.esclusioni(persona.id) == {("gruppo", "aperte")}
+    assert PushService.esclusioni(altro.id) == set()
 
-    PushService.scegli(persona.id, tutti)
-    assert all(PushService.scelte(persona.id).values())
+    PushService.scegli(persona.id, gruppo, "aperte", voluto=True)
+    PushService.scegli(persona.id, gruppo, "aperte", voluto=True)
+    assert PushService.esclusioni(persona.id) == set()
 
 
 def test_un_tipo_sta_in_un_gruppo_solo():
@@ -163,7 +167,7 @@ def test_scegliere_non_tocca_la_cancellazione_automatica(isolated_players):
     """Sta sulla preferenza degli annunci: crearla vuota la spegnerebbe."""
     persona = isolated_players[0]
     prima = NotificationService.get_global_auto_delete_days(persona.id)
-    PushService.scegli(persona.id, set())
+    _togli(persona, "resto")
     assert NotificationService.get_global_auto_delete_days(persona.id) == prima
 
 
@@ -265,7 +269,7 @@ def test_un_gruppo_spento_resta_nell_app_e_non_va_sul_telefono(
 ):
     persona = isolated_players[0]
     _registra(persona)
-    PushService.scegli(persona.id, {"inviti"})
+    _togli(persona, "aperte")
 
     aperta = _notifica(persona, NotificationType.MATCH_OPEN_PROPOSAL)
     invito = _notifica(persona, NotificationType.MATCH_PROPOSAL)

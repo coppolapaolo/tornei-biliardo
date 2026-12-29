@@ -25,6 +25,15 @@ Il sito resta uno solo e chi vuole lo installa dalla pagina.
 - **Si salva ciò che si toglie** (`push_exclusion`), per gruppi definiti in
   `push_kinds.py`. Chi non ha scelto riceve tutto, e un tipo di notifica nuovo
   segue la scelta già fatta per il suo gruppo.
+- **Fra le sfide si toglie per tratto**: sala, giorno, disciplina, giocatore.
+  I tratti stanno sulla notifica, scritti da chi la crea
+  (`models/individual_match/avvisi.py`), e `PushService.vuole` li confronta con
+  le esclusioni senza sapere cosa siano. Sono esclusioni e non filtri: una sala
+  o un gioco nuovo arrivano da soli. Un invito diretto porta un tratto solo,
+  chi lo manda.
+- **La domanda arriva sulla proposta aperta da un avviso**, «Vuoi continuare a
+  ricevere avvisi come questo?», perché è lì che uno sa cosa non vuole. Una
+  volta per dispositivo; poi resta una riga che apre le scelte.
 - **Il permesso si chiede dopo un tocco**, nella pagina degli avvisi e in quelle
   delle sfide. Chiesto all'apertura si rifiuta d'istinto, e non si può
   richiedere.
