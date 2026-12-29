@@ -1,0 +1,22 @@
+name: Prepara Python
+description: Il Python della produzione, con le dipendenze dell'app e quelle delle prove.
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        # Il Python della produzione, non uno qualunque: una CI su un Python
+        # piu' nuovo passa verde cio' che in produzione non si installa
+        # (test_python_di_produzione.py).
+        python-version-file: .python-version
+        cache: "pip"
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        # `-c`: le versioni di requirements-dev.txt, senza installare il resto.
+        pip install -c requirements-dev.txt pytest pytest-xdist pyright black flake8

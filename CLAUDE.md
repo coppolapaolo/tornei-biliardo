@@ -87,7 +87,8 @@ punto 4).
 flake8 e chiude
 in pochi secondi: il passo «Decide what to run» lo scrive nel log. Un `.py`
 toccato per un docstring, un template o uno YAML della guida contano come
-codice, e allora dura i soliti 4-5 minuti.
+codice, e allora le prove girano tutte, in job paralleli che
+`test-and-typecheck` aspetta e riassume.
 
 > ⚠️ **3. Non rimettere `PRAGMA journal_mode=WAL`** in `models/base.py`, nemmeno
 > condizionato a `FLASK_ENV`: su NFS la memoria condivisa del WAL non è coerente

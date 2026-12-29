@@ -42,7 +42,10 @@ def test_la_versione_di_produzione_e_major_minor():
 
 
 def test_la_ci_legge_la_versione_dal_file():
-    ci = (PROJECT_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    file = sorted((PROJECT_ROOT / ".github").rglob("*.yml"))
+    ci = "\n".join(f.read_text(encoding="utf-8") for f in file)
+    # In un posto solo: i job lo prendono da `.github/actions/prepara-python`.
+    assert ci.count("uses: actions/setup-python@") == 1
     assert "python-version-file: .python-version" in ci
     letterali = re.findall(r"^\s*python-version:\s*\S+", ci, flags=re.MULTILINE)
     assert not letterali, (

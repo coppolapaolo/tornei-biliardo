@@ -20,24 +20,31 @@ concurrency:
 # task scripts/auto_deploy.py. Il reload a ogni merge, tolto il 2026-09-14,
 # riavviava l'app senza codice nuovo e costava errori 5xx a chi era collegato.
 
-jobs:
-  test-and-typecheck:
-    runs-on: ubuntu-latest
-    # Il job dura un quarto d'ora. Senza un tetto, un test che resta in un
-    # ciclo terrebbe occupato il runner per le sei ore predefinite di GitHub,
-    # e la PR resterebbe «in corso» senza dire niente.
-    timeout-minutes: 30
+# Le prove girano insieme, ognuna sul suo runner: la PR aspetta la piu' lenta
+# invece della somma. Chi ne aggiunge una la mette anche nei `needs` di
+# `test-and-typecheck`, l'unico check che la protezione di `main` conosce
+# (presidio: tests/new/unit/test_ci_check_obbligatorio.py).
+#
+# Ogni job ha un tetto di minuti: senza, un test che resta in un ciclo terrebbe
+# occupato il runner per le sei ore predefinite di GitHub, e la PR resterebbe
+# «in corso» senza dire niente.
 
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
     steps:
       - uses: actions/checkout@v7
         with:
           # Serve la storia per confrontare la PR con la sua base (vedi sotto).
           fetch-depth: 0
 
-      # Una PR di sola documentazione non ha niente da provare, ma questo job
-      # e' un check obbligatorio della protezione di `main`: se non partisse,
-      # bloccherebbe il merge invece di sbloccarlo. Quindi parte sempre, e
-      # decide da solo se ha qualcosa da fare. «Sola documentazione» e'
+      # Una PR di sola documentazione non ha niente da provare: i job delle
+      # prove si saltano, e `test-and-typecheck` in fondo lo registra come
+      # riuscito, perche' e' un check obbligatorio della protezione di `main`
+      # e se mancasse bloccherebbe il merge. «Sola documentazione» e'
       # stretto di proposito: Markdown, testo, e `docs/` senza sorgenti
       # Python. Un `.py` toccato per un docstring, un template, un YAML
       # della guida (letto e validato dai test) contano come codice.
@@ -85,62 +92,98 @@ jobs:
             echo "docs_only=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up Python
-        if: steps.scope.outputs.docs_only != 'true'
-        uses: actions/setup-python@v7
-        with:
-          # Il Python della produzione, non uno qualunque: una CI su un
-          # Python più nuovo passa verde ciò che in produzione non si
-          # installa (test_python_di_produzione.py).
-          python-version-file: .python-version
-          cache: "pip"
-
-      - name: Install dependencies
-        if: steps.scope.outputs.docs_only != 'true'
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          # `-c`: le versioni di requirements-dev.txt, senza installare il resto.
-          pip install -c requirements-dev.txt pytest pytest-xdist pyright black flake8
-
-      # Prima dei test: dura pochi secondi, e chi ha dimenticato di formattare
-      # lo sa subito.
+  stile-e-tipi:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepara-python
       - name: Check formatting and style
-        if: steps.scope.outputs.docs_only != 'true'
         run: |
           black --check --diff .
           flake8
+      - name: Run type check
+        run: pyright
 
+  unit:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepara-python
       - name: Run unit tests
-        if: steps.scope.outputs.docs_only != 'true'
-        run: |
-          PYTHONPATH=. pytest tests/new/unit/ -n auto --tb=short
+        run: PYTHONPATH=. pytest tests/new/unit/ -n auto --tb=short
 
-      # Integrazione ed e2e sono rimasti fuori dalla CI finche' i minuti di
-      # Actions erano contati: un loro guasto si vedeva solo a chi lanciava la
-      # suite in locale. Dal 16/09/2026 il repo e' pubblico e i minuti non
-      # sono piu' un vincolo. `-n 4` e non `-n auto`: con piu' worker SQLite
-      # va in deadlock e i test non finiscono piu'. `loadgroup` tiene sullo
-      # stesso worker i test che si dividono un allestimento caro, cosi' la
-      # stagione si gioca una volta sola (tests/new/e2e/allestimenti.py).
-      - name: Run integration and e2e tests
-        if: steps.scope.outputs.docs_only != 'true'
-        run: |
-          PYTHONPATH=. pytest tests/new/integration/ tests/new/e2e/ -n 4 --dist loadgroup --tb=short
+  integration:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepara-python
+      # `-n 4` e non `-n auto`: con piu' worker SQLite va in deadlock e i test
+      # non finiscono piu'.
+      - name: Run integration tests
+        run: PYTHONPATH=. pytest tests/new/integration/ -n 4 --tb=short
 
+  e2e:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepara-python
+      # `loadgroup` tiene sullo stesso worker i test che si dividono un
+      # allestimento caro, cosi' la stagione si gioca una volta sola
+      # (tests/new/e2e/allestimenti.py).
+      - name: Run e2e tests
+        run: PYTHONPATH=. pytest tests/new/e2e/ -n 4 --dist loadgroup --tb=short
+
+  frontend:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
       # Il JavaScript deterministico, che il test client di Flask non esegue.
       # Node e' gia' sul runner. `npm install` e non `npm ci`: il lockfile
       # non e' versionato (`.gitignore`), e l'unica dipendenza e' jsdom.
       - name: Run frontend tests
-        if: steps.scope.outputs.docs_only != 'true'
         working-directory: tests/frontend
         run: |
           npm install
           npm test
 
-      - name: Run type check
-        if: steps.scope.outputs.docs_only != 'true'
-        run: pyright
+  test-and-typecheck:
+    # Il check obbligatorio: riassume gli altri. `always()` perche' un job
+    # saltato GitHub lo conta come riuscito: senza, una prova rossa farebbe
+    # saltare questo e sbloccherebbe il merge.
+    needs: [scope, stile-e-tipi, unit, integration, e2e, frontend]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to have passed
+        env:
+          DOCS_ONLY: ${{ needs.scope.outputs.docs_only }}
+          ESITI: ${{ toJSON(needs) }}
+        run: |
+          echo "$ESITI" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          # Le prove si possono saltare solo quando `scope` ha detto che non
+          # c'e' niente da provare; altrimenti devono essere riuscite.
+          AMMESSI='["success"]'
+          if [ "$DOCS_ONLY" = "true" ]; then
+            AMMESSI='["success", "skipped"]'
+          fi
+          echo "$ESITI" | jq -e --argjson ammessi "$AMMESSI" \
+            '.scope.result == "success" and all(.[]; .result | IN($ammessi[]))'
 
   pr-title:
     # Il titolo della PR non e' cosmetica: con lo squash merge diventa il
