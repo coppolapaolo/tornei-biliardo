@@ -1295,6 +1295,24 @@ hints:
   - individual_match.create_proposal
   page: partite_amichevoli
   section: proporre
+- id: sfida.altra_data
+  label: Another date
+  short: 'Same game, another day: the invitation you received is closed and one of yours is sent,
+    for the player who challenged you to answer.'
+  anchor: sfida-altra-data
+  screens:
+  - individual_match.proposal_detail
+  page: partite_amichevoli
+  section: rispondere
+- id: sfida.non_giocata
+  label: Did you play it?
+  short: 'The day has passed and nobody started it. With no answer, after seven days it leaves the
+    to-do list by itself: it counts nowhere.'
+  anchor: sfida-non-giocata
+  screens:
+  - individual_match.dashboard
+  page: partite_amichevoli
+  section: non-giocata
 - id: sfida.referto_all_avvio
   label: I'll keep the TPA scoresheet
   short: 'Decide now: the scoresheet is started before the first rack, and as soon as the match starts

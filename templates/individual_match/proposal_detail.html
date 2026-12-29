@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 {% import "components/_proposal_labels.html" as lbl with context %}
 {% import "components/_avvisi_push.html" as push with context %}
+{% import "components/_sfide.html" as sfide with context %}
 
 {% block title %}{{ _("Proposta di sfida") }} - {{ config.APP_NAME }}{% endblock %}
 
 {% set is_mine = proposal.proposer_id == current_user.id %}
 {% set status = proposal.status.value %}
-{% set is_direct = proposal.proposal_type.value == 'direct' %}
+{% set tocca_a_me = proposal.can_be_accepted_by(current_user.id) %}
+{% set is_direct = proposal.proposal_type == ProposalType.DIRECT %}
 
 {% block page_back %}
 <a class="c7-head__back d-lg-none" href="{{ url_for('individual_match.proposal_list') }}"
    aria-label="{{ _('Torna alle proposte') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}
-{%- if is_mine %}{{ _("La tua proposta") }}{% else %}{{ proposal.proposer.username }}{% endif %}
-{% endblock %}
-{% block page_sub %}
-{{ lbl.type_labels.get(proposal.proposal_type.value) }}
-<span class="c7-sep">·</span> {{ proposal.discipline|discipline_display }}
+{%- if is_mine %}{{ _("La tua proposta") }}
+{%- elif is_direct %}{{ _("%(name)s ti sfida", name=appuntamento.con) }}
+{%- else %}{{ _("%(user)s cerca un avversario", user=appuntamento.con) }}{% endif %}
 {% endblock %}
 {% block page_actions %}
 <a href="{{ url_for('individual_match.proposal_list') }}" class="btn btn-secondary btn-sm d-none d-lg-inline-flex">
@@ -25,89 +25,51 @@
 </a>
 {% endblock %}
 
+{% macro voce(nome, valore) %}
+<div class="d-flex justify-content-between gap-3" style="padding:8px 0">
+  <dt class="c7-label" style="margin:0">{{ nome }}</dt>
+  <dd class="mb-0" style="font-size:calc(14 * var(--c7-tpx));font-weight:700;text-align:right;overflow-wrap:anywhere">{{ valore }}</dd>
+</div>
+{% endmacro %}
+
 {% block content %}
-{# Il prototipo non ha questa schermata: e' il dettaglio di una proposta, cioe'
-   una pagina di sola lettura con un'azione in fondo — segue la 10a. Le
-   condizioni della sfida stanno in una card sola, non in due colonne di
-   elenchi puntati. #}
+{# Quando, dove e a cosa, e subito sotto la risposta; il resto è di contorno. #}
 <div class="c7-cols">
   <div class="c7-stack">
-
-    {# ---------- Quando e dove ---------- #}
-    <article class="c7-card">
-      <div class="d-flex align-items-center gap-2">
-        <span class="c7-state c7-state--{{ lbl.status_tone.get(status, 'muted') }}">
-          {{ lbl.status_labels.get(status, status) }}
-        </span>
-        <span class="c7-kicker" style="margin-left:auto">
-          {%- if is_direct %}{{ _("Diretta") }}{% else %}{{ _("Aperta") }}{% endif -%}
-        </span>
+    <article class="c7-card c7-chiamata">
+      <div class="c7-chiamata__testa">
+        {{ sfide.giorno(appuntamento) }}
+        <div class="flex-fill">
+          <div class="c7-chiamata__titolo">{{ appuntamento.con }}</div>
+          <div class="c7-chiamata__sub">{{ sfide.dove_e_a_cosa(proposal, data_intera=true) }}</div>
+        </div>
+        {% if not tocca_a_me %}<span class="c7-state c7-state--{{ lbl.status_tone.get(status, 'muted') }}">{{ lbl.status_labels.get(status, status) }}</span>{% endif %}
       </div>
+      {% if proposal.description %}<p class="c7-chiamata__messaggio">«{{ proposal.description }}»</p>{% endif %}
 
-      <div style="margin-top:14px;font-size:calc(22 * var(--c7-tpx));font-weight:800;letter-spacing:-.03em">
-        {{ proposal.scheduled_at|datetime_local }}
-      </div>
-      <div style="margin-top:4px;font-size:calc(13 * var(--c7-tpx));font-weight:600;color:var(--c7-ink-muted)">
-        {{ proposal.location_display }}
-      </div>
-
-      <dl class="c7-topline" style="margin-bottom:0">
-        <div class="d-flex justify-content-between gap-3" style="padding:8px 0">
-          <dt class="c7-label" style="margin:0">{{ _("Distanza") }}</dt>
-          <dd class="mb-0" style="font-size:calc(13 * var(--c7-tpx));font-weight:700;text-align:right">
-            {%- if proposal.distance is none %}<i class="fas fa-infinity"></i> {{ _('Libera') }}
-            {%- elif proposal.is_multi_set %}
-            {{ _('Al %(sets)s set', sets=proposal.match_distance) }},
-            {{ _('ogni set al %(racks)s', racks=proposal.distance) if proposal.is_race_to
-               else _('ogni set esattamente %(racks)s', racks=proposal.distance) }}
-            {%- else %}
-            {{ _('Al %(racks)s', racks=proposal.distance) if proposal.is_race_to
-               else _('Esattamente %(racks)s triangoli', racks=proposal.distance) }}
-            {%- endif %}
-          </dd>
-        </div>
-        {% if proposal.match_description %}
-        <div class="d-flex justify-content-between gap-3" style="padding:8px 0">
-          <dt class="c7-label" style="margin:0">{{ _("Partita") }}</dt>
-          <dd class="mb-0" style="font-size:calc(13 * var(--c7-tpx));font-weight:700;text-align:right;overflow-wrap:anywhere">{{ proposal.match_description }}</dd>
-        </div>
-        {% endif %}
-        <div class="d-flex justify-content-between gap-3" style="padding:8px 0">
-          <dt class="c7-label" style="margin:0">{{ _("Proposta da") }}</dt>
-          <dd class="mb-0" style="font-size:calc(13 * var(--c7-tpx));font-weight:700;text-align:right">{{ proposal.proposer.username }}</dd>
-        </div>
-        {% if proposal.accepted_by %}
-        <div class="d-flex justify-content-between gap-3" style="padding:8px 0">
-          <dt class="c7-label" style="margin:0">{{ _("Accettata da") }}</dt>
-          <dd class="mb-0" style="font-size:calc(13 * var(--c7-tpx));font-weight:700;text-align:right">
-            {{ proposal.accepted_by.username }}
-            {%- if proposal.accepted_at %}<br>
-            <span style="font-weight:600;color:var(--c7-ink-muted)">{{ proposal.accepted_at|datetime_local }}</span>
-            {%- endif %}
-          </dd>
-        </div>
-        {% endif %}
-        {% if status == 'pending' %}
-        <div class="d-flex justify-content-between gap-3" style="padding:8px 0">
-          <dt class="c7-label" style="margin:0">{{ _("Scade") }}</dt>
-          <dd class="mb-0" style="font-size:calc(13 * var(--c7-tpx));font-weight:700;text-align:right">{{ proposal.expires_at|datetime_local }}</dd>
-        </div>
-        {% endif %}
-      </dl>
-
-      {% if proposal.description %}
-      <div style="margin-top:14px;padding:12px 14px;border-radius:var(--c7-r-control);background:var(--c7-bg);
-                  font-size:calc(13 * var(--c7-tpx));font-weight:600;line-height:1.45;color:var(--c7-ink-soft)">
-        {{ proposal.description }}
-      </div>
+      {% if tocca_a_me %}
+      {{ sfide.risposte(proposal) }}
+      {% if is_direct %}
+      <p class="c7-stat__nota" data-help="sfida-altra-data">{{ _("Con «Altra data» questa proposta si chiude e parte la tua.") }}</p>
+      {% endif %}
+      {% elif is_mine and proposal.is_waiting_for_an_answer %}
+      <form method="POST" action="{{ url_for('individual_match.cancel_proposal', proposal_id=proposal.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="button" class="btn btn-danger w-100"
+                onclick='confirmSubmit(this.form, {{ _("Chi hai invitato non potrà più accettarla.")|tojson }}, {confirmText: {{ _("Annulla la proposta")|tojson }}, confirmClass: "btn-danger"})'>
+          {{ _("Annulla la proposta") }}
+        </button>
+      </form>
+      {% elif is_mine and status in (ProposalStatus.REJECTED.value, ProposalStatus.EXPIRED.value) and is_direct and proposal.invitations %}
+      {{ sfide.sfida_con(proposal.invitations[0].invited_user, _("Proponi un'altra data")) }}
       {% endif %}
     </article>
 
-    {% if is_mine and status == 'pending' %}
+    {% if is_mine and proposal.is_waiting_for_an_answer %}
     {{ push.invito(_("Sai subito quando ti rispondono, anche ad app chiusa.")) }}
     {% endif %}
 
-    {# ---------- Il match nato dalla proposta ---------- #}
+    {# ---------- La partita nata dalla proposta ---------- #}
     {% if proposal.individual_match %}
     <a class="c7-card c7-card--accent d-flex align-items-center gap-3" style="text-decoration:none"
        href="{{ url_for('individual_match.match_detail', match_id=proposal.individual_match.id) }}">
@@ -119,70 +81,40 @@
     </a>
     {% endif %}
 
-    {# ---------- Azioni ---------- #}
-    {% if status == 'pending' %}
-    <div class="d-flex gap-2">
-      {% if is_mine %}
-      <form method="POST" action="{{ url_for('individual_match.cancel_proposal', proposal_id=proposal.id) }}"
-            class="flex-fill">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="button" class="btn btn-danger w-100"
-                onclick='confirmSubmit(this.closest("form"), {{ _("Sei sicuro di voler annullare questa proposta?")|tojson }})'>
-          <i class="fas fa-xmark"></i>&nbsp;{{ _("Annulla la proposta") }}
-        </button>
-      </form>
-      {% else %}
-      <form method="POST" action="{{ url_for('individual_match.accept_proposal', proposal_id=proposal.id) }}"
-            class="flex-fill">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" class="btn btn-primary w-100">
-          <i class="fas fa-check"></i>&nbsp;{{ _("Accetta") }}
-        </button>
-      </form>
-      <button class="btn btn-danger" onclick="declineProposal()">
-        <i class="fas fa-xmark"></i>&nbsp;{{ _("Rifiuta") }}
-      </button>
-      {% endif %}
-    </div>
-    {% endif %}
-
     {% if tratti_avviso %}
     {{ push.domanda(tratti_avviso, esclusioni) }}
     {% endif %}
 
-    {# Cancellare non e' annullare: annullata, la proposta resta scritta e chi
-       era stato invitato capisce cos'e' successo. Cancellata, sparisce — ed e'
-       quello che serve per la proposta aperta per sbaglio o rimasta li' per
-       mesi. Solo chi l'ha fatta, e solo se non c'e' una partita viva appesa:
-       quella e' il fatto, la proposta era solo il modo di arrivarci. #}
-    {% if is_mine and feature_visible('individual_match.delete_proposal')
+    {# Cancellare non è annullare: annullata, la proposta resta scritta;
+       cancellata, sparisce. Solo chi l'ha fatta, e solo se non c'è una partita
+       viva appesa. #}
+    {% if is_mine and status != ProposalStatus.PENDING.value
+          and feature_visible('individual_match.delete_proposal')
           and (proposal.individual_match is none
                or proposal.individual_match.status.value == MatchStatus.CANCELLED.value) %}
-    <form method="POST" action="{{ url_for('individual_match.delete_proposal', proposal_id=proposal.id) }}"
-          style="margin-top:10px">
+    <form method="POST" action="{{ url_for('individual_match.delete_proposal', proposal_id=proposal.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="button" class="btn btn-secondary w-100"
-              onclick='confirmSubmit(this.closest("form"), {{ _("La proposta sparisce e non si recupera. Procedo?")|tojson }})'>
+              onclick='confirmSubmit(this.form, {{ _("La proposta sparisce e non si recupera. Procedo?")|tojson }})'>
         <i class="fas fa-trash"></i>&nbsp;{{ _("Cancella la proposta") }}
       </button>
     </form>
     {% endif %}
   </div>
 
-  {# ---------- Chi e' stato invitato ---------- #}
   <div class="c7-stack">
-    {% if is_direct and proposal.invitations %}
+    {% if is_direct and proposal.invitations|length > 1 or is_mine and is_direct %}
     <section class="c7-stack">
       <div class="c7-sechead"><h2>{{ _("Invitati") }}</h2></div>
       <div class="c7-rows">
-        {% for invitation in proposal.invitations %}
-        {% set inv_status = invitation.status.value %}
-        <div class="c7-rows__row{{ ' c7-rows__row--dim' if inv_status in ('rejected', 'expired', 'cancelled') }}">
-          <i class="fas {{ lbl.invitation_icons.get(inv_status, 'fa-clock') }}"
+        {% for invitation in proposal.invitations if invitation.invited_user %}
+        {% set risposta = invitation.status.value %}
+        <div class="c7-rows__row">
+          <i class="fas {{ lbl.invitation_icons.get(risposta, 'fa-clock') }}" aria-hidden="true"
              style="font-size:calc(13 * var(--c7-tpx));width:18px;color:var(--c7-ink-muted)"></i>
           <div class="c7-rows__main">
             <div class="c7-rows__title">{{ invitation.invited_user.username }}</div>
-            <div class="c7-rows__sub">{{ lbl.invitation_labels.get(inv_status, inv_status) }}</div>
+            <div class="c7-rows__sub">{{ lbl.invitation_labels.get(risposta, risposta) }}</div>
           </div>
         </div>
         {% endfor %}
@@ -196,38 +128,16 @@
       </p>
     </div>
     {% endif %}
+
+    <dl class="c7-card mb-0">
+      {% if proposal.distance is none %}{{ voce(_("Distanza"), _("Libera")) }}
+      {% elif proposal.is_multi_set %}{{ voce(_("Distanza"), _("%(sets)s set da %(racks)s", sets=proposal.match_distance, racks=proposal.distance)) }}
+      {% elif proposal.is_race_to %}{{ voce(_("Distanza"), _("Al %(racks)s", racks=proposal.distance)) }}
+      {% else %}{{ voce(_("Distanza"), _("Esattamente %(racks)s triangoli", racks=proposal.distance)) }}{% endif %}
+      {% if proposal.match_description %}{{ voce(_("Partita"), proposal.match_description) }}{% endif %}
+      {% if proposal.accepted_by %}{{ voce(_("Accettata da"), proposal.accepted_by.username) }}{% endif %}
+      {% if proposal.is_waiting_for_an_answer %}{{ voce(_("Si può rispondere fino a"), proposal.expires_at|datetime_local) }}{% endif %}
+    </dl>
   </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-function declineProposal() {
-    // L'indirizzo lo scrive il server: era una stringa costruita a mano
-    // (`/match/proposals/${id}/decline`), che un cambio di prefisso del
-    // blueprint avrebbe rotto in silenzio.
-    const url = {{ url_for('individual_match.decline_proposal', proposal_id=proposal.id)|tojson }};
-    showConfirm({{ _("Sei sicuro di voler rifiutare questa proposta?")|tojson }}, () => {
-        fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                showSuccess({{ _("Proposta rifiutata")|tojson }});
-                setTimeout(() => {
-                    window.location.href = {{ url_for("individual_match.proposal_list")|tojson }};
-                }, 1000);
-            } else {
-                showError({{ _("Errore:")|tojson }} + ' ' + data.error);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            showError({{ _("Errore durante il rifiuto della proposta")|tojson }});
-        });
-    });
-}
-</script>
 {% endblock %}

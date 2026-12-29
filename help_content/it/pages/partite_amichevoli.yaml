@@ -25,7 +25,7 @@ blocks:
   - type: list
     items:
       - "**Giochi adesso?**: gli avversari con cui giochi di solito. Un tocco e siete al segnapunti."
-      - "**Tocca a te**: i risultati da confermare, con **È giusto**, e gli inviti, con **Ci sto** e **No**."
+      - "**Tocca a te**: i risultati da confermare, con **È giusto**, gli inviti, con **Ci sto**, **Altra data** e **No**, e le sfide di un giorno già passato: «L'avete giocata?»."
       - "**In programma**: le sfide fissate e le tue proposte che aspettano una risposta, in ordine di data."
       - "**Cercano un avversario**: le proposte aperte a tutti. La prende chi tocca per primo **Ci sto**."
 
@@ -224,9 +224,23 @@ blocks:
     text: >-
       Quando qualcuno ti propone una partita ricevi una notifica. L'invito sta
       anche in cima alla pagina Sfide, sotto **Tocca a te**: rispondi da lì con
-      **Ci sto** o **No**. Aprendolo trovi chi propone, dove, quando e con che
-      formato, e gli stessi due comandi: **Accetta** o **Rifiuta**. Accettando, la partita entra nella tua lista
-      delle prossime.
+      una di queste tre risposte. Le stesse stanno nella pagina dell'invito, che
+      si apre toccandolo e dice anche fino a quando si può rispondere.
+
+  - type: shot
+    shot: proposta-ricevuta
+
+  - type: list
+    items:
+      - "**Ci sto**: la sfida è fissata e va fra quelle **In programma**, per tutti e due."
+      - "**Altra data**: si apre «Proponi un'altra data», con lo stesso gioco e la stessa sala. Scegli giorno e ora e mandala: l'invito che avevi ricevuto si chiude, e adesso è l'altro a risponderti."
+      - "**No**: chi ti ha invitato riceve un avviso. Quando hanno detto di no tutti gli invitati, la proposta si chiude."
+
+  - type: text
+    text: >-
+      Una proposta aperta a tutti ha solo **Ci sto**. In **Tutte le proposte**
+      trovi quelle che aspettano te, quelle a cui aspetti una risposta tu e, in
+      fondo, quelle **chiuse**.
 
   - type: note
     tone: info
@@ -235,6 +249,19 @@ blocks:
       Ogni proposta ha una scadenza, di norma poche ore prima dell'orario
       previsto. Passata quella, decade da sola: serve a non lasciare in sospeso
       inviti a cui nessuno ha risposto.
+
+  - type: heading
+    id: non-giocata
+    title: "«L'avete giocata?»"
+
+  - type: text
+    text: >-
+      Passato il giorno di una sfida che non avete cominciato, la pagina Sfide
+      ve lo chiede. **Sì, la segno** apre la partita, da segnare come sempre;
+      **No** la annulla per tutti e due. Se non risponde nessuno, dopo **sette
+      giorni** esce da sola dalle cose da fare e in «Le mie sfide» si legge
+      «Non giocata». Non conta nelle statistiche né nell'Elo, e se l'avete
+      giocata davvero la potete ancora segnare.
 
   - type: heading
     id: giocare

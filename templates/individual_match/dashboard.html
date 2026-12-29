@@ -88,11 +88,12 @@
   {% endfor %}
 
   {# ---------- Tocca a te ---------- #}
-  {% if r.da_confermare or r.inviti %}
+  {% set tocca_a_te = r.da_confermare|length + r.da_chiarire|length + r.inviti|length %}
+  {% if tocca_a_te %}
   <section class="c7-stack">
     <div class="c7-sechead">
       <h2>{{ _("Tocca a te") }}</h2>
-      <span class="c7-sechead__note c7-num">{{ r.da_confermare|length + r.inviti|length }}</span>
+      <span class="c7-sechead__note c7-num">{{ tocca_a_te }}</span>
     </div>
     {% for sfida in r.da_confermare %}
     <article class="c7-card c7-chiamata">
@@ -120,22 +121,27 @@
       </div>
     </article>
     {% endfor %}
-    {% for invito in r.inviti %}
+    {% for a in r.da_chiarire %}
     <article class="c7-card c7-chiamata">
-      <a class="c7-chiamata__testa" href="{{ url_for('individual_match.proposal_detail', proposal_id=invito.voce.id) }}">
-        {{ sfide.giorno(invito) }}
+      <a class="c7-chiamata__testa" href="{{ url_for('individual_match.match_detail', match_id=a.voce.id) }}">
+        {{ sfide.giorno(a) }}
         <div>
-          <div class="c7-chiamata__titolo">{{ _("%(name)s ti sfida", name=invito.con) }}</div>
-          <div class="c7-chiamata__sub">{{ sfide.dove_e_a_cosa(invito.voce) }}</div>
+          <div class="c7-chiamata__titolo" data-help="sfida-non-giocata">{{ _("L'avete giocata?") }}</div>
+          <div class="c7-chiamata__sub">{{ _("Con %(name)s", name=a.con) }} · {{ sfide.dove_e_a_cosa(a.voce) }}</div>
         </div>
       </a>
-      {% if invito.voce.description %}<p class="c7-chiamata__messaggio">«{{ invito.voce.description|truncate(160) }}»</p>{% endif %}
       <div class="c7-chiamata__risposte">
-        {{ sfide.risposta(url_for('individual_match.accept_proposal', proposal_id=invito.voce.id), _("Ci sto"), 'btn-primary') }}
-        {{ sfide.risposta(url_for('individual_match.decline_proposal', proposal_id=invito.voce.id), _("No"), 'btn-danger', qui) }}
+        <a class="btn btn-primary" href="{{ url_for('individual_match.match_detail', match_id=a.voce.id) }}">{{ _("Sì, la segno") }}</a>
+        <form method="POST" action="{{ url_for('individual_match.cancel_match', match_id=a.voce.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ qui }}">
+          <button type="button" class="btn btn-secondary"
+                  onclick='confirmSubmit(this.form, {{ _("La sfida con %(name)s viene annullata, anche per l'altro giocatore.", name=a.con)|tojson }}, {confirmText: {{ _("Non l'abbiamo giocata")|tojson }}, confirmClass: "btn-danger"})'>{{ _("No") }}</button>
+        </form>
       </div>
     </article>
     {% endfor %}
+    {% for a in r.inviti %}{{ sfide.invito(a, qui) }}{% endfor %}
   </section>
   {% endif %}
 
@@ -167,15 +173,7 @@
     <div class="c7-sechead"><h2>{{ _("In programma") }}</h2></div>
     <div class="c7-rows">
       {% for a in r.in_programma %}
-      <a class="c7-rows__row" href="{{ url_for('individual_match.match_detail', match_id=a.voce.id) if a.confermato else url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
-        {{ sfide.giorno(a) }}
-        <div class="c7-rows__main">
-          <div class="c7-rows__title">{{ a.con }}</div>
-          {% if a.confermato %}{{ match_video.subtitle(a.voce, style='margin-top:2px') }}{% endif %}
-          <div class="c7-rows__sub">{{ sfide.dove_e_a_cosa(a.voce) }}</div>
-        </div>
-        <span class="c7-state c7-state--{{ 'ok' if a.confermato else 'warn' }}">{{ _("Fissata") if a.confermato else _("In attesa") }}</span>
-      </a>
+      {{ sfide.data(a, _("Fissata") if a.confermato else _("In attesa"), 'ok' if a.confermato else 'warn') }}
       {% endfor %}
     </div>
   </section>
@@ -189,18 +187,7 @@
       {% if r.proposte_aperte|length > 5 %}<a class="c7-sechead__more" href="{{ url_for('individual_match.proposal_list') }}">{{ _("Tutte le proposte") }}</a>{% endif %}
     </div>
     <div class="c7-rows">
-      {% for a in r.proposte_aperte[:5] %}
-      <div class="c7-rows__row">
-        <a class="c7-chiamata__testa flex-fill" style="min-width:0" href="{{ url_for('individual_match.proposal_detail', proposal_id=a.voce.id) }}">
-          {{ sfide.giorno(a) }}
-          <div>
-            <div class="c7-rows__title">{{ a.con }}</div>
-            <div class="c7-rows__sub">{{ sfide.dove_e_a_cosa(a.voce) }}</div>
-          </div>
-        </a>
-        {{ sfide.risposta(url_for('individual_match.accept_proposal', proposal_id=a.voce.id), _("Ci sto"), 'btn-primary c7-chiamata__breve') }}
-      </div>
-      {% endfor %}
+      {% for a in r.proposte_aperte[:5] %}{{ sfide.cerca_avversario(a) }}{% endfor %}
     </div>
   </section>
   {% endif %}

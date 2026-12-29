@@ -469,6 +469,10 @@ def create_app(config_name=None, *, da_script: bool = False):
             OddNumberPolicy,
             minimum_players_for,
         )
+        from models.individual_match.proposal_models import (
+            ProposalStatus,
+            ProposalType,
+        )
         from models.match.break_rules import BreakRule, DEFAULT_START_RULE, StartRule
         from models.challenge.recording import RecordingMode
         from models.dashboard.comandi import ComandoDirezione
@@ -488,6 +492,8 @@ def create_app(config_name=None, *, da_script: bool = False):
             # riscriverne il valore a mano.
             "ComandoDirezione": ComandoDirezione,
             "MatchStatus": MatchStatus,
+            "ProposalStatus": ProposalStatus,
+            "ProposalType": ProposalType,
             # `Gara.get_real_status()` restituisce sia valori di GaraStatus sia
             # stati *derivati* che non esistono su disco (iscrizioni non ancora
             # aperte, turno finito, campionato concluso). I template li

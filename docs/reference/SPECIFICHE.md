@@ -860,9 +860,14 @@ _Nota del 2026-12-29: regole decise dall'utente (ADR-114). «Le email non le leg
 
 Dal profilo utente, invia una proposta di match. Definisce il luogo, data/ora, uno o più giocatori, cercati per nome fra tutti i registrati (quelli con cui ha già giocato si offrono per primi), una data/ora di scadenza della proposta. _Nota del 2026-12-29: fino a questa data si potevano invitare solo gli "amici", che nell'app non sono mai esistiti, e chi si era già incontrato: con un giocatore nuovo non si poteva fissare niente. Regola approvata dal committente. Chi non è registrato non riceve proposte (ADR-085)._ Se l'anticipo scelto per la scadenza è già passato, si può rispondere fino all'ora della sfida. _Nota del 2026-12-29: prima la proposta nasceva già scaduta e nessuno poteva accettarla. Scelta presa nell'implementazione: la specifica non lo diceva._
 I giocatori che hanno ricevuto la proposta di match ricevono una notifica via app. La proposta viene mostrata nella dashboard e nel profilo.
-Se un giocatore rifiuta la proposta prima della scadenza, vinee inviata una notifida all'utente che ha inviato la proposta.
+Se un giocatore rifiuta la proposta prima della scadenza, viene inviata una notifica all'utente che ha inviato la proposta. Quando l'hanno rifiutata **tutti gli invitati**, la proposta si chiude subito. _Nota del 2026-12-29: prima restava «in attesa» fino alla scadenza, anche se non poteva più accettarla nessuno. Regola approvata dal committente._
+A un invito si può rispondere anche con un'**altra data**: l'invito si chiude per chi risponde e ne parte uno nel verso opposto, con lo stesso gioco e la data nuova. Le due cose riescono insieme o nessuna, e chi aveva proposto riceve **un solo avviso**. Se gli invitati erano più d'uno, gli altri possono ancora accettare la proposta di partenza. A una proposta aperta a tutti si risponde solo accettandola. _Regola nuova del 2026-12-29, approvata dal committente._
 Se un giocatore accetta la proposta prima della scadenza, viene inviata una notifica all'utente che ha inviato la proposta, tutte le notifiche inviate agli altri giocatori che non hanno risposto vengono cancellate. I due giocatori, quello che ha inviato la proposta e quello che ha accettato vedono il match nella loro dashboard.
 Allo scadere della poposta, tutte le notifiche inviate ai giocatori che ancora non hanno risposto vengono cancellate e al proponente viene notificato che la proposta è scaduta e nessuno ha accettato.
+
+##### Sfida fissata e non giocata
+
+Passato il giorno di una sfida che nessuno ha cominciato, la pagina Sfide chiede ai due giocatori «L'avete giocata?»: sì, e la si segna; no, e viene annullata. Senza risposta, dopo **7 giorni** dall'ora fissata la sfida esce dalle cose da fare e si legge «Non giocata». Non conta in nessuna statistica né per l'ELO, e chi l'ha giocata davvero la può ancora segnare. _Regola nuova del 2026-12-29, approvata dal committente: prima restava «da giocare» per sempre._
 
 ##### Proposta aperta di match individuale
 

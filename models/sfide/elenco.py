@@ -125,6 +125,8 @@ def _gruppo_e_stato(
         return Gruppo.GIOCATI, _stato_di_una_finita(sfida, user_id)
     if sfida.status == MatchStatus.IN_PROGRESS:
         return _in_corso(sfida, user_id)
+    if sfida.is_unplayed:
+        return Gruppo.ANNULLATI, Stato(_("Non giocata"))
     return Gruppo.DA_GIOCARE, Stato(_("Da giocare"), "warn")
 
 

@@ -73,7 +73,7 @@ class DashboardSectionBuilder:
         sfide_in_corso = [
             sfida
             for sfida in sfide_in_corso
-            if not sfida.is_played_awaiting_confirmation
+            if not (sfida.is_played_awaiting_confirmation or sfida.is_unplayed)
         ]
 
         # Match opportunities: open proposals already filtered by eligibility

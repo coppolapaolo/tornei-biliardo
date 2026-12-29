@@ -31,6 +31,7 @@ notifiche: "The list of notifications received."
 match-individuali: "The friendly matches section, outside official competitions."
 testa-a-testa: 'The head to head: matches won by each, the line that tells who was ahead, and the figures in racks.'
 proposta-nuova: "«Set up a match»: who with, when and what you play, and the button that says what is being sent."
+proposta-ricevuta: "An invitation received: when, where and what you play, and the three answers."
 sale-biliardo: "The list of registered billiard venues."
 privacy-impostazioni: "Privacy settings: who gets to see each piece of data."
 dashboard-direttore: "A competition director's home right after coming in: the greeting with the role underneath, the buttons to create competitions and championships, the «How your competitions are going» panel, and «Your competitions», where each competition they direct says what it is waiting for."

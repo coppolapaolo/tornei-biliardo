@@ -6325,6 +6325,8 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-chiamata__messaggio { margin: 0; padding: 11px 14px; border-radius: var(--c7-r-control); background: var(--c7-sunken); font-size: calc(14 * var(--c7-tpx)); font-weight: 600; overflow-wrap: anywhere; }
 .c7-chiamata__risposte { display: flex; gap: 8px; }
 .c7-chiamata__risposte > *, .c7-chiamata__risposte .btn { flex: 1; }
+.c7-chiamata__risposte .btn { padding-inline: 8px; white-space: nowrap; }
+.c7-chiamata__testa > .c7-state { flex-shrink: 0; white-space: nowrap; }
 .c7-chiamata__risposte form { display: flex; }
 /* La risposta accanto a una riga d'elenco: piccola, ma si tocca bene. */
 .c7-chiamata__breve { min-height: var(--c7-touch); padding: 0 14px; white-space: nowrap; }

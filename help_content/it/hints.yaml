@@ -1146,6 +1146,22 @@ hints:
     page: partite_amichevoli
     section: proporre
 
+  - id: sfida.altra_data
+    label: "Altra data"
+    short: "Stesso gioco, un altro giorno: l'invito che hai ricevuto si chiude e ne parte uno tuo, a cui risponde chi ti aveva sfidato."
+    anchor: sfida-altra-data
+    screens: [individual_match.proposal_detail]
+    page: partite_amichevoli
+    section: rispondere
+
+  - id: sfida.non_giocata
+    label: "L'avete giocata?"
+    short: "Il giorno è passato e nessuno l'ha cominciata. Senza risposta, dopo sette giorni esce da sola dalle cose da fare: non conta da nessuna parte."
+    anchor: sfida-non-giocata
+    screens: [individual_match.dashboard]
+    page: partite_amichevoli
+    section: non-giocata
+
   - id: sfida.referto_all_avvio
     label: "Tengo il referto TPA"
     short: "Va deciso adesso: il referto si apre prima del primo triangolo, e appena la partita parte si è al segnapunti."

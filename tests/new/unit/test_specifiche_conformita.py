@@ -5363,3 +5363,25 @@ class TestStatistichePersonali:
         from models.statistiche.allenamento import SEDUTA_PIU_LUNGA
 
         assert SEDUTA_PIU_LUNGA == timedelta(hours=8)
+
+
+class TestSfidaNonGiocata:
+    """SPECIFICHE.md, «Sfida fissata e non giocata»."""
+
+    def test_dopo_sette_giorni_dall_ora_fissata(self):
+        """«Dopo **7 giorni** dall'ora fissata la sfida esce dalle cose da fare.»"""
+        from datetime import timedelta
+
+        from models.base import utc_now
+        from models.individual_match.match_models import IndividualMatch
+        from models.status_enum import MatchStatus
+
+        def non_giocata(da: timedelta, stato=MatchStatus.SCHEDULED) -> bool:
+            return IndividualMatch(
+                scheduled_at=utc_now() - da, status=stato
+            ).is_unplayed
+
+        un_minuto = timedelta(minutes=1)
+        assert not non_giocata(timedelta(days=7) - un_minuto)
+        assert non_giocata(timedelta(days=7) + un_minuto)
+        assert not non_giocata(timedelta(days=30), MatchStatus.IN_PROGRESS)

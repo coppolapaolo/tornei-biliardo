@@ -645,7 +645,10 @@ def cancel_match(match_id):
             return redirect(url_for("individual_match.dashboard"))
         else:
             flash(_("Sfida annullata con successo!"), "success")
-            return redirect(url_for("individual_match.match_list"))
+            return redirect(
+                safe_next_url(request.form.get("next"))
+                or url_for("individual_match.match_list")
+            )
 
     except ValueError as e:
         error_msg = str(e)
