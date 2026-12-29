@@ -7,7 +7,7 @@ Advanced transaction management infrastructure ensuring data consistency across 
 **Core Responsibilities:**
 - `@transactional` decorator for automatic commit/rollback
 - Nested transaction support with savepoints
-- Read-only transaction optimization
+- `@read_only`, which opens no transaction and saves nothing
 - Domain service base class
 - Transaction metrics and monitoring
 
@@ -33,7 +33,7 @@ def update_gara(gara_id: int):
     gara.status = GaraStatus.PLAYING.value
     return gara
 
-# Read-only optimization
+# A pure read: no transaction, no commit
 @read_only()
 def get_statistics():
     return db.session.query(Match).filter(Match.status.in_(MatchStatus.finished_values())).count()
@@ -57,7 +57,6 @@ Main decorator for write operations.
 ```python
 @transactional(
     isolation_level=None,  # Optional: TransactionIsolationLevel
-    read_only=False,       # Optimize for reads
     domain=None            # Track domain access
 )
 ```
@@ -69,7 +68,11 @@ Main decorator for write operations.
 - Supports nested calls via savepoints
 
 ### @read_only
-Shorthand for read-only transactions.
+Marks a function that only reads. It opens no transaction and does **not**
+commit: a commit expires every loaded object, and the page reads them all again.
+Whatever such a function wrote would be lost, so leaving changes behind raises
+`RuntimeError`. A `@transactional` called from inside it is the outermost one,
+and saves as usual.
 
 ```python
 @read_only(domain="classification")
