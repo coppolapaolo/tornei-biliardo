@@ -44,6 +44,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import desc
 
 from ..base import db, BaseModel, utc_now
+from .inquadratura import PANNO, Inquadratura, da_vicino, intero
 from .vocabulary import Abilita, CategoryAxis, Gesto
 
 
@@ -386,6 +387,19 @@ class Challenge(BaseModel):
             return gettext("Esercizio %(number)s", number=self.id)
         except (RuntimeError, ImportError):
             return f"Esercizio {self.id}"
+
+    # Il disegno visto da vicino (ADR-115): None = si mostra l'immagine intera.
+    @property
+    def miniatura(self) -> Optional[Inquadratura]:
+        return da_vicino(self.diagram_scene)
+
+    @property
+    def primo_piano(self) -> Optional[Inquadratura]:
+        return da_vicino(self.diagram_scene, PANNO)
+
+    @property
+    def tavolo_intero(self) -> Optional[Inquadratura]:
+        return intero(self.diagram_scene)
 
     @property
     def image_filename(self) -> Optional[str]:

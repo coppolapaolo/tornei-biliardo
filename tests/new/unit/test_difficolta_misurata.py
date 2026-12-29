@@ -132,7 +132,6 @@ def test_con_pochi_giocatori_non_ce_una_stima(db_session):
     assert stima.players == 2
     assert not stima.has_estimate
     assert stima.level is None
-    assert stima.sentence == ""
 
 
 def test_con_pochi_tiri_non_ce_una_stima(db_session):
@@ -171,34 +170,13 @@ def test_la_quota_diventa_un_livello(quota, livello):
     assert livello_da_quota(quota) == livello
 
 
-def test_quando_i_due_livelli_divergono_lo_dice(db_session):
+def test_il_livello_misurato_non_tocca_quello_dichiarato(db_session):
+    """Sono due informazioni: la scheda le mostra una accanto all'altra."""
     challenge = _challenge(db_session, "Sembra facile", max_score=10, livello=1)
     _tanti(db_session, challenge, [4, 4, 4, 4, 4])
 
-    stima = measure(challenge)
-    assert stima.level == 4
-    assert stima.disagrees and stima.harder
-    assert "più difficile" in stima.sentence
-
-
-def test_quando_coincidono_non_dice_niente(db_session):
-    challenge = _challenge(db_session, "Come dichiarato", max_score=10, livello=4)
-    _tanti(db_session, challenge, [4, 4, 4, 4, 4])
-
-    stima = measure(challenge)
-    assert stima.level == 4
-    assert not stima.disagrees
-    assert stima.sentence == ""
-
-
-def test_senza_livello_dichiarato_non_ce_un_confronto(db_session):
-    challenge = _challenge(db_session, "Senza livello", max_score=10, livello=None)
-    _tanti(db_session, challenge, [4, 4, 4, 4, 4])
-
-    stima = measure(challenge)
-    assert stima.level == 4
-    assert not stima.disagrees
-    assert stima.sentence == ""
+    assert measure(challenge).level == 4
+    assert challenge.declared_level == 1
 
 
 def test_riuscito_o_no_vale_tutto_o_niente(db_session):

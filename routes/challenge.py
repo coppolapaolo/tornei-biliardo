@@ -521,7 +521,11 @@ def challenge_detail(challenge_id):
     """Dettaglio sfida"""
     challenge = db.get_or_404(Challenge, challenge_id)
 
-    from models.challenge.catalog_view import variant_lines, variants_fan
+    from models.challenge.catalog_view import (
+        is_favorite,
+        variant_lines,
+        variants_fan,
+    )
     from models.challenge.colpi import ultimi_colpi
     from models.challenge.difficulty import measure
     from models.challenge.popularity import popularity_for
@@ -545,6 +549,7 @@ def challenge_detail(challenge_id):
         # correggere la prima (#174).
         difficolta=difficolta,
         confronto=confronto(challenge, current_user.id, difficolta),
+        preferito=is_favorite(challenge, current_user.id),
     )
 
 

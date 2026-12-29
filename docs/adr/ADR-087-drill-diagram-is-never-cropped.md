@@ -117,6 +117,10 @@ qualunque proporzione.
 1. **Rapporto in caricamento**: oggi si accetta qualunque proporzione e si
    compensa in visualizzazione. Validare in upload — o generare una versione
    16/9 con passe-partout cotto dentro — toglierebbe le bande alla radice.
-2. **Ingrandimento a schermo intero**: sul dettaglio la foto è alta al massimo
-   380px. Su un diagramma fitto può non bastare, e un tap per ingrandire non
-   c'è.
+2. ~~**Ingrandimento a schermo intero**~~: fatto il 2026-12-29 (ADR-115).
+
+## Emendamento — 2026-12-29
+
+Gli esercizi **disegnati** si mostrano ritagliati sulle bilie: la scena dice
+dove sono, quindi nessuna resta fuori. Per le foto non cambia niente
+(ADR-115).

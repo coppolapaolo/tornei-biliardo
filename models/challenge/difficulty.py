@@ -101,47 +101,6 @@ class Difficolta:
     def level(self) -> Optional[int]:
         return livello_da_quota(self.quota) if self.has_estimate else None
 
-    @property
-    def disagrees(self) -> bool:
-        """Se il misurato e il dichiarato non coincidono."""
-        misurato = self.level
-        return (
-            misurato is not None
-            and self.declared is not None
-            and misurato != self.declared
-        )
-
-    @property
-    def harder(self) -> bool:
-        misurato = self.level
-        return (
-            misurato is not None
-            and self.declared is not None
-            and misurato > self.declared
-        )
-
-    @property
-    def sentence(self) -> str:
-        """La frase accanto al livello dichiarato. Vuota quando non c'è nulla da dire.
-
-        Tace in tre casi, e sono tre cose diverse: non c'è ancora una stima,
-        l'autore non ha dichiarato un livello, i due coincidono. In nessuno dei
-        tre una frase aggiungerebbe qualcosa.
-        """
-        if not self.has_estimate or not self.disagrees:
-            return ""
-        if self.harder:
-            return _(
-                "dai risultati sembra più difficile: chi lo prova arriva al "
-                "%(q)s%% di quello che si può fare",
-                q=self.quota,
-            )
-        return _(
-            "dai risultati sembra più facile: chi lo prova arriva al %(q)s%% di "
-            "quello che si può fare",
-            q=self.quota,
-        )
-
 
 # ────────────────────────────────────────────────────────────────────────
 # Il conto

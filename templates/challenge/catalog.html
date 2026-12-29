@@ -129,11 +129,12 @@
 
 {% block scripts %}
 <script>
-  window.challengeCatalogMessages = {
+  window.challengeFavoriteMessages = {
     favAdd: {{ _("Aggiungi ai preferiti")|tojson }},
     favRemove: {{ _("Rimuovi dai preferiti")|tojson }},
     favError: {{ _("Non è stato possibile aggiornare i preferiti.")|tojson }}
   };
 </script>
+<script src="{{ url_for('static', filename='js/challenge-favorite.js') }}?v={{ config.ASSET_VERSION }}"></script>
 <script src="{{ url_for('static', filename='js/challenge-catalog.js') }}?v={{ config.ASSET_VERSION }}"></script>
 {% endblock %}

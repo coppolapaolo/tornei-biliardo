@@ -6,38 +6,30 @@
    `challenge.max_score` è **facoltativo** (e `min_score` non esiste): dove
    manca si dice solo «A punteggio».
 #}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 <div class="c7-stack">
 
-  {# ---------- Foto della disposizione ---------- #}
-  {# `.c7-diagram--full` porta con se' rapporto, raggio e il tetto d'altezza che
-     serve su desktop: a colonna larga il solo rapporto faceva una foto alta
-     mezzo schermo. Il diagramma si vede intero (ADR-087). #}
-  <div class="c7-diagram c7-diagram--full">
-    {% if challenge.image_filename %}
-    <img class="c7-diagram__img" src="{{ challenge_image_url(challenge) }}"
-         alt="{{ _('Disposizione dell\'esercizio') }}"
-         onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-    <div style="display:none;position:absolute;inset:0;place-items:center;color:var(--c7-ink-faint)">
-      <div class="text-center">
-        <i class="fas fa-bullseye" style="font-size:calc(28 * var(--c7-tpx-lento))"></i>
-        <div class="c7-kicker" style="margin-top:8px">{{ _("Foto non disponibile") }}</div>
-      </div>
-    </div>
+  {# ---------- La disposizione ----------
+     Sul telefono da vicino, sul computer il tavolo intero (ADR-115): la fascia
+     coi dettagli dei tiri si legge ingrandendo, dove l'immagine è tutta. #}
+  <div class="c7-panno">
+    {% if challenge.primo_piano %}
+    {{ ex.disegno(challenge, challenge.primo_piano, 'd-lg-none', _("Disposizione dell'esercizio")) }}
+    {{ ex.disegno(challenge, challenge.tavolo_intero, 'd-none d-lg-block', _("Disposizione dell'esercizio")) }}
     {% else %}
-    <div style="display:grid;position:absolute;inset:0;place-items:center;color:var(--c7-ink-faint)">
-      <div class="text-center">
-        <i class="fas fa-bullseye" style="font-size:calc(28 * var(--c7-tpx-lento))"></i>
-        <div class="c7-kicker" style="margin-top:8px">{{ _("Nessuna foto") }}</div>
-      </div>
-    </div>
+    {{ ex.disegno(challenge, challenge.tavolo_intero, '', _("Disposizione dell'esercizio")) }}
     {% endif %}
-
+    {% if challenge.image_filename %}
+    <dialog class="c7-lente" data-lente aria-label="{{ _("Disposizione dell'esercizio") }}">
+      <img src="{{ challenge_image_url(challenge) }}" alt="{{ _("Disposizione dell'esercizio") }}">
+      <button type="button" class="c7-iconbtn" data-lente-chiudi aria-label="{{ _('Chiudi') }}"><i class="fas fa-xmark"></i></button>
+    </dialog>
+    <script src="{{ url_for('static', filename='js/disegno.js') }}?v={{ config.ASSET_VERSION }}" defer></script>
+    {% endif %}
   </div>
 
-  {# ---------- Come si fa ---------- #}
-  <p class="c7-run__brief">{{ challenge.description }}</p>
-
   {# ---------- Come si registra, e con che gesto ---------- #}
+  <div class="c7-panno__sotto">
   <div class="c7-facts" style="margin-top:0">
     <span class="c7-facts__item c7-facts__item--card">
       {%- if challenge.pass_fail_only %}{{ _("Riuscito o no") }}
@@ -55,4 +47,14 @@
       {{- _("varianti: %(labels)s", labels=challenge.variants|map(attribute='label')|join(' · ')) -}}
     </span>{% endif %}
   </div>
+    {% if challenge.image_filename %}
+    <div class="c7-panno__comandi">
+      <button type="button" class="c7-iconbtn" data-ingrandisci aria-label="{{ _('Ingrandisci il disegno') }}"><i class="fas fa-expand"></i></button>
+      {% if preferito is defined %}{{ ex.favorite_button(challenge, preferito) }}{% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {# ---------- Come si fa ---------- #}
+  <p class="c7-run__brief">{{ challenge.description }}</p>
 </div>

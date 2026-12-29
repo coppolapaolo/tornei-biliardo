@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "challenge/_exercise_bits.html" as ex with context %}
 
 {# «Quanto tempo hai?»: la seduta già pronta (`models/training_sheet/preparata.py`).
 
@@ -31,9 +32,7 @@
       {% for voce in voci %}
       {% set c = voce.challenge %}
       <label class="c7-perte__uno">
-        {% if c.image_filename %}
-        <img class="c7-perte__img" src="{{ challenge_image_url(c) }}" alt="" onerror="this.style.visibility='hidden'">
-        {% else %}<span class="c7-perte__img"><i class="fas fa-bullseye"></i></span>{% endif %}
+        {{ ex.disegno(c, c.miniatura, 'c7-perte__img') }}
         <span>
           <span class="c7-kicker d-block">{{ voce.consiglio.kicker }}</span>
           <span class="c7-rows__title d-block">{{ c.get_display_name() }}</span>

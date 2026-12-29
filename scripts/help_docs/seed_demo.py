@@ -36,6 +36,7 @@ import itertools
 import json
 import os
 import random
+import shutil
 import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -44,6 +45,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Il progetto si importa dalla radice del repo, non da scripts/.
 sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.help_docs.disegni import CARTELLA, SCENE  # noqa: E402
 
 # La lingua delle catture la imposta `capture_screenshots.py` sessione per
 # sessione: qui serve solo un valore di partenza per i testi generati dal seed.
@@ -417,20 +420,6 @@ def _score_match(db, match, partial: bool = False, ordine=None) -> None:
         ScoringService.toggle_run_out(match.id, match.active_racks()[-1].id)
 
 
-#: Il bersaglio dell'esercizio colpo per colpo, nelle coordinate del
-#: disegnatore (1 diamante = 100 unità, panno 800 × 400). Tre anelli da mezzo
-#: diamante: 3 punti al centro, poi 2 e 1. Da qui discende anche il punteggio
-#: massimo della prova — vedi `_create_challenges`.
-BERSAGLIO = {
-    "type": "target",
-    "id": "t1",
-    "x": 600,
-    "y": 200,
-    "step": 50,
-    "values": [3, 2, 1],
-}
-SCENA_BERSAGLIO = {"v": 4, "orient": "h", "items": [BERSAGLIO]}
-
 #: Le liste da cui l'app pesca la consegna, e la scala con cui si conta un
 #: colpo (#452). E' lo stesso «Kicking Madness» da cui nasce la richiesta: a
 #: ogni colpo servono un numero di sponde e una bilia.
@@ -447,6 +436,18 @@ ESTRAZIONE = {
         {"label": "Imbucata", "points": 4},
     ],
 }
+
+
+def _disegno(titolo: str) -> dict:
+    """Il disegno di un esercizio: l'immagine copiata fra i caricamenti, e la scena."""
+    nome = titolo.lower().replace(" ", "-")
+    caricati = REPO_ROOT / "static" / "uploads" / "challenges"
+    caricati.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(CARTELLA / f"{nome}.jpg", caricati / f"guida-{nome}.jpg")
+    return dict(
+        image_path=f"uploads/challenges/guida-{nome}.jpg",
+        diagram_scene=json.dumps(SCENE[nome]),
+    )
 
 
 def _massimo_a_colpi(colonne: dict):
@@ -478,8 +479,8 @@ def _create_challenges(db, director):
     non li mostrerebbe. La terza porta le varianti (destra e sinistra). Le
     ultime due sono i modi nati con la fase 5: **colpo per colpo**, che vuole un
     disegno con un bersaglio, e **con estrazione**, che vuole le liste da cui
-    pescare. Le immagini sono quelle gia' presenti in
-    `static/uploads/challenges/`: il seed non ne inventa di nuove.
+    pescare. I disegni sono quelli di `disegni.py`, uno per esercizio e con la
+    sua scena: è la scena che permette al catalogo di mostrarli da vicino.
 
     Le prove hanno un **titolo**, e non e' un dettaglio: la guida consiglia di
     darne uno, e delle schermate piene di «Esercizio 1» e «Esercizio 2»
@@ -487,11 +488,6 @@ def _create_challenges(db, director):
     """
     from models.challenge.models import Challenge
     from models.challenge.recording import RecordingMode
-
-    disponibili = sorted((REPO_ROOT / "static" / "uploads" / "challenges").glob("*.*"))
-    if not disponibili:
-        log("challenge non create: nessuna immagine in static/uploads/challenges/")
-        return []
 
     # Il quarto elemento è il profilo (ADR-065): senza, «Oggi» e il catalogo
     # mostrerebbero card senza etichette e filtri che non trovano niente, cioè
@@ -551,7 +547,6 @@ def _create_challenges(db, director):
                 colonne=dict(
                     recording_mode=RecordingMode.SHOTS.value,
                     shots_count=8,
-                    diagram_scene=json.dumps(SCENA_BERSAGLIO),
                 ),
             ),
         ),
@@ -598,17 +593,15 @@ def _create_challenges(db, director):
     from models.challenge.profile_service import ChallengeProfileService
 
     create = []
-    for index, (title, description, pass_fail, profilo) in enumerate(specs):
+    for title, description, pass_fail, profilo in specs:
         existing = Challenge.query.filter_by(description=description).first()
         if existing:
             create.append(existing)
             continue
-        image = disponibili[index % len(disponibili)]
-        colonne = profilo.pop("colonne", {})
+        colonne = profilo.pop("colonne", {}) | _disegno(title)
         challenge = Challenge(
             title=title,
             description=description,
-            image_path=f"uploads/challenges/{image.name}",
             pass_fail_only=pass_fail,
             max_score=profilo.pop("max_score", None) or _massimo_a_colpi(colonne),
             created_by_id=director.id,
@@ -2519,17 +2512,7 @@ def _sfide_terzi_e_riscatti(db, players) -> dict:
     ids: dict = {}
 
     # Un non registrato lo creano solo direttori e istruttori (#720), e qui
-    # Andrea ne crea tre. Il ruolo glielo concede gia' `_istruttore_e_allievi`,
-    # che pero' si salta quando mancano gli esercizi a esito netto — succede
-    # senza le immagini non versionate di `static/uploads/challenges`, cioe'
-    # in ogni checkout nuovo: lì l'avvio rapido contro Stefano Gallo veniva
-    # rifiutato e il seed si fermava. Idempotente: col dataset completo il
-    # ruolo c'e' gia' e la catena delle nomine resta quella, admin al
-    # direttore e direttore ad Andrea: concede solo chi il ruolo ce l'ha.
-    admin = User.query.filter_by(role=UserRole.ADMIN.value).first()
-    director = User.query.filter_by(username=DEMO_DIRECTOR[0]).first()
-    _concedi_istruttore(db, admin, director)
-    _concedi_istruttore(db, director, andrea)
+    # Andrea ne crea tre: il ruolo gliel'ha gia' dato `_istruttore_e_allievi`.
 
     # 1. Una sfida finita 3-1 e firmata solo da Davide: il dettaglio gli
     #    mostra «Ritira la sfida», e il riquadro «Video e descrizione» pieno.

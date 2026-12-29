@@ -49,13 +49,26 @@
 {%- else %}{{ ngettext("%(num)s prova", "%(num)s prove", mine.attempts) }}{% endif -%}
 {%- endmacro %}
 
-{% macro favorite_button(card) -%}
-<button type="button" class="c7-iconbtn c7-exfav{{ ' is-on' if card.is_favorite }}" data-favorite
-        data-favorite-url="{{ url_for('challenge.toggle_favorite', challenge_id=card.challenge.id) }}"
-        aria-pressed="{{ 'true' if card.is_favorite else 'false' }}"
-        aria-label="{{ _('Rimuovi dai preferiti') if card.is_favorite else _('Aggiungi ai preferiti') }}">
-  <i class="{{ 'fas' if card.is_favorite else 'far' }} fa-heart"></i>
+{% macro favorite_button(challenge, preferito) -%}
+<button type="button" class="c7-iconbtn c7-exfav{{ ' is-on' if preferito }}" data-favorite
+        data-favorite-url="{{ url_for('challenge.toggle_favorite', challenge_id=challenge.id) }}"
+        aria-pressed="{{ 'true' if preferito else 'false' }}"
+        aria-label="{{ _('Rimuovi dai preferiti') if preferito else _('Aggiungi ai preferiti') }}">
+  <i class="{{ 'fas' if preferito else 'far' }} fa-heart"></i>
 </button>
+{%- endmacro %}
+
+{# Il disegno. `vista` è un'`Inquadratura` dell'esercizio (`c.miniatura`,
+   `c.primo_piano`, `c.tavolo_intero`); dove manca, cioè sulle foto, l'immagine
+   si vede intera (ADR-087, ADR-115). #}
+{% macro disegno(challenge, vista, classe='', testo='') -%}
+{%- if challenge.image_filename -%}
+<span class="c7-disegno {{ classe }}{{ ' is-intero' if not vista }}"{% if vista %} style="{{ vista.stile }}"{% endif %}>
+  <img src="{{ challenge_image_url(challenge) }}" alt="{{ testo }}" loading="lazy" onerror="this.style.visibility='hidden'">
+</span>
+{%- else -%}
+<span class="c7-disegno is-intero {{ classe }}"><i class="fas fa-bullseye" aria-hidden="true"></i></span>
+{%- endif -%}
 {%- endmacro %}
 
 {# La card: il disegno in grande, perché è da quello che si riconosce un
@@ -66,14 +79,12 @@
 <article class="c7-ex" data-exercise
          data-search="{{ (c.get_display_name() ~ ' ' ~ c.description ~ ' ' ~ (c.family or ''))|lower }}">
   <a class="c7-ex__link" href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}">
-    {% if c.image_filename %}
-    <img class="c7-ex__img" src="{{ challenge_image_url(c) }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-    {% else %}<span class="c7-ex__img"><i class="fas fa-bullseye"></i></span>{% endif %}
+    {{ disegno(c, c.miniatura, 'c7-ex__img') }}
     <span class="c7-ex__title">{{ c.get_display_name() }}</span>
     {% if c.declared_level or c.abilita %}<span class="c7-ex__line">{{ profile_line(c) }}</span>{% endif %}
     {% if con_voto %}<span class="c7-ex__line">{{ social(card.popularity) }}</span>{% endif %}
     <span class="c7-ex__mio">{{ my_line(card) }}</span>
   </a>
-  {{ favorite_button(card) }}
+  {{ favorite_button(c, card.is_favorite) }}
 </article>
 {%- endmacro %}

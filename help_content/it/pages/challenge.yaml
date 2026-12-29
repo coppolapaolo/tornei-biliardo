@@ -109,8 +109,11 @@ blocks:
   - type: text
     text: >-
       Toccando una card si apre la sua pagina. Sotto il titolo leggi livello e
-      abilità. Poi vengono il disegno, le istruzioni, come si registra e il
-      pulsante **«Allenati»**. Sopra il pulsante c'è chi l'ha creato, il
+      abilità. Sul telefono il disegno è visto da vicino, stretto sulle bilie:
+      il pulsante con le **frecce verso gli angoli** apre il tavolo intero a
+      tutto schermo, e il **cuore** mette l'esercizio fra i preferiti. Il
+      pulsante **«Allenati»** resta sempre in vista. Sotto le istruzioni c'è
+      chi l'ha creato, il
       **voto** e **quanti giocatori l'hanno provato**: i due numeri vanno letti
       insieme, perché un 4,8 dato da tre persone pesa meno di un 4,5 dato da
       duecento.
