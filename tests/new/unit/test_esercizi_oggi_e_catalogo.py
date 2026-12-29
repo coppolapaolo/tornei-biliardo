@@ -15,6 +15,7 @@ from models.challenge.catalog_view import (
     CatalogScope,
     CatalogSort,
     build_catalog,
+    passo_dopo,
 )
 from models.challenge.models import Challenge, ChallengeFavorite, ChallengeRating
 from models.challenge.profile_service import ChallengeProfileService
@@ -181,6 +182,9 @@ class TestCatalogo:
         assert riga.average_pct == 66  # 33 su 50
         assert riga.recent_pct == 90  # le ultime tre: 27 su 30
         assert not per_id[mai.id].mine.tried
+        # Il filo è di cinque prove, e l'ultima è il record.
+        assert riga.forma is not None
+        assert len(riga.forma.punti) == 5 and riga.forma.record
 
     def test_senza_massimo_niente_percentuali(self, db_session):
         u = _utente(db_session)
@@ -217,3 +221,19 @@ class TestViste:
         ChallengeService.record_attempt(u.id, provato.id, score=1)
         vista = build_catalog(u.id, CatalogFilter(scope=CatalogScope.UNTRIED))
         assert _miei(vista, [provato, mai]) == [mai.id]
+
+
+class TestPassoDopo:
+    def test_il_passo_piu_vicino_della_stessa_famiglia(self, db_session):
+        u, famiglia = _utente(db_session), f"stop {uuid.uuid4().hex[:5]}"
+        passi = {
+            n: _esercizio(db_session, f"Passo {n}", family=famiglia, family_step=n)
+            for n in (1, 3, 2)
+        }
+        dopo = passo_dopo(passi[1], u.id)
+        assert dopo is not None and dopo.id == passi[2].id
+        assert passo_dopo(passi[3], u.id) is None
+
+    def test_senza_famiglia_non_c_e_un_dopo(self, db_session):
+        u = _utente(db_session)
+        assert passo_dopo(_esercizio(db_session, "Solo"), u.id) is None

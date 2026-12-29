@@ -12,14 +12,7 @@
      {{ ex.card(card) }}
 #}
 
-{# Livello, abilità, gesti: tre toni diversi perché sono tre cose diverse. #}
-{% macro tags(challenge) -%}
-<div class="c7-extags">
-  {%- if challenge.declared_level %}<span class="c7-extag c7-extag--lvl">{{ _("Liv. %(n)s", n=challenge.declared_level) }}</span>{% endif -%}
-  {%- for voce in challenge.abilita %}<span class="c7-extag c7-extag--cat">{{ voce.display_name }}</span>{% endfor -%}
-  {%- for voce in challenge.gesti %}<span class="c7-extag c7-extag--gesto">{{ voce.display_name }}</span>{% endfor -%}
-</div>
-{%- endmacro %}
+{% import "components/_grafici.html" as g with context %}
 
 {# «Liv. 1 · Tiro, Posizione»: la riga sotto il titolo. Vuota se l'autore non
    ha detto né l'uno né le altre. #}
@@ -71,20 +64,47 @@
 {%- endif -%}
 {%- endmacro %}
 
+{# In cima a una pagina: il disegno, e sotto o di fianco che cosa fare adesso.
+   `{% call ex.eroe(challenge) %}…{% endcall %}`. #}
+{% macro eroe(challenge) -%}
+<section class="c7-eroe">
+  {% if challenge and challenge.image_filename %}{{ disegno(challenge, challenge.miniatura, 'c7-eroe__img') }}{% endif %}
+  <div class="c7-eroe__testo">{{ caller() }}</div>
+</section>
+{%- endmacro %}
+
+{# Com'è andata le ultime volte: il filo e la cifra, o che non c'è ancora. #}
+{% macro forma(card) -%}
+{%- set mine = card.mine -%}
+<span class="c7-formariga">
+{%- if not mine.tried %}<span class="c7-state c7-state--info">{{ _("Mai provato") }}</span>
+{%- else %}
+  {%- if mine.forma %}{{ g.forma(mine.forma) }}{% endif -%}
+  <span class="c7-num">
+    {%- if card.challenge.pass_fail_only %}{{ _("%(n)s su %(max)s", n=mine.passed_count, max=mine.attempts) }}
+    {%- elif mine.average is not none and card.challenge.max_score %}{{ _("%(n)s su %(max)s", n=("%.1f"|format(mine.average))|replace(".0", "")|replace(".", _(",")), max=card.challenge.max_score) }}
+    {%- else %}{{ my_line(card) }}{% endif -%}
+  </span>
+{%- endif -%}
+</span>
+{%- endmacro %}
+
 {# La card: il disegno in grande, perché è da quello che si riconosce un
-   esercizio. L'intera card porta alla scheda; il cuore è l'unico comando
-   dentro, e sta fuori dal link. #}
+   esercizio. Il nome è il collegamento, e copre tutta la card; il cuore gli
+   sta sopra. #}
 {% macro card(card, con_voto=false) -%}
 {%- set c = card.challenge -%}
 <article class="c7-ex" data-exercise
          data-search="{{ (c.get_display_name() ~ ' ' ~ c.description ~ ' ' ~ (c.family or ''))|lower }}">
-  <a class="c7-ex__link" href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}">
-    {{ disegno(c, c.miniatura, 'c7-ex__img') }}
-    <span class="c7-ex__title">{{ c.get_display_name() }}</span>
+  {{ disegno(c, c.miniatura, 'c7-ex__img') }}
+  <div class="c7-ex__testo">
+    <div class="c7-ex__testa">
+      <a class="c7-ex__title" href="{{ url_for('challenge.challenge_detail', challenge_id=c.id) }}">{{ c.get_display_name() }}</a>
+      {{ favorite_button(c, card.is_favorite) }}
+    </div>
     {% if c.declared_level or c.abilita %}<span class="c7-ex__line">{{ profile_line(c) }}</span>{% endif %}
     {% if con_voto %}<span class="c7-ex__line">{{ social(card.popularity) }}</span>{% endif %}
-    <span class="c7-ex__mio">{{ my_line(card) }}</span>
-  </a>
-  {{ favorite_button(c, card.is_favorite) }}
+    {{ forma(card) }}
+  </div>
 </article>
 {%- endmacro %}

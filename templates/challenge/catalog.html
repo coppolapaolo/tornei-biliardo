@@ -34,18 +34,21 @@
   {% set room = 'esercizi' %}
   {% include "components/_training_rooms.html" %}
 
-  <div class="c7-cerca">
+  {# Una riga sola: si cerca, si filtra, e le abilità sono già lì da toccare.
+     Sul telefono la ricerca è un'icona che si allarga quando la si tocca. #}
+  <div class="c7-cerca c7-cerca--riga">
     <label class="c7-search" data-help="challenge-ricerca">
       <i class="fas fa-magnifying-glass"></i>
       <input type="search" data-exercise-search placeholder="{{ _('Cerca') }}"
              aria-label="{{ _('Cerca fra gli esercizi') }}">
     </label>
-    <details class="c7-filtri" data-help="esercizi-filtri" {% if f.is_filtering or f.sort.value != 'provati' %}open{% endif %}>
-      <summary><i class="fas fa-sliders" aria-hidden="true"></i>{{ _("Filtri") }}</summary>
+    <details class="c7-filtri" data-help="esercizi-filtri" {% if f.has_details %}open{% endif %}>
+      <summary aria-label="{{ _('Filtri') }}"><i class="fas fa-sliders" aria-hidden="true"></i><span class="d-none d-lg-inline">{{ _("Filtri") }}</span></summary>
       <div class="c7-filtri__assi c7-card">
-        {% call asse(_("Abilità")) %}
-          {{ filtro(_("Tutte"), not f.abilita, **f.to_args(abilita=none)) }}
-          {% for voce in abilita_choices %}{{ filtro(voce.display_name, f.abilita == voce, **f.to_args(abilita=(none if f.abilita == voce else voce.value))) }}{% endfor %}
+        {% call asse(_("Quali")) %}
+          {{ filtro(_("Tutti"), f.scope.value == 'tutti', **f.to_args(vista=none)) }}
+          {% if not current_user.is_admin %}{{ filtro(_("Mai provati"), f.scope.value == 'mai-provati', **f.to_args(vista='mai-provati')) }}{% endif %}
+          {{ filtro(_("Creati da me"), f.scope.value == 'miei', **f.to_args(vista='miei')) }}
         {% endcall %}
         {% call asse(_("Livello")) %}
           {{ filtro(_("Tutti"), not f.level, **f.to_args(livello=none)) }}
@@ -66,17 +69,15 @@
         {% endcall %}
       </div>
     </details>
+    <nav class="c7-hscroll" aria-label="{{ _('Quali esercizi') }}" data-help="esercizi-viste">
+      {{ filtro(_("Tutti"), f.scope.value == 'tutti' and not f.abilita, **f.to_args(vista=none, abilita=none)) }}
+      {% if not current_user.is_admin %}
+      {{ filtro(_("Per me"), f.scope.value == 'per-me', **f.to_args(vista=(none if f.scope.value == 'per-me' else 'per-me'))) }}
+      {% endif %}
+      {{ filtro(_("Preferiti"), f.scope.value == 'preferiti', **f.to_args(vista=(none if f.scope.value == 'preferiti' else 'preferiti'))) }}
+      {% for voce in catalog.abilita_in_use %}{{ filtro(voce.display_name, f.abilita == voce, **f.to_args(abilita=(none if f.abilita == voce else voce.value))) }}{% endfor %}
+    </nav>
   </div>
-
-  <nav class="c7-hscroll" aria-label="{{ _('Quali esercizi') }}" data-help="esercizi-viste">
-    {{ filtro(_("Tutti"), f.scope.value == 'tutti', **f.to_args(vista=none)) }}
-    {% if not current_user.is_admin %}
-    {{ filtro(_("Per me"), f.scope.value == 'per-me', **f.to_args(vista='per-me')) }}
-    {{ filtro(_("Mai provati"), f.scope.value == 'mai-provati', **f.to_args(vista='mai-provati')) }}
-    {% endif %}
-    {{ filtro(_("Preferiti"), f.scope.value == 'preferiti', **f.to_args(vista='preferiti')) }}
-    {{ filtro(_("Creati da me"), f.scope.value == 'miei', **f.to_args(vista='miei')) }}
-  </nav>
 
   {% if f.scope.value == 'per-me' %}
   <p class="c7-stat__nota" style="margin:0">
@@ -116,14 +117,6 @@
     </div>
     {% endif %}
   </div>
-
-  {# La coda delle richieste è una sola per tutti i ruoli concedibili
-     (ADR-041): qui passa chi si allena, quindi qui sta la porta. #}
-  {% if (current_user.is_examiner or current_user.is_instructor) and feature_visible('roles.role_requests') %}
-  <a href="{{ url_for('roles.role_requests') }}" class="btn btn-secondary align-self-lg-start">{{ _("Richieste di ruolo") }}</a>
-  {% elif feature_visible('roles.request_role_form') %}
-  <a href="{{ url_for('roles.request_role_form', role='examiner') }}" class="btn btn-secondary align-self-lg-start">{{ _("Diventa Esaminatore") }}</a>
-  {% endif %}
 </div>
 {% endblock %}
 

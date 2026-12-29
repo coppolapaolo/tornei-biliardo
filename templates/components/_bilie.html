@@ -1,0 +1,15 @@
+{# templates/components/_bilie.html — 7c
+   La fila di bilie numerate: una bilia per passo, piena se è fatto, solo il
+   contorno se manca. È il modo in cui una seduta, una scheda o un esame dicono
+   a che punto sei. Oltre la 15 i colori ricominciano, il numero no.
+
+   `passi` è una lista di sì e no. `adesso` è l'indice della bilia a fuoco. #}
+{% macro sequenza(passi, adesso=none) -%}
+<span class="c7-fila" role="img" aria-label="{{ _('%(n)s su %(tot)s', n=passi|select|list|length, tot=passi|length) }}">
+  {%- for fatto in passi %}{{ una(loop.index, fatto, loop.index0 == adesso) }}{% endfor -%}
+</span>
+{%- endmacro %}
+
+{% macro una(numero, fatto=true, adesso=false) -%}
+<span class="c7-numero c7-numero--{{ (numero - 1) % 15 + 1 }}{{ ' is-vuota' if not fatto }}{{ ' is-adesso' if adesso }}" aria-hidden="true"><b>{{ numero }}</b></span>
+{%- endmacro %}

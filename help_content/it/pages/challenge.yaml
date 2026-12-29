@@ -25,16 +25,18 @@ blocks:
     text: >-
       Nel menu tocca **Allenamento**. In alto ci sono quattro linguette:
       **Oggi**, **Esercizi**, **Schede** ed **Esami**. Si apre su **Oggi**. In
-      cima trovi una cosa sola da fare: la **seduta a metà**, se ne hai
-      lasciata una aperta, o **«Riprendi da qui»**, l'ultimo esercizio che hai
-      provato. Sotto c'è **«Per te»**: qualche esercizio, col motivo scritto
-      accanto. Poi i **sette giorni** passati, una bilia colorata per ogni
-      giorno in cui ti sei allenato, e i tuoi obiettivi. Ne parla [Il tuo
-      allenamento](/aiuto/giocare/il_tuo_allenamento).
+      cima trovi una cosa sola da fare, col suo disegno: la **seduta a metà**,
+      se ne hai lasciata una aperta, o **«Riprendi da qui»**, l'ultimo
+      esercizio che hai provato. Nella seduta le bilie piene sono gli esercizi
+      fatti, i contorni quelli che mancano. Sotto ci sono i **sette giorni**
+      passati, sulla sponda del tavolo: un rombo d'oro per ogni giorno in cui ti
+      sei allenato. Toccala per vedere come stai andando. Poi i tuoi obiettivi e
+      **«Per te»**: qualche esercizio, col motivo scritto accanto. Ne parla
+      [Il tuo allenamento](/aiuto/giocare/il_tuo_allenamento).
 
   - type: shot
     shot: esercizi-oggi
-    caption: "«Oggi»: la seduta lasciata a metà, «Per te» coi motivi, gli ultimi sette giorni e gli obiettivi."
+    caption: "«Oggi»: la seduta lasciata a metà, «Quanto tempo hai?», gli ultimi sette giorni, gli obiettivi e «Per te»."
 
   - type: text
     text: >-
@@ -51,10 +53,11 @@ blocks:
   - type: text
     text: >-
       La linguetta **Esercizi** mostra tutti gli esercizi coi loro disegni.
-      Sotto il nome leggi livello, abilità e come stai andando tu. La casella
-      **«Cerca»** lascia a schermo solo gli esercizi che contengono quella
-      parola, nel titolo o nelle istruzioni. Il cuore sul disegno mette
-      l'esercizio fra i preferiti. In fondo c'è **«Nuovo esercizio»**, per
+      Sotto il nome leggi livello, abilità e come stai andando tu: i punti sono
+      le ultime cinque volte, e l'ultimo è d'oro quando è il tuo record. La
+      **lente** lascia a schermo solo gli esercizi che contengono una parola,
+      nel titolo o nelle istruzioni. Il cuore accanto al nome mette l'esercizio
+      fra i preferiti. In fondo c'è **«Nuovo esercizio»**, per
       crearne uno tuo.
 
   - type: shot
@@ -64,7 +67,8 @@ blocks:
   - type: list
     items:
       - "**Per me**: gli esercizi del tuo livello e del gradino dopo, tolti quelli che sai già fare. Il tuo livello è il più alto in cui un esercizio ti riesce almeno sette volte su dieci, o in cui prendi almeno il 70% dei punti."
-      - "**Mai provati**, **Preferiti** e **Creati da me**: quello che dice il nome."
+      - "**Preferiti**: quelli col cuore."
+      - "**Tiro**, **Posizione** e le altre abilità: solo gli esercizi che le allenano. Trovi quelle presenti nel catalogo."
 
   - type: options
     items:
@@ -89,8 +93,8 @@ blocks:
 
   - type: text
     text: >-
-      I filtri stanno dietro il pulsante **«Filtri»**. Tocca una voce: i
-      filtri **si sommano**, per esempio Posizione, col draw, di livello 2. La
+      Gli altri filtri stanno dietro il pulsante **«Filtri»**, coi cursori:
+      anche **«Mai provati»** e **«Creati da me»**. Tocca una voce: i filtri **si sommano**, per esempio Posizione, col draw, di livello 2. La
       voce accesa, ritoccata, si spegne. In fondo scegli l'ordine: **i più
       provati**, **voto**, **i più nuovi**.
 

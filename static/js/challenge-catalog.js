@@ -2,13 +2,18 @@
  * Il catalogo degli esercizi (templates/challenge/catalog.html).
  *
  * La pagina funziona senza questo file: i filtri sono collegamenti. Qui si
- * aggiunge la ricerca nel testo delle card già a schermo.
+ * aggiunge la ricerca nel testo delle card già a schermo, e la striscia dei
+ * filtri si porta sulla voce accesa.
  */
 (function () {
   'use strict';
 
   var list = document.querySelector('[data-exercise-list]');
   if (!list) return;
+
+  // ── la pillola accesa può stare oltre il bordo ───────────────────────────
+  var accesa = list.querySelector('nav.c7-hscroll .is-on');
+  if (accesa) accesa.parentNode.scrollLeft = accesa.offsetLeft - accesa.parentNode.offsetLeft - 8;
 
   // ── cercare nel testo delle card a schermo ───────────────────────────────
   var search = list.querySelector('[data-exercise-search]');

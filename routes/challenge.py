@@ -98,7 +98,7 @@ def challenge_catalog():
         CatalogFilter,
         build_catalog,
     )
-    from models.challenge.vocabulary import Abilita, Gesto
+    from models.challenge.vocabulary import Gesto
 
     try:
         return render_template(
@@ -106,7 +106,6 @@ def challenge_catalog():
             catalog=build_catalog(
                 current_user.id, CatalogFilter.from_args(request.args)
             ),
-            abilita_choices=list(Abilita),
             gesto_choices=list(Gesto),
             rating_floors=sorted(RATING_FLOORS),
         )
@@ -524,6 +523,7 @@ def challenge_detail(challenge_id):
 
     from models.challenge.catalog_view import (
         is_favorite,
+        passo_dopo,
         variant_lines,
         variants_fan,
     )
@@ -551,6 +551,7 @@ def challenge_detail(challenge_id):
         difficolta=difficolta,
         confronto=confronto(challenge, current_user.id, difficolta),
         preferito=is_favorite(challenge, current_user.id),
+        passo_dopo=passo_dopo(challenge, current_user.id),
     )
 
 

@@ -3433,6 +3433,21 @@ a.c7-vt__ovr:hover { color: var(--c7-on-ink); }
   height: 48px; border-radius: var(--c7-r-field); background: var(--c7-card);
   padding: 0 16px; display: flex; align-items: center; gap: 10px; color: var(--c7-ink-faint);
 }
+/* Nel catalogo sul telefono la ricerca è un'icona, e si allarga da toccata. */
+.c7-cerca--riga { align-items: center; }
+.c7-cerca--riga > .c7-hscroll { flex: 1 1 0; min-width: 0; margin: 0; }
+.c7-cerca--riga > .c7-filtri > summary { width: var(--c7-touch); justify-content: center; padding: 0; border-radius: var(--c7-r-pill); }
+.c7-cerca--riga > .c7-filtri::details-content { order: 1; }
+.c7-cerca--riga .c7-filtri__assi { order: 1; }
+@media (max-width: 991.98px) {
+  .c7-cerca--riga > .c7-search:not(:focus-within):has(input:placeholder-shown) { flex: none; width: var(--c7-touch); padding: 0; justify-content: center; border-radius: var(--c7-r-pill); }
+  .c7-cerca--riga > .c7-search:not(:focus-within) input:placeholder-shown { position: absolute; width: 1px; opacity: 0; }
+  .c7-cerca--riga > .c7-search:is(:focus-within, :has(input:not(:placeholder-shown))) { flex: 1 0 100%; }
+}
+@media (min-width: 992px) {
+  .c7-cerca--riga > .c7-search { flex: 0 1 260px; }
+  .c7-cerca--riga > .c7-filtri > summary { width: auto; padding: 0 18px; }
+}
 .c7-search input {
   flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none;
   font: inherit; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink);
@@ -4895,20 +4910,17 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 /* ---------------------------------------------------------------------------
    Gli esercizi in «Oggi», nel catalogo e nella scheda (canvas «TPA ed
    esercizi», fase 4c).
-   - `.c7-ex`: la card a miniatura, tutta toccabile; il cuore sta fuori dal
-     link, in alto a destra.
-   - `.c7-extag`: livello (pieno), abilità (accento tenue), gesto (contorno):
-     tre toni perché sono tre cose diverse. Non sono comandi — i filtri del
-     catalogo sono `.c7-chip`.
+   - `.c7-ex`: la card a miniatura, tutta toccabile; il cuore sta accanto al
+     nome, sopra il collegamento.
    - `.c7-hscroll`: una striscia che scorre di lato senza far sbordare la
      pagina (i filtri a pillole su telefono).
    --------------------------------------------------------------------------- */
 .c7-exgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--c7-gap); }
 @media (min-width: 992px) { .c7-exgrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--c7-gap-lg); } }
-.c7-ex { position: relative; background: var(--c7-card); border-radius: var(--c7-r-card); }
-.c7-ex__link { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 8px 8px 14px; color: inherit; text-decoration: none; transition: transform var(--c7-dur-quick) var(--c7-ease); }
-.c7-ex__link:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
-.c7-ex__link > :not(.c7-ex__img) { padding: 0 6px; }
+.c7-ex { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--c7-card); border-radius: var(--c7-r-card); transition: transform var(--c7-dur-quick) var(--c7-ease); }
+.c7-ex:has(.c7-ex__title:active) { transform: scale(var(--c7-press)); transition-duration: 0ms; }
+.c7-ex__testo { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 4px 6px 14px 14px; }
+.c7-ex__testa { display: flex; align-items: flex-start; justify-content: space-between; }
 /* Il disegno dietro una finestra (ADR-115): quale pezzo si vede lo calcola
    `models/challenge/inquadratura.py`. Una foto resta intera (ADR-087). */
 .c7-disegno { position: relative; display: block; overflow: hidden; background: var(--c7-sunken); color: var(--c7-ink-faint); }
@@ -4916,7 +4928,7 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 .c7-disegno.is-intero { aspect-ratio: 16 / 9; }
 .c7-disegno.is-intero img { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .c7-disegno > i { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(24 * var(--c7-tpx-lento)); }
-.c7-ex__img, .c7-perte__img { width: 100%; border-radius: var(--c7-r-chip); }
+.c7-perte__img { width: 100%; border-radius: var(--c7-r-chip); }
 /* In cima alla pagina di un esercizio: sul telefono arriva ai bordi. */
 .c7-panno { position: relative; margin-inline: calc(-1 * var(--c7-gutter)); }
 /* I comandi stanno sotto: sopra il disegno coprirebbero una bilia. */
@@ -4934,23 +4946,14 @@ fieldset:disabled .c7-pill:not(:has(input:checked)) { opacity: .4; cursor: not-a
 @media (orientation: portrait) and (max-width: 991.98px) {
   .c7-lente img { max-width: 100dvh; max-height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
 }
-.c7-ex__img { margin-bottom: 7px; }
-.c7-ex__title { font-size: calc(14 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; overflow-wrap: anywhere; }
+.c7-ex__title { padding-top: 11px; color: inherit; text-decoration: none; font-size: calc(14 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; overflow-wrap: anywhere; }
+/* Il nome è il collegamento di tutta la card; il cuore gli sta sopra. */
+.c7-ex__title::after { content: ''; position: absolute; inset: 0; }
 .c7-ex__line { font-size: calc(12 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
-.c7-ex__mio { margin-top: auto; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; }
+.c7-ex .c7-formariga { margin-top: auto; padding-top: 6px; }
 .c7-ex--nuovo { border: 2px dashed var(--c7-line); background: none; min-height: 150px; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--c7-ink-soft); font-size: calc(13 * var(--c7-tpx)); font-weight: 800; text-align: center; text-decoration: none; }
-.c7-exfav { position: absolute; top: 2px; right: 2px; background: transparent; color: #fbfaf6; }
+.c7-exfav { position: relative; z-index: 1; flex: none; background: transparent; color: var(--c7-ink-faint); }
 .c7-exfav.is-on { color: var(--c7-err); }
-.c7-extags { display: flex; flex-wrap: wrap; gap: 6px; }
-.c7-extag {
-  display: inline-flex; align-items: center; height: 24px; padding: 0 9px;
-  border-radius: var(--c7-r-chip); background: var(--c7-bg);
-  font-size: calc(11 * var(--c7-tpx)); font-weight: 800; color: var(--c7-ink-soft); white-space: nowrap;
-}
-.c7-extag--lvl { background: var(--c7-ink); color: var(--c7-on-ink); }
-.c7-extag--cat { background: var(--c7-accent-tint); color: var(--c7-accent-tint-ink); }
-.c7-extag--gesto { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c7-line); }
-.c7-card--accent .c7-extag { background: rgba(255, 255, 255, .14); color: inherit; box-shadow: none; }
 .c7-exsocial__vote { color: var(--c7-ink); }
 .c7-hscroll {
   display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
@@ -5220,13 +5223,60 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 /* --- «Oggi» --------------------------------------------------------------- */
 .c7-oggi__title { margin: 6px 0 8px; font-size: calc(22 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.03em; }
 .c7-oggi__sub { margin: 0 0 14px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; opacity: .85; }
-/* Un giorno, una bilia: piena se ci si è allenati, cerchiata se è oggi. */
-.c7-giorni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.c7-giorni__uno { display: grid; justify-items: center; gap: 6px; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted); text-transform: uppercase; }
-.c7-giorni__bilia { width: 32px; height: 32px; border-radius: 50%; background: var(--c7-sunken); }
-.c7-giorni__uno.is-fatto .c7-giorni__bilia { background: var(--c7-ball-1); }
-.c7-giorni__uno.is-oggi .c7-giorni__bilia { box-shadow: 0 0 0 2px var(--c7-card), 0 0 0 4px var(--c7-accent); }
-.c7-giorni__uno.is-oggi { color: var(--c7-ink); }
+/* In cima: il disegno, e sotto che cosa fare adesso. Di fianco da lg. */
+.c7-eroe { display: grid; overflow: hidden; border-radius: var(--c7-r-card-lg); background: var(--c7-accent); color: var(--c7-accent-ink); }
+.c7-eroe__testo { padding: 16px 18px 18px; }
+.c7-eroe .c7-kicker { color: inherit; opacity: .75; }
+.c7-eroe__titolo { color: inherit; margin: 4px 0 10px; font-size: calc(24 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere; }
+.c7-eroe__sub { margin: 10px 0 14px; font-size: calc(13 * var(--c7-tpx)); font-weight: 600; opacity: .85; }
+.c7-eroe .btn-primary, .c7-eroe .btn-primary:hover { background: var(--c7-accent-bright); border-color: var(--c7-accent-bright); color: var(--c7-ink); }
+.c7-eroe .c7-disegno { border-radius: 0; }
+@media (min-width: 1300px) {
+  .c7-eroe:has(> .c7-disegno) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .c7-eroe__testo { align-self: center; padding: 16px 22px; }
+}
+/* La sponda del tavolo: un rombo per giorno, pieno se ci si è allenati. */
+.c7-sponda { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 8px 8px 30px; border-radius: var(--c7-r-card); color: #d9cdbf; text-decoration: none; background: linear-gradient(var(--c7-legno) 0 calc(100% - 22px), var(--c7-gomma) 0 calc(100% - 7px), var(--c7-panno) 0); }
+.c7-sponda:hover { color: #d9cdbf; }
+.c7-sponda__giorno { display: grid; justify-items: center; font-size: calc(11 * var(--c7-tpx)); font-weight: 700; }
+.c7-sponda svg { width: 36px; height: 36px; fill: none; }
+.c7-sponda path { stroke: #8d7a6b; stroke-width: 1.8; }
+.c7-sponda .is-fatto path { fill: var(--c7-oro-vivo); stroke: var(--c7-oro-vivo); }
+.c7-sponda .is-oggi { color: #fff; }
+.c7-sponda .is-oggi circle { stroke: var(--c7-oro-vivo); stroke-width: 1.6; }
+
+/* La fila di bilie numerate: piena se il passo è fatto, un contorno se manca.
+   Il disegno sta in `components/_bilie.html`. */
+.c7-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.c7-numero { --bilia: var(--c7-ink); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55) 0 9%, transparent 10%), var(--bilia); }
+.c7-numero b { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #fff; color: #1b2124; font-size: calc(9.5 * var(--c7-tpx-lento)); font-weight: 800; line-height: 1; }
+.c7-numero--1, .c7-numero--9 { --bilia: var(--c7-ball-1); }
+.c7-numero--2, .c7-numero--10 { --bilia: var(--c7-ball-2); }
+.c7-numero--3, .c7-numero--11 { --bilia: var(--c7-ball-3); }
+.c7-numero--4, .c7-numero--12 { --bilia: var(--c7-ball-4); }
+.c7-numero--5, .c7-numero--13 { --bilia: var(--c7-ball-5); }
+.c7-numero--6, .c7-numero--14 { --bilia: var(--c7-ball-6); }
+.c7-numero--7, .c7-numero--15 { --bilia: var(--c7-ball-7); }
+/* Dalla 9 in su sono fasciate: il bianco sopra e sotto. */
+.c7-numero:is(.c7-numero--9, .c7-numero--10, .c7-numero--11, .c7-numero--12, .c7-numero--13, .c7-numero--14, .c7-numero--15) { background: linear-gradient(#fff 0 22%, var(--bilia) 0 78%, #fff 0); }
+.c7-numero.is-vuota { background: #fbfaf6; box-shadow: inset 0 0 0 2px var(--bilia); }
+.c7-numero.is-vuota b { background: none; color: var(--bilia); font-size: calc(11 * var(--c7-tpx-lento)); }
+.c7-numero.is-adesso { outline: 2.5px solid var(--c7-oro-vivo); outline-offset: 2px; }
+
+/* Il filo delle ultime volte, e la cifra che lo riassume. */
+.c7-formariga { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; }
+.c7-forma { flex: none; }
+.c7-forma polyline { fill: none; stroke: currentColor; stroke-width: 1.8; opacity: .35; }
+.c7-forma circle { fill: currentColor; opacity: .8; }
+.c7-forma .is-ultimo { opacity: 1; }
+.c7-forma.is-record .is-ultimo { fill: var(--c7-oro-vivo); }
+
+/* L'arco di un traguardo. */
+.c7-arco { flex: none; width: 76px; height: 76px; }
+.c7-arco circle { fill: none; stroke: var(--c7-sunken); stroke-width: 7; }
+.c7-arco .c7-arco__quota { stroke: var(--c7-oro-vivo); stroke-linecap: round; }
+.c7-arco text { text-anchor: middle; font-size: calc(9.5 * var(--c7-tpx-lento)); font-weight: 700; fill: var(--c7-ink-muted); }
+.c7-arco .c7-arco__cifra { font-size: calc(18 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-ink); }
 
 /* «Per te»: righe sul telefono, tre card col disegno in grande da lg. */
 .c7-perte { display: grid; margin-top: 10px; background: var(--c7-card); border-radius: var(--c7-r-card); overflow: hidden; }
@@ -5255,7 +5305,8 @@ button.c7-draw__outcome:active { transform: scale(var(--c7-press)); transition-d
 
 /* «Quanto tempo hai?»: quattro risposte, tutte in vista. */
 .c7-tempi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.c7-tempi .c7-chip { justify-content: center; min-height: 48px; padding: 0 4px; }
+.c7-sechead + .c7-tempi { margin-top: 10px; }
+.c7-tempi .c7-chip { font-size: calc(15 * var(--c7-tpx)); font-weight: 800; color: var(--c7-ink); justify-content: center; min-height: 48px; padding: 0 4px; }
 .c7-card .c7-tempi .c7-chip { background: var(--c7-sunken); }
 .c7-perte__si.form-check-input { width: 26px; height: 26px; margin: 0; }
 .c7-perte__si.form-check-input:checked { background-color: var(--c7-ink); border-color: var(--c7-ink); }
