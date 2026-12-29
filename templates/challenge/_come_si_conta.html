@@ -1,0 +1,98 @@
+{# «Come si conta»: che cosa si scrive alla fine di una prova. Lo stesso pezzo
+   nel terzo passo di un esercizio nuovo e in «Modifica».
+
+   Attesi dal chiamante: `mode`, `draft` (o niente), `target` (il bersaglio del
+   disegno salvato, o niente), `shots_range`. In un esercizio nuovo il
+   bersaglio si può ancora mettere, quindi «Dove si ferma la bianca» c'è
+   sempre; in modifica c'è solo se il disegno ne ha uno (ADR-066). #}
+{% import "components/_bilie.html" as bilie %}
+{% set nuovo = mode == 'create' %}
+{% set is_shots = draft and draft.recording_mode == RecordingMode.SHOTS.value %}
+{% set is_draw = draft and draft.recording_mode == RecordingMode.DRAW.value %}
+{% set scelto = draft.recording_mode if is_shots or is_draw else ('pass_fail' if draft and draft.pass_fail_only else 'score') %}
+
+{# Un numero che si tocca o si scrive. Vuoto è una risposta. #}
+{% macro numerino(id, valore, minimo, massimo, vuoto) %}
+<span class="c7-numerino">
+  <button type="button" data-meno="{{ id }}" aria-label="{{ _('Diminuisci') }}"><i class="fas fa-minus" aria-hidden="true"></i></button>
+  <input type="number" id="{{ id }}" name="{{ id }}" min="{{ minimo }}" max="{{ massimo }}" inputmode="numeric"
+         placeholder="{{ vuoto }}" value="{{ valore or '' }}">
+  <button type="button" data-piu="{{ id }}" aria-label="{{ _('Aumenta') }}"><i class="fas fa-plus" aria-hidden="true"></i></button>
+</span>
+{% endmacro %}
+
+{% macro modo(valore, titolo, descrizione) %}
+<label class="c7-conta__modo">
+  <input type="radio" name="scoring_type" value="{{ valore }}" {% if scelto == valore %}checked{% endif %}>
+  <span class="c7-conta__figura" aria-hidden="true">{{ caller() }}</span>
+  <span class="c7-conta__testo"><b>{{ titolo }}</b><span>{{ descrizione }}</span></span>
+</label>
+{% endmacro %}
+
+<fieldset class="c7-conta">
+  <legend class="c7-conta__domanda">{{ _("Alla fine cosa scrivi?") }}</legend>
+  {% call modo('score', _("Quante ne hai imbucate"), _("Un numero, da 0 al massimo")) %}{{ bilie.una(1) }}{{ bilie.una(2) }}{{ bilie.una(3) }}{% endcall %}
+  {% call modo('pass_fail', _("Riuscito o no"), _("Un tocco a ogni tentativo")) %}<i class="fas fa-check"></i><i class="fas fa-xmark"></i>{% endcall %}
+  {% if nuovo or target or is_shots %}
+  {% call modo(RecordingMode.SHOTS.value, _("Dove si ferma la bianca"), _("Colpo per colpo, col bersaglio")) %}<svg viewBox="0 0 48 48" width="48" height="48"><circle class="c7-conta__anello" cx="24" cy="24" r="22"/><circle class="c7-conta__anello" cx="24" cy="24" r="14"/><circle class="c7-conta__anello" cx="24" cy="24" r="6"/><circle class="c7-conta__bianca" cx="33" cy="19" r="6"/></svg>{% endcall %}
+  {% endif %}
+  {% call modo(RecordingMode.DRAW.value, _("Con estrazione"), _("L'app estrae cosa tirare, a ogni colpo")) %}<i class="fas fa-dice"></i>{% endcall %}
+</fieldset>
+
+{% if nuovo %}
+<div class="c7-card c7-conta__manca" data-manca-bersaglio hidden>
+  <span>{{ _("Nel disegno non c'è ancora un bersaglio: è lui che dà i punti.") }}</span>
+  <button type="button" class="btn btn-primary" data-metti-bersaglio>
+    <i class="fas fa-bullseye" aria-hidden="true"></i>&nbsp;{{ _("Mettilo nel disegno") }}
+  </button>
+</div>
+{% elif not (target or is_shots) %}
+<p class="c7-rows__sub m-0">
+  <i class="fas fa-bullseye" aria-hidden="true"></i>
+  {{ _("Per segnare dove si ferma la bianca, colpo per colpo, l'esercizio va disegnato, e nel disegno va messo un bersaglio.") }}
+</p>
+{% endif %}
+
+{# Con estrazione: le liste da cui l'app pesca, e la scala con cui si conta un
+   colpo. Si scrivono una per riga, come su un foglio. #}
+<div class="c7-stack d-none" id="drawSpecRows" style="gap:12px">
+  <div>
+    <label class="form-label" for="draw_sources" data-help="challenge-estrazione">{{ _("Che cosa estrae l'app") }}</label>
+    <textarea class="form-control" id="draw_sources" name="draw_sources" rows="3"
+              placeholder="{{ _('sponde: 1 sponda | 2 sponde | 3 o più sponde') }}">{{ draft.draw_sources_text if draft }}</textarea>
+    <div class="c7-rows__sub" style="margin-top:6px">
+      {{ _("Una lista per riga, «nome: voce | voce | voce». Le liste si pescano insieme: «3 o più sponde, bilia 7».") }}
+    </div>
+  </div>
+  <div>
+    <label class="form-label" for="draw_outcomes">{{ _("Come si conta un colpo") }}</label>
+    <textarea class="form-control" id="draw_outcomes" name="draw_outcomes" rows="4"
+              placeholder="{{ _('Mancata = 0') }}">{{ draft.draw_outcomes_text if draft }}</textarea>
+    <div class="c7-rows__sub" style="margin-top:6px">
+      {{ _("Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio massimo è i colpi per l'esito che vale di più.") }}
+    </div>
+  </div>
+</div>
+
+{# Il massimo non si scrive quando i punti li dà il bersaglio: è i colpi per il
+   valore più alto. #}
+<div class="c7-card c7-conta__quanti d-none" id="shotsCountRow">
+  <label for="shots_count" data-help="challenge-colpi">
+    <b>{{ _("Quanti colpi ha una prova?") }}</b>
+    <span>
+      {%- if target %}{{ _("il massimo è questo numero per %(n)s, il valore del bersaglio", n=target.max_points) }}
+      {%- else %}{{ _("Di solito dieci") }}{% endif -%}
+    </span>
+  </label>
+  {{ numerino('shots_count', draft.shots_count if draft else (10 if nuovo else ''), shots_range[0], shots_range[1], '10') }}
+</div>
+
+{# Nascosto, non disabilitato: un campo grigio su una prova riuscito o no fa
+   credere che il numero serva e che manchi un permesso. #}
+<div class="c7-card c7-conta__quanti" id="maxScoreRow">
+  <label for="max_score" data-help="challenge-punteggio-massimo">
+    <b>{{ _("Quante sono al massimo?") }}</b>
+    <span><span data-dal-disegno hidden>{{ _("Contate dal disegno.") }}</span> {{ _("Lascia vuoto se si va avanti finché si sbaglia") }}</span>
+  </label>
+  {{ numerino('max_score', draft.max_score if draft else '', 1, 999, '—') }}
+</div>

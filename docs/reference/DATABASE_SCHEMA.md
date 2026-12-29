@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-29 12:42 UTC
+> Last updated: 2026-12-29 14:17 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -1498,6 +1498,41 @@
 **Foreign Keys:**
 - `user_id` → `user.id` (ON DELETE CASCADE)
 
+### push_subscription
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `user_id` | INTEGER | NO | FK→user.id |  |  |
+| `endpoint` | TEXT | NO | UQ |  |  |
+| `p256dh` | VARCHAR(120) | NO |  |  |  |
+| `auth` | VARCHAR(40) | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(endpoint)
+
+**Foreign Keys:**
+- `user_id` → `user.id` (ON DELETE CASCADE)
+
+### push_exclusion
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `user_id` | INTEGER | NO | FK→user.id |  |  |
+| `criterio` | VARCHAR(20) | NO |  |  |  |
+| `valore` | VARCHAR(40) | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(user_id, criterio, valore)
+
+**Foreign Keys:**
+- `user_id` → `user.id` (ON DELETE CASCADE)
+
 ### notification_template
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2456,5 +2491,5 @@
 
 ## Summary
 
-- **Total tables**: 99
+- **Total tables**: 101
 - **Domains**: 12

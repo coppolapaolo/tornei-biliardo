@@ -144,6 +144,19 @@ ruolo nella lingua sbagliata. Anche i parametri tradotti vanno pigri.
 
 ---
 
+## Sul telefono (ADR-114)
+
+`create_notification` manda la notifica anche sul telefono: non c'è niente da
+chiamare. Un tipo nuovo finisce nel gruppo «Tutto il resto»; se merita un
+interruttore suo, si aggiunge a un gruppo di `push_kinds.py`.
+
+- `push_sending.py`: l'accodamento, il thread dopo il commit, la spedizione.
+- `push_service.py`: i dispositivi e le scelte (`PushExclusion` = ciò che uno
+  ha tolto). `NotificationPreference` qui non c'entra.
+- Nei test non parte niente, perché manca `VAPID_PRIVATE_KEY`.
+
+---
+
 ## Do Not
 
 - **Do not call `db.session.commit()`** - All methods use `@transactional`

@@ -4,8 +4,8 @@ kind: approfondimento
 audience: [giocatore]
 minutes: 3
 summary: "What the app tells you about, where to read the messages and how to keep the list tidy."
-screens: [player.notifications]
-related: [iscriversi_a_una_gara, seguire_la_gara]
+screens: [player.notifications, player.avvisi]
+related: [primo_accesso, iscriversi_a_una_gara, seguire_la_gara]
 
 blocks:
   - type: text
@@ -24,8 +24,6 @@ blocks:
 
   - type: options
     items:
-      - name: "Your opponent for the round"
-        text: "As soon as the director starts a round, you get the name of who you will face and the table assigned."
       - name: "Results to confirm"
         text: "When a match needs your confirmation before becoming final. For one-on-one matches it arrives when your opponent signs first, and you are also notified if they withdraw it. If the score changes before you sign, the old request disappears and a new one arrives."
       - name: "Match proposals"
@@ -70,20 +68,46 @@ blocks:
       read everything, tap «Mark all as read»."
 
   - type: heading
-    id: email
-    title: "Email notifications"
+    id: telefono
+    title: "Getting them on your phone"
 
   - type: text
     text: >-
-      Some messages also come by email: address verification, password recovery
-      and reminders for upcoming matches. Game notifications, on the other
-      hand, stay inside the app.
+      Notifications can reach you even when the app is closed, once you turn
+      them on. Tapping an alert takes you to the page it is about.
+
+  - type: list
+    title: "How to turn them on"
+    items:
+      - "**iPhone and iPad**: first [add Biliardo to the Home Screen](/aiuto/introduzione/primo_accesso#installare_app). Then open the app from the new icon, sign in, go to **Notifications** and **Phone alerts**, tap **Turn on alerts** and choose «Allow»."
+      - "**Android**: go to **Notifications** and **Phone alerts**, tap **Turn on alerts** and choose «Allow». It works from the browser without installing anything."
+      - "**Computer**: same as Android. Alerts arrive while the browser is open."
+
+  - type: note
+    tone: info
+    title: "On iPhone you need the Home Screen"
+    text: >-
+      There, alerts only reach the app opened from its icon, not the site open
+      in Safari or Chrome. You need iOS 16.4 or later.
+
+  - type: list
+    title: "What you can choose"
+    items:
+      - "**Which ones to get**: each group of alerts has its own switch. Your choice applies to all your devices, and in the app you still find everything."
+      - "**Turn off here**: removes them only from the device you are using."
+      - "**Send a test**: shows you right away whether they arrive."
+
+  - type: text
+    text: >-
+      By email you only get the address verification and the password recovery.
 
   - type: faq
     items:
       - q: "I am not getting any notifications."
-        a: "Check you are registered for an active competition: most notifications are about competitions in progress. Notifications live in the app, not as phone alerts."
+        a: "Check you are registered for an active competition: most notifications are about competitions in progress. To get them on your phone too, turn on alerts as explained above."
+      - q: "I tapped «Don't Allow». How do I fix it?"
+        a: "The app cannot ask again. Open your phone's settings, find the notifications for Biliardo (on Android, if you did not install it, those for the site in the browser settings), allow them and reopen the alerts page."
       - q: "Can I turn them off?"
-        a: "Notifications inside the app are part of how it works and cannot be turned off; you can however set automatic deletion of old ones."
+        a: "Notifications inside the app are part of how it works and cannot be turned off; you can however choose which ones to get on your phone, and set automatic deletion of old ones."
       - q: "I deleted a notification by mistake."
         a: "It cannot be recovered, but nothing is lost: the information is on the competition or match page it referred to anyway."

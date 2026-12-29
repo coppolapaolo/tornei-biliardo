@@ -20,6 +20,7 @@ from .models import (
     NotificationPriority,
     NotificationStatus,
 )
+from .push_sending import accoda
 from models.live_event import emit_user_event
 
 
@@ -122,6 +123,7 @@ class NotificationService:
         # Il testo si compone qui, nella lingua del destinatario (ADR-062): chi
         # ha premuto il pulsante può parlarne un'altra, e uno scheduled task
         # non ne parla nessuna. All'uscita la lingua della pagina torna com'era.
+        di_prova = bool(related_entities) and _riguarda_una_prova(related_entities)
         with nella_lingua_di(user_id):
             testo_titolo = componi(title) or ""
             testo_messaggio = componi(message) or ""
@@ -130,7 +132,7 @@ class NotificationService:
             # Una notifica nata dentro una competizione di prova lo dice nel
             # titolo (ADR-058): il direttore impara cosa gli arriva, e non lo
             # scambia per una gara vera.
-            if related_entities and _riguarda_una_prova(related_entities):
+            if di_prova:
                 from flask_babel import gettext as _
 
                 testo_titolo = _("Prova · %(titolo)s", titolo=testo_titolo)
@@ -168,6 +170,9 @@ class NotificationService:
             .count()
         )
         _annuncia_non_letti(user_id, new_count)
+        # Una prova si impara stando nell'app: sul telefono non arriva.
+        if not di_prova:
+            accoda(notification)
 
         return notification
 

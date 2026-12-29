@@ -11,7 +11,7 @@ from flask import (
     url_for,
 )
 from markupsafe import Markup, escape
-from flask_login import login_user, logout_user, login_required
+from flask_login import current_user, login_user, logout_user, login_required
 
 from utils.activity_feedback_view import reset_activity_feedback_view
 from flask_babel import gettext as _
@@ -264,6 +264,10 @@ def register():
 @login_required
 def logout():
     """Logout utente"""
+    from routes.player.avvisi import dimentica_questo_dispositivo
+
+    # Chi esce non deve più ricevere i suoi avvisi su questo telefono.
+    dimentica_questo_dispositivo(current_user.id)
     logout_user()
     # Un riscatto lasciato in sospeso non deve partire per chi entra dopo.
     from routes.riscatto import dimentica_riscatto_in_sospeso
@@ -426,7 +430,6 @@ def sync_timezone():
     rifiutato perché inventato non è un errore da mostrare a nessuno.
     """
     from flask import Response
-    from flask_login import current_user
 
     payload = request.get_json(silent=True) or {}
     try:

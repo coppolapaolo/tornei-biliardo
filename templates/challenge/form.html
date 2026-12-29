@@ -1,24 +1,18 @@
 {% extends "base.html" %}
-{% from "components/_form_macros.html" import choice, form_macros_scripts %}
 
 {# templates/challenge/form.html — 7c
-   Il modulo unico dell'esercizio: crea, modifica, duplica (canvas «TPA ed
-   esercizi», artboard «Crea, modifica, duplica» e «Ha già delle prove»).
+   «Modifica» e «Duplica»: una pagina sola, col disegno davanti. Un esercizio
+   nuovo ha la sua strada in tre passi (`nuovo.html`); i campi sono gli stessi
+   (`_racconta.html`, `_come_si_conta.html`) e li legge un parser solo
+   (`routes/challenge_form.py`).
 
-   `mode` decide solo le parole e dove si torna: i campi sono gli stessi nei tre
-   casi, e li legge un parser solo (`routes/challenge_form.py`). Arriva sempre
-   una `draft` — vuota in creazione — così un salvataggio rifiutato ripropone
-   ciò che era stato scritto.
-
-   «Come si registra» ha quattro voci, come l'artboard. Colpo per colpo
-   (ADR-066) si offre solo se il disegno ha un bersaglio — altrimenti al suo
-   posto c'è una riga che dice come averlo; con estrazione (#452) si offre
-   sempre, perché quello che serve si scrive qui sotto. #}
+   Arriva sempre una `draft`: così un salvataggio rifiutato ripropone ciò che
+   era stato scritto. #}
 {% set is_edit = mode == 'edit' %}
 {% set is_copy = mode == 'duplicate' %}
 {% set subject = challenge or source %}
-{% set torna_a = url_for('challenge.challenge_detail', challenge_id=subject.id) if subject else url_for('challenge.challenge_catalog') %}
-{% set titolo_pagina = _("Modifica l'esercizio") if is_edit else (_("Duplica l'esercizio") if is_copy else _("Nuovo esercizio")) %}
+{% set torna_a = url_for('challenge.challenge_detail', challenge_id=subject.id) %}
+{% set titolo_pagina = _("Modifica l'esercizio") if is_edit else _("Duplica l'esercizio") %}
 
 {% block title %}{{ titolo_pagina }} - {{ config.APP_NAME }}{% endblock %}
 
@@ -30,10 +24,8 @@
 {% block page_sub %}
 {%- if is_edit -%}
   {{ challenge.get_display_name() }}{% if evidence and evidence.attempts %} · {{ ngettext("%(num)s prova registrata", "%(num)s prove registrate", evidence.attempts) }}{% endif %}
-{%- elif is_copy -%}
-  {{ _("Una copia di «%(name)s»: parte senza prove e senza voti", name=source.get_display_name()) }}
 {%- else -%}
-  {{ _("La disposizione, le regole, che cosa allena") }}
+  {{ _("Una copia di «%(name)s»: parte senza prove e senza voti", name=source.get_display_name()) }}
 {%- endif -%}
 {% endblock %}
 {% block page_actions %}
@@ -43,263 +35,45 @@
 {% endblock %}
 
 {% block content %}
-<div style="max-width:720px">
-  <form id="challengeForm" method="POST" enctype="multipart/form-data" class="c7-stack" style="gap:16px"
-        data-challenge-form data-max-abilita="{{ max_abilita }}"
-        {% if decision %}data-decision-open="1"{% endif %}>
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input type="hidden" name="on_evidence" value="">
-    <input type="hidden" name="then" value="">
+<form id="challengeForm" method="POST" enctype="multipart/form-data" class="c7-nuovo__due"
+      data-challenge-form data-max-abilita="{{ max_abilita }}"
+      {% if decision %}data-decision-open="1"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="on_evidence" value="">
+  <input type="hidden" name="then" value="">
 
-    <div>
-      <label for="title" class="form-label" data-help="challenge-titolo">{{ _("Titolo") }}</label>
-      <input type="text" class="form-control" id="title" name="title" maxlength="120"
-             value="{{ draft.title if draft else '' }}"
-             placeholder="{{ _('es. Progressione lungo sponda') }}">
-      <div class="form-text">
-        {{ _("Facoltativo: senza, l'esercizio prende il suo numero progressivo (Esercizio 12).") }}
-      </div>
+  {# ── La disposizione, per prima: è da lì che si riconosce ────────────── #}
+  <aside class="c7-nuovo__disegno">
+    <div id="currentImage" class="c7-nuovo__img">
+      <img src="{{ challenge_image_url(subject) }}" alt="{{ subject.get_display_name() }}">
     </div>
-
-    <div>
-      <label for="description" class="form-label">{{ _("Come si fa") }}</label>
-      {# Nessun `maxlength`: la colonna e' TEXT, e un limite del solo modulo
-         tagliava a meta' le regole degli esercizi articolati. #}
-      <textarea class="form-control" id="description" name="description" rows="6" required
-                placeholder="{{ _('es. Disponi 10 bilie lungo la sponda lunga e imbucale in sequenza…') }}">{{ draft.description if draft else '' }}</textarea>
-      <div class="form-text">{{ _("È il testo che il giocatore legge prima di provarci: sii preciso sulle regole.") }}</div>
+    <div id="imagePreview" class="c7-nuovo__img" hidden>
+      <img alt="{{ _('Anteprima della foto') }}">
     </div>
-
-    {% include "challenge/_cosa_allena.html" %}
-
-    {# ── Tre cose che quasi nessun esercizio ha: ripiegate ─────────────── #}
-    <section class="c7-rows">
-      <details class="c7-fold"{% if draft and draft.family %} open{% endif %}>
-        <summary class="c7-rows__row">
-          <span class="c7-rows__main">
-            <span class="c7-rows__title d-block">{{ _("Famiglia e passo") }}</span>
-            <span class="c7-rows__sub d-block">{{ _("stop shot 1 · 2 · 3: lo stesso gesto, sempre più difficile") }}</span>
-          </span>
-          <span class="c7-fold__value">{{ (draft.family ~ (' · ' ~ draft.family_step if draft.family_step else '')) if draft and draft.family else _("nessuna") }}</span>
-          <i class="fas fa-chevron-down c7-fold__chev"></i>
-        </summary>
-        <div class="c7-fold__body">
-          <div class="d-flex gap-2">
-            <div class="flex-fill">
-              <label for="family" class="form-label">{{ _("Famiglia") }}</label>
-              <input type="text" class="form-control" id="family" name="family" maxlength="80"
-                     value="{{ draft.family or '' if draft else '' }}" placeholder="{{ _('es. stop shot') }}">
-            </div>
-            <div style="width:96px">
-              <label for="family_step" class="form-label">{{ _("Passo") }}</label>
-              <input type="number" class="form-control" id="family_step" name="family_step"
-                     min="1" max="99" inputmode="numeric"
-                     value="{{ draft.family_step if draft and draft.family_step else '' }}">
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="c7-fold"{% if draft and draft.cue_ball_reset is not none %} open{% endif %}>
-        <summary class="c7-rows__row">
-          <span class="c7-rows__main">
-            <span class="c7-rows__title d-block">{{ _("La bianca") }}</span>
-            <span class="c7-rows__sub d-block">{{ _("si rimette a ogni tiro, o resta dove si ferma") }}</span>
-          </span>
-          <span class="c7-fold__value">
-            {%- if draft and draft.cue_ball_reset is true %}{{ _("si rimette") }}
-            {%- elif draft and draft.cue_ball_reset is false %}{{ _("resta") }}
-            {%- else %}{{ _("non detto") }}{% endif -%}
-          </span>
-          <i class="fas fa-chevron-down c7-fold__chev"></i>
-        </summary>
-        <div class="c7-fold__body">
-          <div class="c7-seg">
-            {% set bianca = ('1' if draft.cue_ball_reset else '0') if draft and draft.cue_ball_reset is not none else '' %}
-            {% for valore, etichetta in [('', _("Non detto")), ('1', _("Si rimette")), ('0', _("Resta dov'è"))] %}
-            <label class="c7-seg__item">
-              <input type="radio" name="cue_ball_reset" value="{{ valore }}" {% if bianca == valore %}checked{% endif %}>{{ etichetta }}
-            </label>
-            {% endfor %}
-          </div>
-        </div>
-      </details>
-
-      <details class="c7-fold"{% if draft and draft.variants %} open{% endif %}>
-        <summary class="c7-rows__row">
-          <span class="c7-rows__main">
-            <span class="c7-rows__title d-block">{{ _("Varianti") }}</span>
-            <span class="c7-rows__sub d-block">{{ _("destra e sinistra, oppure posizioni A e B: si registrano separate") }}</span>
-          </span>
-          <span class="c7-fold__value">{{ draft.variants|map(attribute='label')|join(' · ') if draft and draft.variants else _("nessuna") }}</span>
-          <i class="fas fa-chevron-down c7-fold__chev"></i>
-        </summary>
-        {# «Specchiata» viaggia in un campo **nascosto** per riga, non nella
-           casella di spunta: una casella non spuntata non si invia, le tre
-           liste si disallineerebbero, e a ritrovarsi ribaltata sarebbe la
-           variante sbagliata. La casella muove il campo, e basta. #}
-        <div class="c7-fold__body c7-stack" style="gap:8px" data-variants>
-          {% for variante in (draft.variants if draft else []) %}
-          <div data-variant-row>
-            <div class="d-flex gap-2">
-              <input type="hidden" name="variant_id" value="{{ variante.id or '' }}">
-              <input type="hidden" name="variant_mirrored" value="{{ '1' if variante.mirrored else '0' }}">
-              <input type="text" class="form-control" name="variant_label" maxlength="40"
-                     value="{{ variante.label }}" aria-label="{{ _('Nome della variante') }}">
-              <button type="button" class="btn btn-secondary" data-variant-remove aria-label="{{ _('Togli la variante') }}"><i class="fas fa-xmark"></i></button>
-            </div>
-            <label class="c7-rows__sub d-flex align-items-center gap-2" style="margin-top:4px">
-              <input type="checkbox" data-variant-mirror {% if variante.mirrored %}checked{% endif %}>
-              {{ _("è il disegno ribaltato") }}
-            </label>
-          </div>
-          {% endfor %}
-          <template data-variant-template>
-            <div data-variant-row>
-              <div class="d-flex gap-2">
-                <input type="hidden" name="variant_id" value="">
-                <input type="hidden" name="variant_mirrored" value="0">
-                <input type="text" class="form-control" name="variant_label" maxlength="40"
-                       placeholder="{{ _('es. destra') }}" aria-label="{{ _('Nome della variante') }}">
-                <button type="button" class="btn btn-secondary" data-variant-remove aria-label="{{ _('Togli la variante') }}"><i class="fas fa-xmark"></i></button>
-              </div>
-              <label class="c7-rows__sub d-flex align-items-center gap-2" style="margin-top:4px">
-                <input type="checkbox" data-variant-mirror>
-                {{ _("è il disegno ribaltato") }}
-              </label>
-            </div>
-          </template>
-          <button type="button" class="btn btn-secondary w-100" data-variant-add>
-            <i class="fas fa-plus"></i>&nbsp;{{ _("Aggiungi una variante") }}
-          </button>
-          <div class="form-text">{{ _("Sono lo stesso esercizio, non un altro: stessa disposizione, stesse regole. Una variante che ha già delle prove si può rinominare, non togliere.") }}</div>
-          <div class="form-text">{{ _("«Ribaltata» mostra lo stesso disegno allo specchio, senza ridisegnarlo: serve per destra e sinistra. Con un bersaglio si gira anche il panno su cui si segnano i colpi.") }}</div>
-        </div>
-      </details>
-    </section>
-
-    {# ── Come si registra ──────────────────────────────────────────────── #}
-    <div>
-      {% set is_shots = draft and draft.recording_mode == RecordingMode.SHOTS.value %}
-      {% set is_draw = draft and draft.recording_mode == RecordingMode.DRAW.value %}
-      {% set voci = [
-           {'value': 'pass_fail', 'title': _("Riuscito o no"),
-            'desc': _("un tocco per prova")},
-           {'value': 'score', 'title': _("A punteggio"),
-            'desc': _("un numero a fine prova")}
-         ] %}
-      {% if target or is_shots %}
-      {% set voci = voci + [
-           {'value': RecordingMode.SHOTS.value, 'title': _("Colpo per colpo"),
-            'desc': _("dove si ferma la bianca, a ogni colpo")}
-         ] %}
+    {# Due comandi affiancati solo quando sono due: da sola, la foto prende
+       tutta la riga invece di lasciare mezzo schermo vuoto. #}
+    {% set can_draw = is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram') %}
+    <div class="{{ 'c7-duo' if can_draw else 'd-grid' }}">
+      {% if can_draw %}
+      <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}" class="btn btn-secondary" data-help="drill-modifica-disegno">
+        <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Modifica il disegno") }}
+      </a>
       {% endif %}
-      {% set voci = voci + [
-           {'value': RecordingMode.DRAW.value, 'title': _("Con estrazione"),
-            'desc': _("l'app estrae la consegna a ogni colpo")}
-         ] %}
-      {{ choice('scoring_type', _("Come si registra"), voci,
-                selected=(draft.recording_mode if is_shots or is_draw
-                          else ('pass_fail' if draft and draft.pass_fail_only else 'score'))) }}
-
-      {# Colpo per colpo: quanti colpi ha una prova. Il massimo non si scrive:
-         è questo numero per il valore più alto del bersaglio. #}
-      {% if target or is_shots or is_draw %}
-      <div class="c7-card d-flex align-items-center gap-3 d-none" id="shotsCountRow">
-        <label for="shots_count" class="flex-fill m-0" data-help="challenge-colpi">
-          <span class="c7-rows__title d-block">{{ _("Colpi di una prova") }}</span>
-          <span class="c7-rows__sub d-block">
-            {%- if target and target.is_zone %}{{ _("il massimo è questo numero per %(n)s, il riquadro del disegno", n=target.max_points) }}
-            {%- elif target %}{{ _("il massimo è questo numero per %(n)s, il centro del bersaglio", n=target.max_points) }}
-            {%- else %}{{ _("il massimo lo dà il bersaglio del disegno") }}{% endif -%}
-          </span>
-        </label>
-        <input type="number" class="form-control c7-num text-center" style="width:96px" id="shots_count" name="shots_count"
-               min="{{ shots_range[0] }}" max="{{ shots_range[1] }}" inputmode="numeric" placeholder="20"
-               value="{{ draft.shots_count if draft and draft.shots_count else '' }}">
-      </div>
-      {% endif %}
-      {% if not (target or is_shots) %}
-      <p class="c7-rows__sub" style="margin:0 0 10px">
-        <i class="fas fa-bullseye" aria-hidden="true"></i>
-        {{ _("Per registrarlo colpo per colpo — dove si ferma la bianca, a ogni colpo — l'esercizio va disegnato, e nel disegno va messo un bersaglio.") }}
-      </p>
-      {% endif %}
-
-      {# Con estrazione: le liste da cui l'app pesca, e la scala con cui si
-         conta un colpo. Si scrivono una per riga, come si scriverebbero su un
-         foglio: due campi e nessun editor da imparare. #}
-      <div class="c7-stack d-none" id="drawSpecRows" style="gap:12px">
-        <div>
-          <label class="form-label" for="draw_sources" data-help="challenge-estrazione">
-            {{ _("Che cosa estrae l'app") }}
-          </label>
-          <textarea class="form-control" id="draw_sources" name="draw_sources" rows="3"
-                    placeholder="{{ _('sponde: 1 sponda | 2 sponde | 3 o più sponde') }}">{{ draft.draw_sources_text if draft }}</textarea>
-          <div class="c7-rows__sub" style="margin-top:6px">
-            {{ _("Una lista per riga, «nome: voce | voce | voce». Le liste si pescano insieme: «3 o più sponde, bilia 7».") }}
-          </div>
-        </div>
-        <div>
-          <label class="form-label" for="draw_outcomes">{{ _("Come si conta un colpo") }}</label>
-          <textarea class="form-control" id="draw_outcomes" name="draw_outcomes" rows="4"
-                    placeholder="{{ _('Mancata = 0') }}">{{ draft.draw_outcomes_text if draft }}</textarea>
-          <div class="c7-rows__sub" style="margin-top:6px">
-            {{ _("Un esito per riga, «nome = punti», dal peggiore al migliore. Il punteggio massimo è i colpi per l'esito che vale di più.") }}
-          </div>
-        </div>
-      </div>
-
-      {# Nascosto, non disabilitato: un campo grigio su una prova riuscito/non
-         riuscito fa credere che il numero serva e che manchi un permesso. #}
-      <div class="c7-card d-flex align-items-center gap-3" id="maxScoreRow">
-        <label for="max_score" class="flex-fill m-0" data-help="challenge-punteggio-massimo">
-          <span class="c7-rows__title d-block">{{ _("Punteggio massimo") }}</span>
-          <span class="c7-rows__sub d-block">{{ _("lascia vuoto se si va avanti finché si sbaglia") }}</span>
-        </label>
-        <input type="number" class="form-control c7-num text-center" style="width:96px" id="max_score" name="max_score"
-               min="1" max="999" inputmode="numeric" placeholder="—"
-               value="{{ draft.max_score if draft and draft.max_score else '' }}">
-      </div>
+      <label class="btn btn-secondary m-0" for="image">
+        <i class="fas fa-camera"></i>&nbsp;{{ _("Usa una foto") }}
+      </label>
     </div>
-
-    {# ── La disposizione ───────────────────────────────────────────────── #}
-    <div>
-      <div class="form-label">{{ _("La disposizione") }}</div>
-      {% if subject %}
-      <div id="currentImage" style="border-radius:var(--c7-r-card);overflow:hidden;background:var(--c7-sunken);margin-bottom:10px">
-        <img src="{{ challenge_image_url(subject) }}" alt="{{ subject.get_display_name() }}" style="width:100%;display:block">
-      </div>
-      {% endif %}
-      <div id="imagePreview" hidden style="border-radius:var(--c7-r-card);overflow:hidden;margin-bottom:10px">
-        <img alt="{{ _('Anteprima della foto') }}" style="width:100%;display:block">
-      </div>
-
-      {# Due comandi affiancati solo quando sono due: da sola, la foto prende
-         tutta la riga invece di lasciare mezzo schermo vuoto. #}
-      {% set can_draw = (is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram'))
-           or (mode == 'create' and feature_visible('challenge.diagram_builder')) %}
-      <div class="{{ 'c7-duo' if can_draw else 'd-grid' }}">
-        {% if is_edit and challenge.diagram_scene and feature_visible('challenge.edit_diagram') %}
-        <a href="{{ url_for('challenge.edit_diagram', challenge_id=challenge.id) }}" class="btn btn-secondary" data-help="drill-modifica-disegno">
-          <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Modifica il disegno") }}
-        </a>
-        {% elif mode == 'create' and feature_visible('challenge.diagram_builder') %}
-        <a href="{{ url_for('challenge.diagram_builder') }}" id="goToBuilder" class="btn btn-secondary" data-help="drill-disegna">
-          <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Disegna l'esercizio") }}
-        </a>
-        {% endif %}
-        <label class="btn btn-secondary m-0" for="image">
-          <i class="fas fa-camera"></i>&nbsp;{{ _("Usa una foto") }}
-        </label>
-      </div>
-      <input type="file" class="visually-hidden" id="image" name="image" accept="image/*">
-      <div class="form-text">
-        {% if subject %}{{ _("Senza una foto nuova resta quella di adesso.") }}{% else %}{{ _("Serve a riprodurre il tavolo: fotografalo dall'alto, JPG o PNG.") }}{% endif %}
-        {{ _("Carica solo materiale di cui hai i diritti.") }}
-        {% if is_edit and challenge.diagram_scene %}{{ _("Una foto al posto del disegno toglie la possibilità di riaprirlo.") }}{% endif %}
-      </div>
+    <input type="file" class="visually-hidden" id="image" name="image" accept="image/*">
+    <div class="form-text">
+      {{ _("Senza una foto nuova resta quella di adesso.") }}
+      {{ _("Carica solo materiale di cui hai i diritti.") }}
+      {% if is_edit and challenge.diagram_scene %}{{ _("Una foto al posto del disegno toglie la possibilità di riaprirlo.") }}{% endif %}
     </div>
+  </aside>
+
+  <div class="c7-stack c7-nuovo__campi">
+    {% include "challenge/_racconta.html" %}
+    {% include "challenge/_come_si_conta.html" %}
 
     {% if is_edit %}
     <label class="c7-card d-flex align-items-center gap-3">
@@ -314,13 +88,14 @@
       </span>
     </label>
     {% endif %}
-  </form>
+  </div>
+</form>
 
-  <div class="c7-actionbar c7-actionbar--stack" style="gap:8px">
+<div class="c7-actionbar c7-actionbar--stack" style="gap:8px">
     {# Il verde e' la conferma conclusiva di un flusso. #}
     <button type="submit" form="challengeForm" class="btn btn-success w-100">
       <i class="fas fa-check"></i>&nbsp;
-      {%- if is_edit %}{{ _("Salva le modifiche") }}{% elif is_copy %}{{ _("Crea la copia") }}{% else %}{{ _("Crea l'esercizio") }}{% endif %}
+      {%- if is_edit %}{{ _("Salva le modifiche") }}{% else %}{{ _("Crea la copia") }}{% endif %}
     </button>
     {% if is_copy and source.diagram_scene and feature_visible('challenge.edit_diagram') %}
     {# La copia serve quasi sempre a spostare una bilia: si va dritti al disegno. #}
@@ -328,7 +103,6 @@
       <i class="fas fa-pen-ruler"></i>&nbsp;{{ _("Crea la copia e apri il disegno") }}
     </button>
     {% endif %}
-  </div>
 </div>
 
 {# ── «Ha già delle prove»: foglio 7c, tre uscite ─────────────────────────── #}
@@ -353,7 +127,6 @@
 {% endblock %}
 
 {% block scripts %}
-{{ form_macros_scripts() }}
 <script>
   window.challengeFormMessages = {
     saveFailed: {{ _("Non è stato possibile salvare. Riprova.")|tojson }}

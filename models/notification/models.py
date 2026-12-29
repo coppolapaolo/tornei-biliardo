@@ -24,6 +24,7 @@ class NotificationType(Enum):
     """Types of notifications."""
 
     MATCH_PROPOSAL = "match_proposal"  # Individual match proposal received
+    MATCH_OPEN_PROPOSAL = "match_open_proposal"  # Proposta aperta a tutti
     MATCH_ACCEPTED = "match_accepted"  # Your match proposal was accepted
     MATCH_DECLINED = "match_declined"  # Your match proposal was declined
     MATCH_CANCELLED = "match_cancelled"  # Match was cancelled
@@ -366,7 +367,7 @@ class NotificationPreference(BaseModel):
     )  # Future: email notifications
     push_enabled = db.Column(
         db.Boolean, nullable=False, default=True
-    )  # Future: push notifications
+    )  # Non usata: chi non vuole un avviso ha una `PushExclusion` (ADR-114)
 
     # Timing preferences
     quiet_hours_start = db.Column(db.Time, nullable=True)  # Start of quiet hours

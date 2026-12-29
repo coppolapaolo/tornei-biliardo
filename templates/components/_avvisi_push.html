@@ -1,0 +1,64 @@
+{# Gli avvisi sul telefono (ADR-114): il riquadro che li propone o li governa.
+   Nasce nascosto; `avvisi-push.js` scopre lo stato vero di questo dispositivo e
+   mostra il blocco giusto. #}
+
+{% macro _come_si_installa() -%}
+<ol class="text-muted" style="margin: 8px 0 0; padding-left: 20px; font-size: calc(13 * var(--c7-tpx)); line-height: 1.6;">
+  <li>{{ _("Tocca Condividi, il quadrato con la freccia verso l'alto.") }}</li>
+  <li>{{ _("Scegli «Aggiungi alla schermata Home».") }}</li>
+  <li>{{ _("Apri Biliardo dalla nuova icona, accedi e attiva gli avvisi da qui.") }}</li>
+</ol>
+{%- endmacro %}
+
+{% macro _testa(titolo, testo) -%}
+<h2 style="margin: 0; font-size: calc(15 * var(--c7-tpx)); font-weight: 800;">{{ titolo }}</h2>
+<p class="text-muted" style="margin: 4px 0 0; font-size: calc(13 * var(--c7-tpx)); line-height: 1.5;">{{ testo }}</p>
+{%- endmacro %}
+
+{# L'invito nelle pagine delle sfide: tace se gli avvisi sono già accesi, se non
+   si possono avere, o per un mese dopo «Non ora». #}
+{% macro invito(testo) -%}
+{% if push_attivo() %}
+<section class="c7-card" data-avvisi data-invito hidden>
+  <div data-quando="spento" hidden>
+    {{ _testa(_("Vuoi un avviso sul telefono?"), testo) }}
+    <div class="d-flex gap-2" style="margin-top: 14px;">
+      <button type="button" class="btn btn-primary" data-avvisi-azione="accendi">{{ _("Attiva gli avvisi") }}</button>
+      <button type="button" class="btn btn-secondary" data-avvisi-azione="rimanda">{{ _("Non ora") }}</button>
+    </div>
+  </div>
+  <div data-quando="installa" hidden>
+    {{ _testa(_("Vuoi un avviso sul telefono?"), _("Sull'iPhone arrivano solo se Biliardo è sulla schermata Home.")) }}
+    {{ _come_si_installa() }}
+    <button type="button" class="btn btn-secondary" style="margin-top: 14px;" data-avvisi-azione="rimanda">{{ _("Non ora") }}</button>
+  </div>
+</section>
+{% endif %}
+{%- endmacro %}
+
+{# Lo stato di questo dispositivo, nella pagina degli avvisi. #}
+{% macro questo_dispositivo() -%}
+<section class="c7-card" data-avvisi hidden>
+  <div data-quando="spento" hidden>
+    {{ _testa(_("Qui gli avvisi sono spenti"), _("Accendili per sapere di sfide e gare anche quando l'app è chiusa.")) }}
+    <button type="button" class="btn btn-primary" style="margin-top: 14px;" data-avvisi-azione="accendi">{{ _("Attiva gli avvisi") }}</button>
+  </div>
+  <div data-quando="acceso" hidden>
+    {{ _testa(_("Qui gli avvisi sono accesi"), _("Vale per questo dispositivo. Sugli altri si accendono da lì.")) }}
+    <div class="d-flex gap-2 flex-wrap" style="margin-top: 14px;">
+      <button type="button" class="btn btn-secondary" data-avvisi-azione="prova">{{ _("Manda una prova") }}</button>
+      <button type="button" class="btn btn-secondary" data-avvisi-azione="spegni">{{ _("Spegni qui") }}</button>
+    </div>
+  </div>
+  <div data-quando="installa" hidden>
+    {{ _testa(_("Prima metti Biliardo sulla schermata Home"), _("Sull'iPhone gli avvisi arrivano solo così.")) }}
+    {{ _come_si_installa() }}
+  </div>
+  <div data-quando="negato" hidden>
+    {{ _testa(_("Gli avvisi sono bloccati"), _("Hai rifiutato il permesso, e da qui non si può richiedere. Cerca Biliardo fra le notifiche nelle impostazioni del telefono o del browser, consentile e ricarica la pagina.")) }}
+  </div>
+  <div data-quando="mancante" hidden>
+    {{ _testa(_("Questo browser non riceve avvisi"), _("Prova ad aggiornarlo, o apri il sito con un altro.")) }}
+  </div>
+</section>
+{%- endmacro %}

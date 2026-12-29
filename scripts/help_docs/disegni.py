@@ -121,7 +121,7 @@ def disegna(base_url: str) -> None:
         browser = _launch_chromium(playwright)
         pagina = browser.new_page()
         pagina.goto(f"{base_url}/debug/login/Luca Bianchi")
-        pagina.goto(f"{base_url}/challenges/builder", wait_until="networkidle")
+        pagina.goto(f"{base_url}/challenges/create", wait_until="networkidle")
         for nome, scena in SCENE.items():
             contenuto = pagina.evaluate(
                 """scena => new Promise(fatto => {

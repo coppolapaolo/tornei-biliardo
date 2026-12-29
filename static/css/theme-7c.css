@@ -6221,3 +6221,122 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-privacy__scala dd { margin: 0; color: var(--c7-ink-muted); }
 .c7-privacy__campo { border: 0; margin: 0; min-width: 0; }
 .c7-privacy__campo .c7-seg { background: var(--c7-bg); margin-top: 12px; }
+
+/* --------------------------------------------------------------------------
+   Un esercizio nuovo, in tre passi (challenge/nuovo.html). Il primo è il tavolo
+   a tutto schermo; gli altri due sono un modulo breve, col disegno accanto.
+   -------------------------------------------------------------------------- */
+.c7-nuovo > [data-fase], .c7-nuovo form [data-fase] { display: none; }
+.c7-nuovo[data-passo="disegna"] [data-fase="disegna"],
+.c7-nuovo[data-passo="racconta"] [data-fase="racconta"],
+.c7-nuovo[data-passo="conta"] [data-fase="conta"] { display: block; }
+.c7-nuovo[data-passo="racconta"] .c7-stack[data-fase="racconta"],
+.c7-nuovo[data-passo="conta"] .c7-stack[data-fase="conta"] { display: flex; }
+.c7-nuovo[data-passo="disegna"] > form { display: none; }
+.c7-passi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.c7-passi button {
+  min-height: 40px; padding: 8px 0 6px; border: 0; background: none; text-align: left;
+  font-size: calc(12.5 * var(--c7-tpx)); font-weight: 700; color: var(--c7-ink-muted);
+}
+.c7-passi button::before { content: ""; display: block; height: 4px; margin-bottom: 6px; border-radius: 2px; background: var(--c7-line); }
+.c7-passi .is-fatto::before, .c7-passi [aria-current]::before { background: var(--c7-accent); }
+.c7-passi [aria-current] { font-weight: 800; color: var(--c7-ink); }
+.c7-nuovo__ripresa { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: calc(13 * var(--c7-tpx)); font-weight: 700; }
+.c7-nuovo__ripresa[hidden] { display: none; }
+.c7-nuovo__ripresa > span { flex: 1; }
+.c7-nuovo__due { display: grid; gap: var(--c7-gap-lg); }
+.c7-nuovo__disegno { min-width: 0; }
+.c7-nuovo__img { display: block; overflow: hidden; border-radius: var(--c7-r-card); background: var(--c7-sunken); }
+.c7-nuovo__img[hidden] { display: none; }
+.c7-nuovo__img img { display: block; width: 100%; max-height: 70dvh; object-fit: contain; }
+.c7-nuovo__disegno > * + * { margin-top: 10px; }
+.c7-nuovo__disegno--tocca {
+  display: flex; align-items: center; gap: 14px; padding: 12px; border: 0; text-align: left;
+  border-radius: var(--c7-r-card); background: var(--c7-card); color: var(--c7-ink);
+}
+.c7-nuovo__disegno--tocca > * { margin: 0; }
+.c7-nuovo__disegno--tocca .c7-nuovo__img { flex: none; width: 118px; border-radius: var(--c7-r-chip); }
+.c7-nuovo__disegno--tocca .c7-nuovo__img img { max-height: 90px; }
+.c7-nuovo__disegno--tocca > i { color: var(--c7-ink-muted); }
+.c7-nuovo__didascalia { flex: 1; min-width: 0; font-size: calc(15 * var(--c7-tpx)); }
+.c7-nuovo__didascalia span { display: block; font-size: calc(12.5 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-nuovo__campi { gap: 18px; min-width: 0; }
+.c7-nuovo__piede {
+  position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; margin: 0 calc(-1 * var(--c7-gutter));
+  padding: 12px var(--c7-gutter) calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--c7-bg);
+}
+.c7-nuovo__piede .btn { flex: 2; }
+.c7-nuovo__piede .btn-secondary { flex: 1; }
+/* Senza la nav in fondo: lo spazio che le era riservato torna al tavolo. */
+.c7-tuttoschermo .c7-main { padding-bottom: 0; }
+@media (max-width: 991.98px) {
+  .c7-tuttoschermo footer.c7-content { display: none; }
+  .c7-tuttoschermo .c7-content { padding-bottom: 0; }
+}
+@media (min-width: 992px) {
+  .c7-tuttoschermo .c7-content, .c7-content:has(> .c7-nuovo__due) { max-width: 1800px; }
+  .c7-tuttoschermo .c7-content { padding-top: 16px; }
+  .c7-tuttoschermo footer.c7-content { padding-top: 0; }
+  .c7-passi { max-width: 620px; gap: 12px; }
+  .c7-nuovo__due { grid-template-columns: minmax(0, 7fr) minmax(400px, 5fr); align-items: start; }
+  .c7-nuovo__disegno { position: sticky; top: 16px; }
+  .c7-nuovo__disegno--tocca { flex-wrap: wrap; padding: 16px 20px; }
+  .c7-nuovo__disegno--tocca .c7-nuovo__img { width: 100%; }
+  .c7-nuovo__disegno--tocca .c7-nuovo__img img { max-height: 70dvh; }
+  .c7-nuovo__piede { margin: 0; padding-inline: 0; }
+}
+
+/* Come si conta: che cosa si scrive alla fine, in figura. */
+.c7-conta { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.c7-conta__domanda { float: none; margin: 0 0 10px; font-size: calc(18 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
+.c7-conta__modo {
+  display: flex; align-items: center; gap: 14px; padding: 12px; cursor: pointer;
+  border-radius: var(--c7-r-card); background: var(--c7-card); box-shadow: inset 0 0 0 0 var(--c7-accent);
+}
+.c7-conta__modo:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--c7-accent); }
+.c7-conta__modo:has(input:focus-visible) { outline: 2px solid var(--c7-accent); outline-offset: 3px; }
+.c7-conta__modo input { position: absolute; opacity: 0; pointer-events: none; }
+.c7-conta__figura {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 3px; width: 92px; height: 68px;
+  border-radius: var(--c7-r-control); background: var(--c7-sunken); font-size: calc(22 * var(--c7-tpx-lento));
+}
+.c7-conta__figura .c7-numero { width: 25px; height: 25px; }
+.c7-conta__figura .fa-check { color: var(--c7-ok); margin-right: 8px; }
+.c7-conta__figura .fa-xmark { color: var(--c7-err); }
+.c7-conta__anello { fill: var(--c7-oro-vivo); fill-opacity: .32; stroke: var(--c7-oro-vivo); }
+.c7-conta__bianca { fill: #fbfaf6; stroke: #b9bdb8; }
+.c7-conta__testo { min-width: 0; font-size: calc(15 * var(--c7-tpx)); }
+.c7-conta__testo span, .c7-conta__quanti label > span { display: block; font-size: calc(12.5 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-muted); }
+.c7-conta__quanti { display: flex; align-items: center; gap: 14px; }
+.c7-conta__quanti label { flex: 1; min-width: 0; margin: 0; font-size: calc(15 * var(--c7-tpx)); }
+.c7-conta__manca { display: grid; gap: 12px; font-size: calc(14 * var(--c7-tpx)); font-weight: 600; }
+.c7-conta__manca[hidden] { display: none; }
+.c7-numerino { flex: none; display: flex; align-items: center; gap: 4px; }
+.c7-numerino button { width: var(--c7-touch); height: var(--c7-touch); border: 0; border-radius: 50%; background: var(--c7-sunken); color: var(--c7-ink); font-size: calc(13 * var(--c7-tpx)); }
+.c7-numerino input {
+  width: 56px; height: var(--c7-touch); padding: 0; border: 0; border-radius: var(--c7-r-chip); background: transparent; text-align: center; color: var(--c7-ink);
+  font-size: calc(24 * var(--c7-tpx-lento)); font-weight: 800; font-variant-numeric: tabular-nums; appearance: textfield;
+}
+.c7-numerino input::-webkit-inner-spin-button { display: none; }
+.c7-numerino input:focus-visible { outline: 2px solid var(--c7-accent); }
+
+/* «Provalo»: l'esercizio come lo vedrà chi lo fa. */
+.c7-provalo { width: min(760px, 100vw); max-width: none; max-height: 100dvh; padding: 0 0 20px; border: 0; background: var(--c7-bg); color: var(--c7-ink); }
+.c7-provalo[open] { display: flex; flex-direction: column; gap: 14px; }
+.c7-provalo > * { margin-inline: var(--c7-gutter); }
+.c7-provalo__testa { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-top: 16px; }
+.c7-provalo__testa h2 { margin: 0; font-size: calc(20 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.c7-provalo__testa span { font-size: calc(12.5 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-provalo__panno svg, .c7-provalo__panno img { display: block; width: 100%; max-height: 52dvh; object-fit: contain; border-radius: var(--c7-r-chip); }
+.c7-provalo__panno { margin-inline: 0; }
+.c7-provalo .is-segno { fill: #fbfaf6; stroke: var(--c7-ink); stroke-width: 2; }
+.c7-provalo__domanda { margin: 0; text-align: center; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; }
+.c7-provalo__comandi { display: grid; gap: 12px; }
+.c7-provalo__numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 8px; }
+.c7-provalo__numero { min-height: 52px; padding: 6px; border: 0; border-radius: var(--c7-r-control); background: var(--c7-card); color: var(--c7-ink); font-size: calc(17 * var(--c7-tpx)); font-weight: 800; }
+.c7-provalo__fatti { display: flex; flex-wrap: wrap; gap: 6px; }
+.c7-provalo__fatti:empty { display: none; }
+.c7-provalo__fatto { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 17px; background: var(--c7-accent); color: var(--c7-on-ink); font-size: calc(14 * var(--c7-tpx)); font-weight: 800; }
+.c7-provalo__fatto.is-zero { background: none; box-shadow: inset 0 0 0 2px var(--c7-err); color: var(--c7-err-ink); }
+@media (max-width: 991.98px) { .c7-provalo { width: 100vw; height: 100dvh; } }
+@media (min-width: 992px) { .c7-provalo { border-radius: var(--c7-r-card-lg); max-height: 92dvh; } }

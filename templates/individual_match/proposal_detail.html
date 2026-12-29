@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "components/_proposal_labels.html" as lbl with context %}
+{% import "components/_avvisi_push.html" as push with context %}
 
 {% block title %}{{ _("Proposta di sfida") }} - {{ config.APP_NAME }}{% endblock %}
 
@@ -101,6 +102,10 @@
       </div>
       {% endif %}
     </article>
+
+    {% if is_mine and status == 'pending' %}
+    {{ push.invito(_("Sai subito quando ti rispondono, anche ad app chiusa.")) }}
+    {% endif %}
 
     {# ---------- Il match nato dalla proposta ---------- #}
     {% if proposal.individual_match %}

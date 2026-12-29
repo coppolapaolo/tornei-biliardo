@@ -1,5 +1,5 @@
-{# Abilità, gesto e livello: gli stessi campi nel modulo dell'esercizio e sotto
-   il disegno, perché un esercizio nasce da tutt'e due le strade.
+{# Abilità, gesto e livello: gli stessi campi in un esercizio nuovo e in
+   «Modifica».
 
    Attesi dal chiamante: `draft` (o niente), `abilita_choices`, `gesto_choices`,
    `max_abilita`; e `js/exercise-profile.js` nella pagina. #}
@@ -38,7 +38,7 @@
 
 <div data-help="challenge-livello">
   <div class="d-flex align-items-baseline gap-2">
-    <span class="form-label flex-fill">{{ _("Livello") }}</span>
+    <span class="form-label flex-fill">{{ _("Quanto è difficile") }}</span>
     <span class="c7-label">{{ _("1 per chi comincia") }}</span>
   </div>
   {# Radio che si possono anche spegnere: il livello è facoltativo, e un

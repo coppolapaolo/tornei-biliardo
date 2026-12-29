@@ -28,6 +28,7 @@
    l'altro, e in fondo lo storico spento. #}
 
 {% import "components/_match_video.html" as match_video with context %}
+{% import "components/_avvisi_push.html" as push with context %}
 
 {# Macro locale: la riga "avversario" che tutte le card ripetono. #}
 {% macro opponent(user, detail) -%}
@@ -71,6 +72,8 @@
     </div>
     <i class="fas fa-chevron-right" style="font-size:calc(12 * var(--c7-tpx));color:var(--c7-accent-dim)"></i>
   </a>
+
+  {{ push.invito(_("Sai subito quando qualcuno ti sfida, anche ad app chiusa.")) }}
 
   {# ---------- Segni la partita di altri due (ADR-084) ----------
      Solo per istruttori e direttori: stessa forma della voce qui sopra,

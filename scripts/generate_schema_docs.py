@@ -97,6 +97,8 @@ DOMAIN_GROUPS = {
     "Notification": [
         "notification",
         "notification_preference",
+        "push_subscription",
+        "push_exclusion",
         "notification_template",
     ],
     "Location": [
