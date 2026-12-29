@@ -31,8 +31,10 @@ from models.exceptions import ConflictError, PermissionDeniedError
 from models.individual_match.match_lifecycle_service import MatchLifecycleService
 from models.individual_match.models import IndividualMatch
 from models.notification.models import Notification, NotificationType
+from models.rating.elo_tutte import _CHIAVE
 from models.rating.models import MatchRatingHistory, RatingSystem
 from models.status_enum import Discipline, MatchStatus
+from models.transaction.manager import savepoint, transactional
 from models.user.role_enum import UserRole
 
 
@@ -306,3 +308,40 @@ class TestPaginaDelleSfide:
 
         assert "Continua" in html
         assert "In attesa di conferma" not in html
+
+
+@pytest.mark.integration
+class TestSavepointAnnullato:
+    """Un savepoint annullato non fa dimenticare le sfide toccate prima."""
+
+    def test_la_sfida_firmata_entra_nel_pool_lo_stesso(self):
+        paolo, pietro = _player(), _player()
+        sfida = _finita(paolo, pietro)
+
+        @transactional(domain="individual_match")
+        def firma_e_inciampa():
+            db.session.get(IndividualMatch, sfida.id).player1_confirmed = True
+            with pytest.raises(RuntimeError):
+                with savepoint():
+                    raise RuntimeError("un passaggio accessorio non riesce")
+
+        firma_e_inciampa()
+
+        assert db.session.get(IndividualMatch, sfida.id).player1_confirmed
+        assert _righe_elo_tutte(sfida.id) == 2
+
+    def test_la_transazione_annullata_dimentica_tutto(self):
+        paolo, pietro = _player(), _player()
+        sfida = _finita(paolo, pietro)
+
+        @transactional(domain="individual_match")
+        def firma_e_annulla():
+            db.session.get(IndividualMatch, sfida.id).player1_confirmed = True
+            db.session.flush()
+            raise RuntimeError("niente si salva")
+
+        with pytest.raises(RuntimeError):
+            firma_e_annulla()
+
+        assert not db.session.info.get(_CHIAVE)
+        assert _righe_elo_tutte(sfida.id) == 0
