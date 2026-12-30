@@ -34,6 +34,8 @@
       <div class="fw-bold mt-1">{{ _('Iscrizione riconfermata per conto del giocatore') }}</div>
       {% elif voce.action == 'foto' %}
       <div class="fw-bold mt-1">{{ _('Foto cambiata') }}</div>
+      {% elif voce.action == 'unione' %}
+      <div class="fw-bold mt-1">{{ _('Un doppione è stato unito a questa sala') }}</div>
       {% elif voce.action == 'ricalcolo' %}
       <div class="fw-bold mt-1">{{ _('Correzione a gara finita: la classifica è stata ricalcolata') }}</div>
       {% elif voce.action == 'proposta_accettata' %}
@@ -47,7 +49,7 @@
         <li>
           <span class="fw-bold">{{ etichetta_storia(riga.field) }}</span>:
           <s style="color:var(--c7-ink-muted)">{{ valore_storia(riga.field, riga.old_value) }}</s>
-          {% if voce.action not in ('annulla_avvio', 'annulla_spareggio') %}→ {{ valore_storia(riga.field, riga.new_value) }}{% endif %}
+          {% if voce.action not in ('annulla_avvio', 'annulla_spareggio', 'unione') %}→ {{ valore_storia(riga.field, riga.new_value) }}{% endif %}
         </li>
         {% endfor %}
       </ul>

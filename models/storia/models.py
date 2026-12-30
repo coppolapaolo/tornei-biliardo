@@ -62,6 +62,8 @@ class SettingsChangeAction:
     RICALCOLO = "ricalcolo"
     #: Una foto nuova sulla scheda di una sala.
     FOTO = "foto"
+    #: Un doppione unito a questa sala: la riga `sala_unita` ne tiene il nome.
+    UNIONE = "unione"
 
 
 class SettingsChange(BaseModel):

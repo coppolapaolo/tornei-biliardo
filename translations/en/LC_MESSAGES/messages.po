@@ -1030,6 +1030,10 @@ msgid "%(nome)s si è già ritirato da questa gara."
 msgstr "%(nome)s has already withdrawn from this competition."
 
 #, python-format
+msgid "%(nome)s sparisce, e non si annulla."
+msgstr "%(nome)s disappears, and this can't be undone."
+
+#, python-format
 msgid "%(nome)s ti chiede l'amicizia."
 msgstr "%(nome)s asks to be your friend."
 
@@ -1052,6 +1056,10 @@ msgstr ""
 #, python-format
 msgid "%(nome)s è in salita"
 msgstr "%(nome)s is going up"
+
+#, python-format
+msgid "%(nome)s è usata: uniscila a un'altra sala, o disattivala."
+msgstr "%(nome)s is in use: merge it into another venue, or deactivate it."
 
 #, python-format
 msgid "%(nome)s, %(giorno)s: %(iscritti)s, %(nuovi)s alla prima gara con te"
@@ -1520,6 +1528,12 @@ msgstr[0] "%(num)s spot left"
 msgstr[1] "%(num)s spots left"
 
 #, python-format
+msgid "%(num)s proposta di sfida"
+msgid_plural "%(num)s proposte di sfida"
+msgstr[0] "%(num)s match proposal"
+msgstr[1] "%(num)s match proposals"
+
+#, python-format
 msgid "%(num)s prova"
 msgid_plural "%(num)s prove"
 msgstr[0] "%(num)s attempt"
@@ -1582,6 +1596,12 @@ msgid "%(num)s settimana fa"
 msgid_plural "%(num)s settimane fa"
 msgstr[0] "%(num)s week ago"
 msgstr[1] "%(num)s weeks ago"
+
+#, python-format
+msgid "%(num)s sfida"
+msgid_plural "%(num)s sfide"
+msgstr[0] "%(num)s individual match"
+msgstr[1] "%(num)s individual matches"
 
 #, python-format
 msgid "%(num)s superato"
@@ -3630,6 +3650,10 @@ msgstr "Champion"
 msgid "Cancella"
 msgstr "Delete"
 
+#, python-format
+msgid "Cancella %(nome)s"
+msgstr "Delete %(nome)s"
+
 msgid "Cancella da sola le notifiche lette"
 msgstr "Clears read notifications on its own"
 
@@ -3641,6 +3665,9 @@ msgstr "Delete the proposal"
 
 msgid "Cancella la prova"
 msgstr "Delete the attempt"
+
+msgid "Cancella la sala"
+msgstr "Delete the venue"
 
 msgid "Cancella l’annotazione di questo turno"
 msgstr "Clear this turn’s annotation"
@@ -6814,6 +6841,9 @@ msgstr "Certified exams"
 msgid "Esami che hai certificato"
 msgstr "Exams you certified"
 
+msgid "Esami fissati o svolti qui"
+msgstr "Exams scheduled or held here"
+
 msgid "Esami sostenuti"
 msgstr "Exams taken"
 
@@ -8202,6 +8232,9 @@ msgstr "Guide"
 msgid "Ha accettato"
 msgstr "Accepted"
 
+msgid "Ha avuto un gestore"
+msgstr "It has had a manager"
+
 msgid "Ha chiuso in un solo turno?"
 msgstr "Did they run out in one visit?"
 
@@ -8932,6 +8965,16 @@ msgstr ""
 msgid "Il disegno salvato non si è potuto ricaricare."
 msgstr "The saved drawing could not be reloaded."
 
+msgid ""
+"Il doppione non è usato da nessuna gara o sfida: non c'è niente da "
+"spostare."
+msgstr ""
+"No competition or individual match uses the duplicate: there is nothing "
+"to move."
+
+msgid "Il doppione si chiamava"
+msgstr "The duplicate was called"
+
 msgid "Il file di export non esiste o è scaduto."
 msgstr "The export file does not exist or has expired."
 
@@ -8945,6 +8988,10 @@ msgid ""
 msgstr ""
 "The line rises when you win and falls when %(name)s wins. Tap a point for"
 " the result."
+
+#, python-format
+msgid "Il gestore resta %(resta)s; %(altro)s riceve un avviso."
+msgstr "%(resta)s stays the manager; %(altro)s gets a notice."
 
 #, python-format
 msgid "Il giocatore %(id)s non appartiene a questo gruppo"
@@ -11323,6 +11370,10 @@ msgid "La gestione della sede '%(sede)s' ti è stata revocata."
 msgstr "Your management of the venue '%(sede)s' has been revoked."
 
 #, python-format
+msgid "La gestisce %(nome)s"
+msgstr "Managed by %(nome)s"
+
+#, python-format
 msgid "La gestisce %(nome)s."
 msgstr "Managed by %(nome)s."
 
@@ -11581,6 +11632,14 @@ msgstr "The invitation deadline must be in the future."
 #, python-format
 msgid "La scheda di %(chi)s"
 msgstr "%(chi)s's sheet"
+
+#, python-format
+msgid ""
+"La scheda di %(resta)s non cambia: indirizzo, tavoli e foto del doppione "
+"si perdono, con la storia della sua scheda."
+msgstr ""
+"The details of %(resta)s don't change: the duplicate's address, tables "
+"and photo are lost, along with its change history."
 
 msgid "La scheda non è fatta a livelli."
 msgstr "This sheet is not built in levels."
@@ -13704,6 +13763,9 @@ msgstr "There is no current round to cancel"
 msgid "Non cambia."
 msgstr "No change."
 
+msgid "Non ci sono altre sale."
+msgstr "There are no other venues."
+
 msgid "Non ci sono altri esercizi da aggiungere."
 msgstr "There are no other drills to add."
 
@@ -13978,6 +14040,9 @@ msgstr "Select none to send the request to everyone."
 msgid "Non serve essere tecnici: scrivi come lo racconteresti a voce."
 msgstr "No need to be technical: write it the way you would say it out loud."
 
+msgid "Non si annulla."
+msgstr "This can't be undone."
+
 msgid "Non si cambia più"
 msgstr "Can no longer be changed"
 
@@ -13998,6 +14063,14 @@ msgid ""
 msgstr ""
 "No longer possible: a match of the round has already scored a rack. To go"
 " back, reset that match from its card."
+
+msgid ""
+"Non si può, perché è usata. Se è un doppione uniscila; se ha chiuso "
+"disattivala, così le partite giocate qui conservano il luogo."
+msgstr ""
+"You can't, because it is in use. If it is a duplicate, merge it; if it "
+"has closed, deactivate it, so the matches played here keep their "
+"location."
 
 msgid "Non si vedono da due gare"
 msgstr "Missing for two competitions"
@@ -14182,6 +14255,13 @@ msgstr "The drill could not be removed."
 
 msgid "Non è un esercizio di biliardo"
 msgstr "It is not a pool drill"
+
+msgid ""
+"Non è usata da nessuna gara o sfida. Sparisce con la sua scheda, e non si"
+" annulla."
+msgstr ""
+"No competition or individual match uses it. It disappears with its "
+"details, and this can't be undone."
 
 msgid "Not accessible"
 msgstr "Not accessible"
@@ -15003,6 +15083,9 @@ msgstr "They go by themselves when the network is back."
 msgid "Passa %(nome)s"
 msgstr "%(nome)s goes through"
 
+msgid "Passa a questa sala"
+msgstr "Moves to this venue"
+
 msgid "Passa ai playoff"
 msgstr "Move to the playoffs"
 
@@ -15361,6 +15444,9 @@ msgstr "Playoff Elite"
 msgid "Playoff avviati: %(count)s giocatori qualificati."
 msgstr "Playoffs started: %(count)s players qualified."
 
+msgid "Playoff che si giocano qui"
+msgstr "Playoffs played here"
+
 msgid "Playoff da avviare"
 msgstr "Playoffs to start"
 
@@ -15549,6 +15635,9 @@ msgstr "Complete your profile before organizing a competition."
 
 msgid "Prima di passare il tavolo manca il perche' il turno e' finito."
 msgstr "Before handing over the table, record why the inning ended."
+
+msgid "Prima di unirle vedi che cosa si sposta."
+msgstr "Before merging you'll see what moves."
 
 #, python-format
 msgid "Prima era %(n)s, del %(giorno)s."
@@ -16203,6 +16292,9 @@ msgstr "Only whoever looks after this content can do that."
 
 msgid "Può farlo solo chi gestisce la sala, o un amministratore."
 msgstr "Only the venue manager or an administrator can do this."
+
+msgid "Può farlo solo un amministratore."
+msgstr "Only an administrator can do this."
 
 msgid "QR code"
 msgstr "QR code"
@@ -17316,6 +17408,10 @@ msgid "Respinta"
 msgstr "Rejected"
 
 #, python-format
+msgid "Resta %(nome)s"
+msgstr "%(nome)s stays"
+
+#, python-format
 msgid "Resta %(num)s esercizio."
 msgid_plural "Restano %(num)s esercizi."
 msgstr[0] "%(num)s drill left."
@@ -18163,6 +18259,10 @@ msgstr ""
 " the nearby ones until you write it on the venue's page."
 
 #, python-format
+msgid "Sala «%(nome)s» cancellata."
+msgstr "Venue “%(nome)s” deleted."
+
+#, python-format
 msgid ""
 "Sala, orario e informazioni cambiano subito. Le regole di gioco valgono "
 "dal turno %(n)s: le partite già nate restano con le regole con cui sono "
@@ -18356,6 +18456,9 @@ msgstr "Choose what this is about."
 msgid "Scegli dove vuoi arrivare."
 msgstr "Choose where you want to get to."
 
+msgid "Scegli due sale diverse."
+msgstr "Choose two different venues."
+
 msgid "Scegli gli esercizi"
 msgstr "Choose the drills"
 
@@ -18440,6 +18543,9 @@ msgstr "Choose a username."
 
 msgid "Scegli un preset…"
 msgstr "Choose a preset…"
+
+msgid "Scegli un'altra sala"
+msgstr "Choose another venue"
 
 msgid "Scegli una bilia, o trascina quelle sul tavolo."
 msgstr "Pick a ball, or drag the ones on the table."
@@ -19329,6 +19435,9 @@ msgstr "Without X"
 #, python-format
 msgid "Senza categoria: %(nomi)s. Scrivila accanto al nome."
 msgstr "Without a category: %(nomi)s. Type it next to the name."
+
+msgid "Senza città"
+msgstr "No city"
 
 msgid "Senza data"
 msgstr "No date"
@@ -20249,6 +20358,10 @@ msgstr "Tiebreak recorded: standings and podium are up to date."
 
 msgid "Spariranno anche tutte le gare collegate."
 msgstr "Every linked tournament will disappear too."
+
+#, python-format
+msgid "Sparisce %(nome)s"
+msgstr "%(nome)s disappears"
 
 msgid "Sparisce da sola il"
 msgstr "It disappears on its own on"
@@ -21837,6 +21950,9 @@ msgstr ""
 " one of them is you, claim it: its matches move to your account once "
 "whoever added it confirms."
 
+msgid "Un doppione è stato unito a questa sala"
+msgstr "A duplicate was merged into this venue"
+
 msgid ""
 "Un esaminatore compone gli esami e ne certifica di persona l'esito. "
 "Scegli a chi indirizzare la richiesta: basta che uno solo approvi."
@@ -22299,8 +22415,15 @@ msgstr ""
 msgid "Unisci"
 msgstr "Merge"
 
+#, python-format
+msgid "Unisci a %(nome)s"
+msgstr "Merge into %(nome)s"
+
 msgid "Unisci in…"
 msgstr "Merge into…"
+
+msgid "Unisci o cancella"
+msgstr "Merge or delete"
 
 msgid "Unisci utenti (merge)"
 msgstr "Merge users"
@@ -23517,6 +23640,9 @@ msgstr "tournament direction"
 
 msgid "disattiva ogni aggancio."
 msgstr "turns every snap off."
+
+msgid "disattivata"
+msgstr "deactivated"
 
 msgid "distanze diverse per turno"
 msgstr "a different race each round"
@@ -25745,6 +25871,10 @@ msgid "{title}: posizione {n} di {total}"
 msgstr "{title}: position {n} of {total}"
 
 #, python-format
+msgid "«%(doppione)s» unita a «%(resta)s»."
+msgstr "“%(doppione)s” merged into “%(resta)s”."
+
+#, python-format
 msgid "«%(exam)s»: appuntamento confermato per %(slot)s."
 msgstr "«%(exam)s»: appointment confirmed for %(slot)s."
 
@@ -25839,6 +25969,9 @@ msgstr "¾ diamond"
 #, python-format
 msgid "È avanti %(name)s."
 msgstr "%(name)s is ahead."
+
+msgid "È citata nella storia di una gara o di un campionato"
+msgstr "It is mentioned in the history of a competition or championship"
 
 msgid "È del tuo livello."
 msgstr "It is at your level."
@@ -25960,6 +26093,9 @@ msgstr "It's all fine"
 
 msgid "È un contenuto tuo: puoi correggerlo."
 msgstr "This content is yours: you can correct it."
+
+msgid "È un doppione? Scegli la sala che resta"
+msgstr "Is it a duplicate? Choose the venue that stays"
 
 msgid ""
 "È una proposta: l'esaminatore può controproporre un altro orario, e si "

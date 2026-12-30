@@ -42,6 +42,7 @@ ETICHETTE: Dict[str, object] = {
     "numeri_tavoli": _l("Numerazione dei tavoli"),
     "orari": _l("Orari"),
     "gestore": _l("Gestore"),
+    "sala_unita": _l("Il doppione si chiamava"),
     "rounds_count": _l("Numero di turni"),
     "min_participants": _l("Minimo iscritti"),
     "max_participants": _l("Capienza"),

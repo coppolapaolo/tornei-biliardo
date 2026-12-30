@@ -132,6 +132,11 @@
                                             {% endif %}
                                         </div>
                                         
+                                        <a href="{{ url_for('admin.venue.merge_venue_page', venue_id=venue.id) }}"
+                                           class="btn btn-sm btn-secondary mt-1">
+                                            <i class="fas fa-code-merge"></i> {{ _("Unisci o cancella") }}
+                                        </a>
+
                                         <!-- Azioni per richieste manager -->
                                         {% if pending_requests %}
                                         <div class="btn-group mt-1" role="group">

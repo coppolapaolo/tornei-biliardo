@@ -966,6 +966,10 @@ msgid "%(nome)s si è già ritirato da questa gara."
 msgstr ""
 
 #, python-format
+msgid "%(nome)s sparisce, e non si annulla."
+msgstr ""
+
+#, python-format
 msgid "%(nome)s ti chiede l'amicizia."
 msgstr ""
 
@@ -985,6 +989,10 @@ msgstr ""
 
 #, python-format
 msgid "%(nome)s è in salita"
+msgstr ""
+
+#, python-format
+msgid "%(nome)s è usata: uniscila a un'altra sala, o disattivala."
 msgstr ""
 
 #, python-format
@@ -1446,6 +1454,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s proposta di sfida"
+msgid_plural "%(num)s proposte di sfida"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s prova"
 msgid_plural "%(num)s prove"
 msgstr[0] ""
@@ -1506,6 +1520,12 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s settimana fa"
 msgid_plural "%(num)s settimane fa"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s sfida"
+msgid_plural "%(num)s sfide"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3464,6 +3484,10 @@ msgstr ""
 msgid "Cancella"
 msgstr ""
 
+#, python-format
+msgid "Cancella %(nome)s"
+msgstr ""
+
 msgid "Cancella da sola le notifiche lette"
 msgstr ""
 
@@ -3474,6 +3498,10 @@ msgid "Cancella la proposta"
 msgstr ""
 
 msgid "Cancella la prova"
+msgstr ""
+
+#, python-format
+msgid "Cancella la sala"
 msgstr ""
 
 msgid "Cancella l’annotazione di questo turno"
@@ -6447,6 +6475,9 @@ msgstr ""
 msgid "Esami che hai certificato"
 msgstr ""
 
+msgid "Esami fissati o svolti qui"
+msgstr ""
+
 msgid "Esami sostenuti"
 msgstr ""
 
@@ -7749,6 +7780,9 @@ msgstr ""
 msgid "Ha accettato"
 msgstr ""
 
+msgid "Ha avuto un gestore"
+msgstr ""
+
 msgid "Ha chiuso in un solo turno?"
 msgstr ""
 
@@ -8411,6 +8445,14 @@ msgstr ""
 msgid "Il disegno salvato non si è potuto ricaricare."
 msgstr ""
 
+msgid ""
+"Il doppione non è usato da nessuna gara o sfida: non c'è niente da "
+"spostare."
+msgstr ""
+
+msgid "Il doppione si chiamava"
+msgstr ""
+
 msgid "Il file di export non esiste o è scaduto."
 msgstr ""
 
@@ -8421,6 +8463,10 @@ msgstr ""
 msgid ""
 "Il filo sale quando vinci tu, scende quando vince %(name)s. Tocca un nodo"
 " per il risultato."
+msgstr ""
+
+#, python-format
+msgid "Il gestore resta %(resta)s; %(altro)s riceve un avviso."
 msgstr ""
 
 #, python-format
@@ -10557,6 +10603,10 @@ msgid "La gestione della sede '%(sede)s' ti è stata revocata."
 msgstr ""
 
 #, python-format
+msgid "La gestisce %(nome)s"
+msgstr ""
+
+#, python-format
 msgid "La gestisce %(nome)s."
 msgstr ""
 
@@ -10784,6 +10834,12 @@ msgstr ""
 
 #, python-format
 msgid "La scheda di %(chi)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"La scheda di %(resta)s non cambia: indirizzo, tavoli e foto del doppione "
+"si perdono, con la storia della sua scheda."
 msgstr ""
 
 msgid "La scheda non è fatta a livelli."
@@ -12780,6 +12836,9 @@ msgstr ""
 msgid "Non cambia."
 msgstr ""
 
+msgid "Non ci sono altre sale."
+msgstr ""
+
 msgid "Non ci sono altri esercizi da aggiungere."
 msgstr ""
 
@@ -13042,6 +13101,9 @@ msgstr ""
 msgid "Non serve essere tecnici: scrivi come lo racconteresti a voce."
 msgstr ""
 
+msgid "Non si annulla."
+msgstr ""
+
 msgid "Non si cambia più"
 msgstr ""
 
@@ -13056,6 +13118,11 @@ msgstr ""
 msgid ""
 "Non si può più: una partita del turno ha già segnato un triangolo. Per "
 "tornare indietro si azzera quella partita dalla sua card."
+msgstr ""
+
+msgid ""
+"Non si può, perché è usata. Se è un doppione uniscila; se ha chiuso "
+"disattivala, così le partite giocate qui conservano il luogo."
 msgstr ""
 
 msgid "Non si vedono da due gare"
@@ -13236,6 +13303,11 @@ msgid "Non è stato possibile togliere l’esercizio."
 msgstr ""
 
 msgid "Non è un esercizio di biliardo"
+msgstr ""
+
+msgid ""
+"Non è usata da nessuna gara o sfida. Sparisce con la sua scheda, e non si"
+" annulla."
 msgstr ""
 
 msgid "Not accessible"
@@ -14004,6 +14076,9 @@ msgstr ""
 msgid "Passa %(nome)s"
 msgstr ""
 
+msgid "Passa a questa sala"
+msgstr ""
+
 msgid "Passa ai playoff"
 msgstr ""
 
@@ -14338,6 +14413,9 @@ msgstr ""
 msgid "Playoff avviati: %(count)s giocatori qualificati."
 msgstr ""
 
+msgid "Playoff che si giocano qui"
+msgstr ""
+
 msgid "Playoff da avviare"
 msgstr ""
 
@@ -14518,6 +14596,9 @@ msgid "Prima di organizzare una gara completa il tuo profilo."
 msgstr ""
 
 msgid "Prima di passare il tavolo manca il perche' il turno e' finito."
+msgstr ""
+
+msgid "Prima di unirle vedi che cosa si sposta."
 msgstr ""
 
 #, python-format
@@ -15130,6 +15211,9 @@ msgid "Può farlo solo chi cura questo contenuto."
 msgstr ""
 
 msgid "Può farlo solo chi gestisce la sala, o un amministratore."
+msgstr ""
+
+msgid "Può farlo solo un amministratore."
 msgstr ""
 
 msgid "QR code"
@@ -16149,6 +16233,10 @@ msgid "Respinta"
 msgstr ""
 
 #, python-format
+msgid "Resta %(nome)s"
+msgstr ""
+
+#, python-format
 msgid "Resta %(num)s esercizio."
 msgid_plural "Restano %(num)s esercizi."
 msgstr[0] ""
@@ -16967,6 +17055,10 @@ msgid ""
 msgstr ""
 
 #, python-format
+msgid "Sala «%(nome)s» cancellata."
+msgstr ""
+
+#, python-format
 msgid ""
 "Sala, orario e informazioni cambiano subito. Le regole di gioco valgono "
 "dal turno %(n)s: le partite già nate restano con le regole con cui sono "
@@ -17151,6 +17243,9 @@ msgstr ""
 msgid "Scegli dove vuoi arrivare."
 msgstr ""
 
+msgid "Scegli due sale diverse."
+msgstr ""
+
 msgid "Scegli gli esercizi"
 msgstr ""
 
@@ -17234,6 +17329,10 @@ msgid "Scegli un nome utente."
 msgstr ""
 
 msgid "Scegli un preset…"
+msgstr ""
+
+#, python-format
+msgid "Scegli un'altra sala"
 msgstr ""
 
 msgid "Scegli una bilia, o trascina quelle sul tavolo."
@@ -18008,6 +18107,9 @@ msgstr ""
 
 #, python-format
 msgid "Senza categoria: %(nomi)s. Scrivila accanto al nome."
+msgstr ""
+
+msgid "Senza città"
 msgstr ""
 
 msgid "Senza data"
@@ -18824,6 +18926,10 @@ msgid "Spareggio registrato: classifica e podio sono aggiornati."
 msgstr ""
 
 msgid "Spariranno anche tutte le gare collegate."
+msgstr ""
+
+#, python-format
+msgid "Sparisce %(nome)s"
 msgstr ""
 
 msgid "Sparisce da sola il"
@@ -20342,6 +20448,9 @@ msgid ""
 "l'ha aggiunto conferma."
 msgstr ""
 
+msgid "Un doppione è stato unito a questa sala"
+msgstr ""
+
 msgid ""
 "Un esaminatore compone gli esami e ne certifica di persona l'esito. "
 "Scegli a chi indirizzare la richiesta: basta che uno solo approvi."
@@ -20731,7 +20840,14 @@ msgstr ""
 msgid "Unisci"
 msgstr ""
 
+#, python-format
+msgid "Unisci a %(nome)s"
+msgstr ""
+
 msgid "Unisci in…"
+msgstr ""
+
+msgid "Unisci o cancella"
 msgstr ""
 
 msgid "Unisci utenti (merge)"
@@ -21926,6 +22042,9 @@ msgid "direzione gara"
 msgstr ""
 
 msgid "disattiva ogni aggancio."
+msgstr ""
+
+msgid "disattivata"
 msgstr ""
 
 msgid "distanze diverse per turno"
@@ -23991,7 +24110,6 @@ msgstr ""
 msgid "una settimana fa, a quest'ora: %(n)s"
 msgstr ""
 
-#, python-format
 msgid "una volta sola"
 msgstr ""
 
@@ -24127,6 +24245,10 @@ msgid "{title}: posizione {n} di {total}"
 msgstr ""
 
 #, python-format
+msgid "«%(doppione)s» unita a «%(resta)s»."
+msgstr ""
+
+#, python-format
 msgid "«%(exam)s»: appuntamento confermato per %(slot)s."
 msgstr ""
 
@@ -24209,6 +24331,9 @@ msgstr ""
 
 #, python-format
 msgid "È avanti %(name)s."
+msgstr ""
+
+msgid "È citata nella storia di una gara o di un campionato"
 msgstr ""
 
 msgid "È del tuo livello."
@@ -24315,6 +24440,9 @@ msgid "È tutto a posto"
 msgstr ""
 
 msgid "È un contenuto tuo: puoi correggerlo."
+msgstr ""
+
+msgid "È un doppione? Scegli la sala che resta"
 msgstr ""
 
 msgid ""
