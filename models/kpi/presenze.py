@@ -29,8 +29,13 @@ class Presenza:
 
     partita: Tuple[str, int]
     user_id: int
-    giorno: date
+    #: Quando è finita, in UTC.
+    quando: datetime
     sala_id: Optional[int]
+
+    @property
+    def giorno(self) -> date:
+        return giorno_locale(self.quando)
 
 
 def presenze_in_gara(
@@ -127,7 +132,7 @@ def _leggi(tipo: str, query: List[Any], sale: Dict[str, int]) -> Iterator[Presen
             yield Presenza(
                 partita=(tipo, partita_id),
                 user_id=user_id,
-                giorno=giorno_locale(quando),
+                quando=quando,
                 sala_id=sala_id or sale.get(luogo),
             )
 

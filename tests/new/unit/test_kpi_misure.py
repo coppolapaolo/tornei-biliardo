@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 import pytest
 
@@ -28,6 +28,10 @@ LUNEDI = date(2026, 11, 30)
 
 def _fa(user_id: int, giorno: date, funzione: Funzione = Funzione.SFIDA) -> Attivita:
     return Attivita(user_id, funzione, giorno)
+
+
+def _mezzogiorno(giorno: date) -> datetime:
+    return datetime.combine(giorno, time(12))
 
 
 def _luogo(id: int, citta: str, lat=None, lng=None) -> Luogo:
@@ -126,7 +130,7 @@ class TestUso:
 def _serata(sala_id, giocatori, giorno=LUNEDI, primo_id=0):
     """Una partita per coppia di ``giocatori`` nella sala."""
     return [
-        Presenza(("sfida", primo_id + i // 2), g, giorno, sala_id)
+        Presenza(("sfida", primo_id + i // 2), g, _mezzogiorno(giorno), sala_id)
         for i, g in enumerate(giocatori)
     ]
 
@@ -183,7 +187,7 @@ class TestZone:
 class TestCoppieChiuse:
     def _sfide(self, uno, due, quante, primo_id=0):
         return [
-            Presenza(("sfida", primo_id + n), g, LUNEDI, None)
+            Presenza(("sfida", primo_id + n), g, _mezzogiorno(LUNEDI), None)
             for n in range(quante)
             for g in (uno, due)
         ]
@@ -197,7 +201,7 @@ class TestCoppieChiuse:
         assert coppie_chiuse(self._sfide(1, 2, 10) + altre) == []
 
     def test_contano_anche_le_partite_di_gara(self):
-        gara = [Presenza(("gara", n), 1, LUNEDI, None) for n in range(3)]
+        gara = [Presenza(("gara", n), 1, _mezzogiorno(LUNEDI), None) for n in range(3)]
         assert coppie_chiuse(self._sfide(1, 2, 10) + gara) == []
 
 

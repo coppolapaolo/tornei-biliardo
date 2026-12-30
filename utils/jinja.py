@@ -1,7 +1,7 @@
 # utils/jinja.py — aggiunta di un helper per render accattivante
 from markupsafe import Markup, escape
 from datetime import datetime, date, time
-from flask_babel import gettext as _
+from flask_babel import format_decimal, gettext as _
 
 
 def display_user_handle(user) -> Markup:
@@ -454,6 +454,11 @@ def format_tpa(value) -> str:
     if millesimi >= 1000:
         return f"{millesimi // 1000}.{millesimi % 1000:03d}"
     return f".{millesimi:03d}"
+
+
+def format_decimale(value: float) -> str:
+    """Un numero con al più un decimale, come lo scrive chi legge: `2,5`, `3`."""
+    return format_decimal(value, format="0.#")
 
 
 def etichetta_dispari(policy, strategy=None) -> str:

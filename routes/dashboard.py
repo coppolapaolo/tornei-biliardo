@@ -4,6 +4,14 @@ from flask_login import login_required, current_user
 
 from models.dashboard.services import DashboardService
 from models.competition.services import GaraService
+from models.identita.claim_service import ClaimService
+from models.kpi.cronaca import Argomento
+from models.kpi.oggi import (
+    GIORNI_DI_CRONACA,
+    GIORNI_DI_CRONACA_AL_MASSIMO,
+    pagina_oggi,
+)
+from utils import admin_required
 from utils.activity_feedback_view import claim_activity_feedback_view
 
 dashboard_bp = Blueprint("dashboard", __name__)
@@ -32,8 +40,7 @@ def dashboard() -> str:
                 campionato_id = campionato_id or p.campionato_id
 
     if getattr(current_user, "is_admin", False):
-        vm = DashboardService.for_admin()
-        return render_template("dashboard/admin.html", vm=vm)
+        return _oggi()
 
     # Il blocco «Come stai andando» e' un saluto: si mostra una volta per
     # sessione, al primo ingresso dopo il login, e poi lascia il posto alle
@@ -56,3 +63,30 @@ def dashboard() -> str:
         with_activity_feedback=claim_activity_feedback_view(current_user.id),
     )
     return render_template("dashboard/player.html", vm=vm)
+
+
+def _oggi() -> str:
+    """La home dell'amministratore: che cosa succede adesso (ADR-125)."""
+    argomento = request.args.get("argomento", type=Argomento)
+    giorni = request.args.get("giorni", GIORNI_DI_CRONACA, type=int)
+    return render_template(
+        "admin/come_va/oggi.html",
+        pagina=pagina_oggi(
+            current_user,
+            ClaimService.da_decidere_per(current_user, solo_destinatario=True),
+            argomento,
+            giorni,
+        ),
+        argomento=argomento,
+        argomenti=list(Argomento),
+        giorni=giorni,
+        altri_giorni=min(giorni + 7, GIORNI_DI_CRONACA_AL_MASSIMO),
+    )
+
+
+@dashboard_bp.route("/dashboard/gare", methods=["GET"])
+@login_required
+@admin_required
+def gare() -> str:
+    """Tutte le gare e i campionati, per l'amministratore."""
+    return render_template("dashboard/admin.html", vm=DashboardService.for_admin())

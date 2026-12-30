@@ -7,7 +7,7 @@
    della pagina, e la fila di bottoni sbordava a destra su mobile. Le azioni
    stanno ora in testata su desktop e in una barra sotto il titolo su mobile. #}
 {% block page_back %}
-<a class="c7-head__back d-lg-none" href="{{ url_for('dashboard.dashboard') }}"
+<a class="c7-head__back d-lg-none" href="{{ url_for('dashboard.gare' if current_user.is_admin else 'dashboard.dashboard') }}"
    aria-label="{{ _('Torna ai campionati') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ campionato.name }}{% endblock %}

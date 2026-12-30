@@ -1,0 +1,115 @@
+{# La home dell'amministratore: che cosa succede adesso (ADR-125). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block title %}{{ _("Oggi - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Oggi") }}{% endblock %}
+{% block page_sub %}{{ _("Amministratore") }}{% endblock %}
+
+{% set code = {
+  'segnalazioni': (_("Contenuti segnalati"), url_for('segnala.elenco')),
+  'direttori': (_("Richieste di direttore"), url_for('admin.user.director_requests')),
+  'esaminatori': (_("Richieste di esaminatore"), url_for('roles.role_requests')),
+  'gestori': (_("Richieste di gestire una sala"), url_for('admin.venue.venue_manager_requests')),
+  'riscatti': (_("Giocatori da riscattare"), url_for('riscatto.richieste')),
+  'email': (_("Email mai confermate"), url_for('admin.user.users_list')),
+} %}
+
+{% macro numero(nome, confronto) %}
+<div class="c7-card">
+  <div class="c7-num-xl">{{ confronto.oggi }}</div>
+  <div class="c7-rows__title">{{ nome }}</div>
+  <div class="c7-rows__sub">{{ _("una settimana fa, a quest'ora: %(n)s", n=confronto.una_settimana_fa) }}</div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'oggi' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+
+  <div class="c7-kpis">
+    {{ numero(_("Persone entrate"), pagina.entrate) }}
+    {{ numero(_("Hanno fatto qualcosa"), pagina.attive) }}
+    {{ numero(_("Nuovi account"), pagina.nuovi_account) }}
+    {{ numero(_("Partite finite"), pagina.partite) }}
+  </div>
+
+  <div class="c7-cols">
+    <div class="c7-stack order-lg-2">
+      <section>
+        <h2 class="c7-kicker">{{ _("Aspettano te") }}</h2>
+        {% if pagina.in_attesa %}
+        <div class="c7-rows">
+          {% for attesa in pagina.in_attesa %}
+          {% set nome, indirizzo = code[attesa.coda.value] %}
+          <a class="c7-rows__row" href="{{ indirizzo }}">
+            <div class="c7-rows__main">
+              <div class="c7-rows__title">{{ nome }}</div>
+              {% if attesa.dal %}<div class="c7-rows__sub">{{ _("la più vecchia è del %(giorno)s", giorno=attesa.dal|dateformat('d MMMM')) }}</div>{% endif %}
+            </div>
+            <span class="c7-num-lg">{{ attesa.quante }}</span>
+            <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+          </a>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">{{ _("Niente da decidere.") }}</p>
+        {% endif %}
+      </section>
+
+      <section class="c7-card c7-card--accent" data-grafico>
+        <h2 class="h5 mb-1">{{ _("La giornata") }}</h2>
+        <p class="c7-stat__nota">{{ _("Quante persone hanno fatto qualcosa, ora per ora. In chiaro oggi, più scuro il solito delle ultime quattro settimane.") }}</p>
+        {% call g.orologio(pagina.giornata, _("Le ore della giornata")) %}
+        <text class="c7-orologio__cifra" x="{{ pagina.giornata.centro }}" y="{{ pagina.giornata.centro + 2 }}">{{ pagina.collegati }}</text>
+        <text x="{{ pagina.giornata.centro }}" y="{{ pagina.giornata.centro + 20 }}">{{ _("adesso") }}</text>
+        {% endcall %}
+        <p class="c7-stat__frase" data-lettura aria-live="polite">{{ ngettext("%(num)s persona collegata adesso. Tocca un'ora per leggerla.", "%(num)s persone collegate adesso. Tocca un'ora per leggerla.", pagina.collegati) }}</p>
+      </section>
+    </div>
+
+    <section id="cronaca" class="c7-cronaca">
+      <h2 class="c7-kicker">{{ _("Che cosa succede") }}</h2>
+      <nav class="c7-sezioni mb-3" aria-label="{{ _('Filtra la cronaca') }}">
+        <a class="c7-chip{{ ' is-on' if not argomento }}" href="{{ url_for('dashboard.dashboard', giorni=giorni, _anchor='cronaca') }}">{{ _("Tutto") }}</a>
+        {% for a in argomenti %}
+        <a class="c7-chip{{ ' is-on' if a == argomento }}" href="{{ url_for('dashboard.dashboard', argomento=a.value, giorni=giorni, _anchor='cronaca') }}">{{ a.nome }}</a>
+        {% endfor %}
+      </nav>
+      {% for giorno, voci in pagina.voci|groupby('giorno')|reverse %}
+      <h3 class="c7-cronaca__giorno">{{ giorno|dateformat('EEEE d MMMM') }}</h3>
+      <div class="c7-rows">
+        {% for voce in voci %}
+        <div class="c7-rows__row">
+          <span class="c7-num c7-cronaca__ora">{{ voce.quando|time_local }}</span>
+          <div class="c7-rows__main">
+            <div class="c7-rows__title">
+              {%- for persona in voce.persone -%}
+              <a href="{{ url_for('admin.user.user_detail', user_id=persona.id) }}">{{ persona.username }}</a>{{ ", " if not loop.last }}
+              {%- endfor -%}
+            </div>
+            <div class="c7-rows__sub">
+              {{ voce.che_cosa }}
+              {%- if voce.volte > 1 %} · {{ _("%(n)s volte", n=voce.volte) }}{% endif %}
+              {%- if voce.gara %} · <a href="{{ url_for('admin.competition.gara_detail', gara_id=voce.gara.id) }}">{{ voce.gara.name }}</a>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted">{{ _("In questi giorni niente.") }}</p>
+      {% endfor %}
+      {% if pagina.troncata %}
+      <p class="c7-stat__nota">{{ _("Sono le voci più recenti: con un filtro se ne vedono di più vecchie.") }}</p>
+      {% elif altri_giorni > giorni %}
+      <a class="btn btn-secondary mt-3" href="{{ url_for('dashboard.dashboard', argomento=argomento.value if argomento else none, giorni=altri_giorni, _anchor='cronaca') }}">{{ _("Altri giorni") }}</a>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

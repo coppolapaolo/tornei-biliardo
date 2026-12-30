@@ -8,7 +8,7 @@ così il numero non cambia con chi lo guarda.
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from typing import List
 
 from models.base import utc_now
@@ -39,3 +39,14 @@ def settimane_complete(al: date, quante: int) -> List[date]:
     """
     in_corso = lunedi(al)
     return [in_corso - SETTIMANA * n for n in range(quante, 0, -1)]
+
+
+def istante(giorno: date, ora: time = time.min) -> datetime:
+    """In UTC, l'istante in cui l'orologio italiano segna ``ora`` di ``giorno``."""
+    locale = datetime.combine(giorno, ora, tzinfo=FALLBACK_TIMEZONE)
+    return locale.astimezone(UTC).replace(tzinfo=None)
+
+
+def ora_locale(quando: datetime) -> time:
+    """L'ora italiana di un istante salvato in UTC."""
+    return quando.replace(tzinfo=UTC).astimezone(FALLBACK_TIMEZONE).time()

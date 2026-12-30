@@ -6609,3 +6609,20 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-card__togli { flex: none; width: auto; margin: 0; padding-inline: 18px; }
 .c7-trova__cerca { display: flex; gap: 8px; margin-bottom: 12px; }
 .c7-trova__cerca .form-control { flex: 1; min-width: 0; }
+
+/* ── «Come va il sito», per l'amministratore (ADR-125) ─────────────────── */
+/* Linguette e filtri su una riga che scorre: sul telefono non vanno a capo. */
+.c7-sezioni { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--c7-gutter)); padding-inline: var(--c7-gutter); }
+.c7-sezioni::-webkit-scrollbar { display: none; }
+.c7-sezioni > * { flex: none; }
+.c7-orologio { display: block; width: 100%; max-width: 340px; height: auto; margin: 10px auto 0; }
+.c7-orologio text { text-anchor: middle; font-size: calc(12 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-accent-dim); }
+.c7-orologio .c7-orologio__cifra { font-size: calc(32 * var(--c7-tpx-lento)); font-weight: 800; fill: var(--c7-accent-ink); }
+.c7-orologio__giro { fill: none; stroke: var(--c7-accent-dim); stroke-opacity: .4; }
+.c7-orologio__solito { fill: var(--c7-accent-dim); fill-opacity: .32; }
+.c7-orologio__oggi { fill: var(--c7-accent-bright); }
+.c7-orologio__bersaglio { fill: transparent; }
+.c7-orologio .is-on .c7-orologio__bersaglio { fill: var(--c7-accent-ink); fill-opacity: .12; }
+.c7-cronaca__giorno { margin: 16px 0 8px; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; }
+.c7-cronaca__ora { flex: none; min-width: calc(42 * var(--c7-tpx)); font-size: calc(12 * var(--c7-tpx)); color: var(--c7-ink-muted); }
+.c7-cronaca .c7-rows a { color: inherit; }

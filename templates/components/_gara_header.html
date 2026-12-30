@@ -41,7 +41,7 @@
 {%- if gara.campionato_id -%}
 <a class="c7-head__back d-lg-none" href="{{ campionato_url(gara) }}" aria-label="{{ _('Torna al campionato') }}"><i class="fas fa-arrow-left"></i></a>
 {%- elif current_user.is_authenticated -%}
-<a class="c7-head__back d-lg-none" href="{{ url_for('dashboard.dashboard') }}" aria-label="{{ _('Torna alla dashboard') }}"><i class="fas fa-arrow-left"></i></a>
+<a class="c7-head__back d-lg-none" href="{{ url_for('dashboard.gare' if current_user.is_admin else 'dashboard.dashboard') }}" aria-label="{{ _('Torna alla dashboard') }}"><i class="fas fa-arrow-left"></i></a>
 {%- else -%}
 <a class="c7-head__back d-lg-none" href="{{ url_for('main.index') }}" aria-label="{{ _('Home') }}"><i class="fas fa-arrow-left"></i></a>
 {%- endif -%}
