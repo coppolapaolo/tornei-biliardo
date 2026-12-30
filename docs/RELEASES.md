@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.92.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.92.0...v1.92.1) (2026-12-30)
+
+
+### Correzioni
+
+* chi elimina il proprio account viene cancellato davvero ([#916](https://github.com/coppolapaolo/tornei-biliardo/issues/916)) ([7b3e27f](https://github.com/coppolapaolo/tornei-biliardo/commit/7b3e27f429f8e251bb6face2327ac10644246b3f))
+* la guida dice quello che l'app fa oggi ([#913](https://github.com/coppolapaolo/tornei-biliardo/issues/913)) ([92663bf](https://github.com/coppolapaolo/tornei-biliardo/commit/92663bffe7cf672594c80b2259a0e73d4c451410))
+* ognuno può scaricare i propri dati ([#915](https://github.com/coppolapaolo/tornei-biliardo/issues/915)) ([6f4b8a5](https://github.com/coppolapaolo/tornei-biliardo/commit/6f4b8a5d670ce388954e5a8137848a2004f6f0da))
+* via Google Analytics, restano solo i cookie necessari ([#917](https://github.com/coppolapaolo/tornei-biliardo/issues/917)) ([40a37aa](https://github.com/coppolapaolo/tornei-biliardo/commit/40a37aac7af1d859a45b7388737faad5ddc7a86d))
+
 ## [1.92.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.91.1...v1.92.0) (2026-12-30)
 
 
