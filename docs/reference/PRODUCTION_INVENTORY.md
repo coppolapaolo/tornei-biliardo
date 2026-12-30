@@ -216,6 +216,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 |-----------|--------|----------|-----------|------|-------------|
 | `/admin/venues` | GET | `admin.venue.venues_list` | `@login_required` | UI page | Lista pubbliche sale biliardo |
 | `/admin/venues/<int:venue_id>` | GET | `admin.venue.venue_detail` | `@login_required` | UI page | Dettaglio sala |
+| `/admin/venues/<int:venue_id>/come-va` | GET | `admin.venue.come_va` | `@venue_manager_required` | UI page | Chi gioca nella sala e quando, per chi la gestisce (ADR-129) |
 | `/admin/manager-requests` | GET | `admin.venue.venue_manager_requests` | `@admin_required` | UI page | Richieste di gestione sala |
 | `/admin/manager-requests/<int:request_id>/process` | POST | `admin.venue.process_venue_manager_request` | `@admin_required` | action | Approva o rifiuta la richiesta di gestione sala |
 | (vedi player routes per venue manager requests) | - | - | - | - | - |

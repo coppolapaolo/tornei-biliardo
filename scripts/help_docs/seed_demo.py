@@ -2939,6 +2939,35 @@ def _le_gare_viste_dal_direttore(db, director) -> None:
     log(f"direzioni: orari e giudizi di {len(gare)} serate")
 
 
+def _la_sala_vista_dal_gestore(db, venue) -> None:
+    """Tavoli e orari di un anno in una sala: li legge «Come va»."""
+    from models.competition.models import Gara
+    from models.individual_match.match_models import IndividualMatch
+    from models.match.models import Match
+
+    caso = random.Random(SEED + 2)
+    partite = db.session.scalars(
+        db.select(Match)
+        .join(Gara, Gara.id == Match.gara_id)
+        .where(
+            Gara.billiard_hall_id == venue.id,
+            Match.ended_at.is_not(None),
+            Match.played_on_table.is_(None),
+        )
+        .order_by(Match.id)
+    ).all()
+    for partita in partite:
+        partita.played_on_table = caso.choice(("1", "1", "1", "2", "2", "3", "4"))
+    protagonista = _utente_demo(*DEMO_STATISTICHE)
+    sfide = IndividualMatch.query.filter_by(player1_id=protagonista.id)
+    for sfida in sfide.filter(IndividualMatch.ended_at.is_not(None)):
+        ora = time(caso.choice((14, 15, 16, 17, 18, 19, 20)), caso.randint(0, 59))
+        sfida.ended_at = datetime.combine(sfida.ended_at.date(), ora)
+        sfida.billiard_hall_id = venue.id
+    db.session.commit()
+    log(f"sala: tavoli di {len(partite)} partite e orari delle sfide")
+
+
 def _amicizie() -> None:
     """Una richiesta da valutare e due amici; gli altri rivali si suggeriscono."""
     from models.user.amicizia_service import AmiciziaService
@@ -3167,6 +3196,7 @@ def main() -> int:
         _un_anno_di_statistiche(db)
         _un_anno_di_gare(db, director, venue)
         _le_gare_viste_dal_direttore(db, director)
+        _la_sala_vista_dal_gestore(db, venue)
         _un_anno_di_esercizi(db, challenges)
         _amicizie()
 

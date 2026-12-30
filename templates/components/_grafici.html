@@ -11,8 +11,9 @@
 
 {# Una linea nel tempo. Come si scrive un valore lo dice chi chiama:
      {% call(valore) g.linea(curva, _("Elo nel tempo")) %}{{ valore|round|int }}{% endcall %}
-   Il tracciato si stira con la card, punti e scritte no: sono HTML. #}
-{% macro linea(l, etichetta) %}
+   Il tracciato si stira con la card, punti e scritte no: sono HTML. `formato` è
+   come si scrive la data di un punto. #}
+{% macro linea(l, etichetta, formato='d MMM y') %}
 <div class="c7-linea" role="img" aria-label="{{ etichetta }}: {{ _('da %(prima)s a %(adesso)s', prima=caller(l.punti[0].campione.valore)|trim, adesso=caller(l.ultimo.campione.valore)|trim) }}">
   <div class="c7-linea__campo">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -21,7 +22,7 @@
     </svg>
     {% for p in l.punti %}
     <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(p.inizio) }}%;width:{{ '%.2f'|format(p.larghezza) }}%"
-          data-dice="{{ p.campione.giorno|dateformat('d MMM y') }}: {{ caller(p.campione.valore)|trim }}{% if p.campione.testo %} · {{ p.campione.testo }}{% endif %}">
+          data-dice="{{ p.campione.giorno|dateformat(formato) }}: {{ caller(p.campione.valore)|trim }}{% if p.campione.testo %} · {{ p.campione.testo }}{% endif %}">
       <i class="c7-linea__punto" style="left:{{ '%.1f'|format((p.x - p.inizio) / p.larghezza * 100 if p.larghezza else 0) }}%;top:{{ '%.2f'|format(p.y) }}%"></i>
     </span>
     {% endfor %}
@@ -501,5 +502,15 @@
   <circle class="c7-anelli__giro" cx="50" cy="50" r="43"/>
   {% if quota %}<circle class="c7-anelli__quota c7-anelli__quota--fuori" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="{{ quota }} 100" transform="rotate(-90 50 50)"/>{% endif %}
   <text x="50" y="58">{{ quota }}%</text>
+</svg>
+{% endmacro %}
+
+
+{# La settimana in tondo: uno spicchio per giorno, verso l'esterno si fa tardi.
+   Chi chiama scrive la frase di ogni casella. #}
+{% macro settimana(s, giorni, etichetta) %}
+<svg class="c7-settimana" viewBox="0 0 {{ s.lato }} {{ s.lato }}" role="img" aria-label="{{ etichetta }}">
+  {% for c in s.caselle %}<path class="{{ 'is-vuota' if not c.quante }}" d="{{ c.tracciato }}" style="--tono:{{ c.tono }}%" data-dice="{{ caller(c)|trim }}"/>{% endfor %}
+  {% for x, y in s.giorni %}<text x="{{ '%.1f'|format(x) }}" y="{{ '%.1f'|format(y + 4) }}">{{ giorni[loop.index0][:3] }}</text>{% endfor %}
 </svg>
 {% endmacro %}

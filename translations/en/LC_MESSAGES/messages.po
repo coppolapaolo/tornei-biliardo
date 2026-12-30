@@ -154,6 +154,10 @@ msgid "%(delta)s nel periodo"
 msgstr "%(delta)s in the period"
 
 #, python-format
+msgid "%(delta)s su %(mese)s, negli stessi giorni"
+msgstr "%(delta)s on %(mese)s, same days"
+
+#, python-format
 msgid "%(delta)s sugli stessi esercizi"
 msgstr "%(delta)s on the same drills"
 
@@ -378,6 +382,10 @@ msgstr "%(lato)s %(n)s on average, %(altro)s %(m)s"
 #, python-format
 msgid "%(lato)s: quanti su %(n)s?"
 msgstr "%(lato)s: how many out of %(n)s?"
+
+#, python-format
+msgid "%(media)s a settimana"
+msgstr "%(media)s a week"
 
 #, python-format
 msgid ""
@@ -1296,6 +1304,12 @@ msgstr[0] "%(num)s finished competition in %(anno)s"
 msgstr[1] "%(num)s finished competitions in %(anno)s"
 
 #, python-format
+msgid "%(num)s gara ospitata"
+msgid_plural "%(num)s gare ospitate"
+msgstr[0] "%(num)s competition hosted"
+msgstr[1] "%(num)s competitions hosted"
+
+#, python-format
 msgid "%(num)s giocata"
 msgid_plural "%(num)s giocate"
 msgstr[0] "%(num)s played"
@@ -1442,6 +1456,12 @@ msgstr[0] "%(num)s match with a scoresheet"
 msgstr[1] "%(num)s matches with a scoresheet"
 
 #, python-format
+msgid "%(num)s partita nel periodo."
+msgid_plural "%(num)s partite nel periodo."
+msgstr[0] "%(num)s match in the period."
+msgstr[1] "%(num)s matches in the period."
+
+#, python-format
 msgid "%(num)s persa"
 msgid_plural "%(num)s perse"
 msgstr[0] "%(num)s lost"
@@ -1460,10 +1480,22 @@ msgstr[0] "%(num)s person online now. Tap an hour to read it."
 msgstr[1] "%(num)s people online now. Tap an hour to read it."
 
 #, python-format
+msgid "%(num)s persona ha giocato qui per la prima volta in una gara."
+msgid_plural "%(num)s persone hanno giocato qui per la prima volta in una gara."
+msgstr[0] "%(num)s person first played here in a competition."
+msgstr[1] "%(num)s people first played here in a competition."
+
+#, python-format
 msgid "%(num)s persona ha provato i suoi esercizi"
 msgid_plural "%(num)s persone hanno provato i suoi esercizi"
 msgstr[0] "%(num)s person has tried their drills"
 msgstr[1] "%(num)s people have tried their drills"
+
+#, python-format
+msgid "%(num)s persona nel periodo."
+msgid_plural "%(num)s persone nel periodo."
+msgstr[0] "%(num)s person in the period."
+msgstr[1] "%(num)s people in the period."
 
 #, python-format
 msgid "%(num)s persona ti ha aperto una scheda"
@@ -2222,6 +2254,9 @@ msgstr "Enable individual skill drills in the championship's competitions"
 
 msgid "Abilità"
 msgstr "Skill"
+
+msgid "Abituale vuol dire almeno un giorno al mese, in media."
+msgstr "Regular means at least one day a month, on average."
 
 msgid "Accedi"
 msgstr "Login"
@@ -4121,6 +4156,9 @@ msgstr "Who breaks, proposed"
 msgid "Chi spacca?"
 msgstr "Who breaks?"
 
+msgid "Chi torna"
+msgstr "Who comes back"
+
 msgid "Chi torna alla gara dopo"
 msgstr "Who comes back next time"
 
@@ -4698,6 +4736,9 @@ msgstr "How they are doing"
 
 msgid "Come ti chiami?"
 msgstr "What's your name?"
+
+msgid "Come va"
+msgstr "How it is going"
 
 msgid "Come va il sito"
 msgstr "How the site is doing"
@@ -7598,6 +7639,9 @@ msgstr "Tournaments and championships - Admin"
 msgid "Gare e campionati conclusi"
 msgstr "Finished competitions and championships"
 
+msgid "Gare e sfide"
+msgstr "Competitions and individual matches"
+
 msgid "Gare giocate, almeno"
 msgstr "Events played, at least"
 
@@ -8689,6 +8733,9 @@ msgstr ""
 "locked. The date and deadline can still be changed until the competition "
 "starts."
 
+msgid "I tavoli nelle gare"
+msgstr "Tables in competitions"
+
 msgid "I tavoli usati, nell’ordine di assegnazione."
 msgstr "The tables used, in assignment order."
 
@@ -9043,6 +9090,14 @@ msgid ""
 msgstr ""
 "The form you sent was no longer valid: it happens with a page left open "
 "for a long time or brought back from history."
+
+#, python-format
+msgid ""
+"Il momento più pieno: %(giorno)s %(fascia)s. Uno spicchio è un giorno, "
+"verso l'esterno si fa tardi."
+msgstr ""
+"The busiest time: %(giorno)s %(fascia)s. A slice is a day, and it gets "
+"later towards the edge."
 
 msgid ""
 "Il nodo in posizione j accoppia i vincitori dei nodi 2j e 2j+1 del turno "
@@ -10074,6 +10129,10 @@ msgstr "Playing"
 
 msgid "In lista d'attesa"
 msgstr "In waitlist"
+
+#, python-format
+msgid "In media %(iscritti)s iscritti."
+msgstr "%(iscritti)s entrants on average."
 
 #, python-format
 msgid ""
@@ -11287,6 +11346,9 @@ msgid "La linea compare con partite in almeno tre giorni diversi del periodo."
 msgstr ""
 "The line appears with matches on at least three different days in the "
 "period."
+
+msgid "La linea compare dal terzo mese in cui si gioca."
+msgstr "The line appears from the third month of play."
 
 msgid "La linea sale quando vinci e scende quando perdi"
 msgstr "The line goes up when you win and down when you lose"
@@ -12953,6 +13015,9 @@ msgstr ""
 "Meanwhile someone else changed: %(campi)s. Reload the page and make the "
 "change again."
 
+msgid "Nel periodo nessuna gara conclusa si è giocata qui."
+msgstr "No finished competition was played here in the period."
+
 #, python-format
 msgid "Nel periodo prima: %(n)s"
 msgstr "In the period before: %(n)s"
@@ -13934,7 +13999,6 @@ msgstr ""
 "No longer possible: a match of the round has already scored a rack. To go"
 " back, reset that match from its card."
 
-#, python-format
 msgid "Non si vedono da due gare"
 msgstr "Missing for two competitions"
 
@@ -14893,6 +14957,9 @@ msgstr "Matches to review"
 msgid "Partite di gara"
 msgstr "Tournament matches"
 
+msgid "Partite di gara per tavolo. Le sfide non dicono su quale tavolo si gioca."
+msgstr "Competition matches per table. Individual matches do not record the table."
+
 msgid "Partite finite"
 msgstr "Matches finished"
 
@@ -14902,6 +14969,9 @@ msgstr "Matches Played"
 #, python-format
 msgid "Partite normali: %(n)s"
 msgstr "Regular matches: %(n)s"
+
+msgid "Partite per giorno e fascia oraria"
+msgstr "Matches by day and time of day"
 
 msgid "Partite recenti"
 msgstr "Recent matches"
@@ -15191,6 +15261,12 @@ msgstr "Active people per week"
 
 msgid "Persone diverse"
 msgstr "Distinct people"
+
+msgid "Persone diverse mese per mese"
+msgstr "Different people month by month"
+
+msgid "Persone diverse questo mese"
+msgstr "Different people this month"
 
 msgid "Persone entrate"
 msgstr "People who came in"
@@ -16267,6 +16343,9 @@ msgstr "When someone reports a problem from the app, you will find it here."
 msgid "Quando qualcuno ti sfida lo saprai così."
 msgstr "This is how you will know when someone challenges you."
 
+msgid "Quando si gioca"
+msgstr "When people play"
+
 msgid "Quando si gioca il playoff"
 msgstr "When the playoff is played"
 
@@ -16937,6 +17016,13 @@ msgstr "Alerts are off here"
 
 msgid "Qui i cookie funzionano"
 msgstr "Cookies work here"
+
+msgid ""
+"Qui si contano le partite di gara e le sfide confermate giocate nella tua"
+" sala. Nel periodo non ce ne sono."
+msgstr ""
+"This page counts the competition matches and the confirmed individual "
+"matches played in your venue. There are none in the period."
 
 msgid "Qui si risponde solo per i giocatori fittizi: gli altri rispondono da soli"
 msgstr "Here you only answer for dummy players: the others answer for themselves"
@@ -18388,6 +18474,9 @@ msgid "Scende di %(num)d posizione"
 msgid_plural "Scende di %(num)d posizioni"
 msgstr[0] "Down %(num)d place"
 msgstr[1] "Down %(num)d places"
+
+msgid "Scheda"
+msgstr "Details"
 
 #, python-format
 msgid "Scheda aggiornata il %(quando)s da %(nome)s."
@@ -19935,6 +20024,9 @@ msgstr "Only the 1st/2nd place match: the other finals play like the final phase
 msgid "Solo le sfide completate permettono di giocarne un'altra."
 msgstr "Only completed matches allow playing another."
 
+msgid "Solo numeri: i nomi delle persone non si vedono."
+msgstr "Numbers only: people are not named."
+
 msgid "Solo per distanze 2-7."
 msgstr "For distances 2-7 only."
 
@@ -20590,6 +20682,10 @@ msgstr "Table"
 msgid "Tavolo %(id)s"
 msgstr "Table %(id)s"
 
+#, python-format
+msgid "Tavolo %(nome)s"
+msgstr "Table %(nome)s"
+
 msgid "Tavolo 4, panno lento. Stecca nuova."
 msgstr "Table 4, slow cloth. New cue."
 
@@ -20917,6 +21013,9 @@ msgstr ""
 
 msgid "Tocca la bilia da tirare e trascina verso la mira."
 msgstr "Tap the ball to shoot and drag towards the aim."
+
+msgid "Tocca la linea per leggere un mese."
+msgstr "Tap the line to read a month."
 
 msgid "Tocca la linea per leggerla."
 msgstr "Tap the line to read it."
@@ -22820,6 +22919,11 @@ msgstr "by draw"
 msgid "a tempo"
 msgstr "on time"
 
+msgid "abituale"
+msgid_plural "abituali"
+msgstr[0] "regular"
+msgstr[1] "regulars"
+
 msgid "acchito"
 msgstr "lag"
 
@@ -23309,6 +23413,12 @@ msgstr "from competition %(a)s (%(da)s) onwards"
 msgid "dalla più vecchia"
 msgstr "oldest first"
 
+msgid "dalle 17 alle 20"
+msgstr "5 to 8 pm"
+
+msgid "dalle 20 alle 22"
+msgstr "8 to 10 pm"
+
 msgid "data da decidere"
 msgstr "date to be decided"
 
@@ -23350,6 +23460,12 @@ msgstr "of which %(n)s break and run"
 
 msgid "di fila imbucate"
 msgstr "pocketed in a row"
+
+msgid "di gara"
+msgstr "competition"
+
+msgid "di gara, fuori"
+msgstr "competition, outer ring"
 
 msgid "di media"
 msgstr "average"
@@ -23405,6 +23521,9 @@ msgstr "turns every snap off."
 msgid "distanze diverse per turno"
 msgstr "a different race each round"
 
+msgid "domenica"
+msgstr "Sunday"
+
 #, python-format
 msgid "dopo %(gare)s"
 msgstr "after %(gare)s"
@@ -23416,6 +23535,9 @@ msgstr "after round %(n)s"
 #, python-format
 msgid "dopo la gara %(num)s"
 msgstr "after competition %(num)s"
+
+msgid "dopo le 22"
+msgstr "after 10 pm"
 
 msgid "dove aiutare una community a partire"
 msgstr "where to help a community get started"
@@ -23797,6 +23919,9 @@ msgid "giorno di allenamento"
 msgid_plural "giorni di allenamento"
 msgstr[0] "day of training"
 msgstr[1] "days of training"
+
+msgid "giovedì"
+msgstr "Thursday"
 
 msgid "girone unico"
 msgstr "single group"
@@ -24281,6 +24406,9 @@ msgstr "poster and link to share"
 msgid "locandina, indirizzo pubblico, link esterno"
 msgstr "poster, public address, external link"
 
+msgid "lunedì"
+msgstr "Monday"
+
 msgid "lungo"
 msgstr "long"
 
@@ -24305,6 +24433,9 @@ msgstr[1] "%(num)s days left"
 #, python-format
 msgid "mandata il %(giorno)s: %(chi)s non ha ancora risposto"
 msgstr "sent on %(giorno)s: %(chi)s has not answered yet"
+
+msgid "martedì"
+msgstr "Tuesday"
 
 msgid "massimo"
 msgstr "all-time high"
@@ -24341,6 +24472,9 @@ msgstr "medium"
 
 msgid "meno di un minuto"
 msgstr "less than a minute"
+
+msgid "mercoledì"
+msgstr "Wednesday"
 
 msgid "mesi fa"
 msgstr "months ago"
@@ -24550,6 +24684,9 @@ msgstr "each set exactly"
 msgid "ogni set esattamente %(n)s triangoli"
 msgstr "each set exactly %(n)s racks"
 
+msgid "ogni tanto"
+msgstr "now and then"
+
 msgid ""
 "ognuno incontra tutti gli altri del suo girone; i gironi giocano in "
 "parallelo"
@@ -24702,6 +24839,9 @@ msgstr "at %(luogo)s"
 #, python-format
 msgid "prima %(n)s"
 msgstr "before %(n)s"
+
+msgid "prima delle 17"
+msgstr "before 5 pm"
 
 msgid "prima di confermare l'email"
 msgstr "before confirming the email"
@@ -24949,6 +25089,9 @@ msgstr "made or missed"
 msgid "runout"
 msgstr "runout"
 
+msgid "sabato"
+msgstr "Saturday"
+
 #, python-format
 msgid "sale di %(n)s"
 msgstr "up by %(n)s"
@@ -25044,6 +25187,12 @@ msgstr "week %(n)s of %(tot)s"
 
 msgid "settimane"
 msgstr "weeks"
+
+msgid "sfide"
+msgstr "individual"
+
+msgid "sfide, dentro"
+msgstr "individual, inner ring"
 
 msgid "si chiudono a tavolino anche quelle"
 msgstr "close by walkover too"
@@ -25461,6 +25610,9 @@ msgstr "one week"
 msgid "una settimana fa, a quest'ora: %(n)s"
 msgstr "a week ago, at this time: %(n)s"
 
+msgid "una volta sola"
+msgstr "only once"
+
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"
 msgstr "username, first and last name, email, phone and access history"
 
@@ -25480,6 +25632,9 @@ msgstr "value chosen for this competition"
 #, python-format
 msgid "varianti: %(labels)s"
 msgstr "variants: %(labels)s"
+
+msgid "venerdì"
+msgstr "Friday"
 
 msgid "verificata"
 msgstr "verified"

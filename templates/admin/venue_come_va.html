@@ -1,0 +1,134 @@
+{# templates/admin/venue_come_va.html — 7c. «Come va» la sala, per chi la
+   gestisce. `pagina` è una `PaginaSala` (models/statistiche/pagina_sala.py).
+   Solo numeri: nessun nome di chi ci gioca (ADR-129). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block title %}{{ venue.name }} - {{ _("Come va") }}{% endblock %}
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('admin.venue.venues_list') }}" aria-label="{{ _('Torna alle sale') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ venue.name }}{% endblock %}
+{% block page_sub %}{{ venue.city or _("Sala biliardo") }}{% endblock %}
+
+{% set nomi_giorni = [_("lunedì"), _("martedì"), _("mercoledì"), _("giovedì"), _("venerdì"), _("sabato"), _("domenica")] %}
+{% set nomi_fasce = [_("prima delle 17"), _("dalle 17 alle 20"), _("dalle 20 alle 22"), _("dopo le 22")] %}
+
+{% macro persone(p) %}
+<section class="c7-card c7-card--accent c7-stat--7" data-grafico>
+  <div class="c7-stat__testa">
+    <div>
+      <p class="c7-stat__nota">{{ _("Persone diverse questo mese") }}</p>
+      <div class="c7-stat__elo">{{ p.questo_mese }}</div>
+    </div>
+    <span class="c7-stat__delta">{{ _("%(delta)s su %(mese)s, negli stessi giorni", delta="%+d"|format(p.questo_mese - p.mese_prima), mese=p.primo_del_mese_prima|dateformat('MMMM')) }}</span>
+  </div>
+  {% if p.linea %}
+  {% call(valore) g.linea(p.linea, _("Persone diverse mese per mese"), 'MMMM y') %}{{ ngettext("%(num)s persona", "%(num)s persone", valore|int) }}{% endcall %}
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Tocca la linea per leggere un mese.") }}</p>
+  {% else %}
+  <p class="c7-stat__nota">{{ _("La linea compare dal terzo mese in cui si gioca.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro frequenza(f) %}
+<section class="c7-card c7-stat--5 c7-stat__frequenza">
+  <h2>{{ _("Chi torna") }}</h2>
+  <p class="c7-stat__nota">{{ ngettext("%(num)s persona nel periodo.", "%(num)s persone nel periodo.", f.persone) }} {{ _("Abituale vuol dire almeno un giorno al mese, in media.") }}</p>
+  <div class="c7-stat__tre">
+    <div><span class="c7-num-xl">{{ f.abituali }}</span><span class="c7-stat__nota">{{ ngettext("abituale", "abituali", f.abituali) }}</span></div>
+    <div><span class="c7-num-xl">{{ f.ogni_tanto }}</span><span class="c7-stat__nota">{{ _("ogni tanto") }}</span></div>
+    <div><span class="c7-num-xl">{{ f.una_volta }}</span><span class="c7-stat__nota">{{ _("una volta sola") }}</span></div>
+  </div>
+  <p class="c7-stat__nota c7-stat__legenda">{{ _("Solo numeri: i nomi delle persone non si vedono.") }}</p>
+</section>
+{% endmacro %}
+
+{% macro quando(q, larga) %}
+<section class="c7-card {{ larga }}" data-grafico>
+  <h2>{{ _("Quando si gioca") }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">{{ _("Il momento più pieno: %(giorno)s %(fascia)s. Uno spicchio è un giorno, verso l'esterno si fa tardi.", giorno=nomi_giorni[q.pieno[0]], fascia=nomi_fasce[q.pieno[1]]) }}</p>
+  {% call(c) g.settimana(q.ruota, nomi_giorni, _("Partite per giorno e fascia oraria")) %}{{ nomi_giorni[c.giorno] }} {{ nomi_fasce[c.fascia] }}: {{ ngettext("%(num)s partita", "%(num)s partite", c.quante) }}{% if c.quante %}, {{ _("%(media)s a settimana", media=q.a_settimana(c.quante)|decimale) }}{% endif %}{% endcall %}
+</section>
+{% endmacro %}
+
+{% macro tavoli(elenco) %}
+<section class="c7-card c7-stat--6">
+  <h2>{{ _("I tavoli nelle gare") }}</h2>
+  <p class="c7-stat__nota">{{ _("Partite di gara per tavolo. Le sfide non dicono su quale tavolo si gioca.") }}</p>
+  <div class="c7-tavoli" style="--colonne:{{ 2 if elenco|length in (2, 4) else 3 }}">
+    {% for t in elenco %}
+    <div class="c7-tavoli__uno" style="--tono:{{ t.tono }}%">
+      <span class="c7-tavoli__panno"><b>{{ t.partite }}</b></span>
+      <span class="c7-stat__nota">{{ _("Tavolo %(nome)s", nome=t.nome) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro composizione(c) %}
+<section class="c7-card c7-stat--5">
+  <h2>{{ _("Gare e sfide") }}</h2>
+  <p class="c7-stat__nota">{{ ngettext("%(num)s partita nel periodo.", "%(num)s partite nel periodo.", c.partite) }}</p>
+  {% set quota = c.quota_di_gara %}
+  {% if quota is not none %}{{ g.anelli(quota, 100 - quota) }}{% endif %}
+  <div class="c7-stat__due c7-stat__due--nudo">
+    <div><span class="c7-num-lg">{{ quota ~ '%' if quota is not none else c.di_gara }}</span><span class="c7-stat__nota">{{ _("di gara, fuori") if quota is not none else _("di gara") }}</span></div>
+    <div><span class="c7-num-lg">{{ (100 - quota) ~ '%' if quota is not none else c.sfide }}</span><span class="c7-stat__nota">{{ _("sfide, dentro") if quota is not none else _("sfide") }}</span></div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro gare(o) %}
+<section class="c7-card c7-stat--7">
+  <h2>{{ ngettext("%(num)s gara ospitata", "%(num)s gare ospitate", o.quante) }}</h2>
+  {% if o.quante %}
+  <p class="c7-stat__nota">{{ _("In media %(iscritti)s iscritti.", iscritti=o.iscritti_in_media) }}
+    {%- if o.prime_volte %} {{ ngettext("%(num)s persona ha giocato qui per la prima volta in una gara.", "%(num)s persone hanno giocato qui per la prima volta in una gara.", o.prime_volte) }}{% endif %}</p>
+  {% for riga in o.ultime %}
+  <a class="c7-stat__riga" href="{{ url_for('admin.competition.gara_detail', gara_id=riga.gara.id) }}">
+    <span class="c7-stat__chi"><b>{{ riga.gara.display_name }}</b><span class="c7-stat__nota">{{ riga.gara.date|dateformat('d MMM y') }}{% if riga.di %} · {{ riga.di }}{% endif %}</span></span>
+    <span class="c7-num-lg" aria-label="{{ ngettext('%(num)s iscritto', '%(num)s iscritti', riga.iscritti) }}">{{ riga.iscritti }}</span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+  {% else %}
+  <p class="c7-stat__nota">{{ _("Nel periodo nessuna gara conclusa si è giocata qui.") }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack">
+  <div class="c7-stat-barra">
+    {% with sezione='come_va' %}{% include "components/_sala_sezioni.html" %}{% endwith %}
+    <div class="c7-chips">
+      {% for uno in periodi %}
+      <a class="c7-chip{{ ' is-on' if uno == periodo }}" href="{{ url_for('admin.venue.come_va', venue_id=venue.id, periodo=uno.value) }}"{% if uno == periodo %} aria-current="true"{% endif %}>{{ uno.nome }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% if pagina.vuota %}
+  <div class="c7-empty">
+    <div class="c7-empty__ico"><i class="fas fa-chart-line"></i></div>
+    <div class="c7-empty__title">{{ _("Ancora niente da raccontare") }}</div>
+    <p class="c7-empty__text">{{ _("Qui si contano le partite di gara e le sfide confermate giocate nella tua sala. Nel periodo non ce ne sono.") }}</p>
+  </div>
+  {% else %}
+  <div class="c7-stat">
+    {{ persone(pagina.persone) }}
+    {{ frequenza(pagina.frequenza) }}
+    {{ quando(pagina.quando, 'c7-stat--6' if pagina.tavoli else 'c7-stat--12') }}
+    {% if pagina.tavoli %}{{ tavoli(pagina.tavoli) }}{% endif %}
+    {{ composizione(pagina.composizione) }}
+    {{ gare(pagina.gare) }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

@@ -565,6 +565,11 @@ shots:
     as: Marco Rossi
     caption: "La scheda di una sala: indirizzo, tavoli, contatti e chi ci gioca."
 
+  - id: sala-come-va
+    route: /admin/venues/1/come-va
+    as: admin
+    caption: "«Come va» una sala: le persone diverse, chi torna e quando si gioca."
+
   - id: disponibilita
     route: /match/availability
     as: Giulia Conti

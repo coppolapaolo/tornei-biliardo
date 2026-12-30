@@ -144,6 +144,10 @@ msgid "%(delta)s nel periodo"
 msgstr ""
 
 #, python-format
+msgid "%(delta)s su %(mese)s, negli stessi giorni"
+msgstr ""
+
+#, python-format
 msgid "%(delta)s sugli stessi esercizi"
 msgstr ""
 
@@ -346,6 +350,10 @@ msgstr ""
 
 #, python-format
 msgid "%(lato)s: quanti su %(n)s?"
+msgstr ""
+
+#, python-format
+msgid "%(media)s a settimana"
 msgstr ""
 
 #, python-format
@@ -1228,6 +1236,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s gara ospitata"
+msgid_plural "%(num)s gare ospitate"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s giocata"
 msgid_plural "%(num)s giocate"
 msgstr[0] ""
@@ -1368,6 +1382,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s partita nel periodo."
+msgid_plural "%(num)s partite nel periodo."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s persa"
 msgid_plural "%(num)s perse"
 msgstr[0] ""
@@ -1386,8 +1406,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s persona ha giocato qui per la prima volta in una gara."
+msgid_plural "%(num)s persone hanno giocato qui per la prima volta in una gara."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s persona ha provato i suoi esercizi"
 msgid_plural "%(num)s persone hanno provato i suoi esercizi"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s persona nel periodo."
+msgid_plural "%(num)s persone nel periodo."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2103,6 +2135,9 @@ msgid "Abilita le prove di abilità individuali nelle gare del campionato"
 msgstr ""
 
 msgid "Abilità"
+msgstr ""
+
+msgid "Abituale vuol dire almeno un giorno al mese, in media."
 msgstr ""
 
 msgid "Accedi"
@@ -3908,6 +3943,9 @@ msgstr ""
 msgid "Chi spacca?"
 msgstr ""
 
+msgid "Chi torna"
+msgstr ""
+
 msgid "Chi torna alla gara dopo"
 msgstr ""
 
@@ -4443,6 +4481,9 @@ msgid "Come stanno"
 msgstr ""
 
 msgid "Come ti chiami?"
+msgstr ""
+
+msgid "Come va"
 msgstr ""
 
 msgid "Come va il sito"
@@ -7187,6 +7228,9 @@ msgstr ""
 msgid "Gare e campionati conclusi"
 msgstr ""
 
+msgid "Gare e sfide"
+msgstr ""
+
 msgid "Gare giocate, almeno"
 msgstr ""
 
@@ -8191,6 +8235,9 @@ msgid ""
 "scadenza restano modificabili fino all’avvio della gara."
 msgstr ""
 
+msgid "I tavoli nelle gare"
+msgstr ""
+
 msgid "I tavoli usati, nell’ordine di assegnazione."
 msgstr ""
 
@@ -8501,6 +8548,12 @@ msgstr ""
 msgid ""
 "Il modulo che hai inviato non era più valido: succede con una pagina "
 "rimasta aperta a lungo o ripescata dalla cronologia."
+msgstr ""
+
+#, python-format
+msgid ""
+"Il momento più pieno: %(giorno)s %(fascia)s. Uno spicchio è un giorno, "
+"verso l'esterno si fa tardi."
 msgstr ""
 
 msgid ""
@@ -9427,6 +9480,10 @@ msgid "In lista d'attesa"
 msgstr ""
 
 #, python-format
+msgid "In media %(iscritti)s iscritti."
+msgstr ""
+
+#, python-format
 msgid ""
 "In modalità 'esatto numero', il totale dei triangoli (%(totale)s) deve "
 "essere esattamente %(n)s!"
@@ -9852,7 +9909,6 @@ msgid ""
 "si può rimandare."
 msgstr ""
 
-#, python-format
 msgid "Iscritti per gara"
 msgstr ""
 
@@ -10519,6 +10575,9 @@ msgid "La leggono i due giocatori nell'avviso e nella pagina della partita."
 msgstr ""
 
 msgid "La linea compare con partite in almeno tre giorni diversi del periodo."
+msgstr ""
+
+msgid "La linea compare dal terzo mese in cui si gioca."
 msgstr ""
 
 msgid "La linea sale quando vinci e scende quando perdi"
@@ -12061,6 +12120,9 @@ msgid ""
 "e rifai la modifica."
 msgstr ""
 
+msgid "Nel periodo nessuna gara conclusa si è giocata qui."
+msgstr ""
+
 #, python-format
 msgid "Nel periodo prima: %(n)s"
 msgstr ""
@@ -12996,7 +13058,6 @@ msgid ""
 "tornare indietro si azzera quella partita dalla sua card."
 msgstr ""
 
-#, python-format
 msgid "Non si vedono da due gare"
 msgstr ""
 
@@ -13897,6 +13958,9 @@ msgstr ""
 msgid "Partite di gara"
 msgstr ""
 
+msgid "Partite di gara per tavolo. Le sfide non dicono su quale tavolo si gioca."
+msgstr ""
+
 msgid "Partite finite"
 msgstr ""
 
@@ -13905,6 +13969,9 @@ msgstr ""
 
 #, python-format
 msgid "Partite normali: %(n)s"
+msgstr ""
+
+msgid "Partite per giorno e fascia oraria"
 msgstr ""
 
 msgid "Partite recenti"
@@ -14174,6 +14241,12 @@ msgid "Persone attive per settimana"
 msgstr ""
 
 msgid "Persone diverse"
+msgstr ""
+
+msgid "Persone diverse mese per mese"
+msgstr ""
+
+msgid "Persone diverse questo mese"
 msgstr ""
 
 msgid "Persone entrate"
@@ -15186,6 +15259,9 @@ msgstr ""
 msgid "Quando qualcuno ti sfida lo saprai così."
 msgstr ""
 
+msgid "Quando si gioca"
+msgstr ""
+
 msgid "Quando si gioca il playoff"
 msgstr ""
 
@@ -15787,6 +15863,11 @@ msgid "Qui gli avvisi sono spenti"
 msgstr ""
 
 msgid "Qui i cookie funzionano"
+msgstr ""
+
+msgid ""
+"Qui si contano le partite di gara e le sfide confermate giocate nella tua"
+" sala. Nel periodo non ce ne sono."
 msgstr ""
 
 msgid "Qui si risponde solo per i giocatori fittizi: gli altri rispondono da soli"
@@ -17187,6 +17268,9 @@ msgid_plural "Scende di %(num)d posizioni"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Scheda"
+msgstr ""
+
 #, python-format
 msgid "Scheda aggiornata il %(quando)s da %(nome)s."
 msgstr ""
@@ -18542,6 +18626,9 @@ msgstr ""
 msgid "Solo le sfide completate permettono di giocarne un'altra."
 msgstr ""
 
+msgid "Solo numeri: i nomi delle persone non si vedono."
+msgstr ""
+
 msgid "Solo per distanze 2-7."
 msgstr ""
 
@@ -19149,6 +19236,10 @@ msgstr ""
 msgid "Tavolo %(id)s"
 msgstr ""
 
+#, python-format
+msgid "Tavolo %(nome)s"
+msgstr ""
+
 msgid "Tavolo 4, panno lento. Stecca nuova."
 msgstr ""
 
@@ -19460,6 +19551,9 @@ msgid ""
 msgstr ""
 
 msgid "Tocca la bilia da tirare e trascina verso la mira."
+msgstr ""
+
+msgid "Tocca la linea per leggere un mese."
 msgstr ""
 
 msgid "Tocca la linea per leggerla."
@@ -20467,7 +20561,6 @@ msgid ""
 "leggerla."
 msgstr ""
 
-#, python-format
 msgid "Una bilia è una persona. Tocca una gara per leggerla."
 msgstr ""
 
@@ -21236,6 +21329,11 @@ msgstr ""
 msgid "a tempo"
 msgstr ""
 
+msgid "abituale"
+msgid_plural "abituali"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "acchito"
 msgstr ""
 
@@ -21725,6 +21823,12 @@ msgstr ""
 msgid "dalla più vecchia"
 msgstr ""
 
+msgid "dalle 17 alle 20"
+msgstr ""
+
+msgid "dalle 20 alle 22"
+msgstr ""
+
 msgid "data da decidere"
 msgstr ""
 
@@ -21765,6 +21869,12 @@ msgid "di cui %(n)s break and run"
 msgstr ""
 
 msgid "di fila imbucate"
+msgstr ""
+
+msgid "di gara"
+msgstr ""
+
+msgid "di gara, fuori"
 msgstr ""
 
 msgid "di media"
@@ -21821,6 +21931,9 @@ msgstr ""
 msgid "distanze diverse per turno"
 msgstr ""
 
+msgid "domenica"
+msgstr ""
+
 #, python-format
 msgid "dopo %(gare)s"
 msgstr ""
@@ -21831,6 +21944,9 @@ msgstr ""
 
 #, python-format
 msgid "dopo la gara %(num)s"
+msgstr ""
+
+msgid "dopo le 22"
 msgstr ""
 
 msgid "dove aiutare una community a partire"
@@ -22202,6 +22318,9 @@ msgid "giorno di allenamento"
 msgid_plural "giorni di allenamento"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "giovedì"
+msgstr ""
 
 msgid "girone unico"
 msgstr ""
@@ -22680,6 +22799,9 @@ msgstr ""
 msgid "locandina, indirizzo pubblico, link esterno"
 msgstr ""
 
+msgid "lunedì"
+msgstr ""
+
 msgid "lungo"
 msgstr ""
 
@@ -22703,6 +22825,9 @@ msgstr[1] ""
 
 #, python-format
 msgid "mandata il %(giorno)s: %(chi)s non ha ancora risposto"
+msgstr ""
+
+msgid "martedì"
 msgstr ""
 
 msgid "massimo"
@@ -22739,6 +22864,9 @@ msgid "medio"
 msgstr ""
 
 msgid "meno di un minuto"
+msgstr ""
+
+msgid "mercoledì"
 msgstr ""
 
 msgid "mesi fa"
@@ -22947,6 +23075,9 @@ msgstr ""
 msgid "ogni set esattamente %(n)s triangoli"
 msgstr ""
 
+msgid "ogni tanto"
+msgstr ""
+
 msgid ""
 "ognuno incontra tutti gli altri del suo girone; i gironi giocano in "
 "parallelo"
@@ -23098,6 +23229,9 @@ msgstr ""
 
 #, python-format
 msgid "prima %(n)s"
+msgstr ""
+
+msgid "prima delle 17"
 msgstr ""
 
 msgid "prima di confermare l'email"
@@ -23342,6 +23476,9 @@ msgstr ""
 msgid "runout"
 msgstr ""
 
+msgid "sabato"
+msgstr ""
+
 #, python-format
 msgid "sale di %(n)s"
 msgstr ""
@@ -23436,6 +23573,12 @@ msgid "settimana %(n)s di %(tot)s"
 msgstr ""
 
 msgid "settimane"
+msgstr ""
+
+msgid "sfide"
+msgstr ""
+
+msgid "sfide, dentro"
 msgstr ""
 
 msgid "si chiudono a tavolino anche quelle"
@@ -23848,6 +23991,10 @@ msgstr ""
 msgid "una settimana fa, a quest'ora: %(n)s"
 msgstr ""
 
+#, python-format
+msgid "una volta sola"
+msgstr ""
+
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"
 msgstr ""
 
@@ -23866,6 +24013,9 @@ msgstr ""
 
 #, python-format
 msgid "varianti: %(labels)s"
+msgstr ""
+
+msgid "venerdì"
 msgstr ""
 
 msgid "verificata"
