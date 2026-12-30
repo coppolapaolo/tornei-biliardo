@@ -841,6 +841,18 @@ Sono di chi le apre, e nascono dalle partite (ADR-111). Regole, tutte del 2026-1
 - Le **ore** sono quelle delle sedute chiuse. Una seduta più lunga di **8 ore** è stata dimenticata aperta e non conta.
 - **Cosa dicono i numeri** sceglie al massimo tre fatti, quelli con lo scarto più grande in punti percentuali.
 
+##### Direzioni
+
+La sezione di chi organizza. Regole tutte del 2026-12-30 (ADR-128):
+
+- Compare a chi ha **concluso almeno una gara di cui è titolare**. Contano le stesse gare di «Gare dirette» nel profilo: niente prove, niente gare contestate, niente gare in cui si è solo co-direttori.
+- Gli **iscritti** comprendono chi si è ritirato a gara iniziata, non chi è rimasto in lista d'attesa. È **alla prima gara con te** chi non era mai stato iscritto a una tua gara conclusa, anche fuori dal periodo.
+- **Chi torna** è la parte degli iscritti di una gara che c'era anche alla tua gara **successiva**. Chi dirige non si conta. Sotto i **5 iscritti** si mostrano i conti e non una percentuale.
+- **Non si vede da due gare** chi è venuto ad almeno **3** tue gare e manca alle ultime **2**. Non dipende dal periodo. Si leggono al massimo 5 nomi.
+- Le **finali dei playoff** hanno solo invitati: non contano per chi torna, per chi manca e per quando ci si iscrive.
+- Una **serata** va dalla prima partita cominciata all'ultima finita. Conta se dura **da 1 a 12 ore**, e «di solito» è la mediana da **3 serate** in su. Una partita sotto i **3 minuti** è stata scritta a cose fatte e non entra nella durata tipica.
+- Il **voto** è quello del profilo, da 5 giudizi. La linea è la media di tutti i giudizi fino a quella gara, con un punto ogni **3 giudizi nuovi**: di nessuno si può ricavare il voto.
+
 #### Avvisi sul telefono
 
 - **Ogni notifica dell'app arriva anche sul telefono** di chi ha attivato gli avvisi. Fanno eccezione le notifiche nate da una competizione di prova, che restano nell'app.

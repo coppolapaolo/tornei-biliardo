@@ -6236,6 +6236,41 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-anelli__giro { stroke: var(--c7-chart-soft); }
 .c7-anelli__quota--fuori { stroke: var(--c7-accent); }
 .c7-anelli__quota--dentro { stroke: var(--c7-accent-bright); }
+.c7-anelli--cifra circle { stroke-width: 9; }
+.c7-anelli--cifra text { font-family: var(--c7-font-mono); font-weight: 800; font-size: calc(24 * var(--c7-tpx-lento)); letter-spacing: -.05em; text-anchor: middle; fill: var(--c7-ink); }
+
+.c7-colonne, .c7-anticipo { display: block; width: 100%; max-width: 480px; margin: 16px auto 0; overflow: visible; }
+.c7-colonne text, .c7-anticipo text, .c7-serate text { font-size: calc(12 * var(--c7-tpx-lento)); font-weight: 700; text-anchor: middle; fill: var(--c7-ink-muted); }
+.c7-colonne rect, .c7-anticipo rect { fill: transparent; }
+.c7-colonne g, .c7-anticipo g { cursor: pointer; }
+.c7-colonne circle { fill: var(--c7-on-ink); }
+.c7-colonne .is-nuova { fill: var(--c7-accent-bright); }
+.c7-card--accent .c7-colonne text { fill: var(--c7-accent-dim); }
+.c7-colonne .is-on rect { fill: color-mix(in srgb, var(--c7-on-ink) 9%, transparent); }
+
+/* Da lg il disegno si allarga: le scritte restano della loro misura. */
+@media (min-width: 992px) { .c7-colonne text, .c7-anticipo text { font-size: calc(9 * var(--c7-tpx-lento)); } }
+
+.c7-serate { display: block; width: 100%; max-width: 340px; margin: 14px auto 0; overflow: visible; touch-action: manipulation; }
+.c7-serate path, .c7-serate circle { fill: none; }
+.c7-serate__ora { stroke: var(--c7-line); }
+.c7-serate__arco { stroke: var(--c7-chart-soft); stroke-linecap: round; transition: stroke var(--c7-dur-base) var(--c7-ease); }
+.c7-serate .is-on .c7-serate__arco { stroke: var(--c7-accent); }
+.c7-serate__corsia { stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.c7-serate .c7-serate__durata { display: none; font-family: var(--c7-font-mono); font-size: calc(24 * var(--c7-tpx-lento)); font-weight: 800; letter-spacing: -.05em; fill: var(--c7-ink); }
+.c7-serate .is-on .c7-serate__durata { display: block; }
+.c7-serate__passo { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 8px; text-align: center; }
+.c7-serate__passo button { min-height: 52px; border: 0; border-radius: var(--c7-r-control); background: var(--c7-sunken); color: var(--c7-ink); font-size: calc(18 * var(--c7-tpx-lento)); }
+.c7-serate__passo button:active { transform: scale(var(--c7-press)); transition-duration: 0ms; }
+.c7-serate__passo button:disabled { opacity: .35; }
+.c7-serate__voce { overflow-wrap: anywhere; font-size: calc(14 * var(--c7-tpx)); }
+.c7-serate__voce:not(.is-on) { display: none; }
+
+.c7-anticipo path { stroke: var(--c7-line); }
+.c7-anticipo circle { fill: var(--c7-accent); fill-opacity: .8; }
+.c7-anticipo .is-on circle { fill-opacity: 1; }
+.c7-anticipo text { text-anchor: start; }
+.c7-anticipo .is-ultimo { text-anchor: end; }
 
 /* --------------------------------------------------------------------------
    «Le tue statistiche» (ADR-111): una colonna sul telefono, dodici da lg.
@@ -6243,7 +6278,16 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-stat, .c7-stat__colonna { display: flex; flex-direction: column; gap: var(--c7-gap); min-width: 0; }
 .c7-stat h2 { margin: 0; font-size: calc(17 * var(--c7-tpx)); font-weight: 800; letter-spacing: -.02em; }
 .c7-stat-barra { display: flex; flex-direction: column; gap: 10px; margin: 0; }
-/* Quattro linguette in 360px: ognuna è larga quanto la sua parola. */
+/* Quattro linguette in 360px: ognuna è larga quanto la sua parola. Chi dirige
+   ne ha cinque: più strette, e se il testo è ingrandito scorrono. */
+.c7-stat-barra .c7-seg { overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 991.98px) {
+  .c7-stat-barra .c7-seg:has(:nth-child(5)) { gap: 1px; }
+  .c7-stat-barra .c7-seg:has(:nth-child(5)) .c7-seg__item { padding-inline: 5px; font-size: calc(12.5 * var(--c7-tpx)); letter-spacing: -.02em; }
+}
+@media (max-width: 374.98px) {
+  .c7-stat-barra .c7-seg:has(:nth-child(5)) .c7-seg__item { padding-inline: 3px; font-size: calc(12 * var(--c7-tpx)); }
+}
 .c7-stat-barra .c7-seg__item { flex: 1 1 auto; padding-inline: 6px; }
 .c7-stat__nota { display: block; margin: 2px 0 0; font-size: calc(12 * var(--c7-tpx)); font-weight: 600; line-height: 1.4; color: var(--c7-ink-muted); }
 .c7-card--accent .c7-stat__nota { color: var(--c7-accent-dim); }

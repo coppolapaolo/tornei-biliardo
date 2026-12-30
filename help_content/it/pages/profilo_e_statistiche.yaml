@@ -266,7 +266,28 @@ blocks:
       hanno dato i giocatori dopo le sue gare. Il voto compare da 5 giudizi in
       su; prima il profilo dice quanti ne mancano. Questi numeri li vede chi
       apre il profilo, anche con le statistiche nascoste: servono a chi decide
-      se iscriversi alla prossima gara.
+      se iscriversi alla prossima gara. Nel tuo profilo, **Com'è andata** apre
+      le statistiche delle tue gare.
+
+  - type: heading
+    id: direzioni
+    title: "Le statistiche di chi dirige"
+
+  - type: text
+    text: >-
+      Dalla prima gara che porti a termine, in **Le tue statistiche** c'è una
+      sezione in più, **Direzioni**. La vedi solo tu.
+
+  - type: shot
+    shot: statistiche-direzioni
+
+  - type: list
+    items:
+      - "**Iscrizioni** — una bilia per persona, una colonna per gara. Quelle azzurre sono alla prima gara con te."
+      - "**Chi torna alla gara dopo** — quanti iscritti si sono ripresentati la volta successiva, e i nomi di chi veniva e non si vede da due gare. Le finali a inviti non contano."
+      - "**Quanto durano le tue serate** — un arco per serata, dalla prima partita all'ultima. Cambi serata con le frecce o toccando il suo arco. Una serata compare se le partite sono state avviate e chiuse mentre si giocavano: con i risultati scritti tutti alla fine, l'orario non si sa."
+      - "**Quando si iscrivono** — quanti giorni prima arrivano le iscrizioni, e quanti si sono ritirati a gara iniziata o sono rimasti in lista d'attesa. Chi si cancella prima dell'avvio non lascia traccia."
+      - "**Il voto dei giocatori** — la media di tutti i giudizi, gara dopo gara. Si vede da 5 giudizi, e la linea si muove ogni tre giudizi nuovi: il voto di una persona non si può ricavare."
 
   - type: heading
     id: per_la_community

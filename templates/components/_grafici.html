@@ -442,3 +442,64 @@
   <text x="{{ t.larghezza }}" y="{{ t.altezza + 14 }}" text-anchor="end">{{ t.giornate[-1].giorno|dateformat('d MMM') }}</text>
 </svg>
 {% endmacro %}
+
+
+{# Una bilia per persona, una colonna per fatto: in basso chi c'era già, in
+   cima chi è nuovo. #}
+{% macro colonne(c, etichetta) %}
+<svg class="c7-colonne" viewBox="0 0 {{ c.larghezza }} {{ '%.1f'|format(c.altezza) }}" role="img"
+     aria-label="{{ etichetta }}: {% for colonna in c.colonne %}{{ colonna.pila.tutte }}{{ ', ' if not loop.last }}{% endfor %}">
+  {% for colonna in c.colonne %}
+  <g data-dice="{{ colonna.pila.testo }}">
+    <rect x="{{ '%.1f'|format(colonna.x - c.passo / 2) }}" y="0" width="{{ '%.1f'|format(c.passo) }}" height="{{ '%.1f'|format(c.altezza) }}"/>
+    {% for x, y in colonna.bilie %}<circle{% if loop.index > colonna.pila.gia_viste %} class="is-nuova"{% endif %} cx="{{ '%.1f'|format(x) }}" cy="{{ '%.1f'|format(y) }}" r="{{ '%.1f'|format(c.raggio) }}"/>{% endfor %}
+    {% if colonna.mese %}<text x="{{ '%.1f'|format(colonna.x) }}" y="{{ '%.1f'|format(c.altezza - 4) }}">{{ colonna.mese|dateformat('MMM') }}</text>{% endif %}
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+
+{# Un arco per serata; quella scelta è accesa e la sua durata sta al centro.
+   Si sceglie toccando la corsia (`static/js/serate.js`). `durate` è una scritta
+   per arco. #}
+{% macro serate(q, durate, etichetta) %}
+<svg class="c7-serate" viewBox="0 0 {{ q.larghezza }} {{ q.altezza }}" role="img" aria-label="{{ etichetta }}">
+  {% for segno, x, y, ora in q.ore %}
+  <path class="c7-serate__ora" d="{{ segno }}"/><text x="{{ '%.1f'|format(x) }}" y="{{ '%.1f'|format(y + 4) }}">{{ ora }}</text>
+  {% endfor %}
+  {% for arco in q.archi %}
+  <g class="{{ 'is-on' if loop.last }}" data-serata="{{ loop.index0 }}">
+    <path class="c7-serate__arco" d="{{ arco.tracciato }}" stroke-width="{{ '%.1f'|format(q.corsia - 3) }}"/>
+    <circle class="c7-serate__corsia" cx="{{ q.centro }}" cy="{{ q.centro }}" r="{{ '%.1f'|format(arco.raggio) }}" stroke-width="{{ '%.1f'|format(q.corsia) }}"/>
+    <text class="c7-serate__durata" x="{{ q.centro }}" y="{{ q.centro + 9 }}">{{ durate[loop.index0] }}</text>
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+
+{# Quanti giorni prima, una bilia per giorno: a destra il giorno stesso. #}
+{% macro anticipo(a, etichetta, prima, ultimo) %}
+<svg class="c7-anticipo" viewBox="0 0 {{ a.larghezza }} {{ a.altezza }}" role="img" aria-label="{{ etichetta }}">
+  <path d="M0 {{ a.linea }}H{{ a.larghezza }}"/>
+  {% for g in a.posti %}
+  <g data-dice="{{ caller(g)|trim }}">
+    <rect x="{{ '%.1f'|format(g.x - a.passo / 2) }}" y="0" width="{{ '%.1f'|format(a.passo) }}" height="{{ a.altezza }}"/>
+    {% if g.quanti %}<circle cx="{{ '%.1f'|format(g.x) }}" cy="{{ a.linea }}" r="{{ '%.1f'|format(g.raggio) }}"/>{% endif %}
+  </g>
+  {% endfor %}
+  <text x="0" y="{{ a.altezza - 4 }}">{{ prima }}</text>
+  <text class="is-ultimo" x="{{ a.larghezza }}" y="{{ a.altezza - 4 }}">{{ ultimo }}</text>
+</svg>
+{% endmacro %}
+
+
+{# Una quota sola, con la cifra dentro. #}
+{% macro anello(quota) %}
+<svg class="c7-anelli c7-anelli--cifra" viewBox="0 0 100 100" aria-hidden="true">
+  <circle class="c7-anelli__giro" cx="50" cy="50" r="43"/>
+  {% if quota %}<circle class="c7-anelli__quota c7-anelli__quota--fuori" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="{{ quota }} 100" transform="rotate(-90 50 50)"/>{% endif %}
+  <text x="50" y="58">{{ quota }}%</text>
+</svg>
+{% endmacro %}

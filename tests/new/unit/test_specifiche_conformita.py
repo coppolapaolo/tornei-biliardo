@@ -5365,6 +5365,39 @@ class TestStatistichePersonali:
         assert SEDUTA_PIU_LUNGA == timedelta(hours=8)
 
 
+class TestDirezioni:
+    """SPECIFICHE.md, «Statistiche personali», «Direzioni» (ADR-128)."""
+
+    def test_sotto_i_cinque_iscritti_niente_percentuale(self):
+        """«Sotto i **5 iscritti** si mostrano i conti e non una percentuale.»"""
+        from models.statistiche.direzioni import Ritorno
+
+        assert Ritorno(3, 4).percentuale is None
+        assert Ritorno(3, 5).percentuale == 60
+
+    def test_chi_non_si_vede_da_due_gare(self):
+        """«È venuto ad almeno **3** tue gare e manca alle ultime **2**.»"""
+        from models.statistiche.direzioni import GARE_DI_ASSENZA, MIN_VOLTE
+
+        assert (MIN_VOLTE, GARE_DI_ASSENZA) == (3, 2)
+
+    def test_una_serata_dura_da_una_a_dodici_ore(self):
+        """«Conta se dura **da 1 a 12 ore** […] da **3 serate** in su. Una
+        partita sotto i **3 minuti** […] non entra.»"""
+        from models.statistiche import direzioni
+
+        assert direzioni.SERATA_PIU_CORTA == 60
+        assert direzioni.SERATA_PIU_LUNGA == 720
+        assert direzioni.MIN_SERATE == 3
+        assert direzioni.PARTITA_PIU_CORTA == 3
+
+    def test_un_punto_del_voto_ogni_tre_giudizi(self):
+        """«Con un punto ogni **3 giudizi nuovi**.»"""
+        from models.statistiche.direzioni import GIUDIZI_PER_PUNTO
+
+        assert GIUDIZI_PER_PUNTO == 3
+
+
 class TestSfidaNonGiocata:
     """SPECIFICHE.md, «Sfida fissata e non giocata»."""
 

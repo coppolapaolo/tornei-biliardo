@@ -7,7 +7,9 @@ from datetime import date, timedelta
 
 import pytest
 
+from models.grafici.anticipo import GIORNI, anticipo
 from models.grafici.anno import MAX_TACCHE, SETTIMANE, quadrante
+from models.grafici.colonne import ALTEZZA_PIENA, RAGGIO_MASSIMO, Pila, colonne
 from models.grafici.filo import filo
 from models.grafici.linea import Campione, linea
 from models.grafici.scala import MEDIA_DI, Segno, scala
@@ -17,6 +19,7 @@ from models.grafici.pendenza import pendenza
 from models.grafici.radar import Voce, radar
 from models.grafici.rosa import rosa
 from models.grafici.sciame import COLONNE, Fatto, sciame
+from models.grafici.serate import quadrante_serate
 from models.grafici.ventaglio import RAGGIO, ventaglio
 
 pytestmark = pytest.mark.unit
@@ -278,3 +281,84 @@ class TestVentaglio:
         assert not disegno.sinistra.cifra_dentro
         assert disegno.destra.cifra_dentro
         assert disegno.sinistra.x < 0 < disegno.destra.x
+
+
+class TestColonne:
+    @staticmethod
+    def _pile(*persone: int):
+        return [
+            Pila(INIZIO + timedelta(days=20 * n), tutte - 1, 1, "")
+            for n, tutte in enumerate(persone)
+        ]
+
+    def test_senza_gare_non_c_e_un_disegno(self):
+        assert colonne([]) is None
+
+    def test_una_bilia_per_persona_dal_basso(self):
+        disegno = colonne(self._pile(3, 8))
+        assert disegno is not None
+        prima, seconda = disegno.colonne
+        assert (len(prima.bilie), len(seconda.bilie)) == (3, 8)
+        assert prima.bilie[0][1] == seconda.bilie[0][1]
+        assert prima.bilie[0][1] > prima.bilie[-1][1]
+        assert disegno.raggio == RAGGIO_MASSIMO
+
+    @pytest.mark.parametrize("persone, gare", [(16, 12), (64, 12), (128, 12), (64, 1)])
+    def test_con_molte_persone_si_affiancano_e_non_si_toccano(self, persone, gare):
+        disegno = colonne(self._pile(*[persone] * gare))
+        assert disegno is not None
+        bilie = [b for colonna in disegno.colonne for b in colonna.bilie]
+        assert len(bilie) == persone * gare
+        assert all(0 <= y - disegno.raggio for _x, y in bilie)
+        assert max(y for _x, y in bilie) <= ALTEZZA_PIENA
+        prima, *altre = disegno.colonne[0].bilie
+        assert all(math.dist(prima, b) > 2 * disegno.raggio for b in altre)
+        if gare > 1:
+            seconda = disegno.colonne[1].bilie
+            destra = max(x for x, _y in disegno.colonne[0].bilie)
+            assert destra + 2 * disegno.raggio < min(x for x, _y in seconda)
+
+    def test_il_mese_si_scrive_solo_quando_cambia(self):
+        disegno = colonne(self._pile(2, 2, 2))
+        assert disegno is not None
+        assert [c.mese is not None for c in disegno.colonne] == [True, False, True]
+
+
+class TestSerate:
+    def test_senza_orari_non_c_e_un_quadrante(self):
+        assert quadrante_serate([]) is None
+
+    def test_copre_dalla_prima_ora_all_ultima_oltre_la_mezzanotte(self):
+        disegno = quadrante_serate([(20 * 60 + 30, 24 * 60 + 40), (21 * 60, 23 * 60)])
+        assert disegno is not None
+        assert [ora for _segno, _x, _y, ora in disegno.ore] == [20, 21, 22, 23, 0, 1, 2]
+
+    def test_la_piu_recente_sta_all_esterno_e_le_corsie_non_si_toccano(self):
+        disegno = quadrante_serate([(1200, 1400)] * 8)
+        assert disegno is not None
+        raggi = [arco.raggio for arco in disegno.archi]
+        assert raggi == sorted(raggi)
+        assert raggi[1] - raggi[0] == pytest.approx(disegno.corsia)
+
+    def test_una_giornata_intera_non_scrive_tutte_le_ore(self):
+        disegno = quadrante_serate([(9 * 60, 20 * 60), (21 * 60, 26 * 60)])
+        assert disegno is not None
+        assert len(disegno.ore) <= 9
+
+
+class TestAnticipo:
+    def test_senza_iscrizioni_non_si_disegna(self):
+        assert anticipo({}) is None
+
+    def test_il_giorno_stesso_sta_a_destra_e_l_area_dice_il_numero(self):
+        disegno = anticipo({0: 4, 3: 1})
+        assert disegno is not None
+        per_giorno = {p.giorni: p for p in disegno.posti}
+        assert per_giorno[0].x > per_giorno[3].x > per_giorno[GIORNI].x
+        assert per_giorno[0].raggio == pytest.approx(2 * per_giorno[3].raggio)
+        assert per_giorno[1].raggio == 0
+
+    def test_chi_si_iscrive_molto_prima_sta_nell_ultimo_posto(self):
+        disegno = anticipo({GIORNI: 1, 40: 2})
+        assert disegno is not None
+        assert disegno.posti[0].quanti == 3
