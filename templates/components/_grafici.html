@@ -422,3 +422,23 @@
   {% endfor %}
 </svg>
 {% endmacro %}
+
+
+{# Per ogni giorno l'attesa tipica, piena, e quella lenta, vuota. #}
+{% macro tempi(t, etichetta, limite) %}
+<svg class="c7-tempi" viewBox="0 0 {{ t.larghezza }} {{ t.altezza + 16 }}" role="img" aria-label="{{ etichetta }}">
+  <path class="c7-tempi__limite" d="M0 {{ '%.1f'|format(t.y_limite) }}H{{ t.larghezza }}"/>
+  <text x="0" y="{{ '%.1f'|format(t.y_limite - 5) }}">{{ limite }}</text>
+  {% for g in t.giornate %}
+  {% set x = '%.1f'|format(g.x) %}
+  <g class="c7-tempi__giorno{{ ' is-oltre' if g.oltre }}" data-dice="{{ _('%(giorno)s: di solito %(tipica)s secondi, una volta su venti più di %(lenta)s', giorno=g.giorno|dateformat('d MMMM'), tipica=g.tipica|decimale(2), lenta=g.lenta|decimale(2)) }}">
+    <rect x="{{ '%.1f'|format(g.x - t.striscia / 2) }}" width="{{ '%.1f'|format(t.striscia) }}" height="{{ t.altezza }}"/>
+    <path d="M{{ x }} {{ '%.1f'|format(g.y_tipica) }}V{{ '%.1f'|format(g.y_lenta) }}"/>
+    <circle class="c7-tempi__lenta" cx="{{ x }}" cy="{{ '%.1f'|format(g.y_lenta) }}" r="4.5"/>
+    <circle class="c7-tempi__tipica" cx="{{ x }}" cy="{{ '%.1f'|format(g.y_tipica) }}" r="5"/>
+  </g>
+  {% endfor %}
+  <text x="0" y="{{ t.altezza + 14 }}">{{ t.giornate[0].giorno|dateformat('d MMM') }}</text>
+  <text x="{{ t.larghezza }}" y="{{ t.altezza + 14 }}" text-anchor="end">{{ t.giornate[-1].giorno|dateformat('d MMM') }}</text>
+</svg>
+{% endmacro %}

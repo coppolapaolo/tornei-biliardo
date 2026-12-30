@@ -6,10 +6,10 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from models.kpi.calendario import giorno_locale
-from models.visite.pagine import Pagina
+from models.visite.pagine import LettoreDiPagine, Pagina
 from models.visite.provenienza import Provenienza, provenienza_di
 from models.visite.registro import Richiesta
 
@@ -53,7 +53,7 @@ def e_un_programma(richiesta: Richiesta) -> bool:
 
 def conta_visite(
     richieste: Iterable[Richiesta],
-    pagina_di: Callable[[str], Optional[Pagina]],
+    pagina_di: LettoreDiPagine,
     nostro: str,
 ) -> Conti:
     """Le visite di chi non è entrato con un account, giorno per giorno.
@@ -85,7 +85,7 @@ def conta_visite(
 def _aggiorna(
     visita: _Visita,
     r: Richiesta,
-    pagina_di: Callable[[str], Optional[Pagina]],
+    pagina_di: LettoreDiPagine,
     nostro: str,
 ) -> None:
     if r.metodo != "GET" or r.stato != 200:

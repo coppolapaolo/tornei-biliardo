@@ -22,8 +22,10 @@ from models.kpi.misure import (
     SETTIMANE_DI_RITORNO,
 )
 from models.kpi.pagina import pagina_kpi
+from models.kpi.gare_e_sfide import dalla_gara_alla_sfida
 from models.kpi.periodo import Periodo
 from models.kpi.persone import GIORNI_DA_ATTIVO, Segmento, pagina_persone
+from models.kpi.salute import GIORNI_DEGLI_ERRORI, GIORNI_DI_GIOCO, pagina_salute
 from models.kpi.zone import PERSONE_PER_SETTIMANA, SETTIMANE_BUONE
 from utils import admin_required
 
@@ -99,6 +101,7 @@ def funzioni() -> str:
     return render_template(
         "admin/come_va/funzioni.html",
         pagina=pagina_funzioni(periodo, _funzione()),
+        gara_sfida=dalla_gara_alla_sfida(),
         periodo=periodo,
         periodi=list(Periodo),
         nomi_in_pagina=NOMI_IN_PAGINA,
@@ -116,6 +119,19 @@ def arrivi() -> str:
         pagina=pagina_arrivi(periodo),
         periodo=periodo,
         periodi=list(Periodo),
+    )
+
+
+@kpi_bp.route("/salute")
+@login_required
+@admin_required
+def salute() -> str:
+    """Attese, errori, lavori periodici, messaggi (ADR-127)."""
+    return render_template(
+        "admin/come_va/salute.html",
+        pagina=pagina_salute(),
+        giorni_degli_errori=GIORNI_DEGLI_ERRORI,
+        giorni_di_gioco=GIORNI_DI_GIOCO,
     )
 
 

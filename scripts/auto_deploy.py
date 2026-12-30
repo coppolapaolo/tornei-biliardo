@@ -74,6 +74,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Dict, Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from esito import annota  # noqa: E402
+
 # Configuration
 PROJECT_DIR = Path(__file__).parent.parent
 REMOTE = "origin"
@@ -584,5 +588,15 @@ def main():
     log("=" * 60)
 
 
+def main_con_esito():
+    """`main` esce con `sys.exit` quando il deploy si ferma: anche quello è un esito."""
+    try:
+        main()
+    except (Exception, SystemExit):
+        annota("codice", False)
+        raise
+    annota("codice", True, (git_head() or "")[:8])
+
+
 if __name__ == "__main__":
-    main()
+    main_con_esito()

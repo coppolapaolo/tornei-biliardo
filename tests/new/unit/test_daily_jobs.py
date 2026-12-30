@@ -29,7 +29,7 @@ def _load_runner():
 
 
 @pytest.fixture
-def runner(app):
+def runner(app, tmp_path, monkeypatch):
     """Runner con l'avvio dell'app sostituito da quella di test.
 
     `bootstrap_and_create_app` fa due cose in una — carica le env di
@@ -39,6 +39,7 @@ def runner(app):
     test non esistono e hanno i loro test in `test_prod_env.py`.
     """
     module = _load_runner()
+    monkeypatch.setitem(module.annota.__globals__, "CARTELLA", tmp_path / "lavori")
     with patch.object(module, "bootstrap_and_create_app", return_value=app):
         yield module
 

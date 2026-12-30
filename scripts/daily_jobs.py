@@ -52,6 +52,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 sys.path.insert(0, os.path.dirname(_HERE))
 
+from esito import annota  # noqa: E402
 from prod_env import bootstrap_and_create_app  # noqa: E402
 
 
@@ -164,6 +165,13 @@ def job_visite() -> str:
     )
 
 
+def job_salute() -> str:
+    """Tempi di risposta ed errori, dallo stesso registro (ADR-127)."""
+    from models.salute.service import SaluteService
+
+    return f"{len(SaluteService.aggiorna())} giorni misurati"
+
+
 JOBS = {
     "demand": ("Segnali-domanda: riconferma e scadenze", job_demand_signals),
     "prove": ("Competizioni di prova: avviso e scadenza", job_prove),
@@ -171,6 +179,7 @@ JOBS = {
     "match_proposals": ("Proposte di sfida: scadenze", job_match_proposals),
     "feedback": ("Segnalazioni: rispedizione e stati da GitHub", job_feedback),
     "visite": ("Visite: conteggi dal registro degli accessi", job_visite),
+    "salute": ("Salute: tempi ed errori dal registro degli accessi", job_salute),
 }
 
 
@@ -202,10 +211,13 @@ def main() -> int:
             try:
                 summary = run()
                 print(f"[ok]   {name}: {summary}")
+                annota(name, True, summary)
             except Exception as exc:
                 failed.append(name)
                 print(f"[FAIL] {name} ({description}): {exc}")
                 traceback.print_exc()
+                # Il tipo e basta: il messaggio può contenere dati di qualcuno.
+                annota(name, False, type(exc).__name__)
 
     print(f"\n{len(selected) - len(failed)}/{len(selected)} job completati")
     if failed:

@@ -27,6 +27,7 @@ from sqlalchemy import event
 from sqlalchemy.orm import Session
 
 from ..base import db
+from ..salute.consegne import Canale, annota_mancate
 from ..transaction.manager import transactional
 from .models import Notification
 from .push_kinds import UN_GIORNO, gruppo_di
@@ -179,6 +180,7 @@ def _avviso_di(notifica: Notification) -> Avviso:
 def _spedisci(consegne: List[tuple[PushSubscription, Avviso]]) -> int:
     arrivate = 0
     spariti = set()
+    mancate: List[str] = []
     for dispositivo, avviso in consegne:
         if dispositivo.id in spariti:
             continue
@@ -191,8 +193,11 @@ def _spedisci(consegne: List[tuple[PushSubscription, Avviso]]) -> int:
                 spariti.add(dispositivo.id)
             else:
                 logger.error("Avviso push rifiutato (stato %s): %s", stato, errore)
+                mancate.append(f"stato {stato}")
         except requests.RequestException as errore:
             logger.warning("Servizio di push non raggiunto: %s", type(errore).__name__)
+            mancate.append(type(errore).__name__)
+    annota_mancate(Canale.PUSH, mancate)
     if spariti:
         _togli(spariti)
     return arrivate

@@ -135,6 +135,7 @@ from .giudizio.models import GaraContesa, GiudizioAttivazione, GiudizioGara
 from .segnalazione.models import SegnalazioneContenuto
 from .storia.models import SettingsChange, SettingsChangeField
 from .storia.avvisi import SettingsNotice
+from .salute.models import ErroriDelGiorno, MancataConsegna, TempiDelGiorno
 from .visite.models import VisiteDelGiorno
 from .feedback.models import (
     FeedbackReport,
@@ -293,6 +294,9 @@ __all__ = [
     "SettingsChange",
     "SettingsChangeField",
     "SettingsNotice",
+    "ErroriDelGiorno",
+    "MancataConsegna",
+    "TempiDelGiorno",
     "VisiteDelGiorno",
     "FeedbackReport",
     "FeedbackStatus",

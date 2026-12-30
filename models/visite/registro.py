@@ -5,10 +5,12 @@ from __future__ import annotations
 import gzip
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import IO, Iterator, List, Optional
 from urllib.parse import parse_qs, urlsplit
+
+from models.kpi.calendario import giorno_locale, istante
 
 _RIGA = re.compile(
     r'(?P<ip>\S+) \S+ \S+ \[(?P<quando>[^\]]+)\] "(?P<metodo>[A-Z]+) (?P<indirizzo>\S+)'
@@ -69,14 +71,32 @@ def leggi_riga(riga: str) -> Optional[Richiesta]:
     )
 
 
-def leggi_registro(percorso: Path) -> Iterator[Richiesta]:
+class Registro:
     """Le richieste di tutti i file che il server conserva, dalla più vecchia."""
-    for file in file_del_registro(percorso):
-        with _apri(file) as righe:
-            for riga in righe:
-                richiesta = leggi_riga(riga)
-                if richiesta is not None:
-                    yield richiesta
+
+    def __init__(self, percorso: Path) -> None:
+        self._file = file_del_registro(percorso)
+        if not self._file:
+            raise FileNotFoundError(f"registro degli accessi non trovato: {percorso}")
+        self._prima: Optional[datetime] = None
+
+    def __iter__(self) -> Iterator[Richiesta]:
+        for file in self._file:
+            with _apri(file) as righe:
+                for riga in righe:
+                    richiesta = leggi_riga(riga)
+                    if richiesta is not None:
+                        self._prima = self._prima or richiesta.quando
+                        yield richiesta
+
+    def giorni_interi(self, al: date) -> List[date]:
+        """I giorni prima di ``al`` coperti dalla mezzanotte. Si sa dopo la lettura."""
+        if self._prima is None:
+            return []
+        giorno = giorno_locale(self._prima)
+        if self._prima > istante(giorno):
+            giorno += timedelta(days=1)
+        return [giorno + timedelta(days=n) for n in range((al - giorno).days)]
 
 
 def file_del_registro(percorso: Path) -> List[Path]:

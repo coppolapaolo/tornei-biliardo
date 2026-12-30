@@ -22,6 +22,9 @@
         {%- set uso = pagina.usi[i] -%}
         <a href="{{ url_for('admin.kpi.funzioni', funzione=uso.funzione.value, giorni=periodo.giorni) }}" aria-label="{{ uso.funzione.nome }}: {{ uso.provata }}">
         {%- endcall %}
+        {% if gara_sfida.su %}
+        <p class="c7-stat__nota mb-0">{{ _("Dalla gara alla sfida: %(quanti)s su %(su)s, da sempre, hanno giocato una sfida dopo la prima gara.", quanti=gara_sfida.quanti, su=gara_sfida.su) }}</p>
+        {% endif %}
       </section>
 
       <section>

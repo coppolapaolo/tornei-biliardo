@@ -16,6 +16,7 @@ from markupsafe import escape
 from config import Config
 
 from ..base import mail
+from ..salute.consegne import Canale, annota_mancate
 from ..user.models import User
 from ..user.tokens import UserToken
 
@@ -111,6 +112,7 @@ class EmailService:
             f"Failed to send email to {to_email}: {ultimo_errore} "
             f"(dopo {totale} tentativi)"
         )
+        annota_mancate(Canale.EMAIL, [type(ultimo_errore).__name__])
         return False
 
     @staticmethod
