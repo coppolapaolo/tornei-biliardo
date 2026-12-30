@@ -154,7 +154,7 @@
                     </div>
                     <div class="col-md-6">
                         <p><strong>{{ _("Tipi di Tavoli:") }}</strong></p>
-                        {% set table_types = stats.table_types %}
+                        {% set table_types = venue.get_table_types() %}
                         {% if table_types %}
                             <ul class="list-unstyled">
                                 {% for type in table_types %}
@@ -194,12 +194,12 @@
             </div>
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span>{{ _("Utenti Attivi:") }}</span>
-                    <span class="badge bg-primary fs-6">{{ stats.active_users_count }}</span>
+                    <span>{{ _("Giocatori") }}</span>
+                    <span class="badge bg-primary fs-6">{{ conto.giocatori }}</span>
                 </div>
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span>{{ _("Partite Giocate:") }}</span>
-                    <span class="badge bg-success fs-6">{{ stats.total_matches_played }}</span>
+                    <span>{{ _("Partite giocate") }}</span>
+                    <span class="badge bg-success fs-6">{{ conto.partite }}</span>
                 </div>
             </div>
         </div>

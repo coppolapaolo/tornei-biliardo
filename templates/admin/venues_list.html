@@ -31,7 +31,7 @@
                             <th>{{ _("Indirizzo") }}</th>
                             <th>{{ _("Città") }}</th>
                             <th>{{ _("Tavoli") }}</th>
-                            <th>{{ _("Utenti Attivi") }}</th>
+                            <th>{{ _("Giocatori") }}</th>
                             <th>{{ _("Partite") }}</th>
                             <th>{{ _("Gestore") }}</th>
                             <th>{{ _("Stato") }}</th>
@@ -41,7 +41,7 @@
                     <tbody>
                         {% for venue_data in venues_with_stats %}
                             {% set venue = venue_data.venue %}
-                            {% set stats = venue_data.stats %}
+                            {% set conto = venue_data.conto %}
                             {% set manager = venue_data.manager %}
                             {% set pending_requests = venue_data.pending_requests %}
                             <tr>
@@ -58,10 +58,10 @@
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <span class="badge bg-primary">{{ stats.active_users_count }}</span>
+                                    <span class="badge bg-primary">{{ conto.giocatori }}</span>
                                 </td>
                                 <td>
-                                    <span class="badge bg-secondary">{{ stats.total_matches_played }}</span>
+                                    <span class="badge bg-secondary">{{ conto.partite }}</span>
                                 </td>
                                 <td>
                                     {% if manager %}

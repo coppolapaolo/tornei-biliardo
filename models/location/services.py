@@ -215,51 +215,6 @@ class LocationService:
         return available_players
 
     @staticmethod
-    def get_location_statistics(halls: List[BilliardHall]) -> Dict[int, Dict[str, Any]]:
-        """Giocatori disponibili e sfide giocate di ogni sala, per id.
-
-        Due query per tutte le sale. Contano le sole sfide confermate
-        (ADR-083); quelle senza il collegamento alla sala, che sono le più
-        vecchie, si riconoscono dal nome.
-        """
-        from sqlalchemy import func
-
-        from ..certificazione import VISTA_PREDEFINITA, sfide_della_vista
-        from ..individual_match.models import IndividualMatch
-
-        attivi: Dict[int, int] = dict(
-            db.session.query(UserLocationAvailability.billiard_hall_id, func.count())
-            .filter(UserLocationAvailability.is_available.is_(True))
-            .group_by(UserLocationAvailability.billiard_hall_id)
-            .all()
-        )
-        per_id: Dict[int, int] = {}
-        per_nome: Dict[str, int] = {}
-        sfide = (
-            db.session.query(
-                IndividualMatch.billiard_hall_id,
-                IndividualMatch.location,
-                func.count(),
-            )
-            .filter(sfide_della_vista(VISTA_PREDEFINITA))
-            .group_by(IndividualMatch.billiard_hall_id, IndividualMatch.location)
-        )
-        for hall_id, nome, quante in sfide:
-            if hall_id is not None:
-                per_id[hall_id] = per_id.get(hall_id, 0) + quante
-            elif nome:
-                per_nome[nome] = per_nome.get(nome, 0) + quante
-
-        return {
-            hall.id: {
-                "active_users_count": attivi.get(hall.id, 0),
-                "total_matches_played": per_id.get(hall.id, 0)
-                + per_nome.get(hall.name, 0),
-            }
-            for hall in halls
-        }
-
-    @staticmethod
     @transactional(domain="location")
     def update_billiard_hall(
         hall_id: int, *, autore: Any = None, **campi: Any
