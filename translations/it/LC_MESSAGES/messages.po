@@ -1312,6 +1312,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s nuovo account nello stesso periodo"
+msgid_plural "%(num)s nuovi account nello stesso periodo"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s pari"
 msgid_plural "%(num)s pari"
 msgstr[0] ""
@@ -1472,6 +1478,12 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s vinta"
 msgid_plural "%(num)s vinte"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s visita"
+msgid_plural "%(num)s visite"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2081,6 +2093,9 @@ msgstr ""
 msgid "Accessi nel periodo"
 msgstr ""
 
+msgid "Accesso"
+msgstr ""
+
 msgid "Accesso negato"
 msgstr ""
 
@@ -2509,6 +2524,9 @@ msgstr ""
 msgid "Altre info utili..."
 msgstr ""
 
+msgid "Altre pagine"
+msgstr ""
+
 msgid "Altre partite del turno"
 msgstr ""
 
@@ -2519,6 +2537,9 @@ msgid "Altri esami"
 msgstr ""
 
 msgid "Altri giorni"
+msgstr ""
+
+msgid "Altri siti"
 msgstr ""
 
 msgid "Altrimenti si giocano tutti i set previsti."
@@ -2559,6 +2580,9 @@ msgid "Ancora"
 msgstr ""
 
 msgid "Ancora nessun amico"
+msgstr ""
+
+msgid "Ancora nessun conteggio"
 msgstr ""
 
 msgid "Ancora nessun esercizio: senza, l'esame non è sostenibile."
@@ -2895,6 +2919,9 @@ msgid ""
 "illegale."
 msgstr ""
 
+msgid "Arrivi"
+msgstr ""
+
 #, python-format
 msgid "Arrivi %(lato)s"
 msgstr ""
@@ -2905,6 +2932,9 @@ msgstr ""
 
 #, python-format
 msgid "Arrivi %(lungo)s, e %(lato)s"
+msgstr ""
+
+msgid "Arrivi - Admin"
 msgstr ""
 
 #, python-format
@@ -2974,6 +3004,9 @@ msgstr ""
 
 #, python-format
 msgid "Attivare la sala %(name)s?"
+msgstr ""
+
+msgid "Attivazione dell'account"
 msgstr ""
 
 msgid "Attive e prossime"
@@ -3564,6 +3597,9 @@ msgstr ""
 msgid "Che cosa hai provato, e che cosa resta"
 msgstr ""
 
+msgid "Che cosa non si sa"
+msgstr ""
+
 msgid "Che cosa non va"
 msgstr ""
 
@@ -3836,6 +3872,11 @@ msgid "Chi è %(ruolo)s"
 msgstr ""
 
 msgid "Chi è avanti, partita per partita"
+msgstr ""
+
+msgid ""
+"Chi è il visitatore, e se è lo stesso di ieri. WhatsApp di solito non si "
+"dichiara, quindi sta insieme a chi scrive l'indirizzo."
 msgstr ""
 
 msgid "Chi è registrato sulla piattaforma"
@@ -4639,10 +4680,16 @@ msgstr ""
 msgid "Condividi «%(nome)s»"
 msgstr ""
 
+msgid "Condivisi dal sito"
+msgstr ""
+
 msgid "Conferma"
 msgstr ""
 
 msgid "Conferma Password"
+msgstr ""
+
+msgid "Conferma dell'email"
 msgstr ""
 
 msgid "Conferma il riscatto"
@@ -4816,6 +4863,10 @@ msgid ""
 msgstr ""
 
 msgid "Conta il migliore dei tentativi."
+msgstr ""
+
+#, python-format
+msgid "Contate dal %(dal)s al %(al)s."
 msgstr ""
 
 msgid "Contate dal disegno."
@@ -5175,6 +5226,9 @@ msgid "Da dove vengono"
 msgstr ""
 
 msgid "Da dove vengono gli errori"
+msgstr ""
+
+msgid "Da dove, e su che pagina"
 msgstr ""
 
 msgid "Da fare"
@@ -5838,7 +5892,13 @@ msgstr ""
 msgid "Effetto, stecca e cosa si vede"
 msgstr ""
 
+msgid "Elenco dei campionati"
+msgstr ""
+
 msgid "Elenco del campionato: le modifiche valgono per tutte le sue gare."
+msgstr ""
+
+msgid "Elenco delle gare"
 msgstr ""
 
 msgid "Elenco di questa gara."
@@ -6488,6 +6548,9 @@ msgid "Export GDPR Pronto"
 msgstr ""
 
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
+msgstr ""
+
+msgid "Facebook e social"
 msgstr ""
 
 msgid ""
@@ -7448,6 +7511,9 @@ msgid ""
 "delle due partite."
 msgstr ""
 
+msgid "Google e motori"
+msgstr ""
+
 msgid "Gratuita"
 msgstr ""
 
@@ -7861,6 +7927,9 @@ msgid "Ho un'idea"
 msgstr ""
 
 msgid "Home"
+msgstr ""
+
+msgid "Home della zona"
 msgstr ""
 
 msgid "I colpi di questa prova"
@@ -10937,6 +11006,9 @@ msgstr ""
 msgid "Le ore della giornata"
 msgstr ""
 
+msgid "Le pagine da cui si entra"
+msgstr ""
+
 msgid "Le partite"
 msgstr ""
 
@@ -11111,6 +11183,15 @@ msgid "Le ultime sedute"
 msgstr ""
 
 msgid "Le ultime, la più recente a destra. Scure le vinte."
+msgstr ""
+
+msgid "Le visite di chi non ha un account, fino a ieri"
+msgstr ""
+
+msgid ""
+"Le visite si contano una volta al giorno, con i lavori giornalieri. Il "
+"primo conteggio recupera anche i giorni che il server conserva ancora, "
+"circa dieci."
 msgstr ""
 
 msgid "Le voci della scheda"
@@ -11386,7 +11467,6 @@ msgid ""
 "andata la finale, accanto la posizione nel girone."
 msgstr ""
 
-#, python-format
 msgid "Mai partiti"
 msgstr ""
 
@@ -12257,6 +12337,9 @@ msgstr ""
 msgid ""
 "Nessuna squadra in elenco. Le squadre si aggiungono qui, oppure nascono "
 "da sole quando un iscritto indica la propria."
+msgstr ""
+
+msgid "Nessuna visita in questo periodo."
 msgstr ""
 
 msgid "Nessuna — un tabellone solo"
@@ -13430,6 +13513,13 @@ msgstr ""
 msgid "Pagina del campionato"
 msgstr ""
 
+#, python-format
+msgid "Pagina di un campionato"
+msgstr ""
+
+msgid "Pagina di una gara"
+msgstr ""
+
 msgid "Pagina non trovata"
 msgstr ""
 
@@ -13739,6 +13829,9 @@ msgstr ""
 msgid "Password attuale errata o nuova password non valida."
 msgstr ""
 
+msgid "Password dimenticata"
+msgstr ""
+
 msgid "Password dimenticata?"
 msgstr ""
 
@@ -13837,6 +13930,11 @@ msgstr ""
 
 #, python-format
 msgid "Per quante settimane? Fra %(min)s e %(max)s."
+msgstr ""
+
+msgid ""
+"Per riconoscere un QR code, aggiungi ?da=qr in fondo all'indirizzo prima "
+"di stamparlo."
 msgstr ""
 
 msgid ""
@@ -14272,6 +14370,10 @@ msgid "Profilo"
 msgstr ""
 
 msgid "Profilo di"
+msgstr ""
+
+#, python-format
+msgid "Profilo di un giocatore"
 msgstr ""
 
 msgid "Profilo privato"
@@ -14792,6 +14894,9 @@ msgid "Può farlo solo chi cura questo contenuto."
 msgstr ""
 
 msgid "Può farlo solo chi gestisce la sala, o un amministratore."
+msgstr ""
+
+msgid "QR code"
 msgstr ""
 
 msgid "Qualcosa che vorresti trovare nell'app"
@@ -15710,6 +15815,9 @@ msgstr ""
 msgid "Registro dei risultati della gara"
 msgstr ""
 
+msgid "Registro di una gara"
+msgstr ""
+
 msgid "Registro…"
 msgstr ""
 
@@ -15733,6 +15841,12 @@ msgid "Regolamento del campionato"
 msgstr ""
 
 msgid "Regolamento di gara"
+msgstr ""
+
+msgid "Regolamento di un campionato"
+msgstr ""
+
+msgid "Regolamento di una gara"
 msgstr ""
 
 msgid "Regolamento e informazioni"
@@ -16325,6 +16439,10 @@ msgstr ""
 
 #, python-format
 msgid "Riscatto di %(nome)s"
+msgstr ""
+
+#, python-format
+msgid "Riscatto di un giocatore"
 msgstr ""
 
 msgid "Riscatto rifiutato."
@@ -18578,6 +18696,9 @@ msgstr ""
 msgid "Statistiche esercizi"
 msgstr ""
 
+msgid "Statistiche sulle visite"
+msgstr ""
+
 msgid "Stato"
 msgstr ""
 
@@ -18766,6 +18887,9 @@ msgid "Tabellone da %(s)s"
 msgstr ""
 
 msgid "Tabellone della partita"
+msgstr ""
+
+msgid "Tabellone di una gara"
 msgstr ""
 
 msgid "Tabellone finale"
@@ -19157,6 +19281,9 @@ msgid "Tocca per scambiare con la partita che occupa il tavolo"
 msgstr ""
 
 msgid "Tocca prima la bilia da tirare"
+msgstr ""
+
+msgid "Tocca un nastro per leggerlo."
 msgstr ""
 
 msgid "Tocca un punto per aprire la persona."
@@ -20255,6 +20382,13 @@ msgstr ""
 msgid "Una tacca è un giorno. Tocca una settimana per leggerla."
 msgstr ""
 
+msgid ""
+"Una volta al giorno contiamo le visite dal registro tecnico del server, "
+"che ne conserva circa dieci giorni. Salviamo solo quante visite arrivano,"
+" su quale pagina e da che tipo di sito, mai chi le ha fatte. Non usiamo "
+"cookie per questo, né servizi di altri."
+msgstr ""
+
 #, python-format
 msgid ""
 "Una zona è viva se ci giocano almeno %(persone)s persone in %(buone)s "
@@ -20720,6 +20854,9 @@ msgstr ""
 msgid "Vinto da"
 msgstr ""
 
+msgid "Visite"
+msgstr ""
+
 msgid "Vista Pubblica"
 msgstr ""
 
@@ -20809,6 +20946,9 @@ msgid "Vuoto: vale quello del campionato."
 msgstr ""
 
 msgid "Wagon wheel"
+msgstr ""
+
+msgid "WhatsApp e diretti"
 msgstr ""
 
 msgid "X"
@@ -21511,11 +21651,9 @@ msgstr[1] ""
 msgid "elenco del campionato"
 msgstr ""
 
-#, python-format
 msgid "email confermata"
 msgstr ""
 
-#, python-format
 msgid "email da confermare"
 msgstr ""
 

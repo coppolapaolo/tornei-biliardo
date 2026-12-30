@@ -231,6 +231,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/admin/kpi/` | GET | `admin.kpi.index` | `@admin_required` | UI page | I KPI, calcolati dai fatti (ADR-100) |
 | `/admin/kpi/andamento` | GET | `admin.kpi.andamento` | `@admin_required` | UI page | Una misura nel tempo, con i nomi (ADR-125) |
 | `/admin/kpi/andamento.csv` | GET | `admin.kpi.andamento_csv` | `@admin_required` | File | I nomi, in CSV |
+| `/admin/kpi/arrivi` | GET | `admin.kpi.arrivi` | `@admin_required` | UI page | Da dove vengono le visite di chi non ha un account (ADR-126) |
 | `/admin/kpi/funzioni` | GET | `admin.kpi.funzioni` | `@admin_required` | UI page | Che cosa si usa, e chi (ADR-125) |
 | `/admin/kpi/funzioni.csv` | GET | `admin.kpi.funzioni_csv` | `@admin_required` | File | I nomi, in CSV |
 | `/admin/kpi/persone` | GET | `admin.kpi.persone` | `@admin_required` | UI page | Tutti, uno per uno, e come stanno (ADR-125) |

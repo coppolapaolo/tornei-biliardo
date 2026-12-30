@@ -7,7 +7,7 @@
 
   document.querySelectorAll('[data-condividi]').forEach(function (bottone) {
     bottone.addEventListener('click', function () {
-      var dati = { text: bottone.dataset.condividi, url: location.origin + '/' };
+      var dati = { text: bottone.dataset.condividi, url: location.origin + '/?da=condiviso' };
       if (typeof navigator.share === 'function') {
         navigator.share(dati).catch(function () { /* foglio chiuso: va bene così */ });
         return;

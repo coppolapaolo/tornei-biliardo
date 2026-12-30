@@ -11,6 +11,7 @@ from flask_babel import gettext as _
 from flask_login import login_required
 
 from models.kpi.andamento import Misura, pagina_andamento
+from models.kpi.arrivi import pagina_arrivi
 from models.kpi.attivita import Funzione
 from models.kpi.calendario import oggi
 from models.kpi.chi import RigaPersona
@@ -104,6 +105,20 @@ def funzioni() -> str:
     )
 
 
+@kpi_bp.route("/arrivi")
+@login_required
+@admin_required
+def arrivi() -> str:
+    """Da dove vengono le visite di chi non ha un account (ADR-126)."""
+    periodo = _periodo(Periodo.MESE)
+    return render_template(
+        "admin/come_va/arrivi.html",
+        pagina=pagina_arrivi(periodo),
+        periodo=periodo,
+        periodi=list(Periodo),
+    )
+
+
 @kpi_bp.route("/funzioni.csv")
 @login_required
 @admin_required
@@ -117,10 +132,8 @@ def _misura() -> Misura:
     return request.args.get("misura", Misura.ATTIVI, type=Misura)
 
 
-def _periodo() -> Periodo:
-    return request.args.get(
-        "giorni", Periodo.TRE_MESI, type=lambda testo: Periodo(int(testo))
-    )
+def _periodo(di_solito: Periodo = Periodo.TRE_MESI) -> Periodo:
+    return request.args.get("giorni", di_solito, type=lambda testo: Periodo(int(testo)))
 
 
 def _funzione() -> Funzione | None:

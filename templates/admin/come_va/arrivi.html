@@ -1,0 +1,71 @@
+{# Da dove vengono le visite, e su che pagina (ADR-126). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+{% import "admin/come_va/_pezzi.html" as p with context %}
+
+{% block title %}{{ _("Arrivi - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Arrivi") }}{% endblock %}
+{% block page_sub %}{{ _("Le visite di chi non ha un account, fino a ieri") }}{% endblock %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'arrivi' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+  {% call(p2) p.scelta_periodo(periodi, periodo) %}{{ url_for('admin.kpi.arrivi', giorni=p2.giorni) }}{% endcall %}
+
+  {% if pagina.dal is none %}
+  <section class="c7-card">
+    <h2 class="h5 mb-1">{{ _("Ancora nessun conteggio") }}</h2>
+    <p class="mb-0">{{ _("Le visite si contano una volta al giorno, con i lavori giornalieri. Il primo conteggio recupera anche i giorni che il server conserva ancora, circa dieci.") }}</p>
+  </section>
+  {% else %}
+  <div class="c7-cols">
+    <section class="c7-card" data-grafico>
+      <h2 class="h5 mb-1">{{ _("Da dove, e su che pagina") }}</h2>
+      {% if pagina.totale %}
+      {{ g.nastri(pagina.nastri, _("Da dove, e su che pagina")) }}
+      <p class="c7-stat__frase" data-lettura aria-live="polite">{{ _("Tocca un nastro per leggerlo.") }}</p>
+      {% else %}
+      <p class="text-muted mb-0">{{ _("Nessuna visita in questo periodo.") }}</p>
+      {% endif %}
+    </section>
+
+    <div class="c7-stack">
+      <section class="c7-card">
+        <div class="c7-num-xl">{{ pagina.totale }}</div>
+        <div class="c7-rows__title">{{ _("Visite") }}</div>
+        <p class="c7-stat__nota">{{ p.rispetto_a(pagina.totale, pagina.prima) }}</p>
+        <a href="{{ url_for('admin.kpi.andamento', misura='nuovi', giorni=periodo.giorni) }}">{{ ngettext("%(num)s nuovo account nello stesso periodo", "%(num)s nuovi account nello stesso periodo", pagina.nuovi_account) }}</a>
+      </section>
+
+      {% if pagina.pagine %}
+      <section>
+        <h2 class="c7-kicker">{{ _("Le pagine da cui si entra") }}</h2>
+        <div class="c7-rows">
+          {% for riga in pagina.pagine %}
+          <div class="c7-rows__row">
+            <div class="c7-rows__main">
+              <div class="c7-rows__title">{{ riga.di or riga.pagina.nome }}</div>
+              {% if riga.di %}<div class="c7-rows__sub">{{ riga.pagina.nome }}</div>{% endif %}
+            </div>
+            <span class="c7-num-lg">{{ riga.visite }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="c7-card">
+        <h2 class="h5 mb-1">{{ _("Che cosa non si sa") }}</h2>
+        <p>{{ _("Chi è il visitatore, e se è lo stesso di ieri. WhatsApp di solito non si dichiara, quindi sta insieme a chi scrive l'indirizzo.") }}</p>
+        <p>{{ _("Per riconoscere un QR code, aggiungi ?da=qr in fondo all'indirizzo prima di stamparlo.") }}</p>
+        <p class="c7-stat__nota mb-0">{{ _("Contate dal %(dal)s al %(al)s.", dal=pagina.dal|dateformat('d MMMM y'), al=pagina.al|dateformat('d MMMM y')) }}</p>
+      </section>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

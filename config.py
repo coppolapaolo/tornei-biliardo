@@ -189,6 +189,12 @@ class Config:
             # valore — sviluppo, test — si ripiega sull'indirizzo della
             # richiesta (`utils/indirizzo_pubblico.py`).
             "PUBLIC_BASE_URL": os.environ.get("PUBLIC_BASE_URL") or None,
+            # Il registro degli accessi del server web (ADR-126): lo legge il
+            # lavoro giornaliero che conta le visite.
+            "ACCESS_LOG": (
+                os.environ.get("ACCESS_LOG")
+                or "/var/log/www.torneibiliardo.it.access.log"
+            ),
         }
 
 
