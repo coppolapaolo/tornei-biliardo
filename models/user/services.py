@@ -447,19 +447,3 @@ class DirectorRequestService:
         return UserPermissionService.process_director_request(
             request_id, admin_user, approve
         )
-
-
-class UserDeletionService:
-    """Service class for user deletion operations."""
-
-    @staticmethod
-    @transactional(domain="user")
-    def delete_user(user: User) -> None:
-        """
-        Delete a user through soft deletion.
-
-        Args:
-            user: User to delete
-        """
-        user.soft_delete()
-        # Transaction managed by @transactional decorator

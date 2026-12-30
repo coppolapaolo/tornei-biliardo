@@ -45,7 +45,7 @@ tornei-biliardo/
 │   │
 │   ├── user/                       # Utenti, ruoli, permessi, privacy
 │   │   ├── models.py              # User (soft delete), DirectorAssignment, VenueManagement
-│   │   ├── services.py            # UserService, UserDeletionService
+│   │   ├── services.py            # UserService
 │   │   ├── permission_service.py  # Gestione permessi RBAC
 │   │   ├── permissions.py         # Decoratori e helper
 │   │   ├── role_decorators.py     # @admin_required, @director_required, etc.

@@ -4,8 +4,7 @@
 from flask import render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user, logout_user
 
-from models import db, User
-from models.user.services import UserDeletionService
+from models.identita.eliminazione_service import EliminazioneService
 from utils import player_only
 
 from . import player_bp
@@ -18,7 +17,7 @@ from . import player_bp
 @player_only
 def delete_account():
     """Cancellazione account utente (self-service).
-    Conserva lo storico tramite soft delete."""
+    I dati personali spariscono, le partite giocate restano senza il nome."""
     if request.method == "GET":
         return render_template("player/delete_account.html")
 
@@ -36,13 +35,7 @@ def delete_account():
         return render_template("player/delete_account.html")
 
     try:
-        # Ensure current_user is properly typed as User
-        user_to_delete = db.session.get(User, current_user.id)
-        if not user_to_delete:
-            flash("Errore: utente non trovato.", "danger")
-            return render_template("player/delete_account.html")
-
-        UserDeletionService.delete_user(user_to_delete)
+        EliminazioneService.anonimizza(current_user.id)
         logout_user()  # Disconnette l'utente dopo la cancellazione
         flash(
             "Account eliminato. I tuoi dati restano anonimizzati nei registri.",
