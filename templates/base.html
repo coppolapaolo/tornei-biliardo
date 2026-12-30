@@ -193,9 +193,18 @@
             {% if current_user.is_authenticated %}
             <nav class="c7-side__group">
                 <span class="c7-side__grouplabel">{{ _('Generale') }}</span>
+                {% if current_user.is_admin %}
+                <a href="{{ url_for('dashboard.dashboard') }}" class="{{ 'is-active' if ep == 'dashboard.dashboard' or ep.startswith('admin.kpi.') }}">
+                    <i class="fas fa-chart-line"></i>{{ _('Come va il sito') }}
+                </a>
+                <a href="{{ url_for('dashboard.gare') }}" class="{{ 'is-active' if ep == 'dashboard.gare' }}">
+                    <i class="fas fa-trophy"></i>{{ _('Gare e campionati') }}
+                </a>
+                {% else %}
                 <a href="{{ url_for('dashboard.dashboard') }}" class="{{ 'is-active' if ep.startswith('dashboard.') }}">
                     <i class="fas fa-gauge"></i>{{ _('Dashboard') }}
                 </a>
+                {% endif %}
                 {% if nav_venues %}
                 <a href="{{ url_for('admin.venue.venues_list') }}" class="{{ 'is-active' if ep.startswith('admin.venue.') }}">
                     <i class="fas fa-warehouse"></i>{{ _('Sale Biliardo') }}
@@ -277,9 +286,6 @@
 
             <nav class="c7-side__group">
                 <span class="c7-side__grouplabel">{{ _('Community') }}</span>
-                <a href="{{ url_for('admin.kpi.index') }}" class="{{ 'is-active' if ep.startswith('admin.kpi.') }}">
-                    <i class="fas fa-chart-line"></i>KPI
-                </a>
                 <a href="{{ url_for('segnala.elenco') }}" class="{{ 'is-active' if ep.startswith('segnala.') }}">
                     <i class="fas fa-flag"></i>{{ _('Contenuti segnalati') }}
                 </a>

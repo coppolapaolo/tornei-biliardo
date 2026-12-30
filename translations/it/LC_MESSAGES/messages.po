@@ -777,6 +777,10 @@ msgid "%(n)s vinte"
 msgstr ""
 
 #, python-format
+msgid "%(n)s volte"
+msgstr ""
+
+#, python-format
 msgid "%(n)s volte a settimana, per %(s)s settimane"
 msgstr ""
 
@@ -1322,6 +1326,18 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s persa"
 msgid_plural "%(num)s perse"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s persona"
+msgid_plural "%(num)s persone"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s persona collegata adesso. Tocca un'ora per leggerla."
+msgid_plural "%(num)s persone collegate adesso. Tocca un'ora per leggerla."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2433,6 +2449,9 @@ msgstr ""
 msgid "Allenamento a schermo intero"
 msgstr ""
 
+msgid "Allenamento con gli esercizi"
+msgstr ""
+
 msgid "Allenamento e altro"
 msgstr ""
 
@@ -2440,9 +2459,6 @@ msgid "Allenamento in autonomia"
 msgstr ""
 
 msgid "Allenarmi con gli esercizi"
-msgstr ""
-
-msgid "Allenarsi con gli esercizi"
 msgstr ""
 
 msgid "Allenati"
@@ -2478,6 +2494,9 @@ msgid "Altri"
 msgstr ""
 
 msgid "Altri esami"
+msgstr ""
+
+msgid "Altri giorni"
 msgstr ""
 
 msgid "Altrimenti si giocano tutti i set previsti."
@@ -2869,6 +2888,9 @@ msgstr ""
 
 #, python-format
 msgid "Aspetta che %(p1)s e %(p2)s finiscano questo triangolo"
+msgstr ""
+
+msgid "Aspettano te"
 msgstr ""
 
 msgid "Aspetti una risposta"
@@ -3511,6 +3533,9 @@ msgstr ""
 msgid "Che cosa non va"
 msgstr ""
 
+msgid "Che cosa succede"
+msgstr ""
+
 msgid "Che cosa vuoi ottenere"
 msgstr ""
 
@@ -3771,9 +3796,6 @@ msgid "Chi è avanti, partita per partita"
 msgstr ""
 
 msgid "Chi è registrato sulla piattaforma"
-msgstr ""
-
-msgid "Chiedere una gara in zona"
 msgstr ""
 
 #, python-format
@@ -4266,6 +4288,9 @@ msgstr ""
 msgid "Come ti chiami?"
 msgstr ""
 
+msgid "Come va il sito"
+msgstr ""
+
 msgid "Come va, voce per voce"
 msgstr ""
 
@@ -4298,6 +4323,9 @@ msgid "Comincia una sfida con %(name)s"
 msgstr ""
 
 msgid "Community"
+msgstr ""
+
+msgid "Community - Admin"
 msgstr ""
 
 msgid "Compagni di squadra in gironi diversi"
@@ -5875,6 +5903,9 @@ msgstr ""
 msgid "Email di verifica reinviata a %(username)s."
 msgstr ""
 
+msgid "Email mai confermate"
+msgstr ""
+
 msgid "Email non ancora verificata"
 msgstr ""
 
@@ -6258,6 +6289,9 @@ msgstr ""
 msgid "Esercizi con il punteggio"
 msgstr ""
 
+msgid "Esercizi creati"
+msgstr ""
+
 msgid "Esercizi della gara"
 msgstr ""
 
@@ -6518,6 +6552,9 @@ msgstr ""
 msgid "Filtra"
 msgstr ""
 
+msgid "Filtra la cronaca"
+msgstr ""
+
 msgid "Filtra per avversario"
 msgstr ""
 
@@ -6726,6 +6763,10 @@ msgstr ""
 msgid "Fra i qualificati dei gironi"
 msgstr ""
 
+#, python-format
+msgid "Fra le %(da)s e le %(a)s: oggi %(oggi)s, di solito %(solito)s"
+msgstr ""
+
 msgid "Fra voi due"
 msgstr ""
 
@@ -6910,6 +6951,9 @@ msgstr ""
 msgid "Gare e campionati"
 msgstr ""
 
+msgid "Gare e campionati - Admin"
+msgstr ""
+
 msgid "Gare e campionati conclusi"
 msgstr ""
 
@@ -7032,12 +7076,6 @@ msgstr ""
 msgid "Gioca la tua prima gara"
 msgstr ""
 
-msgid "Giocare in gara"
-msgstr ""
-
-msgid "Giocare una sfida"
-msgstr ""
-
 msgid "Giocate"
 msgstr ""
 
@@ -7111,6 +7149,9 @@ msgid "Giocatori che hanno provato"
 msgstr ""
 
 msgid "Giocatori con disponibilità"
+msgstr ""
+
+msgid "Giocatori da riscattare"
 msgstr ""
 
 msgid "Giocatori dispari"
@@ -7209,6 +7250,9 @@ msgstr ""
 msgid ""
 "Giudica una gara solo chi l'ha giocata, a gara conclusa, e non chi la "
 "organizza o la dirige."
+msgstr ""
+
+msgid "Giudizi sulle gare"
 msgstr ""
 
 #, python-format
@@ -7707,6 +7751,9 @@ msgid "Hai vinto."
 msgstr ""
 
 msgid "Handicap"
+msgstr ""
+
+msgid "Hanno fatto qualcosa"
 msgstr ""
 
 #, python-format
@@ -9130,6 +9177,9 @@ msgstr ""
 msgid "In questa seduta non è stato segnato niente."
 msgstr ""
 
+msgid "In questi giorni niente."
+msgstr ""
+
 msgid ""
 "In questo campionato gli inviti sono già partiti: chi si qualifica non si"
 " cambia più."
@@ -9529,9 +9579,6 @@ msgstr ""
 msgid "Iscritto il"
 msgstr ""
 
-msgid "Iscriversi a una gara"
-msgstr ""
-
 msgid "Iscrivi"
 msgstr ""
 
@@ -9597,6 +9644,9 @@ msgstr ""
 msgid "Iscrizioni Programmate"
 msgstr ""
 
+msgid "Iscrizioni a una gara"
+msgstr ""
+
 msgid "Iscrizioni aperte"
 msgstr ""
 
@@ -9652,12 +9702,6 @@ msgid "Istruttore"
 msgstr ""
 
 msgid "Istruttore:"
-msgstr ""
-
-msgid "KPI"
-msgstr ""
-
-msgid "KPI - Admin"
 msgstr ""
 
 msgid "L'Elo è scivolato, ma la tua precisione al tavolo continua a crescere."
@@ -10157,6 +10201,9 @@ msgstr ""
 
 #, python-format
 msgid "La gestisce %(nome)s."
+msgstr ""
+
+msgid "La giornata"
 msgstr ""
 
 msgid ""
@@ -10796,6 +10843,9 @@ msgid "Le note delle sedute"
 msgstr ""
 
 msgid "Le note tornano tue."
+msgstr ""
+
+msgid "Le ore della giornata"
 msgstr ""
 
 msgid "Le partite"
@@ -12148,6 +12198,9 @@ msgstr ""
 msgid "Niente da aggiungere: gli iscritti sono già quelli."
 msgstr ""
 
+msgid "Niente da decidere."
+msgstr ""
+
 msgid "Niente da fare"
 msgstr ""
 
@@ -12912,6 +12965,9 @@ msgstr ""
 msgid "Nuova squadra"
 msgstr ""
 
+msgid "Nuovi account"
+msgstr ""
+
 #, python-format
 msgid ""
 "Nuovi iscritti arrivati a ogni tappa entro %(n)s giorni, per mese di "
@@ -12928,6 +12984,9 @@ msgid ""
 msgstr ""
 
 msgid "Nuovo Campionato"
+msgstr ""
+
+msgid "Nuovo account"
 msgstr ""
 
 msgid "Nuovo campionato"
@@ -12959,6 +13018,9 @@ msgstr ""
 msgid "Nuovo ruolo"
 msgstr ""
 
+msgid "Obiettivi di allenamento"
+msgstr ""
+
 msgid "Obiettivo indicativo. Il direttore puo' aggiungere o cancellare gare."
 msgstr ""
 
@@ -12985,6 +13047,9 @@ msgid "Oggi %(num)s riuscita su %(n)s."
 msgid_plural "Oggi %(num)s riuscite su %(n)s."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Oggi - Admin"
+msgstr ""
 
 #, python-format
 msgid "Oggi, %(num)s prova"
@@ -13209,9 +13274,6 @@ msgid "Organizza tu"
 msgstr ""
 
 msgid "Organizza una gara"
-msgstr ""
-
-msgid "Organizzare una gara"
 msgstr ""
 
 msgid "Orientamento"
@@ -13460,6 +13522,12 @@ msgid "Partite da confermare"
 msgstr ""
 
 msgid "Partite da rivedere"
+msgstr ""
+
+msgid "Partite di gara"
+msgstr ""
+
+msgid "Partite finite"
 msgstr ""
 
 msgid "Partite giocate"
@@ -13722,6 +13790,9 @@ msgid "Persone attive per settimana"
 msgstr ""
 
 msgid "Persone diverse"
+msgstr ""
+
+msgid "Persone entrate"
 msgstr ""
 
 msgid "Persone per settimana"
@@ -14360,10 +14431,10 @@ msgstr ""
 msgid "Provalo almeno una volta per poterlo votare"
 msgstr ""
 
-msgid "Provare un esame"
+msgid "Prove"
 msgstr ""
 
-msgid "Prove"
+msgid "Prove d'esame"
 msgstr ""
 
 msgid "Prove da spedire:"
@@ -14745,6 +14816,11 @@ msgid "Quante partite"
 msgstr ""
 
 msgid "Quante partite vinci. Fuori le gare, dentro le sfide."
+msgstr ""
+
+msgid ""
+"Quante persone hanno fatto qualcosa, ora per ora. In chiaro oggi, più "
+"scuro il solito delle ultime quattro settimane."
 msgstr ""
 
 msgid "Quante prove"
@@ -15399,6 +15475,9 @@ msgstr ""
 msgid "Recupero Password"
 msgstr ""
 
+msgid "Referti TPA"
+msgstr ""
+
 msgid "Referto"
 msgstr ""
 
@@ -15802,16 +15881,31 @@ msgstr ""
 msgid "Richieste da valutare"
 msgstr ""
 
+msgid "Richieste di amicizia"
+msgstr ""
+
+msgid "Richieste di direttore"
+msgstr ""
+
+msgid "Richieste di esaminatore"
+msgstr ""
+
 msgid "Richieste di gestione"
 msgstr ""
 
 msgid "Richieste di gestione sala"
 msgstr ""
 
+msgid "Richieste di gestire una sala"
+msgstr ""
+
 msgid "Richieste di riscatto"
 msgstr ""
 
 msgid "Richieste di ruolo"
+msgstr ""
+
+msgid "Richieste di una gara in zona"
 msgstr ""
 
 msgid "Richieste direttore di gara"
@@ -16687,6 +16781,9 @@ msgstr ""
 msgid "Schede di allenamento"
 msgstr ""
 
+msgid "Schede proposte agli allievi"
+msgstr ""
+
 msgid "Schermata"
 msgstr ""
 
@@ -16994,6 +17091,9 @@ msgstr ""
 msgid "Seduta, %(n)s di %(tot)s"
 msgstr ""
 
+msgid "Sedute con una scheda"
+msgstr ""
+
 msgid "Sedute di fila sopra la soglia"
 msgstr ""
 
@@ -17066,6 +17166,9 @@ msgstr ""
 msgid "Segnalazioni (GitHub)"
 msgstr ""
 
+msgid "Segnalazioni e idee sull'app"
+msgstr ""
+
 msgid "Segnalazioni ricevute"
 msgstr ""
 
@@ -17096,9 +17199,6 @@ msgid "Segui la partita"
 msgstr ""
 
 msgid "Segui una scheda di allenamento"
-msgstr ""
-
-msgid "Seguire una scheda"
 msgstr ""
 
 #, python-format
@@ -18047,6 +18147,9 @@ msgid ""
 msgstr ""
 
 msgid "Sono io: chiedi il riscatto"
+msgstr ""
+
+msgid "Sono le voci più recenti: con un filtro se ne vedono di più vecchie."
 msgstr ""
 
 msgid ""
@@ -19515,6 +19618,9 @@ msgstr ""
 msgid "Tutte le sfide"
 msgstr ""
 
+msgid "Tutte, anche concluse"
+msgstr ""
+
 msgid "Tutti"
 msgstr ""
 
@@ -19555,6 +19661,9 @@ msgid "Tutti i ruoli"
 msgstr ""
 
 msgid "Tutti i tuoi numeri"
+msgstr ""
+
+msgid "Tutto"
 msgstr ""
 
 msgid "Tutto bene"
@@ -21845,6 +21954,10 @@ msgstr ""
 msgid "la password viene invalidata e l'account non si ripristina"
 msgstr ""
 
+#, python-format
+msgid "la più vecchia è del %(giorno)s"
+msgstr ""
+
 msgid "la posizione al turno precedente"
 msgstr ""
 
@@ -23082,6 +23195,10 @@ msgid "una prova a punti, giocata a gara finita"
 msgstr ""
 
 msgid "una settimana"
+msgstr ""
+
+#, python-format
+msgid "una settimana fa, a quest'ora: %(n)s"
 msgstr ""
 
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"

@@ -810,6 +810,10 @@ msgid "%(n)s vinte"
 msgstr "%(n)s won"
 
 #, python-format
+msgid "%(n)s volte"
+msgstr "%(n)s times"
+
+#, python-format
 msgid "%(n)s volte a settimana, per %(s)s settimane"
 msgstr "%(n)s times a week, for %(s)s weeks"
 
@@ -1394,6 +1398,18 @@ msgid "%(num)s persa"
 msgid_plural "%(num)s perse"
 msgstr[0] "%(num)s lost"
 msgstr[1] "%(num)s lost"
+
+#, python-format
+msgid "%(num)s persona"
+msgid_plural "%(num)s persone"
+msgstr[0] "%(num)s person"
+msgstr[1] "%(num)s people"
+
+#, python-format
+msgid "%(num)s persona collegata adesso. Tocca un'ora per leggerla."
+msgid_plural "%(num)s persone collegate adesso. Tocca un'ora per leggerla."
+msgstr[0] "%(num)s person online now. Tap an hour to read it."
+msgstr[1] "%(num)s people online now. Tap an hour to read it."
 
 #, python-format
 msgid "%(num)s persona ha provato i suoi esercizi"
@@ -2571,6 +2587,9 @@ msgstr "Training"
 msgid "Allenamento a schermo intero"
 msgstr "Full-screen practice"
 
+msgid "Allenamento con gli esercizi"
+msgstr "Training with drills"
+
 msgid "Allenamento e altro"
 msgstr "Practice and more"
 
@@ -2579,9 +2598,6 @@ msgstr "Practice on your own"
 
 msgid "Allenarmi con gli esercizi"
 msgstr "Practice with drills"
-
-msgid "Allenarsi con gli esercizi"
-msgstr "Practicing with drills"
 
 msgid "Allenati"
 msgstr "Practise"
@@ -2619,6 +2635,9 @@ msgstr "Others"
 
 msgid "Altri esami"
 msgstr "Other exams"
+
+msgid "Altri giorni"
+msgstr "More days"
 
 msgid "Altrimenti si giocano tutti i set previsti."
 msgstr "Otherwise every scheduled set is played."
@@ -3018,6 +3037,9 @@ msgstr "Waiting"
 #, python-format
 msgid "Aspetta che %(p1)s e %(p2)s finiscano questo triangolo"
 msgstr "Wait for %(p1)s and %(p2)s to finish this rack"
+
+msgid "Aspettano te"
+msgstr "Waiting for you"
 
 msgid "Aspetti una risposta"
 msgstr "Waiting for an answer"
@@ -3681,6 +3703,9 @@ msgstr "What you have tried, and what is left"
 msgid "Che cosa non va"
 msgstr "What is wrong"
 
+msgid "Che cosa succede"
+msgstr "What is happening"
+
 msgid "Che cosa vuoi ottenere"
 msgstr "What do you want to achieve"
 
@@ -3979,9 +4004,6 @@ msgstr "Who is ahead, match by match"
 
 msgid "Chi è registrato sulla piattaforma"
 msgstr "Who is registered on the platform"
-
-msgid "Chiedere una gara in zona"
-msgstr "Asking for a tournament nearby"
 
 #, python-format
 msgid "Chiedi di diventare %(ruolo)s"
@@ -4511,6 +4533,9 @@ msgstr "How you are doing"
 msgid "Come ti chiami?"
 msgstr "What's your name?"
 
+msgid "Come va il sito"
+msgstr "How the site is doing"
+
 msgid "Come va, voce per voce"
 msgstr "Entry by entry"
 
@@ -4544,6 +4569,9 @@ msgstr "Start a match with %(name)s"
 
 msgid "Community"
 msgstr "Community"
+
+msgid "Community - Admin"
+msgstr "Community - Admin"
 
 msgid "Compagni di squadra in gironi diversi"
 msgstr "Teammates in different groups"
@@ -6229,6 +6257,9 @@ msgstr "Verification email sent. Check your inbox."
 msgid "Email di verifica reinviata a %(username)s."
 msgstr "Verification email resent to %(username)s."
 
+msgid "Email mai confermate"
+msgstr "Emails never confirmed"
+
 msgid "Email non ancora verificata"
 msgstr "Email not yet verified"
 
@@ -6614,6 +6645,9 @@ msgstr "Drills completed"
 msgid "Esercizi con il punteggio"
 msgstr "Scored drills"
 
+msgid "Esercizi creati"
+msgstr "Drills created"
+
 msgid "Esercizi della gara"
 msgstr "Tournament drills"
 
@@ -6890,6 +6924,9 @@ msgstr "Fill Competition"
 msgid "Filtra"
 msgstr "Filter"
 
+msgid "Filtra la cronaca"
+msgstr "Filter the timeline"
+
 msgid "Filtra per avversario"
 msgstr "Filter by opponent"
 
@@ -7116,6 +7153,10 @@ msgstr ""
 msgid "Fra i qualificati dei gironi"
 msgstr "Between the players who came through the groups"
 
+#, python-format
+msgid "Fra le %(da)s e le %(a)s: oggi %(oggi)s, di solito %(solito)s"
+msgstr "Between %(da)s:00 and %(a)s:00: today %(oggi)s, usually %(solito)s"
+
 msgid "Fra voi due"
 msgstr "Between you two"
 
@@ -7310,6 +7351,9 @@ msgstr "Playoff competitions"
 msgid "Gare e campionati"
 msgstr "Tournaments and championships"
 
+msgid "Gare e campionati - Admin"
+msgstr "Tournaments and championships - Admin"
+
 msgid "Gare e campionati conclusi"
 msgstr "Finished competitions and championships"
 
@@ -7444,12 +7488,6 @@ msgstr ""
 msgid "Gioca la tua prima gara"
 msgstr "Play your first competition"
 
-msgid "Giocare in gara"
-msgstr "Playing in a tournament"
-
-msgid "Giocare una sfida"
-msgstr "Playing a match"
-
 msgid "Giocate"
 msgstr "Played"
 
@@ -7527,6 +7565,9 @@ msgstr "Players who tried"
 
 msgid "Giocatori con disponibilità"
 msgstr "Players with availability"
+
+msgid "Giocatori da riscattare"
+msgstr "Players to claim"
 
 msgid "Giocatori dispari"
 msgstr "Odd number of players"
@@ -7632,6 +7673,9 @@ msgid ""
 msgstr ""
 "Only players who played a finished competition can review it, not those "
 "who organise or direct it."
+
+msgid "Giudizi sulle gare"
+msgstr "Tournament ratings"
 
 #, python-format
 msgid ""
@@ -8168,6 +8212,9 @@ msgstr "You won."
 
 msgid "Handicap"
 msgstr "Handicap"
+
+msgid "Hanno fatto qualcosa"
+msgstr "Did something"
 
 #, python-format
 msgid ""
@@ -9768,6 +9815,9 @@ msgstr "You recorded nothing in this session."
 msgid "In questa seduta non è stato segnato niente."
 msgstr "Nothing was recorded in this session."
 
+msgid "In questi giorni niente."
+msgstr "Nothing in these days."
+
 msgid ""
 "In questo campionato gli inviti sono già partiti: chi si qualifica non si"
 " cambia più."
@@ -10202,9 +10252,6 @@ msgstr "Registered since"
 msgid "Iscritto il"
 msgstr "Registered on"
 
-msgid "Iscriversi a una gara"
-msgstr "Signing up for a tournament"
-
 msgid "Iscrivi"
 msgstr "Enroll"
 
@@ -10270,6 +10317,9 @@ msgstr "Registrations Closed"
 msgid "Iscrizioni Programmate"
 msgstr "Scheduled Registrations"
 
+msgid "Iscrizioni a una gara"
+msgstr "Tournament registrations"
+
 msgid "Iscrizioni aperte"
 msgstr "Open registrations"
 
@@ -10326,12 +10376,6 @@ msgstr "Instructor"
 
 msgid "Istruttore:"
 msgstr "Instructor:"
-
-msgid "KPI"
-msgstr "KPI"
-
-msgid "KPI - Admin"
-msgstr "KPI - Admin"
 
 msgid "L'Elo è scivolato, ma la tua precisione al tavolo continua a crescere."
 msgstr "Your Elo slipped, but your accuracy at the table keeps improving."
@@ -10911,6 +10955,9 @@ msgstr "Your management of the venue '%(sede)s' has been revoked."
 #, python-format
 msgid "La gestisce %(nome)s."
 msgstr "Managed by %(nome)s."
+
+msgid "La giornata"
+msgstr "The day"
 
 msgid ""
 "La leggi perché te l'ha aperta. Vedi le sedute e come procede; non puoi "
@@ -11624,6 +11671,9 @@ msgstr "The session notes"
 
 msgid "Le note tornano tue."
 msgstr "The notes are yours again."
+
+msgid "Le ore della giornata"
+msgstr "The hours of the day"
 
 msgid "Le partite"
 msgstr "Matches"
@@ -13053,6 +13103,9 @@ msgstr "Nothing to add"
 msgid "Niente da aggiungere: gli iscritti sono già quelli."
 msgstr "Nothing to add: the entries are already there."
 
+msgid "Niente da decidere."
+msgstr "Nothing to decide."
+
 msgid "Niente da fare"
 msgstr "Nothing to do"
 
@@ -13842,6 +13895,9 @@ msgstr "New venue"
 msgid "Nuova squadra"
 msgstr "New team"
 
+msgid "Nuovi account"
+msgstr "New accounts"
+
 #, python-format
 msgid ""
 "Nuovi iscritti arrivati a ogni tappa entro %(n)s giorni, per mese di "
@@ -13861,6 +13917,9 @@ msgstr ""
 
 msgid "Nuovo Campionato"
 msgstr "New Championship"
+
+msgid "Nuovo account"
+msgstr "New account"
 
 msgid "Nuovo campionato"
 msgstr "New championship"
@@ -13891,6 +13950,9 @@ msgstr "New best: %(n)s out of %(max)s"
 msgid "Nuovo ruolo"
 msgstr "New role"
 
+msgid "Obiettivi di allenamento"
+msgstr "Training goals"
+
 msgid "Obiettivo indicativo. Il direttore puo' aggiungere o cancellare gare."
 msgstr "Indicative target. The director can add or remove competitions."
 
@@ -13917,6 +13979,9 @@ msgid "Oggi %(num)s riuscita su %(n)s."
 msgid_plural "Oggi %(num)s riuscite su %(n)s."
 msgstr[0] "Today %(num)s passed out of %(n)s."
 msgstr[1] "Today %(num)s passed out of %(n)s."
+
+msgid "Oggi - Admin"
+msgstr "Today - Admin"
 
 #, python-format
 msgid "Oggi, %(num)s prova"
@@ -14193,9 +14258,6 @@ msgstr "Organize it yourself"
 msgid "Organizza una gara"
 msgstr "Organize a competition"
 
-msgid "Organizzare una gara"
-msgstr "Organizing a tournament"
-
 msgid "Orientamento"
 msgstr "Orientation"
 
@@ -14445,6 +14507,12 @@ msgstr "Matches to confirm"
 
 msgid "Partite da rivedere"
 msgstr "Matches to review"
+
+msgid "Partite di gara"
+msgstr "Tournament matches"
+
+msgid "Partite finite"
+msgstr "Matches finished"
 
 msgid "Partite giocate"
 msgstr "Matches Played"
@@ -14725,6 +14793,9 @@ msgstr "Active people per week"
 
 msgid "Persone diverse"
 msgstr "Distinct people"
+
+msgid "Persone entrate"
+msgstr "People who came in"
 
 msgid "Persone per settimana"
 msgstr "People per week"
@@ -15391,11 +15462,11 @@ msgstr "Try it"
 msgid "Provalo almeno una volta per poterlo votare"
 msgstr "Try it at least once to be able to rate it"
 
-msgid "Provare un esame"
-msgstr "Taking an exam"
-
 msgid "Prove"
 msgstr "Attempts"
+
+msgid "Prove d'esame"
+msgstr "Exam attempts"
 
 msgid "Prove da spedire:"
 msgstr "Attempts to send:"
@@ -15817,6 +15888,13 @@ msgstr "How many games"
 
 msgid "Quante partite vinci. Fuori le gare, dentro le sfide."
 msgstr "How many matches you win. Competitions outside, individual matches inside."
+
+msgid ""
+"Quante persone hanno fatto qualcosa, ora per ora. In chiaro oggi, più "
+"scuro il solito delle ultime quattro settimane."
+msgstr ""
+"How many people did something, hour by hour. Today is light, the usual of"
+" the last four weeks is darker."
 
 msgid "Quante prove"
 msgstr "How many attempts"
@@ -16537,6 +16615,9 @@ msgstr "Losers round %(num)s ready"
 msgid "Recupero Password"
 msgstr "Password Recovery"
 
+msgid "Referti TPA"
+msgstr "TPA scoresheets"
+
 msgid "Referto"
 msgstr "Scoresheet"
 
@@ -16961,17 +17042,32 @@ msgstr "Venue Manager Requests"
 msgid "Richieste da valutare"
 msgstr "Requests to assess"
 
+msgid "Richieste di amicizia"
+msgstr "Friend requests"
+
+msgid "Richieste di direttore"
+msgstr "Director requests"
+
+msgid "Richieste di esaminatore"
+msgstr "Examiner requests"
+
 msgid "Richieste di gestione"
 msgstr "Management requests"
 
 msgid "Richieste di gestione sala"
 msgstr "Venue management requests"
 
+msgid "Richieste di gestire una sala"
+msgstr "Requests to manage a venue"
+
 msgid "Richieste di riscatto"
 msgstr "Claim requests"
 
 msgid "Richieste di ruolo"
 msgstr "Role requests"
+
+msgid "Richieste di una gara in zona"
+msgstr "Requests for a tournament nearby"
 
 msgid "Richieste direttore di gara"
 msgstr "Tournament director requests"
@@ -17871,6 +17967,9 @@ msgstr "Sheets"
 msgid "Schede di allenamento"
 msgstr "Training sheets"
 
+msgid "Schede proposte agli allievi"
+msgstr "Sheets proposed to students"
+
 msgid "Schermata"
 msgstr "Screen"
 
@@ -18246,6 +18345,9 @@ msgstr "Session not found"
 msgid "Seduta, %(n)s di %(tot)s"
 msgstr "Session, %(n)s of %(tot)s"
 
+msgid "Sedute con una scheda"
+msgstr "Sessions with a sheet"
+
 msgid "Sedute di fila sopra la soglia"
 msgstr "Sessions in a row above the threshold"
 
@@ -18320,6 +18422,9 @@ msgstr "Reports"
 msgid "Segnalazioni (GitHub)"
 msgstr "Reports (GitHub)"
 
+msgid "Segnalazioni e idee sull'app"
+msgstr "Reports and ideas about the app"
+
 msgid "Segnalazioni ricevute"
 msgstr "Reports received"
 
@@ -18351,9 +18456,6 @@ msgstr "Follow the match"
 
 msgid "Segui una scheda di allenamento"
 msgstr "Follow a training sheet"
-
-msgid "Seguire una scheda"
-msgstr "Following a sheet"
 
 #, python-format
 msgid "Sei %(pos)s pari merito su %(tot)s"
@@ -19441,6 +19543,9 @@ msgstr ""
 
 msgid "Sono io: chiedi il riscatto"
 msgstr "It's me: request the claim"
+
+msgid "Sono le voci più recenti: con un filtro se ne vedono di più vecchie."
+msgstr "These are the most recent entries: use a filter to see older ones."
 
 msgid ""
 "Sono lo stesso esercizio, non un altro: stessa disposizione, stesse "
@@ -20975,6 +21080,9 @@ msgstr "All sections"
 msgid "Tutte le sfide"
 msgstr "All matches"
 
+msgid "Tutte, anche concluse"
+msgstr "All of them, finished ones too"
+
 msgid "Tutti"
 msgstr "All"
 
@@ -21016,6 +21124,9 @@ msgstr "All roles"
 
 msgid "Tutti i tuoi numeri"
 msgstr "All your numbers"
+
+msgid "Tutto"
+msgstr "Everything"
 
 msgid "Tutto bene"
 msgstr "All good"
@@ -23415,6 +23526,10 @@ msgstr "the match ends on the current score, marked «on time»"
 msgid "la password viene invalidata e l'account non si ripristina"
 msgstr "the password is invalidated and the account cannot be restored"
 
+#, python-format
+msgid "la più vecchia è del %(giorno)s"
+msgstr "the oldest is from %(giorno)s"
+
 msgid "la posizione al turno precedente"
 msgstr "the position in the previous round"
 
@@ -24665,6 +24780,10 @@ msgstr "a points drill, played after the competition"
 
 msgid "una settimana"
 msgstr "one week"
+
+#, python-format
+msgid "una settimana fa, a quest'ora: %(n)s"
+msgstr "a week ago, at this time: %(n)s"
 
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"
 msgstr "username, first and last name, email, phone and access history"

@@ -49,6 +49,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | Path HTTP | Metodo | Endpoint | Decoratori | Tipo | Descrizione |
 |-----------|--------|----------|-----------|------|-------------|
 | `/dashboard` | GET | `dashboard.dashboard` | `@login_required` | UI page | Dashboard univoco che instrada ad admin/director/player basato su ruolo |
+| `/dashboard/gare` | GET | `dashboard.gare` | `@admin_required` | UI page | Tutte le gare e i campionati (ADR-125) |
 
 **Endpoint root:** `/dashboard`
 
@@ -514,7 +515,7 @@ cosa che il rating decide da solo è **quali partite entrano nell'Elo**:
 **Admin-Only Section (if `current_user.is_admin`):**
 
 5. **Utenti** - `url_for('admin.user.users_list')`
-6. **KPI** - `url_for('admin.kpi.index')`
+6. **Come va il sito** - `url_for('dashboard.dashboard')` - Per l'admin: «Oggi» e, nelle linguette, i KPI (`admin.kpi.index`)
 
 **Debug Section (if `debug_info.debug_mode`):**
 

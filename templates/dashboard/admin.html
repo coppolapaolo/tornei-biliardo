@@ -1,5 +1,9 @@
 {% extends "dashboard/base.html" %}
+{% block title %}{{ _("Gare e campionati - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Gare e campionati") }}{% endblock %}
+{% block page_sub %}{{ _("Tutte, anche concluse") }}{% endblock %}
 {% block dashboard_content %}
+{% with sezione = 'gare', classe = 'mb-3' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
 {% include "components/_admin_dashboard_content.html" %}
 
 {% include "components/_campionato_create_modal.html" %}

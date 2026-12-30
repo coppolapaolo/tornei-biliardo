@@ -16,17 +16,6 @@
 </section>
 {% endmacro %}
 
-{% set nomi_funzioni = {
-  'gara': _("Giocare in gara"),
-  'iscrizione': _("Iscriversi a una gara"),
-  'organizza': _("Organizzare una gara"),
-  'sfida': _("Giocare una sfida"),
-  'allenamento': _("Allenarsi con gli esercizi"),
-  'scheda': _("Seguire una scheda"),
-  'esame': _("Provare un esame"),
-  'richiesta_gara': _("Chiedere una gara in zona"),
-} %}
-
 {% set nomi_ambiti = {
   'sale': _("Sale"),
   'ruoli': _("Direttori e gestori di sala"),
@@ -34,12 +23,13 @@
   'gare': _("Gare e campionati"),
 } %}
 
-{% block title %}{{ _("KPI - Admin") }}{% endblock %}
-{% block page_title %}{{ _("KPI") }}{% endblock %}
+{% block title %}{{ _("Community - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Community") }}{% endblock %}
 {% block page_sub %}{{ _("Ultime %(n)s settimane, senza quella in corso", n=kpi.settimane|length) }}{% endblock %}
 
 {% block content %}
 <div class="c7-stack">
+  {% with sezione = 'community' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
 
   {% call domanda(_("Quante zone vivono da sole?"), _("dove aiutare una community a partire")) %}
   <div>
@@ -143,7 +133,7 @@
       <tbody>
         {% for uso in kpi.funzioni %}
         <tr>
-          <td>{{ nomi_funzioni[uso.funzione.value] }}</td>
+          <td>{{ uso.funzione.nome }}</td>
           <td><span class="c7-num">{{ uso.provata }}</span></td>
           <td><span class="c7-num">{{ uso.riusata }}</span></td>
         </tr>

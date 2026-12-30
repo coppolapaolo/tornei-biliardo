@@ -310,3 +310,21 @@
   </div>
 </div>
 {% endmacro %}
+
+
+{# Le ventiquattro ore: in chiaro oggi, sotto la giornata solita. Al centro ci
+   va quello che scrive chi chiama. #}
+{% macro orologio(o, etichetta) %}
+<svg class="c7-orologio" viewBox="0 0 {{ o.lato }} {{ o.lato }}" role="img" aria-label="{{ etichetta }}">
+  {% for x, y, ora in o.etichette %}<text x="{{ '%.1f'|format(x) }}" y="{{ '%.1f'|format(y + 4) }}">{{ ora }}</text>{% endfor %}
+  <circle class="c7-orologio__giro" cx="{{ o.centro }}" cy="{{ o.centro }}" r="{{ o.raggio }}"/>
+  {% for h in o.ore %}
+  <g data-dice="{{ _('Fra le %(da)s e le %(a)s: oggi %(oggi)s, di solito %(solito)s', da=h.ora, a=h.ora + 1, oggi=ngettext('%(num)s persona', '%(num)s persone', h.oggi), solito=h.solito|decimale) }}">
+    {% if h.tratto_solito %}<path class="c7-orologio__solito" d="{{ h.tratto_solito }}"/>{% endif %}
+    {% if h.tratto_oggi %}<path class="c7-orologio__oggi" d="{{ h.tratto_oggi }}"/>{% endif %}
+    <path class="c7-orologio__bersaglio" d="{{ h.bersaglio }}"/>
+  </g>
+  {% endfor %}
+  {{ caller() }}
+</svg>
+{% endmacro %}

@@ -484,6 +484,7 @@ def register_status_filters(app) -> None:
         format_day_friendly,
         format_datetime_local,
         format_time_local,
+        format_decimale,
         format_discipline,
         format_tpa,
         parse_json,
@@ -500,6 +501,7 @@ def register_status_filters(app) -> None:
     app.jinja_env.filters["discipline_display"] = format_discipline
     # Il TPA in millesimi -> come si scrive sul referto (`.780`, `1.000`)
     app.jinja_env.filters["tpa_display"] = format_tpa
+    app.jinja_env.filters["decimale"] = format_decimale
     # Payload JSON dei flash "di trasporto" (vedi utils/page_modal.py)
     app.jinja_env.filters["fromjson"] = parse_json
     # «1°» in italiano, «1st» in inglese: il segno della posizione lo mette il

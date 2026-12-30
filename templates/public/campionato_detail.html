@@ -21,7 +21,7 @@
 
 {% block page_back %}
 <a class="c7-head__back d-lg-none"
-   href="{{ url_for('dashboard.dashboard') if current_user.is_authenticated else url_for('main.public_campionatos_list') }}"
+   href="{{ url_for('dashboard.gare' if current_user.is_admin else 'dashboard.dashboard') if current_user.is_authenticated else url_for('main.public_campionatos_list') }}"
    aria-label="{{ _('Torna indietro') }}"><i class="fas fa-arrow-left"></i></a>
 {% endblock %}
 {% block page_title %}{{ campionato.name }}{% endblock %}

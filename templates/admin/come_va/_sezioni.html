@@ -1,0 +1,10 @@
+{# Le sezioni di «Come va il sito» (ADR-125). Chi include passa `sezione`. #}
+<nav class="c7-sezioni {{ classe|default("") }}" aria-label="{{ _('Come va il sito') }}">
+  {% for chiave, nome, indirizzo in [
+    ('oggi', _("Oggi"), url_for('dashboard.dashboard')),
+    ('community', _("Community"), url_for('admin.kpi.index')),
+    ('gare', _("Gare e campionati"), url_for('dashboard.gare')),
+  ] %}
+  <a class="c7-pill{{ ' is-active' if chiave == sezione }}" href="{{ indirizzo }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
+  {% endfor %}
+</nav>
