@@ -183,6 +183,8 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
 {% endblock %}
 
 {% block scripts %}
+{# Scorrendo, della testata restano freccia e nomi dei giocatori. #}
+<script src="{{ asset('js/testata_compatta.js') }}"></script>
 <script>
     // TRIO MATCH - Add rack win for trio matches
     {% if match.is_trio and match.trio_match %}

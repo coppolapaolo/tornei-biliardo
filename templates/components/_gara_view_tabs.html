@@ -29,13 +29,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var head = document.querySelector('.c7-head');
   var key = 'garaView:' + (root.dataset.garaId || '');
 
-  /* La barra si appiccica sotto la testata. Il token vale per la testata di
-     altezza normale: un titolo lungo che va a capo la fa crescere, e senza
-     rimisurarla le linguette le finirebbero sotto. */
-  function measureHead() {
-    if (head) {
+  /* La barra si appiccica sotto la testata, che non ha un'altezza sola: un
+     titolo lungo la fa crescere, e scorrendo si riduce
+     (`testata_compatta.js`). L'osservatore avvisa prima che si disegni, così
+     fra le due non si vede mai uno stacco. */
+  if (head) {
+    new ResizeObserver(function () {
       document.documentElement.style.setProperty('--c7-head-h', head.offsetHeight + 'px');
-    }
+    }).observe(head, { box: 'border-box' });
   }
 
   function show(view, remember) {
@@ -80,14 +81,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var saved = sessionStorage.getItem(key);
     if (saved) { show(saved, false); }
   } catch (e) { /* privata: si resta sulla vista di partenza */ }
-
-  measureHead();
-  window.addEventListener('resize', measureHead);
-  /* Manrope arriva da Google Fonts: se il titolo si rimpagina dopo il primo
-     rendering la testata cambia altezza senza che scatti `resize`. */
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(measureHead);
-  }
 });
 </script>
 {% endif %}
