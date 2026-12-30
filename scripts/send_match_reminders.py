@@ -36,6 +36,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 sys.path.insert(0, os.path.dirname(_HERE))
 
+from esito import annota  # noqa: E402
 from prod_env import bootstrap_and_create_app  # noqa: E402
 
 
@@ -72,5 +73,15 @@ def main() -> int:
     return 0
 
 
+def main_con_esito() -> int:
+    try:
+        codice = main()
+    except Exception as errore:
+        annota("promemoria", False, type(errore).__name__)
+        raise
+    annota("promemoria", codice == 0)
+    return codice
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_con_esito())

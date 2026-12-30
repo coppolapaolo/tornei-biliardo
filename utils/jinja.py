@@ -456,9 +456,9 @@ def format_tpa(value) -> str:
     return f".{millesimi:03d}"
 
 
-def format_decimale(value: float) -> str:
-    """Un numero con al più un decimale, come lo scrive chi legge: `2,5`, `3`."""
-    return format_decimal(value, format="0.#")
+def format_decimale(value: float, cifre: int = 1) -> str:
+    """Un numero con al più ``cifre`` decimali, come lo scrive chi legge: `2,5`, `3`."""
+    return format_decimal(value, format=f"0.{'#' * cifre}")
 
 
 def etichetta_dispari(policy, strategy=None) -> str:

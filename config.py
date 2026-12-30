@@ -195,6 +195,10 @@ class Config:
                 os.environ.get("ACCESS_LOG")
                 or "/var/log/www.torneibiliardo.it.access.log"
             ),
+            # Dove ogni lavoro periodico scrive com'è andato (`scripts/esito.py`).
+            "JOBS_DIR": os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "instance", "lavori"
+            ),
         }
 
 

@@ -9,9 +9,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from functools import lru_cache
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Dict, Optional, Protocol
+from urllib.parse import urlsplit
 
-from flask import Flask
+from flask import Flask, current_app
 from flask_babel import lazy_gettext as _l
 from werkzeug.exceptions import HTTPException
 from werkzeug.routing import RequestRedirect
@@ -117,14 +118,27 @@ class Pagina:
         return str(_PAGINE.get(self.endpoint, self.endpoint))
 
 
-def lettore_di_pagine(app: Flask) -> Callable[[str], Optional[Pagina]]:
+class LettoreDiPagine(Protocol):
+    def __call__(self, percorso: str, metodo: str = "GET") -> Optional[Pagina]: ...
+
+
+def app_vera() -> Flask:
+    return current_app._get_current_object()  # type: ignore[attr-defined]
+
+
+def nostro_host() -> str:
+    """Il nome del sito, per riconoscere chi arriva da una nostra pagina."""
+    return urlsplit(current_app.config.get("PUBLIC_BASE_URL") or "").hostname or ""
+
+
+def lettore_di_pagine(app: Flask) -> LettoreDiPagine:
     """La funzione che da un percorso dà la pagina, o ``None`` se non esiste."""
     mappa = app.url_map.bind("")
 
     @lru_cache(maxsize=4096)
-    def pagina(percorso: str) -> Optional[Pagina]:
+    def pagina(percorso: str, metodo: str = "GET") -> Optional[Pagina]:
         try:
-            endpoint, argomenti = mappa.match(percorso, method="GET")
+            endpoint, argomenti = mappa.match(percorso, method=metodo)
         except (HTTPException, RequestRedirect):
             return None
         return Pagina(endpoint, _oggetto(endpoint, argomenti))

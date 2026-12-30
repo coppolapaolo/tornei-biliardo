@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-30 13:12 UTC
+> Last updated: 2026-12-30 13:26 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -1854,6 +1854,22 @@
 - `consumed_by_gara_id` → `gara.id` (ON DELETE SET NULL)
 - `user_id` → `user.id` (ON DELETE CASCADE)
 
+### errori_del_giorno
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `giorno` | DATE | NO |  |  |  |
+| `stato` | INTEGER | NO |  |  |  |
+| `endpoint` | VARCHAR(80) | NO |  |  |  |
+| `da_endpoint` | VARCHAR(80) | NO |  |  |  |
+| `volte` | INTEGER | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(giorno, stato, endpoint, da_endpoint)
+
 ### exam_request
 
 | Column | Type | Nullable | Key | Default | Description |
@@ -2030,6 +2046,16 @@
 | `event_type` | VARCHAR(64) | NO |  |  |  |
 | `payload` | TEXT | NO |  |  |  |
 | `ts` | FLOAT | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+### mancata_consegna
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `canale` | VARCHAR(10) | NO |  |  |  |
+| `motivo` | VARCHAR(80) | NO |  |  |  |
 | `created_at` | DATETIME | NO |  | func |  |
 | `updated_at` | DATETIME | NO |  | func |  |
 
@@ -2247,6 +2273,23 @@
 **Foreign Keys:**
 - `campionato_id` → `campionato.id` (ON DELETE CASCADE)
 - `gara_id` → `gara.id` (ON DELETE CASCADE)
+
+### tempi_del_giorno
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `giorno` | DATE | NO |  |  |  |
+| `endpoint` | VARCHAR(80) | NO |  |  |  |
+| `richieste` | INTEGER | NO |  |  |  |
+| `lente` | INTEGER | NO |  |  |  |
+| `mediana` | FLOAT | NO |  |  |  |
+| `p95` | FLOAT | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(giorno, endpoint)
 
 ### tpa_comando
 
@@ -2527,5 +2570,5 @@
 
 ## Summary
 
-- **Total tables**: 103
+- **Total tables**: 106
 - **Domains**: 12

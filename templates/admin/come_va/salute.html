@@ -1,0 +1,119 @@
+{# Il sito sta bene? Attese, errori, lavori periodici, messaggi (ADR-127). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block title %}{{ _("Salute - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Salute") }}{% endblock %}
+{% block page_sub %}{{ _("Il sito sta bene?") }}{% endblock %}
+
+{% set spiegazioni = {
+  400: _("Modulo rifiutato"),
+  404: _("Pagina non trovata"),
+  503: _("Salvataggio rifiutato, database occupato"),
+} %}
+
+{% macro quota(nome, q) %}
+<div class="c7-rows__row">
+  <div class="c7-rows__main"><div class="c7-rows__title">{{ nome }}</div></div>
+  <span class="c7-num-lg">{{ _("%(quanti)s su %(su)s", quanti=q.quanti, su=q.su) }}</span>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'salute' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+
+  <div class="c7-cols">
+    <div class="c7-stack">
+      <section class="c7-card" data-grafico>
+        <h2 class="h5 mb-1">{{ _("Quanto si aspetta") }}</h2>
+        {% if pagina.tempi %}
+        <p class="c7-stat__nota">{{ _("Pieno il tempo di risposta di solito, vuoto quello di una volta su venti. È il tempo del server, senza la rete del telefono.") }}</p>
+        {{ g.tempi(pagina.tempi, _("Quanto si aspetta"), _("limite di 2 secondi")) }}
+        <p class="c7-stat__frase" data-lettura aria-live="polite">{{ _("Tocca un giorno per leggerlo.") }}</p>
+        {% else %}
+        <p class="mb-0">{{ _("Ancora nessuna misura: arriva con i prossimi lavori giornalieri.") }}</p>
+        {% endif %}
+      </section>
+
+      {% if pagina.lente %}
+      <section>
+        <h2 class="c7-kicker">{{ _("Oltre i 2 secondi, negli ultimi %(n)s giorni", n=giorni_degli_errori) }}</h2>
+        <div class="c7-rows">
+          {% for riga in pagina.lente %}
+          <div class="c7-rows__row">
+            <div class="c7-rows__main"><div class="c7-rows__title text-break">{{ riga.pagina.nome }}</div></div>
+            <span class="c7-num-lg text-nowrap">{{ _("%(quanti)s su %(su)s", quanti=riga.lente, su=riga.richieste) }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section>
+        <h2 class="c7-kicker">{{ _("Errori degli ultimi %(n)s giorni", n=giorni_degli_errori) }}</h2>
+        {% if pagina.errori %}
+        <div class="c7-rows">
+          {% for riga in pagina.errori %}
+          <div class="c7-rows__row">
+            <div class="c7-rows__main">
+              <div class="c7-rows__title">{{ spiegazioni.get(riga.stato, _("Errore del server")) }}</div>
+              <div class="c7-rows__sub text-break">
+                {%- if riga.pagina %}{{ riga.pagina.nome }}{% else %}{{ _("indirizzo che non esiste") }}{% endif %}
+                {%- if riga.da %} · {{ _("da: %(pagina)s", pagina=riga.da.nome) }}{% endif %} · {{ _("l'ultimo il %(giorno)s", giorno=riga.ultimo|dateformat('d MMMM')) -}}
+              </div>
+            </div>
+            <span class="c7-num-lg">{{ riga.volte }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">{{ _("Nessun errore.") }}</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <div class="c7-stack">
+      <section>
+        <h2 class="c7-kicker">{{ _("I lavori periodici") }}</h2>
+        <div class="c7-rows">
+          {% for esito in pagina.lavori %}
+          <div class="c7-rows__row">
+            <div class="c7-rows__main">
+              <div class="c7-rows__title">{{ esito.lavoro.nome }}</div>
+              {% if esito.quando %}<div class="c7-rows__sub text-break">{{ esito.quando|datetime_local }}{% if esito.dettaglio %} · {{ esito.dettaglio }}{% endif %}</div>{% endif %}
+            </div>
+            <span class="badge {{ 'bg-danger' if esito.va_guardato else 'bg-success' if esito.stato.value == 'fatto' else 'bg-secondary' }}">{{ esito.stato.nome }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="c7-kicker">{{ _("I messaggi non partiti, in %(n)s giorni", n=giorni_degli_errori) }}</h2>
+        <div class="c7-rows">
+          {% for canale, quante in pagina.mancate.items() %}
+          <div class="c7-rows__row">
+            <div class="c7-rows__main"><div class="c7-rows__title">{{ _("Avvisi sul telefono") if canale.value == 'push' else _("Email") }}</div></div>
+            <span class="c7-num-lg">{{ quante }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="c7-kicker">{{ _("Chi ha acceso gli avvisi") }}</h2>
+        <div class="c7-rows">
+          {{ quota(_("Gioca solo gare"), pagina.avvisi.solo_gare) }}
+          {{ quota(_("Gioca anche sfide"), pagina.avvisi.anche_sfide) }}
+        </div>
+        <p class="c7-stat__nota mt-2 mb-0">{{ ngettext("%(num)s dispositivo collegato in tutto.", "%(num)s dispositivi collegati in tutto.", pagina.avvisi.dispositivi) }} {{ _("Conta chi ha giocato negli ultimi %(n)s giorni.", n=giorni_di_gioco) }}</p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

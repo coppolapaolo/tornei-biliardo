@@ -86,7 +86,9 @@ venv/bin/python migrations/runner.py
   dentro `auto_deploy`/`backup_db` (il primo esce prima del tempo quando non ci
   sono modifiche, il secondo non deve dipendere dal codice applicativo). Ogni
   job è isolato; exit code ≠ 0 se almeno uno fallisce. `venv/bin/python
-  scripts/daily_jobs.py <nome>` per lanciarne uno solo.
+  scripts/daily_jobs.py <nome>` per lanciarne uno solo. Ogni job, come la copia
+  del database e il deploy, scrive com'è andato in `instance/lavori/`: lo mostra
+  la pagina «Salute» dell'amministratore (ADR-127).
 
 **Variabili d'ambiente richieste in produzione** (nel WSGI file
 `/var/www/www_torneibiliardo_it_wsgi.py`): `FLASK_ENV=production` e

@@ -307,6 +307,12 @@ msgid "%(giorno)s: %(mio)s–%(suo)s"
 msgstr ""
 
 #, python-format
+msgid ""
+"%(giorno)s: di solito %(tipica)s secondi, una volta su venti più di "
+"%(lenta)s"
+msgstr ""
+
+#, python-format
 msgid "%(giri)s giri, max %(max_racks)s triangoli per giocatore"
 msgstr ""
 
@@ -1168,6 +1174,12 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s diretta"
 msgid_plural "%(num)s dirette"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s dispositivo collegato in tutto."
+msgid_plural "%(num)s dispositivi collegati in tutto."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2591,6 +2603,9 @@ msgstr ""
 msgid "Ancora nessun esercizio: una scheda vuota non si può fare."
 msgstr ""
 
+msgid "Ancora nessuna misura: arriva con i prossimi lavori giornalieri."
+msgstr ""
+
 msgid "Ancora nessuno"
 msgstr ""
 
@@ -3700,6 +3715,9 @@ msgid ""
 "effetto in questa modalita'."
 msgstr ""
 
+msgid "Chi ha acceso gli avvisi"
+msgstr ""
+
 msgid "Chi ha accettato la tua amicizia, o tu la sua."
 msgstr ""
 
@@ -4205,6 +4223,9 @@ msgid "Classifiche per Campionato"
 msgstr ""
 
 msgid "Close"
+msgstr ""
+
+msgid "Codice nuovo"
 msgstr ""
 
 msgid "Cognome"
@@ -4857,6 +4878,10 @@ msgstr ""
 msgid "Conosci una sala?"
 msgstr ""
 
+#, python-format
+msgid "Conta chi ha giocato negli ultimi %(n)s giorni."
+msgstr ""
+
 msgid ""
 "Conta il giorno, non quante prove ci segni: dieci tiri in una sera sono "
 "una volta sola."
@@ -4915,6 +4940,9 @@ msgstr ""
 msgid "Continua ad annotare"
 msgstr ""
 
+msgid "Conto delle visite"
+msgstr ""
+
 #, python-format
 msgid "Contro %(name)s"
 msgstr ""
@@ -4969,6 +4997,9 @@ msgstr ""
 
 #, python-format
 msgid "Copia creata: «%(nome)s»."
+msgstr ""
+
+msgid "Copia del database"
 msgstr ""
 
 msgid "Copia gli iscritti dalla gara precedente"
@@ -5384,6 +5415,12 @@ msgid "Dal turno %(n)s"
 msgstr ""
 
 msgid "Dall'iscrizione alle ultime due settimane."
+msgstr ""
+
+#, python-format
+msgid ""
+"Dalla gara alla sfida: %(quanti)s su %(su)s, da sempre, hanno giocato una"
+" sfida dopo la prima gara."
 msgstr ""
 
 msgid "Dalla posizione"
@@ -6254,6 +6291,10 @@ msgstr ""
 msgid "Errori"
 msgstr ""
 
+#, python-format
+msgid "Errori degli ultimi %(n)s giorni"
+msgstr ""
+
 msgid "Es. Finale della prima giornata, serie C"
 msgstr ""
 
@@ -7078,6 +7119,9 @@ msgstr ""
 msgid "Gare di playoff"
 msgstr ""
 
+msgid "Gare di prova scadute"
+msgstr ""
+
 msgid "Gare e campionati"
 msgstr ""
 
@@ -7190,6 +7234,9 @@ msgstr ""
 msgid "Gioca adesso"
 msgstr ""
 
+msgid "Gioca anche sfide"
+msgstr ""
+
 msgid ""
 "Gioca e va in classifica come tutti, ma non riceve notifiche finché non "
 "si registra. Quando lo farà, potrà prendersi le sue partite."
@@ -7204,6 +7251,9 @@ msgid ""
 msgstr ""
 
 msgid "Gioca la tua prima gara"
+msgstr ""
+
+msgid "Gioca solo gare"
 msgstr ""
 
 msgid "Giocate"
@@ -7588,6 +7638,9 @@ msgid "Guarda le gare"
 msgstr ""
 
 msgid "Guarda tutte le gare"
+msgstr ""
+
+msgid "Guasti da guardare"
 msgstr ""
 
 msgid "Guida"
@@ -8004,6 +8057,13 @@ msgid "I gironi vanno da 1 (girone unico) a %(max)s."
 msgstr ""
 
 msgid "I gruppi sono dell'istruttore"
+msgstr ""
+
+msgid "I lavori periodici"
+msgstr ""
+
+#, python-format
+msgid "I messaggi non partiti, in %(n)s giorni"
 msgstr ""
 
 msgid "I miei allievi"
@@ -8762,6 +8822,9 @@ msgid ""
 msgstr ""
 
 msgid "Il sistema è occupato. Riprova fra un momento."
+msgstr ""
+
+msgid "Il sito sta bene?"
 msgstr ""
 
 msgid ""
@@ -11811,6 +11874,9 @@ msgstr ""
 msgid "Modulo della gara"
 msgstr ""
 
+msgid "Modulo rifiutato"
+msgstr ""
+
 #, python-format
 msgid "Modulo sconosciuto: %(v)s"
 msgstr ""
@@ -12017,6 +12083,9 @@ msgid "Nessun contenuto segnalato."
 msgstr ""
 
 msgid "Nessun direttore con questo nome."
+msgstr ""
+
+msgid "Nessun errore."
 msgstr ""
 
 msgid "Nessun esame"
@@ -13368,6 +13437,10 @@ msgid ""
 "numeroso si giocherebbe una partita in più."
 msgstr ""
 
+#, python-format
+msgid "Oltre i 2 secondi, negli ultimi %(n)s giorni"
+msgstr ""
+
 msgid "One Pocket"
 msgstr ""
 
@@ -13513,7 +13586,6 @@ msgstr ""
 msgid "Pagina del campionato"
 msgstr ""
 
-#, python-format
 msgid "Pagina di un campionato"
 msgstr ""
 
@@ -14053,6 +14125,11 @@ msgstr ""
 msgid "Piazzamento in ogni gara"
 msgstr ""
 
+msgid ""
+"Pieno il tempo di risposta di solito, vuoto quello di una volta su venti."
+" È il tempo del server, senza la rete del telefono."
+msgstr ""
+
 msgid "Più"
 msgstr ""
 
@@ -14372,7 +14449,6 @@ msgstr ""
 msgid "Profilo di"
 msgstr ""
 
-#, python-format
 msgid "Profilo di un giocatore"
 msgstr ""
 
@@ -14386,6 +14462,9 @@ msgid "Programmato"
 msgstr ""
 
 msgid "Promemoria"
+msgstr ""
+
+msgid "Promemoria delle partite"
 msgstr ""
 
 msgid "Promemoria sfida"
@@ -14554,6 +14633,9 @@ msgid "Proposte chiuse"
 msgstr ""
 
 msgid "Proposte di sfida"
+msgstr ""
+
+msgid "Proposte di sfida scadute"
 msgstr ""
 
 msgid ""
@@ -15123,6 +15205,9 @@ msgid "Quanto farne"
 msgstr ""
 
 msgid "Quanto serve fare"
+msgstr ""
+
+msgid "Quanto si aspetta"
 msgstr ""
 
 msgid ""
@@ -16129,6 +16214,9 @@ msgstr ""
 msgid "Richieste Gestore Sala"
 msgstr ""
 
+msgid "Richieste d'esame scadute"
+msgstr ""
+
 msgid "Richieste da valutare"
 msgstr ""
 
@@ -16139,6 +16227,9 @@ msgid "Richieste di direttore"
 msgstr ""
 
 msgid "Richieste di esaminatore"
+msgstr ""
+
+msgid "Richieste di gare in zona"
 msgstr ""
 
 msgid "Richieste di gestione"
@@ -16441,7 +16532,6 @@ msgstr ""
 msgid "Riscatto di %(nome)s"
 msgstr ""
 
-#, python-format
 msgid "Riscatto di un giocatore"
 msgstr ""
 
@@ -16758,6 +16848,12 @@ msgstr ""
 msgid "Salta l'esercizio"
 msgstr ""
 
+msgid "Salute"
+msgstr ""
+
+msgid "Salute - Admin"
+msgstr ""
+
 msgid "Salva"
 msgstr ""
 
@@ -16804,6 +16900,9 @@ msgid "Salva nome e cognome"
 msgstr ""
 
 msgid "Salva prima: le modifiche non salvate si perdono."
+msgstr ""
+
+msgid "Salvataggio rifiutato, database occupato"
 msgstr ""
 
 msgid "Salvataggio…"
@@ -17425,6 +17524,9 @@ msgid "Segnalazioni e idee sull'app"
 msgstr ""
 
 msgid "Segnalazioni ricevute"
+msgstr ""
+
+msgid "Segnalazioni verso GitHub"
 msgstr ""
 
 msgid "Segnapunti"
@@ -18980,6 +19082,9 @@ msgstr ""
 msgid "Tempi aggiornati con successo"
 msgstr ""
 
+msgid "Tempi ed errori"
+msgstr ""
+
 msgid "Tempi partita (opzionale)"
 msgstr ""
 
@@ -19281,6 +19386,9 @@ msgid "Tocca per scambiare con la partita che occupa il tavolo"
 msgstr ""
 
 msgid "Tocca prima la bilia da tirare"
+msgstr ""
+
+msgid "Tocca un giorno per leggerlo."
 msgstr ""
 
 msgid "Tocca un nastro per leggerlo."
@@ -21482,6 +21590,10 @@ msgstr ""
 msgid "da verificare"
 msgstr ""
 
+#, python-format
+msgid "da: %(pagina)s"
+msgstr ""
+
 msgid "dai playoff"
 msgstr ""
 
@@ -21813,6 +21925,9 @@ msgid "fatto"
 msgstr ""
 
 msgid "ferma da tre sedute"
+msgstr ""
+
+msgid "fermo"
 msgstr ""
 
 msgid "finale"
@@ -22178,6 +22293,9 @@ msgstr ""
 msgid "in un girone dispari ognuno riposa una volta"
 msgstr ""
 
+msgid "indirizzo che non esiste"
+msgstr ""
+
 msgid "intero"
 msgstr ""
 
@@ -22272,6 +22390,10 @@ msgstr ""
 
 #, python-format
 msgid "l'ultima volta il %(giorno)s"
+msgstr ""
+
+#, python-format
+msgid "l'ultimo il %(giorno)s"
 msgstr ""
 
 msgid "la bianca resta dove si ferma"
@@ -22396,6 +22518,9 @@ msgstr ""
 msgid "libero · tocca per assegnare"
 msgstr ""
 
+msgid "limite di 2 secondi"
+msgstr ""
+
 #, python-format
 msgid "livello %(n)s"
 msgstr ""
@@ -22443,6 +22568,9 @@ msgid "mai provata"
 msgstr ""
 
 msgid "mai provato"
+msgstr ""
+
+msgid "mai visto"
 msgstr ""
 
 #, python-format
@@ -22641,6 +22769,10 @@ msgid "non registrato"
 msgstr ""
 
 msgid "non riuscita"
+msgstr ""
+
+#, python-format
+msgid "non riuscito"
 msgstr ""
 
 #, python-format

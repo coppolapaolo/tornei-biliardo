@@ -6671,3 +6671,12 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-nastri .c7-nastri__nastro { fill-opacity: .4; }
 .c7-nastri .c7-nastri__nastro.is-on { fill-opacity: .7; }
 .c7-nastri__arrivo { fill: var(--c7-ink); }
+.c7-tempi { display: block; width: 100%; max-width: 560px; height: auto; margin: 12px auto 0; }
+.c7-tempi text { font-size: calc(11 * var(--c7-tpx)); fill: var(--c7-ink-soft); }
+.c7-tempi__limite { stroke: #b23b3b; stroke-dasharray: 3 6; }
+.c7-tempi__giorno rect { fill: transparent; }
+.c7-tempi__giorno.is-on rect { fill: var(--c7-ink); fill-opacity: .08; }
+.c7-tempi__giorno path { stroke: #a8b4b7; stroke-width: 2; }
+.c7-tempi__tipica { fill: #2c4a52; }
+.c7-tempi__lenta { fill: var(--c7-card); stroke: #2c4a52; stroke-width: 2.5; }
+.c7-tempi__giorno.is-oltre .c7-tempi__lenta { stroke: #b23b3b; }

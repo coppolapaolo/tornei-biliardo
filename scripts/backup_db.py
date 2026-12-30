@@ -18,6 +18,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from esito import annota  # noqa: E402
+
 # Configuration
 PROJECT_DIR = Path(__file__).parent.parent
 DB_PATH = PROJECT_DIR / "instance" / "billiard_campionato.db"
@@ -90,10 +94,12 @@ def main() -> int:
         remaining = len(list(BACKUP_DIR.glob("backup_*.db")))
         print(f"Total backups: {remaining}/{MAX_BACKUPS}")
         print("\nBackup completed successfully.")
+        annota("copia", True, f"{size_mb:.0f} MB")
         return 0
 
     except Exception as e:
         print(f"ERROR: {e}", file=sys.stderr)
+        annota("copia", False, type(e).__name__)
         return 1
 
 

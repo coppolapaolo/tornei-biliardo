@@ -7,6 +7,7 @@
 {% block page_sub %}{{ _("Amministratore") }}{% endblock %}
 
 {% set code = {
+  'salute': (_("Guasti da guardare"), url_for('admin.kpi.salute')),
   'segnalazioni': (_("Contenuti segnalati"), url_for('segnala.elenco')),
   'direttori': (_("Richieste di direttore"), url_for('admin.user.director_requests')),
   'esaminatori': (_("Richieste di esaminatore"), url_for('roles.role_requests')),

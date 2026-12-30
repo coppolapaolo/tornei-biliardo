@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 
 from models.base import db
 from models.kpi.attivita import persone_vere
+from models.kpi.salute import quanti_problemi
 from models.location import gestione
 from models.segnalazione.service import elenco_per_amministratore
 from models.status_enum import DirectorRequestStatus
@@ -24,6 +25,7 @@ from models.user.role_grant_service import RoleGrantService
 
 
 class Coda(Enum):
+    SALUTE = "salute"
     SEGNALAZIONI = "segnalazioni"
     DIRETTORI = "direttori"
     ESAMINATORI = "esaminatori"
@@ -47,6 +49,7 @@ def in_attesa(amministratore: Any, riscatti: Sequence[ClaimRequest]) -> List[InA
     ``models/identita``, che sta sopra a questo pacchetto (ADR-098).
     """
     code = [
+        InAttesa(Coda.SALUTE, quanti_problemi()),
         InAttesa(
             Coda.SEGNALAZIONI,
             sum(riga.da_decidere for riga in elenco_per_amministratore()),
