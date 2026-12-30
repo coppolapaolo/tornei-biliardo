@@ -150,12 +150,27 @@ def job_prove() -> str:
     return f"{avvisate} avvisi di scadenza, {eliminate} prove eliminate"
 
 
+def job_visite() -> str:
+    """Le visite di chi non ha un account, dal registro degli accessi (ADR-126).
+
+    Rilegge tutti i giorni che il server conserva: un giro saltato si recupera
+    da solo con quello dopo.
+    """
+    from models.visite.service import VisiteService
+
+    giorni = VisiteService.aggiorna()
+    return f"{len(giorni)} giorni contati" + (
+        f", fino al {giorni[-1]}" if giorni else ""
+    )
+
+
 JOBS = {
     "demand": ("Segnali-domanda: riconferma e scadenze", job_demand_signals),
     "prove": ("Competizioni di prova: avviso e scadenza", job_prove),
     "exam_requests": ("Richieste d'esame: scadenze", job_exam_requests),
     "match_proposals": ("Proposte di sfida: scadenze", job_match_proposals),
     "feedback": ("Segnalazioni: rispedizione e stati da GitHub", job_feedback),
+    "visite": ("Visite: conteggi dal registro degli accessi", job_visite),
 }
 
 

@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-29 17:38 UTC
+> Last updated: 2026-12-30 13:12 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -2507,9 +2507,25 @@
 **Foreign Keys:**
 - `user_id` → `user.id` (ON DELETE NO ACTION)
 
+### visite_del_giorno
+
+| Column | Type | Nullable | Key | Default | Description |
+|--------|------|----------|-----|---------|-------------|
+| `id` | INTEGER | NO | PK |  |  |
+| `giorno` | DATE | NO |  |  |  |
+| `provenienza` | VARCHAR(20) | NO |  |  |  |
+| `endpoint` | VARCHAR(80) | NO |  |  |  |
+| `oggetto_id` | INTEGER | NO |  | 0 |  |
+| `visite` | INTEGER | NO |  |  |  |
+| `created_at` | DATETIME | NO |  | func |  |
+| `updated_at` | DATETIME | NO |  | func |  |
+
+**Constraints:**
+- UNIQUE(giorno, provenienza, endpoint, oggetto_id)
+
 ---
 
 ## Summary
 
-- **Total tables**: 102
+- **Total tables**: 103
 - **Domains**: 12

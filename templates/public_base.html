@@ -41,7 +41,8 @@
     var dati = {
       title: {{ social_title|tojson }},
       text: {{ social_description|tojson }},
-      url: {{ social_url|tojson }}
+      {# Il segno fa riconoscere la visita di chi apre il link (ADR-126). #}
+      url: {{ (social_url ~ '?da=condiviso')|tojson }}
     };
     var etichette = {
       condividi: {{ _("Condividi")|tojson }},

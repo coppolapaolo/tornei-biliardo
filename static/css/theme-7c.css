@@ -6660,3 +6660,14 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-imbuto__passi b { display: block; color: var(--c7-ink); }
 /* Su schermo largo le scritte dentro il disegno crescerebbero con lui. */
 .c7-cielo, .c7-file { max-width: 520px; margin-inline: auto; }
+.c7-nastri { display: block; width: 100%; max-width: 560px; height: auto; margin: 12px auto 0; }
+.c7-nastri text { font-size: calc(11 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-ink); pointer-events: none; }
+.c7-nastri .is-tono-0 { fill: #2c8a6b; }
+.c7-nastri .is-tono-1 { fill: #2f5c96; }
+.c7-nastri .is-tono-2 { fill: #cf6f2b; }
+.c7-nastri .is-tono-3 { fill: #5a418a; }
+.c7-nastri .is-tono-4 { fill: #b03a36; }
+.c7-nastri .is-tono-5 { fill: #8b979a; }
+.c7-nastri .c7-nastri__nastro { fill-opacity: .4; }
+.c7-nastri .c7-nastri__nastro.is-on { fill-opacity: .7; }
+.c7-nastri__arrivo { fill: var(--c7-ink); }

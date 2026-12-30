@@ -404,3 +404,21 @@
   <text x="{{ f.larghezza }}" y="{{ f.altezza - 3 }}" text-anchor="end">{{ _("oggi") }}</text>
 </svg>
 {% endmacro %}
+
+
+{# Nastri da un'origine a una destinazione, larghi quanto passa. #}
+{% macro nastri(n, etichetta) %}
+<svg class="c7-nastri" viewBox="0 0 {{ n.larghezza }} {{ n.altezza + 8 }}" role="img" aria-label="{{ etichetta }}: {% for s in n.origini %}{{ s.cosa.nome }} {{ s.quanti }}{{ ', ' if not loop.last }}{% endfor %}">
+  {% for t in n.nastri %}
+  <path class="c7-nastri__nastro is-tono-{{ t.tono }}" d="{{ t.tracciato }}" data-dice="{{ t.da.nome }}, {{ t.a.nome }}: {{ ngettext('%(num)s visita', '%(num)s visite', t.quanti) }}"/>
+  {% endfor %}
+  {% for s in n.origini %}
+  <rect class="is-tono-{{ loop.index0 }}" y="{{ '%.1f'|format(s.y) }}" width="{{ n.sponda }}" height="{{ '%.1f'|format([s.altezza, 1]|max) }}" rx="2"/>
+  <text x="{{ n.sponda + 6 }}" y="{{ '%.1f'|format([s.y + s.altezza / 2 + 4, 10]|max) }}">{{ s.cosa.nome }} {{ s.quanti }}</text>
+  {% endfor %}
+  {% for s in n.destinazioni %}
+  <rect class="c7-nastri__arrivo" x="{{ n.larghezza - n.sponda }}" y="{{ '%.1f'|format(s.y) }}" width="{{ n.sponda }}" height="{{ '%.1f'|format([s.altezza, 1]|max) }}" rx="2"/>
+  <text x="{{ n.larghezza - n.sponda - 6 }}" y="{{ '%.1f'|format([s.y + s.altezza / 2 + 4, 10]|max) }}" text-anchor="end">{{ s.cosa.nome }} {{ s.quanti }}</text>
+  {% endfor %}
+</svg>
+{% endmacro %}

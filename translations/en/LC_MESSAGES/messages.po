@@ -1382,6 +1382,12 @@ msgstr[0] "%(num)s has not answered yet"
 msgstr[1] "%(num)s have not answered yet"
 
 #, python-format
+msgid "%(num)s nuovo account nello stesso periodo"
+msgid_plural "%(num)s nuovi account nello stesso periodo"
+msgstr[0] "%(num)s new account in the same period"
+msgstr[1] "%(num)s new accounts in the same period"
+
+#, python-format
 msgid "%(num)s pari"
 msgid_plural "%(num)s pari"
 msgstr[0] "%(num)s drawn"
@@ -1544,6 +1550,12 @@ msgid "%(num)s vinta"
 msgid_plural "%(num)s vinte"
 msgstr[0] "%(num)s won"
 msgstr[1] "%(num)s won"
+
+#, python-format
+msgid "%(num)s visita"
+msgid_plural "%(num)s visite"
+msgstr[0] "%(num)s visit"
+msgstr[1] "%(num)s visits"
 
 #, python-format
 msgid "%(numeri)s su %(max)s · soglia %(soglia)s"
@@ -2195,6 +2207,9 @@ msgstr "Sign-ins - Admin"
 msgid "Accessi nel periodo"
 msgstr "Sign-ins in period"
 
+msgid "Accesso"
+msgstr "Sign in"
+
 msgid "Accesso negato"
 msgstr "Access denied"
 
@@ -2649,6 +2664,9 @@ msgstr "Another date"
 msgid "Altre info utili..."
 msgstr "Other useful details..."
 
+msgid "Altre pagine"
+msgstr "Other pages"
+
 msgid "Altre partite del turno"
 msgstr "Other matches this round"
 
@@ -2660,6 +2678,9 @@ msgstr "Other exams"
 
 msgid "Altri giorni"
 msgstr "More days"
+
+msgid "Altri siti"
+msgstr "Other sites"
 
 msgid "Altrimenti si giocano tutti i set previsti."
 msgstr "Otherwise every scheduled set is played."
@@ -2700,6 +2721,9 @@ msgstr "Again"
 
 msgid "Ancora nessun amico"
 msgstr "No friends yet"
+
+msgid "Ancora nessun conteggio"
+msgstr "Nothing counted yet"
 
 msgid "Ancora nessun esercizio: senza, l'esame non è sostenibile."
 msgstr "No drills yet: without them the exam cannot be sat."
@@ -3043,6 +3067,9 @@ msgid ""
 "illegale."
 msgstr "It reaches the administrator straight away. Write below what is illegal."
 
+msgid "Arrivi"
+msgstr "Arrivals"
+
 #, python-format
 msgid "Arrivi %(lato)s"
 msgstr "You arrive %(lato)s"
@@ -3054,6 +3081,9 @@ msgstr "You arrive %(lungo)s"
 #, python-format
 msgid "Arrivi %(lungo)s, e %(lato)s"
 msgstr "You arrive %(lungo)s, and %(lato)s"
+
+msgid "Arrivi - Admin"
+msgstr "Arrivals - Admin"
 
 #, python-format
 msgid "Arrivi davanti al %(quota)s%% degli altri"
@@ -3125,6 +3155,9 @@ msgstr "Activate your account - %(app)s"
 #, python-format
 msgid "Attivare la sala %(name)s?"
 msgstr "Activate venue %(name)s?"
+
+msgid "Attivazione dell'account"
+msgstr "Account activation"
 
 msgid "Attive e prossime"
 msgstr "Active and upcoming"
@@ -3734,6 +3767,9 @@ msgstr "What they do in the app"
 msgid "Che cosa hai provato, e che cosa resta"
 msgstr "What you have tried, and what is left"
 
+msgid "Che cosa non si sa"
+msgstr "What we can't know"
+
 msgid "Che cosa non va"
 msgstr "What is wrong"
 
@@ -4044,6 +4080,14 @@ msgstr "Who is %(ruolo)s"
 
 msgid "Chi è avanti, partita per partita"
 msgstr "Who is ahead, match by match"
+
+msgid ""
+"Chi è il visitatore, e se è lo stesso di ieri. WhatsApp di solito non si "
+"dichiara, quindi sta insieme a chi scrive l'indirizzo."
+msgstr ""
+"Who the visitor is, and whether they also came yesterday. WhatsApp "
+"usually doesn't identify itself, so it is counted with people who type "
+"the address."
 
 msgid "Chi è registrato sulla piattaforma"
 msgstr "Who is registered on the platform"
@@ -4931,11 +4975,17 @@ msgstr ""
 msgid "Condividi «%(nome)s»"
 msgstr "Share “%(nome)s”"
 
+msgid "Condivisi dal sito"
+msgstr "Shared from the site"
+
 msgid "Conferma"
 msgstr "Confirm"
 
 msgid "Conferma Password"
 msgstr "Confirm Password"
+
+msgid "Conferma dell'email"
+msgstr "Email confirmation"
 
 msgid "Conferma il riscatto"
 msgstr "Confirm the claim"
@@ -5121,6 +5171,10 @@ msgstr ""
 
 msgid "Conta il migliore dei tentativi."
 msgstr "The best attempt counts."
+
+#, python-format
+msgid "Contate dal %(dal)s al %(al)s."
+msgstr "Counted from %(dal)s to %(al)s."
 
 msgid "Contate dal disegno."
 msgstr "Counted from the drawing."
@@ -5502,6 +5556,9 @@ msgstr "Where they come from"
 msgid "Da dove vengono gli errori"
 msgstr "Where the errors come from"
 
+msgid "Da dove, e su che pagina"
+msgstr "Where from, and to which page"
+
 msgid "Da fare"
 msgstr "To do"
 
@@ -5664,7 +5721,6 @@ msgstr ""
 msgid "Dal turno %(n)s"
 msgstr "From round %(n)s"
 
-#, python-format
 msgid "Dall'iscrizione alle ultime due settimane."
 msgstr "From signing up to the last two weeks."
 
@@ -6187,8 +6243,14 @@ msgstr "ELO changes (%(n)s)"
 msgid "Effetto, stecca e cosa si vede"
 msgstr "Spin, cue and what to show"
 
+msgid "Elenco dei campionati"
+msgstr "List of championships"
+
 msgid "Elenco del campionato: le modifiche valgono per tutte le sue gare."
 msgstr "Championship list: changes apply to all of its competitions."
+
+msgid "Elenco delle gare"
+msgstr "List of competitions"
 
 msgid "Elenco di questa gara."
 msgstr "List for this competition."
@@ -6846,6 +6908,9 @@ msgstr "GDPR Export Ready"
 
 msgid "Export avviato. Riceverai una notifica quando sarà pronto per il download."
 msgstr "Export started. You'll get a notification when it's ready to download."
+
+msgid "Facebook e social"
+msgstr "Facebook and social"
 
 msgid ""
 "Facoltativa: compare accanto al tuo nome quando un allievo sceglie a chi "
@@ -7891,6 +7956,9 @@ msgstr ""
 "themselves to the first match waiting. Tapping an occupied one swaps the "
 "tables of the two matches."
 
+msgid "Google e motori"
+msgstr "Google and search"
+
 msgid "Gratuita"
 msgstr "Free"
 
@@ -8287,7 +8355,6 @@ msgstr "Handicap"
 msgid "Hanno fatto qualcosa"
 msgstr "Did something"
 
-#, python-format
 msgid "Hanno fatto qualcosa nelle ultime due settimane."
 msgstr "They did something in the last two weeks."
 
@@ -8326,6 +8393,9 @@ msgstr "I have an idea"
 
 msgid "Home"
 msgstr "Home"
+
+msgid "Home della zona"
+msgstr "Local home page"
 
 msgid "I colpi di questa prova"
 msgstr "The shots of this attempt"
@@ -10631,7 +10701,6 @@ msgstr "Last time"
 msgid "L'ultima volta: %(when)s."
 msgstr "Last time: %(when)s."
 
-#, python-format
 msgid "L'ultimo anno, settimana per settimana"
 msgstr "The last year, week by week"
 
@@ -11767,6 +11836,9 @@ msgstr "The notes are yours again."
 msgid "Le ore della giornata"
 msgstr "The hours of the day"
 
+msgid "Le pagine da cui si entra"
+msgstr "Landing pages"
+
 msgid "Le partite"
 msgstr "Matches"
 
@@ -11963,6 +12035,17 @@ msgstr "The last sessions"
 
 msgid "Le ultime, la più recente a destra. Scure le vinte."
 msgstr "The latest, most recent on the right. Dark means won."
+
+msgid "Le visite di chi non ha un account, fino a ieri"
+msgstr "Visits by people without an account, up to yesterday"
+
+msgid ""
+"Le visite si contano una volta al giorno, con i lavori giornalieri. Il "
+"primo conteggio recupera anche i giorni che il server conserva ancora, "
+"circa dieci."
+msgstr ""
+"Visits are counted once a day, with the daily jobs. The first count also "
+"covers the days the server still keeps, about ten."
 
 msgid "Le voci della scheda"
 msgstr "The items of the sheet"
@@ -13163,6 +13246,9 @@ msgid ""
 msgstr ""
 "No teams on the list. Teams are added here, or appear on their own when "
 "an entrant states theirs."
+
+msgid "Nessuna visita in questo periodo."
+msgstr "No visits in this period."
 
 msgid "Nessuna — un tabellone solo"
 msgstr "None — a single bracket"
@@ -14414,6 +14500,12 @@ msgstr "Page"
 msgid "Pagina del campionato"
 msgstr "Championship page"
 
+msgid "Pagina di un campionato"
+msgstr "Championship page"
+
+msgid "Pagina di una gara"
+msgstr "Competition page"
+
 msgid "Pagina non trovata"
 msgstr "Page not found"
 
@@ -14725,6 +14817,9 @@ msgstr "Current password"
 msgid "Password attuale errata o nuova password non valida."
 msgstr "Current password is wrong, or the new password is not valid."
 
+msgid "Password dimenticata"
+msgstr "Forgotten password"
+
 msgid "Password dimenticata?"
 msgstr "Forgotten your password?"
 
@@ -14834,6 +14929,13 @@ msgstr "For how many weeks in a row"
 #, python-format
 msgid "Per quante settimane? Fra %(min)s e %(max)s."
 msgstr "For how many weeks? Between %(min)s and %(max)s."
+
+msgid ""
+"Per riconoscere un QR code, aggiungi ?da=qr in fondo all'indirizzo prima "
+"di stamparlo."
+msgstr ""
+"To recognise a QR code, add ?da=qr to the end of the address before "
+"printing it."
 
 msgid ""
 "Per riconoscerti tra una pagina e l'altra serve un cookie, e il tuo "
@@ -15288,6 +15390,9 @@ msgstr "Profile"
 
 msgid "Profilo di"
 msgstr "Profile of"
+
+msgid "Profilo di un giocatore"
+msgstr "Player profile"
 
 msgid "Profilo privato"
 msgstr "Private profile"
@@ -15848,6 +15953,9 @@ msgstr "Only whoever looks after this content can do that."
 
 msgid "Può farlo solo chi gestisce la sala, o un amministratore."
 msgstr "Only the venue manager or an administrator can do this."
+
+msgid "QR code"
+msgstr "QR code"
 
 msgid "Qualcosa che vorresti trovare nell'app"
 msgstr "Something you would like the app to have"
@@ -16854,6 +16962,9 @@ msgstr "Results log"
 msgid "Registro dei risultati della gara"
 msgstr "Competition results log"
 
+msgid "Registro di una gara"
+msgstr "Competition log"
+
 msgid "Registro…"
 msgstr "Recording…"
 
@@ -16877,6 +16988,12 @@ msgid "Regolamento del campionato"
 msgstr "Championship rules"
 
 msgid "Regolamento di gara"
+msgstr "Competition rules"
+
+msgid "Regolamento di un campionato"
+msgstr "Championship rules"
+
+msgid "Regolamento di una gara"
 msgstr "Competition rules"
 
 msgid "Regolamento e informazioni"
@@ -17499,6 +17616,9 @@ msgstr "Claim confirmed: the matches have moved to their account."
 #, python-format
 msgid "Riscatto di %(nome)s"
 msgstr "Claim of %(nome)s"
+
+msgid "Riscatto di un giocatore"
+msgstr "Claiming a player"
 
 msgid "Riscatto rifiutato."
 msgstr "Claim rejected."
@@ -19988,6 +20108,9 @@ msgstr "General Statistics"
 msgid "Statistiche esercizi"
 msgstr "Drill statistics"
 
+msgid "Statistiche sulle visite"
+msgstr "Visit statistics"
+
 msgid "Stato"
 msgstr "Status"
 
@@ -20192,6 +20315,9 @@ msgstr "Bracket of %(s)s"
 
 msgid "Tabellone della partita"
 msgstr "Match scoreboard"
+
+msgid "Tabellone di una gara"
+msgstr "Competition bracket"
 
 msgid "Tabellone finale"
 msgstr "Final bracket"
@@ -20598,6 +20724,9 @@ msgstr "Tap to swap with the match on this table"
 
 msgid "Tocca prima la bilia da tirare"
 msgstr "Tap the ball to shoot first"
+
+msgid "Tocca un nastro per leggerlo."
+msgstr "Tap a ribbon to read it."
 
 msgid "Tocca un punto per aprire la persona."
 msgstr "Tap a dot to open the person."
@@ -21784,6 +21913,17 @@ msgstr "A new team is added from the «Teams» list."
 msgid "Una tacca è un giorno. Tocca una settimana per leggerla."
 msgstr "Each notch is a day. Tap a week to read it."
 
+msgid ""
+"Una volta al giorno contiamo le visite dal registro tecnico del server, "
+"che ne conserva circa dieci giorni. Salviamo solo quante visite arrivano,"
+" su quale pagina e da che tipo di sito, mai chi le ha fatte. Non usiamo "
+"cookie per questo, né servizi di altri."
+msgstr ""
+"Once a day we count visits from the server's technical log, which keeps "
+"about ten days. We only save how many visits arrive, on which page and "
+"from what kind of site, never who made them. We use no cookies for this, "
+"and no third-party services."
+
 #, python-format
 msgid ""
 "Una zona è viva se ci giocano almeno %(persone)s persone in %(buone)s "
@@ -22277,6 +22417,9 @@ msgstr "Won · lost"
 msgid "Vinto da"
 msgstr "Won by"
 
+msgid "Visite"
+msgstr "Visits"
+
 msgid "Vista Pubblica"
 msgstr "Public View"
 
@@ -22371,6 +22514,9 @@ msgstr "Empty: the championship's applies."
 
 msgid "Wagon wheel"
 msgstr "Wagon wheel"
+
+msgid "WhatsApp e diretti"
+msgstr "WhatsApp and direct"
 
 msgid "X"
 msgstr "D"
