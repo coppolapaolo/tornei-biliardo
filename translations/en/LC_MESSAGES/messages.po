@@ -14473,12 +14473,6 @@ msgstr "Match visible"
 msgid "Partite"
 msgstr "Matches"
 
-msgid "Partite Giocate"
-msgstr "Matches Played"
-
-msgid "Partite Giocate:"
-msgstr "Matches Played:"
-
 msgid "Partite Recenti"
 msgstr "Recent Matches"
 
@@ -21737,12 +21731,6 @@ msgstr "User:"
 
 msgid "Utenti"
 msgstr "Users"
-
-msgid "Utenti Attivi"
-msgstr "Active Users"
-
-msgid "Utenti Attivi:"
-msgstr "Active Users:"
 
 msgid ""
 "Utile se organizzi partite fuori gara. Non si può mostrare a chi non ha "

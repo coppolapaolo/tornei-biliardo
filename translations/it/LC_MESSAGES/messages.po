@@ -13489,12 +13489,6 @@ msgstr ""
 msgid "Partite"
 msgstr ""
 
-msgid "Partite Giocate"
-msgstr ""
-
-msgid "Partite Giocate:"
-msgstr ""
-
 msgid "Partite Recenti"
 msgstr ""
 
@@ -20203,12 +20197,6 @@ msgid "Utente:"
 msgstr ""
 
 msgid "Utenti"
-msgstr ""
-
-msgid "Utenti Attivi"
-msgstr ""
-
-msgid "Utenti Attivi:"
 msgstr ""
 
 msgid ""

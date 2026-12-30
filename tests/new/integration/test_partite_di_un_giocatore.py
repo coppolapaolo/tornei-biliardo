@@ -385,30 +385,6 @@ def test_la_scheda_dell_admin_mostra_sfide_e_pareggi(scenario, logged_in_client)
     assert "X a tavolino" not in pagina
 
 
-def test_la_sala_conta_solo_le_sfide_confermate(db_session):
-    """Trovate dal collegamento o, se manca, dal nome: mai due volte."""
-    from models.location.models import BilliardHall
-    from models.location.services import LocationService
-
-    uno, due = _utente("uno"), _utente("due")
-    sala, altra = (
-        BilliardHall(name=nome, address="Via 1", city="Udine")
-        for nome in ("Sala Uno", "Sala Due")
-    )
-    db_session.add_all([sala, altra])
-    db_session.flush()
-    _sfida(uno, due, (5, 1), uno, location="Sala Uno")
-    _sfida(uno, due, (5, 1), uno, location="Sala Uno", billiard_hall_id=sala.id)
-    _sfida(uno, due, (5, 1), uno, location="Sala Uno", billiard_hall_id=altra.id)
-    _sfida(uno, due, (0, 0), None, MatchStatus.CANCELLED, location="Sala Uno")
-    db_session.commit()
-
-    conti = LocationService.get_location_statistics([sala, altra])
-
-    assert conti[sala.id]["total_matches_played"] == 2
-    assert conti[altra.id]["total_matches_played"] == 1
-
-
 def test_la_home_conta_ogni_partita_anche_a_tre(scenario):
     from models.dashboard.activity_feedback import _match_activities, activities_since
 

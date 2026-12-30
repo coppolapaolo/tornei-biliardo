@@ -21,6 +21,7 @@ from werkzeug.utils import secure_filename
 
 from models import BilliardHall
 from models.base import db, utc_now
+from models.kpi.sale import conti_delle_sale
 from models.location import gestione, scheda
 from models.location.sale import sale_attive, verifica_nome_e_citta
 from models.location.services import LocationService
@@ -99,7 +100,7 @@ def venues_list():
     venues = BilliardHall.query.order_by(
         BilliardHall.is_active.desc(), BilliardHall.name
     ).all()
-    statistiche = LocationService.get_location_statistics(venues)
+    conti = conti_delle_sale()
     richieste = defaultdict(list)
     for richiesta in gestione.richieste_in_attesa():
         richieste[richiesta.venue_id].append(richiesta)
@@ -108,7 +109,7 @@ def venues_list():
         venues_with_stats=[
             {
                 "venue": venue,
-                "stats": statistiche[venue.id],
+                "conto": conti[venue.id],
                 "manager": gestori.get(venue.id),
                 "pending_requests": richieste[venue.id],
             }
@@ -129,7 +130,7 @@ def venue_detail(venue_id):
     puo_correggere = current_user.can_edit_venue(venue_id)
     contesto: Dict[str, Any] = {
         "venue": venue,
-        "stats": LocationService.get_location_statistics([venue])[venue.id],
+        "conto": conti_delle_sale()[venue_id],
         "manager": gestione.gestore_di(venue_id),
         "can_edit": puo_correggere,
         "mia_richiesta": gestione.richiesta_in_attesa_di(current_user.id, venue_id),
