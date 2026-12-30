@@ -11,6 +11,7 @@
 {% block page_sub %}{% if user.full_name %}{{ user.full_name }} · {% endif %}{{ _("Scheda utente") }} {{ badge_non_registrato(user) }}{% endblock %}
 
 {% block content %}
+{% if storia %}{% include "admin/come_va/_storia.html" %}{% endif %}
 <div class="c7-cols">
     <div>
         {% include "components/_user_general_stats.html" %}
@@ -27,4 +28,9 @@
         {% endif %}
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ asset('js/grafici.js') }}"></script>
 {% endblock %}

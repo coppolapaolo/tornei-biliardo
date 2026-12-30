@@ -1,0 +1,34 @@
+{# La storia di una persona, in cima alla sua scheda (ADR-125). #}
+{% import "components/_grafici.html" as g with context %}
+<div class="c7-cols mb-3">
+  <section class="c7-card c7-card--accent" data-grafico>
+    <h2 class="h5 mb-1">{{ _("Che cosa fa nell'app") }}</h2>
+    <p class="c7-stat__nota">
+      {{ _("Account dal %(giorno)s", giorno=storia.iscritto|dateformat('d MMMM y')) }} · {{ storia.segmento.nome }} · {{ ngettext("%(num)s giorno di attività", "%(num)s giorni di attività", storia.giorni) }}
+    </p>
+    {% if storia.anno.file %}
+    {{ g.file_di_punti(storia.anno, _("L'ultimo anno, settimana per settimana")) }}
+    <p class="c7-stat__frase" data-lettura aria-live="polite">{{ _("Un punto è una settimana: più è grande, più giorni.") }}</p>
+    {% else %}
+    <p class="c7-stat__frase">{{ _("Nell'ultimo anno non ha fatto niente.") }}</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2 class="c7-kicker">{{ _("Le ultime cose") }}</h2>
+    {% if storia.ultime %}
+    <div class="c7-rows">
+      {% for voce in storia.ultime %}
+      <div class="c7-rows__row">
+        <div class="c7-rows__main">
+          <div class="c7-rows__title">{{ voce.che_cosa }}{% if voce.volte > 1 %} · {{ _("%(n)s volte", n=voce.volte) }}{% endif %}</div>
+          <div class="c7-rows__sub">{{ voce.giorno|dateformat('d MMMM y') }}{% if voce.gara %} · {{ voce.gara.name }}{% endif %}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">{{ _("Niente finora.") }}</p>
+    {% endif %}
+  </section>
+</div>

@@ -22,6 +22,7 @@ from models.kpi.misure import (
 )
 from models.kpi.pagina import pagina_kpi
 from models.kpi.periodo import Periodo
+from models.kpi.persone import GIORNI_DA_ATTIVO, Segmento, pagina_persone
 from models.kpi.zone import PERSONE_PER_SETTIMANA, SETTIMANE_BUONE
 from utils import admin_required
 
@@ -71,6 +72,20 @@ def andamento_csv() -> Response:
     misura, periodo = _misura(), _periodo()
     return _csv(
         pagina_andamento(misura, periodo).persone, f"{misura.value}-{periodo.giorni}"
+    )
+
+
+@kpi_bp.route("/persone")
+@login_required
+@admin_required
+def persone() -> str:
+    """Tutti, uno per uno, e come stanno."""
+    segmento = request.args.get("segmento", Segmento.SI_ALLONTANANO, type=Segmento)
+    return render_template(
+        "admin/come_va/persone.html",
+        pagina=pagina_persone(segmento),
+        segmenti=list(Segmento),
+        giorni_da_attivo=GIORNI_DA_ATTIVO,
     )
 
 

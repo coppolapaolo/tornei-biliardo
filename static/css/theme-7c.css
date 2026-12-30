@@ -6637,3 +6637,26 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-corolla .is-on .c7-corolla__dentro { fill: var(--c7-accent); }
 .c7-corolla .is-on text { fill: var(--c7-ink); }
 .c7-rows__row.is-on { background: color-mix(in srgb, var(--c7-accent-bright) 28%, var(--c7-card)); }
+/* Un colore per come sta una persona, uguale nel cielo e nei filtri. */
+.is-nuovi { --c7-tono: #d6a42a; }
+.is-attivi { --c7-tono: #4bb08c; }
+.is-si_allontanano { --c7-tono: #e08a4b; }
+.is-persi { --c7-tono: #d9635f; }
+.is-mai_partiti { --c7-tono: #94a3a7; }
+.c7-cielo, .c7-file, .c7-imbuto { display: block; width: 100%; height: auto; margin-top: 10px; }
+.c7-cielo { overflow: visible; }
+.c7-cielo text, .c7-file text { font-size: calc(11 * var(--c7-tpx)); font-weight: 700; fill: var(--c7-accent-dim); }
+.c7-cielo__tacca { stroke: var(--c7-accent-dim); stroke-opacity: .5; stroke-dasharray: 2 6; }
+.c7-cielo__fondo, .c7-file path { fill: none; stroke: var(--c7-accent-dim); stroke-opacity: .35; }
+.c7-cielo__punto { fill: var(--c7-tono); fill-opacity: .7; }
+.c7-cielo__punto.is-scelto { fill-opacity: 1; stroke: var(--c7-accent-ink); stroke-width: 1.5; }
+.c7-cielo__punto.is-on { fill-opacity: 1; stroke: var(--c7-accent-ink); stroke-width: 3; }
+.c7-cielo__segno { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--c7-tono); }
+.c7-file circle { fill: var(--c7-accent-bright); }
+.c7-file circle.is-on { fill: var(--c7-accent-ink); }
+.c7-imbuto { height: 84px; }
+.c7-imbuto path { fill: var(--c7-accent); }
+.c7-imbuto__passi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 0 12px; font-size: calc(11 * var(--c7-tpx)); font-weight: 600; color: var(--c7-ink-muted); }
+.c7-imbuto__passi b { display: block; color: var(--c7-ink); }
+/* Su schermo largo le scritte dentro il disegno crescerebbero con lui. */
+.c7-cielo, .c7-file { max-width: 520px; margin-inline: auto; }

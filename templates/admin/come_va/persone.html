@@ -1,0 +1,81 @@
+{# Tutti, uno per uno: chi c'è, chi si allontana, chi non è mai partito (ADR-125). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block title %}{{ _("Persone - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Persone") }}{% endblock %}
+{% block page_sub %}{{ _("Chi c'è, chi si allontana, chi non è mai partito") }}{% endblock %}
+
+{% set imbuto = pagina.imbuto %}
+{% set passi = [_("iscritti"), _("email confermata"), _("hanno iniziato"), _("tornati"), _("attivi ora")] %}
+
+{% macro riga_di(persona) %}
+{%- if persona.ultimo_giorno -%}
+{{ ngettext("%(num)s giorno di attività", "%(num)s giorni di attività", persona.giorni|length) }} · {{ _("l'ultima volta il %(giorno)s", giorno=persona.ultimo_giorno|dateformat('d MMMM y')) }}
+{%- else -%}
+{{ _("account dal %(giorno)s", giorno=persona.iscritto|dateformat('d MMMM y')) }}
+{%- if persona.ultimo_accesso %} · {{ _("è entrato nell'app il %(giorno)s", giorno=persona.ultimo_accesso|dateformat('d MMMM y')) }}{% endif -%}
+{%- endif -%}
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'persone' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+
+  <div class="c7-cols">
+    <div class="c7-stack">
+      <section class="c7-card c7-card--accent" data-grafico>
+        <h2 class="h5 mb-1">{{ _("Tutti, uno per uno") }}</h2>
+        <p class="c7-stat__nota">{{ _("Un punto è una persona: a destra chi si è visto da poco, in alto chi fa qualcosa quasi ogni settimana.") }}</p>
+        {% call(user_id) g.cielo(pagina.cielo, _("Tutti, uno per uno"), pagina.segmento.value) %}{{ url_for('admin.user.user_detail', user_id=user_id) }}{% endcall %}
+        <p class="c7-stat__frase" data-lettura aria-live="polite">{{ _("Tocca un punto per aprire la persona.") }}</p>
+      </section>
+
+      <section class="c7-card">
+        <h2 class="h5 mb-1">{{ _("Dove si perdono") }}</h2>
+        <p class="c7-stat__nota">{{ _("Dall'iscrizione alle ultime due settimane.") }}</p>
+        {% if imbuto.tracciato %}
+        <svg class="c7-imbuto" viewBox="0 0 {{ imbuto.larghezza }} {{ imbuto.altezza }}" preserveAspectRatio="none" aria-hidden="true"><path d="{{ imbuto.tracciato }}"/></svg>
+        {% endif %}
+        <div class="c7-imbuto__passi">
+          {% for nome in passi %}<span><b class="c7-num-lg">{{ imbuto.quanti[loop.index0] }}</b>{{ nome }}</span>{% endfor %}
+        </div>
+        {% if imbuto.salto %}
+        {% set dove = [none, _("prima di confermare l'email"), _("fra la conferma e la prima cosa fatta"), _("fra la prima volta e la seconda"), _("fra chi torna e chi c'è ancora")] %}
+        <p class="mb-0">{{ _("Il salto più grande è %(dove)s: %(n)s persone.", dove=dove[imbuto.salto], n=imbuto.persi_al_salto) }}</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <section id="elenco">
+      <nav class="c7-sezioni" aria-label="{{ _('Come stanno') }}">
+        {% for s in segmenti %}
+        <a class="c7-chip{{ ' is-on' if s == pagina.segmento }}" href="{{ url_for('admin.kpi.persone', segmento=s.value, _anchor='elenco') }}"{% if s == pagina.segmento %} aria-current="true"{% endif %}><i class="c7-cielo__segno is-{{ s.value }}" aria-hidden="true"></i>{{ s.nome }} {{ pagina.quante[s] }}</a>
+        {% endfor %}
+      </nav>
+      <p class="mt-3">{{ pagina.segmento.spiegazione }}</p>
+      {% if pagina.righe %}
+      <div class="c7-rows">
+        {% for riga in pagina.righe %}
+        <a class="c7-rows__row" href="{{ url_for('admin.user.user_detail', user_id=riga.user.id) }}">
+          <span class="c7-avatar c7-avatar--sm" aria-hidden="true">{{ riga.user.username[:2]|upper }}</span>
+          <div class="c7-rows__main">
+            <div class="c7-rows__title">{{ riga.user.username }}</div>
+            <div class="c7-rows__sub">{{ riga_di(riga.persona) }}</div>
+          </div>
+          {% if not riga.persona.confermata %}<span class="c7-state c7-state--warn">{{ _("email da confermare") }}</span>{% endif %}
+          <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted">{{ _("Nessuno.") }}</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

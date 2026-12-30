@@ -36,6 +36,10 @@ schede proposte, giudizi, amicizie e segnalazioni.
    con quello prima solo se l'app c'era già per tutto quel tempo.
 7. **Niente conteggi salvati.** Con centomila fatti in due anni, molti più di
    quelli veri, la pagina di un anno si calcola in 0,4 secondi.
+8. **Ogni persona sta in un segmento solo** (`models/kpi/persone.py`): nuova
+   fino a 30 giorni dall'iscrizione, poi attiva entro 14 giorni dall'ultima cosa
+   fatta, in allontanamento fino a 45, persa oltre, mai partita se non ha fatto
+   niente. L'imbuto conta a ogni passo solo chi ha fatto tutti quelli prima.
 
 ## Alternative scartate
 

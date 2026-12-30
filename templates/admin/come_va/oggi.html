@@ -12,7 +12,7 @@
   'esaminatori': (_("Richieste di esaminatore"), url_for('roles.role_requests')),
   'gestori': (_("Richieste di gestire una sala"), url_for('admin.venue.venue_manager_requests')),
   'riscatti': (_("Giocatori da riscattare"), url_for('riscatto.richieste')),
-  'email': (_("Email mai confermate"), url_for('admin.user.users_list')),
+  'email': (_("Email mai confermate"), url_for('admin.user.accessi')),
 } %}
 
 {% macro numero(nome, confronto, dove) %}

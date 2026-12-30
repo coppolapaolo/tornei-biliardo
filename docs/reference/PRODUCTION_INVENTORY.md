@@ -233,6 +233,7 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/admin/kpi/andamento.csv` | GET | `admin.kpi.andamento_csv` | `@admin_required` | File | I nomi, in CSV |
 | `/admin/kpi/funzioni` | GET | `admin.kpi.funzioni` | `@admin_required` | UI page | Che cosa si usa, e chi (ADR-125) |
 | `/admin/kpi/funzioni.csv` | GET | `admin.kpi.funzioni_csv` | `@admin_required` | File | I nomi, in CSV |
+| `/admin/kpi/persone` | GET | `admin.kpi.persone` | `@admin_required` | UI page | Tutti, uno per uno, e come stanno (ADR-125) |
 
 **Endpoint root:** `/admin/kpi`
 

@@ -370,3 +370,37 @@
   {% endfor %}
 </svg>
 {% endmacro %}
+
+
+{# Un punto per persona. Chi chiama scrive l'indirizzo di ognuna; `scelto` è il
+   tono da mettere in evidenza. #}
+{% macro cielo(c, etichetta, scelto) %}
+<svg class="c7-cielo" viewBox="0 0 {{ c.larghezza }} {{ c.altezza + 18 }}" role="group" aria-label="{{ etichetta }}">
+  {% for x, giorni in c.tacche %}
+  <path class="c7-cielo__tacca" d="M{{ '%.1f'|format(x) }} 0V{{ c.altezza }}"/>
+  <text x="{{ '%.1f'|format(x - 4) }}" y="11" text-anchor="end">{{ ngettext("%(num)s giorno", "%(num)s giorni", giorni) }}</text>
+  {% endfor %}
+  <path class="c7-cielo__fondo" d="M0 {{ c.altezza }}H{{ c.larghezza }}"/>
+  {% for p in c.punti %}
+  <a href="{{ caller(p.stella.user_id)|trim }}" aria-label="{{ p.stella.nome }}"><circle class="c7-cielo__punto is-{{ p.stella.tono }}{{ ' is-scelto' if p.stella.tono == scelto }}" cx="{{ '%.1f'|format(p.x) }}" cy="{{ '%.1f'|format(p.y) }}" r="{{ c.raggio }}" data-dice="{{ p.stella.nome }}"/></a>
+  {% endfor %}
+  <text x="0" y="{{ c.altezza + 15 }}">{{ _("mesi fa") }}</text>
+  <text x="{{ c.larghezza }}" y="{{ c.altezza + 15 }}" text-anchor="end">{{ _("oggi") }}</text>
+</svg>
+{% endmacro %}
+
+
+{# Una fila per cosa, un punto per settimana. #}
+{% macro file_di_punti(f, etichetta) %}
+<svg class="c7-file" viewBox="0 0 {{ f.larghezza }} {{ f.altezza }}" role="img" aria-label="{{ etichetta }}">
+  {% for fila in f.file %}
+  <text x="0" y="{{ fila.y - 11 }}">{{ fila.cosa.nome }}</text>
+  <path d="M0 {{ fila.y }}H{{ f.larghezza }}"/>
+  {% for p in fila.punti %}
+  <circle cx="{{ '%.1f'|format(p.x) }}" cy="{{ fila.y }}" r="{{ p.raggio }}" data-dice="{{ fila.cosa.nome }}, {{ _('sette giorni dal %(giorno)s', giorno=p.dal|dateformat('d MMM y')) }}: {{ ngettext('%(num)s giorno', '%(num)s giorni', p.giorni) }}"/>
+  {% endfor %}
+  {% endfor %}
+  <text x="0" y="{{ f.altezza - 3 }}">{{ _("un anno fa") }}</text>
+  <text x="{{ f.larghezza }}" y="{{ f.altezza - 3 }}" text-anchor="end">{{ _("oggi") }}</text>
+</svg>
+{% endmacro %}
