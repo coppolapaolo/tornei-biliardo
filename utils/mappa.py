@@ -3,8 +3,7 @@
 Un posto solo per l'indirizzo delle tessere di OpenStreetMap, perché lo
 leggono in due: la Content-Security-Policy (`app.py`, direttiva `img-src`) e
 la pagina che disegna la mappa. Se cambiassero in un posto solo, la mappa
-resterebbe grigia senza un errore sul server — è già successo con Google
-Analytics, bloccato dalla CSP per settimane.
+resterebbe grigia senza un errore sul server.
 
 Regole d'uso del fornitore (https://operations.osmfoundation.org/policies/tiles/):
 citazione «© OpenStreetMap contributors» visibile sulla mappa, niente

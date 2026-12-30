@@ -169,11 +169,6 @@ class Config:
             ),
             # Error tracking (GlitchTip/Sentry)
             "GLITCHTIP_DSN": os.environ.get("GLITCHTIP_DSN"),
-            # Google Analytics 4 (ID misurazione, formato "G-XXXXXXXXXX").
-            # Non impostato = nessuno snippet renderizzato: in sviluppo e nei
-            # test il traffico locale non finisce nelle statistiche di
-            # produzione.
-            "GA_MEASUREMENT_ID": os.environ.get("GA_MEASUREMENT_ID"),
             # Segnalazioni degli utenti (issue #255): un token fine-grained
             # con `Issues: read and write` sul solo repo del progetto. Assente
             # = le segnalazioni si salvano lo stesso e restano in attesa; è il
@@ -276,7 +271,6 @@ class TestingConfig(Config):
             {
                 "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
                 "GLITCHTIP_DSN": None,
-                "GA_MEASUREMENT_ID": None,
                 "PUBLIC_BASE_URL": None,
                 "ADMIN_USERNAME": "admin",
                 "ADMIN_EMAIL": "admin@campionato.local",

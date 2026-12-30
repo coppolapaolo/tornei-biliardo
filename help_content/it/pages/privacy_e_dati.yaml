@@ -160,9 +160,9 @@ blocks:
   - type: text
     text: >-
       Il sito usa cookie tecnici, necessari per tenerti collegato, proteggere i
-      moduli e ricordare la lingua scelta. Il dettaglio completo, compresi gli
-      eventuali strumenti di statistica, è nell'[informativa privacy e
-      cookie](/privacy).
+      moduli e ricordare la lingua scelta. Non ci sono cookie
+      di statistica né di pubblicità. Il dettaglio completo è
+      nell'[informativa privacy e cookie](/privacy).
 
   - type: faq
     items:

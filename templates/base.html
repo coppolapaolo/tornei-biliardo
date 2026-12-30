@@ -1,7 +1,7 @@
 <!-- templates/base.html — Design System 7c
      Guscio: sidebar fissa da lg in su, nav flottante sotto lg.
      La logica Jinja (auth, ABAC, feature_visible, debug,
-     polling, analytics) e' invariata rispetto alla versione precedente:
+     polling) e' invariata rispetto alla versione precedente:
      cambiano solo struttura e classi. -->
 <!DOCTYPE html>
 <html lang="{{ get_locale() }}">
@@ -137,9 +137,6 @@
             {% endif %}
         });
     </script>
-
-    {# Google Analytics 4 (no-op se GA_MEASUREMENT_ID non e' configurato) #}
-    {% include "components/_analytics.html" %}
 
     {# Block for page-specific CSS/scripts in head #}
     {% block head_extra %}{% endblock %}
@@ -389,7 +386,7 @@
                 {% for category, message in all_messages %}
                 {# Le categorie "di trasporto" (payload JSON per JS) non sono messaggi
                    per l'utente: sono consumate piu' sotto dai rispettivi bridge. #}
-                {% if category not in ['saluto', 'analytics_event', 'page_modal'] %}
+                {% if category not in ['saluto', 'page_modal'] %}
                     {% if category == 'error' or category == 'danger' %}
                         {% set tone = 'error' %}{% set ico = 'fa-xmark' %}{% set tone_title = _('Non è riuscito') %}
                     {% elif category == 'success' %}
@@ -729,9 +726,6 @@
         </div>
     </div>
     {% endif %}
-
-    {# Analytics: eventi custom accodati lato server (dopo il redirect del POST) #}
-    {% include "components/_analytics_events.html" %}
 
     {# Dialog modali programmate dal server (utils/page_modal.py). L'include
        era caduto nella riscrittura del guscio: i flash di categoria

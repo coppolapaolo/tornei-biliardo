@@ -19,7 +19,6 @@ from models.user.services import UserService
 from models.user.attivazione import AttivazioneService
 from models.user.profile_service import EmailGiaRegistrata, UserProfileService
 from models.user.role_enum import UserRole
-from utils.analytics import AnalyticsEvent, track_event
 from utils.rate_limiter import limiter
 from utils.safe_redirect import safe_next_url
 from utils.sessione_duratura import applica_scelta_al_login
@@ -234,11 +233,6 @@ def register():
                 # link per attivare il non registrato che ce l'ha
                 # (emendamento del 2026-10-19 all'ADR-086).
                 AttivazioneService.avvisa_registrazione_con_email_nota(email, password)
-
-            # Analytics: tracciato qui e non con un onclick sul bottone, così
-            # nel conteggio finiscono solo le registrazioni davvero riuscite
-            # (nessun dato personale viene inviato a Google).
-            track_event(AnalyticsEvent.USER_REGISTERED)
 
             # Standard practice: don't auto-login on register; flash and send to
             # login page so the user goes through the verify-email flow first.

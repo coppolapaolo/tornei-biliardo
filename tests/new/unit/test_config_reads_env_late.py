@@ -117,7 +117,6 @@ def test_i_test_non_spediscono_a_glitchtip(monkeypatch):
     monkeypatch.setenv("GLITCHTIP_DSN", "https://chiave@glitchtip.example/42")
 
     assert TestingConfig.environment_settings()["GLITCHTIP_DSN"] is None
-    assert TestingConfig.environment_settings()["GA_MEASUREMENT_ID"] is None
 
 
 @pytest.mark.unit

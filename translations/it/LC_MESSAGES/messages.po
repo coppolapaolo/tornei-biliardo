@@ -4833,9 +4833,6 @@ msgstr ""
 msgid "Convalidata"
 msgstr ""
 
-msgid "Cookie analitici (Google Analytics)"
-msgstr ""
-
 msgid "Cookie tecnici"
 msgstr ""
 
@@ -7335,12 +7332,6 @@ msgid ""
 "Gli occupati si liberano quando il risultato è validato, e passano da "
 "soli alla prima partita in attesa. Toccare un occupato scambia i tavoli "
 "delle due partite."
-msgstr ""
-
-msgid ""
-"Google Analytics 4 non registra il tuo indirizzo IP completo e non lo usa"
-" per identificarti. Non inviamo a Google il tuo nome, la tua email o "
-"altri dati che permettano di risalire alla tua identità."
 msgstr ""
 
 msgid "Gratuita"
@@ -14556,13 +14547,6 @@ msgid "Puoi dare una scheda solo a chi te ne ha aperta una"
 msgstr ""
 
 msgid ""
-"Puoi disattivare la raccolta installando il componente aggiuntivo "
-"ufficiale per la disattivazione di Google Analytics, disponibile su "
-"tools.google.com/dlpage/gaoptout, oppure attivando l'opzione Do Not Track"
-" del tuo browser."
-msgstr ""
-
-msgid ""
 "Puoi in qualsiasi momento accedere ai tuoi dati, correggerli, chiederne "
 "la cancellazione o opporti al trattamento. La maggior parte delle "
 "operazioni è disponibile direttamente dalle impostazioni del tuo profilo;"
@@ -19613,7 +19597,7 @@ msgstr ""
 msgid "Ultimi accessi"
 msgstr ""
 
-msgid "Ultimo aggiornamento: agosto 2026."
+msgid "Ultimo aggiornamento: dicembre 2026."
 msgstr ""
 
 msgid "Ultimo segno"
@@ -19914,7 +19898,7 @@ msgstr[1] ""
 msgid "Una partita con chi vuoi, segnata dal telefono."
 msgstr ""
 
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Una partita di %(giocatore)s registrata da un altro giocatore ora è tua: "
 "riconoscila, o contestala se non torna. Finché non lo fai conta solo con "
@@ -20072,13 +20056,6 @@ msgid "Username"
 msgstr ""
 
 msgid "Username o password errati."
-msgstr ""
-
-msgid ""
-"Usiamo Google Analytics 4 per capire come viene utilizzato il sito: "
-"quante persone lo visitano, quali pagine consultano, da quale dispositivo"
-" e da quale fonte arrivano. Lo scopo è esclusivamente migliorare la "
-"piattaforma."
 msgstr ""
 
 msgid "Utente"

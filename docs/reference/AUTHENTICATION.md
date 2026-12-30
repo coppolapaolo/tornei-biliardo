@@ -60,7 +60,7 @@ Allows users to recover access if they forget their password.
 
 Since 2026-10-19 (ADR-086, amendment of 2026-10-19) `/auth/register` answers
 **exactly like a successful registration** when the email already belongs to
-someone: same flash, same redirect to the login page, same analytics event,
+someone: same flash, same redirect to the login page,
 and a password hash computed and thrown away so the timing matches. No account
 is created. `UserProfileService.create_user` raises `EmailGiaRegistrata` (a
 `ValueError`) and the route hands it to

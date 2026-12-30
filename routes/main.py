@@ -99,13 +99,7 @@ def service_worker():
 
 @main_bp.route("/privacy")
 def privacy_policy():
-    """Informativa privacy e cookie - pagina pubblica.
-
-    Necessaria perché il sito usa uno strumento di analisi del traffico
-    (Google Analytics). Il template legge da sé `config.GA_MEASUREMENT_ID`
-    per mostrare la sezione sui cookie analitici solo quando il tracking è
-    effettivamente attivo.
-    """
+    """Informativa privacy e cookie - pagina pubblica."""
     return render_template("privacy.html")
 
 
