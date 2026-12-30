@@ -1314,7 +1314,7 @@ class Inscription(db.Model):
     # e sulle gare comuni lasciava il giocatore iscritto due volte, una con la
     # categoria e una senza. Il vincolo è anche ciò che insegna la regola alla
     # dedup del merge, che deduce l'unicità logica dallo schema
-    # (`UserMergeService._is_constrained`).
+    # (`models.shared.riferimenti.e_vincolata`).
     __table_args__ = (
         db.UniqueConstraint("gara_id", "user_id", name="uq_inscription_gara_user"),
     )

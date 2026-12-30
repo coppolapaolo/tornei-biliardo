@@ -30,6 +30,11 @@
 {%- if venue.city %}{{ venue.city }}{% else %}{{ _("Sala biliardo") }}{% endif %}
 {% endblock %}
 {% block page_actions %}
+{% if current_user.is_admin %}
+<a href="{{ url_for('admin.venue.merge_venue_page', venue_id=venue.id) }}" class="btn btn-secondary btn-sm">
+  <i class="fas fa-code-merge"></i>&nbsp;{{ _("Unisci o cancella") }}
+</a>
+{% endif %}
 <a href="{{ url_for('admin.venue.edit_venue', venue_id=venue.id) }}" class="btn btn-primary btn-sm">
   <i class="fas fa-pencil"></i>&nbsp;{{ _("Modifica") }}
 </a>

@@ -217,6 +217,9 @@ Per costruire la production allowlist, scorri ogni area in Sezione 1 e marca esp
 | `/admin/venues` | GET | `admin.venue.venues_list` | `@login_required` | UI page | Lista pubbliche sale biliardo |
 | `/admin/venues/<int:venue_id>` | GET | `admin.venue.venue_detail` | `@login_required` | UI page | Dettaglio sala |
 | `/admin/venues/<int:venue_id>/come-va` | GET | `admin.venue.come_va` | `@venue_manager_required` | UI page | Chi gioca nella sala e quando, per chi la gestisce (ADR-129) |
+| `/admin/venues/<int:venue_id>/unisci` | GET | `admin.venue.merge_venue_page` | `@admin_required` | UI page | Unire un doppione a un'altra sala, o cancellare una sala mai usata (ADR-130) |
+| `/admin/venues/<int:venue_id>/unisci` | POST | `admin.venue.merge_venue` | `@admin_required` | action | Unisce la sala a quella scelta |
+| `/admin/venues/<int:venue_id>/cancella` | POST | `admin.venue.remove_venue` | `@admin_required` | action | Cancella una sala a cui non si appoggia niente |
 | `/admin/manager-requests` | GET | `admin.venue.venue_manager_requests` | `@admin_required` | UI page | Richieste di gestione sala |
 | `/admin/manager-requests/<int:request_id>/process` | POST | `admin.venue.process_venue_manager_request` | `@admin_required` | action | Approva o rifiuta la richiesta di gestione sala |
 | (vedi player routes per venue manager requests) | - | - | - | - | - |

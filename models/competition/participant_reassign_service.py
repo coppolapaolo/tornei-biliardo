@@ -64,13 +64,13 @@ from typing import Any, Callable, Dict, List, Optional, Set
 from flask_babel import gettext as _
 from sqlalchemy import Table, and_, delete, select, update
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.schema import UniqueConstraint
 
 from models.base import db
 from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.exceptions import ConflictError, NotFoundError, ValidationError
 from models.user.models import User
 from models.user.role_enum import UserRole
+from models.shared.riferimenti import colonne_verso, e_vincolata
 from models.transaction.manager import savepoint, transactional
 
 logger = logging.getLogger(__name__)
@@ -424,34 +424,9 @@ class GaraParticipantReassignService:
     # ------------------------------------------------------ spostamento fatti
 
     @staticmethod
-    def _user_fk_columns():
-        """(Table, Column) per ogni colonna che punta a ``user.id``."""
-        user_table = User.__table__
-        for table in db.metadata.sorted_tables:
-            for col in table.columns:
-                for fk in col.foreign_keys:
-                    if fk.column.table is user_table:
-                        yield table, col
-
-    @staticmethod
-    def _is_constrained(table: Table, col) -> bool:
-        """True se ``col`` fa parte della PK o di un UNIQUE."""
-        if col.primary_key or col.unique:
-            return True
-        for constraint in table.constraints:
-            if isinstance(constraint, UniqueConstraint) and col.name in (
-                c.name for c in constraint.columns
-            ):
-                return True
-        for index in table.indexes:
-            if index.unique and col.name in (c.name for c in index.columns):
-                return True
-        return False
-
-    @staticmethod
     def _fact_targets(gara_id: int, source_id: int):
         """(tabella, colonna, where, quante) per ogni colonna da spostare."""
-        for table, col in GaraParticipantReassignService._user_fk_columns():
+        for table, col in colonne_verso(User.__table__):
             scope = _GARA_SCOPES.get(table.name)
             if scope is None:
                 continue
@@ -485,7 +460,7 @@ class GaraParticipantReassignService:
         for table, col, where, count in GaraParticipantReassignService._fact_targets(
             gara_id, source_id
         ):
-            if GaraParticipantReassignService._is_constrained(table, col):
+            if e_vincolata(table, col):
                 GaraParticipantReassignService._move_constrained(
                     table, col, where, target_id
                 )

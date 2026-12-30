@@ -196,6 +196,24 @@ def togli_gestore(venue_id: int, chi: User) -> User:
     return gestore
 
 
+def passa_gestione(da: BilliardHall, a: BilliardHall, chi: User) -> None:
+    """Chi gestiva ``da`` gestisce ``a``, se ``a`` non ha già un gestore.
+
+    Se ne ha un altro resta lui, e chi gestiva ``da`` riceve un avviso. Si
+    chiama mentre ``da`` sparisce dentro ``a`` (`unione.unisci`): l'incarico
+    in più se ne va con lei.
+    """
+    incarico = _incarico(da.id)
+    if incarico is None:
+        return
+    gestore = cast(User, incarico.user)
+    altro = gestore_di(a.id)
+    if altro is None:
+        _scrivi_passaggio(a.id, prima=None, dopo=gestore, autore=chi)
+    elif altro.id != gestore.id:
+        _avvisa(gestore, da, "revoked", chi)
+
+
 @transactional(domain="location")
 def libera_le_sale_di(user_id: int) -> None:
     """Chi elimina l'account non lascia sale bloccate né richieste appese."""

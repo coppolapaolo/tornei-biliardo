@@ -14,8 +14,9 @@ from models.competition.participant_reassign_service import (
     _DELETE_SOURCE_SCOPES,
     _GARA_SCOPES,
     _SKIPPED_TABLES,
-    GaraParticipantReassignService,
 )
+from models.shared.riferimenti import colonne_verso
+from models.user.models import User
 
 #: Quanti salti al massimo consideriamo "appartenente alla gara". Oltre, il
 #: legame è troppo indiretto per essere partecipazione (es. campionato → gara).
@@ -42,9 +43,7 @@ def _tables_reachable_from_gara() -> set:
 
 def _tables_with_user_fk() -> set:
     return {
-        table.name
-        for table, _ in GaraParticipantReassignService._user_fk_columns()
-        if table.name != "user"
+        table.name for table, _ in colonne_verso(User.__table__) if table.name != "user"
     }
 
 

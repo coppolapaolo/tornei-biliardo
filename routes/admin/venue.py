@@ -23,7 +23,7 @@ from models import BilliardHall
 from models.base import db, utc_now
 from models.kpi.calendario import oggi
 from models.kpi.sale import conti_delle_sale
-from models.location import gestione, scheda
+from models.location import gestione, scheda, unione
 from models.location.sale import sale_attive, verifica_nome_e_citta
 from models.location.services import LocationService
 from models.statistiche.domanda import Periodo
@@ -226,6 +226,56 @@ def activate_venue(venue_id):
         action=lambda: LocationService.set_venue_active(venue_id, True, _chi()),
         redirect_url=url_for("admin.venue.venues_list"),
         success_message="Sala biliardo attivata.",
+        error_prefix=None,
+    )
+
+
+@venue_bp.route("/venues/<int:venue_id>/unisci")
+@admin_required
+def merge_venue_page(venue_id):
+    """Unire un doppione a un'altra sala, o cancellare una sala mai usata.
+
+    Con ``in`` nell'indirizzo la sala che resta è scelta, e la pagina mostra
+    che cosa si sposta prima di confermare.
+    """
+    venue = db.get_or_404(BilliardHall, venue_id)
+    altre = unione.altre_sale(venue)
+    scelta = request.args.get("in", type=int)
+    return render_template(
+        "admin/venue_unisci.html",
+        venue=venue,
+        altre=altre,
+        resta=next((s for s in altre if s.id == scelta), None),
+        usi={uso.value: quanti for uso, quanti in unione.usi_della_sala(venue).items()},
+        conti=conti_delle_sale(),
+        gestori=gestione.gestori_per_sala(),
+    )
+
+
+@venue_bp.route("/venues/<int:venue_id>/unisci", methods=["POST"])
+@admin_required
+def merge_venue(venue_id):
+    """Unisce la sala a quella scelta. Non si annulla."""
+    doppione = db.get_or_404(BilliardHall, venue_id).name
+    resta_id = request.form.get("resta_id", type=int) or abort(400)
+    return handle_service_action(
+        action=lambda: unione.unisci(venue_id, resta_id, _chi()),
+        redirect_url=url_for("admin.venue.venues_list"),
+        success_message=lambda resta: _(
+            "«%(doppione)s» unita a «%(resta)s».", doppione=doppione, resta=resta.name
+        ),
+        error_prefix=None,
+    )
+
+
+@venue_bp.route("/venues/<int:venue_id>/cancella", methods=["POST"])
+@admin_required
+def remove_venue(venue_id):
+    """Cancella davvero una sala a cui non si appoggia niente."""
+    return handle_service_action(
+        action=lambda: unione.cancella(venue_id, _chi()),
+        redirect_url=url_for("admin.venue.venues_list"),
+        success_message=lambda nome: _("Sala «%(nome)s» cancellata.", nome=nome),
         error_prefix=None,
     )
 

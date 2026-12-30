@@ -641,6 +641,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [127](docs/adr/ADR-127-salute-del-sito.md) | attese ed errori si misurano **dal registro degli accessi** (`models/salute/`), i 400 e 404 solo se raggiunti da una nostra pagina; ogni lavoro periodico scrive com'è andato con `scripts/esito.py`, e un lavoro nuovo è una voce di `models/salute/lavori.py`; delle consegne si salvano solo quelle mancate |
 | [128](docs/adr/ADR-128-statistiche-di-chi-dirige.md) | la sezione **«Direzioni»** delle statistiche, per chi ha concluso una gara sua: chi torna, chi manca, quanto durano le serate, quando ci si iscrive, il voto; le finali a inviti restano fuori, le ore si leggono solo se credibili, la linea del voto ha un punto ogni tre giudizi |
 | [129](docs/adr/ADR-129-come-va-una-sala.md) | **«Come va»** una sala, solo per chi la gestisce e l'amministratore: legge le presenze di `models/kpi/presenze.py`, nell'ora italiana, e **non mostra nomi di giocatori**; il mese in corso si confronta con gli stessi giorni di quello prima |
+| [130](docs/adr/ADR-130-unire-e-cancellare-le-sale.md) | due sale **si uniscono** (`models/location/unione.py`): tutto passa a quella che resta, e la scheda di quella non cambia; che cosa spostare lo dicono le chiavi esterne (`models/shared/riferimenti.py`) più il nome in `location`; si **cancella** solo una sala a cui non si appoggia niente, altrimenti si disattiva |
 
 ---
 

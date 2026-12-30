@@ -63,7 +63,7 @@ class DemandSignal(BaseModel):
 
     # Pre-filtro bounding-box delle query di prossimità. Una persona chiede
     # una gara per una città una volta sola: lo dice lo schema, così lo vede
-    # anche l'unione di due account (`UserMergeService._is_constrained`). Le
+    # anche l'unione di due account (`models.shared.riferimenti.e_vincolata`). Le
     # righe senza città non si toccano: per SQLite due NULL sono diversi.
     __table_args__ = (
         db.Index("ix_demand_signal_lat_lng", "latitude", "longitude"),

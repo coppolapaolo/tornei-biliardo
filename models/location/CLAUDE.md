@@ -89,6 +89,11 @@ Player availability at a specific venue.
 - `chiedi_gestione(user_id, venue_id, motivo)` - Takes a venue with no manager at once, or asks its manager
 - `rispondi(request_id, chi, accetta)`, `togli_gestore(venue_id, chi)`, `gestore_di(venue_id)`
 
+### `unione.py` (ADR-130)
+- `usi_della_sala(sala)` - What depends on a venue, by kind
+- `unisci(doppione_id, resta_id, chi)` - Moves everything to the venue that stays, then removes the duplicate
+- `cancella(sala_id, chi)` - Removes a venue nothing depends on
+
 ### `scheda.py`
 - `modifica_tracciata(sala, autore)` - Context manager: what the block changes on the venue page goes to its history
 

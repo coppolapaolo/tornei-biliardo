@@ -1,0 +1,100 @@
+{# templates/admin/venue_unisci.html — Design System 7c
+   Unire un doppione alla sala vera, o cancellare una sala mai usata (ADR-130).
+   Due passi: si sceglie la sala che resta, poi si legge che cosa si sposta e
+   si conferma. Contesto: `venue` (sparisce), `altre`, `resta` (None finché non
+   è scelta), `usi` (tipo → quante righe), `conti`, `gestori`. #}
+{% extends "base.html" %}
+{% import "direttore/_macros.html" as d with context %}
+
+{% block title %}{{ _("Unisci o cancella") }} - {{ venue.name }}{% endblock %}
+
+{% block page_back %}
+<a class="c7-head__back d-lg-none" href="{{ url_for('admin.venue.venues_list') }}"
+   aria-label="{{ _('Torna alle sale') }}"><i class="fas fa-arrow-left"></i></a>
+{% endblock %}
+{% block page_title %}{{ _("Unisci o cancella") }}{% endblock %}
+{% block page_sub %}{{ venue.name }}{% if venue.city %} · {{ venue.city }}{% endif %}{% endblock %}
+
+{% macro in_breve(sala) -%}
+{{ sala.city or _("Senza città") }} · {{ ngettext("%(num)s partita", "%(num)s partite", conti[sala.id].partite) }}
+{%- if not sala.is_active %} · {{ _("disattivata") }}{% endif %}
+{%- endmacro %}
+
+{% macro che_cosa_usa() %}
+<div class="c7-rows">
+  {% if usi.gare %}{{ d.riga('fa-trophy', ngettext("%(num)s gara", "%(num)s gare", usi.gare)) }}{% endif %}
+  {% if usi.sfide %}{{ d.riga('fa-handshake', ngettext("%(num)s sfida", "%(num)s sfide", usi.sfide)) }}{% endif %}
+  {% if usi.proposte %}{{ d.riga('fa-paper-plane', ngettext("%(num)s proposta di sfida", "%(num)s proposte di sfida", usi.proposte)) }}{% endif %}
+  {% if usi.campionati %}{{ d.riga('fa-calendar', ngettext("%(num)s campionato", "%(num)s campionati", usi.campionati)) }}{% endif %}
+  {% if usi.playoff %}{{ d.riga('fa-medal', _("Playoff che si giocano qui")) }}{% endif %}
+  {% if usi.esami %}{{ d.riga('fa-graduation-cap', _("Esami fissati o svolti qui")) }}{% endif %}
+  {% if usi.gestore %}{{ d.riga('fa-user', _("La gestisce %(nome)s", nome=gestori[venue.id].username) if venue.id in gestori else _("Ha avuto un gestore")) }}{% endif %}
+  {% if usi.storia %}{{ d.riga('fa-clock-rotate-left', _("È citata nella storia di una gara o di un campionato")) }}{% endif %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack" style="max-width: 640px;">
+{% if resta %}
+  <div class="c7-card">
+    <h3 class="mb-1">{{ _("Resta %(nome)s", nome=resta.name) }}</h3>
+    <p class="c7-nota mb-3">{{ in_breve(resta) }}</p>
+    {% if usi %}
+    <div class="c7-label mb-2">{{ _("Passa a questa sala") }}</div>
+    {{ che_cosa_usa() }}
+    {% else %}
+    <p class="mb-0">{{ _("Il doppione non è usato da nessuna gara o sfida: non c'è niente da spostare.") }}</p>
+    {% endif %}
+  </div>
+  <div class="c7-card">
+    <h3 class="mb-1">{{ _("Sparisce %(nome)s", nome=venue.name) }}</h3>
+    <p class="c7-nota mb-0">{{ in_breve(venue) }}</p>
+    <p class="mt-3 mb-0">
+      {{ _("La scheda di %(resta)s non cambia: indirizzo, tavoli e foto del doppione si perdono, con la storia della sua scheda.", resta=resta.name) }}
+      {% if venue.id in gestori and resta.id in gestori and gestori[venue.id].id != gestori[resta.id].id %}
+      {{ _("Il gestore resta %(resta)s; %(altro)s riceve un avviso.", resta=gestori[resta.id].username, altro=gestori[venue.id].username) }}
+      {% endif %}
+    </p>
+  </div>
+  <form method="POST" action="{{ url_for('admin.venue.merge_venue', venue_id=venue.id) }}" class="c7-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="resta_id" value="{{ resta.id }}">
+    <p class="c7-nota mb-0">{{ _("Non si annulla.") }}</p>
+    <button type="submit" class="btn btn-danger w-100">{{ _("Unisci a %(nome)s", nome=resta.name) }}</button>
+    <a class="btn btn-secondary w-100" href="{{ url_for('admin.venue.merge_venue_page', venue_id=venue.id) }}">{{ _("Scegli un'altra sala") }}</a>
+  </form>
+{% else %}
+  <section>
+    <h3 class="mb-1">{{ _("È un doppione? Scegli la sala che resta") }}</h3>
+    <p class="c7-nota mb-3">{{ _("Prima di unirle vedi che cosa si sposta.") }}</p>
+    <div class="c7-stack" style="gap: 10px;">
+      {% for sala in altre %}
+      <a class="c7-choice" href="{{ url_for('admin.venue.merge_venue_page', venue_id=venue.id, **{'in': sala.id}) }}">
+        <span style="flex: 1; min-width: 0;">
+          <span class="c7-choice__title d-block">{{ sala.name }}</span>
+          <span class="c7-choice__desc d-block">{{ in_breve(sala) }}</span>
+        </span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      {% else %}
+      <p class="mb-0">{{ _("Non ci sono altre sale.") }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="c7-card">
+    <h3 class="mb-1">{{ _("Cancella la sala") }}</h3>
+    {% if usi %}
+    <p class="c7-nota mb-3">{{ _("Non si può, perché è usata. Se è un doppione uniscila; se ha chiuso disattivala, così le partite giocate qui conservano il luogo.") }}</p>
+    {{ che_cosa_usa() }}
+    {% else %}
+    <p class="c7-nota mb-3">{{ _("Non è usata da nessuna gara o sfida. Sparisce con la sua scheda, e non si annulla.") }}</p>
+    <form method="POST" action="{{ url_for('admin.venue.remove_venue', venue_id=venue.id) }}"
+          onsubmit='return confirmSubmit(this, {{ _("%(nome)s sparisce, e non si annulla.", nome=venue.name)|tojson }}, {confirmText: {{ _("Cancella la sala")|tojson }}})'>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger w-100">{{ _("Cancella %(nome)s", nome=venue.name) }}</button>
+    </form>
+    {% endif %}
+  </div>
+{% endif %}
+</div>
+{% endblock %}

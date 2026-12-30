@@ -36,16 +36,15 @@ from __future__ import annotations
 import logging
 from typing import Dict, List, Set
 
-from sqlalchemy import and_, delete, or_, select, update
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.schema import UniqueConstraint
+from sqlalchemy import and_, or_, update
 
 from models.base import db
 from models.classification.classifica_di_turno import aggiorna_classifiche
 from models.exceptions import ConflictError, NotFoundError, ValidationError
 from models.user.models import User
 from models.user.role_enum import UserRole
-from models.transaction.manager import savepoint, transactional
+from models.shared.riferimenti import colonne_verso, sposta_riferimenti
+from models.transaction.manager import transactional
 
 logger = logging.getLogger(__name__)
 
@@ -250,33 +249,6 @@ class UserMergeService:
     # -------------------------------------------------------------- reassign
 
     @staticmethod
-    def _user_fk_columns():
-        """Yield (Table, Column) for every column referencing ``user.id``."""
-        user_table = User.__table__
-        for table in db.metadata.sorted_tables:
-            for col in table.columns:
-                for fk in col.foreign_keys:
-                    if fk.column.table is user_table:
-                        yield table, col
-
-    @staticmethod
-    def _is_constrained(table, col) -> bool:
-        """True if ``col`` is part of the PK or any UNIQUE constraint/index."""
-        if col.primary_key:
-            return True
-        if col.unique:
-            return True
-        for constraint in table.constraints:
-            if isinstance(constraint, UniqueConstraint) and col.name in (
-                c.name for c in constraint.columns
-            ):
-                return True
-        for index in table.indexes:
-            if index.unique and col.name in (c.name for c in index.columns):
-                return True
-        return False
-
-    @staticmethod
     def _reassign_foreign_keys(source_id: int, target_id: int) -> int:
         """Reassign every user FK from source to target.
 
@@ -285,7 +257,7 @@ class UserMergeService:
         moved with a single bulk UPDATE.
         """
         reassigned = 0
-        for table, col in UserMergeService._user_fk_columns():
+        for table, col in colonne_verso(User.__table__):
             if table.name == "user" and col.name == "created_by_id":
                 # Chi ha creato i giocatori non registrati (ADR-085) è una
                 # persona: se i suoi due account si uniscono, il riscatto di
@@ -299,36 +271,9 @@ class UserMergeService:
                 continue
             if (table.name, col.name) in _KEEP_SOURCE_COLUMNS:
                 continue
-            if UserMergeService._is_constrained(table, col):
-                UserMergeService._reassign_with_dedup(table, col, source_id, target_id)
-            else:
-                db.session.execute(
-                    update(table).where(col == source_id).values({col.name: target_id})
-                )
+            sposta_riferimenti(table, col, source_id, target_id)
             reassigned += 1
         return reassigned
-
-    @staticmethod
-    def _reassign_with_dedup(table, col, source_id: int, target_id: int) -> None:
-        """Move ``col`` from source to target one row at a time.
-
-        On IntegrityError (the target already has an equivalent row, given a
-        UNIQUE/PK that includes this column) the savepoint is rolled back and the
-        source row is deleted instead.
-        """
-        pk_cols = list(table.primary_key.columns)
-        rows = (
-            db.session.execute(select(table).where(col == source_id)).mappings().all()
-        )
-        for row in rows:
-            where = and_(*[pk == row[pk.name] for pk in pk_cols])
-            try:
-                with savepoint():
-                    db.session.execute(
-                        update(table).where(where).values({col.name: target_id})
-                    )
-            except IntegrityError:
-                db.session.execute(delete(table).where(where))
 
     @staticmethod
     def _delete_source_only_rows(source_id: int) -> None:
