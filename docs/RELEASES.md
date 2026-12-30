@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.96.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.95.0...v1.96.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* «Salute», per l'amministratore ([#926](https://github.com/coppolapaolo/tornei-biliardo/issues/926)) ([e2327e1](https://github.com/coppolapaolo/tornei-biliardo/commit/e2327e144c46db9d12e8df827cb9ad48702549a4))
+
 ## [1.95.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.94.0...v1.95.0) (2026-12-30)
 
 

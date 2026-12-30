@@ -56,7 +56,7 @@ class Config:
     #
     # Il valore compare nel footer di ogni pagina (`templates/base.html`) e
     # nella risposta di `/health`.
-    VERSION = "1.95.0"  # x-release-please-version
+    VERSION = "1.96.0"  # x-release-please-version
 
     # Upload configurations
     UPLOAD_BASE_PATH = "static/uploads"
