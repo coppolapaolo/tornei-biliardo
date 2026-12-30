@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.93.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.92.1...v1.93.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* «Oggi», la home dell'amministratore ([#918](https://github.com/coppolapaolo/tornei-biliardo/issues/918)) ([dc23c85](https://github.com/coppolapaolo/tornei-biliardo/commit/dc23c85f9005f51d73985659f71a53374f3dc390))
+
 ## [1.92.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.92.0...v1.92.1) (2026-12-30)
 
 
