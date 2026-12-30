@@ -1,0 +1,55 @@
+{# Che cosa si usa, chi torna a usarlo, e i nomi (ADR-125). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+{% import "admin/come_va/_pezzi.html" as p with context %}
+
+{% block title %}{{ _("Funzioni - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Funzioni") }}{% endblock %}
+{% block page_sub %}{{ _("Che cosa si usa, e chi torna a usarlo") }}{% endblock %}
+
+{% set scelta = pagina.scelta %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'funzioni' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+  {% call(p2) p.scelta_periodo(periodi, periodo) %}{{ url_for('admin.kpi.funzioni', funzione=scelta.funzione.value, giorni=p2.giorni) }}{% endcall %}
+
+  <div class="c7-cols">
+    <div class="c7-stack">
+      <section class="c7-card">
+        <p class="c7-stat__nota">{{ _("Un petalo per funzione, dalla più usata. Chiaro chi l'ha provata, scuro chi l'ha riusata un altro giorno.") }}</p>
+        {% call(i) g.corolla(pagina.fiore, _("Uso delle funzioni"), pagina.usi.index(scelta)) %}
+        {%- set uso = pagina.usi[i] -%}
+        <a href="{{ url_for('admin.kpi.funzioni', funzione=uso.funzione.value, giorni=periodo.giorni) }}" aria-label="{{ uso.funzione.nome }}: {{ uso.provata }}">
+        {%- endcall %}
+      </section>
+
+      <section>
+        <h2 class="c7-kicker">{{ _("Tutte le funzioni") }}</h2>
+        <div class="c7-rows">
+          {% for uso in pagina.usi %}
+          <a class="c7-rows__row{{ ' is-on' if uso == scelta }}" href="{{ url_for('admin.kpi.funzioni', funzione=uso.funzione.value, giorni=periodo.giorni, _anchor='chi') }}"{% if uso == scelta %} aria-current="true"{% endif %}>
+            <div class="c7-rows__main">
+              <div class="c7-rows__title">{{ uso.funzione.nome }}</div>
+              <div class="c7-rows__sub">
+                {{- _("riusata da %(n)s", n=uso.riusata) }}
+                {%- if pagina.prima is not none %} · {{ _("periodo prima: %(n)s", n=pagina.prima[uso.funzione]) }}{% endif -%}
+              </div>
+            </div>
+            <span class="c7-num-lg">{{ uso.provata }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <section id="chi">
+      <h2 class="c7-kicker">{{ scelta.funzione.nome }}</h2>
+      <p>{{ _("Provata da %(provata)s iscritti su %(tutti)s, riusata da %(riusata)s.", provata=scelta.provata, tutti=pagina.iscritti, riusata=scelta.riusata) }}</p>
+      {% call(riga) p.nomi(pagina.persone, nomi_in_pagina, url_for('admin.kpi.funzioni_csv', funzione=scelta.funzione.value, giorni=periodo.giorni)) -%}
+      {{ ngettext("%(num)s giorno", "%(num)s giorni", riga.volte) }} · {{ _("l'ultima volta il %(giorno)s", giorno=riga.ultimo_giorno|dateformat('d MMMM y')) }}
+      {%- endcall %}
+    </section>
+  </div>
+</div>
+{% endblock %}

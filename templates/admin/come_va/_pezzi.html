@@ -1,0 +1,47 @@
+{# I pezzi comuni alle pagine di «Come va il sito» (ADR-125). #}
+
+
+{# Quanto è cambiato dal periodo prima. #}
+{% macro rispetto_a(adesso, prima) %}
+{%- if prima is none -%}
+{{ _("Non c'è ancora un periodo prima da confrontare.") }}
+{%- elif adesso == prima -%}
+{{ _("Come nel periodo prima.") }}
+{%- else -%}
+<b>{{ '%+d'|format(adesso - prima) }}</b> {{ _("rispetto al periodo prima, quando erano %(n)s.", n=prima) }}
+{%- endif -%}
+{% endmacro %}
+
+
+{# I periodi fra cui scegliere. Chi chiama scrive l'indirizzo di ognuno. #}
+{% macro scelta_periodo(periodi, periodo) %}
+<nav class="c7-sezioni" aria-label="{{ _('Periodo') }}">
+  {% for p in periodi %}
+  <a class="c7-chip{{ ' is-on' if p == periodo }}" href="{{ caller(p)|trim }}"{% if p == periodo %} aria-current="true"{% endif %}>{{ p.nome }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+
+{# I nomi dietro un numero. Chi chiama scrive la frase di ogni riga. #}
+{% macro nomi(righe, quanti, csv) %}
+{% if righe %}
+<div class="c7-rows">
+  {% for riga in righe[:quanti] %}
+  <a class="c7-rows__row" href="{{ url_for('admin.user.user_detail', user_id=riga.user.id) }}">
+    <span class="c7-avatar c7-avatar--sm" aria-hidden="true">{{ riga.user.username[:2]|upper }}</span>
+    <div class="c7-rows__main">
+      <div class="c7-rows__title">{{ riga.user.username }}</div>
+      <div class="c7-rows__sub">{{ caller(riga) }}</div>
+    </div>
+    <i class="fas fa-chevron-right c7-rows__chev" aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+</div>
+<a class="btn btn-secondary mt-3" href="{{ csv }}">
+  <i class="fas fa-download"></i> {{ ngettext("%(num)s persona, in CSV", "%(num)s persone, in CSV", righe|length) }}
+</a>
+{% else %}
+<p class="text-muted mb-0">{{ _("Nessuno in questo periodo.") }}</p>
+{% endif %}
+{% endmacro %}

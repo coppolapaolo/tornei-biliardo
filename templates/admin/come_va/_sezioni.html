@@ -2,6 +2,8 @@
 <nav class="c7-sezioni {{ classe|default("") }}" aria-label="{{ _('Come va il sito') }}">
   {% for chiave, nome, indirizzo in [
     ('oggi', _("Oggi"), url_for('dashboard.dashboard')),
+    ('andamento', _("Andamento"), url_for('admin.kpi.andamento')),
+    ('funzioni', _("Funzioni"), url_for('admin.kpi.funzioni')),
     ('community', _("Community"), url_for('admin.kpi.index')),
     ('gare', _("Gare e campionati"), url_for('dashboard.gare')),
   ] %}

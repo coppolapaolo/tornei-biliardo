@@ -15,12 +15,12 @@
   'email': (_("Email mai confermate"), url_for('admin.user.users_list')),
 } %}
 
-{% macro numero(nome, confronto) %}
-<div class="c7-card">
+{% macro numero(nome, confronto, dove) %}
+<a class="c7-card" href="{{ dove }}">
   <div class="c7-num-xl">{{ confronto.oggi }}</div>
   <div class="c7-rows__title">{{ nome }}</div>
   <div class="c7-rows__sub">{{ _("una settimana fa, a quest'ora: %(n)s", n=confronto.una_settimana_fa) }}</div>
-</div>
+</a>
 {% endmacro %}
 
 {% block content %}
@@ -28,10 +28,10 @@
   {% with sezione = 'oggi' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
 
   <div class="c7-kpis">
-    {{ numero(_("Persone entrate"), pagina.entrate) }}
-    {{ numero(_("Hanno fatto qualcosa"), pagina.attive) }}
-    {{ numero(_("Nuovi account"), pagina.nuovi_account) }}
-    {{ numero(_("Partite finite"), pagina.partite) }}
+    {{ numero(_("Persone entrate"), pagina.entrate, url_for('admin.user.accessi')) }}
+    {{ numero(_("Hanno fatto qualcosa"), pagina.attive, url_for('admin.kpi.andamento', misura='attivi', giorni=30)) }}
+    {{ numero(_("Nuovi account"), pagina.nuovi_account, url_for('admin.kpi.andamento', misura='nuovi', giorni=30)) }}
+    {{ numero(_("Partite finite"), pagina.partite, url_for('admin.kpi.andamento', misura='partite', giorni=30)) }}
   </div>
 
   <div class="c7-cols">
