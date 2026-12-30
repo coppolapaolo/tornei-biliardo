@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.94.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.93.0...v1.94.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* «Andamento» e «Funzioni», per l'amministratore ([#920](https://github.com/coppolapaolo/tornei-biliardo/issues/920)) ([6352cd2](https://github.com/coppolapaolo/tornei-biliardo/commit/6352cd24807834ba9659433bd59e727553e352ea))
+* «Persone», per l'amministratore ([#922](https://github.com/coppolapaolo/tornei-biliardo/issues/922)) ([1787198](https://github.com/coppolapaolo/tornei-biliardo/commit/1787198e54c7be82b93d85b78f0fd4bfb710b5b2))
+
 ## [1.93.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.92.1...v1.93.0) (2026-12-30)
 
 
