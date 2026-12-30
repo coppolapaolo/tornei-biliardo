@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.99.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.98.0...v1.99.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* unire due sale doppie e cancellare quelle mai usate ([#933](https://github.com/coppolapaolo/tornei-biliardo/issues/933)) ([5b8e4d8](https://github.com/coppolapaolo/tornei-biliardo/commit/5b8e4d8fbc3a388ee3b29f5c8646432ea33f877a))
+
+
+### Correzioni
+
+* una sala scritta in un altro modo non ne crea una nuova ([#934](https://github.com/coppolapaolo/tornei-biliardo/issues/934)) ([c45948b](https://github.com/coppolapaolo/tornei-biliardo/commit/c45948b3a1746054f24f351b88015265359efe59))
+
 ## [1.98.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.97.0...v1.98.0) (2026-12-30)
 
 
