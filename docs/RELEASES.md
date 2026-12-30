@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.95.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.94.0...v1.95.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* «Arrivi», per l'amministratore ([#924](https://github.com/coppolapaolo/tornei-biliardo/issues/924)) ([0665167](https://github.com/coppolapaolo/tornei-biliardo/commit/06651677427dcfdb08df8f9b0c14c4bea75e6f08))
+
 ## [1.94.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.93.0...v1.94.0) (2026-12-30)
 
 
