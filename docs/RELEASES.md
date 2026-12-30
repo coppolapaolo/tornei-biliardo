@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.96.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.96.0...v1.96.1) (2026-12-30)
+
+
+### Correzioni
+
+* i totali della sala contano anche le partite di gara ([#921](https://github.com/coppolapaolo/tornei-biliardo/issues/921)) ([ea540ec](https://github.com/coppolapaolo/tornei-biliardo/commit/ea540ec77636ec25ad07d283e0206dd433bcaf52))
+
 ## [1.96.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.95.0...v1.96.0) (2026-12-30)
 
 
