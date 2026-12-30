@@ -107,11 +107,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Whoever runs a competition does not play in it"
+    title: "Whoever runs a competition can also play in it"
     text: >-
-      A director **cannot register for the competitions they run themselves**:
-      that would make them both judge and party. They can happily play in
-      competitions run by someone else, where they are a player like anyone.
+      They register from their own home, on the competition's card. Playoffs
+      are the exception: you enter those by invitation only. The administrator,
+      on the other hand, does not play.
 
   - type: text
     text: >-
@@ -209,7 +209,7 @@ blocks:
   - type: faq
     items:
       - q: "Can I be both a player and a director?"
-        a: "Yes, and that is the normal situation: a director is a player with a few extra powers. The only limit is that they cannot register for the competitions they run."
+        a: "Yes, and that is the normal situation: a director is a player with a few extra powers, and can also play in the competitions they run."
       - q: "I asked to become a director but nothing changed."
         a: "The request has to be approved by an administrator. Until it is, your account stays a player. Check your notifications: the answer arrives there."
       - q: "Who can correct a result that has already been entered?"

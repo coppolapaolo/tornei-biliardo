@@ -80,9 +80,9 @@ blocks:
   - type: text
     text: >-
       The match is split into **sets**: each set is won by reaching the
-      distance, and the match is won by whoever takes enough sets. For example:
-      sets to 4, match over 3 sets — the winner is the first to take 2 (or 3,
-      if you ask for the full count).
+      distance, and the match is won by whoever takes enough sets. For example,
+      with sets to 4: «Race to 3 sets» means the first to 3 sets wins; «exactly
+      3 sets» means 3 are always played, and whoever took more of them wins.
 
   - type: text
     text: >-
@@ -168,6 +168,6 @@ blocks:
       - q: "Why did my match close at 4-2 if 7 racks were planned?"
         a: "Because the format was «race to 4»: reaching 4 racks wins the match. The 7 is the maximum possible, not the number to play."
       - q: "With «exact number», who wins if it ends level?"
-        a: "Nobody: the match is a draw and both players take zero wins and zero rack difference in the standings."
+        a: "Nobody: the match is a draw and both players take zero wins and zero rack difference in the standings. If the competition uses points standings, you get the points for a draw: normally one each."
       - q: "I cannot find «exact number of racks» in my knockout."
         a: "It is not there on bracket formats: play is always a race. In place of the checkbox the app shows a note explaining why."

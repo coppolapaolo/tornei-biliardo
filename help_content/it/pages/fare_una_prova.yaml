@@ -205,9 +205,9 @@ blocks:
   - type: text
     text: >-
       Se te ne dimentichi, la prova sparisce da sola alla data scritta nel
-      banner, quattordici giorni dopo la creazione. Tre giorni prima ricevi
-      una notifica in app — come tutte quelle che nascono da una prova, ha il
-      prefisso «Prova» e non arriva mai per email.
+      banner, quattordici giorni dopo la creazione. Tre giorni prima ricevi una
+      notifica in app — come tutte quelle che nascono da una prova, ha il
+      prefisso «Prova» e non arriva sul telefono, solo nell'app.
 
   - type: faq
     items:

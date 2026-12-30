@@ -37,8 +37,8 @@ blocks:
 
   - type: steps
     items:
-      - title: "Chiudi le iscrizioni"
-        text: "Controlla che l'elenco corrisponda a chi è davvero in sala."
+      - title: "Controlla gli iscritti"
+        text: "L'elenco deve corrispondere a chi è davvero in sala. Se le iscrizioni sono ancora aperte, si chiudono con l'avvio."
       - title: "Tocca «Avvia la gara»"
         text: >-
           L'app sorteggia le coppie e crea le partite. Tutti i giocatori
@@ -67,8 +67,8 @@ blocks:
     title: "Se i giocatori sono dispari, scegli tu a chi va la X"
     text: >-
       Quando gli iscritti sono dispari e la gara gestisce il caso con l'X a
-      tavolino (o con un esercizio al posto dell'X), toccando «Avvia Primo
-      Turno» l'app ti chiede una cosa in più: se l'X deve andare **all'ultimo
+      tavolino (o con un esercizio al posto dell'X), toccando «Avvia la gara»
+      l'app ti chiede una cosa in più: se l'X deve andare **all'ultimo
       iscritto** oppure a sorteggio, come sempre. Serve quando l'ultimo
       arrivato è quello che ha completato il numero all'ultimo momento. Gli
       altri abbinamenti restano casuali in tutti e due i casi. La domanda non
@@ -528,7 +528,7 @@ blocks:
       - q: "Perché il mio torneo a eliminazione non dice «Avvia la gara»?"
         a: "Perché lì l'azione è un'altra: il pulsante dice «Sorteggia il tabellone». Estrarre il tabellone chiude le iscrizioni e fissa il percorso di tutti fino alla finale, quindi il nome dice quello che succede davvero."
       - q: "Posso dirigere la gara e giocarla?"
-        a: "No: un direttore non può iscriversi alla gara che dirige. Se vuoi giocare, aggiungi un co-direttore che conduca la serata."
+        a: "Sì, tranne i playoff, dove si entra solo su invito. Finché le iscrizioni sono aperte trovi **Iscriviti** nella tua home, sulla scheda della gara, sotto «Le tue gare». Mentre giochi non conduci: un co-direttore aiuta."
       - q: "Ho annullato il turno per sbaglio."
         a: "Riavvialo: l'app riformerà le coppie. Non saranno necessariamente le stesse di prima, perché l'abbinamento viene ricalcolato."
       - q: "Posso cambiare la distanza a metà gara?"

@@ -400,7 +400,7 @@ blocks:
     title: "What about ELO?"
     items:
       - "Confirmed by both: it counts like any confirmed match."
-      - "Closed and rejected by nobody: it counts in the **All** view."
+      - "Closed and rejected by nobody: it only counts with **Awaiting confirmation too**."
       - "Rejected by one of the two: it does not count for either player's ELO."
 
   - type: note
@@ -432,8 +432,8 @@ blocks:
 
   - type: list
     items:
-      - "In your **profile**, next to the Elo: the TPA across all your matches."
-      - "In the **statistics** for friendly matches, with a breakdown of where your errors come from and the list of matches with a scoresheet."
+      - "In **Your statistics**, in the **Matches** section: how your TPA moves and which errors cost you points."
+      - "On your **public profile**, for anyone allowed to see your statistics: the TPA across all your matches."
 
   - type: note
     tone: info

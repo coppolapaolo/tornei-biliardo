@@ -291,10 +291,11 @@ blocks:
 
   - type: text
     text: >-
-      **The director has already validated**: from then on you cannot correct it
-      yourself. Call them: they can reset the match and have you enter it again.
-      That is deliberate: a validated result has gone into the standings, and it
-      should not be able to change without the organiser knowing.
+      **The director has already validated**: from then on you cannot correct
+      it yourself. Call them: they can correct the result, even one from a past
+      round. That is deliberate: a validated result has gone into the
+      standings, and it should not be able to change without the organiser
+      knowing.
 
   - type: heading
     id: forfait
@@ -307,7 +308,7 @@ blocks:
       were missing to the distance: if you were at 3-2 in a race to 5, the
       result becomes 5-2. A forfeit can be declared until the next round has
       started: from then on the match belongs to a closed round, and you need
-      the competition director. If the director records your withdrawal, you
+      the competition director. A forfeit covers the rest of the competition: your other open matches also close in your opponents' favour. For later rounds the competition's rule decides: either you stay in the pairings and lose by walkover, or you drop out. If the director records your withdrawal, you
       get a notification telling you what it means.
 
   - type: note
@@ -326,7 +327,9 @@ blocks:
       no longer go up and all that is left is to confirm it. Whoever won counts
       as agreeing without doing anything — they have no reason to dispute the
       result that hands them the win — so the missing signature is the loser's,
-      with the two buttons **Accept** and **Reject**.
+      with the two buttons **Accept** and **Reject**. If it ends in a draw
+      nobody has won: both of you tap **Accept**, or the director takes care of
+      it, since they can validate any result.
 
   - type: note
     tone: tip
@@ -386,6 +389,6 @@ blocks:
       - q: "We played more racks than we should have."
         a: "The app does not allow it: once the distance is reached the +1 buttons switch off. Any extra racks simply do not count."
       - q: "Do both of us have to confirm the result?"
-        a: "Both signatures are needed, but the winner's is automatic: the only one left for you to give is the loser's. And if the loser recorded the last rack they already gave it by pressing, so no button appears at all. When «Accept» and «Reject» show up, it is your turn."
+        a: "When there is a winner, only the loser has to: the winner's signature is automatic. And if the loser recorded the last rack they already gave it by pressing, so no button appears at all. After a draw you both tap **Accept**. In any case the director can validate the result for you. When «Accept» and «Reject» show up, it is your turn."
       - q: "What is the table number at the top?"
         a: "The table the director assigned you for this match. If there is none, the venue has no tables configured and you sort it out on the spot."

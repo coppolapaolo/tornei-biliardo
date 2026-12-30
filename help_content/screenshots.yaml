@@ -1030,7 +1030,7 @@ shots:
   - id: sfida-registrata-da-uno
     route: /match/matches/4
     as: Andrea Ferri
-    caption: "Una sfida contro un giocatore non registrato, chiusa con la firma di chi l'ha giocata: il riquadro «Registrata da te» spiega che conta fra «Tutte» e che chi lo riscatta potrà riconoscerla o contestarla."
+    caption: "Una sfida contro un giocatore non registrato, chiusa con la firma di chi l'ha giocata: il riquadro «Registrata da te» spiega che conta con «Anche in attesa di conferma» e che chi lo riscatta potrà riconoscerla o contestarla."
     full_page: true
 
   # LuigiNeri ha riscattato «Luigi Neri», contro cui Andrea Ferri aveva

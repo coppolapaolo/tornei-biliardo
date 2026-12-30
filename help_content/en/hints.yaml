@@ -615,8 +615,7 @@ hints:
   section: le_tue_statistiche
 - id: campionato.classifica
   label: Standings system
-  short: 'It applies to every competition in the championship: you cannot add up competitions that count
-    different things.'
+  short: 'How competitions enter the standings: by adding up results, and then they all count the same thing, or by placements, with competitions of any format.'
   anchor: campionato-classifica
   screens:
   - admin.campionato.wizard_start
@@ -1223,8 +1222,7 @@ hints:
   section: avvio-rapido
 - id: sfida.avversario_non_registrato
   label: Opponent without an account
-  short: 'If they are not registered, the match closes with your signature and counts in «All».
-    Instructors and directors add them here, by first and last name.'
+  short: 'If they are not registered, the match closes with your signature and counts with «Awaiting confirmation too». Instructors and directors add them here, by first and last name.'
   anchor: sfida-avversario-non-registrato
   screens:
   - individual_match.quick_match
@@ -1232,8 +1230,7 @@ hints:
   section: avvio-rapido
 - id: sfida.registrata_da_uno
   label: Recorded by you
-  short: 'Your opponent is not registered and does not sign: the match is closed with your signature
-    and counts in «All». Whoever claims them can recognise or dispute it.'
+  short: 'Your opponent is not registered and does not sign: the match is closed with your signature and counts with «Awaiting confirmation too». Whoever claims them can recognise or dispute it.'
   anchor: sfida-registrata-da-uno
   screens:
   - individual_match.match_detail
@@ -1790,7 +1787,7 @@ tours:
     text: 'The latest finished competition and those of the last month, everyone''s: the ones you played
       or directed are marked «You played» and «You directed». The others are in the history.'
   - title: At the bottom of the screen
-    text: The bar with Dashboard, Venues, Matches, Challenges and Notifications takes you everywhere.
+    text: The bar with Dashboard, Venues, Matches, Training and Notifications takes you everywhere.
       On a computer it is the left-hand column.
 - screen: admin.competition.gara_detail
   title: The competition page
@@ -1879,7 +1876,6 @@ tours:
   steps:
   - hint: campionato.nuova_gara
   - title: Overall standings
-    text: It adds up the results of every competition played, with the weight you gave each one. It
-      updates by itself every time a match is closed.
+    text: It adds up the results of every competition played, with the weight you gave each one. It updates by itself when a competition ends.
   - hint: campionato.termina
   - hint: campionato.avvia_playoff

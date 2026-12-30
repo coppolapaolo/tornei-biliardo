@@ -121,13 +121,13 @@ blocks:
     text: >-
       Un giocatore non registrato non riceve avvisi e non firma. Quando la
       partita finisce — alla distanza, o quando tocchi **Termina la sfida** —
-      si chiude con la tua firma, anche se vince lui: è **registrata da te**,
-      e conta fra «Tutte», non fra le «Confermate». Non aspetta niente e non
-      ti blocca: puoi giocare subito altre partite, anche con lui, e se serve
-      puoi ritirarla. Se un giorno si registra e la riscatta, potrà
-      riconoscerla — e allora diventa confermata — o contestarla. Una
-      proposta per un'altra sera, invece, non gli si può mandare: con lui si
-      gioca con l'avvio rapido.
+      si chiude con la tua firma, anche se vince lui: è **registrata da te**, e
+      conta solo con «Anche in attesa di conferma». Non aspetta niente e non ti
+      blocca: puoi giocare subito altre partite, anche con lui, e se serve puoi
+      ritirarla. Se un giorno si registra e la riscatta, potrà riconoscerla — e
+      allora diventa confermata — o contestarla. Una proposta per un'altra
+      sera, invece, non gli si può mandare: con lui si gioca con l'avvio
+      rapido.
 
   - type: shot
     shot: avvio-rapido-non-registrato
@@ -153,7 +153,7 @@ blocks:
   - type: list
     items:
       - "**Le riconosco tutte**: diventano confermate da entrambi, ed entrano nel rating come ogni partita firmata in due."
-      - "**Le contesto tutte**: restano a chi le ha registrate, segnate «contestate», e contano solo fra «Tutte». Dalle tue partite e dalle tue statistiche spariscono. Chi le ha registrate riceve un avviso."
+      - "**Le contesto tutte**: restano a chi le ha registrate, segnate «contestate», e contano solo con «Anche in attesa di conferma». Dalle tue partite e dalle tue statistiche spariscono. Chi le ha registrate riceve un avviso."
       - "**Contesto solo quelle spuntate**: spunta **La contesto** sulle partite che non tornano; le altre le riconosci."
 
   - type: text
@@ -172,8 +172,8 @@ blocks:
     text: >-
       La revisione non ha scadenza e non ti blocca: puoi giocare e proporre
       sfide anche prima. Finché non decidi, le partite restano come sono e
-      contano solo fra «Tutte». In «Le mie sfide» un avviso in cima ti
-      ricorda quante ne restano.
+      contano solo con «Anche in attesa di conferma». In «Le mie sfide» un
+      avviso in cima ti ricorda quante ne restano.
 
   - type: heading
     id: proporre
@@ -474,20 +474,20 @@ blocks:
 
   - type: text
     text: >-
-      Sì. Nel tuo [profilo](/aiuto/account/profilo_e_statistiche), nelle viste
-      «Confermate» e «Tutte», le amichevoli stanno fra le partite recenti
+      Sì. Nel tuo [profilo](/aiuto/account/profilo_e_statistiche), a meno che
+      tu non scelga «Solo tornei», le amichevoli stanno fra le partite recenti
       insieme a quelle di gara, con l'etichetta «Individuale», e sono contate
-      fra le partite giocate, vinte e perse. Lo
-      stesso nello storico, nella linguetta «Partite».
+      fra le partite giocate, vinte e perse. Lo stesso nello storico, nella
+      linguetta «Partite».
 
   - type: text
     text: >-
-      Il selettore in cima al profilo sceglie quali partite contano:
-      **Tornei** (solo gare ufficiali, con il rating competitivo),
-      **Confermate** (anche le sfide firmate da entrambi) e **Tutte** (anche
-      quelle firmate da uno solo, in attesa dell'altro). Rating, vittorie e
-      TPA cambiano insieme. Le classifiche delle gare, invece, non sono
-      toccate dalle amichevoli.
+      Il selettore in cima al profilo sceglie quali partite contano: **Solo
+      tornei** (le gare ufficiali, con il rating competitivo), **Tornei e sfide
+      confermate** (anche le sfide firmate da entrambi) e **Anche in attesa di
+      conferma** (pure quelle firmate da uno solo). Rating, vittorie e TPA
+      cambiano insieme. Le classifiche delle gare, invece, non sono toccate
+      dalle amichevoli.
 
   - type: note
     tone: info
@@ -542,10 +542,10 @@ blocks:
       - q: "Non vedo la sezione Sfide."
         a: "Compare a chi è entrato col proprio account. L'amministratore non la vede, perché non gioca."
       - q: "L'avversario non conferma il risultato."
-        a: "La partita resta in attesa: non è in dashboard, ma la trovi fra le sfide. Sollecitalo: senza la conferma di entrambi il risultato non entra nelle statistiche. Finché non conferma, lui non può lanciare né accettare altre sfide; tu sì, anche contro di lui. Se non la conferma mai, puoi ritirarla: apri la sfida e tocca Ritira la sfida."
+        a: "La partita resta in attesa: non è in dashboard, ma la trovi fra le sfide. Sollecitalo: senza la conferma di entrambi il risultato conta solo se nelle statistiche scegli «Anche in attesa di conferma». Finché non conferma, lui non può lanciare né accettare altre sfide; tu sì, anche contro di lui. Se non la conferma mai, puoi ritirarla: apri la sfida e tocca Ritira la sfida."
       - q: "Perché non riesco a lanciare o accettare una sfida?"
         a: "Hai almeno una partita che aspetta la tua conferma. Confermala o rifiutala dalla pagina che l'app ti propone, o da Le mie sfide: chiusa l'ultima, puoi ripartire."
       - q: "Posso proporre una partita a chi non è iscritto all'app?"
-        a: "Una proposta no: non potrebbe accettarla. Ma se è in sala con te puoi giocarci con l'avvio rapido, scegliendolo fra i giocatori non registrati (istruttori e direttori lo possono anche aggiungere). La partita si chiude con la tua firma e conta fra «Tutte». Puoi anche invitarlo a registrarsi: è gratuito."
+        a: "Una proposta no: non potrebbe accettarla. Ma se è in sala con te puoi giocarci con l'avvio rapido, scegliendolo fra i giocatori non registrati (istruttori e direttori lo possono anche aggiungere). La partita si chiude con la tua firma e conta solo con «Anche in attesa di conferma». Puoi anche invitarlo a registrarsi: è gratuito."
       - q: "Che differenza c'è con una gara?"
         a: "Un'amichevole è una partita sola, senza turni, senza classifica e senza direttore. Una gara è un evento organizzato con più turni e una classifica finale."

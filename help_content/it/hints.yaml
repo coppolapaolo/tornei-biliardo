@@ -542,7 +542,7 @@ hints:
   # --- Campionato ----------------------------------------------------------
   - id: campionato.classifica
     label: "Sistema di classifica"
-    short: "Vale per tutte le gare del campionato: non si possono sommare gare che contano cose diverse."
+    short: "Come le gare entrano nella classifica: sommando i risultati, e allora contano tutte la stessa cosa, o a piazzamenti, con gare di ogni formato."
     anchor: campionato-classifica
     screens: [admin.campionato.wizard_start, admin.campionato.campionato_detail]
     page: creare_un_campionato
@@ -1084,7 +1084,7 @@ hints:
 
   - id: sfida.avversario_non_registrato
     label: "Avversario senza account"
-    short: "Se non è registrato la sfida si chiude con la tua firma e conta fra «Tutte». Istruttori e direttori lo aggiungono qui, con nome e cognome."
+    short: "Se non è registrato la sfida si chiude con la tua firma e conta con «Anche in attesa di conferma». Istruttori e direttori lo aggiungono qui, con nome e cognome."
     anchor: sfida-avversario-non-registrato
     screens: [individual_match.quick_match]
     page: partite_amichevoli
@@ -1092,7 +1092,7 @@ hints:
 
   - id: sfida.registrata_da_uno
     label: "Registrata da te"
-    short: "L'avversario non è registrato e non firma: la sfida è chiusa con la tua firma e conta fra «Tutte». Chi lo riscatta potrà riconoscerla o contestarla."
+    short: "L'avversario non è registrato e non firma: la sfida è chiusa con la tua firma e conta con «Anche in attesa di conferma». Chi lo riscatta potrà riconoscerla o contestarla."
     anchor: sfida-registrata-da-uno
     screens: [individual_match.match_detail]
     page: partite_amichevoli
@@ -1580,7 +1580,7 @@ tours:
       - title: "Concluse"
         text: "L'ultima gara conclusa e quelle dell'ultimo mese, di tutti: quelle che hai giocato o diretto portano scritto «Hai giocato» e «Hai diretto». Le altre stanno nello storico."
       - title: "In fondo allo schermo"
-        text: "La barra con Dashboard, Sale, Sfide, Esercizi e Notifiche ti porta ovunque. Su computer è la colonna di sinistra."
+        text: "La barra con Dashboard, Sale, Sfide, Allenamento e Notifiche ti porta ovunque. Su computer è la colonna di sinistra."
 
   - screen: admin.competition.gara_detail
     title: "La pagina della gara"
@@ -1658,6 +1658,6 @@ tours:
     steps:
       - hint: campionato.nuova_gara
       - title: "Classifica generale"
-        text: "Somma i risultati di tutte le gare giocate, con il peso che hai dato a ciascuna. Si aggiorna da sola a ogni partita chiusa."
+        text: "Somma i risultati di tutte le gare giocate, con il peso che hai dato a ciascuna. Si aggiorna da sola quando una gara si conclude."
       - hint: campionato.termina
       - hint: campionato.avvia_playoff

@@ -3,7 +3,7 @@ section: account
 kind: approfondimento
 audience: [giocatore]
 minutes: 4
-summary: "Cosa contiene il tuo profilo, le tue statistiche, come si legge il rating, cosa cambia fra Tornei, Confermate e Tutte, e dove ritrovare tutto quello che hai giocato."
+summary: "Cosa contiene il tuo profilo, le tue statistiche, come si legge il rating, quali partite contano, e dove ritrovare tutto quello che hai giocato."
 screens: [player.profile, player.statistiche, player.history, player.edit_profile, player.dashboard,
   player.view_profile]
 related: [privacy_e_dati, primo_accesso]
@@ -27,9 +27,9 @@ blocks:
   - type: options
     items:
       - name: "Nome utente"
-        text: "Il nome con cui compari nelle classifiche. Resta quello scelto alla registrazione."
+        text: "Il nome con cui compari nelle classifiche. Puoi cambiarlo quando vuoi: il nome nuovo compare anche nelle classifiche già pubblicate."
       - name: "Email"
-        text: "Serve per il recupero della password e per le notifiche. Modificabile, con una nuova verifica."
+        text: "Serve per entrare e per recuperare la password. Modificabile, con una nuova verifica."
       - name: "Città"
         text: >-
           Facoltativa: serve solo a mostrarti per prime le gare vicine. Tocca il
@@ -44,8 +44,8 @@ blocks:
           usa i tabelloni e vuole evitare che i compagni si incontrino subito.
       - name: "Gli ultimi 12 mesi"
         text: "Elo, partite vinte e perse, gare e giorni di allenamento. Ogni numero si tocca."
-      - name: "Le tue iscrizioni"
-        text: "Le gare a cui sei iscritto e che non sono ancora finite. Quelle finite sono nello **Storico**."
+      - name: "Le mie iscrizioni"
+        text: "Le gare a cui sei iscritto e che non sono ancora finite. Quelle finite sono sotto **Gare concluse**."
       - name: "Esami certificati"
         text: "Gli esami superati davanti a chi te li ha certificati, con il suo nome."
 
@@ -54,7 +54,7 @@ blocks:
 
   - type: heading
     id: viste
-    title: "Tornei, Confermate, Tutte"
+    title: "Quali partite contano"
 
   - type: text
     text: >-
@@ -66,22 +66,21 @@ blocks:
   - type: text
     text: >-
       In cima alle statistiche, e al profilo di un altro giocatore, scegli
-      quali partite contano. Tocca una delle tre voci e cambiano **insieme**
-      Elo, vittorie, sconfitte, pareggi, TPA, runout ed elenco delle partite.
+      quali partite contano. Il menu ha tre voci, e cambiano **insieme** Elo,
+      vittorie, sconfitte, pareggi, TPA, runout ed elenco delle partite.
 
   - type: options
     items:
-      - name: "Tornei"
+      - name: "Solo tornei"
         text: >-
           Solo le partite di gara. Il rating è quello competitivo, che decide
           categoria e handicap. Il TPA non c'è: il referto si compila solo
           nelle sfide individuali. Se hai giocato solo sfide, lo dice invece di
-          mostrarti una fila di zeri.
-      - name: "Confermate"
+          mostrarti una fila di zeri. - name: "Tornei e sfide confermate"
         text: >-
           Le partite di gara e le sfide firmate da entrambi, comprese quelle
-          chiuse con un abbandono. È la vista di partenza.
-      - name: "Tutte"
+          chiuse con un abbandono. È la vista di partenza. - name: "Anche in
+          attesa di conferma"
         text: >-
           Anche le sfide firmate da uno solo. Nell'elenco delle partite portano il
           segno **In attesa**: il risultato è quello che ha firmato chi ha
@@ -92,8 +91,8 @@ blocks:
     title: "La scelta resta"
     text: >-
       Le tue statistiche si riaprono con l'ultimo periodo e l'ultima vista che
-      hai scelto. La prima volta partono da 12 mesi e **Confermate**. Il
-      profilo di un altro parte sempre da lì.
+      hai scelto. La prima volta partono da 12 mesi e **Tornei e sfide
+      confermate**. Il profilo di un altro parte sempre da lì.
 
   - type: heading
     id: rating
@@ -117,11 +116,11 @@ blocks:
     tone: info
     title: "Tre rating, uno per vista"
     text: >-
-      Il rating cambia con il selettore. In **Tornei** è quello
-      **competitivo**, che conta solo le gare ufficiali. In **Confermate**
-      comprende anche le sfide firmate da entrambi, in **Tutte** anche quelle
-      firmate da uno solo. Le sfide chiuse con un abbandono e quelle finite
-      in pareggio non muovono nessun rating.
+      Il rating cambia con il selettore. Con **Solo tornei** è quello
+      **competitivo**, che conta solo le gare ufficiali. Con **Tornei e sfide
+      confermate** comprende anche le sfide firmate da entrambi, con **Anche in
+      attesa di conferma** anche quelle firmate da uno solo. Le sfide chiuse
+      con un abbandono e quelle finite in pareggio non muovono nessun rating.
 
   - type: text
     text: >-
@@ -310,8 +309,8 @@ blocks:
 
   - type: steps
     items:
-      - title: "Apri il profilo e tocca «Modifica»"
-        text: "Da lì cambi email, città, squadra e le altre informazioni."
+      - title: "Apri il profilo e tocca «Modifica contatti»"
+        text: "Da lì cambi nome utente, email, città, squadra e le altre informazioni."
       - title: "Se cambi email, confermala"
         text: >-
           Riceverai un messaggio di verifica al nuovo indirizzo. Finché non lo
@@ -325,15 +324,15 @@ blocks:
   - type: faq
     items:
       - q: "Perché il mio rating è sceso anche se ho vinto?"
-        a: "Non succede: vincere non fa mai scendere il rating. Se il numero sembra diverso, controlla quale vista è scelta in cima alla pagina: Tornei, Confermate e Tutte hanno tre rating diversi."
+        a: "Non succede: vincere non fa mai scendere il rating. Se il numero sembra diverso, controlla quale vista è scelta in cima alla pagina: le tre viste hanno tre rating diversi."
       - q: "Posso cambiare nome utente?"
-        a: "No: compare in classifiche già pubblicate, e cambiarlo renderebbe irriconoscibili i risultati passati."
+        a: "Sì, dal profilo con **Modifica contatti**. Il nome nuovo compare anche nelle classifiche già pubblicate."
       - q: "Le partite amichevoli contano nelle statistiche?"
-        a: "Sì, nelle viste Confermate e Tutte. La vista Tornei le lascia fuori, rating compreso."
-      - q: "Perché una mia sfida compare solo in «Tutte»?"
+        a: "Sì, se le avete confermate tutti e due. Con «Solo tornei» restano fuori, rating compreso; con «Anche in attesa di conferma» entrano pure quelle firmate da uno solo."
+      - q: "Perché una mia sfida compare solo con «Anche in attesa di conferma»?"
         a: "Perché l'ha firmata uno solo dei due giocatori. Quando firma anche l'altro passa fra le confermate; se la rifiuta, esce dalle statistiche finché non la correggete."
       - q: "Chi vede il mio indirizzo email?"
-        a: "Nessun altro giocatore, finché non scegli «Giocatori» nelle impostazioni di privacy. È conservato cifrato."
+        a: "Nessun altro giocatore, finché non scegli «Amici» o «Giocatori» nelle impostazioni di privacy. È conservato cifrato."
       - q: "Ho chiesto il link per la password più volte: quale uso?"
         a: "L'ultimo arrivato. Ogni richiesta nuova annulla quelle precedenti, così un link vecchio finito nelle mani sbagliate non serve più a niente. Il link dura un giorno e vale una volta sola."
       - q: "Qualcuno è entrato nel mio account: cosa faccio?"

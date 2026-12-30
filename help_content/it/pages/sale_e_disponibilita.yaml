@@ -64,7 +64,8 @@ blocks:
     title: "Sale e fasce orarie, mai la tua posizione"
     text: >-
       Quello che condividi sono una sala e una fascia oraria che hai scelto tu,
-      non dove ti trovi. L'app non registra la tua posizione e non la chiede.
+      non dove ti trovi. La posizione del telefono serve solo se tocchi tu «Usa
+      la mia posizione», per trovare la città più vicina, e non viene salvata.
 
   - type: heading
     id: trovare

@@ -118,14 +118,14 @@ blocks:
     tone: info
     title: "Against someone without an account"
     text: >-
-      An unregistered player gets no notifications and does not sign. When
-      the match ends — at the distance, or when you tap **End the match** —
-      it closes with your signature, even if they win: it is **recorded by
-      you**, and it counts in «All», not in «Confirmed». It waits for nothing
+      An unregistered player gets no notifications and does not sign. When the
+      match ends — at the distance, or when you tap **End the match** — it
+      closes with your signature, even if they win: it is **recorded by you**,
+      and it only counts with «Awaiting confirmation too». It waits for nothing
       and does not block you: you can play other matches right away, even
-      against them, and you can withdraw it if needed. If they sign up one
-      day and claim it, they can recognise it — and then it becomes confirmed
-      — or dispute it. A proposal for another evening cannot be sent to them,
+      against them, and you can withdraw it if needed. If they sign up one day
+      and claim it, they can recognise it — and then it becomes confirmed — or
+      dispute it. A proposal for another evening cannot be sent to them,
       though: with them you play through the quick start.
 
   - type: shot
@@ -152,7 +152,7 @@ blocks:
   - type: list
     items:
       - "**I recognise them all**: they become confirmed by both, and count towards the rating like any match signed by two."
-      - "**I dispute them all**: they stay with whoever recorded them, marked «disputed», and count only in «All». They disappear from your matches and your statistics. Whoever recorded them gets a notification."
+      - "**I dispute them all**: they stay with whoever recorded them, marked «disputed», and only count with «Awaiting confirmation too». They disappear from your matches and your statistics. Whoever recorded them gets a notification."
       - "**I dispute only the ticked ones**: tick **I dispute it** on the matches that are wrong; you recognise the others."
 
   - type: text
@@ -170,9 +170,9 @@ blocks:
     title: "No hurry"
     text: >-
       The review has no deadline and does not block you: you can play and
-      propose matches before it. Until you decide, the matches stay as they
-      are and count only in «All». In «My matches» a notice at the top
-      reminds you how many are left.
+      propose matches before it. Until you decide, the matches stay as they are
+      and only count with «Awaiting confirmation too». In «My matches» a notice
+      at the top reminds you how many are left.
 
   - type: heading
     id: proporre
@@ -451,19 +451,20 @@ blocks:
 
   - type: text
     text: >-
-      Yes. In your [profile](/aiuto/account/profilo_e_statistiche), in the
-      «Confirmed» and «All» views, friendly matches sit among the recent matches alongside competition ones, labelled
-      «Individual», and they count towards matches played, won and lost. The
-      same goes for the history, in the «Matches» tab.
+      Yes. In your [profile](/aiuto/account/profilo_e_statistiche), unless you
+      choose «Competitions only», friendly matches sit among the recent matches
+      alongside competition ones, labelled «Individual», and they count towards
+      matches played, won and lost. The same goes for the history, in the
+      «Matches» tab.
 
   - type: text
     text: >-
       The selector at the top of the profile chooses which matches count:
-      **Competitions** (official competitions only, with the competitive
-      rating), **Confirmed** (individual matches signed by both players as
-      well) and **All** (those signed by only one as well, waiting for the
-      other). Rating, wins and TPA change together. Competition standings, on
-      the other hand, are untouched by friendlies.
+      **Competitions only** (official competitions, with the competitive
+      rating), **Competitions and confirmed matches** (individual matches
+      signed by both players as well) and **Awaiting confirmation too** (those
+      signed by only one as well). Rating, wins and TPA change together.
+      Competition standings, on the other hand, are untouched by friendlies.
 
   - type: note
     tone: info
@@ -519,10 +520,10 @@ blocks:
       - q: "I cannot see the Matches section."
         a: "It appears once you are signed in with your own account. The administrator does not see it, because they do not play."
       - q: "My opponent does not confirm the result."
-        a: "The match stays pending: it is not on the dashboard, but you will find it among your matches. Nudge them: without both confirmations the result does not go into the statistics. Until they confirm, they cannot start or accept other matches; you can, even against them. If they never confirm it, you can withdraw it: open the match and tap Withdraw the match."
+        a: "The match stays pending: it is not on the dashboard, but you will find it among your matches. Nudge them: without both confirmations the result only counts if you choose «Awaiting confirmation too» in the statistics. Until they confirm, they cannot start or accept other matches; you can, even against them. If they never confirm it, you can withdraw it: open the match and tap Withdraw the match."
       - q: "Why can't I start or accept a match?"
         a: "You have at least one match waiting for your confirmation. Confirm or reject it from the page the app offers you, or from My matches: once the last one is closed, you can start again."
       - q: "Can I propose a match to someone who is not on the app?"
-        a: "Not a proposal: they could not accept it. But if they are at the venue with you, you can play them through the quick start, choosing them among the unregistered players (instructors and directors can also add them). The match closes with your signature and counts in «All». You can also invite them to sign up: it is free."
+        a: "Not a proposal: they could not accept it. But if they are at the venue with you, you can play them through the quick start, choosing them among the unregistered players (instructors and directors can also add them). The match closes with your signature and only counts with «Awaiting confirmation too». You can also invite them to sign up: it is free."
       - q: "What is the difference from a competition?"
         a: "A friendly is a single match, with no rounds, no standings and no director. A competition is an organised event with several rounds and final standings."

@@ -31,9 +31,9 @@ blocks:
       - title: "Fill in the three fields"
         text: >-
           **Username**: this is the name that appears in the standings and that
-          your opponents see — pick one they will recognise.
-          **Email**: used to confirm the account and to reset your password if
-          you forget it. **Password**: at least eight characters.
+          your opponents see — pick one they will recognise. **Email**: used to
+          confirm the account and to reset your password if you forget it.
+          **Password**: at least six characters. The phone number is optional.
         shot: registrazione
       - title: "Confirm from your email"
         text: >-
@@ -61,7 +61,7 @@ blocks:
   - type: list
     title: "Where the command is"
     items:
-      - "**iPhone and iPad, in Safari**: tap the Share button — the square with the upward arrow, at the bottom — scroll the list and choose «Add to Home Screen»."
+      - "**iPhone and iPad, in Safari**: tap the Share button, the square with the upward arrow. If you cannot see it (this happens from iOS 26), first tap the three dots at the bottom: it is in there. Then scroll the list and choose «Add to Home Screen»."
       - "**iPhone and iPad, in Chrome (or Firefox, or Edge)**: the Share button is there too, at the top right; in the menu look for «Add to Home Screen». If you cannot see it, scroll to the end of the list or tap «Edit Actions» to bring it up."
       - "**Android, in Chrome**: tap the three dots at the top right and choose «Install app»; if it is not there, «Add to Home screen» does the same."
       - "**Android, in Firefox**: the three dots, then «Add to Home screen»."
@@ -258,8 +258,8 @@ blocks:
         text: "You will be asked for the email address you signed up with."
       - title: "Check your email"
         text: >-
-          You will get a link for setting a new password. The link lasts only a
-          few hours: if it expires, ask for another.
+          You will get a link for setting a new password. The link lasts 24
+          hours and works once: if it expires, ask for another.
       - title: "Choose the new password"
         text: "From that moment the old one no longer works."
 
@@ -276,4 +276,4 @@ blocks:
       - q: "Can I use the app on more than one device?"
         a: "Yes. The same account works from phone, tablet and computer, even at the same time."
       - q: "How do I delete my account?"
-        a: "From your profile, «Delete account». Your sporting results stay in the historical standings but without your name. See [Privacy and data](/aiuto/account/privacy_e_dati)."
+        a: "From your profile, at the bottom, under «Irreversible actions»: **Delete the account**. Your sporting results stay in the historical standings but without your name. See [Privacy and data](/aiuto/account/privacy_e_dati)."

@@ -104,8 +104,8 @@ blocks:
           ancora cambiare nel foglio «Apri le iscrizioni».
       - title: "Salva"
         text: >-
-          La gara nasce in stato **Bozza**: esiste, è tua, ma nessuno può ancora
-          iscriversi. Fino a qui puoi cambiare qualunque cosa.
+          La gara nasce **in preparazione**: esiste, è tua, ma nessuno può
+          ancora iscriversi. Fino a qui puoi cambiare qualunque cosa.
 
   - type: heading
     id: preset
@@ -135,13 +135,13 @@ blocks:
 
   - type: text
     text: >-
-      Lo stato **Bozza** è il solo momento in cui puoi cambiare tutto senza
-      conseguenze. Vale la pena controllare tre cose.
+      Finché nessuno si è iscritto puoi cambiare tutto senza doverlo spiegare a
+      qualcuno. Vale la pena controllare tre cose.
 
   - type: options
     items:
       - name: "Il formato di gioco"
-        text: "Disciplina, distanza e numero di turni: una volta che si gioca non si toccano più."
+        text: "Disciplina, distanza e numero di turni. A gara avviata il numero di turni non si tocca più; le altre regole si cambiano, ma valgono dal turno successivo."
         hint: gara.distanza
       - name: "La strategia di abbinamento"
         text: >-
@@ -222,10 +222,9 @@ blocks:
   - type: text
     text: >-
       Ogni gara ha un collegamento breve, che trovi nel riquadro «Condividi»
-      della pagina della gara.
-      Mandalo nella chat del circolo: chi lo tocca si iscrive direttamente, e
-      se non ha un account viene guidato a crearne uno e poi iscritto in
-      automatico.
+      della pagina della gara. Mandalo nella chat del circolo: chi lo tocca
+      arriva alla gara e lì tocca **Iscriviti**; se non ha un account viene
+      guidato a crearne uno e poi torna alla gara.
 
   - type: heading
     id: campionato
@@ -250,10 +249,10 @@ blocks:
   - type: faq
     items:
       - q: "Posso modificare una gara dopo averla creata?"
-        a: "Sì, finché non avvii il primo turno: anche con le iscrizioni aperte e i giocatori già iscritti. Ogni modifica resta nella storia della gara. Una volta avviato il primo turno il formato di gioco è congelato; per cambiarlo si annulla l'avvio."
+        a: "Sì. Fino all'avvio cambi tutto, anche con i giocatori già iscritti. Dopo, sala, orario e note cambiano subito e le regole di gioco dal turno successivo; la struttura, cioè strategia e numero di turni, solo annullando l'avvio. Ogni modifica resta nella storia della gara."
       - q: "Ho sbagliato tutto, posso cancellarla?"
-        a: "Una gara in bozza può essere eliminata da un amministratore. Se sono già state fatte iscrizioni, la strada normale è annullarla, non cancellarla: resta traccia per chi si era iscritto."
+        a: "Sì, finché nessuno è iscritto: in fondo alla pagina della gara in preparazione c'è **Elimina la gara**. Se qualcuno si è già iscritto la strada è **Annulla la gara**: resta traccia per chi si era iscritto."
       - q: "Quanti giocatori servono?"
         a: "Il minimo che hai impostato, e comunque almeno quattro perché una gara a turni abbia senso. Sotto il minimo l'app non fa partire il primo turno."
       - q: "Posso far dirigere la gara a qualcun altro?"
-        a: "Sì: in «Impostazioni gara» — dalla testata sul computer, dalla riga in fondo alla pagina sul telefono — nella sezione «Direttori di gara» puoi aggiungere co-direttori. Utile se sei tu stesso a giocare quella sera. L'elenco propone solo i direttori vicini alla sede della gara, perché un co-direttore serve in sala: se non ce n'è nessuno la scelta dice «Nessun altro direttore in zona»."
+        a: "Sì: in «Impostazioni gara» — dalla testata sul computer, dalla riga in fondo alla pagina sul telefono — nella sezione «Direzione di gara» puoi aggiungere co-direttori. Utile se sei tu stesso a giocare quella sera. L'elenco propone solo i direttori vicini alla sede della gara, perché un co-direttore serve in sala: se non ce n'è nessuno la scelta dice «Nessun altro direttore in zona»."

@@ -20,10 +20,10 @@ blocks:
 
   - type: text
     text: >-
-      Su telefono, in cima alla pagina, ci sono tre o quattro linguette. Sono
-      la stessa pagina vista da tre angolazioni: nessuna informazione si perde
-      passando dall'una all'altra. Su computer sono tutte visibili insieme, in
-      due colonne.
+      Su telefono, in cima alla pagina, ci sono tre linguette. Sono la stessa
+      pagina vista da tre angolazioni: nessuna informazione si perde passando
+      dall'una all'altra. Su computer sono tutte visibili insieme, in due
+      colonne.
 
   - type: options
     items:
@@ -35,8 +35,8 @@ blocks:
         hint: gara.classifica
       - name: "Iscritti"
         text: "Chi partecipa, e chi è eventualmente in lista d'attesa."
-      - name: "Gestione"
-        text: "Compare solo al direttore di gara: i comandi per condurre la serata."
+      - name: "Se dirigi la gara"
+        text: "La tua pagina è diversa: in cima c'è la fascia scura con la cosa da fare adesso. Vedi [Condurre la gara](/aiuto/organizzare/condurre_la_gara)."
 
   - type: heading
     id: turni
@@ -204,7 +204,7 @@ blocks:
       - q: "Perché la classifica non cambia dopo la mia vittoria?"
         a: "Si ricalcola quando tutte le partite del turno sono concluse. Finché manca anche solo una partita, resta quella del turno precedente."
       - q: "Vedo «Bloccato» sulla mia partita: posso ancora correggerla?"
-        a: "No. Significa che il turno successivo è già stato avviato partendo da quel risultato. Solo il direttore di gara può intervenire, e comporta rifare il turno."
+        a: "Tu no: il turno successivo è già partito. Il direttore di gara invece può correggere il risultato: la classifica si ricalcola, e gli abbinamenti già fatti restano come sono."
       - q: "Con chi gioco al prossimo turno?"
         a: "Lo si sa solo quando il direttore avvia il turno: le coppie nascono dalla classifica aggiornata, quindi prima non esistono."
       - q: "Posso far vedere la gara a chi non ha l'app?"

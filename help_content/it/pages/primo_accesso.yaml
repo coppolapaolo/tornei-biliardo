@@ -31,9 +31,10 @@ blocks:
       - title: "Compila i tre campi"
         text: >-
           **Nome utente**: è il nome con cui comparirai nelle classifiche e che
-          vedranno gli avversari — scegline uno che ti riconosca.
-          **Email**: serve per confermare l'account e per recuperare la
-          password se la dimentichi. **Password**: almeno otto caratteri.
+          vedranno gli avversari — scegline uno che ti riconosca. **Email**:
+          serve per confermare l'account e per recuperare la password se la
+          dimentichi. **Password**: almeno sei caratteri. Il telefono è
+          facoltativo.
         shot: registrazione
       - title: "Conferma dall'email"
         text: >-
@@ -62,7 +63,7 @@ blocks:
   - type: list
     title: "Dove si trova il comando"
     items:
-      - "**iPhone e iPad, da Safari**: tocca il tasto Condividi — il quadrato con la freccia verso l'alto, in basso — scorri l'elenco e scegli «Aggiungi a Home»."
+      - "**iPhone e iPad, da Safari**: tocca il tasto Condividi, il quadrato con la freccia verso l'alto. Se non lo vedi (succede da iOS 26), tocca prima i tre puntini in basso: è lì dentro. Poi scorri l'elenco e scegli «Aggiungi alla schermata Home»."
       - "**iPhone e iPad, da Chrome (o Firefox, o Edge)**: il tasto Condividi c'è anche qui, in alto a destra; nel menu cerca «Aggiungi alla schermata Home». Se non lo vedi, scorri l'elenco fino in fondo o tocca «Modifica azioni» per farlo comparire."
       - "**Android, da Chrome**: tocca i tre puntini in alto a destra e scegli «Installa app»; se non c'è, «Aggiungi a schermata Home» fa la stessa cosa."
       - "**Android, da Firefox**: i tre puntini, poi «Aggiungi a schermata Home»."
@@ -262,7 +263,8 @@ blocks:
       - title: "Controlla l'email"
         text: >-
           Riceverai un collegamento per impostare una password nuova. Il
-          collegamento vale poche ore: se scade, richiedine un altro.
+          collegamento vale 24 ore e una volta sola: se scade, richiedine un
+          altro.
       - title: "Scegli la password nuova"
         text: "Da quel momento la vecchia non funziona più."
 
@@ -279,4 +281,4 @@ blocks:
       - q: "Posso usare l'app da più dispositivi?"
         a: "Sì. Lo stesso account funziona da telefono, tablet e computer, anche contemporaneamente."
       - q: "Come si cancella l'account?"
-        a: "Dal profilo, voce «Elimina account». I tuoi risultati sportivi restano nelle classifiche storiche ma senza il tuo nome. Vedi [Privacy e dati](/aiuto/account/privacy_e_dati)."
+        a: "Dal profilo, in fondo, sotto «Azioni irreversibili»: **Elimina l'account**. I tuoi risultati sportivi restano nelle classifiche storiche ma senza il tuo nome. Vedi [Privacy e dati](/aiuto/account/privacy_e_dati)."

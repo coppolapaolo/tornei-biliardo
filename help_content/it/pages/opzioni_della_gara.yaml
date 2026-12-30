@@ -40,7 +40,7 @@ blocks:
           vetrina, e sparisce da sola dopo 14 giorni. Puoi tenerne aperte
           tre alla volta.
       - name: "Disciplina"
-        values: "obbligatorio · palla 8, palla 9, palla 10, one pocket, 14.1, bank pool, rotation"
+        values: "obbligatorio · palla 7, palla 8, palla 9, palla 10, one pocket, straight pool, bank pool, rotation"
         text: "Il gioco. Determina solo come viene mostrata la gara: le regole al tavolo le conoscete voi."
         hint: gara.disciplina
       - name: "Data e ora inizio"
@@ -105,16 +105,16 @@ blocks:
       - name: "Gestione forfait"
         values: "Forfait — vittoria all'avversario (predefinito) · Escludi"
         text: >-
-          Cosa fare di chi abbandona a metà gara. Con **vincita a tavolino**
-          resta negli abbinamenti e i suoi avversari vincono senza giocare —
-          più semplice, ma un avversario si ritrova con una partita vuota. Con
-          **escludi** esce dagli abbinamenti: più pulito, ma cambia la parità e
-          può far scattare la gestione del numero dispari. Nel girone
-          all'italiana chi viene escluso resta nel calendario, e chi doveva
-          incontrarlo vince a tavolino. Sui tabelloni non si
-          chiede: il ritiro è sempre una vincita a tavolino, perché una volta
-          sorteggiato il tabellone non si tocca più e togliere qualcuno
-          lascerebbe una casella vuota.
+          Cosa fare di chi abbandona a metà gara. Con **Forfait — vittoria
+          all'avversario** resta negli abbinamenti e i suoi avversari vincono
+          senza giocare — più semplice, ma un avversario si ritrova con una
+          partita vuota. Con **escludi** esce dagli abbinamenti: più pulito, ma
+          cambia la parità e può far scattare la gestione del numero dispari.
+          Nel girone all'italiana chi viene escluso resta nel calendario, e chi
+          doveva incontrarlo vince a tavolino. Sui tabelloni non si chiede: il
+          ritiro è sempre una vincita a tavolino, perché una volta sorteggiato
+          il tabellone non si tocca più e togliere qualcuno lascerebbe una
+          casella vuota.
         hint: gara.forfait
       - name: "Gironi"
         values: "solo girone all'italiana · girone unico (predefinito) · fino a 2…8 gironi"
@@ -124,12 +124,13 @@ blocks:
           presenti, con almeno 3 giocatori per girone. Con più di un girone
           compaiono anche **Composizione dei gironi** (sorteggio, per ELO, per
           categoria), la separazione dei compagni di squadra e la **Fase
-          finale** (nessuna, o un tabellone fra i primi di ogni girone, con
-          qualificati, finalina e limite di tempo suoi). Nei campionati
-          il valore lo propone il campionato, e c'è solo se il campionato è a
+          finale** (nessuna; un tabellone fra i primi di ogni girone, con
+          qualificati, finalina, distanza e limite di tempo suoi; oppure, con
+          due gironi, le **finali per piazzamento**). Nei campionati il valore
+          lo propone il campionato, e c'è solo se il campionato è a
           piazzamenti: chi somma vittorie, triangoli o punti resta a girone
-          unico. Vedi [Il girone all'italiana a
-          più gironi](/aiuto/approfondimenti/abbinamenti#gironi).
+          unico. Vedi [Il girone all'italiana a più
+          gironi](/aiuto/approfondimenti/abbinamenti#gironi).
         hint: gara.gironi
       - name: "Min partecipanti"
         values: "obbligatorio · consigliato 4"
@@ -295,9 +296,10 @@ blocks:
       - name: "Numero esatto di triangoli"
         values: "predefinito no · non c'è sui tabelloni"
         text: >-
-          Se attivo, si giocano **sempre** tutti i triangoli indicati, anche quando
-          il risultato è già deciso. Serve quando conta il totale dei triangoli e
-          non chi vince — cioè con il sistema di classifica «Triangoli». Con un
+          Se attivo, si giocano **sempre** tutti i triangoli indicati, anche
+          quando il risultato è già deciso. Serve quando conta il totale dei
+          triangoli e non chi vince, cioè con il sistema di classifica
+          «Triangoli», e con l'handicap in triangoli per categoria. Con un
           numero pari, la partita può finire in parità. Sui formati a tabellone
           la casella non compare: si gioca sempre a chi arriva prima, e al suo
           posto c'è una nota che spiega il perché.
@@ -333,12 +335,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Queste due si scelgono prima, non dopo"
+    title: "Meglio sceglierle prima"
     text: >-
-      Una volta che la gara è cominciata i due campi si bloccano. Cambiarli a
-      metà riscriverebbe chi ha eseguito il tiro di apertura nei triangoli già
-      giocati — e con esso quali di quei triangoli risultano chiusi
-      «spaccando».
+      A gara cominciata queste due regole si possono ancora cambiare, ma
+      valgono **dal turno successivo**: le partite già nate tengono quelle con
+      cui sono cominciate. Con la strategia casuale restano quelle dell'avvio.
 
   - type: note
     tone: tip
@@ -368,11 +369,12 @@ blocks:
       - name: "Prima dell'avvio"
         values: "tutto"
         text: >-
-          In bozza e a iscrizioni aperte puoi cambiare qualunque campo, anche
-          con giocatori già iscritti. Ogni modifica resta nella **storia della
-          gara**, in fondo alla pagina di modifica: chi l'ha fatta, quando, cosa
-          è cambiato e, se lo scrivi, perché. Chi si è iscritto lo ha fatto
-          conoscendo le regole di prima: il motivo aiuta a spiegarglielo.
+          In preparazione e a iscrizioni aperte puoi cambiare qualunque campo,
+          anche con giocatori già iscritti. Ogni modifica resta nella **storia
+          della gara**, in fondo alla pagina di modifica: chi l'ha fatta,
+          quando, cosa è cambiato e, se lo scrivi, perché. Chi si è iscritto lo
+          ha fatto conoscendo le regole di prima: il motivo aiuta a
+          spiegarglielo.
       - name: "Gara avviata"
         values: "logistica e regole"
         text: >-

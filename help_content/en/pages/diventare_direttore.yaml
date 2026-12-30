@@ -68,12 +68,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Whoever runs a competition does not play in it"
+    title: "You can also play in your own competitions"
     text: >-
-      A director **cannot register for the competitions they run themselves**:
-      that would make them both judge and party. If you want to play your own
-      evening, add a co-director to run it. Competitions run by others you play
-      normally.
+      You register from your home, on the competition's card. If you play, it
+      is worth adding a co-director to run the evening while you are at the
+      table.
 
   - type: heading
     id: gestore
@@ -121,8 +120,9 @@ blocks:
       - name: "From player to director"
         text: >-
           The buttons for creating competitions and championships appear, and
-          in the competitions you run you see the **Management** tab.
-          Everything else stays the same.
+          on the page of the competitions you run you get, at the top, the dark
+          band with what to do now, and **Competition settings**. Everything
+          else stays the same.
       - name: "From player to venue manager"
         text: >-
           You can edit the page of the venue you manage, photos included: as

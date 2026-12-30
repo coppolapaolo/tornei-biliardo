@@ -20,7 +20,7 @@ blocks:
 
   - type: options
     items:
-      - name: "Bozza"
+      - name: "In preparazione"
         text: "La gara esiste ma nessuno può iscriversi. È il momento in cui puoi cambiare qualunque impostazione."
       - name: "Iscrizioni aperte"
         text: "La gara è pubblica e i giocatori si iscrivono da soli. Le impostazioni restano modificabili, e ogni modifica resta nella storia della gara."
@@ -44,7 +44,8 @@ blocks:
       - title: "Diffondi il collegamento"
         text: >-
           Nel riquadro **Condividi**, sotto la fascia, trovi il collegamento
-          breve di invito: chi lo apre si iscrive direttamente.
+          breve di invito: chi lo apre arriva alla gara e lì tocca
+          **Iscriviti**.
 
   - type: heading
     id: durante
@@ -92,8 +93,9 @@ blocks:
           c'è, la fascia in cima lo dice e propone «Estendi le iscrizioni».
       - name: "Chiudere in anticipo"
         text: >-
-          **Chiudi iscrizioni** blocca l'elenco senza aspettare la scadenza.
-          Utile quando il gruppo è completo e volete cominciare.
+          Se il gruppo è completo e volete cominciare, tocca **Avvia la gara**:
+          le iscrizioni si chiudono da sole. Per chiuderle senza cominciare,
+          anticipa la data di chiusura.
 
   - type: shot
     shot: gara-iscrivi-non-registrato

@@ -93,9 +93,9 @@
         <span class="c7-flash__title">{{ _("Contestata") if match.is_contested else _("Registrata da te") }}</span>
         <span class="c7-flash__text">
           {%- if match.is_contested -%}
-          {{ _("%(name)s l'ha contestata: resta fra le tue partite e conta solo fra «Tutte».", name=altro_giocatore.username) }}
+          {{ _("%(name)s l'ha contestata: resta fra le tue partite e conta solo con «Anche in attesa di conferma».", name=altro_giocatore.username) }}
           {%- elif avversario_non_registrato -%}
-          {{ _("%(name)s non è registrato e non firma: la sfida è chiusa con la tua firma e conta fra «Tutte». Se qualcuno lo riscatta, potrà riconoscerla o contestarla.", name=altro_giocatore.username) }}
+          {{ _("%(name)s non è registrato e non firma: la sfida è chiusa con la tua firma e conta con «Anche in attesa di conferma». Se qualcuno lo riscatta, potrà riconoscerla o contestarla.", name=altro_giocatore.username) }}
           {%- else -%}
           {{ _("%(name)s ha riscattato il giocatore non registrato contro cui l'hai giocata: se la riconosce, diventa confermata.", name=altro_giocatore.username) }}
           {%- endif -%}

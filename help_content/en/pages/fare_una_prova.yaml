@@ -206,10 +206,10 @@ blocks:
 
   - type: text
     text: >-
-      If you forget, the trial disappears by itself on the date written in
-      the banner, fourteen days after creation. Three days before you
-      receive an in-app notification — like every notification born from a
-      trial, it carries the «Trial» prefix and never arrives by email.
+      If you forget, the trial disappears by itself on the date written in the
+      banner, fourteen days after creation. Three days before you receive an
+      in-app notification — like every notification born from a trial, it
+      carries the «Trial» prefix and does not reach your phone, only the app.
 
   - type: faq
     items:
