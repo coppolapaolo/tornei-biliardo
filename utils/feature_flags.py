@@ -234,6 +234,11 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "player.rifiuta_amicizia": {"player", "director"},
     "player.togli_amico": {"player", "director"},
     "player.privacy_settings": {"player", "director"},
+    # I propri dati: l'archivio completo si chiede dalla privacy, il CSV dallo
+    # storico. Ognuno scarica solo i suoi: lo controllano le route.
+    "player.request_gdpr_export": {"player", "director"},
+    "player.download_gdpr_export": {"player", "director"},
+    "player.export_profile_csv": {"player", "director"},
     "player.hide_match": {"player", "director"},
     "player.show_match": {"player", "director"},
     "player.hide_inscription": {"player", "director"},

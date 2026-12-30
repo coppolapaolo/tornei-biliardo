@@ -215,3 +215,24 @@ def test_esercizi_di_gara_visibili_al_giocatore_in_produzione(app, monkeypatch):
             assert is_endpoint_visible(endpoint, player), endpoint
             # Il direttore che gioca la propria gara registra come gli altri.
             assert is_endpoint_visible(endpoint, director), endpoint
+
+
+def test_i_propri_dati_si_scaricano_in_produzione(app, monkeypatch):
+    """Regression: «Esporta CSV» nello storico e «Richiedi l'archivio» nella
+    privacy erano visibili a tutti, ma le loro route mancavano da
+    ENDPOINT_ROLES: in produzione rispondevano 404 proprio a chi chiedeva i
+    propri dati. L'archivio serve al diritto di accesso (GDPR, art. 15)."""
+    with app.test_request_context():
+        monkeypatch.setitem(app.config, "TESTING", False)
+        monkeypatch.setitem(app.config, "DEBUG_MODE", False)
+
+        for endpoint in (
+            "player.export_profile_csv",
+            "player.request_gdpr_export",
+            "player.download_gdpr_export",
+        ):
+            assert is_endpoint_visible(endpoint, _FakeUser()), endpoint
+            assert is_endpoint_visible(endpoint, _FakeUser(is_director=True)), endpoint
+            assert not is_endpoint_visible(
+                endpoint, _FakeUser(is_authenticated=False)
+            ), endpoint
