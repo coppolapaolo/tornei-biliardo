@@ -298,6 +298,8 @@
 {% endblock %}
 
 {% block scripts %}
+{# Scorrendo, della testata restano freccia e nome della gara. #}
+<script src="{{ asset('js/testata_compatta.js') }}"></script>
 <script type="application/json" id="gara-config">
   { "gara": { "id": {{ gara.id }} } }
 </script>

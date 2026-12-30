@@ -173,6 +173,31 @@ code, kbd, pre, samp, .font-mono { font-family: var(--c7-font-mono); }
   .c7-head__actions:not(:has(> :not(.d-none))) { display: none; }
 }
 
+/* La testata ridotta: scorrendo restano freccia e titolo, su una riga. La
+   classe la mette `testata_compatta.js`, nelle pagine che lo caricano. Il
+   margine restituisce alla pagina l'altezza che la testata perde: senza, il
+   contenuto salterebbe in su sotto il dito. */
+@media (max-width: 991.98px) {
+  .c7-head.is-compatta {
+    padding-block: 0;
+    margin-bottom: var(--c7-head-scarto, 0px);
+    border-bottom: 1px solid var(--c7-line);
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .c7-head.is-compatta > :not(.c7-head__back, .c7-head__title),
+  .c7-head.is-compatta .c7-head__sub { display: none; }
+  /* Il fondo tondo sparisce, il bersaglio per il dito resta. */
+  .c7-head.is-compatta .c7-head__back {
+    width: var(--c7-touch); height: var(--c7-touch);
+    margin-left: -14px; background: transparent;
+  }
+  .c7-head.is-compatta .c7-title {
+    font-size: calc(15 * var(--c7-tpx-lento));
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}
+
 /* Barra azioni appiccicata in fondo alle pagine lunghe. Su mobile si ferma
    **sopra** la nav flottante: `bottom: 0` la incollava al bordo del viewport,
    cioe' dietro la nav, e il comando principale della pagina non si vedeva

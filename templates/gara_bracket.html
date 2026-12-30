@@ -56,3 +56,8 @@
   {% endif %}
 </div>
 {% endblock %}
+
+{% block scripts %}
+{# Scorrendo, della testata restano freccia e titolo. #}
+<script src="{{ asset('js/testata_compatta.js') }}"></script>
+{% endblock %}

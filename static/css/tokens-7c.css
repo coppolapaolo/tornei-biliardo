@@ -109,8 +109,9 @@
   --c7-mobilenav-h: 76px;
   /* Altezza della testata mobile: 20 + 46 (bottone/avatar) + 12. La usa chi
      si appiccica sotto di lei, come le linguette di vista della pagina gara.
-     Un titolo che va a capo la fa crescere, quindi il commutatore la
-     rimisura e riscrive questa variabile: qui c'e' solo il caso normale. */
+     Un titolo che va a capo la fa crescere e lo scorrimento la riduce, quindi
+     il commutatore la osserva e riscrive questa variabile: qui c'e' solo il
+     caso normale. */
   --c7-head-h:      78px;
 
   /* --- Ombre (solo overlay e toast; le card NON hanno ombra) ------------ */
