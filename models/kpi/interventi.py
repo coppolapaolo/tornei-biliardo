@@ -37,6 +37,8 @@ INTERVENTI: Mapping[str, Ambito] = {
     "admin.venue.create_venue": Ambito.SALE,
     "admin.venue.delete_venue": Ambito.SALE,
     "admin.venue.activate_venue": Ambito.SALE,
+    "admin.venue.merge_venue": Ambito.SALE,
+    "admin.venue.remove_venue": Ambito.SALE,
     "admin.venue.toggle_venue_status": Ambito.SALE,
     "admin.venue.process_venue_manager_request": Ambito.RUOLI,
     "admin.venue.revoke_venue_manager": Ambito.RUOLI,
