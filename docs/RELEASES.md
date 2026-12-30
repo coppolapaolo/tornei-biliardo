@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.97.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.96.1...v1.97.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* le statistiche di chi dirige le gare ([#929](https://github.com/coppolapaolo/tornei-biliardo/issues/929)) ([6ef7ad5](https://github.com/coppolapaolo/tornei-biliardo/commit/6ef7ad5979aa377a70ecacf9b4306ec8ae79e2f6))
+
 ## [1.96.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.96.0...v1.96.1) (2026-12-30)
 
 
