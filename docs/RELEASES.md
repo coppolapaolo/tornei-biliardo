@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.92.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.91.1...v1.92.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* la testata della gara si riduce scorrendo sul telefono ([#910](https://github.com/coppolapaolo/tornei-biliardo/issues/910)) ([b837fa9](https://github.com/coppolapaolo/tornei-biliardo/commit/b837fa950aac6f38ca172e26f377314a759800c9))
+
+
+### Correzioni
+
+* la x chiude i messaggi in cima alla pagina ([#911](https://github.com/coppolapaolo/tornei-biliardo/issues/911)) ([80edf10](https://github.com/coppolapaolo/tornei-biliardo/commit/80edf104e82c9922e33247e0817a6d1d85a88fd8))
+
 ## [1.91.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.91.0...v1.91.1) (2026-12-29)
 
 
