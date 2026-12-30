@@ -4,7 +4,7 @@ kind: tutorial
 audience: [giocatore]
 minutes: 3
 summary: "Come si diventa direttore di gara organizzando la prima gara, come chiedere di curare la scheda di una sala, e cosa cambia una volta ottenuto."
-screens: [player.profile, player.my_venue_requests, admin.venue.venue_detail]
+screens: [player.profile, player.my_venue_requests, admin.venue.venue_detail, admin.venue.come_va]
 related: [chi_fa_cosa, creare_una_gara]
 
 blocks:
@@ -107,6 +107,18 @@ blocks:
       tutti vedono l'ultima, chi cura la scheda vede l'intera storia. Se
       qualcuno si è preso una sala che non è sua, scrivi a un amministratore,
       che può togliergliela.
+
+  - type: text
+    text: >-
+      Accanto alla scheda trovi **Come va**, che vedi solo tu e chi amministra
+      la piattaforma: quante persone diverse giocano nella tua sala ogni mese,
+      quante tornano, in quali giorni e a che ora, su quali tavoli si giocano
+      le gare. Tocca uno spicchio della ruota per leggerlo. Sono solo numeri:
+      i nomi di chi gioca non si vedono.
+
+  - type: shot
+    shot: sala-come-va
+    caption: "«Come va»: le persone diverse mese per mese, chi torna e quando si gioca."
 
   - type: heading
     id: cosa_cambia

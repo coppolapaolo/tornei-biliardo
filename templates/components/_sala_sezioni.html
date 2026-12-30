@@ -1,0 +1,8 @@
+{# templates/components/_sala_sezioni.html — 7c
+   Le due facce di una sala per chi la gestisce: la scheda, che vedono tutti, e
+   «Come va», che è solo sua (e dell'amministratore). `sezione` è quella aperta. #}
+<nav class="c7-seg c7-sala-sezioni" aria-label="{{ _('Sezioni') }}">
+  {% for chiave, nome, dove in [('scheda', _("Scheda"), 'admin.venue.venue_detail'), ('come_va', _("Come va"), 'admin.venue.come_va')] %}
+  <a class="c7-seg__item{{ ' is-on' if chiave == sezione }}" href="{{ url_for(dove, venue_id=venue.id) }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
+  {% endfor %}
+</nav>

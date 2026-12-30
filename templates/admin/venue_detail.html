@@ -36,8 +36,9 @@
 {% endblock %}
 
 {% block content %}
+{% with sezione='scheda' %}{% include "components/_sala_sezioni.html" %}{% endwith %}
 
-<div class="row">
+<div class="row mt-3">
     <!-- Informazioni Principali -->
     <div class="col-lg-8">
         <div class="card mb-4">

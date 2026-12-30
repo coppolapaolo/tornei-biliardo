@@ -70,6 +70,7 @@ trova-giocatori: "Find an opponent: who plays in your area, and the days when yo
 statistiche-panoramica: "Your statistics, Overview: your Elo over time and your year at the table."
 statistiche-partite: "Your statistics, Matches: who you beat, head-to-heads and disciplines."
 statistiche-gare: "Your statistics, Competitions: your finishing positions over time, podiums and latest competitions."
+sala-come-va: "How a venue is doing: different players, who comes back and when people play."
 statistiche-direzioni: "Your statistics, Directing: the entrants of each competition and who comes back next time."
 richieste-gestore: "The status of your requests to become the manager of a venue."
 tabellone: "The knockout bracket: winners move up, losers are out."

@@ -640,6 +640,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [126](docs/adr/ADR-126-visite-contate-dal-registro.md) | le visite di chi non ha un account si contano **dal registro degli accessi** del server, una volta al giorno (`models/visite/`): si salvano solo conteggi, per endpoint e mai per indirizzo; niente cookie; una pagina pubblica nuova è una voce di `pagine.py`, un link che si vuole riconoscere porta `?da=` |
 | [127](docs/adr/ADR-127-salute-del-sito.md) | attese ed errori si misurano **dal registro degli accessi** (`models/salute/`), i 400 e 404 solo se raggiunti da una nostra pagina; ogni lavoro periodico scrive com'è andato con `scripts/esito.py`, e un lavoro nuovo è una voce di `models/salute/lavori.py`; delle consegne si salvano solo quelle mancate |
 | [128](docs/adr/ADR-128-statistiche-di-chi-dirige.md) | la sezione **«Direzioni»** delle statistiche, per chi ha concluso una gara sua: chi torna, chi manca, quanto durano le serate, quando ci si iscrive, il voto; le finali a inviti restano fuori, le ore si leggono solo se credibili, la linea del voto ha un punto ogni tre giudizi |
+| [129](docs/adr/ADR-129-come-va-una-sala.md) | **«Come va»** una sala, solo per chi la gestisce e l'amministratore: legge le presenze di `models/kpi/presenze.py`, nell'ora italiana, e **non mostra nomi di giocatori**; il mese in corso si confronta con gli stessi giorni di quello prima |
 
 ---
 

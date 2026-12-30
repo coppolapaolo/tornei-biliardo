@@ -853,6 +853,19 @@ La sezione di chi organizza. Regole tutte del 2026-12-30 (ADR-128):
 - Una **serata** va dalla prima partita cominciata all'ultima finita. Conta se dura **da 1 a 12 ore**, e «di solito» è la mediana da **3 serate** in su. Una partita sotto i **3 minuti** è stata scritta a cose fatte e non entra nella durata tipica.
 - Il **voto** è quello del profilo, da 5 giudizi. La linea è la media di tutti i giudizi fino a quella gara, con un punto ogni **3 giudizi nuovi**: di nessuno si può ricavare il voto.
 
+#### Come va una sala
+
+La pagina di chi gestisce una sala, e dell'amministratore. Regole tutte del 2026-12-30 (ADR-129):
+
+- La vedono solo il **gestore di quella sala** e l'amministratore. Mostra **solo numeri**: mai il nome di chi gioca. Il nome di chi ha organizzato una gara si vede, perché è già pubblico.
+- Contano le stesse partite dei numeri della scheda: quelle di gara e le sfide **confermate**. Le competizioni di prova no.
+- Giorni e ore sono quelli **italiani**, per chiunque legga. Una partita finita **prima delle 6** è della sera prima.
+- **Persone diverse**: il mese in corso si confronta con gli **stessi giorni** del mese prima, non col mese intero.
+- È **abituale** chi viene in media **almeno un giorno al mese**, contando i mesi dalla prima partita del periodo, e comunque almeno **2 giorni**. Chi è venuto un giorno solo è «una volta sola», gli altri «ogni tanto».
+- **Quando si gioca** ha quattro fasce, secondo l'ora in cui la partita finisce: prima delle **17**, dalle 17 alle **20**, dalle 20 alle **22**, dopo le 22.
+- **I tavoli** contano le sole partite di gara, perché le sfide non dicono su quale tavolo si gioca.
+- Sotto le **5 partite** si mostrano i conti e non una percentuale.
+
 #### Avvisi sul telefono
 
 - **Ogni notifica dell'app arriva anche sul telefono** di chi ha attivato gli avvisi. Fanno eccezione le notifiche nate da una competizione di prova, che restano nell'app.

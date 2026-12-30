@@ -5398,6 +5398,33 @@ class TestDirezioni:
         assert GIUDIZI_PER_PUNTO == 3
 
 
+class TestComeVaUnaSala:
+    """SPECIFICHE.md, «Come va una sala»."""
+
+    def test_le_fasce_e_la_notte(self):
+        """«Prima delle **17**, dalle 17 alle **20**, dalle 20 alle **22**, dopo
+        le 22»; «**prima delle 6** è della sera prima»."""
+        from datetime import time
+
+        from models.statistiche.sala import ALBA, FASCE
+
+        assert ALBA == time(6)
+        assert FASCE == (time(6), time(17), time(20), time(22))
+
+    def test_abituale_e_almeno_due_giorni(self):
+        """«E comunque almeno **2 giorni**.»"""
+        from models.statistiche.sala import MIN_GIORNI_ABITUALE
+
+        assert MIN_GIORNI_ABITUALE == 2
+
+    def test_sotto_le_cinque_partite_niente_percentuale(self):
+        """«Sotto le **5 partite** si mostrano i conti.»"""
+        from models.statistiche.sala import Composizione
+
+        assert Composizione(di_gara=3, sfide=1).quota_di_gara is None
+        assert Composizione(di_gara=4, sfide=1).quota_di_gara == 80
+
+
 class TestSfidaNonGiocata:
     """SPECIFICHE.md, «Sfida fissata e non giocata»."""
 

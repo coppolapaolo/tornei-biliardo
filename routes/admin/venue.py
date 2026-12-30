@@ -21,10 +21,13 @@ from werkzeug.utils import secure_filename
 
 from models import BilliardHall
 from models.base import db, utc_now
+from models.kpi.calendario import oggi
 from models.kpi.sale import conti_delle_sale
 from models.location import gestione, scheda
 from models.location.sale import sale_attive, verifica_nome_e_citta
 from models.location.services import LocationService
+from models.statistiche.domanda import Periodo
+from models.statistiche.pagina_sala import pagina_sala
 from models.user.models import User, VenueManagerRequest
 from utils import admin_required, venue_editor_required, venue_manager_required
 from utils.image_upload import estensione_ammessa, salva_immagine_ridimensionata
@@ -143,6 +146,21 @@ def venue_detail(venue_id):
     if gestisce:
         return render_template("admin/venue_detail.html", **contesto)
     return render_template("player/venue_detail.html", **contesto)
+
+
+@venue_bp.route("/venues/<int:venue_id>/come-va")
+@venue_manager_required
+def come_va(venue_id):
+    """Chi gioca nella sala, quando e dove: solo per chi la gestisce."""
+    periodo = Periodo.da_valore(request.args.get("periodo"))
+    venue = db.get_or_404(BilliardHall, venue_id)
+    return render_template(
+        "admin/venue_come_va.html",
+        venue=venue,
+        periodo=periodo,
+        periodi=list(Periodo),
+        pagina=pagina_sala(venue, periodo, oggi()),
+    )
 
 
 @venue_bp.route("/venues/new", methods=["GET", "POST"])

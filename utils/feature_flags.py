@@ -204,6 +204,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     # quella sala la gestisce. L'autorizzazione vera resta nel decoratore —
     # qui si dice solo che l'endpoint esiste, in produzione.
     "admin.venue.edit_venue": {"player", "director"},
+    "admin.venue.come_va": {"player", "director"},
     "admin.venue.update_table_numbers": {"player", "director"},
     "admin.venue.upload_photo": {"player", "director"},
     # Il gestore risponde a chi chiede la sua sala, e può lasciarla (ADR-102).
