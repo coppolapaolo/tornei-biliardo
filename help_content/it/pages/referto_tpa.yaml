@@ -400,7 +400,7 @@ blocks:
     title: "E l'ELO?"
     items:
       - "Confermata da tutti e due: conta come ogni sfida confermata."
-      - "Chiusa e non rifiutata da nessuno: conta nella vista **Tutte**."
+      - "Chiusa e non rifiutata da nessuno: conta solo con **Anche in attesa di conferma**."
       - "Rifiutata da uno dei due: non conta per l'ELO di nessuno dei due."
 
   - type: note
@@ -433,8 +433,8 @@ blocks:
 
   - type: list
     items:
-      - "Nel tuo **profilo**, accanto all'Elo: il TPA di tutte le partite messe insieme."
-      - "Nelle **statistiche** delle sfide individuali, con il dettaglio di dove nascono i tuoi errori e l'elenco delle partite con referto."
+      - "In **Le tue statistiche**, nella sezione **Partite**: come si muove il tuo TPA e da quali errori perdi punti."
+      - "Nel tuo **profilo pubblico**, per chi può vedere le tue statistiche: il TPA di tutte le partite messe insieme."
 
   - type: note
     tone: info

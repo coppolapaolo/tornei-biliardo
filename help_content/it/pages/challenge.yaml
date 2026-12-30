@@ -384,11 +384,11 @@ blocks:
       - name: "Punteggio massimo"
         values: "facoltativo"
         text: >-
-          Chi crea l'esercizio può dire fin dove si può arrivare: allora il
-          la scheda scrive «A punteggio · su 15» e mentre ti alleni leggi «12 / 15»
-          invece di un numero solo. Può anche lasciarlo vuoto, ed è giusto così
-          per le prove che si ripetono finché non sbagli: lì un massimo non
-          esiste.
+          Chi crea l'esercizio può dire fin dove si può arrivare: allora la
+          scheda dell'esercizio scrive «A punteggio · su 15» e mentre ti alleni
+          leggi «12 / 15» invece di un numero solo. Può anche lasciarlo vuoto,
+          ed è giusto così per le prove che si ripetono finché non sbagli: lì
+          un massimo non esiste.
       - name: "Superata o non superata"
         text: >-
           Non c'è un punteggio: o riesci o no. Va bene per allenarsi, non per
@@ -617,17 +617,18 @@ blocks:
     tone: warning
     title: "Dentro una gara si passa da un'altra parte"
     text: >-
-      L'esercizio di una gara non si avvia dal catalogo: la trovi nella pagina
-      della gara, con il pulsante «Prova» (o «Continua», se hai già cominciato),
-      e prima di giocare l'app ti mostra una pagina di conferma. Lì il punteggio
-      conta per la classifica, e quante prove hai a disposizione lo stabilisce
-      il direttore: accanto all'esercizio vedi quante ne hai già fatte.
+      L'esercizio di una gara non si avvia dal catalogo: lo trovi nella pagina
+      della gara, con il pulsante «Prova» (o «Continua», se hai già
+      cominciato), e prima di giocare l'app ti mostra una pagina di conferma.
+      Lì il punteggio conta per la classifica, e quante prove hai a
+      disposizione lo stabilisce il direttore: accanto all'esercizio vedi
+      quante ne hai già fatte.
 
   - type: note
     tone: info
     title: "Spot Shot Rally"
     text: >-
-      È l'esercizio usata più spesso per gli spareggi: una serie di tiri da
+      È l'esercizio usato più spesso per gli spareggi: una serie di tiri da
       posizione fissa, con un punteggio che si accumula. Chi accumula di più
       vince lo spareggio.
 
@@ -643,7 +644,7 @@ blocks:
 
   - type: faq
     items:
-      - q: "Posso rifare la stesso esercizio più volte?"
+      - q: "Posso rifare lo stesso esercizio più volte?"
         a: "Sì, ed è proprio il senso della schermata di allenamento: registri una prova dopo l'altra senza uscire. Dentro una gara è diverso: lì il numero di tentativi lo stabilisce il direttore, e dentro un esame lo stabilisce chi l'ha composto — può chiederti più prove dello stesso esercizio, e conta la migliore."
       - q: "Che differenza c'è fra un esercizio e un esame?"
         a: "Un esercizio è una prova sola. Un esame è una sequenza di più esercizi in ordine, e può essere certificato da un esaminatore. Vedi [Sostenere un esame](/aiuto/giocare/esami)."

@@ -798,8 +798,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"%(name)s l'ha contestata: resta fra le tue partite e conta solo fra "
-"«Tutte»."
+"%(name)s l'ha contestata: resta fra le tue partite e conta solo con "
+"«Anche in attesa di conferma»."
 msgstr ""
 
 #, python-format
@@ -816,8 +816,8 @@ msgstr ""
 #, python-format
 msgid ""
 "%(name)s non è registrato e non firma: la sfida è chiusa con la tua firma"
-" e conta fra «Tutte». Se qualcuno lo riscatta, potrà riconoscerla o "
-"contestarla."
+" e conta con «Anche in attesa di conferma». Se qualcuno lo riscatta, "
+"potrà riconoscerla o contestarla."
 msgstr ""
 
 #, python-format
@@ -863,7 +863,8 @@ msgstr ""
 #, python-format
 msgid ""
 "%(nome)s ha contestato la sfida che avevi registrato (%(mio)s-%(suo)s): "
-"resta fra le tue partite, contestata, e conta solo fra «Tutte»."
+"resta fra le tue partite, contestata, e conta solo con «Anche in attesa "
+"di conferma»."
 msgstr ""
 
 #, python-format
@@ -10225,7 +10226,7 @@ msgstr ""
 
 msgid ""
 "La partita finisce nel suo storico e nel tuo. Se non è registrato si "
-"chiude con la tua firma e conta fra «Tutte»."
+"chiude con la tua firma e conta con «Anche in attesa di conferma»."
 msgstr ""
 
 msgid ""
@@ -15089,7 +15090,7 @@ msgid ""
 "account, o le ha segnate un istruttore. Riconoscile se il risultato è "
 "giusto: diventano confermate. Quelle che contesti restano a chi le ha "
 "registrate e spariscono dalle tue. Non c'è fretta: finché non decidi "
-"contano solo fra «Tutte» e non ti bloccano."
+"contano solo con «Anche in attesa di conferma» e non ti bloccano."
 msgstr ""
 
 msgid ""
@@ -18826,7 +18827,9 @@ msgstr ""
 msgid "Titolo del diagramma"
 msgstr ""
 
-msgid "Tocca Condividi, il quadrato con la freccia verso l'alto."
+msgid ""
+"Tocca Condividi, il quadrato con la freccia verso l'alto. Se in Safari "
+"non lo vedi, è dentro i tre puntini."
 msgstr ""
 
 msgid "Tocca a questo"
@@ -19911,15 +19914,15 @@ msgstr[1] ""
 msgid "Una partita con chi vuoi, segnata dal telefono."
 msgstr ""
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Una partita di %(giocatore)s registrata da un altro giocatore ora è tua: "
-"riconoscila, o contestala se non torna. Finché non lo fai conta solo fra "
-"«Tutte»."
+"riconoscila, o contestala se non torna. Finché non lo fai conta solo con "
+"«Anche in attesa di conferma»."
 msgid_plural ""
 "%(num)d partite di %(giocatore)s registrate da altri giocatori ora sono "
 "tue: riconoscile tutte, o contesta quelle che non tornano. Finché non lo "
-"fai contano solo fra «Tutte»."
+"fai contano solo con «Anche in attesa di conferma»."
 msgstr[0] ""
 msgstr[1] ""
 

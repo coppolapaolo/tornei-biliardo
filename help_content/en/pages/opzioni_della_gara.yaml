@@ -39,7 +39,7 @@ blocks:
           link or showcase, and disappears on its own after 14 days. You can
           keep three open at a time.
       - name: "Discipline"
-        values: "required · 8-ball, 9-ball, 10-ball, one pocket, straight pool, bank pool, rotation"
+        values: "required · 7-ball, 8-ball, 9-ball, 10-ball, one pocket, straight pool, bank pool, rotation"
         text: "The game. It only determines how the competition is displayed: the rules at the table are yours to know."
         hint: gara.disciplina
       - name: "Date and start time"
@@ -104,32 +104,33 @@ blocks:
           the entrants who actually turn up. Before the draw the app only shows
           an estimate, worked out from the maximum capacity.
       - name: "Forfeit handling"
-        values: "Win by walkover (default) · Remove from the round"
+        values: "Forfeit — win to the opponent (default) · Exclude"
         text: >-
-          What to do with someone who abandons mid-competition. With **win by
-          walkover** they stay in the pairings and their opponents win without
-          playing — simpler, but one opponent ends up with an empty match. With
-          **remove** they drop out of the pairings: cleaner, but it changes the
-          parity and can trigger the odd-number handling. In a round robin the
-          removed player stays in the schedule, and whoever was due to meet them
-          wins by walkover. On brackets it is not
-          asked: withdrawing is always a walkover, because once the bracket has
-          been drawn it is not touched again and removing somebody would leave
-          an empty slot.
+          What to do with someone who abandons mid-competition. With **Forfeit
+          — win to the opponent** they stay in the pairings and their opponents
+          win without playing — simpler, but one opponent ends up with an empty
+          match. With **exclude** they drop out of the pairings: cleaner, but
+          it changes the parity and can trigger the odd-number handling. In a
+          round robin the removed player stays in the schedule, and whoever was
+          due to meet them wins by walkover. On brackets it is not asked:
+          withdrawing is always a walkover, because once the bracket has been
+          drawn it is not touched again and removing somebody would leave an
+          empty slot.
         hint: gara.forfait
       - name: "Groups"
         values: "round robin only · single group (default) · up to 2…8 groups"
         text: >-
           Splits the players into groups played in parallel. Here you set the
           maximum; how many to make you choose at the start, on the players
-          present, with at least 3 players per group. With more than one
-          group **Group composition** (draw, by ELO, by category), teammate
-          separation and the **Final phase** (none, or a bracket among the
-          top players of each group, with its own qualifiers, 3rd place final
-          and time limit) appear too. In championships the value is proposed by
-          the championship, and only exists in placement championships: one
-          that adds up wins, racks or points stays single-group. See [Round robin in several
-          groups](/aiuto/approfondimenti/abbinamenti#gironi).
+          present, with at least 3 players per group. With more than one group
+          **Group composition** (draw, by ELO, by category), teammate
+          separation and the **Final phase** (none; a bracket among the top
+          players of each group, with its own qualifiers, 3rd place final,
+          distance and time limit; or, with two groups, **placement finals**)
+          appear too. In championships the value is proposed by the
+          championship, and only exists in placement championships: one that
+          adds up wins, racks or points stays single-group. See [Round robin in
+          several groups](/aiuto/approfondimenti/abbinamenti#gironi).
         hint: gara.gironi
       - name: "Minimum entrants"
         values: "required · recommended 4"
@@ -299,10 +300,10 @@ blocks:
         text: >-
           If on, **all** the racks listed are played, even once the result is
           settled. Needed when what counts is the total number of racks rather
-          than who wins — that is, with the «Racks» standings system. With an
-          even number, a match can end level. On bracket formats the checkbox
-          does not appear: it is always a race, and in its place there is a
-          note explaining why.
+          than who wins, that is, with the «Racks» standings system, and with
+          the handicap in racks by category. With an even number, a match can
+          end level. On bracket formats the checkbox does not appear: it is
+          always a race, and in its place there is a note explaining why.
         hint: gara.numero_esatto
       - name: "Set play"
         values: "default off"
@@ -333,11 +334,12 @@ blocks:
 
   - type: note
     tone: warning
-    title: "These two are chosen before, not after"
+    title: "Better to choose these beforehand"
     text: >-
-      Once the competition has started the two fields lock. Changing them
-      midway would rewrite who took the break shot in the racks already
-      played — and with it which of those racks count as broken and run.
+      Once the competition has started these two rules can still be changed,
+      but they apply **from the next round**: matches already created keep the
+      ones they started with. With the random strategy they stay as they were
+      at the start.
 
   - type: note
     tone: tip
@@ -367,8 +369,8 @@ blocks:
       - name: "Before the start"
         values: "everything"
         text: >-
-          As a draft and with registrations open you can change any field, even
-          with players already registered. Every change stays in the
+          In preparation and with registrations open you can change any field,
+          even with players already registered. Every change stays in the
           **competition's history**, at the bottom of the edit page: who made
           it, when, what changed and, if you write it, why. Registered players
           signed up knowing the earlier rules: the reason helps explain it.

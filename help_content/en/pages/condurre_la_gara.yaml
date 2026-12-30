@@ -38,8 +38,8 @@ blocks:
 
   - type: steps
     items:
-      - title: "Close registrations"
-        text: "Check the list matches who is actually in the venue."
+      - title: "Check the entrants"
+        text: "The list has to match who is actually in the venue. If registrations are still open, starting closes them."
       - title: "Tap «Start the competition»"
         text: >-
           The app draws the pairs and creates the matches. Every player gets a
@@ -66,10 +66,10 @@ blocks:
     tone: tip
     title: "With an odd number of players, you choose who gets the X"
     text: >-
-      When registrations are odd and the competition handles that with the X
-      by walkover (or with a drill instead of the X), tapping «Start First
-      Round» asks you one extra thing: whether the X should go to the **last
-      player to register** or be drawn, as usual. It helps when the last
+      When registrations are odd and the competition handles that with the X by
+      walkover (or with a drill instead of the X), tapping «Start the
+      competition» asks you one extra thing: whether the X should go to the
+      **last player to register** or be drawn, as usual. It helps when the last
       arrival is the one who made up the numbers at the last minute. The other
       pairings stay random either way. The question does not appear in
       competitions with trios, nor when the players are an even number: there
@@ -519,7 +519,7 @@ blocks:
       - q: "Why does my knockout not say «Start the competition»?"
         a: "Because the action there is a different one: the button says «Draw the bracket». Drawing the bracket closes registrations and fixes everybody's path to the final, so the name says what actually happens."
       - q: "Can I run a competition and play in it?"
-        a: "No: a director cannot register for the competition they run. If you want to play, add a co-director to run the evening."
+        a: "Yes, except for playoffs, which you enter by invitation only. While registrations are open you find **Register** on your home, on the competition's card under «Your competitions». While you play you are not running it: a co-director helps."
       - q: "I cancelled a round by mistake."
         a: "Start it again: the app will re-form the pairs. They will not necessarily be the same as before, because the pairing is recalculated."
       - q: "Can I change the distance halfway through?"

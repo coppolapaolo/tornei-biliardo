@@ -360,4 +360,4 @@ blocks:
       - q: "Can I change strategy once the competition has started?"
         a: "No. Pairings already made follow the chosen strategy, and switching midway would produce an incoherent competition."
       - q: "Who decides who breaks?"
-        a: "The app does not: sort it out at the table according to your club's habits."
+        a: "The organiser chooses the rule: the lag or a choice of the competition for the first rack, then alternating, or the winner, or the loser. The scoreboard shows whose turn it is. See [All the options of a competition](/aiuto/organizzare/opzioni_della_gara)."

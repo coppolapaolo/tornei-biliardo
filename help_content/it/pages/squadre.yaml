@@ -42,11 +42,12 @@ blocks:
   - type: text
     text: >-
       L'opzione si chiama **Evita incontri fra compagni di squadra nei primi
-      turni** e sta nel riquadro «Opzioni del tabellone», che compare solo
-      scegliendo eliminazione diretta o doppio KO: è al sorteggio del tabellone
-      che la separazione ha modo di lavorare. Accendila quando la gara è ancora
-      in bozza. È una scelta che va fatta prima, non dopo: accendendola a
-      iscrizioni avviate ti ritroveresti metà iscritti senza squadra.
+      turni** e sta nel riquadro «Opzioni del tabellone», che compare
+      scegliendo eliminazione diretta o doppio KO. Nel girone all'italiana con
+      più gironi c'è **Compagni di squadra in gironi diversi**, che li
+      distribuisce. Accendila quando la gara è ancora in preparazione. È una
+      scelta che va fatta prima, non dopo: accendendola a iscrizioni avviate ti
+      ritroveresti metà iscritti senza squadra.
 
   - type: text
     text: >-
@@ -66,17 +67,17 @@ blocks:
     title: "Cosa puoi fare dal foglio"
     items:
       - name: "Creare una squadra"
-        text: "Le squadre nascono nella gara: non c'è un elenco globale da mantenere."
+        text: "Le squadre nascono nella gara: non c'è un elenco globale da mantenere. Nasce una squadra anche quando un giocatore, iscrivendosi, scrive la sua."
       - name: "Rinominarla"
         text: "Per correggere un nome scritto male, senza toccare le iscrizioni."
       - name: "Unire due squadre"
         text: >-
           Quando lo stesso circolo è stato scritto in due modi («CSB Udine» e
-          «C.S.B. Udine»): unendole, gli iscritti confluiscono in una sola.
-      - name: "Disattivarne una"
+          «C.S.B. Udine»): unendole, gli iscritti confluiscono in una sola. -
+          name: "Toglierla dalle scelte"
         text: >-
-          La toglie dalle scelte possibili senza toccare chi l'ha già
-          selezionata.
+          **Togli dalle scelte** la nasconde a chi si iscrive da lì in poi,
+          senza toccare chi l'ha già selezionata.
       - name: "Cambiare la squadra di un iscritto"
         text: >-
           Nell'elenco degli iscritti ogni giocatore ha un chip con la sua
@@ -102,12 +103,12 @@ blocks:
 
   - type: text
     text: >-
-      Se hai compilato la squadra nel profilo, la trovi già proposta.
-      **Nessuna squadra** è una risposta legittima, non un campo lasciato vuoto
-      per distrazione: significa che quella sera giochi per conto tuo. Se
-      chiudi il riquadro senza rispondere non succede nulla di male:
-      l'iscrizione resta valida e la stessa scelta ti aspetta nella linguetta
-      **Iscritti** della gara.
+      Se hai compilato la squadra nel profilo, la trovi già proposta. **Senza
+      squadra** è una risposta legittima, non un campo lasciato vuoto per
+      distrazione: significa che quella sera giochi per conto tuo. Se chiudi il
+      riquadro senza rispondere non succede nulla di male: l'iscrizione resta
+      valida e la stessa scelta ti aspetta nella linguetta **Iscritti** della
+      gara.
 
   - type: heading
     id: come_funziona
@@ -124,9 +125,9 @@ blocks:
   - type: note
     tone: info
     text: >-
-      La separazione vale per il **primo turno**, quello sorteggiato. Nei turni
-      successivi gli abbinamenti nascono dalla classifica, e lì due compagni
-      possono ritrovarsi di fronte: è il funzionamento normale del metodo, non
+      Su un tabellone il sorteggio mette i compagni in zone lontane, così si
+      incontrano **il più tardi possibile**. Se vanno avanti tutti e due, prima
+      o poi si trovano di fronte: è il funzionamento normale del tabellone, non
       un errore.
 
   - type: faq
@@ -136,6 +137,6 @@ blocks:
       - q: "Fino a quando posso cambiare squadra?"
         a: "Fino al sorteggio del primo turno. Da quel momento il tabellone è già stato costruito tenendo conto delle squadre, e cambiarle renderebbe incoerente la separazione già applicata."
       - q: "Due compagni si sono comunque incontrati."
-        a: "O era matematicamente inevitabile al primo turno, o si sono incontrati in un turno successivo, dove gli abbinamenti seguono la classifica."
+        a: "O era inevitabile, perché i compagni erano troppi per separarli tutti, o sono andati avanti tutti e due: il sorteggio rimanda l'incontro, non lo cancella."
       - q: "Le squadre danno una classifica a squadre?"
         a: "No. Servono solo al sorteggio: la classifica resta individuale."

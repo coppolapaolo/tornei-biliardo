@@ -80,9 +80,10 @@ blocks:
     title: "The invitation link"
     text: >-
       Organisers sometimes circulate a direct link to a competition (in a group
-      chat, say). Tapping it registers you in one go. If you do not have an
-      account yet, you will be asked to create one first and the registration
-      then continues on its own.
+      chat, say). Tapping it takes you to the competition, where you tap
+      **Register**. If you do not have an account yet, you will be asked to
+      create one first; then you come back to the competition and finish with
+      one tap.
 
   - type: heading
     id: lista_attesa
@@ -146,7 +147,7 @@ blocks:
   - type: faq
     items:
       - q: "I registered but the competition is not on my home page."
-        a: "Look under **«Your competitions»**: as soon as you register, the competition moves there from «Open, you can register». If the date is still far off you will find it in the full list, and it will come back to your home as the date approaches."
+        a: "Look under **«Your competitions»**: as soon as you register, the competition moves there from «Open, you can register». It stays there until the end. If it is not there, the registration did not go through: open the competition and tap **Register**."
       - q: "Can I enter two competitions on the same day?"
         a: "Yes, the app does not stop you. It is up to you to check the times do not clash."
       - q: "Do I pay the fee in the app?"

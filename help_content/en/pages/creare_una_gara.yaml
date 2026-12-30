@@ -108,8 +108,9 @@ blocks:
           declares the capacity of the bracket.
       - title: "Save"
         text: >-
-          The competition is created as a **Draft**: it exists, it is yours,
-          but nobody can register yet. Up to this point you can change anything.
+          The competition starts out **in preparation**: it exists, it is
+          yours, but nobody can register yet. Up to this point you can change
+          anything.
 
   - type: heading
     id: preset
@@ -139,13 +140,13 @@ blocks:
 
   - type: text
     text: >-
-      **Draft** is the only moment when you can change everything without
-      consequences. Three things are worth checking.
+      As long as nobody has registered you can change everything without having
+      to explain it to anyone. Three things are worth checking.
 
   - type: options
     items:
       - name: "The match format"
-        text: "Discipline, distance and number of rounds: once play starts they are fixed."
+        text: "Discipline, distance and number of rounds. Once the competition has started the number of rounds is fixed; the other rules can change, but they apply from the next round."
         hint: gara.distanza
       - name: "The pairing strategy"
         text: >-
@@ -227,9 +228,10 @@ blocks:
   - type: text
     text: >-
       Every competition has a short link, which you will find in the «Share»
-      box of the competition page. Send it to the club's group chat: whoever taps it registers
-      directly, and anyone without an account is guided through creating one
-      and then registered automatically.
+      box of the competition page. Send it to the club's group chat: whoever
+      taps it lands on the competition and taps **Register** there; anyone
+      without an account is guided through creating one and then comes back to
+      the competition.
 
   - type: heading
     id: campionato
@@ -254,9 +256,9 @@ blocks:
   - type: faq
     items:
       - q: "Can I change a competition after creating it?"
-        a: "Yes, until you start the first round: even with registrations open and players already registered. Every change stays in the competition's history. Once the first round has started the match format is frozen; to change it you cancel the start."
+        a: "Yes. Until the start you can change everything, even with players already registered. After that, venue, time and notes change at once and play rules from the next round; the structure, meaning strategy and number of rounds, only by cancelling the start. Every change stays in the competition's history."
       - q: "I got everything wrong, can I delete it?"
-        a: "A draft competition can be deleted by an administrator. If registrations have already happened, the normal route is to cancel it rather than delete it: the people who registered keep a record."
+        a: "Yes, as long as nobody has registered: at the bottom of the page of a competition in preparation there is **Delete the tournament**. If someone has already registered, use **Cancel the competition**: the people who registered keep a record."
       - q: "How many players do I need?"
         a: "The minimum you set, and at least four for a rounds-based competition to make sense. Below the minimum the app will not start the first round."
       - q: "Can I let someone else run the competition?"

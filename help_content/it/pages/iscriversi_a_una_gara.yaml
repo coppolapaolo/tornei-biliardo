@@ -80,9 +80,9 @@ blocks:
     title: "Il collegamento di invito"
     text: >-
       Gli organizzatori a volte diffondono un collegamento diretto alla gara
-      (in una chat, per esempio). Toccandolo ti iscrivi in un colpo solo. Se
-      non hai ancora un account, ti verrà chiesto prima di crearne uno e poi
-      l'iscrizione proseguirà da sola.
+      (in una chat, per esempio). Toccandolo arrivi alla gara, e lì tocchi
+      **Iscriviti**. Se non hai ancora un account, ti verrà chiesto prima di
+      crearne uno; poi torni alla gara e completi l'iscrizione con un tocco.
 
   - type: heading
     id: lista_attesa
@@ -146,7 +146,7 @@ blocks:
   - type: faq
     items:
       - q: "Mi sono iscritto ma non vedo la gara nella mia home."
-        a: "Guarda sotto **«Le tue gare»**: appena ti iscrivi la gara passa da «Aperte, puoi iscriverti» a lì. Se è ancora lontana nel tempo la trovi comunque nell'elenco completo, e tornerà in home avvicinandosi la data."
+        a: "Guarda sotto **«Le tue gare»**: appena ti iscrivi la gara passa da «Aperte, puoi iscriverti» a lì, e ci resta fino alla fine. Se non c'è, l'iscrizione non è avvenuta: aprila e tocca **Iscriviti**."
       - q: "Posso iscrivermi a due gare nello stesso giorno?"
         a: "Sì, l'app non lo impedisce. Sta a te controllare che gli orari non si sovrappongano."
       - q: "Devo pagare la quota nell'app?"

@@ -94,10 +94,12 @@ blocks:
 
   - type: text
     text: >-
-      Dal profilo puoi chiedere una copia dei tuoi dati. Ci sono due strade: un
-      **file CSV** con lo storico dei risultati, aperto con qualunque foglio di
-      calcolo, e un **export completo** con tutto quello che l'app ha registrato
-      su di te, che viene preparato e messo a disposizione per il download.
+      Puoi avere una copia dei tuoi dati in due modi. Dallo **Storico**, nella
+      linguetta Partite, **Esporta CSV** scarica un file con i tuoi risultati,
+      che si apre con qualunque foglio di calcolo. Dalle impostazioni di
+      privacy, **Richiedi l'archivio** prepara un **export completo** con tutto
+      quello che l'app ha registrato su di te: una notifica ti dice quando è
+      pronto, e il collegamento per scaricarlo vale 24 ore.
 
   - type: heading
     id: chiudere
@@ -105,10 +107,10 @@ blocks:
 
   - type: text
     text: >-
-      Dal menu del profilo, voce **Elimina account**. La cancellazione avviene
-      per **anonimizzazione**: i tuoi dati personali vengono rimossi, mentre i
-      risultati sportivi restano nelle classifiche storiche senza più essere
-      riconducibili a te.
+      In fondo alla pagina del profilo, sotto «Azioni irreversibili», c'è
+      **Elimina l'account**. La cancellazione avviene per **anonimizzazione**:
+      i tuoi dati personali vengono rimossi, mentre i risultati sportivi
+      restano nelle classifiche storiche senza più essere riconducibili a te.
 
   - type: note
     tone: info

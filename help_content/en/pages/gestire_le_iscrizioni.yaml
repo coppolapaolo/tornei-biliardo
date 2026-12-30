@@ -20,7 +20,7 @@ blocks:
 
   - type: options
     items:
-      - name: "Draft"
+      - name: "In preparation"
         text: "The competition exists but nobody can register. This is when you can change any setting."
       - name: "Registrations open"
         text: "The competition is public and players sign themselves up. Settings remain editable, and every change stays in the competition's history."
@@ -43,8 +43,9 @@ blocks:
           competition's time and tells you.
       - title: "Circulate the link"
         text: >-
-          In the **Share** box, under the band, you will find the short invitation link:
-          whoever opens it registers directly.
+          In the **Share** box, under the band, you will find the short
+          invitation link: whoever opens it lands on the competition and taps
+          **Register** there.
 
   - type: heading
     id: durante
@@ -95,8 +96,9 @@ blocks:
           registrations».
       - name: "Close early"
         text: >-
-          **Close registrations** locks the list without waiting for the
-          deadline. Useful when the group is complete and you want to begin.
+          If the group is complete and you want to begin, tap **Start the
+          competition**: registrations close by themselves. To close them
+          without starting, bring the closing date forward.
 
   - type: shot
     shot: gara-iscrivi-non-registrato

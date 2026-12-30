@@ -20,9 +20,9 @@ blocks:
 
   - type: text
     text: >-
-      On a phone there are three or four tabs at the top of the page. They are
-      the same page from three angles: nothing is lost by moving between them.
-      On a computer they are all visible at once, in two columns.
+      On a phone there are three tabs at the top of the page. They are the same
+      page from three angles: nothing is lost by moving between them. On a
+      computer they are all visible at once, in two columns.
 
   - type: options
     items:
@@ -34,8 +34,8 @@ blocks:
         hint: gara.classifica
       - name: "Entrants"
         text: "Who is taking part, and who if anyone is on the waitlist."
-      - name: "Management"
-        text: "Only shown to the competition director: the controls for running the evening."
+      - name: "If you run the competition"
+        text: "Your page is different: at the top is the dark band with what to do now. See [Running a competition](/aiuto/organizzare/condurre_la_gara)."
 
   - type: heading
     id: turni
@@ -205,7 +205,7 @@ blocks:
       - q: "Why have the standings not changed after my win?"
         a: "They are recalculated when every match in the round is finished. Until even one match is missing, they stay as they were at the end of the previous round."
       - q: "My match says «Locked»: can I still correct it?"
-        a: "No. It means the next round has already been started from that result. Only the competition director can step in, and it means replaying the round."
+        a: "You cannot: the next round has already started. The competition director can still correct the result: the standings are recalculated, and pairings already made stay as they are."
       - q: "Who do I play next round?"
         a: "You only find out when the director starts the round: the pairs come from the updated standings, so before that they do not exist."
       - q: "Can I show the competition to someone without the app?"

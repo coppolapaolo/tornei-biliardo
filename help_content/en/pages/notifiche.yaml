@@ -27,7 +27,7 @@ blocks:
       - name: "Results to confirm"
         text: "When a match needs your confirmation before becoming final. For one-on-one matches it arrives when your opponent signs first, and you are also notified if they withdraw it. If the score changes before you sign, the old request disappears and a new one arrives."
       - name: "Match proposals"
-        text: "When someone proposes a friendly, and when they answer one of yours."
+        text: "When someone proposes a match or answers one of yours, and two or three hours before a match you have arranged."
       - name: "Changes in registrations"
         text: "If you come off the waitlist, or if a director adds you to or removes you from a competition."
       - name: "Your round, during a competition"
@@ -40,6 +40,8 @@ blocks:
         text: "The outcome of your request to become a competition director, a venue manager or an examiner."
       - name: "New roles"
         text: "When you are given a role you never asked for, such as beta tester."
+      - name: "Everything else"
+        text: "Friend requests, the rating of a competition that has just ended, training sheets, exams, competitions near you."
 
   - type: note
     tone: info
@@ -57,10 +59,10 @@ blocks:
 
   - type: list
     items:
-      - "**Mark as read**: by tapping a notification, which then stops standing out."
+      - "**Mark as read**: with its button, or by opening the page the notification is about; it then stops standing out."
       - "**Mark all as read**: clears the counter in one go."
       - "**Delete selected**: to clear out the old ones."
-      - "**Automatic deletion**: you can set the app to delete notifications older than a certain age by itself."
+      - "**Automatic deletion**: you can set the app to delete notifications you have already read by itself, after a certain time."
 
   - type: note
     tone: tip
@@ -103,7 +105,8 @@ blocks:
 
   - type: text
     text: >-
-      By email you only get the address verification and the password recovery.
+      By email you only get messages about your account: address verification,
+      activation and password recovery.
 
   - type: faq
     items:
@@ -112,6 +115,6 @@ blocks:
       - q: "I tapped «Don't Allow». How do I fix it?"
         a: "The app cannot ask again. Open your phone's settings, find the notifications for Biliardo (on Android, if you did not install it, those for the site in the browser settings), allow them and reopen the alerts page."
       - q: "Can I turn them off?"
-        a: "Notifications inside the app are part of how it works and cannot be turned off; you can however choose which ones to get on your phone, and set automatic deletion of old ones."
+        a: "Notifications inside the app are part of how it works and cannot be turned off; you can however choose which ones to get on your phone, and set automatic deletion of those already read."
       - q: "I deleted a notification by mistake."
         a: "It cannot be recovered, but nothing is lost: the information is on the competition or match page it referred to anyway."

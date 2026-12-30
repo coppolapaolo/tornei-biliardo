@@ -65,12 +65,10 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Chi dirige una gara non la gioca"
+    title: "Puoi anche giocare le tue gare"
     text: >-
-      Un direttore **non può iscriversi alle gare che dirige lui stesso**:
-      sarebbe giudice e parte. Se vuoi giocare la tua serata, aggiungi un
-      co-direttore che la conduca. Le gare dirette da altri le giochi
-      normalmente.
+      Ti iscrivi dalla tua home, sulla scheda della gara. Se giochi, conviene
+      aggiungere un co-direttore che conduca la serata mentre sei al tavolo.
 
   - type: heading
     id: gestore
@@ -118,8 +116,9 @@ blocks:
     items:
       - name: "Da giocatore a direttore"
         text: >-
-          Compaiono i pulsanti per creare gare e campionati, e nelle gare che
-          gestisci vedi la linguetta **Gestione**. Tutto il resto resta uguale.
+          Compaiono i pulsanti per creare gare e campionati, e nella pagina
+          delle gare che gestisci hai in alto la fascia scura con la cosa da
+          fare adesso, e **Impostazioni gara**. Tutto il resto resta uguale.
       - name: "Da giocatore a gestore di sala"
         text: >-
           Puoi modificare la scheda della sala che gestisci, comprese le

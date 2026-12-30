@@ -54,11 +54,11 @@ blocks:
 
   - type: heading
     id: quando
-    title: "Solo mentre la gara è in bozza"
+    title: "Quando si può cambiare"
 
   - type: shot
     shot: gara-bozza
-    caption: "Una gara in bozza: è lo stato in cui si decidono le regole dei singoli turni."
+    caption: "Una gara in preparazione: è lo stato in cui si decidono le regole dei singoli turni."
 
   - type: text
     text: >-

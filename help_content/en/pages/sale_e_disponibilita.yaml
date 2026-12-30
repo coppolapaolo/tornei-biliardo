@@ -64,7 +64,8 @@ blocks:
     title: "Venues and time slots, never your location"
     text: >-
       What you share is a venue and a time slot you chose yourself, not where
-      you are. The app does not record your location and never asks for it.
+      you are. Your phone's location is only used if you tap «Use my location»
+      yourself, to find the nearest town, and it is never saved.
 
   - type: heading
     id: trovare

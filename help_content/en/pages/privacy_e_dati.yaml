@@ -95,10 +95,12 @@ blocks:
 
   - type: text
     text: >-
-      From your profile you can ask for a copy of your data. There are two
-      routes: a **CSV file** with your results history, which opens in any
-      spreadsheet, and a **full export** with everything the app has recorded
-      about you, prepared and made available for download.
+      You can get a copy of your data in two ways. From your **History**, in
+      the Matches tab, **Export CSV** downloads a file with your results, which
+      opens in any spreadsheet. From the privacy settings, **Request the
+      archive** prepares a **full export** with everything the app has recorded
+      about you: a notification tells you when it is ready, and the download
+      link lasts 24 hours.
 
   - type: heading
     id: chiudere
@@ -106,9 +108,10 @@ blocks:
 
   - type: text
     text: >-
-      From the profile menu, **Delete account**. Deletion works by
-      **anonymisation**: your personal details are removed, while your sporting
-      results stay in the historical standings without being traceable to you.
+      At the bottom of your profile page, under «Irreversible actions», there
+      is **Delete the account**. Deletion works by **anonymisation**: your
+      personal details are removed, while your sporting results stay in the
+      historical standings without being traceable to you.
 
   - type: note
     tone: info

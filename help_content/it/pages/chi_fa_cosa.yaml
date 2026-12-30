@@ -104,11 +104,11 @@ blocks:
 
   - type: note
     tone: warning
-    title: "Chi dirige una gara non la gioca"
+    title: "Chi dirige una gara può anche giocarla"
     text: >-
-      Un direttore **non può iscriversi alle gare che dirige lui stesso**:
-      sarebbe giudice e parte. Può però giocare tranquillamente le gare dirette
-      da qualcun altro, dove è un giocatore come tutti.
+      Ci si iscrive dalla propria home, sulla scheda della gara. Fa eccezione
+      il playoff, dove si entra solo su invito. L'amministratore invece non
+      gioca.
 
   - type: text
     text: >-
@@ -204,7 +204,7 @@ blocks:
   - type: faq
     items:
       - q: "Posso essere sia giocatore che direttore?"
-        a: "Sì, ed è la situazione normale: il direttore è un giocatore con qualche potere in più. L'unico limite è che non può iscriversi alle gare che dirige."
+        a: "Sì, ed è la situazione normale: il direttore è un giocatore con qualche potere in più, e può giocare anche le gare che dirige."
       - q: "Ho chiesto di diventare direttore ma non è cambiato niente."
         a: "La richiesta deve essere approvata da un amministratore. Finché non lo è, il tuo account resta giocatore. Controlla le notifiche: la risposta arriva lì."
       - q: "Chi può correggere un risultato già inserito?"

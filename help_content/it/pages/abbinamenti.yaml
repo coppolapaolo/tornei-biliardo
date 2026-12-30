@@ -357,4 +357,4 @@ blocks:
       - q: "Posso cambiare strategia a gara iniziata?"
         a: "No. Gli abbinamenti già fatti seguono la strategia scelta, e cambiarla in corsa produrrebbe una gara incoerente."
       - q: "Chi sceglie chi spacca?"
-        a: "L'app non lo decide: mettetevi d'accordo al tavolo secondo le abitudini del circolo."
+        a: "La regola la sceglie chi organizza: al primo triangolo l'acchito o una scelta della gara, poi alternata, o a chi vince, o a chi perde. Il segnapunti mostra a chi tocca. Vedi [Tutte le opzioni della gara](/aiuto/organizzare/opzioni_della_gara)."

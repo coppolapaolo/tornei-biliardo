@@ -27,7 +27,7 @@ blocks:
       - name: "Risultati da confermare"
         text: "Quando una partita richiede la tua conferma prima di diventare definitiva. Per le sfide a due arriva alla prima firma dell'avversario, e ti arriva un avviso anche se la ritira. Se il punteggio cambia prima che tu firmi, la richiesta vecchia sparisce e ne arriva una nuova."
       - name: "Proposte di partita"
-        text: "Quando qualcuno ti propone un'amichevole, e quando risponde a una tua proposta."
+        text: "Quando qualcuno ti propone una sfida o risponde a una tua proposta, e due o tre ore prima di una sfida fissata."
       - name: "Movimenti nelle iscrizioni"
         text: "Se entri dalla lista d'attesa, o se un direttore ti iscrive o ti toglie da una gara."
       - name: "Il tuo turno, durante la gara"
@@ -40,6 +40,8 @@ blocks:
         text: "L'esito della richiesta di diventare direttore di gara, gestore di sala o esaminatore."
       - name: "Nuovi ruoli"
         text: "Quando ti viene assegnato un ruolo che non avevi chiesto, come quello di beta tester."
+      - name: "Tutto il resto"
+        text: "Richieste di amicizia, il giudizio su una gara appena finita, le schede di allenamento, gli esami, le gare vicino a te."
 
   - type: note
     tone: info
@@ -57,17 +59,17 @@ blocks:
 
   - type: list
     items:
-      - "**Segna come letta**: toccando una notifica, che smette di essere evidenziata."
-      - "**Segna tutte come lette**: azzera il contatore in un colpo solo."
-      - "**Elimina le selezionate**: per fare piazza pulita di quelle vecchie."
-      - "**Cancellazione automatica**: puoi impostare l'app perché elimini da sola le notifiche più vecchie di un certo tempo."
+      - "**Segna come letta**: con il suo pulsante, o aprendo la pagina di cui parla la notifica, che smette di essere evidenziata."
+      - "**Segna tutte lette**: azzera il contatore in un colpo solo."
+      - "**Elimina selezionate**: per fare piazza pulita di quelle vecchie."
+      - "**Cancellazione automatica**: puoi impostare l'app perché elimini da sola, dopo un certo tempo, le notifiche che hai già letto."
 
   - type: note
     tone: tip
     title: "Il numero rosso sulla campanella"
     text: >-
       È il conto delle notifiche non lette. Se resta acceso anche dopo che hai
-      letto tutto, tocca «Segna tutte come lette».
+      letto tutto, tocca «Segna tutte lette».
 
   - type: heading
     id: telefono
@@ -103,8 +105,8 @@ blocks:
 
   - type: text
     text: >-
-      Per email arrivano solo la verifica dell'indirizzo e il recupero della
-      password.
+      Per email arrivano solo i messaggi sul tuo account: la verifica
+      dell'indirizzo, l'attivazione e il recupero della password.
 
   - type: faq
     items:
@@ -113,6 +115,6 @@ blocks:
       - q: "Ho toccato «Non consentire». Come rimedio?"
         a: "L'app non può richiederlo. Apri le impostazioni del telefono, cerca le notifiche di Biliardo (su Android, se non l'hai installata, quelle del sito nelle impostazioni del browser), consentile e riapri la pagina degli avvisi."
       - q: "Posso disattivarle?"
-        a: "Le notifiche dentro l'app fanno parte del funzionamento e non si disattivano; puoi però scegliere quali ricevere sul telefono, e impostare la cancellazione automatica di quelle vecchie."
+        a: "Le notifiche dentro l'app fanno parte del funzionamento e non si disattivano; puoi però scegliere quali ricevere sul telefono, e impostare la cancellazione automatica di quelle già lette."
       - q: "Ho cancellato una notifica per sbaglio."
         a: "Non si recupera, ma non si perde nulla: l'informazione è comunque nella pagina della gara o della partita a cui si riferiva."

@@ -53,11 +53,11 @@ blocks:
 
   - type: heading
     id: quando
-    title: "Only while the competition is a draft"
+    title: "When you can change it"
 
   - type: shot
     shot: gara-bozza
-    caption: "A competition in draft: this is the state in which individual round rules are decided."
+    caption: "A competition in preparation: this is the state in which individual round rules are decided."
 
   - type: text
     text: >-

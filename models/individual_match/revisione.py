@@ -199,7 +199,8 @@ def avvisa_della_contestazione(match: IndividualMatch, contestata_da: int) -> No
         title=_l("Sfida contestata"),
         message=_l(
             "%(nome)s ha contestato la sfida che avevi registrato (%(mio)s-%(suo)s): "
-            "resta fra le tue partite, contestata, e conta solo fra «Tutte».",
+            "resta fra le tue partite, contestata, e conta solo con «Anche in "
+            "attesa di conferma».",
             nome=nome,
             mio=mio,
             suo=suo,

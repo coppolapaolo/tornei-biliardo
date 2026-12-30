@@ -289,10 +289,11 @@ blocks:
 
   - type: text
     text: >-
-      **Il direttore ha già validato**: da quel momento non puoi più correggerla
-      da solo. Chiamalo: può azzerare la partita e farvela reinserire. È fatto
-      apposta: un risultato validato è entrato in classifica, e non deve poter
-      cambiare senza che chi organizza lo sappia.
+      **Il direttore ha già validato**: da quel momento non puoi più
+      correggerla da solo. Chiamalo: può correggere il risultato, anche quello
+      di un turno già passato. È fatto apposta: un risultato validato è entrato
+      in classifica, e non deve poter cambiare senza che chi organizza lo
+      sappia.
 
   - type: heading
     id: forfait
@@ -305,7 +306,7 @@ blocks:
       i triangoli che mancavano alla distanza: se eravate 3-2 in una gara al 5, il
       risultato diventa 5-2. Il forfait si dichiara finché il turno dopo non è
       partito: da lì la partita appartiene a un turno chiuso, e serve il
-      direttore di gara. Se è il direttore a registrare il tuo ritiro, ricevi
+      direttore di gara. Il forfait vale per il resto della gara: anche le altre tue partite ancora aperte si chiudono a favore degli avversari. Per i turni dopo decide la regola della gara: o resti negli abbinamenti e perdi a tavolino, o ne esci. Se è il direttore a registrare il tuo ritiro, ricevi
       una notifica che ti dice cosa comporta.
 
   - type: note
@@ -324,7 +325,9 @@ blocks:
       può più salire e resta solo da confermarlo. Chi ha vinto risulta
       d'accordo senza fare niente — non ha motivo di contestare il risultato
       che gli dà la vittoria — quindi la firma che manca è quella di chi ha
-      perso, con i due pulsanti **Accetta** e **Rifiuta**.
+      perso, con i due pulsanti **Accetta** e **Rifiuta**. Se finisce in
+      pareggio non c'è chi ha vinto: tutti e due toccate **Accetta**, oppure ci
+      pensa il direttore, che può validare qualunque risultato.
 
   - type: note
     tone: tip
@@ -386,6 +389,6 @@ blocks:
       - q: "Abbiamo giocato più triangoli del dovuto."
         a: "L'app non lo permette: al raggiungimento della distanza i tasti +1 si spengono. Se avete giocato triangoli in più, semplicemente non contano."
       - q: "Dobbiamo confermare il risultato in due?"
-        a: "Servono le firme di tutti e due, ma quella di chi vince è automatica: la sola che vi resta da dare è quella di chi perde. E se è stato lui a segnare l'ultimo triangolo l'ha già data premendo, quindi non compare nessun pulsante. Quando compaiono «Accetta» e «Rifiuta», tocca a te."
+        a: "Quando c'è un vincitore basta chi ha perso: la firma di chi vince è automatica. E se è stato chi perde a segnare l'ultimo triangolo l'ha già data premendo, quindi non compare nessun pulsante. In caso di pareggio toccate **Accetta** tutti e due. In ogni caso il direttore può validare il risultato al posto vostro. Quando compaiono «Accetta» e «Rifiuta», tocca a te."
       - q: "Che cos'è il numero del tavolo che vedo in alto?"
         a: "Il tavolo che il direttore vi ha assegnato per questa partita. Se non c'è, la sala non ha configurato i tavoli e vi mettete d'accordo sul posto."

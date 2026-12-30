@@ -82,8 +82,9 @@ blocks:
     text: >-
       La partita si divide in **set**: ogni set si vince arrivando alla
       distanza, e la partita la vince chi conquista abbastanza set. Per
-      esempio: set al 4, partita a 3 set — vince chi ne prende 2 (o 3, se si
-      chiede di arrivare al numero pieno).
+      esempio, con i set al 4: «Al 3 set» vuol dire che vince chi arriva prima
+      a 3 set; «esattamente 3 set» vuol dire che se ne giocano sempre 3, e
+      vince chi ne ha presi di più.
 
   - type: text
     text: >-
@@ -116,8 +117,8 @@ blocks:
         text: "Come la palla 9 ma con dieci bilie e la chiamata obbligatoria."
       - name: "One pocket"
         text: "Ogni giocatore ha una sola buca assegnata. Lenta e molto tattica."
-      - name: "14.1 continuo"
-        text: "A punteggio: si accumulano punti fino al totale stabilito."
+      - name: "Straight Pool"
+        text: "Il 14.1 continuo. A punteggio: si accumulano punti fino al totale stabilito."
       - name: "Bank pool"
         text: "Ogni bilia va imbucata di sponda."
       - name: "Rotation"
@@ -170,6 +171,6 @@ blocks:
       - q: "Perché la mia partita si è chiusa sul 4-2 se erano previsti 7 triangoli?"
         a: "Perché il formato era «al 4»: raggiunti i 4 triangoli la partita è vinta. I 7 sono il massimo possibile, non il numero da giocare."
       - q: "Con «numero esatto» chi vince se finisce in parità?"
-        a: "Nessuno: la partita risulta pareggiata e in classifica entrambi prendono zero vittorie e zero differenza triangoli."
+        a: "Nessuno: la partita risulta pareggiata e in classifica entrambi prendono zero vittorie e zero differenza triangoli. Se la classifica della gara è a punti, prendete i punti del pareggio: di norma uno a testa."
       - q: "Nel mio torneo a eliminazione non trovo «numero esatto di triangoli»."
         a: "Sui formati a tabellone non c'è: si gioca sempre a chi arriva prima. Al posto della casella l'app mostra una nota che lo spiega."

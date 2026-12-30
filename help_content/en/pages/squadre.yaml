@@ -41,12 +41,13 @@ blocks:
 
   - type: text
     text: >-
-      The option is called **Keep team-mates apart in the early rounds** and
-      lives in the «Bracket options» panel, which only appears if you choose
-      knockout or double elimination: it is at the bracket draw that separation
-      has room to work. Turn it on while the competition is still a draft. It
-      has to be decided beforehand, not after: turning it on with registrations
-      under way would leave half the entrants with no team.
+      The option is called **Keep teammates apart in the early rounds** and
+      lives in the «Bracket options» panel, which appears if you choose
+      knockout or double elimination. In a round robin with several groups
+      there is **Teammates in different groups**, which spreads them out. Turn
+      it on while the competition is still in preparation. It has to be decided
+      beforehand, not after: turning it on with registrations under way would
+      leave half the entrants with no team.
 
   - type: text
     text: >-
@@ -66,17 +67,17 @@ blocks:
     title: "What the sheet lets you do"
     items:
       - name: "Create a team"
-        text: "Teams are born inside the competition: there is no global list to maintain."
+        text: "Teams are born inside the competition: there is no global list to maintain. A team is also created when a player, on registering, writes their own."
       - name: "Rename it"
         text: "To fix a misspelt name, without touching the registrations."
       - name: "Merge two teams"
         text: >-
           When the same club has been written two ways («CSB Udine» and «C.S.B.
-          Udine»): merging brings the entrants together into one.
-      - name: "Deactivate one"
+          Udine»): merging brings the entrants together into one. - name:
+          "Remove it from the choices"
         text: >-
-          Removes it from the available choices without touching anyone who has
-          already selected it.
+          **Remove from the choices** hides it from anyone registering from
+          then on, without touching whoever has already selected it.
       - name: "Change an entrant's team"
         text: >-
           In the list of entrants each player has a chip with their team: tap
@@ -122,9 +123,9 @@ blocks:
   - type: note
     tone: info
     text: >-
-      Separation applies to the **first round**, the drawn one. In later rounds
-      pairings come from the standings, and there two team-mates can meet: that
-      is the method working normally, not a fault.
+      On a bracket the draw puts team-mates in distant areas, so that they meet
+      **as late as possible**. If both keep winning, sooner or later they face
+      each other: that is how a bracket works, not a fault.
 
   - type: faq
     items:
@@ -133,6 +134,6 @@ blocks:
       - q: "How long can I change my team for?"
         a: "Until the first-round draw. From that moment the bracket has already been built around the teams, and changing them would make the separation already applied incoherent."
       - q: "Two team-mates met anyway."
-        a: "Either it was mathematically unavoidable in the first round, or they met in a later round, where pairings follow the standings."
+        a: "Either it was unavoidable, because there were too many team-mates to separate them all, or both kept winning: the draw postpones the meeting, it does not cancel it."
       - q: "Do teams produce team standings?"
         a: "No. They only serve the draw: the standings stay individual."

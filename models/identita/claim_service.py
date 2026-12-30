@@ -628,10 +628,11 @@ class ClaimService:
             return ngettext(
                 "Una partita di %(giocatore)s registrata da un altro giocatore "
                 "ora è tua: riconoscila, o contestala se non torna. Finché non "
-                "lo fai conta solo fra «Tutte».",
+                "lo fai conta solo con «Anche in attesa di conferma».",
                 "%(num)d partite di %(giocatore)s registrate da altri giocatori "
                 "ora sono tue: riconoscile tutte, o contesta quelle che non "
-                "tornano. Finché non lo fai contano solo fra «Tutte».",
+                "tornano. Finché non lo fai contano solo con «Anche in attesa di "
+                "conferma».",
                 quante,
                 giocatore=giocatore,
             )
