@@ -401,7 +401,8 @@
                     {% endif %}
                     {# Messaggio breve: fa da titolo. Lungo: titolo di categoria + corpo. #}
                     {% set is_short = message | length <= 46 %}
-                    <div class="c7-flash c7-flash--{{ tone }}" role="alert">
+                    {# `alert` non è estetica: è la classe che la x di Bootstrap cerca per chiudere. #}
+                    <div class="alert c7-flash c7-flash--{{ tone }}" role="alert">
                         <span class="c7-flash__ico"><i class="fas {{ ico }}"></i></span>
                         <div class="c7-flash__body">
                             <div class="c7-flash__title">{{ message if is_short else tone_title }}</div>
