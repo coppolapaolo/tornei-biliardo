@@ -160,8 +160,8 @@ blocks:
   - type: text
     text: >-
       The site uses technical cookies, needed to keep you logged in, protect
-      forms and remember your chosen language. The full detail, including any
-      analytics tools, is in the [privacy and cookie notice](/privacy).
+      forms and remember your chosen language. There are no
+      analytics or advertising cookies. The full detail is in the [privacy and cookie notice](/privacy).
 
   - type: faq
     items:

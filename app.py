@@ -939,19 +939,6 @@ def create_app(config_name=None, *, da_script: bool = False):
             db.create_all()
             create_admin_if_not_exists()
 
-    # Domini necessari a Google Analytics 4. Aggiunti alla CSP solo quando il
-    # tracking e' effettivamente configurato: una policy piu' larga del
-    # necessario e' superficie di attacco gratuita.
-    # Senza questi domini il browser blocca gtag.js e le chiamate di raccolta,
-    # e GA resta a zero visite senza alcun errore visibile lato server.
-    _GA_SCRIPT_SRC = "https://www.googletagmanager.com"
-    _GA_IMG_SRC = "https://www.googletagmanager.com https://*.google-analytics.com"
-    _GA_CONNECT_SRC = (
-        "https://*.google-analytics.com "
-        "https://*.analytics.google.com "
-        "https://*.googletagmanager.com"
-    )
-
     from utils.mappa import ORIGINE_TESSERE
 
     # Security headers
@@ -960,16 +947,10 @@ def create_app(config_name=None, *, da_script: bool = False):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-Content-Type-Options"] = "nosniff"
 
-        ga_enabled = bool(app.config.get("GA_MEASUREMENT_ID"))
         script_src = "'self' 'unsafe-inline' cdn.jsdelivr.net"
         # Le tessere della mappa della zona (ADR-092): solo immagini, solo da
         # OpenStreetMap. Leaflet lo serviamo noi, quindi script-src non cambia.
         img_src = f"'self' data: {ORIGINE_TESSERE}"
-        connect_src = "'self'"
-        if ga_enabled:
-            script_src += f" {_GA_SCRIPT_SRC}"
-            img_src += f" {_GA_IMG_SRC}"
-            connect_src += f" {_GA_CONNECT_SRC}"
 
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
@@ -978,7 +959,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             "fonts.googleapis.com; "
             "font-src cdnjs.cloudflare.com cdn.jsdelivr.net fonts.gstatic.com; "
             f"img-src {img_src}; "
-            f"connect-src {connect_src}"
+            "connect-src 'self'"
         )
         if not app.debug:
             response.headers["Strict-Transport-Security"] = (

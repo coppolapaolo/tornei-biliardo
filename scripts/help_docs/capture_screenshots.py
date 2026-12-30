@@ -376,8 +376,8 @@ def _launch_chromium(playwright):
     in inglese («Choose File»). Non si risolve: l'avvio predefinito e'
     `chrome-headless-shell`, che porta un solo `.pak` di stringhe, quindi
     `--lang` non ha effetto; e il pacchetto completo (`channel="chromium"`),
-    che i `.pak` li ha, non arriva mai a `networkidle` sulle pagine con lo
-    script di Analytics — le catture vanno in timeout. Restano tre parole
+    che i `.pak` li ha, quando il sito caricava Google Analytics non arrivava
+    mai a `networkidle` — le catture andavano in timeout. Restano tre parole
     inglesi in una figura: e' il male minore.
 
     Le *stringhe* no, ma i *formati* si': ore e date dei campi li formatta ICU,

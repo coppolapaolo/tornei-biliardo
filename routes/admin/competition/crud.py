@@ -27,7 +27,6 @@ from utils import (
     gara_manager_required,
     admin_required,
 )
-from utils.analytics import AnalyticsEvent, track_event
 from models.competition.services import GaraService
 from models.competition.modulo_gara import (
     DISCIPLINE_SEMPLICI,
@@ -147,9 +146,6 @@ def create_gara_standalone():
                     "success",
                 )
             else:
-                track_event(
-                    AnalyticsEvent.GARA_CREATED, gara_id=gara.id, standalone=True
-                )
                 flash(
                     _("Gara singola '%(name)s' creata con successo!", name=name),
                     "success",
@@ -327,7 +323,6 @@ def create_gara():
             **data,
         )
 
-        track_event(AnalyticsEvent.GARA_CREATED, gara_id=gara.id, standalone=False)
         flash(_("Gara %(number)d creata con successo!", number=number))
 
         # "Auto-copia iscritti": il flag pilotava solo il precompilamento dei
