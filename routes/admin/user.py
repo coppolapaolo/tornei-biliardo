@@ -98,6 +98,7 @@ def user_detail(user_id):
         abort(404)
 
     from flask_login import current_user
+    from models.kpi.persona import storia_di
     from models.user.session_queries import UserSessionQueryService
 
     # Gli stessi due rifiuti di `EliminazioneService.anonimizza`, letti
@@ -108,6 +109,7 @@ def user_detail(user_id):
         "admin/user_detail.html",
         user=user,
         eliminabile=eliminabile,
+        storia=storia_di(user_id),
         accessi=UserSessionQueryService.per_utente(user_id, limite=10),
         inscriptions=inscriptions,
         matches=matches,

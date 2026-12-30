@@ -89,17 +89,24 @@ class Voce:
 def cronaca(
     fatti: Iterable[Fatto], dal: datetime, argomento: Optional[Argomento] = None
 ) -> List[Voce]:
-    """Le voci da ``dal`` in poi, su un argomento o su tutti."""
+    """Le voci di tutti da ``dal`` in poi, su un argomento o su tutti."""
+    scelti = [f for f in fatti if argomento in (None, ARGOMENTI[f.funzione])]
+    voci = racconta(scelti, dal)
+    if argomento in (None, Argomento.PERSONE):
+        voci += _nuovi_account(dal)
+    return sorted(voci, key=lambda v: v.quando, reverse=True)
+
+
+def racconta(fatti: Iterable[Fatto], dal: datetime) -> List[Voce]:
+    """Le voci di questi fatti e basta, dalla più recente."""
     gruppi: Dict[Any, List[Fatto]] = defaultdict(list)
     for fatto in fatti:
-        if fatto.quando >= dal and argomento in (None, ARGOMENTI[fatto.funzione]):
+        if fatto.quando >= dal:
             gruppi[_chiave(fatto)].append(fatto)
 
     utenti = _utenti({f.user_id for gruppo in gruppi.values() for f in gruppo})
     gare = _gare(f for gruppo in gruppi.values() for f in gruppo)
     voci = [_voce(gruppo, utenti, gare) for gruppo in gruppi.values()]
-    if argomento in (None, Argomento.PERSONE):
-        voci += _nuovi_account(dal)
     return sorted(voci, key=lambda v: v.quando, reverse=True)
 
 

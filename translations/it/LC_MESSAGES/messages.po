@@ -1248,6 +1248,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s giorno di attività"
+msgid_plural "%(num)s giorni di attività"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s gironi"
 msgstr ""
 
@@ -2138,6 +2144,10 @@ msgstr ""
 msgid ""
 "Account attivato! Accedi con il nome utente e la password che hai scelto:"
 " le tue partite ti aspettano."
+msgstr ""
+
+#, python-format
+msgid "Account dal %(giorno)s"
 msgstr ""
 
 msgid "Account delle persone"
@@ -3548,6 +3558,9 @@ msgstr ""
 msgid "Che cosa estrae l'app"
 msgstr ""
 
+msgid "Che cosa fa nell'app"
+msgstr ""
+
 msgid "Che cosa hai provato, e che cosa resta"
 msgstr ""
 
@@ -3611,6 +3624,9 @@ msgid "Chi arriva comincia?"
 msgstr ""
 
 msgid "Chi c'è dietro"
+msgstr ""
+
+msgid "Chi c'è, chi si allontana, chi non è mai partito"
 msgstr ""
 
 msgid ""
@@ -4313,6 +4329,9 @@ msgid "Come sta andando"
 msgstr ""
 
 msgid "Come stai andando"
+msgstr ""
+
+msgid "Come stanno"
 msgstr ""
 
 msgid "Come ti chiami?"
@@ -5310,6 +5329,9 @@ msgstr ""
 msgid "Dal turno %(n)s"
 msgstr ""
 
+msgid "Dall'iscrizione alle ultime due settimane."
+msgstr ""
+
 msgid "Dalla posizione"
 msgstr ""
 
@@ -5746,6 +5768,9 @@ msgid "Dove si ferma la bianca"
 msgstr ""
 
 msgid "Dove si gioca già"
+msgstr ""
+
+msgid "Dove si perdono"
 msgstr ""
 
 msgid "Dove si svolgeranno tipicamente le gare"
@@ -7801,10 +7826,19 @@ msgstr ""
 msgid "Hanno fatto qualcosa"
 msgstr ""
 
+msgid "Hanno fatto qualcosa nelle ultime due settimane."
+msgstr ""
+
 #, python-format
 msgid ""
 "Hanno già una tua proposta in attesa: %(chi)s. Una per volta — a loro non"
 " parte niente, e il resto del corso la riceve lo stesso."
+msgstr ""
+
+msgid "Hanno un account da non più di 30 giorni."
+msgstr ""
+
+msgid "Hanno un account da più di 30 giorni e non hanno mai fatto niente."
 msgstr ""
 
 msgid "Ho capito"
@@ -8622,6 +8656,10 @@ msgid "Il ritiro nella partita a tre si registra dal trio."
 msgstr ""
 
 msgid "Il ruolo non è ancora stato concesso a nessuno."
+msgstr ""
+
+#, python-format
+msgid "Il salto più grande è %(dove)s: %(n)s persone."
 msgstr ""
 
 #, python-format
@@ -9897,6 +9935,9 @@ msgstr ""
 msgid "L'ultima volta: %(when)s."
 msgstr ""
 
+msgid "L'ultimo anno, settimana per settimana"
+msgstr ""
+
 msgid "L'ultimo che hai provato."
 msgstr ""
 
@@ -11057,6 +11098,9 @@ msgstr ""
 msgid "Le ultime"
 msgstr ""
 
+msgid "Le ultime cose"
+msgstr ""
+
 msgid "Le ultime partite con il risultato."
 msgstr ""
 
@@ -11340,6 +11384,10 @@ msgid ""
 "L’ordine lo danno le finali per piazzamento: chi vince la finale per il "
 "1° posto è primo, chi la perde secondo, e così via. Sotto il nome com’è "
 "andata la finale, accanto la posizione nel girone."
+msgstr ""
+
+#, python-format
+msgid "Mai partiti"
 msgstr ""
 
 msgid "Mai provati"
@@ -11823,6 +11871,9 @@ msgid ""
 "i gironi."
 msgstr ""
 
+msgid "Nell'ultimo anno non ha fatto niente."
+msgstr ""
+
 msgid ""
 "Nella fase finale si gioca a chi arriva prima: ogni partita deve avere un"
 " vincitore, e il pareggio non esiste. Per questo la gara non si gioca a "
@@ -12247,6 +12298,9 @@ msgstr ""
 msgid "Nessuno vede ancora la gara"
 msgstr ""
 
+msgid "Nessuno."
+msgstr ""
+
 msgid "Nessuno: chi si è registrato è poi entrato almeno una volta."
 msgstr ""
 
@@ -12269,6 +12323,9 @@ msgid "Niente da mostrare"
 msgstr ""
 
 msgid "Niente da proporre"
+msgstr ""
+
+msgid "Niente finora."
 msgstr ""
 
 msgid "No"
@@ -12494,6 +12551,12 @@ msgid "Non esiste, è inventata"
 msgstr ""
 
 msgid "Non fa più parte del gruppo."
+msgstr ""
+
+msgid "Non fanno niente da più di 45 giorni."
+msgstr ""
+
+msgid "Non fanno niente da più di due settimane."
 msgstr ""
 
 msgid "Non fatto"
@@ -13024,6 +13087,9 @@ msgid "Nuova sala"
 msgstr ""
 
 msgid "Nuova squadra"
+msgstr ""
+
+msgid "Nuovi"
 msgstr ""
 
 msgid "Nuovi account"
@@ -13845,6 +13911,9 @@ msgid "Persi"
 msgstr ""
 
 msgid "Persone"
+msgstr ""
+
+msgid "Persone - Admin"
 msgstr ""
 
 msgid "Persone attive"
@@ -17851,6 +17920,9 @@ msgstr ""
 msgid "Sfide individuali proposte"
 msgstr ""
 
+msgid "Si allontanano"
+msgstr ""
+
 msgid "Si annota turno per turno e il punteggio viene da lì: niente «+1» a mano."
 msgstr ""
 
@@ -19087,6 +19159,9 @@ msgstr ""
 msgid "Tocca prima la bilia da tirare"
 msgstr ""
 
+msgid "Tocca un punto per aprire la persona."
+msgstr ""
+
 msgid "Tocca una bilia per leggerla."
 msgstr ""
 
@@ -19741,6 +19816,9 @@ msgstr ""
 msgid "Tutti i tuoi numeri"
 msgstr ""
 
+msgid "Tutti, uno per uno"
+msgstr ""
+
 msgid "Tutto"
 msgstr ""
 
@@ -19978,6 +20056,14 @@ msgstr ""
 msgid ""
 "Un punto è una gara, in alto le migliori. La linea è la media delle "
 "ultime cinque."
+msgstr ""
+
+msgid ""
+"Un punto è una persona: a destra chi si è visto da poco, in alto chi fa "
+"qualcosa quasi ogni settimana."
+msgstr ""
+
+msgid "Un punto è una settimana: più è grande, più giorni."
 msgstr ""
 
 msgid "Un quarto in meno"
@@ -20891,6 +20977,9 @@ msgstr ""
 msgid "aspetta te"
 msgstr ""
 
+msgid "attivi ora"
+msgstr ""
+
 msgid "attività"
 msgstr ""
 
@@ -21422,6 +21511,14 @@ msgstr[1] ""
 msgid "elenco del campionato"
 msgstr ""
 
+#, python-format
+msgid "email confermata"
+msgstr ""
+
+#, python-format
+msgid "email da confermare"
+msgstr ""
+
 msgid "entra quando si libera un posto"
 msgstr ""
 
@@ -21651,13 +21748,22 @@ msgstr ""
 msgid "forza"
 msgstr ""
 
+msgid "fra chi torna e chi c'è ancora"
+msgstr ""
+
 msgid ""
 "fra i pari sta davanti chi vince lo scontro; chi si batte in giro resta "
 "pari"
 msgstr ""
 
+msgid "fra la conferma e la prima cosa fatta"
+msgstr ""
+
 #, python-format
 msgid "fra la gara %(a)s (%(da)s) e la gara %(b)s (%(db)s)"
+msgstr ""
+
+msgid "fra la prima volta e la seconda"
 msgstr ""
 
 #, python-format
@@ -21782,6 +21888,9 @@ msgid "hai inserito"
 msgstr ""
 
 msgid "hanno confermato"
+msgstr ""
+
+msgid "hanno iniziato"
 msgstr ""
 
 msgid "i triangoli vinti"
@@ -22244,6 +22353,9 @@ msgstr ""
 msgid "meno di un minuto"
 msgstr ""
 
+msgid "mesi fa"
+msgstr ""
+
 msgid "migliore"
 msgstr ""
 
@@ -22597,6 +22709,9 @@ msgstr ""
 msgid "prima %(n)s"
 msgstr ""
 
+msgid "prima di confermare l'email"
+msgstr ""
+
 msgid "prima di questa, gare comprese"
 msgstr ""
 
@@ -22905,6 +23020,10 @@ msgid "set vinti"
 msgstr ""
 
 #, python-format
+msgid "sette giorni dal %(giorno)s"
+msgstr ""
+
+#, python-format
 msgid "settimana %(n)s"
 msgstr ""
 
@@ -23174,6 +23293,9 @@ msgstr ""
 msgid "tocco"
 msgstr ""
 
+msgid "tornati"
+msgstr ""
+
 msgid "tornei"
 msgstr ""
 
@@ -23265,6 +23387,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "ultimo"
+msgstr ""
+
+msgid "un anno fa"
 msgstr ""
 
 msgid "un esercizio rifatto in un altro giorno"
@@ -23654,6 +23779,10 @@ msgid "×%(n)s: il punteggio conta %(n)s volte"
 msgstr ""
 
 msgid "×1, come le altre gare"
+msgstr ""
+
+#, python-format
+msgid "è entrato nell'app il %(giorno)s"
 msgstr ""
 
 msgid "è forza e mira insieme."
