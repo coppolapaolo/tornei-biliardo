@@ -1141,6 +1141,14 @@ in `static/css/theme-7c.css`, sezioni 20–28; qui la forma e il perché.
 Ciò che non appartiene a una fase (direttori, vetrina, tavoli, squadre,
 categorie) sta in «Impostazioni gara», non in una linguetta.
 
+### Testata che si riduce scorrendo
+
+Sotto lg la testata è intera solo in cima alla pagina: scorrendo restano
+freccia e nome della gara su una riga (`.c7-head.is-compatta`, 49px invece di
+155). La pagina la chiede caricando `static/js/testata_compatta.js`. Il
+margine sotto la testata compensa l'altezza persa, così il contenuto non salta
+sotto il dito.
+
 ### Card della partita
 
 `direttore/_card_partita.html`, `.c7-partita`. **Una geometria sola**: nome
@@ -1344,6 +1352,7 @@ Principi, in ordine di importanza:
 | 2026-09-27 | Le conferme seguono cosa fa l'azione: Annulla in tre secondi se frequente e reversibile, foglio col nome dell'azione se tocca altri o non si disfa, mai `confirm()` del browser | La migrazione del gennaio 2026 non era presidiata e 17 `confirm()` erano ricomparsi; in produzione il browser aveva zittito i dialoghi e «Accetta» non faceva nulla. Ora ci sono due presidi statici (ADR-074) |
 | 2026-09-30 | Touch target minimo a **48px** (`--c7-touch`) anche nella sezione «Touch Target» | La sezione diceva ancora 44px, il minimo di Bootstrap, mentre il design system usa 48px dall'adozione del 7c: due numeri diversi per la stessa regola. Vale il token. Chi legge senza occhiali fatica già con testi e comandi piccoli sul telefono |
 | 2026-10-24 | Testo che segue «Dimensioni testo» di iOS, con tetto (`--c7-tpx`, `--c7-tpx-lento`) | Le dimensioni in pixel non seguivano le impostazioni del telefono: chi alzava il cursore doveva zoomare. Tetto a 23/17 per il testo e 20/17 per titoli, cifre grandi e comandi fitti, come fa iOS; alla misura normale tutto resta identico al pixel. Vedi «Dimensioni del testo» |
+| 2026-12-30 | La testata della pagina gara del direttore si riduce scorrendo (`.is-compatta`) | Rilievo dell'utente: sul telefono la testata fissa copriva quasi un quinto dello schermo mentre si segnano i punti. Sala, distanza, comandi e menu utente si ritrovano tornando in cima |
 | 2026-11-12 | Riepilogo a tessere `.c7-recap` nell'avvio rapido, prima dell'avversario | Disciplina, distanza e sala stavano in una scheda sotto l'avversario: su un telefono finivano dietro il pulsante d'avvio, e si partiva senza aver letto a cosa si giocava. Un valore già deciso che si può cambiare è una **tessera**: dice il valore, si tocca, apre sotto di sé i propri campi, una alla volta. Scelta dall'utente fra tre bozzetti a confronto (tessere in cima, riga sopra il pulsante, foglio di conferma): è l'unica che non nasconde le impostazioni e non aggiunge un tocco. Il testo della tessera si riscrive solo se cambia: sostituirlo sotto il dito fa perdere il tocco. `.c7-tile` esisteva già (la tessera-icona): nome diverso apposta |
 
 ---

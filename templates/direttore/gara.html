@@ -106,6 +106,8 @@
 {% endblock %}
 
 {% block scripts %}
+{# Scorrendo, della testata restano freccia e nome della gara. #}
+<script src="{{ asset('js/testata_compatta.js') }}"></script>
 {# La ricerca fra gli iscrivibili (issue #156). #}
 <script src="{{ asset('js/iscritti_ricerca.js') }}"></script>
 {# Gli stepper della card, nelle quattro forme (due, trio, set, X). #}
