@@ -1424,6 +1424,12 @@ msgstr[0] "%(num)s person has opened a sheet to you"
 msgstr[1] "%(num)s people have opened a sheet to you"
 
 #, python-format
+msgid "%(num)s persona, in CSV"
+msgid_plural "%(num)s persone, in CSV"
+msgstr[0] "%(num)s person, as CSV"
+msgstr[1] "%(num)s people, as CSV"
+
+#, python-format
 msgid "%(num)s posti"
 msgstr "%(num)s slots"
 
@@ -1994,11 +2000,17 @@ msgstr "2nd Place"
 msgid "3 mesi"
 msgstr "3 months"
 
+msgid "30 giorni"
+msgstr "30 days"
+
 msgid "3° Classifica Generale"
 msgstr "3rd Overall Standings"
 
 msgid "3° Posto"
 msgstr "3rd Place"
+
+msgid "6 mesi"
+msgstr "6 months"
 
 msgid "; i compagni di squadra in gironi diversi, quando si può"
 msgstr "; teammates in different groups, when possible"
@@ -2693,6 +2705,12 @@ msgstr "None yet. The first one starts from an appointment."
 
 msgid "Ancora niente da raccontare"
 msgstr "Nothing to tell yet"
+
+msgid "Andamento"
+msgstr "Trends"
+
+msgid "Andamento - Admin"
+msgstr "Trends - Admin"
 
 #, python-format
 msgid "Andamento dei punteggi, da %(first)s a %(last)s su %(max)s"
@@ -3691,6 +3709,9 @@ msgstr "Certified"
 msgid "Che cosa cambia"
 msgstr "What changes"
 
+msgid "Che cosa contare"
+msgstr "What to count"
+
 msgid "Che cosa dicono"
 msgstr "What they say"
 
@@ -3702,6 +3723,9 @@ msgstr "What you have tried, and what is left"
 
 msgid "Che cosa non va"
 msgstr "What is wrong"
+
+msgid "Che cosa si usa, e chi torna a usarlo"
+msgstr "What gets used, and who comes back to it"
 
 msgid "Che cosa succede"
 msgstr "What is happening"
@@ -3760,6 +3784,9 @@ msgstr "Anyone arriving now goes on the waiting list."
 
 msgid "Chi arriva comincia?"
 msgstr "Do newcomers get started?"
+
+msgid "Chi c'è dietro"
+msgstr "Who is behind it"
 
 msgid ""
 "Chi cerca un avversario vede le tue sale, i giorni e l'ora, e ti propone "
@@ -4467,6 +4494,9 @@ msgstr "Same as your average before today: %(media)s."
 
 msgid "Come lo chiami"
 msgstr "What you call it"
+
+msgid "Come nel periodo prima."
+msgstr "Same as the period before."
 
 msgid "Come sei messo"
 msgstr "How ready you are"
@@ -7024,6 +7054,9 @@ msgstr ""
 msgid "Fino a %(n)s punti in tutto."
 msgstr "Up to %(n)s points in all."
 
+msgid "Fino a oggi compreso"
+msgstr "Up to and including today"
+
 msgid "Fino al"
 msgstr "To"
 
@@ -7166,6 +7199,12 @@ msgstr "Between you two, the latest: %(vinte)s won out of %(num)s"
 
 msgid "Funzione"
 msgstr "Feature"
+
+msgid "Funzioni"
+msgstr "Features"
+
+msgid "Funzioni - Admin"
+msgstr "Features - Admin"
 
 msgid ""
 "Fuori dagli anelli vale zero. Per usarlo, in «Come si conta» scegli «Dove"
@@ -7341,6 +7380,9 @@ msgstr "Finished competitions"
 
 msgid "Gare contestate"
 msgstr "Disputed tournaments"
+
+msgid "Gare create"
+msgstr "Tournaments created"
 
 msgid "Gare da giudicare"
 msgstr "Competitions to rate"
@@ -7610,6 +7652,9 @@ msgstr "Play"
 
 msgid "Gioco con handicap"
 msgstr "Handicap mode"
+
+msgid "Giornate di allenamento"
+msgstr "Training days"
 
 msgid "Giorni"
 msgstr "Days"
@@ -10539,6 +10584,9 @@ msgstr "Your last attempt is right on your average."
 msgid "L'ultima seduta"
 msgstr "The last session"
 
+msgid "L'ultima volta"
+msgstr "Last time"
+
 #, python-format
 msgid "L'ultima volta: %(when)s."
 msgstr "Last time: %(when)s."
@@ -11928,6 +11976,9 @@ msgstr "Stop line"
 msgid "Linea libera"
 msgstr "Free line"
 
+msgid "Linea piena il periodo scelto, a puntini quello prima. Tocca per leggere."
+msgstr "Solid line for the chosen period, dotted for the one before. Tap to read."
+
 msgid "Link al regolamento"
 msgstr "Link to the rules"
 
@@ -12613,6 +12664,10 @@ msgstr ""
 "Meanwhile someone else changed: %(campi)s. Reload the page and make the "
 "change again."
 
+#, python-format
+msgid "Nel periodo prima: %(n)s"
+msgstr "In the period before: %(n)s"
+
 msgid "Nel riquadro"
 msgstr "In the box"
 
@@ -13082,6 +13137,9 @@ msgstr ""
 msgid "Nessuno in questo gruppo"
 msgstr "Nobody in this group"
 
+msgid "Nessuno in questo periodo."
+msgstr "Nobody in this period."
+
 msgid "Nessuno l'ha ancora provato"
 msgstr "Nobody has tried it yet"
 
@@ -13246,6 +13304,9 @@ msgstr "There is no recipient available yet."
 
 msgid "Non c'è ancora nessun esercizio a punteggio nel catalogo."
 msgstr "There is no scored drill in the catalogue yet."
+
+msgid "Non c'è ancora un periodo prima da confrontare."
+msgstr "There is no earlier period to compare with yet."
 
 msgid "Non c'è nessun colpo da annullare."
 msgstr "There is no shot to undo."
@@ -14773,6 +14834,9 @@ msgstr "Breadcrumb"
 msgid "Perde a tavolino le partite restanti"
 msgstr "Forfeits the remaining matches"
 
+msgid "Periodo"
+msgstr "Period"
+
 msgid "Permanenza"
 msgstr "Time on site"
 
@@ -15461,6 +15525,10 @@ msgstr "Try it"
 
 msgid "Provalo almeno una volta per poterlo votare"
 msgstr "Try it at least once to be able to rate it"
+
+#, python-format
+msgid "Provata da %(provata)s iscritti su %(tutti)s, riusata da %(riusata)s."
+msgstr "Tried by %(provata)s members out of %(tutti)s, used again by %(riusata)s."
 
 msgid "Prove"
 msgstr "Attempts"
@@ -19005,6 +19073,10 @@ msgid "Set singolo"
 msgstr "Single set"
 
 #, python-format
+msgid "Sette giorni dal %(giorno)s"
+msgstr "Seven days from %(giorno)s"
+
+#, python-format
 msgid ""
 "Settimana del %(giorno)s: %(partite)s di partite, %(allenamento)s di "
 "allenamento"
@@ -20429,6 +20501,9 @@ msgstr ""
 msgid "Tocca la bilia da tirare e trascina verso la mira."
 msgstr "Tap the ball to shoot and drag towards the aim."
 
+msgid "Tocca la linea per leggerla."
+msgstr "Tap the line to read it."
+
 msgid "Tocca la linea per vedere un giorno."
 msgstr "Tap the line to see a day."
 
@@ -21052,6 +21127,9 @@ msgstr "All Billiard Venues"
 msgid "Tutte le discipline"
 msgstr "All disciplines"
 
+msgid "Tutte le funzioni"
+msgstr "All features"
+
 msgid "Tutte le gare giocate"
 msgstr "All competitions played"
 
@@ -21199,6 +21277,9 @@ msgstr "One ring less"
 
 msgid "Un anello in più"
 msgstr "One ring more"
+
+msgid "Un anno"
+msgstr "One year"
 
 msgid "Un anno al tavolo"
 msgstr "A year at the table"
@@ -21349,6 +21430,13 @@ msgid ""
 msgstr ""
 "A goal can be left at any time; once reached, it stays in your training "
 "with its date."
+
+msgid ""
+"Un petalo per funzione, dalla più usata. Chiaro chi l'ha provata, scuro "
+"chi l'ha riusata un altro giorno."
+msgstr ""
+"One petal per feature, from the most used. Light for who tried it, dark "
+"for who used it again on another day."
 
 msgid "Un posto in meno"
 msgstr "One place fewer"
@@ -21699,6 +21787,9 @@ msgstr "Username"
 
 msgid "Username o password errati."
 msgstr "Wrong username or password."
+
+msgid "Uso delle funzioni"
+msgstr "Feature usage"
 
 msgid "Utente"
 msgstr "User"
@@ -22138,6 +22229,9 @@ msgstr "Wins — matches won, then rack difference"
 msgid "Voce"
 msgstr "Item"
 
+msgid "Volte"
+msgstr "Times"
+
 msgid "Volte in cui è servito un amministratore: meno sono, meglio è."
 msgstr "Times an administrator was needed: the fewer, the better."
 
@@ -22266,6 +22360,10 @@ msgstr "lag · breaks"
 
 msgid "acchito · spacca"
 msgstr "lag · breaking"
+
+#, python-format
+msgid "account dal %(giorno)s"
+msgstr "account since %(giorno)s"
 
 msgid "adesso"
 msgstr "just now"
@@ -23497,6 +23595,10 @@ msgstr "the last session"
 msgid "l'ultima volta"
 msgstr "last time"
 
+#, python-format
+msgid "l'ultima volta il %(giorno)s"
+msgstr "last time on %(giorno)s"
+
 msgid "la bianca resta dove si ferma"
 msgstr "the cue ball stays where it stops"
 
@@ -24016,6 +24118,10 @@ msgstr "loses the final for %(primo)s/%(secondo)s place"
 msgid "perde la finale 3°/4°"
 msgstr "loses the third-place match"
 
+#, python-format
+msgid "periodo prima: %(n)s"
+msgstr "period before: %(n)s"
+
 msgid "persa"
 msgstr "lost"
 
@@ -24249,6 +24355,10 @@ msgid "riposa, non vale punti"
 msgstr "rests, scores nothing"
 
 #, python-format
+msgid "rispetto al periodo prima, quando erano %(n)s."
+msgstr "compared with the period before, when it was %(n)s."
+
+#, python-format
 msgid "risposte entro il %(quando)s"
 msgstr "replies by %(quando)s"
 
@@ -24264,6 +24374,10 @@ msgstr "withdraw the invitation to %(nome)s, now %(pos)s"
 
 msgid "ritirata"
 msgstr "withdrawn"
+
+#, python-format
+msgid "riusata da %(n)s"
+msgstr "used again by %(n)s"
 
 msgid "riuscita"
 msgstr "made"

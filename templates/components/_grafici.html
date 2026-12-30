@@ -328,3 +328,45 @@
   {{ caller() }}
 </svg>
 {% endmacro %}
+
+
+{# Un periodo e, a puntini, quello prima. Ogni passo è un giorno o una
+   settimana: lo dice `passo`, in giorni. #}
+{% macro due_linee(d, etichetta, passo) %}
+<div class="c7-linea" role="img" aria-label="{{ etichetta }}">
+  <div class="c7-linea__campo">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon class="c7-linea__area" points="{{ d.area }}"/>
+      {% if d.tracciato_prima %}<polyline class="c7-linea__prima" points="{{ d.tracciato_prima }}"/>{% endif %}
+      <polyline class="c7-linea__tratto" points="{{ d.tracciato }}"/>
+    </svg>
+    {% for s in d.passi %}
+    {% set giorno = s.dal|dateformat('d MMM y') %}
+    <span class="c7-linea__striscia" style="left:{{ '%.2f'|format(s.inizio) }}%;width:{{ '%.2f'|format(s.larghezza) }}%"
+          data-dice="{{ giorno if passo == 1 else _('Sette giorni dal %(giorno)s', giorno=giorno) }}: {{ s.valore }}{% if s.prima is not none %}. {{ _('Nel periodo prima: %(n)s', n=s.prima) }}{% endif %}">
+      <i class="c7-linea__punto" style="left:{{ '%.1f'|format((s.x - s.inizio) / s.larghezza * 100) }}%;top:{{ '%.2f'|format(s.y) }}%"></i>
+    </span>
+    {% endfor %}
+  </div>
+  <div class="c7-linea__mesi" aria-hidden="true">
+    {% for mese in d.mesi %}<span style="left:{{ '%.2f'|format(mese.x) }}%">{{ mese.primo|dateformat('MMM') }}</span>{% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+
+{# Petali doppi. Chi chiama apre il collegamento di ogni petalo:
+     {% call(i) g.corolla(fiore, _("..."), scelto) %}<a href="...">{% endcall %} #}
+{% macro corolla(c, etichetta, scelto) %}
+<svg class="c7-corolla" viewBox="0 0 {{ c.lato }} {{ c.lato }}" role="group" aria-label="{{ etichetta }}">
+  <circle class="c7-corolla__bottone" cx="{{ c.centro }}" cy="{{ c.centro }}" r="{{ c.bottone }}"/>
+  {% for petalo in c.petali %}
+  {{ caller(loop.index0) }}<g class="{{ 'is-on' if loop.index0 == scelto }}">
+    {% if petalo.tracciato %}<path class="c7-corolla__fuori" d="{{ petalo.tracciato }}"/>{% endif %}
+    {% if petalo.tracciato_dentro %}<path class="c7-corolla__dentro" d="{{ petalo.tracciato_dentro }}"/>{% endif %}
+    <path class="c7-corolla__bersaglio" d="{{ petalo.bersaglio }}"/>
+    <text x="{{ '%.1f'|format(petalo.x) }}" y="{{ '%.1f'|format(petalo.y + 4) }}">{{ petalo.quanti }}</text>
+  </g></a>
+  {% endfor %}
+</svg>
+{% endmacro %}

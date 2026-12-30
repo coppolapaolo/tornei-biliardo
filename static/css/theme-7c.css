@@ -6626,3 +6626,14 @@ button.c7-vicino__riga { width: 100%; border: 0; background: transparent; text-a
 .c7-cronaca__giorno { margin: 16px 0 8px; font-size: calc(13 * var(--c7-tpx)); font-weight: 800; }
 .c7-cronaca__ora { flex: none; min-width: calc(42 * var(--c7-tpx)); font-size: calc(12 * var(--c7-tpx)); color: var(--c7-ink-muted); }
 .c7-cronaca .c7-rows a { color: inherit; }
+.c7-linea__prima { fill: none; stroke: var(--c7-linea-testo); stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.c7-corolla { display: block; width: 100%; max-width: 380px; height: auto; margin: 10px auto 0; }
+.c7-corolla text { text-anchor: middle; font-family: var(--c7-font-mono); font-size: calc(12 * var(--c7-tpx)); font-weight: 800; fill: var(--c7-ink-soft); }
+.c7-corolla__bottone { fill: var(--c7-line); }
+.c7-corolla__fuori { fill: color-mix(in srgb, var(--c7-accent) 30%, var(--c7-card)); }
+.c7-corolla__dentro { fill: color-mix(in srgb, var(--c7-accent) 75%, var(--c7-card)); }
+.c7-corolla__bersaglio { fill: transparent; }
+.c7-corolla .is-on .c7-corolla__fuori { fill: var(--c7-accent-bright); }
+.c7-corolla .is-on .c7-corolla__dentro { fill: var(--c7-accent); }
+.c7-corolla .is-on text { fill: var(--c7-ink); }
+.c7-rows__row.is-on { background: color-mix(in srgb, var(--c7-accent-bright) 28%, var(--c7-card)); }

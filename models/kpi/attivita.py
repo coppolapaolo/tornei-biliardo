@@ -110,13 +110,15 @@ class Attivita:
 Righe = Iterable[Tuple[int, datetime, int]]
 
 
-def leggi_fatti(dal: Optional[datetime] = None) -> List[Fatto]:
-    """Tutto quello che le persone vere hanno fatto da ``dal`` in poi."""
+def leggi_fatti(
+    dal: Optional[datetime] = None, funzioni: Iterable[Funzione] = Funzione
+) -> List[Fatto]:
+    """Quello che le persone vere hanno fatto da ``dal`` in poi, di ogni funzione."""
     persone = persone_vere()
     return [
         Fatto(user_id, funzione, quando, oggetto_id)
-        for funzione, leggi in _FATTI.items()
-        for user_id, quando, oggetto_id in leggi(dal)
+        for funzione in funzioni
+        for user_id, quando, oggetto_id in _FATTI[funzione](dal)
         if user_id in persone
     ]
 

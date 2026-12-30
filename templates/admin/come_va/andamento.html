@@ -1,0 +1,60 @@
+{# Una misura nel tempo, accanto al periodo prima, con i nomi (ADR-125). #}
+{% extends "base.html" %}
+{% import "components/_grafici.html" as g with context %}
+{% import "admin/come_va/_pezzi.html" as p with context %}
+
+{% block title %}{{ _("Andamento - Admin") }}{% endblock %}
+{% block page_title %}{{ _("Andamento") }}{% endblock %}
+{% block page_sub %}{{ _("Fino a oggi compreso") }}{% endblock %}
+
+{% macro volte(riga) %}
+{%- set ultima = riga.ultimo_giorno|dateformat('d MMMM y') -%}
+{%- if misura.value == 'nuovi' -%}
+{{ _("account dal %(giorno)s", giorno=ultima) }}
+{%- else -%}
+{%- if misura.value == 'partite' -%}
+{{ ngettext("%(num)s partita", "%(num)s partite", riga.volte) }}
+{%- elif misura.value == 'gare' -%}
+{{ ngettext("%(num)s gara", "%(num)s gare", riga.volte) }}
+{%- else -%}
+{{ ngettext("%(num)s giorno", "%(num)s giorni", riga.volte) }}
+{%- endif %} · {{ _("l'ultima volta il %(giorno)s", giorno=ultima) }}
+{%- endif -%}
+{% endmacro %}
+
+{% block content %}
+<div class="c7-stack">
+  {% with sezione = 'andamento' %}{% include "admin/come_va/_sezioni.html" %}{% endwith %}
+
+  <div class="c7-cols">
+    <div class="c7-stack">
+      <nav class="c7-sezioni" aria-label="{{ _('Che cosa contare') }}">
+        {% for m in misure %}
+        <a class="c7-chip{{ ' is-on' if m == misura }}" href="{{ url_for('admin.kpi.andamento', misura=m.value, giorni=periodo.giorni) }}"{% if m == misura %} aria-current="true"{% endif %}>{{ m.nome }}</a>
+        {% endfor %}
+      </nav>
+      {% call(p2) p.scelta_periodo(periodi, periodo) %}{{ url_for('admin.kpi.andamento', misura=misura.value, giorni=p2.giorni) }}{% endcall %}
+
+      <section class="c7-card c7-card--accent" data-grafico>
+        <h2 class="h5 mb-1">{{ misura.nome }}</h2>
+        <div class="c7-num-xl">{{ pagina.totale }}</div>
+        <p class="c7-stat__nota">{{ p.rispetto_a(pagina.totale, pagina.prima) }}</p>
+        {{ g.due_linee(pagina.linee, misura.nome, periodo.passo) }}
+        <p class="c7-stat__frase" data-lettura aria-live="polite">
+          {%- if pagina.prima is none %}{{ _("Tocca la linea per leggerla.") }}
+          {%- else %}{{ _("Linea piena il periodo scelto, a puntini quello prima. Tocca per leggere.") }}{% endif -%}
+        </p>
+      </section>
+    </div>
+
+    <section>
+      <h2 class="c7-kicker">{{ _("Chi c'è dietro") }}</h2>
+      {% call(riga) p.nomi(pagina.persone, nomi_in_pagina, url_for('admin.kpi.andamento_csv', misura=misura.value, giorni=periodo.giorni)) %}{{ volte(riga) }}{% endcall %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/grafici.js') }}"></script>
+{% endblock %}

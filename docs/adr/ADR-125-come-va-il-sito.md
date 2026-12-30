@@ -31,6 +31,11 @@ schede proposte, giudizi, amicizie e segnalazioni.
    verso l'amministratore. È una scelta di PaCo.
 5. **Accendere gli avvisi sul telefono non è una funzione usata.** È una
    preferenza: farebbe risultare attivo chi non ha fatto altro.
+6. **Dietro ogni numero ci sono i nomi** («Andamento», «Funzioni»), e l'elenco
+   intero si scarica in CSV. I periodi sono di settimane intere, e si confrontano
+   con quello prima solo se l'app c'era già per tutto quel tempo.
+7. **Niente conteggi salvati.** Con centomila fatti in due anni, molti più di
+   quelli veri, la pagina di un anno si calcola in 0,4 secondi.
 
 ## Alternative scartate
 

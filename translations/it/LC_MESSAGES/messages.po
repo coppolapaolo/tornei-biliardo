@@ -1354,6 +1354,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s persona, in CSV"
+msgid_plural "%(num)s persone, in CSV"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s posti"
 msgstr ""
 
@@ -1889,10 +1895,16 @@ msgstr ""
 msgid "3 mesi"
 msgstr ""
 
+msgid "30 giorni"
+msgstr ""
+
 msgid "3° Classifica Generale"
 msgstr ""
 
 msgid "3° Posto"
+msgstr ""
+
+msgid "6 mesi"
 msgstr ""
 
 msgid "; i compagni di squadra in gironi diversi, quando si può"
@@ -2552,6 +2564,12 @@ msgid "Ancora nessuno. Il primo comincia da un appuntamento."
 msgstr ""
 
 msgid "Ancora niente da raccontare"
+msgstr ""
+
+msgid "Andamento"
+msgstr ""
+
+msgid "Andamento - Admin"
 msgstr ""
 
 #, python-format
@@ -3521,6 +3539,9 @@ msgstr ""
 msgid "Che cosa cambia"
 msgstr ""
 
+msgid "Che cosa contare"
+msgstr ""
+
 msgid "Che cosa dicono"
 msgstr ""
 
@@ -3531,6 +3552,9 @@ msgid "Che cosa hai provato, e che cosa resta"
 msgstr ""
 
 msgid "Che cosa non va"
+msgstr ""
+
+msgid "Che cosa si usa, e chi torna a usarlo"
 msgstr ""
 
 msgid "Che cosa succede"
@@ -3584,6 +3608,9 @@ msgid "Chi arriva adesso finisce in lista d’attesa."
 msgstr ""
 
 msgid "Chi arriva comincia?"
+msgstr ""
+
+msgid "Chi c'è dietro"
 msgstr ""
 
 msgid ""
@@ -4231,6 +4258,9 @@ msgid "Come la tua media di prima: %(media)s."
 msgstr ""
 
 msgid "Come lo chiami"
+msgstr ""
+
+msgid "Come nel periodo prima."
 msgstr ""
 
 msgid "Come sei messo"
@@ -6643,6 +6673,9 @@ msgstr ""
 msgid "Fino a %(n)s punti in tutto."
 msgstr ""
 
+msgid "Fino a oggi compreso"
+msgstr ""
+
 msgid "Fino al"
 msgstr ""
 
@@ -6775,6 +6808,12 @@ msgid "Fra voi due, le ultime: %(vinte)s vinte su %(num)s"
 msgstr ""
 
 msgid "Funzione"
+msgstr ""
+
+msgid "Funzioni"
+msgstr ""
+
+msgid "Funzioni - Admin"
 msgstr ""
 
 msgid ""
@@ -6940,6 +6979,9 @@ msgid "Gare concluse"
 msgstr ""
 
 msgid "Gare contestate"
+msgstr ""
+
+msgid "Gare create"
 msgstr ""
 
 msgid "Gare da giudicare"
@@ -7192,6 +7234,9 @@ msgid "Gioco"
 msgstr ""
 
 msgid "Gioco con handicap"
+msgstr ""
+
+msgid "Giornate di allenamento"
 msgstr ""
 
 msgid "Giorni"
@@ -9845,6 +9890,9 @@ msgstr ""
 msgid "L'ultima seduta"
 msgstr ""
 
+msgid "L'ultima volta"
+msgstr ""
+
 #, python-format
 msgid "L'ultima volta: %(when)s."
 msgstr ""
@@ -11080,6 +11128,9 @@ msgstr ""
 msgid "Linea libera"
 msgstr ""
 
+msgid "Linea piena il periodo scelto, a puntini quello prima. Tocca per leggere."
+msgstr ""
+
 msgid "Link al regolamento"
 msgstr ""
 
@@ -11733,6 +11784,10 @@ msgid ""
 "e rifai la modifica."
 msgstr ""
 
+#, python-format
+msgid "Nel periodo prima: %(n)s"
+msgstr ""
+
 msgid "Nel riquadro"
 msgstr ""
 
@@ -12177,6 +12232,9 @@ msgstr ""
 msgid "Nessuno in questo gruppo"
 msgstr ""
 
+msgid "Nessuno in questo periodo."
+msgstr ""
+
 msgid "Nessuno l'ha ancora provato"
 msgstr ""
 
@@ -12336,6 +12394,9 @@ msgid "Non c'è ancora nessun destinatario disponibile."
 msgstr ""
 
 msgid "Non c'è ancora nessun esercizio a punteggio nel catalogo."
+msgstr ""
+
+msgid "Non c'è ancora un periodo prima da confrontare."
 msgstr ""
 
 msgid "Non c'è nessun colpo da annullare."
@@ -13771,6 +13832,9 @@ msgstr ""
 msgid "Perde a tavolino le partite restanti"
 msgstr ""
 
+msgid "Periodo"
+msgstr ""
+
 msgid "Permanenza"
 msgstr ""
 
@@ -14429,6 +14493,10 @@ msgid "Provalo"
 msgstr ""
 
 msgid "Provalo almeno una volta per poterlo votare"
+msgstr ""
+
+#, python-format
+msgid "Provata da %(provata)s iscritti su %(tutti)s, riusata da %(riusata)s."
 msgstr ""
 
 msgid "Prove"
@@ -17690,6 +17758,10 @@ msgid "Set singolo"
 msgstr ""
 
 #, python-format
+msgid "Sette giorni dal %(giorno)s"
+msgstr ""
+
+#, python-format
 msgid ""
 "Settimana del %(giorno)s: %(partite)s di partite, %(allenamento)s di "
 "allenamento"
@@ -18991,6 +19063,9 @@ msgstr ""
 msgid "Tocca la bilia da tirare e trascina verso la mira."
 msgstr ""
 
+msgid "Tocca la linea per leggerla."
+msgstr ""
+
 msgid "Tocca la linea per vedere un giorno."
 msgstr ""
 
@@ -19592,6 +19667,9 @@ msgstr ""
 msgid "Tutte le discipline"
 msgstr ""
 
+msgid "Tutte le funzioni"
+msgstr ""
+
 msgid "Tutte le gare giocate"
 msgstr ""
 
@@ -19736,6 +19814,9 @@ msgstr ""
 msgid "Un anello in più"
 msgstr ""
 
+msgid "Un anno"
+msgstr ""
+
 msgid "Un anno al tavolo"
 msgstr ""
 
@@ -19856,6 +19937,11 @@ msgstr ""
 msgid ""
 "Un obiettivo si può lasciare in ogni momento; raggiunto, resta nel tuo "
 "andamento con la data."
+msgstr ""
+
+msgid ""
+"Un petalo per funzione, dalla più usata. Chiaro chi l'ha provata, scuro "
+"chi l'ha riusata un altro giorno."
 msgstr ""
 
 msgid "Un posto in meno"
@@ -20165,6 +20251,9 @@ msgid "Username"
 msgstr ""
 
 msgid "Username o password errati."
+msgstr ""
+
+msgid "Uso delle funzioni"
 msgstr ""
 
 msgid "Utente"
@@ -20587,6 +20676,9 @@ msgstr ""
 msgid "Voce"
 msgstr ""
 
+msgid "Volte"
+msgstr ""
+
 msgid "Volte in cui è servito un amministratore: meno sono, meglio è."
 msgstr ""
 
@@ -20710,6 +20802,10 @@ msgid "acchito · apre"
 msgstr ""
 
 msgid "acchito · spacca"
+msgstr ""
+
+#, python-format
+msgid "account dal %(giorno)s"
 msgstr ""
 
 msgid "adesso"
@@ -21927,6 +22023,10 @@ msgstr ""
 msgid "l'ultima volta"
 msgstr ""
 
+#, python-format
+msgid "l'ultima volta il %(giorno)s"
+msgstr ""
+
 msgid "la bianca resta dove si ferma"
 msgstr ""
 
@@ -22442,6 +22542,10 @@ msgstr ""
 msgid "perde la finale 3°/4°"
 msgstr ""
 
+#, python-format
+msgid "periodo prima: %(n)s"
+msgstr ""
+
 msgid "persa"
 msgstr ""
 
@@ -22671,6 +22775,10 @@ msgid "riposa, non vale punti"
 msgstr ""
 
 #, python-format
+msgid "rispetto al periodo prima, quando erano %(n)s."
+msgstr ""
+
+#, python-format
 msgid "risposte entro il %(quando)s"
 msgstr ""
 
@@ -22685,6 +22793,10 @@ msgid "ritirare l'invito a %(nome)s, ora %(pos)s°"
 msgstr ""
 
 msgid "ritirata"
+msgstr ""
+
+#, python-format
+msgid "riusata da %(n)s"
 msgstr ""
 
 msgid "riuscita"
