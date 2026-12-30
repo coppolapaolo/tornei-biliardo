@@ -3500,6 +3500,12 @@ a.c7-vt__ovr:hover { color: var(--c7-on-ink); }
 }
 .c7-chip:hover { color: var(--c7-ink); }
 .c7-chip.is-on, .c7-chip.is-on:hover { background: var(--c7-ink); color: var(--c7-on-ink); }
+/* Le sale dal nome simile, sotto il campo della sala: stanno dentro una card, e
+   un nome lungo va a capo invece di uscire dallo schermo. */
+.c7-simili .c7-chip {
+  border: 0; background: var(--c7-sunken); color: var(--c7-ink);
+  font-size: calc(14 * var(--c7-tpx)); white-space: normal; text-align: left;
+}
 /* Il chip di un fatto raggiunto («livello superato»): non e' un filtro, quindi
    non si accende al passaggio del dito. */
 .c7-chip--ok, .c7-chip--ok:hover { background: var(--c7-ok-bg); color: var(--c7-ok-ink); }

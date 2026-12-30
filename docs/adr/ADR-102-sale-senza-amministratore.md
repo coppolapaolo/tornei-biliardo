@@ -59,6 +59,16 @@ gestisce in `gestione.py`, la storia della scheda in `scheda.py`.
 Una **gara di prova** (ADR-058) non aggiunge la sala: la prova la vede solo chi
 la crea, la sala la vedrebbero tutti.
 
+### Emendamento del 2026-12-30: il nome si confronta per lettere e cifre
+
+Il punto 4 diceva che gli spazi non contano, ma il codice riduceva solo quelli
+doppi: «Bingostar» restava un'altra sala rispetto a «bingo star». Ora
+`chiave_nome` tiene solo lettere e cifre, senza accenti, e lo stesso fa
+`campo_sala.js` mentre si scrive. Ciò che la chiave non prende — «Bingo Star
+Udine», un refuso — il modulo lo propone sotto il campo: un tocco sceglie la
+sala che c'è già. Non blocca, perché due sale simili possono esistere davvero.
+Il resto lo unisce l'amministratore (ADR-130).
+
 ## Alternative considerate
 
 - **Un'etichetta «da confermare»** finché altri non dicono che la sala esiste.

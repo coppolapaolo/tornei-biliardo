@@ -3500,7 +3500,6 @@ msgstr ""
 msgid "Cancella la prova"
 msgstr ""
 
-#, python-format
 msgid "Cancella la sala"
 msgstr ""
 
@@ -17331,7 +17330,6 @@ msgstr ""
 msgid "Scegli un preset…"
 msgstr ""
 
-#, python-format
 msgid "Scegli un'altra sala"
 msgstr ""
 
@@ -24443,6 +24441,9 @@ msgid "È un contenuto tuo: puoi correggerlo."
 msgstr ""
 
 msgid "È un doppione? Scegli la sala che resta"
+msgstr ""
+
+msgid "È una di queste?"
 msgstr ""
 
 msgid ""

@@ -1,7 +1,7 @@
 """Le regole delle sale (ADR-102).
 
 * Una sala nuova è attiva da subito e la possono scegliere tutti.
-* Una sala è un nome più una città: maiuscole e spazi non ne fanno un'altra.
+* Una sala è un nome più una città: del nome contano solo lettere e cifre.
 * Fra le vicine compare quando ci si è giocato.
 * La scheda la corregge chi l'ha aggiunta, finché non c'è un gestore.
 """
@@ -90,8 +90,10 @@ def test_senza_nome_nessuna_sala(autore):
 # ── nome più città ───────────────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("nome", ["Bar Sport", "bar  sport ", "BAR SPORT"])
-def test_maiuscole_e_spazi_non_fanno_un_altra_sala(autore, nome):
+@pytest.mark.parametrize(
+    "nome", ["Bar Sport", "bar  sport ", "BARSPORT", "Bar-Sport", "Bàr Sport'"]
+)
+def test_contano_solo_lettere_e_cifre(autore, nome):
     esistente = _sala("Bar Sport", "Udine")
     indicata = trova_o_aggiungi(nome, "udine", "3", autore.id)
     assert indicata and indicata.sala.id == esistente.id and not indicata.nuova
@@ -120,6 +122,13 @@ def test_gli_omonimi_si_distinguono_nell_elenco_e_si_rileggono(db_session):
     for sala in (udine, milano):
         trovata = trova_sala(etichette[sala.id])
         assert trovata is not None and trovata.id == sala.id
+
+
+def test_il_nome_intero_vince_sul_nome_con_la_citta(db_session):
+    _sala("Stella", "Udine")
+    intera = _sala("Stella Udine", "Udine")
+    trovata = trova_sala("Stella Udine", "Udine")
+    assert trovata is not None and trovata.id == intera.id
 
 
 def test_fra_due_sale_uguali_vince_quella_attiva(db_session):

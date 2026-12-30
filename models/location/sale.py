@@ -30,8 +30,13 @@ from utils.geo import normalizza_nome_citta
 
 
 def chiave_nome(nome: Optional[str]) -> str:
-    """Il nome come si confronta: contano le parole, non maiuscole e spazi."""
-    return " ".join((nome or "").split()).casefold()
+    """Il nome come si confronta: contano solo lettere e cifre.
+
+    «Bingostar», «Bingo-Star» e «bingo star» sono la stessa sala. Gli accenti
+    cadono come nei nomi delle città. La stessa chiave la calcola
+    `static/js/campo_sala.js` mentre si scrive.
+    """
+    return normalizza_nome_citta(nome).replace(" ", "")
 
 
 # ── scegliere una sala ──────────────────────────────────────────────────────
@@ -98,6 +103,8 @@ def trova_sala(testo: Optional[str], citta: Optional[str] = None):
         )
         if chiave in (chiave_nome(s.name), chiave_nome(_nome_e_citta(s)))
     ]
+    # «Stella Udine» è prima la sala che si chiama così, poi la Stella di Udine.
+    omonime.sort(key=lambda s: chiave_nome(s.name) != chiave)
     dove = normalizza_nome_citta(citta)
     if not dove:
         return omonime[0] if omonime else None

@@ -34,7 +34,7 @@ blocks:
     title: "The simple form asks only five things"
     items:
       - "**When**: day and time."
-      - "**Where**: the venue. Pick a registered one, or write a new one with its town: it can be used at once, and the competition shows up for people who play nearby."
+      - "**Where**: the venue. Pick a registered one, or write a new one with its town: it can be used at once, and the competition shows up for people who play nearby. If the name looks like a venue that is already there, you'll find it suggested below the field."
       - "**Discipline**: 9-ball, 8-ball or 10-ball."
       - "**Format**: **Round-robin** (everyone plays everyone, 3 to 8 players) or **Single elimination** (lose and you're out, 4 to 32 players)."
       - "**Distance**: how many racks win the match. It starts at 5."
