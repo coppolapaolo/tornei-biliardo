@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -13,7 +13,7 @@ from models.challenge.models import Challenge, ChallengeAttempt
 from models.challenge.profile_service import ChallengeProfileService
 from models.challenge.vocabulary import Abilita, CategoryAxis
 from models.classification.models import GaraClassification, RoundClassification
-from models.competition.models import Gara
+from models.competition.models import Gara, Inscription
 from models.dashboard.gara_cards import is_conclusa
 from models.giudizio.models import GiudizioGara
 from models.individual_match.match_models import IndividualMatch
@@ -21,8 +21,10 @@ from models.match.models import Match
 from models.rating.models import MatchRatingHistory, RatingSystem
 from models.rating.storia import storia_di
 from models.statistiche.domanda import Domanda, Periodo
+from models.statistiche.gare_dirette import ha_diretto
 from models.statistiche.pagina import (
     pagina_allenamento,
+    pagina_direzioni,
     pagina_gare,
     pagina_panoramica,
     pagina_partite,
@@ -291,6 +293,85 @@ class TestGare:
         assert len(self._arrivi(app, due)) == 1
 
 
+def _iscrivi(gara, *giocatori, **campi) -> None:
+    for giocatore in giocatori:
+        db.session.add(Inscription(gara_id=gara.id, user_id=giocatore.id, **campi))
+    db.session.flush()
+
+
+class TestDirezioni:
+    @staticmethod
+    def _pagina(app, user, periodo=Periodo.SEMPRE):
+        with app.test_request_context():
+            return pagina_direzioni(Domanda.di(user.id, periodo))
+
+    def test_contano_le_gare_concluse_di_cui_si_e_titolari(self, app, db_session):
+        io, altro, uno, due = (_utente() for _ in range(4))
+        mia = _gara(uno, due, director_id=io.id)
+        _iscrivi(mia, uno, due)
+        _iscrivi(mia, altro, is_waitlist=True)
+        for campi in (
+            dict(director_id=altro.id),
+            dict(director_id=io.id, stato=GaraStatus.PLAYING),
+            dict(director_id=io.id, is_prova=True),
+            dict(director_id=io.id, deleted_at=utc_now()),
+        ):
+            _iscrivi(_gara(uno, due, **campi), uno, due)
+
+        pagina = self._pagina(app, io)
+
+        assert (pagina.direzioni.gare, pagina.direzioni.iscrizioni) == (1, 2)
+        assert pagina.direzioni.quando.in_attesa == 1
+        assert ha_diretto(io.id) and ha_diretto(altro.id)
+        assert not ha_diretto(uno.id)
+
+    def test_la_serata_si_legge_nell_ora_di_chi_la_guarda(self, app, db_session):
+        io, uno, due = _utente(), _utente(), _utente()
+        gara = _gara(uno, due, director_id=io.id, date=date(2026, 7, 7))
+        partita = Match.query.filter_by(gara_id=gara.id).one()
+        partita.started_at = datetime(2026, 7, 7, 19, 0)
+        partita.ended_at = datetime(2026, 7, 7, 22, 30)
+        db.session.flush()
+
+        serate = self._pagina(app, io).direzioni.serate
+
+        assert serate is not None
+        (serata,) = serate.ultime
+        # Le 19 UTC di luglio sono le 21 in Italia.
+        assert (serata.inizio, serata.durata.minuti) == (21 * 60, 210)
+
+    def test_i_giorni_di_anticipo_si_contano_nel_fuso_di_chi_legge(
+        self, app, db_session
+    ):
+        io, uno, due = _utente(), _utente(), _utente()
+        gara = _gara(uno, due, director_id=io.id, date=date(2026, 7, 7))
+        # Le 22:30 UTC del 6 luglio in Italia sono già il 7.
+        _iscrivi(gara, uno, created_at=datetime(2026, 7, 6, 22, 30))
+
+        disegno = self._pagina(app, io).direzioni.quando.disegno
+
+        assert disegno is not None
+        assert disegno.posti[-1].quanti == 1
+
+    def test_chi_manca_ha_un_nome_e_l_account_eliminato_no(self, app, db_session):
+        io, assiduo, eliminato, nuovo = (_utente() for _ in range(4))
+        for giorni in (50, 40, 30, 20, 10):
+            gara = _gara(
+                assiduo,
+                nuovo,
+                director_id=io.id,
+                date=date.today() - timedelta(days=giorni),
+            )
+            _iscrivi(gara, *((assiduo, eliminato) if giorni > 20 else (nuovo,)))
+        eliminato.deleted_at = utc_now()
+        db.session.flush()
+
+        pagina = self._pagina(app, io)
+
+        assert [u.id for u in pagina.assenti] == [assiduo.id]
+        assert pagina.altri_assenti == 0
+
+
 def _esercizio(titolo="Serie", massimo=10, abilita=(), **campi) -> Challenge:
     esercizio = Challenge(
         title=titolo,
@@ -430,6 +511,38 @@ class TestRotta:
         for pezzo in ("c7-scala__punto--1", "c7-pos--1", "c7-anelli", gara.name):
             assert pezzo in pagina, pezzo
         assert "I tuoi piazzamenti" in pagina
+
+    def test_la_sezione_direzioni_solo_a_chi_ha_diretto(self, logged_in_client):
+        client, user = logged_in_client()
+        indirizzo = "/player/statistiche?sezione=direzioni"
+        pagina = client.get(indirizzo).get_data(as_text=True)
+        assert ">Direzioni</a>" not in pagina
+        assert 'aria-current="page">Panoramica' in pagina
+
+        uno, due = _utente(), _utente()
+        for settimane in range(3):
+            quando = utc_now() - timedelta(weeks=settimane)
+            gara = _gara(uno, due, director_id=user.id, date=quando.date())
+            _iscrivi(gara, uno, due)
+            Match.query.filter_by(gara_id=gara.id).update(
+                {"started_at": quando - timedelta(hours=3), "ended_at": quando}
+            )
+            for voto, giocatore in ((5, uno), (4, due)):
+                db.session.add(
+                    GiudizioGara(gara_id=gara.id, user_id=giocatore.id, voto=voto)
+                )
+        db.session.commit()
+
+        pagina = client.get(indirizzo).get_data(as_text=True)
+        assert 'aria-current="page">Direzioni' in pagina
+        assert "6 iscrizioni in 3 gare" in pagina
+        assert "4 iscritti su 4" in pagina
+        assert pagina.count('class="c7-serate__arco"') == 3
+        assert "Di solito 3 h 00" in pagina
+        assert "4,5 su 5, da 6 giudizi" in pagina
+        assert "sezione=direzioni" in client.get("/player/profile").get_data(
+            as_text=True
+        )
 
     def test_la_sezione_allenamento_mostra_confronto_radar_e_obiettivi(
         self, logged_in_client

@@ -354,6 +354,10 @@ msgid "%(iscritti)s su %(posti)s posti"
 msgstr "%(iscritti)s of %(posti)s seats"
 
 #, python-format
+msgid "%(iscrizioni)s in %(gare)s"
+msgstr "%(iscrizioni)s in %(gare)s"
+
+#, python-format
 msgid "%(istruttore)s non legge più «%(scheda)s»."
 msgstr "%(istruttore)s no longer reads “%(scheda)s”."
 
@@ -1042,6 +1046,12 @@ msgid "%(nome)s è in salita"
 msgstr "%(nome)s is going up"
 
 #, python-format
+msgid "%(nome)s, %(giorno)s: %(iscritti)s, %(nuovi)s alla prima gara con te"
+msgstr ""
+"%(nome)s, %(giorno)s: %(iscritti)s, %(nuovi)s at their first competition "
+"with you"
+
+#, python-format
 msgid "%(nome)s: %(c)s confermati su %(tot)s."
 msgstr "%(nome)s: %(c)s confirmed out of %(tot)s."
 
@@ -1332,8 +1342,20 @@ msgstr[0] "%(num)s active day"
 msgstr[1] "%(num)s active days"
 
 #, python-format
+msgid "%(num)s giorno prima"
+msgid_plural "%(num)s giorni prima"
+msgstr[0] "%(num)s day before"
+msgstr[1] "%(num)s days before"
+
+#, python-format
 msgid "%(num)s gironi"
 msgstr "%(num)s groups"
+
+#, python-format
+msgid "%(num)s giudizio"
+msgid_plural "%(num)s giudizi"
+msgstr[0] "%(num)s rating"
+msgstr[1] "%(num)s ratings"
 
 #, python-format
 msgid "%(num)s iscritto"
@@ -1824,6 +1846,14 @@ msgid "%(title)s (copia)"
 msgstr "%(title)s (copy)"
 
 #, python-format
+msgid ""
+"%(tornati)s iscritti su %(iscritti)s si sono ripresentati alla tua gara "
+"successiva."
+msgstr ""
+"%(tornati)s entrants out of %(iscritti)s came back for your next "
+"competition."
+
+#, python-format
 msgid "%(user)s cerca un avversario"
 msgstr "%(user)s is looking for an opponent"
 
@@ -1922,6 +1952,10 @@ msgstr "%(voce)s is your lowest band: %(q)s%%."
 #, python-format
 msgid "%(voce)s: %(prove)s, ancora poche per un numero"
 msgstr "%(voce)s: %(prove)s, still too few for a number"
+
+#, python-format
+msgid "%(voto)s su 5, da %(giudizi)s giudizi."
+msgstr "%(voto)s out of 5, from %(giudizi)s ratings."
 
 #, python-format
 msgid "%(who)s ha accettato"
@@ -2665,6 +2699,19 @@ msgstr ""
 
 msgid "Almeno 6 caratteri."
 msgstr "At least 6 characters."
+
+#, python-format
+msgid ""
+"Almeno metà si iscrive dal giorno prima in poi. Tocca un giorno per "
+"leggerlo."
+msgid_plural ""
+"Almeno metà si iscrive negli ultimi %(num)s giorni. Tocca un giorno per "
+"leggerlo."
+msgstr[0] "At least half sign up from the day before onwards. Tap a day to read it."
+msgstr[1] "At least half sign up in the last %(num)s days. Tap a day to read it."
+
+msgid "Almeno metà si iscrive il giorno della gara. Tocca un giorno per leggerlo."
+msgstr "At least half sign up on the day of the competition. Tap a day to read it."
 
 msgid "Alt"
 msgstr "Alt"
@@ -4073,6 +4120,9 @@ msgstr "Who breaks, proposed"
 
 msgid "Chi spacca?"
 msgstr "Who breaks?"
+
+msgid "Chi torna alla gara dopo"
+msgstr "Who comes back next time"
 
 msgid "Chi vince passa al tabellone finale."
 msgstr "The winner goes through to the final bracket."
@@ -5925,6 +5975,10 @@ msgid "Di prova"
 msgstr "Trial"
 
 #, python-format
+msgid "Di solito %(durata)s."
+msgstr "Usually %(durata)s."
+
+#, python-format
 msgid "Di solito chiudi a %(solito)s."
 msgstr "You usually finish at %(solito)s."
 
@@ -6017,6 +6071,9 @@ msgstr "Directors and venue managers"
 
 msgid "Direzione di gara"
 msgstr "Tournament direction"
+
+msgid "Direzioni"
+msgstr "Directing"
 
 msgid "Dirigi"
 msgstr "Directing"
@@ -6244,6 +6301,9 @@ msgstr "Two or three hours before a scheduled match."
 
 msgid "Due parole, se vuoi"
 msgstr "A word or two, if you like"
+
+msgid "Due settimane prima, o più"
+msgstr "Two weeks before, or more"
 
 msgid "Due triangoli a testa, poi si cambia."
 msgstr "Two racks each, then it switches."
@@ -8879,6 +8939,9 @@ msgstr "The lowest player in the standings sits out and wins by walkover."
 msgid "Il giocatore riposa ma deve completare un esercizio per guadagnare punti."
 msgstr "The player sits out but has to complete a drill to earn points."
 
+msgid "Il giorno della gara"
+msgstr "On the day of the competition"
+
 msgid "Il gruppo"
 msgstr "The group"
 
@@ -9746,6 +9809,12 @@ msgstr "The round counts zero again and the drill goes back to be recorded."
 msgid "Il video lo scrivono i giocatori della partita e i direttori della gara."
 msgstr "Only the match players and the competition directors can set the video."
 
+msgid "Il voto dei giocatori"
+msgstr "The players' rating"
+
+msgid "Il voto nel tempo"
+msgstr "Your rating over time"
+
 #, python-format
 msgid "Il voto si vede da %(soglia)s giudizi: ne manca %(num)s"
 msgid_plural "Il voto si vede da %(soglia)s giudizi: ne mancano %(num)s"
@@ -10057,6 +10126,11 @@ msgstr ""
 "There are no matches in this period. Try a longer one, or play your next "
 "match."
 
+msgid ""
+"In questo periodo non hai concluso nessuna gara. Prova con un periodo più"
+" lungo."
+msgstr "You have no finished competitions in this period. Try a longer one."
+
 msgid "In questo periodo non hai gare concluse. Prova con un periodo più lungo."
 msgstr "You have no finished competitions in this period. Try a longer one."
 
@@ -10277,6 +10351,9 @@ msgstr "Started"
 msgid "Inizio"
 msgstr "Start"
 
+msgid "Inizio e fine delle ultime serate"
+msgstr "Start and end of the latest evenings"
+
 msgid "Inquadratura"
 msgstr "Framing"
 
@@ -10455,6 +10532,9 @@ msgstr ""
 " confirmed either, the verification probably never arrived: you can send "
 "it again from here."
 
+msgid "Iscritti per gara"
+msgstr "Entrants per competition"
+
 msgid "Iscritto"
 msgstr "Registered"
 
@@ -10580,6 +10660,9 @@ msgstr "Registrations not yet open"
 
 msgid "Iscrizioni per Campionato"
 msgstr "Registrations by Championship"
+
+msgid "Iscrizioni per giorni di anticipo"
+msgstr "Sign-ups by days in advance"
 
 msgid "Iscrizioni programmate"
 msgstr "Registrations scheduled"
@@ -11210,6 +11293,9 @@ msgstr "The line goes up when you win and down when you lose"
 
 msgid "La linea è la media di cinque."
 msgstr "The line is the average of five."
+
+msgid "La linea è la media di tutti i giudizi fino a quella gara."
+msgstr "The line is the average of all ratings up to that competition."
 
 msgid "La mia scheda"
 msgstr "My sheet"
@@ -13848,6 +13934,10 @@ msgstr ""
 "No longer possible: a match of the round has already scored a rack. To go"
 " back, reset that match from its card."
 
+#, python-format
+msgid "Non si vedono da due gare"
+msgstr "Missing for two competitions"
+
 msgid "Non si è giocata"
 msgstr "It was not played"
 
@@ -16180,6 +16270,9 @@ msgstr "This is how you will know when someone challenges you."
 msgid "Quando si gioca il playoff"
 msgstr "When the playoff is played"
 
+msgid "Quando si iscrivono"
+msgstr "When they sign up"
+
 msgid ""
 "Quando si può, la composizione mette i compagni in gironi diversi, senza "
 "cambiare l’ordine della fila."
@@ -16283,6 +16376,9 @@ msgstr "How many shots"
 
 msgid "Quanti turni per ogni gara"
 msgstr "How many rounds per competition"
+
+msgid "Quanto durano le tue serate"
+msgstr "How long your evenings last"
 
 msgid "Quanto farne"
 msgstr "How much to do"
@@ -19206,6 +19302,12 @@ msgstr ""
 "Comma-separated, in assignment order: the first goes to the headline "
 "match."
 
+msgid "Serata precedente"
+msgstr "Previous evening"
+
+msgid "Serata successiva"
+msgstr "Next evening"
+
 msgid "Serve a trovare sale e gare vicino a te."
 msgstr "It helps find venues and competitions near you."
 
@@ -19569,6 +19671,13 @@ msgstr "Every rack is played: whoever wins the most takes it."
 #, python-brace-format
 msgid "Si giocano {n} set"
 msgstr "{n} sets played"
+
+msgid ""
+"Si legge dalla seconda gara: dice quanti iscritti c'erano anche alla "
+"volta dopo."
+msgstr ""
+"Available from your second competition: it tells how many entrants were "
+"also there the next time."
 
 msgid "Si mette dentro chi ti ha aperto una scheda."
 msgstr "People who have opened a sheet to you go in here."
@@ -21605,6 +21714,13 @@ msgid "Un anno al tavolo"
 msgstr "A year at the table"
 
 msgid ""
+"Un arco è una serata, dalla prima partita all'ultima. All'esterno la più "
+"recente."
+msgstr ""
+"One arc is one evening, from the first match to the last. The latest is "
+"on the outside."
+
+msgid ""
 "Un campionato che somma vittorie, triangoli o punti propone gare a girone"
 " unico: chi capita nel girone più numeroso giocherebbe una partita in "
 "più. Per i gironi scegli la classifica a piazzamenti."
@@ -21867,6 +21983,17 @@ msgstr "A skill that rises"
 
 msgid "Un'altra sera"
 msgstr "Another day"
+
+#, python-format
+msgid ""
+"Una bilia è una persona. Qui le ultime %(num)s gare: toccane una per "
+"leggerla."
+msgstr ""
+"One ball is one person. These are the last %(num)s competitions: tap one "
+"to read it."
+
+msgid "Una bilia è una persona. Tocca una gara per leggerla."
+msgstr "One ball is one person. Tap a competition to read it."
 
 msgid ""
 "Una competizione di prova non ha vetrina né link pubblico: in un "
@@ -23296,6 +23423,9 @@ msgstr "where to help a community get started"
 msgid "draw"
 msgstr "draw"
 
+msgid "due settimane prima"
+msgstr "two weeks before"
+
 msgid "dx"
 msgstr "R"
 
@@ -23319,6 +23449,12 @@ msgstr[0] "and one more match"
 msgstr[1] "and %(num)s more matches"
 
 #, python-format
+msgid "e un'altra persona"
+msgid_plural "e altre %(num)s"
+msgstr[0] "and one more person"
+msgstr[1] "and %(num)s more"
+
+#, python-format
 msgid "elenco definitivo · %(n)d"
 msgid_plural "elenco definitivo · %(n)d"
 msgstr[0] "final list · %(n)d"
@@ -23339,6 +23475,9 @@ msgstr "gets in when a place frees up"
 #, python-format
 msgid "era %(pos)s°"
 msgstr "was #%(pos)s"
+
+msgid "era già venuta"
+msgstr "had come before"
 
 #, python-format
 msgid "eredita: %(regola)s"
@@ -23738,6 +23877,9 @@ msgstr "yesterday"
 #, python-format
 msgid "il %(quando)s"
 msgstr "on %(quando)s"
+
+msgid "il giorno stesso"
+msgstr "on the day"
 
 #, python-format
 msgid "il massimo è questo numero per %(n)s, il valore del bersaglio"
@@ -24567,6 +24709,9 @@ msgstr "before confirming the email"
 msgid "prima di questa, gare comprese"
 msgstr "before this one, competitions included"
 
+msgid "prima gara con te"
+msgstr "first competition with you"
+
 msgid "primo"
 msgstr "first"
 
@@ -24739,6 +24884,11 @@ msgstr "works %(adesso)s%% of the time, was %(prima)s%%"
 msgid "rifiutata"
 msgstr "rejected"
 
+msgid "rimasto in lista d'attesa"
+msgid_plural "rimasti in lista d'attesa"
+msgstr[0] "left on the waiting list"
+msgstr[1] "left on the waiting list"
+
 msgid "riposa"
 msgstr "sits out"
 
@@ -24765,6 +24915,11 @@ msgstr "withdraw the invitation to %(nome)s, now %(pos)s"
 
 msgid "ritirata"
 msgstr "withdrawn"
+
+msgid "ritirato a gara iniziata"
+msgid_plural "ritirati a gara iniziata"
+msgstr[0] "withdrew after the start"
+msgstr[1] "withdrew after the start"
 
 #, python-format
 msgid "riusata da %(n)s"
@@ -25286,6 +25441,12 @@ msgstr "one part at a time"
 
 msgid "una partita, il turno o tutta la gara"
 msgstr "one match, the round or the whole competition"
+
+#, python-format
+msgid "una partita: %(num)s minuto"
+msgid_plural "una partita: %(num)s minuti"
+msgstr[0] "one match: %(num)s minute"
+msgstr[1] "one match: %(num)s minutes"
 
 msgid "una prova"
 msgstr "one attempt"

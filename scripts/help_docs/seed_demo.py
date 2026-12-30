@@ -2894,6 +2894,51 @@ def _un_anno_di_gare(db, director, venue) -> None:
     log(f"statistiche: un anno di gare per {io.username}")
 
 
+def _le_gare_viste_dal_direttore(db, director) -> None:
+    """Orari, giorni d'iscrizione, ritiri e giudizi delle serate concluse.
+
+    Sono i fatti che legge la sezione «Direzioni» delle statistiche.
+    """
+    from models.competition.models import Gara, Inscription
+    from models.giudizio.models import GiudizioGara
+    from models.match.models import Match
+    from models.status_enum import GaraStatus
+
+    caso = random.Random(SEED + 1)
+    gare = db.session.scalars(
+        db.select(Gara)
+        .where(
+            Gara.director_id == director.id,
+            Gara.status == GaraStatus.COMPLETED.value,
+            Gara.campionato_id.is_(None),
+        )
+        .order_by(Gara.date)
+    ).all()
+    for gara in gare:
+        inizio = datetime.combine(gara.date, time(19, 30))
+        iscritti = Inscription.query.filter_by(gara_id=gara.id).order_by(Inscription.id)
+        for iscrizione in iscritti:
+            giorni = int(15 * caso.random() ** 1.8)
+            iscrizione.created_at = inizio - timedelta(days=giorni, hours=2)
+            iscrizione.is_forfeit = caso.random() < 0.04
+            if caso.random() < 0.4:
+                db.session.add(
+                    GiudizioGara(
+                        gara_id=gara.id,
+                        user_id=iscrizione.user_id,
+                        voto=caso.choice((3, 4, 4, 5, 5, 5)),
+                    )
+                )
+        partite = Match.query.filter_by(gara_id=gara.id).order_by(Match.round_number)
+        quando = inizio + timedelta(minutes=5 * caso.randint(0, 5))
+        for partita in partite:
+            partita.started_at = quando
+            quando += timedelta(minutes=caso.randint(48, 85))
+            partita.ended_at = quando
+    db.session.commit()
+    log(f"direzioni: orari e giudizi di {len(gare)} serate")
+
+
 def _amicizie() -> None:
     """Una richiesta da valutare e due amici; gli altri rivali si suggeriscono."""
     from models.user.amicizia_service import AmiciziaService
@@ -3121,6 +3166,7 @@ def main() -> int:
         _gara_di_chi_organizza_da_se(db, players, venue)
         _un_anno_di_statistiche(db)
         _un_anno_di_gare(db, director, venue)
+        _le_gare_viste_dal_direttore(db, director)
         _un_anno_di_esercizi(db, challenges)
         _amicizie()
 

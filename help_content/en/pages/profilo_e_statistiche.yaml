@@ -268,7 +268,28 @@ blocks:
       **rating** players gave after their competitions. The rating appears
       from 5 reviews up; before that the profile says how many are missing.
       Whoever opens the profile sees these numbers, even with statistics
-      hidden: they help people decide whether to enter the next competition.
+      hidden: they help people decide whether to enter the next competition. On your
+      own profile, **How it went** opens the statistics of your competitions.
+
+  - type: heading
+    id: direzioni
+    title: "Statistics for those who direct"
+
+  - type: text
+    text: >-
+      From the first competition you bring to the end, **Your statistics** has
+      one more section, **Directing**. Only you can see it.
+
+  - type: shot
+    shot: statistiche-direzioni
+
+  - type: list
+    items:
+      - "**Sign-ups** — one ball per person, one column per competition. The light blue ones are at their first competition with you."
+      - "**Who comes back next time** — how many entrants were there again at your next competition, and the names of those who used to come and have missed the last two. Invitation-only finals do not count."
+      - "**How long your evenings last** — one arc per evening, from the first match to the last. Change evening with the arrows or by tapping its arc. An evening appears if matches were started and closed while they were being played: when all results are entered at the end, the times are unknown."
+      - "**When they sign up** — how many days ahead sign-ups arrive, and how many people withdrew after the start or stayed on the waiting list. Those who cancel before the start leave no trace."
+      - "**The players' rating** — the average of all ratings, competition after competition. It appears from 5 ratings up, and the line moves every three new ratings: nobody's own rating can be worked out."
 
   - type: heading
     id: per_la_community

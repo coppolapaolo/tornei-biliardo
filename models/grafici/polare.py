@@ -27,6 +27,15 @@ def spicchio(centro: float, dentro: float, fuori: float, da: float, a: float) ->
     )
 
 
+def arco(centro: float, raggio: float, da: float, a: float) -> str:
+    """Il tracciato di un arco solo, da disegnare con lo spessore del tratto."""
+    grande = 1 if a - da > math.pi else 0
+    return (
+        f"M{_xy(centro, raggio, da)}"
+        f"A{raggio:.1f} {raggio:.1f} 0 {grande} 1 {_xy(centro, raggio, a)}"
+    )
+
+
 def _xy(centro: float, raggio: float, angolo: float) -> str:
     x, y = punto(centro, raggio, angolo)
     return f"{x:.1f} {y:.1f}"

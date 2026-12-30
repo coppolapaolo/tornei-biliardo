@@ -5,7 +5,8 @@
    `conto.voto.soglia` giudizi in su; prima si dice quanti ne mancano.
 
    Parametri: `conto_organizzatore` (`conto_di_chi_organizza`). Compare solo a
-   chi ha organizzato almeno una gara.
+   chi ha organizzato almeno una gara. Con `profilo_proprio` porta alla sezione
+   «Direzioni» delle statistiche, che è solo di chi la apre.
 
    «Non disputate» si conta, non si salva: gare mai avviate con la data
    passata da più di un giorno (`gara_non_disputata`). La forma è quella delle
@@ -13,7 +14,9 @@
 {% set conto = conto_organizzatore %}
 {% if conto and conto.ha_organizzato %}
 <section class="c7-stack" data-organizzatore data-help="profilo-organizzatore">
-  <div class="c7-sechead"><h2>{{ _("Gare organizzate") }}</h2></div>
+  <div class="c7-sechead"><h2>{{ _("Gare organizzate") }}</h2>
+    {% if profilo_proprio and conto.gare_dirette %}<a href="{{ url_for('player.statistiche', sezione='direzioni') }}">{{ _("Com'è andata") }}</a>{% endif %}
+  </div>
   <div class="c7-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr))">
     <div class="c7-card">
       <div class="c7-num-lg" data-stat="gare-dirette">{{ conto.gare_dirette }}</div>

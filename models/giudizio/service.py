@@ -75,7 +75,7 @@ def organizzatori_della_gara(gara: Any) -> List[Any]:
     ]
 
 
-def _gare_organizzate(user_id: int):
+def condizione_gare_organizzate(user_id: int):
     """La condizione SQL «gara di cui `user_id` è titolare».
 
     Fuori le prove e le gare contestate (ADR-093).
@@ -131,7 +131,7 @@ def voto_di_chi_organizza(user_id: int) -> VotoOrganizzatore:
         .where(
             GiudizioGara.non_giocata.is_(False),
             Gara.deleted_at.is_(None),
-            _gare_organizzate(user_id),
+            condizione_gare_organizzate(user_id),
         )
     ).one()
     return VotoOrganizzatore(
@@ -180,7 +180,7 @@ def conto_di_chi_organizza(
 ) -> ContoOrganizzatore:
     """Gare dirette, gare non disputate e voto di chi organizza."""
     gare = (
-        db.session.execute(db.select(Gara).where(_gare_organizzate(user_id)))
+        db.session.execute(db.select(Gara).where(condizione_gare_organizzate(user_id)))
         .scalars()
         .all()
     )

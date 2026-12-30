@@ -1,0 +1,128 @@
+{# templates/player/statistiche/direzioni.html — 7c. `pagina` è una
+   `PaginaDirezioni` (models/statistiche/pagina.py). #}
+{% extends "player/statistiche/_guscio.html" %}
+{% import "components/_grafici.html" as g with context %}
+
+{% block vuota_testo %}
+{{ _("In questo periodo non hai concluso nessuna gara. Prova con un periodo più lungo.") }}
+{% endblock %}
+{% block vuota_azione %}
+<a href="{{ url_for('admin.competition.create_gara_standalone') }}" class="btn btn-primary"><i class="fas fa-plus"></i>&nbsp;{{ _("Organizza una gara") }}</a>
+{% endblock %}
+
+{% macro persone(d, larga) %}
+<section class="c7-card c7-card--accent {{ larga }}" data-grafico>
+  <h2>{{ _("%(iscrizioni)s in %(gare)s",
+           iscrizioni=ngettext("%(num)s iscrizione", "%(num)s iscrizioni", d.iscrizioni),
+           gare=ngettext("%(num)s gara", "%(num)s gare", d.gare)) }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">
+    {%- if d.gare > d.colonne.colonne|length -%}
+    {{ _("Una bilia è una persona. Qui le ultime %(num)s gare: toccane una per leggerla.", num=d.colonne.colonne|length) }}
+    {%- else -%}
+    {{ _("Una bilia è una persona. Tocca una gara per leggerla.") }}
+    {%- endif -%}
+  </p>
+  {{ g.colonne(d.colonne, _("Iscritti per gara")) }}
+  <div class="c7-legend c7-stat__legenda">
+    <span><i style="background:var(--c7-on-ink)"></i>{{ _("era già venuta") }}</span>
+    <span><i style="background:var(--c7-accent-bright)"></i>{{ _("prima gara con te") }}</span>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro ritorno(r, larga) %}
+<section class="c7-card {{ larga }}">
+  <h2>{{ _("Chi torna alla gara dopo") }}</h2>
+  {% if r.iscritti %}
+  <p class="c7-stat__nota">{{ _("%(tornati)s iscritti su %(iscritti)s si sono ripresentati alla tua gara successiva.", tornati=r.tornati, iscritti=r.iscritti) }}</p>
+  {% if r.percentuale is not none %}{{ g.anello(r.percentuale) }}{% endif %}
+  {% else %}
+  <p class="c7-stat__nota">{{ _("Si legge dalla seconda gara: dice quanti iscritti c'erano anche alla volta dopo.") }}</p>
+  {% endif %}
+  {% if pagina.assenti %}
+  <p class="c7-stat__frase"><b>{{ _("Non si vedono da due gare") }}</b></p>
+  <p class="c7-stat__nota">
+    {%- for chi in pagina.assenti %}<a href="{{ url_for('player.view_profile', user_id=chi.id) }}">{{ chi.username }}</a>{{ ', ' if not loop.last }}{% endfor -%}
+    {%- if pagina.altri_assenti %} {{ ngettext("e un'altra persona", "e altre %(num)s", pagina.altri_assenti) }}{% endif -%}
+  </p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro serate(s, larga) %}
+<section class="c7-card {{ larga }}" data-serate>
+  <h2>{{ _("Quanto durano le tue serate") }}</h2>
+  <p class="c7-stat__nota">
+    {%- if s.di_solito %}{{ _("Di solito %(durata)s.", durata=s.di_solito.testo) }} {% endif -%}
+    {{ _("Un arco è una serata, dalla prima partita all'ultima. All'esterno la più recente.") }}
+  </p>
+  {{ g.serate(s.disegno, s.ultime|map(attribute='durata.testo')|list, _("Inizio e fine delle ultime serate")) }}
+  <div class="c7-serate__passo">
+    <button type="button" data-passo="-1" aria-label="{{ _('Serata precedente') }}"{{ ' disabled' if s.ultime|length < 2 }}><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <div aria-live="polite">
+      {% for serata in s.ultime %}
+      <div class="c7-serate__voce{{ ' is-on' if loop.last }}" data-serata="{{ loop.index0 }}">
+        <b>{{ serata.gara.nome }}</b>
+        <span class="c7-stat__nota">{{ serata.gara.giorno|dateformat('d MMM y') }} · {{ ngettext("%(num)s iscritto", "%(num)s iscritti", serata.gara.iscritti|length) }}{% if serata.partita %} · {{ ngettext("una partita: %(num)s minuto", "una partita: %(num)s minuti", serata.partita) }}{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="button" data-passo="1" aria-label="{{ _('Serata successiva') }}" disabled><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro quando(q, larga) %}
+<section class="c7-card {{ larga }}" data-grafico>
+  <h2>{{ _("Quando si iscrivono") }}</h2>
+  <p class="c7-stat__nota" data-lettura aria-live="polite">
+    {%- if q.meta_entro == 0 -%}
+    {{ _("Almeno metà si iscrive il giorno della gara. Tocca un giorno per leggerlo.") }}
+    {%- elif q.meta_entro is not none -%}
+    {{ ngettext("Almeno metà si iscrive dal giorno prima in poi. Tocca un giorno per leggerlo.", "Almeno metà si iscrive negli ultimi %(num)s giorni. Tocca un giorno per leggerlo.", q.meta_entro) }}
+    {%- else -%}
+    {{ _("Tocca un giorno per leggerlo.") }}
+    {%- endif -%}
+  </p>
+  {% if q.disegno %}
+  {% call(posto) g.anticipo(q.disegno, _("Iscrizioni per giorni di anticipo"), _("due settimane prima"), _("il giorno stesso")) %}
+  {%- if posto.giorni == 0 %}{{ _("Il giorno della gara") }}{% elif posto.giorni == q.disegno.posti[0].giorni %}{{ _("Due settimane prima, o più") }}{% else %}{{ ngettext("%(num)s giorno prima", "%(num)s giorni prima", posto.giorni) }}{% endif %}: {{ ngettext("%(num)s iscrizione", "%(num)s iscrizioni", posto.quanti) }}
+  {%- endcall %}
+  {% endif %}
+  <div class="c7-stat__due">
+    <div><span class="c7-num-xl">{{ q.ritirati }}</span><span class="c7-stat__nota">{{ ngettext("ritirato a gara iniziata", "ritirati a gara iniziata", q.ritirati) }}</span></div>
+    <div><span class="c7-num-xl">{{ q.in_attesa }}</span><span class="c7-stat__nota">{{ ngettext("rimasto in lista d'attesa", "rimasti in lista d'attesa", q.in_attesa) }}</span></div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro voto(v, andamento) %}
+<section class="c7-card c7-stat--12" data-grafico>
+  <h2>{{ _("Il voto dei giocatori") }}</h2>
+  {% if v.mostrabile %}
+  <p class="c7-stat__nota" data-lettura aria-live="polite">
+    {{- _("%(voto)s su 5, da %(giudizi)s giudizi.", voto=v.media|decimale, giudizi=v.giudizi) }}
+    {%- if andamento %} {{ _("La linea è la media di tutti i giudizi fino a quella gara.") }}{% endif -%}
+  </p>
+  {% if andamento %}
+  {% call(valore) g.linea(andamento, _("Il voto nel tempo")) %}{{ valore|decimale }}{% endcall %}
+  {% endif %}
+  {% else %}
+  <p class="c7-stat__nota">{{ ngettext("Il voto si vede da %(soglia)s giudizi: ne manca %(num)s", "Il voto si vede da %(soglia)s giudizi: ne mancano %(num)s", v.mancano, soglia=v.soglia) }}</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% block sezione %}
+{% set d = pagina.direzioni %}
+{{ persone(d, 'c7-stat--7') }}
+{{ ritorno(d.ritorno, 'c7-stat--5') }}
+{% if d.serate %}{{ serate(d.serate, 'c7-stat--7') }}{% endif %}
+{{ quando(d.quando, 'c7-stat--5' if d.serate else 'c7-stat--12') }}
+{{ voto(pagina.voto, d.voto) }}
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ asset('js/serate.js') }}"></script>
+{% endblock %}

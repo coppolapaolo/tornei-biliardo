@@ -19,7 +19,7 @@
     {% include "components/_profilo_riassunto.html" %}
     {% include "components/_player_inscriptions.html" %}
     {% include "components/_esami_certificati.html" %}
-    {% include "components/_player_organizzatore.html" %}
+    {% with profilo_proprio = not current_user.is_admin %}{% include "components/_player_organizzatore.html" %}{% endwith %}
     {% include "components/_player_community.html" %}
   </div>
   <div class="c7-stack">

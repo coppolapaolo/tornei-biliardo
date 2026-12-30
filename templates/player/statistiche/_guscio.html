@@ -26,11 +26,11 @@
     <input type="hidden" name="sezione" value="{{ sezione }}">
     <input type="hidden" name="periodo" value="{{ domanda.periodo.value }}">
     <nav class="c7-seg" aria-label="{{ _('Sezioni') }}">
-      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite")), ('gare', _("Gare")), ('allenamento', _("Allenamento"))] %}
+      {% for chiave, nome in [('panoramica', _("Panoramica")), ('partite', _("Partite")), ('gare', _("Gare")), ('allenamento', _("Allenamento"))] + ([('direzioni', _("Direzioni"))] if dirige else []) %}
       <a class="c7-seg__item{{ ' is-on' if chiave == sezione }}" href="{{ indirizzo(sezione=chiave) }}"{% if chiave == sezione %} aria-current="page"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
-    {{ carte.filtri(domanda, periodi, viste, indirizzo, con_vista=sezione != 'allenamento') }}
+    {{ carte.filtri(domanda, periodi, viste, indirizzo, con_vista=sezione not in ['allenamento', 'direzioni']) }}
   </form>
 
   {% if pagina.vuota %}
