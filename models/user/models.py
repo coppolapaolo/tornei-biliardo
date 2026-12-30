@@ -490,6 +490,10 @@ class User(UserMixin, BaseModel, SoftDeleteMixin):
         self.home_city = None
         self.home_city_id = None
         self.home_radius_km = None
+        # Squadra e scuola le ha scritte lui, e dicono con chi gioca e dove
+        # insegna.
+        self.squadra = None
+        self.organization = None
         # opzionale: invalidare la password
         self.password_hash = "!deleted!"
 
