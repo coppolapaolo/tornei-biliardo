@@ -210,6 +210,8 @@ Una **gara** si svolge in una **sala biliardi** con una data e ora di inizio.
 
 > **Nota (2026-12-28, ADR-102).** Una sala senza **gestore** la gestisce, da subito, chi dice di gestirla: nessuno approva. Se un gestore c'è, la richiesta va **a lui**, che passa la sala o rifiuta; chi gestisce può lasciarla quando vuole, e allora torna libera. L'amministratore può rispondere al posto del gestore e togliere un gestore. **Ogni modifica alla scheda** di una sala, compreso chi la gestisce, **resta scritta** con chi, quando e che cosa: tutti vedono chi l'ha toccata per ultimo, chi può correggerla vede tutta la storia.
 
+> **Nota (2026-12-30, ADR-102, emendamento).** Nel confronto fra due nomi di sala contano **solo lettere e cifre**: «Bingostar», «Bingo-Star» e «bingo star» sono la stessa sala, nella stessa città. Che gli spazi non contassero era già scritto qui sopra, ma il codice toglieva solo quelli doppi, e «Bingostar» era un'altra sala; trattini, apostrofi e accenti si aggiungono adesso. Se si scrive un nome che somiglia a una sala dell'elenco, il modulo la propone sotto il campo, e non blocca niente.
+
 > **Nota (2026-12-30, ADR-130).** L'amministratore **unisce** un doppione alla sala vera: gare, sfide, campionati, esami e disponibilità passano alla sala che resta, la cui scheda non cambia, e il doppione sparisce. Il gestore del doppione passa solo se l'altra sala non ne ha uno. L'unione resta scritta nella storia della sala che resta, e non si annulla. Una sala **si cancella** solo se nessuna gara, sfida, campionato o esame la usa; dove si è giocato si disattiva.
 
 La **gara** ha un numero minimo e massimo di iscritti (opzionali) e una quota di iscrizione in euro.

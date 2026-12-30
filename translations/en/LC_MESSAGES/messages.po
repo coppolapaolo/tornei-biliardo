@@ -26097,6 +26097,9 @@ msgstr "This content is yours: you can correct it."
 msgid "È un doppione? Scegli la sala che resta"
 msgstr "Is it a duplicate? Choose the venue that stays"
 
+msgid "È una di queste?"
+msgstr "Is it one of these?"
+
 msgid ""
 "È una proposta: l'esaminatore può controproporre un altro orario, e si "
 "continua finché non trovate l'accordo."

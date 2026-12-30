@@ -22,7 +22,9 @@ const citta = (nomi) => `<div data-citta-sala hidden data-zona='{"nome":"Udine",
 
 const w = new JSDOM(`<!doctype html><body>
 <input id="location" data-campo-sala>
-<datalist id="venue-suggestions"><option value="Bar Sport" data-citta="Trieste"></option></datalist>
+<datalist id="venue-suggestions"><option value="Bar Sport" data-citta="Trieste"></option>
+<option value="bingo star" data-citta="Udine"></option></datalist>
+<input data-specchio="location"><div data-sale-simili hidden><div class="c7-chips"></div></div>
 ${citta(true)}${citta(false)}</body>`, { runScripts: "outside-only", url: "http://localhost/" }).window;
 w.eval(js("dove_giochi.js"));
 w.eval(js("campo_sala.js"));
@@ -55,6 +57,26 @@ d.addEventListener("DOMContentLoaded", () => {
   d.querySelector("[data-campo-togli]").click();
   assert.deepStrictEqual(stato(), ["", ""]);
   assert.deepStrictEqual(testi(), ["Scegli", "Scegli"]);
+
+  // Scritto in un altro modo è la stessa sala; con qualcosa in più si propone.
+  const simili = () => [...d.querySelectorAll("[data-sale-simili]:not([hidden]) button")].map((b) => b.textContent);
+  for (const nome of ["Bingostar", "Bingo-Star", "BINGO  STAR"]) {
+    scrivi(nome);
+    assert.deepStrictEqual([stato()[0], simili()], ["Udine", []], nome);
+  }
+  for (const nome of ["Bingo Star Udine", "bingo stra", "bingo"]) {
+    scrivi(nome);
+    assert.deepStrictEqual(simili(), ["bingo star"], nome);
+  }
+  for (const nome of ["bin", "Break Point"]) {
+    scrivi(nome);
+    assert.deepStrictEqual(simili(), [], nome);
+  }
+  scrivi("Bingo Star Udine");
+  d.querySelector("[data-sale-simili] button").click();
+  assert.strictEqual(d.getElementById("location").value, "bingo star");
+  assert.strictEqual(d.querySelector("[data-specchio]").value, "bingo star");
+  assert.deepStrictEqual([stato()[0], simili()], ["Udine", []], "un tocco sceglie la sala");
 
   scrivi("");
   assert.ok([...d.querySelectorAll("[data-citta-sala]")].every((r) => r.hidden), "senza sala niente città");

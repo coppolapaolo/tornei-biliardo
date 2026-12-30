@@ -6,7 +6,8 @@
     * `citta_della_sala(...)` — la città, accanto a un campo sala di un modulo
       di gara. Compare quando un nome c'è: per una sala dell'elenco mostra la
       sua, per una nuova propone la zona di chi scrive. Con `specchio` è una
-      seconda vista dello stesso dato (il modulo semplice, ADR-090).
+      seconda vista dello stesso dato (il modulo semplice, ADR-090). Sopra la
+      città, le sale dell'elenco dal nome simile a quello scritto.
     * `foglio_citta()` — il foglio da cui si sceglie, una volta per pagina e
       **fuori dal form**, con i due script.
 
@@ -22,6 +23,10 @@
 {% endmacro %}
 
 {% macro citta_della_sala(citta, zona=None, nome_sala="", specchio=False) %}
+<div class="c7-simili mt-2" data-sale-simili hidden aria-live="polite">
+  <div class="c7-nota mb-1">{{ _("È una di queste?") }}</div>
+  <div class="c7-chips"></div>
+</div>
 <div class="mt-2" data-citta-sala{% if not nome_sala %} hidden{% endif %}
      data-zona='{{ (zona or {})|tojson }}'>
   {{ campo_citta(citta, etichetta=_("Città della sala"), campo="sala_citta", specchio=specchio, nota_a_mano=False) }}

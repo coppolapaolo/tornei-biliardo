@@ -5445,3 +5445,16 @@ class TestSfidaNonGiocata:
         assert not non_giocata(timedelta(days=7) - un_minuto)
         assert non_giocata(timedelta(days=7) + un_minuto)
         assert not non_giocata(timedelta(days=30), MatchStatus.IN_PROGRESS)
+
+
+class TestNomeDellaSala:
+    """SPECIFICHE.md, «Gara», le note sulla sala."""
+
+    def test_contano_solo_lettere_e_cifre(self):
+        """«Nel confronto fra due nomi di sala contano solo lettere e cifre:
+        «Bingostar», «Bingo-Star» e «bingo star» sono la stessa sala»."""
+        from models.location.sale import chiave_nome
+
+        nomi = ("Bingostar", "Bingo-Star", "bingo star")
+        assert {chiave_nome(n) for n in nomi} == {"bingostar"}
+        assert chiave_nome("Bingo Star 2") != chiave_nome("Bingo Star")
