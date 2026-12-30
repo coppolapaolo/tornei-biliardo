@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.98.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.97.0...v1.98.0) (2026-12-30)
+
+
+### Funzioni nuove
+
+* come va la sala, per chi la gestisce ([#931](https://github.com/coppolapaolo/tornei-biliardo/issues/931)) ([f743135](https://github.com/coppolapaolo/tornei-biliardo/commit/f743135c4b6a046274297165031591d60a3b9626))
+
 ## [1.97.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.96.1...v1.97.0) (2026-12-30)
 
 
