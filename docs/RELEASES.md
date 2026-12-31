@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.99.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.99.0...v1.99.1) (2026-12-31)
+
+
+### Correzioni
+
+* nelle sfide la sala scritta vince su quella dell'ultima partita ([#937](https://github.com/coppolapaolo/tornei-biliardo/issues/937)) ([6f52b5e](https://github.com/coppolapaolo/tornei-biliardo/commit/6f52b5e0ff84f7d41c258a831d8c84a07c30e985))
+
 ## [1.99.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.98.0...v1.99.0) (2026-12-30)
 
 
