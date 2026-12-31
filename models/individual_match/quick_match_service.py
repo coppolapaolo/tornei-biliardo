@@ -391,10 +391,10 @@ class QuickMatchService:
         o divergono al primo caso limite — è la stessa ragione per cui gare e
         campionati hanno un solo `FormParser`.
         """
-        settings = dict(base)
-        for key, value in (config or {}).items():
-            if value is not None:
-                settings[key] = value
+        scelti = {k: v for k, v in (config or {}).items() if v is not None}
+        settings = {**base, **scelti}
+        if QuickMatchService._cambia_sala(base, scelti):
+            settings["billiard_hall_id"] = None
 
         # `.value` e non il membro: la colonna `discipline` è una `db.String`.
         discipline = Discipline.normalize(settings["discipline"])
@@ -441,6 +441,19 @@ class QuickMatchService:
             StartRule.normalize(settings.get("start_rule")) or DEFAULT_START_RULE
         ).value
         return settings
+
+    @staticmethod
+    def _cambia_sala(base: Dict[str, Any], scelti: Dict[str, Any]) -> bool:
+        """Se chi compila ha scritto un'altra sala, e l'id di partenza non vale.
+
+        I moduli mandano solo il nome. L'id della base si tiene finché il nome
+        resta quello: fra due sale omonime dice quale delle due è.
+        """
+        from ..location.sale import chiave_nome
+
+        if "location" not in scelti or "billiard_hall_id" in scelti:
+            return False
+        return chiave_nome(scelti["location"]) != chiave_nome(base.get("location"))
 
     @staticmethod
     def _resolve_venue(settings: Dict[str, Any]) -> Optional[int]:

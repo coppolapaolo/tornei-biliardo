@@ -36,6 +36,15 @@ def _played_match(player1, player2, **kwargs):
     return match
 
 
+def _hall(db_session, name, city="Udine"):
+    from models.location.models import BilliardHall
+
+    hall = BilliardHall(name=name, city=city)
+    db_session.add(hall)
+    db_session.commit()
+    return hall
+
+
 class TestDefaults:
     """Le precompilazioni: quando, dove, come."""
 
@@ -284,6 +293,55 @@ class TestStart:
 
         assert match.billiard_hall_id == hall.id
         assert match.location == "Sala Centrale"
+
+    def test_la_sala_scritta_vince_su_quella_dell_ultima_partita(
+        self, app, db_session, isolated_players
+    ):
+        """L'id della sala precompilata non deve rimettere la sala di prima."""
+        player1, player2 = isolated_players[:2]
+        di_sempre = _hall(db_session, "Sala di Sempre")
+        nuova = _hall(db_session, "Sala Nuova")
+        _played_match(
+            player1, player2, location=di_sempre.name, billiard_hall_id=di_sempre.id
+        )
+
+        match = QuickMatchService.start(
+            player1.id, player2.id, {"location": "Sala Nuova"}
+        )
+
+        assert match.location == "Sala Nuova"
+        assert match.billiard_hall_id == nuova.id
+        assert QuickMatchService.get_defaults(player1.id)["location"] == "Sala Nuova"
+
+    @pytest.mark.parametrize("scritta", ["Bar senza anagrafica", ""])
+    def test_una_sala_fuori_anagrafica_non_tiene_l_id_di_prima(
+        self, app, db_session, isolated_players, scritta
+    ):
+        player1, player2 = isolated_players[:2]
+        di_sempre = _hall(db_session, "Sala di Sempre")
+        _played_match(
+            player1, player2, location=di_sempre.name, billiard_hall_id=di_sempre.id
+        )
+
+        match = QuickMatchService.start(player1.id, player2.id, {"location": scritta})
+
+        assert match.location == (scritta or None)
+        assert match.billiard_hall_id is None
+
+    def test_fra_due_omonime_resta_quella_dell_ultima_partita(
+        self, app, db_session, isolated_players
+    ):
+        """Il modulo rimanda il nome così com'era: la sala è la stessa."""
+        player1, player2 = isolated_players[:2]
+        _hall(db_session, "Stella", city="Udine")
+        di_trieste = _hall(db_session, "Stella", city="Trieste")
+        _played_match(
+            player1, player2, location="Stella", billiard_hall_id=di_trieste.id
+        )
+
+        match = QuickMatchService.start(player1.id, player2.id, {"location": "Stella"})
+
+        assert match.billiard_hall_id == di_trieste.id
 
     def test_il_risultato_resta_da_confermare_in_due(
         self, app, db_session, isolated_players

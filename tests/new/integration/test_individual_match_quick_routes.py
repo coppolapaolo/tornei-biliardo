@@ -259,3 +259,32 @@ class TestDopoLaFirma:
 
         assert resp.status_code == 302
         assert "rematch=true" in resp.headers["Location"]
+
+
+@pytest.mark.integration
+class TestCorreggereLaSala:
+    def test_la_correzione_cambia_la_sala(self, app):
+        from models.location.models import BilliardHall
+
+        player, opponent = _player(), _player()
+        uid = uuid.uuid4().hex[:8]
+        prima, dopo = (
+            BilliardHall(name=f"{nome} {uid}", city="Udine")
+            for nome in ("Prima", "Dopo")
+        )
+        db.session.add_all([prima, dopo])
+        db.session.commit()
+        client = _client_for(app, player)
+        _post(
+            client,
+            "/match/quick",
+            data={"opponent_id": str(opponent.id), "location": prima.name},
+        )
+        match = IndividualMatch.query.filter_by(player1_id=player.id).one()
+        assert match.billiard_hall_id == prima.id
+
+        _post(client, f"/match/matches/{match.id}/edit", data={"location": dopo.name})
+
+        db.session.refresh(match)
+        assert match.location == dopo.name
+        assert match.billiard_hall_id == dopo.id
