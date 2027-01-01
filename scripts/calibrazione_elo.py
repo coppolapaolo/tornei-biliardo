@@ -12,12 +12,13 @@ loro rating, e la differenza fra un A e un C non misura la forza.
 SOLA LETTURA: apre il database in modalità ro, quindi si lancia con la web app
 accesa. Stampa solo conteggi e medie, nessun nome di giocatore.
 
-    python3 scripts/calibrazione_elo.py [cartella del progetto] [database]
+    venv/bin/python scripts/calibrazione_elo.py
+    venv/bin/python scripts/calibrazione_elo.py --database copia.db
 """
 
 from __future__ import annotations
 
-import importlib.util
+import argparse
 import json
 import math
 import random
@@ -27,6 +28,13 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
+
+RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RADICE))
+
+from models.rating import rack_engine as motore  # noqa: E402
+
+PREDEFINITO = RADICE / "instance" / "billiard_campionato.db"
 
 DIFFERENZE = ((0, 25), (25, 50), (50, 100), (100, 150), (150, math.inf))
 #: Triangoli già giocati da quello dei due che ne ha meno.
@@ -48,16 +56,6 @@ class Partita(NamedTuple):
     @property
     def triangoli(self) -> int:
         return self.vinti + self.persi
-
-
-def carica_motore(progetto: Path) -> Any:
-    """Il motore dell'app, caricato da solo: non conosce né Flask né database."""
-    percorso = progetto / "models" / "rating" / "rack_engine.py"
-    spec = importlib.util.spec_from_file_location("rack_engine", percorso)
-    assert spec is not None and spec.loader is not None
-    motore = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(motore)
-    return motore
 
 
 # ── Lettura ─────────────────────────────────────────────────────────────────
@@ -88,9 +86,7 @@ def _vinti(riga: sqlite3.Row) -> Tuple[int, int]:
     )
 
 
-def leggi_partite(
-    db: sqlite3.Connection, pool: str, motore: Any
-) -> Tuple[List[Partita], int]:
+def leggi_partite(db: sqlite3.Connection, pool: str) -> Tuple[List[Partita], int]:
     """Le partite del pool, e quante sono state scartate.
 
     Di ogni partita si rifà il conto del motore: se non torna con la variazione
@@ -195,7 +191,7 @@ def intervallo(
     return valori[int(0.025 * len(valori))], valori[int(0.975 * len(valori)) - 1]
 
 
-def vantaggio(motore: Any, differenza: float, r: int) -> int:
+def vantaggio(differenza: float, r: int) -> int:
     """Il +n che porta più vicino al 50% una partita di r triangoli esatti."""
     q = motore.probabilita_rack(0, differenza)
 
@@ -217,7 +213,7 @@ def _fascia(da: float, a: float) -> str:
     return f"{da:.0f}+" if a == math.inf else f"{da:.0f}-{a:.0f}"
 
 
-def stampa_calibrazione(partite: Sequence[Partita], motore: Any) -> None:
+def stampa_calibrazione(partite: Sequence[Partita]) -> None:
     print("  diff. ELO  partite  triang.  previsto  vinti dal piu' forte")
     for da, a in DIFFERENZE:
         gruppo = [p for p in partite if da <= p.differenza < a]
@@ -250,7 +246,7 @@ def stampa_pendenza(partite: Sequence[Partita]) -> None:
         )
 
 
-def stampa_informazione(partite: Sequence[Partita], motore: Any) -> None:
+def stampa_informazione(partite: Sequence[Partita]) -> None:
     perdita = 0.0
     dispersione = 0.0
     for p in partite:
@@ -264,7 +260,7 @@ def stampa_informazione(partite: Sequence[Partita], motore: Any) -> None:
     )
 
 
-def stampa_vantaggio(partite: Sequence[Partita], motore: Any) -> None:
+def stampa_vantaggio(partite: Sequence[Partita]) -> None:
     """I risultati veri, con aggiunto il vantaggio che l'ELO avrebbe dato."""
     esatte = [p for p in partite if p.esatti]
     print("  Partite vere a triangoli esatti, risultato del piu' debole")
@@ -276,7 +272,7 @@ def stampa_vantaggio(partite: Sequence[Partita], motore: Any) -> None:
             saldi = [
                 p.persi
                 - p.vinti
-                + (vantaggio(motore, p.differenza, p.triangoli) if come == "con" else 0)
+                + (vantaggio(p.differenza, p.triangoli) if come == "con" else 0)
                 for p in gruppo
             ]
             vinte = mean(s > 0 for s in saldi)
@@ -309,7 +305,7 @@ def stampa_gruppi(partite: Sequence[Partita]) -> None:
     print(f"  Gruppi collegati (giocatori): {sorted(misure, reverse=True)}")
 
 
-def stampa_categorie(db: sqlite3.Connection, pool: str, motore: Any) -> None:
+def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
     """Le categorie a confronto: ELO medio, e le partite che l'ELO non vede."""
     nomi = {
         r["id"]: (r["name"] or "?").strip().upper()
@@ -375,24 +371,37 @@ def stampa_categorie(db: sqlite3.Connection, pool: str, motore: Any) -> None:
         )
 
 
-def main(progetto: Path, percorso: Path) -> None:
-    motore = carica_motore(progetto)
+def apri(percorso: Path) -> sqlite3.Connection:
     db = sqlite3.connect(f"{percorso.resolve().as_uri()}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
-    for pool, nome in (("ELO", "GARE"), ("ELO_GLOBAL", "GARE E SFIDE CONFERMATE")):
-        partite, scartate = leggi_partite(db, pool, motore)
-        print(f"\n=== {nome}: {len(partite)} partite (scartate {scartate})")
-        if not partite:
-            continue
-        stampa_calibrazione(partite, motore)
-        stampa_pendenza(partite)
-        stampa_informazione(partite, motore)
-        stampa_vantaggio(partite, motore)
-        stampa_gruppi(partite)
-    stampa_categorie(db, "ELO", motore)
+    return db
+
+
+def main(argomenti: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Quanto l'ELO prevede i triangoli")
+    parser.add_argument("--database", type=Path, default=PREDEFINITO)
+    percorso = parser.parse_args(argomenti).database
+    if not percorso.is_file():
+        print(f"Nessun database in {percorso}", file=sys.stderr)
+        return 1
+
+    db = apri(percorso)
+    try:
+        for pool, nome in (("ELO", "GARE"), ("ELO_GLOBAL", "GARE E SFIDE CONFERMATE")):
+            partite, scartate = leggi_partite(db, pool)
+            print(f"\n=== {nome}: {len(partite)} partite (scartate {scartate})")
+            if not partite:
+                continue
+            stampa_calibrazione(partite)
+            stampa_pendenza(partite)
+            stampa_informazione(partite)
+            stampa_vantaggio(partite)
+            stampa_gruppi(partite)
+        stampa_categorie(db, "ELO")
+    finally:
+        db.close()
+    return 0
 
 
 if __name__ == "__main__":
-    radice = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
-    predefinito = radice / "instance" / "billiard_campionato.db"
-    main(radice, Path(sys.argv[2]) if len(sys.argv) > 2 else predefinito)
+    sys.exit(main())

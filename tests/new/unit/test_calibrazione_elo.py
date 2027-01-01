@@ -1,0 +1,165 @@
+"""La calibrazione dell'ELO gira sul database vero e i suoi numeri decidono."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+
+import pytest
+
+from models.rating import rack_engine
+from scripts import calibrazione_elo as script
+
+pytestmark = pytest.mark.unit
+
+SCHEMA = """
+CREATE TABLE gara (id INTEGER PRIMARY KEY, is_prova INTEGER);
+CREATE TABLE categoria (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE inscription (id INTEGER PRIMARY KEY, user_id, categoria_id);
+CREATE TABLE player_rating (user_id, rating_system, rating_value);
+CREATE TABLE match (
+    id INTEGER PRIMARY KEY, gara_id, player1_id, player2_id, player1_score,
+    player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,
+    status, categories_snapshot);
+CREATE TABLE individual_match (
+    id INTEGER PRIMARY KEY, player1_id, player2_id, player1_score,
+    player2_score, is_race_to);
+CREATE TABLE match_rating_history (
+    id INTEGER PRIMARY KEY, match_id, individual_match_id, user_id,
+    rating_system, old_rating, new_rating, delta, robustness_increment);
+INSERT INTO gara VALUES (1, 0);
+INSERT INTO categoria VALUES (1, 'A'), (2, 'C');
+"""
+
+
+class Circolo:
+    """Un database con quel che serve, riempito una partita alla volta."""
+
+    def __init__(self, percorso):
+        self.percorso = percorso
+        self.db = sqlite3.connect(percorso)
+        self.db.executescript(SCHEMA)
+        self.elo = {}
+        self.giocati = {}
+
+    def partita(self, uno, due, punti, *, in_elo=True, vantaggi=(0, 0), categorie=None):
+        vinti = (punti[0] - vantaggi[0], punti[1] - vantaggi[1])
+        riga = self.db.execute(
+            "INSERT INTO match (gara_id, player1_id, player2_id, player1_score,"
+            " player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,"
+            " status, categories_snapshot) VALUES (1,?,?,?,?,?,?,0,0,'completed',?)",
+            (uno, due, *punti, *vantaggi, categorie and json.dumps(categorie)),
+        ).lastrowid
+        if in_elo:
+            elo = [self.elo.get(u, rack_engine.PARTENZA) for u in (uno, due)]
+            giocati = [self.giocati.get(u, 0) for u in (uno, due)]
+            delta = rack_engine.variazione(*elo, *vinti, *giocati)
+            for u, prima, d in ((uno, elo[0], delta), (due, elo[1], -delta)):
+                self.db.execute(
+                    "INSERT INTO match_rating_history VALUES"
+                    " (NULL,?,NULL,?,'ELO',?,?,?,?)",
+                    (riga, u, prima, prima + d, d, sum(vinti)),
+                )
+                self.elo[u] = prima + d
+                self.giocati[u] = self.giocati.get(u, 0) + sum(vinti)
+        self.db.commit()
+        return riga
+
+    def leggi(self):
+        db = script.apri(self.percorso)
+        try:
+            return script.leggi_partite(db, "ELO")
+        finally:
+            db.close()
+
+
+@pytest.fixture
+def circolo(tmp_path):
+    c = Circolo(tmp_path / "app.db")
+    yield c
+    c.db.close()
+
+
+def test_la_previsione_usa_l_elo_di_prima_della_partita(circolo):
+    circolo.partita(1, 2, (5, 0))
+    dopo_la_prima = circolo.elo[1] - circolo.elo[2]
+    circolo.partita(2, 1, (3, 2))
+
+    (prima, seconda), scartate = circolo.leggi()
+
+    assert scartate == 0
+    assert (prima.differenza, prima.esperienza) == (0, 0)
+    assert seconda.differenza == pytest.approx(dopo_la_prima)
+    # Vista da chi aveva l'ELO più alto, comunque sia scritta la partita.
+    assert (seconda.forte, seconda.vinti, seconda.persi) == (1, 2, 3)
+    assert (seconda.esperienza, seconda.esatti) == (5, True)
+
+
+def test_il_vantaggio_non_e_un_triangolo_vinto(circolo):
+    circolo.partita(1, 2, (3, 4), vantaggi=(0, 2))
+
+    (partita,), _ = circolo.leggi()
+
+    assert sorted((partita.vinti, partita.persi)) == [2, 3]
+
+
+def test_un_punteggio_che_non_torna_con_l_elo_resta_fuori(circolo):
+    riga = circolo.partita(1, 2, (5, 0))
+    circolo.db.execute("UPDATE match SET player1_score = 1 WHERE id = ?", (riga,))
+    circolo.db.commit()
+
+    assert circolo.leggi() == ([], 1)
+
+
+@pytest.mark.parametrize("vera", [0.5, 1.0, 2.0])
+def test_la_pendenza_ritrova_quanto_sono_grandi_le_differenze(vera):
+    partite = []
+    for differenza in (40, 80, 160):
+        quota = rack_engine.probabilita_rack(vera * differenza, 0)
+        vinti = round(1_000_000 * quota)
+        partite.append(
+            script.Partita(1, 2, differenza, vinti, 1_000_000 - vinti, 0, True)
+        )
+
+    assert script.pendenza(partite) == pytest.approx(vera, abs=0.001)
+
+
+@pytest.mark.parametrize(
+    "differenza, triangoli, atteso",
+    [(0, 5, 0), (50, 5, 1), (100, 5, 2), (150, 5, 3), (100, 6, 2), (100, 3, 1)],
+)
+def test_il_vantaggio_che_pareggia_la_partita(differenza, triangoli, atteso):
+    assert script.vantaggio(differenza, triangoli) == atteso
+
+
+def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
+    for u, categoria in ((1, 1), (2, 1), (3, 2), (4, 2)):
+        circolo.db.execute("INSERT INTO inscription VALUES (NULL,?,?)", (u, categoria))
+    circolo.partita(1, 2, (3, 2), categorie={"1": 1, "2": 1})
+    circolo.partita(3, 4, (3, 2), categorie={"3": 2, "4": 2})
+    circolo.partita(3, 1, (1, 4), in_elo=False, categorie={"1": 1, "3": 2})
+    for u, valore in circolo.elo.items():
+        circolo.db.execute("INSERT INTO player_rating VALUES (?,'ELO',?)", (u, valore))
+    circolo.db.commit()
+    prima = hashlib.sha256(circolo.percorso.read_bytes()).hexdigest()
+
+    assert script.main(["--database", str(circolo.percorso)]) == 0
+
+    stampato = capsys.readouterr().out
+    assert "Gruppi collegati (giocatori): [2, 2]" in stampato
+    assert "A-C fuori" in stampato and "vinti 80%" in stampato
+    assert hashlib.sha256(circolo.percorso.read_bytes()).hexdigest() == prima
+
+
+def test_la_connessione_e_in_sola_lettura(circolo):
+    db = script.apri(circolo.percorso)
+    with pytest.raises(sqlite3.OperationalError, match="readonly"):
+        db.execute("DELETE FROM match")
+    db.close()
+
+
+def test_senza_database_lo_dice(tmp_path, capsys):
+    assert script.main(["--database", str(tmp_path / "manca.db")]) == 1
+    assert "Nessun database" in capsys.readouterr().err
+    assert not (tmp_path / "manca.db").exists()
