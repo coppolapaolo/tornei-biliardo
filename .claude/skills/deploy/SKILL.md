@@ -144,15 +144,16 @@ contano nella quota GlitchTip Free (1000 eventi/mese) — con 0.1 la quota si
 `502-backend` mentre l'app riparte — è normale, non un crash.
 
 Sempre in `app.py`, `auto_enabling_integrations` deve restare **False** con le
-integrazioni dichiarate a mano (`FlaskIntegration`, `SqlalchemyIntegration`):
+integrazioni dichiarate a mano (`FlaskIntegration`, `SqlalchemyIntegration`,
+`LoggingIntegration`):
 di default `sentry_sdk.init` importa ~40 moduli di integrazione per scoprire
 quali pacchetti ci sono, e su PythonAnywhere quel giro vede anche i pacchetti
 di sistema. `pymongo` trascina un `pyOpenSSL` incompatibile con la
 `cryptography` installata, quindi ogni script da console o scheduled task
 moriva in `create_app` su `AttributeError: module 'lib' has no attribute
-'X509_V_FLAG_NOTIFY_POLICY'` (la web app no: set di pacchetti diverso). Le due
-integrazioni dichiarate sono le stesse che si attivavano prima — l'insieme
-attivo non cambia.
+'X509_V_FLAG_NOTIFY_POLICY'` (la web app no: set di pacchetti diverso).
+`LoggingIntegration` va chiesta dalla 3 dell'SDK: senza, un errore che il codice
+cattura e scrive nel log non arriva più, e nessuno se ne accorge.
 
 E `auto_session_tracking` deve restare **False** (dal 2026-09-14): di default
 l'SDK spedisce una busta `sessions` per le richieste servite, che GlitchTip non
@@ -162,8 +163,9 @@ Presidio: `tests/new/unit/test_glitchtip_no_sessions.py`, che arma l'SDK con le
 opzioni vere e guarda cosa arriva al trasporto.
 
 Gli eventi partono **senza i dati delle persone** (dal 2026-12-27):
-`include_local_variables=False` e `max_request_body_size="never"` in `app.py`,
-`hide_parameters` in `ProductionConfig`. Una registrazione rifiutata dal
+`data_collection` in `app.py`, `hide_parameters` in `ProductionConfig`. Dalla 3
+l'SDK manda di suo tutto ciò che `data_collection` non spegne: a ogni salto di
+versione si guarda se è nata una categoria nuova. Una registrazione rifiutata dal
 database aveva spedito nome e hash della password. Il prezzo è che su GlitchTip
 si vedono URL, traccia e istruzione SQL ma non i valori: per quelli si guarda
 il database. Presidio: `tests/new/unit/test_glitchtip_no_dati_personali.py`.

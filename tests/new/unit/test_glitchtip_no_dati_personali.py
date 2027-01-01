@@ -13,14 +13,19 @@ valore in tutto ciò che arriva al trasporto.
 
 import logging
 
-import sentry_sdk
 from flask import Flask, request
+from flask_login import LoginManager, UserMixin, login_user
 from sqlalchemy import create_engine, text
 
 from config import ProductionConfig
-from tests.new.unit.glitchtip_armato import Registratore, opzioni_sentry
+from tests.new.unit.glitchtip_armato import sdk_armato
 
+# I valori stanno quassù perché l'SDK manda anche le righe di sorgente attorno
+# all'errore: scritti dentro il test, ci si troverebbero sempre.
 NOME = "Nome-Riservato"
+EMAIL = "nome.riservato@example.com"
+COOKIE = "cookie-riservato"
+RETE = "203.0.113"
 
 
 def _app_che_fallisce_scrivendo(logga: bool) -> Flask:
@@ -51,17 +56,9 @@ def _app_che_fallisce_scrivendo(logga: bool) -> Flask:
 
 def _spedito(logga: bool) -> str:
     """Tutto ciò che la POST fallita consegna al trasporto, come testo."""
-    registratore = Registratore()
-    opzioni = opzioni_sentry()
     web = _app_che_fallisce_scrivendo(logga)
-    scope_globale = sentry_sdk.get_global_scope()
-    client_prima = scope_globale.client
-    sentry_sdk.init(**dict(opzioni, transport=registratore))
-    try:
+    with sdk_armato() as registratore:
         web.test_client().post("/registrati", data={"first_name": NOME})
-        sentry_sdk.get_client().close()
-    finally:
-        scope_globale.set_client(client_prima)
     return "\n".join(busta.serialize().decode("utf-8") for busta in registratore.buste)
 
 
@@ -77,3 +74,38 @@ def test_un_errore_scritto_nel_log_arriva_senza_i_valori_scritti():
     spedito = _spedito(logga=True)
     assert "INSERT INTO persona" in spedito
     assert NOME not in spedito
+
+
+class _Persona(UserMixin):
+    id = "4217"
+    username = NOME
+    email = EMAIL
+
+
+def test_un_errore_non_dice_chi_era_collegato_ne_da_dove():
+    """Dalla 3 l'SDK manda di suo utente, cookie, indirizzo e intestazioni."""
+    web = Flask("prova_identita")
+    web.secret_key = "prova"
+    LoginManager(web).user_loader(lambda _id: _Persona())
+
+    @web.route("/rompi")
+    def rompi():
+        login_user(_Persona())
+        raise RuntimeError("boom")
+
+    browser = web.test_client()
+    browser.set_cookie("zona", COOKIE)
+    with sdk_armato() as registratore:
+        browser.get(
+            "/rompi",
+            headers={"User-Agent": "Browser di prova", "X-Real-Ip": f"{RETE}.7"},
+            environ_base={"REMOTE_ADDR": f"{RETE}.8"},
+        )
+
+    [evento] = registratore.eventi
+    assert "user" not in evento
+    assert "cookies" not in evento["request"]
+    assert evento["request"]["headers"]["User-Agent"] == "Browser di prova"
+    spedito = str(evento)
+    for riservato in (NOME, EMAIL, COOKIE, RETE):
+        assert riservato not in spedito
