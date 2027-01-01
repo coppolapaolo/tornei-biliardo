@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.100.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.99.1...v1.100.0) (2027-01-01)
+
+
+### Funzioni nuove
+
+* la sala di una sfida si corregge anche a partita finita ([#939](https://github.com/coppolapaolo/tornei-biliardo/issues/939)) ([f3adae0](https://github.com/coppolapaolo/tornei-biliardo/commit/f3adae030a8ec25a245711e3bd0bfaa7028f84cf))
+
 ## [1.99.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.99.0...v1.99.1) (2026-12-31)
 
 
