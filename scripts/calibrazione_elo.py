@@ -40,6 +40,8 @@ DIFFERENZE = ((0, 25), (25, 50), (50, 100), (100, 150), (150, math.inf))
 #: Triangoli già giocati da quello dei due che ne ha meno.
 ESPERIENZA = ((0, 30), (30, 100), (100, math.inf))
 RICAMPIONI = 400
+#: Sotto questo numero un divario fra categorie sarebbe solo rumore.
+MIN_TRIANGOLI_DIVARIO = 20
 
 
 class Partita(NamedTuple):
@@ -327,6 +329,30 @@ def stampa_gruppi(db: sqlite3.Connection, pool: str) -> None:
     print(f"  Gruppi collegati (giocatori): {sorted(misure, reverse=True)}")
 
 
+def _come_si_e_giocata(partita: sqlite3.Row) -> str:
+    """Con quale aiuto per il più debole, perché non tutti si possono togliere.
+
+    Il vantaggio in triangoli si sottrae dal punteggio e lascia triangoli veri.
+    Quello concordato al tavolo, di solito la wild ball, cambia il triangolo:
+    lì il divario misurato è più piccolo di quello vero.
+    """
+    if any(_campo(partita, f"player{n}_handicap") for n in (1, 2)):
+        return "triangoli"
+    return "al tavolo" if partita["con_handicap"] else "alla pari"
+
+
+def _divario(vinti: float, totale: float) -> str:
+    """I punti di ELO che spiegano questa quota di triangoli, col 95%."""
+    if totale < MIN_TRIANGOLI_DIVARIO or vinti in (0, totale):
+        return "pochi"
+    quota = vinti / totale
+    punti = motore.SCALA * math.log2(quota / (1 - quota))
+    # Delta method: quanto si muove il logaritmo per l'errore sulla quota.
+    errore = 1.96 * motore.SCALA / math.log(2)
+    errore /= math.sqrt(totale * quota * (1 - quota))
+    return f"{punti:+.0f} (+/-{errore:.0f})"
+
+
 def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
     """Le categorie a confronto: ELO medio, e le partite che l'ELO non vede."""
     nomi = {
@@ -355,15 +381,10 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
     for nome, valori in sorted(per_nome.items(), key=lambda v: -mean(v[1])):
         print(f"  {nome[:12]:12} {len(valori):3} giocatori  {mean(valori):.0f}")
 
-    contano = {
-        r["match_id"]
-        for r in db.execute(
-            "SELECT match_id FROM match_rating_history WHERE match_id IS NOT NULL"
-        )
-    }
-    coppie: Dict[Tuple[str, str, bool], List[float]] = defaultdict(lambda: [0.0] * 4)
+    coppie: Dict[Tuple[str, str, str], List[float]] = defaultdict(lambda: [0.0] * 4)
     for m in db.execute(
-        "SELECT m.* FROM match m JOIN gara g ON g.id = m.gara_id"
+        "SELECT m.*, coalesce(m.has_handicap, g.has_handicap, 0) AS con_handicap"
+        " FROM match m JOIN gara g ON g.id = m.gara_id"
         " WHERE m.status IN ('completed', 'validated')"
         " AND coalesce(g.is_prova, 0) = 0 AND coalesce(m.is_trio, 0) = 0"
         " AND coalesce(m.is_multi_set, 0) = 0"
@@ -376,25 +397,27 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
         fissate = json.loads(_campo(m, "categories_snapshot") or "{}")
         lati = []
         for uid, vinti in zip((m["player1_id"], m["player2_id"]), _vinti(m)):
-            categoria = nomi.get(fissate.get(str(uid)))
+            # Senza handicap le categorie di solito non si assegnano: vale
+            # l'ultima che il giocatore ha avuto altrove.
+            categoria = nomi.get(fissate.get(str(uid))) or ultima.get(uid)
             lati.append((categoria, uid, vinti))
         if any(c is None for c, _, _ in lati) or lati[0][0] == lati[1][0]:
             continue
         (c1, u1, v1), (c2, u2, v2) = sorted(lati, key=lambda lato: str(lato[0]))
         if v1 + v2 <= 0 or min(v1, v2) < 0 or u1 not in elo or u2 not in elo:
             continue
-        conto = coppie[(str(c1), str(c2), m["id"] in contano)]
+        conto = coppie[(str(c1), str(c2), _come_si_e_giocata(m))]
         conto[0] += 1
         conto[1] += v1 + v2
         conto[2] += v1
         conto[3] += (v1 + v2) * motore.probabilita_rack(elo[u1], elo[u2])
-    print("\nFra categorie diverse: triangoli vinti dalla prima")
-    print("(previsto = con l'ELO di oggi)")
-    for (c1, c2, conta), (quante, n, vinti, previsti) in sorted(coppie.items()):
+    print("\nFra categorie diverse: triangoli vinti dalla prima, e divario in ELO")
+    print("(previsto = con l'ELO di oggi; al tavolo = il divario vero e' maggiore)")
+    for (c1, c2, modo), (quante, n, vinti, previsti) in sorted(coppie.items()):
         print(
-            f"  {c1[:8]}-{c2[:8]} {'in ELO' if conta else 'fuori '}"
-            f" {quante:3.0f} partite"
-            f" {n:4.0f} tr.  previsto {previsti / n:.0%}  vinti {vinti / n:.0%}"
+            f"  {c1[:8]}-{c2[:8]} {modo:9} {quante:3.0f} partite {n:4.0f} tr."
+            f"  previsto {previsti / n:.0%}  vinti {vinti / n:.0%}"
+            f"  divario {_divario(vinti, n)}"
         )
 
 
