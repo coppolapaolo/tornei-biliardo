@@ -112,6 +112,14 @@ blocks:
 
   - type: text
     text: >-
+      With the handicap **in racks, by Elo** the level does something else: it
+      says where each player starts from when the app works out their strength.
+      Each level is worth 100 points, and the competition can set another
+      number. The more matches somebody has played against other categories, the
+      less their starting point counts.
+
+  - type: text
+    text: >-
       In the **Categories** list every new entry already suggests the next
       level: add A, B and C in this order and they get 1, 2 and 3. If the
       number is not right, change it before adding. A category created by
@@ -200,7 +208,7 @@ blocks:
       - q: "I left somebody without a category: what happens?"
         a: "Their matches do not count towards the rating, just as before categories existed. \"I don't know\" is not the same as \"same level\": the app does not guess."
       - q: "Do categories change the score of a match?"
-        a: "It depends on the type of handicap. If it is agreed at the table, no: the app neither adds nor removes racks, and categories only decide which matches count towards the rating. If it is in racks, yes: the lower-category player starts from +1 for every level of difference."
+        a: "It depends on the type of handicap. If it is agreed at the table, no: the app neither adds nor removes racks, and categories only decide which matches count towards the rating. If it is in racks by category, yes: the lower-category player starts from +1 for every level of difference. If it is in racks by Elo, the category is where the calculation starts, and then the matches played count."
       - q: "Do I have to reassign them for every competition in the championship?"
         a: "No: at the next competition each player's category comes back automatically. You only correct whoever has moved up or down in the meantime."
       - q: "What order do they appear in?"

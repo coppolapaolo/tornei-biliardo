@@ -57,6 +57,9 @@ ETICHETTE: Dict[str, object] = {
     "is_race_to_sets": _l("Si vince al numero di set"),
     "has_handicap": _l("Handicap"),
     "handicap_type": _l("Tipo di handicap"),
+    "handicap_points_per_level": _l("Punti di Elo per livello di categoria"),
+    # Il vantaggio di una partita, corretto da chi dirige (ADR-131).
+    "vantaggio": _l("Vantaggio di partenza"),
     "time_limit_minutes": _l("Limite di tempo per partita"),
     "start_rule": _l("Chi apre"),
     "break_rule": _l("Chi spacca"),
@@ -223,6 +226,7 @@ def _valori_noti() -> Dict[str, Dict[str, object]]:
         "handicap_type": {
             "al_tavolo": _l("concordato al tavolo"),
             "triangoli": _l("in triangoli, per categoria"),
+            "triangoli_elo": _l("in triangoli, per Elo"),
         },
         "group_seeding": {
             "sorteggio": _l("a sorteggio"),
@@ -267,7 +271,11 @@ def valore(campo: str, grezzo: str | None) -> str:
         return esercizio.get_display_name() if esercizio else grezzo
     if campo == "gestore" and not grezzo:
         return _("nessuno")
-    if campo == "spareggio" and grezzo:
+    if campo == "handicap_points_per_level" and not grezzo:
+        from models.rating.forza import PUNTI_PER_LIVELLO
+
+        grezzo = str(PUNTI_PER_LIVELLO)
+    if campo in ("spareggio", "vantaggio") and grezzo:
         punteggi = (voce.split(":") for voce in grezzo.split(","))
         return " · ".join(f"{valore('giocatore', chi)} {p}" for chi, p in punteggi)
     if campo in ("giocatore", "gestore") and grezzo:

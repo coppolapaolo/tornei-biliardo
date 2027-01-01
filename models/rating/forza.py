@@ -19,6 +19,10 @@ from typing import Dict, Mapping
 
 from . import rack_engine
 
+#: Quanto vale un livello di categoria se la gara non dice altro. Misurato il
+#: 2027-01-01 sulle gare vere: fra 34 e 158 punti fra un B e un C alla pari.
+PUNTI_PER_LIVELLO = 100
+
 
 class Forze:
     """Le forze dei giocatori, aggiornate una partita alla volta."""

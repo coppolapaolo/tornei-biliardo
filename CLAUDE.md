@@ -642,6 +642,7 @@ Puntatori: il dettaglio sta nel documento, qui c'è solo a cosa serve.
 | [128](docs/adr/ADR-128-statistiche-di-chi-dirige.md) | la sezione **«Direzioni»** delle statistiche, per chi ha concluso una gara sua: chi torna, chi manca, quanto durano le serate, quando ci si iscrive, il voto; le finali a inviti restano fuori, le ore si leggono solo se credibili, la linea del voto ha un punto ogni tre giudizi |
 | [129](docs/adr/ADR-129-come-va-una-sala.md) | **«Come va»** una sala, solo per chi la gestisce e l'amministratore: legge le presenze di `models/kpi/presenze.py`, nell'ora italiana, e **non mostra nomi di giocatori**; il mese in corso si confronta con gli stessi giorni di quello prima |
 | [130](docs/adr/ADR-130-unire-e-cancellare-le-sale.md) | due sale **si uniscono** (`models/location/unione.py`): tutto passa a quella che resta, e la scheda di quella non cambia; che cosa spostare lo dicono le chiavi esterne (`models/shared/riferimenti.py`) più il nome in `location`; si **cancella** solo una sala a cui non si appoggia niente, altrimenti si disattiva |
+| [131](docs/adr/ADR-131-handicap-in-triangoli-per-elo.md) | l'handicap in triangoli **per ELO**: il +n che porta la partita più vicino al 50%, dalla **forza per l'handicap** (`models/rating/forza.py`), che rigioca le stesse partite partendo dalla categoria e non si salva; l'ELO pubblico non si tocca e conta `racks_won`; `Match.handicap_type` è il tipo con cui la partita è nata; il direttore corregge il vantaggio prima del primo triangolo |
 
 ---
 

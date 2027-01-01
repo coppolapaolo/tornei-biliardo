@@ -181,7 +181,7 @@ hints:
 
   - id: gara.tipo_di_handicap
     label: "Tipo di handicap"
-    short: "Al tavolo: il vantaggio lo concordate voi. In triangoli: chi è di categoria inferiore parte da +1 per ogni livello di differenza."
+    short: "Al tavolo: il vantaggio lo concordate voi. Per categoria: +1 triangolo per ogni livello di differenza. Per Elo: il vantaggio che porta la partita più vicino al 50%."
     anchor: gara-tipo-di-handicap
     screens: [admin.competition.create_gara_standalone, admin.competition.edit_gara, admin.campionato.campionato_detail]
     page: formati_di_gioco

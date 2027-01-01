@@ -9,17 +9,28 @@
      una casella o un menu a tre voci
    - handicap_id: id del menu (default `handicap_type`)
    - handicap_tipo: il valore scelto (default «al tavolo»)
+   - handicap_punti: i punti di Elo per livello, per il tipo «per Elo» (ADR-131)
    - handicap_ereditato: cosa vuol dire la voce «eredita» del menu #}
 {% set _da = handicap_da|default('has_handicap') %}
 {% set _id = handicap_id|default('handicap_type') %}
+{% set _punti = handicap_punti|default(none) %}
 {% set _tipo = handicap_tipo|default(none) or HandicapType.AL_TAVOLO.value %}
 <div class="mb-3" id="{{ _id }}_campo">
   <label for="{{ _id }}" class="form-label" data-help="gara-tipo-di-handicap">{{ _('Tipo di handicap') }}</label>
   <select class="form-select" id="{{ _id }}" name="handicap_type">
     <option value="{{ HandicapType.AL_TAVOLO.value }}"{% if _tipo == HandicapType.AL_TAVOLO.value %} selected{% endif %}>{{ _('Concordato al tavolo') }}</option>
     <option value="{{ HandicapType.TRIANGOLI.value }}"{% if _tipo == HandicapType.TRIANGOLI.value %} selected{% endif %}>{{ _('In triangoli, per categoria') }}</option>
+    <option value="{{ HandicapType.TRIANGOLI_ELO.value }}"{% if _tipo == HandicapType.TRIANGOLI_ELO.value %} selected{% endif %}>{{ _('In triangoli, per Elo') }}</option>
   </select>
-  <small class="text-muted">{{ _('In triangoli, chi è di categoria inferiore parte da +1 per ogni livello di differenza. Serve un numero esatto di triangoli; il livello si scrive nell’elenco «Categorie».') }}</small>
+  <small class="text-muted" data-tipi="{{ HandicapType.AL_TAVOLO.value }} {{ HandicapType.TRIANGOLI.value }}">{{ _('In triangoli, chi è di categoria inferiore parte da +1 per ogni livello di differenza. Serve un numero esatto di triangoli; il livello si scrive nell’elenco «Categorie».') }}</small>
+  <div data-tipi="{{ HandicapType.TRIANGOLI_ELO.value }}">
+    <small class="text-muted">{{ _('Il più debole dei due parte col vantaggio che porta la partita più vicino al 50%%. Lo calcola l’app dalle partite già giocate; prima che si giochi puoi cambiarlo. Serve un numero esatto di triangoli, e la categoria di ogni iscritto.') }}</small>
+    <label for="{{ _id }}_punti" class="form-label mt-2">{{ _('Punti di Elo per livello di categoria') }}</label>
+    <input type="number" class="form-control" id="{{ _id }}_punti" name="handicap_points_per_level"
+           value="{{ _punti if _punti is not none else '' }}" min="0" max="400" step="1" inputmode="numeric"
+           placeholder="{{ PUNTI_PER_LIVELLO }}">
+    <small class="text-muted">{{ _('Quanto è più forte, in partenza, chi è di un livello sopra. Vuoto: %(n)s.', n=PUNTI_PER_LIVELLO) }}</small>
+  </div>
 </div>
 <script>
   (function () {
@@ -32,7 +43,15 @@
         ? !comando.checked
         : !(comando.value === 'true' || (comando.value === '' && ereditato));
     }
+    const tipo = campo.querySelector('select');
+    function aggiornaTipo() {
+      campo.querySelectorAll('[data-tipi]').forEach(function (el) {
+        el.hidden = !el.dataset.tipi.split(' ').includes(tipo.value);
+      });
+    }
     comando.addEventListener('change', aggiorna);
+    tipo.addEventListener('change', aggiornaTipo);
     aggiorna();
+    aggiornaTipo();
   })();
 </script>

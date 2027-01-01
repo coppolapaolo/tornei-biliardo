@@ -3406,6 +3406,9 @@ msgstr ""
 msgid "Cambia i tuoi giorni"
 msgstr ""
 
+msgid "Cambia il vantaggio"
+msgstr ""
+
 msgid "Cambia la scheda"
 msgstr ""
 
@@ -3889,6 +3892,9 @@ msgstr ""
 msgid ""
 "Chi organizza non ha ancora %(giudizi)s giudizi: le partite entrano "
 "nell'ELO a quella data, se la gara non viene contestata."
+msgstr ""
+
+msgid "Chi parte avanti"
 msgstr ""
 
 #, python-format
@@ -8260,6 +8266,10 @@ msgid ""
 "%(max)s."
 msgstr ""
 
+#, python-format
+msgid "I punti per livello vanno da 0 a %(max)s."
+msgstr ""
+
 msgid ""
 "I qualificati ricevono l’invito e le configurazioni si bloccano. Data e "
 "scadenza restano modificabili fino all’avvio della gara."
@@ -8563,6 +8573,13 @@ msgstr ""
 msgid "Il livello deve essere un numero"
 msgstr ""
 
+msgid ""
+"Il livello dice da quanto parte ogni giocatore nel calcolo della forza: "
+"più partite ha giocato contro altre categorie, meno conta. Senza "
+"categoria, o senza livello, il turno non parte. Un cambio vale dal turno "
+"successivo."
+msgstr ""
+
 #, python-format
 msgid "Il livello va da %(min)s a %(max)s"
 msgstr ""
@@ -8690,6 +8707,14 @@ msgid "Il percorso della gara, turno per turno"
 msgstr ""
 
 msgid "Il peso del playoff è un intero maggiore di zero."
+msgstr ""
+
+#, python-format
+msgid ""
+"Il più debole dei due parte col vantaggio che porta la partita più vicino"
+" al 50%%. Lo calcola l’app dalle partite già giocate; prima che si giochi"
+" puoi cambiarlo. Serve un numero esatto di triangoli, e la categoria di "
+"ogni iscritto."
 msgstr ""
 
 msgid "Il playoff decide la classifica finale del campionato."
@@ -9262,6 +9287,13 @@ msgstr ""
 msgid "Il turno torna a valere zero e l'esercizio torna da registrare."
 msgstr ""
 
+msgid "Il vantaggio si cambia solo prima del primo triangolo."
+msgstr ""
+
+#, python-format
+msgid "Il vantaggio va da 0 a %(max)s triangoli."
+msgstr ""
+
 msgid "Il video lo scrivono i giocatori della partita e i direttori della gara."
 msgstr ""
 
@@ -9610,6 +9642,9 @@ msgid ""
 "In triangoli, chi è di categoria inferiore parte da +1 per ogni livello "
 "di differenza. Serve un numero esatto di triangoli; il livello si scrive "
 "nell’elenco «Categorie»."
+msgstr ""
+
+msgid "In triangoli, per Elo"
 msgstr ""
 
 msgid "In triangoli, per categoria"
@@ -15075,6 +15110,9 @@ msgstr ""
 msgid "Punti SSR di %(name)s"
 msgstr ""
 
+msgid "Punti di Elo per livello di categoria"
+msgstr ""
+
 msgid "Punti e linee standard"
 msgstr ""
 
@@ -15465,6 +15503,10 @@ msgid "Quanto tempo hai?"
 msgstr ""
 
 msgid "Quanto è difficile"
+msgstr ""
+
+#, python-format
+msgid "Quanto è più forte, in partenza, chi è di un livello sopra. Vuoto: %(n)s."
 msgstr ""
 
 msgid "Quarti"
@@ -17237,6 +17279,9 @@ msgstr ""
 msgid "Scegli che cosa vuoi ottenere."
 msgstr ""
 
+msgid "Scegli chi dei due parte in vantaggio."
+msgstr ""
+
 msgid "Scegli chi hai davanti prima di iniziare."
 msgstr ""
 
@@ -17476,6 +17521,9 @@ msgid "Scrivi perché: servirà in caso di contestazioni"
 msgstr ""
 
 msgid "Scrivi prima che cosa estrae l'app e come si conta un colpo."
+msgstr ""
+
+msgid "Scrivi quanti triangoli di vantaggio."
 msgstr ""
 
 msgid ""
@@ -20052,6 +20100,9 @@ msgstr ""
 msgid "Triangoli Totali Giocati:"
 msgstr ""
 
+msgid "Triangoli di vantaggio"
+msgstr ""
+
 msgid "Triangoli giocati"
 msgstr ""
 
@@ -21055,6 +21106,9 @@ msgid ""
 "finché il primo turno non è partito."
 msgstr ""
 
+msgid "Vale solo per questa partita. Il cambio resta nella storia della gara."
+msgstr ""
+
 #, python-format
 msgid "Valgono dal turno %(n)s."
 msgstr ""
@@ -21108,6 +21162,9 @@ msgid "Valuta il passaggio"
 msgstr ""
 
 msgid "Valuta il passaggio di livello"
+msgstr ""
+
+msgid "Vantaggio di partenza"
 msgstr ""
 
 msgid "Variante non riconosciuta"
@@ -22643,6 +22700,9 @@ msgstr ""
 msgid "in scheda"
 msgstr ""
 
+msgid "in triangoli, per Elo"
+msgstr ""
+
 msgid "in triangoli, per categoria"
 msgstr ""
 
@@ -23912,6 +23972,15 @@ msgstr ""
 msgid ""
 "sì, in triangoli: chi è di categoria inferiore parte in vantaggio di un "
 "triangolo per ogni livello di differenza, e il vantaggio conta nella "
+"differenza triangoli"
+msgstr ""
+
+#, python-format
+msgid ""
+"sì, in triangoli: il vantaggio di partenza è quello che porta la partita "
+"più vicino al 50%%, secondo la forza dei due giocatori. La forza si "
+"calcola dalle partite già giocate, come l'Elo, ma ognuno parte dalla sua "
+"categoria: ogni livello vale %(punti)s punti. Il vantaggio conta nella "
 "differenza triangoli"
 msgstr ""
 

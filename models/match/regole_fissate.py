@@ -25,7 +25,8 @@ anche le partite già giocate. Per quello ci sono `correggi_categoria` e
 from __future__ import annotations
 
 import json
-from typing import Any, Dict, Iterable, Optional
+from functools import lru_cache
+from typing import Any, Callable, Dict, Iterable, Optional
 
 from sqlalchemy import event
 from sqlalchemy.orm import Session
@@ -84,7 +85,7 @@ def fissa_categorie(session: Session, match: Any, extra_ids: Iterable[int] = ())
     _scrivi_categorie(match, esistenti)
 
 
-def fissa_regole(session: Session, match: Any) -> None:
+def fissa_regole(session: Session, match: Any, forze_di: Callable[[Any], Any]) -> None:
     """Riempie le regole ancora vuote con quelle effettive della gara."""
     from models.competition.models import Gara
     from models.match.handicap_triangoli import fissa_vantaggio
@@ -104,6 +105,8 @@ def fissa_regole(session: Session, match: Any) -> None:
         match.discipline = gara.discipline
     if match.has_handicap is None:
         match.has_handicap = gara.effective_has_handicap
+    if match.handicap_type is None:
+        match.handicap_type = gara.handicap_type
     if match.start_rule is None:
         match.start_rule = gara.effective_start_rule.value
     if match.break_rule is None:
@@ -128,7 +131,7 @@ def fissa_regole(session: Session, match: Any) -> None:
         )
     fissa_categorie(session, match)
     # Dopo le categorie, da cui dipende.
-    fissa_vantaggio(session, match, gara)
+    fissa_vantaggio(session, match, gara, forze_di)
 
 
 def correggi_categoria(gara_id: int, user_id: int, categoria_id: Optional[int]) -> int:
@@ -188,10 +191,14 @@ def _prima_del_flush(session: Session, _flush_context, _instances) -> None:
     nuove = [obj for obj in session.new if isinstance(obj, (Match, TrioMatch))]
     if not nuove:
         return
+    from models.rating.forza_service import forze_per_la_gara
+
+    # Le partite di un turno nascono insieme: le forze si calcolano una volta.
+    forze_di = lru_cache(maxsize=None)(forze_per_la_gara)
     with session.no_autoflush:
         for obj in nuove:
             if isinstance(obj, Match):
-                fissa_regole(session, obj)
+                fissa_regole(session, obj, forze_di)
         for obj in nuove:
             if isinstance(obj, TrioMatch):
                 match = obj.match or (

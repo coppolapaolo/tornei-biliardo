@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-31 18:31 UTC
+> Last updated: 2027-01-01 21:40 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -383,6 +383,7 @@
 | `is_race_to_sets` | BOOLEAN | YES |  | True |  |
 | `has_handicap` | BOOLEAN | YES |  |  |  |
 | `handicap_type` | VARCHAR(20) | NO |  | al_tavolo |  |
+| `handicap_points_per_level` | INTEGER | YES |  |  |  |
 | `time_limit_minutes` | INTEGER | YES |  |  |  |
 | `start_rule` | VARCHAR(20) | YES |  |  |  |
 | `break_rule` | VARCHAR(20) | YES |  |  |  |
@@ -531,6 +532,7 @@
 | `has_handicap` | BOOLEAN | YES |  |  |  |
 | `player1_handicap` | INTEGER | YES |  | 0 |  |
 | `player2_handicap` | INTEGER | YES |  | 0 |  |
+| `handicap_type` | VARCHAR(20) | YES |  |  |  |
 | `handicap_explanation` | VARCHAR(255) | YES |  |  |  |
 | `start_rule` | VARCHAR(20) | YES |  |  |  |
 | `break_rule` | VARCHAR(20) | YES |  |  |  |

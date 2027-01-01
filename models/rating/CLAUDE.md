@@ -81,7 +81,13 @@ muovono i rating in modo diverso. Scala di FargoRate (100 punti), partenza
 
 Con lo stesso motore `forza.py` calcola la **forza per l'handicap**: le stesse
 partite, ma ognuno parte dalla propria categoria. È un conto a parte, puro, che
-non scrive niente e non tocca i pool.
+non scrive niente e non tocca i pool. Le partenze e le partite da cui impara le
+sceglie `forza_service.py`; il vantaggio che ne esce è dell'handicap in
+triangoli per ELO (ADR-131).
+
+I triangoli vinti si leggono da `Match.racks_won`, mai da `player*_score`: con
+quell'handicap anche due pari categoria possono partire con un vantaggio, e il
+punteggio lo comprende.
 
 ---
 

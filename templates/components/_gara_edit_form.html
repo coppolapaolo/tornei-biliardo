@@ -216,7 +216,7 @@
       <div class="form-text">{{ _("Le partite con handicap non aggiornano il rating Elo quando i giocatori sono di categorie diverse.") }}</div>
     </div>
 
-{% with handicap_tipo=gara.handicap_type, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
+{% with handicap_tipo=gara.handicap_type, handicap_punti=gara.handicap_points_per_level, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
 {% include "components/_campo_tipo_handicap.html" %}
 {% endwith %}
 

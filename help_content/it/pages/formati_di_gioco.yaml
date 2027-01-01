@@ -133,7 +133,7 @@ blocks:
       Quando una gara ammette livelli molto diversi, il direttore può dichiarare
       che si gioca **con handicap**: il giocatore di categoria inferiore parte
       con un vantaggio, così la partita resta incerta. Il direttore sceglie
-      fra due tipi.
+      fra tre tipi.
 
   - type: options
     items:
@@ -150,13 +150,22 @@ blocks:
           esempio 4 a 3. Il vantaggio conta nella differenza triangoli, e se si
           finisce pari nessuno prende la vittoria. Il segnapunti lo ricorda con
           una riga: «parte da +2».
+      - name: "In triangoli, per Elo"
+        text: >-
+          Il più debole dei due parte con il vantaggio che porta la partita **più
+          vicino al 50%**. Lo calcola l'app dalla **forza** dei due: le stesse
+          partite dell'Elo, ma ognuno parte dalla sua categoria. Può esserci
+          anche fra due della stessa categoria. Il resto è come nel tipo «per
+          categoria»: si giocano tutti i triangoli e il vantaggio conta nella
+          differenza. L'Elo che vedi nel profilo non cambia.
 
   - type: note
     tone: info
     text: >-
       In una gara con handicap il **rating** si aggiorna solo nelle partite fra
       giocatori della stessa [categoria](/aiuto/organizzare/categorie): lì nessuno concede
-      nulla, quindi il risultato dice davvero chi è più forte. Fra categorie
+      nulla, e se c'è un vantaggio in triangoli l'app lo toglie dal conto:
+      il risultato dice davvero chi è più forte. Fra categorie
       diverse — o quando la categoria non è stata assegnata — il rating resta
       fermo, perché il punteggio è alterato per costruzione. Le classifiche
       della gara usano invece normalmente i punteggi effettivi, handicap

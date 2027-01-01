@@ -10,7 +10,7 @@ from typing import Any, Optional, TYPE_CHECKING
 from sqlalchemy import event, inspect
 
 from models.base import db, TimestampMixin, utc_now
-from models.status_enum import MatchStatus, Discipline
+from models.status_enum import Discipline, HandicapType, MatchStatus
 from .base_match import BaseMatchMixin
 
 if TYPE_CHECKING:
@@ -180,6 +180,10 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
     # `start_scores`; lo scrive `handicap_triangoli.fissa_vantaggio`.
     player1_handicap = db.Column(db.Integer, default=0)
     player2_handicap = db.Column(db.Integer, default=0)
+    # Il tipo di handicap della gara quando la partita è nata (ADR-131): quello
+    # scritto sulla gara può cambiare fra un turno e l'altro. NULL = nata prima
+    # della colonna.
+    handicap_type = db.Column(db.String(20), nullable=True)
     # NB: c'era una `handicap_rule_id` con FK verso `handicap_rule`, tolta con
     # quella tabella (ADR-049). Sui DB con SQLite < 3.35 la colonna sopravvive
     # sul disco, orfana: non essendo dichiarata qui, SQLAlchemy non la
@@ -391,15 +395,44 @@ class Match(db.Model, TimestampMixin, BaseMatchMixin):
         return (self.player1_score or 0, self.player2_score or 0) != self.start_scores
 
     @property
+    def handicap_in_triangoli(self) -> bool:
+        """Il vantaggio lo ha dato l'app, in triangoli (ADR-095, ADR-131).
+
+        Delle partite nate prima di `handicap_type` lo dice il vantaggio: le
+        categorie diverse ne danno sempre uno.
+        """
+        if not self.has_handicap:
+            return False
+        if self.handicap_type is None:
+            return any(self.start_scores)
+        return HandicapType(self.handicap_type).in_triangoli
+
+    @property
+    def head_start_editable(self) -> bool:
+        """Il vantaggio si può ancora correggere (ADR-131): niente è segnato."""
+        return bool(
+            self.handicap_in_triangoli
+            and not (self.is_bye or self.is_trio or self.is_multi_set)
+            and not self.effective_is_race_to
+            and not MatchStatus.is_finished(self.status)
+            and not self.has_scored_racks
+        )
+
+    @property
     def racks_won(self) -> tuple[int, int]:
         """I triangoli vinti sul tavolo: il punteggio senza il vantaggio.
 
         Una partita persa a tavolino prima di cominciare finisce ``r``–0, un
-        punteggio che il vantaggio non lo comprende: è la sola che si chiude
-        sotto il limite.
+        punteggio che il vantaggio non lo comprende. Sotto il limite si chiude
+        anche la partita interrotta a tempo, ma quella si è giocata.
         """
         score1, score2 = self.player1_score or 0, self.player2_score or 0
-        if MatchStatus.is_finished(self.status) and score1 + score2 < self.score_limit:
+        sotto_il_limite = score1 + score2 < self.score_limit
+        if (
+            MatchStatus.is_finished(self.status)
+            and sotto_il_limite
+            and not self.closed_on_time
+        ):
             return score1, score2
         start1, start2 = self.start_scores
         return score1 - start1, score2 - start2

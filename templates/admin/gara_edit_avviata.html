@@ -172,7 +172,7 @@
       </select>
     </div>
     <div style="max-width:320px">
-{% with handicap_tipo=gara.handicap_type, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
+{% with handicap_tipo=gara.handicap_type, handicap_punti=gara.handicap_points_per_level, handicap_ereditato=gara.campionato and gara.campionato.has_handicap %}
 {% include "components/_campo_tipo_handicap.html" %}
 {% endwith %}
     </div>

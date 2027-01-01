@@ -22,6 +22,9 @@
         <button type="button" class="btn btn-secondary w-100" id="menuPartitaCorreggi">
           <i class="fas fa-pen"></i> {{ _('Correggi il risultato') }}
         </button>
+        <button type="button" class="btn btn-secondary w-100" id="menuPartitaVantaggio" hidden>
+          <i class="fas fa-scale-balanced"></i> {{ _('Cambia il vantaggio') }}
+        </button>
         {# Il ritiro di un giocatore: un comando per giocatore, creato da
            `apriMenuPartita` dagli attributi della card. #}
         <div class="c7-stack c7-menu-ritiri" id="menuPartitaRitiri" hidden></div>
@@ -42,6 +45,34 @@
         <div class="c7-nota" id="menuPartitaBloccata" hidden>
           {{ _('Il turno dopo è già avviato: questa partita non si riapre più.') }}
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Il foglio «Vantaggio di partenza» (ADR-131): si cambia finché non si è
+   segnato niente. Lo riempie `apriVantaggio` (`_scripts.html`). #}
+<div class="modal fade c7-sheet" id="vantaggioModal" tabindex="-1" aria-labelledby="vantaggioTitolo">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="c7-sheet__grip" aria-hidden="true"></div>
+        <h3 class="modal-title" id="vantaggioTitolo">{{ _('Vantaggio di partenza') }}</h3>
+        <div class="c7-sheet__sub" id="vantaggioSotto"></div>
+      </div>
+      <div class="modal-body c7-stack">
+        <div>
+          <label for="vantaggioChi" class="form-label">{{ _('Chi parte avanti') }}</label>
+          <select class="form-select" id="vantaggioChi"></select>
+        </div>
+        <div>
+          <label for="vantaggioTriangoli" class="form-label">{{ _('Triangoli di vantaggio') }}</label>
+          <input type="number" class="form-control" id="vantaggioTriangoli" min="0" step="1" inputmode="numeric">
+        </div>
+        <div class="c7-nota">{{ _('Vale solo per questa partita. Il cambio resta nella storia della gara.') }}</div>
+        <button type="button" class="btn btn-primary w-100" id="vantaggioConferma">
+          <i class="fas fa-check"></i> {{ _('Cambia il vantaggio') }}
+        </button>
       </div>
     </div>
   </div>

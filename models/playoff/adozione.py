@@ -91,6 +91,7 @@ _CAMPI_CONFRONTO = (
     "classification_system",
     "has_handicap",
     "handicap_type",
+    "handicap_points_per_level",
     "time_limit_minutes",
     "min_participants",
     "max_participants",

@@ -586,9 +586,9 @@ class WithdrawPolicy(_StrEnum):
 
 
 class HandicapType(_StrEnum):
-    """Come funziona l'handicap di una gara che ce l'ha (ADR-095).
+    """Come funziona l'handicap di una gara che ce l'ha (ADR-095, ADR-131).
 
-    Persistito: ``gara.handicap_type``.
+    Persistito: ``gara.handicap_type``, e ``match.handicap_type`` per la partita.
     """
 
     #: Se lo accordano i giocatori al tavolo: l'app non lo calcola.
@@ -596,6 +596,14 @@ class HandicapType(_StrEnum):
     #: Chi è di categoria inferiore parte in vantaggio di un triangolo per
     #: livello di differenza.
     TRIANGOLI = "triangoli"
+    #: Il più debole parte in vantaggio di quanto porta la partita vicino al
+    #: 50%, secondo la forza dei due (`models/rating/forza.py`, ADR-131).
+    TRIANGOLI_ELO = "triangoli_elo"
+
+    @property
+    def in_triangoli(self) -> bool:
+        """Il vantaggio lo dà l'app, e i triangoli giocati sono veri."""
+        return self is not HandicapType.AL_TAVOLO
 
 
 def choices(enum_cls: Type[E]) -> Tuple[str, ...]:

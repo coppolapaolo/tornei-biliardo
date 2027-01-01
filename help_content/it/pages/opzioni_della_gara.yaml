@@ -166,16 +166,26 @@ blocks:
           handicap.
         hint: gara.handicap
       - name: "Tipo di handicap"
-        values: "concordato al tavolo · in triangoli, per categoria · predefinito al tavolo"
+        values: "concordato al tavolo · in triangoli, per categoria · in triangoli, per Elo · predefinito al tavolo"
         text: >-
           **Concordato al tavolo**: il vantaggio lo decidete voi e l'app non
           toglie né aggiunge triangoli. **In triangoli, per categoria**: chi è
           di categoria inferiore parte da +1 per ogni livello di differenza, e
-          il punteggio comincia da lì. Serve un numero **esatto** di triangoli;
-          non si usa con i set, con il trio o con un tabellone. Prima di
+          il punteggio comincia da lì. **In triangoli, per Elo**: il più debole
+          parte con il vantaggio che porta la partita più vicino al 50%, e prima
+          del primo triangolo puoi cambiarlo dal menu della partita, con
+          **Cambia il vantaggio**. Questi due tipi vogliono un numero **esatto**
+          di triangoli; non si usano con i set, con il trio o con un tabellone. Prima di
           avviare, ogni iscritto deve avere la categoria e ogni categoria il
           suo [livello](/aiuto/organizzare/categorie).
         hint: gara.tipo_di_handicap
+      - name: "Punti di Elo per livello di categoria"
+        values: "da 0 a 400 · vuoto = 100 · solo con l'handicap in triangoli, per Elo"
+        text: >-
+          Quanto è più forte, in partenza, chi è di un livello sopra. Alza il
+          numero se vedi che le categorie superiori vincono troppo spesso,
+          abbassalo nel caso contrario. Un cambio a gara avviata vale dal turno
+          successivo.
       - name: "Limite di tempo per partita"
         values: "facoltativo · da 1 a 600 minuti · vuoto = nessun limite"
         text: >-
@@ -299,7 +309,7 @@ blocks:
           Se attivo, si giocano **sempre** tutti i triangoli indicati, anche
           quando il risultato è già deciso. Serve quando conta il totale dei
           triangoli e non chi vince, cioè con il sistema di classifica
-          «Triangoli», e con l'handicap in triangoli per categoria. Con un
+          «Triangoli», e con l'handicap in triangoli. Con un
           numero pari, la partita può finire in parità. Sui formati a tabellone
           la casella non compare: si gioca sempre a chi arriva prima, e al suo
           posto c'è una nota che spiega il perché.
@@ -397,4 +407,4 @@ blocks:
       - q: "Perché non riesco a selezionare «Trio»?"
         a: "Il trio è possibile solo per distanze fra 2 e 7 e non con le strategie a tabellone. Se la distanza è fuori da quell'intervallo, l'opzione non è disponibile."
       - q: "L'handicap incide sulle classifiche?"
-        a: "Sì: la classifica usa i punteggi effettivi, handicap compreso: nel tipo «In triangoli» il vantaggio di partenza conta anche nella differenza triangoli. Il rating personale invece si muove solo nelle partite fra giocatori della stessa categoria."
+        a: "Sì: la classifica usa i punteggi effettivi, handicap compreso: nei tipi «In triangoli» il vantaggio di partenza conta anche nella differenza triangoli. Il rating personale invece si muove solo nelle partite fra giocatori della stessa categoria."

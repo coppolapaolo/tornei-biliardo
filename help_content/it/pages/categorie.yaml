@@ -113,6 +113,13 @@ blocks:
 
   - type: text
     text: >-
+      Con l'handicap **in triangoli, per Elo** il livello serve a un'altra cosa:
+      dice da dove parte ogni giocatore nel calcolo della forza. Ogni livello
+      vale 100 punti, e nella gara puoi scrivere un altro numero. Più partite
+      uno ha giocato contro altre categorie, meno conta da dove è partito.
+
+  - type: text
+    text: >-
       Nell'elenco **Categorie** ogni voce nuova propone già il livello
       successivo: aggiungi A, B e C in quest'ordine e hanno 1, 2 e 3. Se il
       numero non va bene, cambialo prima di aggiungere. Una categoria nata
@@ -201,7 +208,7 @@ blocks:
       - q: "Ho lasciato qualcuno senza categoria: cosa succede?"
         a: "Le sue partite non contano per il rating, come accadeva prima che le categorie esistessero. «Non lo so» non equivale a «sono dello stesso livello»: l'app non tira a indovinare."
       - q: "Le categorie cambiano il punteggio delle partite?"
-        a: "Dipende dal tipo di handicap. Se è concordato al tavolo no: l'app non toglie né aggiunge triangoli, e le categorie decidono solo quali partite contano per il rating. Se è in triangoli sì: chi è di categoria inferiore parte da +1 per ogni livello di differenza."
+        a: "Dipende dal tipo di handicap. Se è concordato al tavolo no: l'app non toglie né aggiunge triangoli, e le categorie decidono solo quali partite contano per il rating. Se è in triangoli per categoria sì: chi è di categoria inferiore parte da +1 per ogni livello di differenza. Se è in triangoli per Elo, la categoria è il punto di partenza del calcolo, e poi contano le partite giocate."
       - q: "Devo riassegnarle a ogni gara del campionato?"
         a: "No: alla gara successiva la categoria di ogni giocatore si ripropone da sola. Correggi solo chi nel frattempo è cambiato di categoria."
       - q: "In che ordine compaiono?"

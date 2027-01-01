@@ -7,12 +7,15 @@ Supports both standard 1v1 matches and Trio matches (treated as multi-way compar
 
 import math
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 from models.rating.models import RatingSystem, PlayerRating, MatchRatingHistory
 from models.match.models import Match, TrioMatch
-from models.rating.eligibility import RatingEligibility
+from models.rating.eligibility import CategoriaIndex, RatingEligibility
 from models.base import db, utc_now
 import logging
+
+if TYPE_CHECKING:
+    from models.organizzatore.garanzia import IndiceGaranzia
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +119,7 @@ class RatingCalculationService:
             )
             return
 
-        rack1, rack2 = RatingCalculationService._triangoli(individual_match)
+        rack1, rack2 = RatingCalculationService.triangoli_vinti(individual_match)
         RatingCalculationService._process_two_player(
             individual_match.player1_id,
             individual_match.player2_id,
@@ -126,6 +129,34 @@ class RatingCalculationService:
             individual_match_id=individual_match.id,
             rating=rating,
         )
+
+    @staticmethod
+    def storia_delle_gare() -> Tuple[List[Match], CategoriaIndex, "IndiceGaranzia"]:
+        """Le partite di gara concluse, nell'ordine in cui muovono l'ELO.
+
+        Con gli indici che `RatingEligibility` vuole per non fare due letture
+        a partita: le categorie e le gare che attendono la garanzia.
+        """
+        from models.organizzatore.garanzia import IndiceGaranzia, momento_elo
+        from models.status_enum import MatchStatus
+
+        matches = Match.query.filter(
+            Match.status.in_(MatchStatus.finished_values())
+        ).all()
+        categorie = RatingEligibility.build_index(matches)
+        # La gara che attendeva la garanzia (ADR-093) entra alla scadenza
+        # dell'attesa, non quando le partite si sono chiuse: è lì che
+        # `rendi_definitive` la applica dal vivo. Per tutte le altre l'ordine
+        # è quello di sempre, `ended_at` e poi id, coi vuoti in testa come li
+        # mette SQLite.
+        garanzia = IndiceGaranzia.per_le_partite(matches)
+
+        def _ordine(m):
+            quando = momento_elo(m, m.ended_at, garanzia)
+            return (quando is not None, quando or datetime.min, m.id)
+
+        matches.sort(key=_ordine)
+        return matches, categorie, garanzia
 
     @staticmethod
     def recalculate_all_elo() -> dict:
@@ -144,7 +175,6 @@ class RatingCalculationService:
             dict: counters ``{processed, skipped, total}``.
         """
         from models.user.models import User
-        from models.status_enum import MatchStatus
 
         # 1. Reset User.elo_rating (None = "not yet rated").
         for user in User.query.all():
@@ -161,27 +191,8 @@ class RatingCalculationService:
         db.session.flush()
 
         # 3. Replay finished matches chronologically.
-        from models.organizzatore.garanzia import IndiceGaranzia, momento_elo
-
-        matches = Match.query.filter(
-            Match.status.in_(MatchStatus.finished_values())
-        ).all()
-        # Le categorie di tutte le gare toccate in una query sola: senza,
-        # l'eleggibilità farebbe due letture per ogni match del replay.
-        categorie = RatingEligibility.build_index(matches)
-        # La gara che attendeva la garanzia (ADR-093) entra alla scadenza
-        # dell'attesa, non quando le partite si sono chiuse: è lì che
-        # `rendi_definitive` la applica dal vivo. Per tutte le altre l'ordine
-        # è quello di sempre, `ended_at` e poi id, coi vuoti in testa come li
-        # mette SQLite.
-        garanzia = IndiceGaranzia.per_le_partite(matches)
+        matches, categorie, garanzia = RatingCalculationService.storia_delle_gare()
         adesso = utc_now()
-
-        def _ordine(m):
-            quando = momento_elo(m, m.ended_at, garanzia)
-            return (quando is not None, quando or datetime.min, m.id)
-
-        matches.sort(key=_ordine)
         processed = 0
         skipped = 0
         rating: RatingInMemoria = {}
@@ -389,7 +400,7 @@ class RatingCalculationService:
         rating: Optional[RatingInMemoria] = None,
     ) -> None:
         """Handle standard 1v1 (tournament) match per il pool indicato."""
-        rack1, rack2 = RatingCalculationService._triangoli(match)
+        rack1, rack2 = RatingCalculationService.triangoli_vinti(match)
         RatingCalculationService._process_two_player(
             match.player1_id,
             match.player2_id,
@@ -401,7 +412,7 @@ class RatingCalculationService:
         )
 
     @staticmethod
-    def _triangoli(partita) -> Tuple[int, int]:
+    def triangoli_vinti(partita) -> Tuple[int, int]:
         """I triangoli vinti dai due giocatori, di gara o di sfida.
 
         A set unico sono `player*_score`. Nelle partite **a set** quel campo
@@ -418,6 +429,10 @@ class RatingCalculationService:
                 sum(s.player1_racks or 0 for s in insiemi),
                 sum(s.player2_racks or 0 for s in insiemi),
             )
+        # Con l'handicap in triangoli il punteggio comprende il vantaggio, che
+        # nessuno ha vinto (ADR-095). Fra pari categoria c'è dall'ADR-131.
+        if isinstance(partita, Match):
+            return partita.racks_won
         return partita.player1_score or 0, partita.player2_score or 0
 
     @staticmethod
@@ -492,6 +507,25 @@ class RatingCalculationService:
         )
 
     @staticmethod
+    def scontri_del_trio(trio: TrioMatch) -> Dict[Tuple[int, int], List[int]]:
+        """I tre confronti di un trio, coi triangoli di ognuno.
+
+        `(id_minore, id_maggiore) -> [vinti dal minore, vinti dal maggiore]`.
+        Vuoto se il trio non ha righe `TrioRack`: sono dati vecchi.
+        """
+        from models.match.models import TrioRack
+
+        scontri: Dict[Tuple[int, int], List[int]] = {}
+        for rack in TrioRack.query.filter_by(trio_match_id=trio.id, is_deleted=False):
+            a, b = rack.player1_id, rack.player2_id
+            if a is None or b is None or rack.winner_id is None:
+                continue
+            coppia = (a, b) if a < b else (b, a)
+            conteggio = scontri.setdefault(coppia, [0, 0])
+            conteggio[0 if rack.winner_id == coppia[0] else 1] += 1
+        return scontri
+
+    @staticmethod
     def _process_trio_match(
         trio: TrioMatch,
         match_id: int,
@@ -515,26 +549,14 @@ class RatingCalculationService:
         vecchi, e si saltano dicendolo. Inventare una ripartizione dei rack
         complessivi sarebbe peggio di non contarli.
         """
-        from models.match.models import TrioRack
-
-        racks = TrioRack.query.filter_by(trio_match_id=trio.id, is_deleted=False).all()
-        if not racks:
+        scontri = RatingCalculationService.scontri_del_trio(trio)
+        if not scontri:
             logger.info(
                 "Trio %s senza righe TrioRack: non scomponibile, saltato (%s).",
                 trio.id,
                 rating_system.value,
             )
             return
-
-        # (id_minore, id_maggiore) -> [vinti dal minore, vinti dal maggiore]
-        scontri: Dict[Tuple[int, int], List[int]] = {}
-        for rack in racks:
-            a, b = rack.player1_id, rack.player2_id
-            if a is None or b is None or rack.winner_id is None:
-                continue
-            coppia = (a, b) if a < b else (b, a)
-            conteggio = scontri.setdefault(coppia, [0, 0])
-            conteggio[0 if rack.winner_id == coppia[0] else 1] += 1
 
         # I tre confronti si calcolano tutti sui rating **d'inizio trio** e si
         # applicano insieme. Due ragioni: `match_rating_history` ammette una
