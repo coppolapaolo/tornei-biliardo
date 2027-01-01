@@ -27,6 +27,7 @@ from flask_login import login_required, current_user
 
 from models.location.sale import sale_attive
 from models.user.onboarding_service import OnboardingService, VALID_INTERESTS
+from utils.safe_redirect import safe_next_url
 
 onboarding_bp = Blueprint("onboarding", __name__)
 
@@ -35,6 +36,10 @@ onboarding_bp = Blueprint("onboarding", __name__)
 @login_required
 def onboarding():
     """Mostra (GET) o completa (POST) l'onboarding dell'utente corrente."""
+    # Dove stava andando: chi si registra dal link di una gara arriva qui al
+    # primo login, e alla fine deve ritrovarsi sulla gara.
+    next_url = safe_next_url(request.args.get("next"))
+
     if request.method == "POST":
         home_city = request.form.get("home_city", "")
         venue_ids = request.form.getlist("venue_ids")
@@ -59,8 +64,8 @@ def onboarding():
         from models.identita.claim_service import ClaimService
 
         if ClaimService.omonimi(utente):
-            return redirect(url_for("riscatto.omonimi"))
-        return redirect(url_for("dashboard.dashboard"))
+            return redirect(url_for("riscatto.omonimi", next=next_url))
+        return redirect(next_url or url_for("dashboard.dashboard"))
 
     active_venues = sale_attive()
     # La città: quella del profilo, oppure — solo se il profilo non ne ha —

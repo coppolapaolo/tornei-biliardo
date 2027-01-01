@@ -40,6 +40,7 @@ from models.identita.claim_service import ClaimService
 from models.user.cancellati import utente_anche_cancellato
 from models.user.models import User
 from routes.main import main_bp
+from utils.safe_redirect import safe_next_url
 
 riscatto_bp = Blueprint("riscatto", __name__)
 
@@ -260,11 +261,13 @@ def ritira(request_id: int):
 def omonimi():
     """Il passo dell'onboarding: i non registrati che si chiamano come te."""
     user = _utente()
+    dopo = safe_next_url(request.args.get("next")) or url_for("dashboard.dashboard")
     candidati = ClaimService.omonimi(user)
     if not candidati:
-        return redirect(url_for("dashboard.dashboard"))
+        return redirect(dopo)
     return render_template(
         "riscatto/omonimi.html",
+        dopo=dopo,
         candidati=[
             {
                 "giocatore": c,
