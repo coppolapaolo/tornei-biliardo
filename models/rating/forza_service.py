@@ -6,7 +6,9 @@ in `forza.py`. Decisione: `docs/adr/ADR-131-handicap-in-triangoli-per-elo.md`.
 * Ogni giocatore parte dal livello della sua categoria nella gara. Gli
   avversari di ieri che oggi non sono iscritti partono dall'ultima categoria
   che hanno avuto, cercata per nome fra quelle della gara.
-* Insegnano le partite che muovono l'ELO, e in più quelle fra categorie diverse
+* Insegnano le partite che muovono l'ELO, e quindi anche quelle fra pari
+  categoria in una gara con l'handicap al tavolo: lì nessuno concede niente. In
+  più quelle fra categorie diverse
   giocate con i triangoli di vantaggio: lì i triangoli sono veri. Mai quelle
   con l'handicap concordato al tavolo, che di solito cambia il triangolo.
 
@@ -19,6 +21,7 @@ from __future__ import annotations
 from typing import Any, Dict
 
 from models.base import db, utc_now
+from models.status_enum import MatchStatus
 
 from . import rack_engine
 from .eligibility import RatingEligibility, RatingExclusion
@@ -44,11 +47,15 @@ def forze_per_la_gara(gara: Any) -> Forze:
     }
     for partita in partite:
         a_due = not (partita.is_trio or partita.is_multi_set)
-        giocata = a_due and partita.id in con_triangoli
+        a_tavolino = (
+            partita.status == MatchStatus.CLOSED_UNILATERALLY.value
+            and partita.winner_id is not None
+            and partita.id not in con_triangoli
+        )
         motivo = RatingEligibility.exclusion_reason(
             partita,
             categorie,
-            is_walkover=False if giocata else None,
+            is_walkover=a_tavolino if a_due else None,
             adesso=adesso,
             garanzia=garanzia,
         )
@@ -69,8 +76,7 @@ def _impara(forze: Forze, partita: Any) -> None:
 
     if partita.is_trio and partita.trio_match:
         scontri = RatingCalculationService.scontri_del_trio(partita.trio_match)
-        for (uno, due), (vinti_uno, vinti_due) in sorted(scontri.items()):
-            forze.impara(uno, due, vinti_uno, vinti_due)
+        forze.impara_insieme(scontri)
         return
     vinti_uno, vinti_due = RatingCalculationService.triangoli_vinti(partita)
     forze.impara(partita.player1_id, partita.player2_id, vinti_uno, vinti_due)
@@ -98,13 +104,14 @@ def partenze(gara: Any) -> Dict[int, float]:
     righe = (
         db.session.query(Inscription.user_id, Categoria.normalized_name)
         .join(Categoria, Categoria.id == Inscription.categoria_id)
-        # In fondo l'iscrizione a questa gara, che vince sulle altre.
+        # Dell'elenco conta l'ultima riga di ognuno: in fondo l'iscrizione a
+        # questa gara, che vince sulle altre.
         .order_by(Inscription.gara_id == gara.id, Inscription.id)
         .all()
     )
     return {
         user_id: rack_engine.PARTENZA
         + (ultimo - livelli[nome]) * gara.effective_handicap_points_per_level
-        for user_id, nome in righe
+        for user_id, nome in {user_id: nome for user_id, nome in righe}.items()
         if nome in livelli
     }

@@ -491,7 +491,7 @@ Un **match** può essere con handicap o no. Se c'è l'handicap allora dipende da
 > **Nota (2027-01-01, ADR-131).** Terzo tipo: **in triangoli, per ELO**. Il più debole dei due parte dal **+n che porta la partita più vicino al 50%**, con il pareggio che vale mezza vittoria. Con 5 triangoli: +1 da circa 27 punti di differenza, +2 da 85, +3 da 146, +4 da 232.
 >
 > - La differenza non è quella dell'ELO pubblico, ma di una **forza per l'handicap**: le stesse partite e lo stesso calcolo, con ogni giocatore che **parte dalla sua categoria**. Ogni livello vale **100 punti**, e la gara può cambiarli. L'ELO pubblico non cambia.
-> - La forza impara anche dalle partite fra categorie diverse giocate con i triangoli di vantaggio, **mai** da quelle con l'handicap concordato al tavolo.
+> - La forza impara anche dalle partite fra categorie diverse giocate con i triangoli di vantaggio, **mai** da quelle fra categorie diverse con l'handicap concordato al tavolo. Le partite fra **pari categoria** contano sempre, come per l'ELO: lì nessuno concede niente.
 > - Il vantaggio può esserci anche fra due della **stessa categoria**. Quella partita muove l'ELO, che conta i triangoli **vinti**, senza il vantaggio.
 > - Chi dirige può cambiare il vantaggio di una partita **finché non si è segnato niente**; il cambio resta nella storia della gara.
 > - Per il resto vale la nota qui sopra: esattamente r triangoli, chiusura a r + n, +n nella differenza, categoria e livello obbligatori.

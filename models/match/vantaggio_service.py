@@ -44,8 +44,8 @@ class VantaggioService:
             raise ConflictError(
                 _("Il vantaggio si cambia solo prima del primo triangolo.")
             )
-        # Con tutti i triangoli di vantaggio si vincerebbe anche perdendoli.
-        massimo = match.effective_distance - 1
+        # Oltre, si vincerebbe anche perdendo tutti i triangoli.
+        massimo = match.effective_distance
         if not 0 <= triangoli <= massimo:
             raise ValidationError(
                 _("Il vantaggio va da 0 a %(max)s triangoli.", max=massimo)

@@ -29,7 +29,8 @@ categorie diverse no. Un B e un C alla pari sono separati da circa 99 punti (fra
 3. **La forza impara anche dalle partite fra categorie diverse** giocate con i
    triangoli di vantaggio: lì i triangoli sono veri. Mai da quelle con
    l'handicap concordato al tavolo, dove di solito c'è una wild ball e il
-   triangolo non è lo stesso.
+   triangolo non è lo stesso. Fra pari categoria nessuno concede niente
+   (ADR-049), quindi quelle partite insegnano sempre, come per l'ELO.
 4. **Il vantaggio** è il numero intero di triangoli che porta la partita più
    vicino al 50%, con il pareggio che vale mezza vittoria. Può esserci anche fra
    due della stessa categoria.

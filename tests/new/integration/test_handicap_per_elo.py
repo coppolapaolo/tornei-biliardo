@@ -140,6 +140,24 @@ class TestLaForza:
         # La A nell'elenco di questa gara non c'è: di lui non si sa niente.
         assert di_prima == {1200, None}
 
+    def test_vale_l_ultima_categoria_anche_se_qui_non_c_e(self, db_session):
+        """Era A, poi B: dove la B non esiste non torna a essere un A."""
+        prima = _partita(db_session, "AA", **SENZA_HANDICAP)
+        chi = prima.player1_id
+        altro = prima.player2_id
+        _con(db_session, (chi, altro), "BA", **SENZA_HANDICAP)
+        valori = partenze(_gara(db_session, "AC", handicap_type=PER_ELO))
+        assert chi not in valori
+        assert altro in valori
+
+    def test_fra_pari_categoria_insegna_anche_l_handicap_al_tavolo(self, db_session):
+        """Nessuno concede niente: è la stessa partita che muove l'ELO."""
+        partita = _partita(db_session, "BB", handicap_type=HandicapType.AL_TAVOLO.value)
+        prima = forze_per_la_gara(partita.gara).di(partita.player1_id)
+        _chiudi(db_session, partita, 4)
+        assert forze_per_la_gara(partita.gara).di(partita.player1_id) > prima
+        assert MatchRatingHistory.query.filter_by(match_id=partita.id).count() > 0
+
     @pytest.mark.parametrize(
         "tipo, insegna",
         [
@@ -257,6 +275,12 @@ class TestLaCorrezioneDelDirettore:
         uno, due = partita.player1.username, partita.player2.username
         assert valore(riga.field, riga.new_value) == f"{uno} 1 · {due} 0"
 
+    def test_si_puo_dare_tutta_la_distanza(self, db_session, partita):
+        """Chi perde tutti i triangoli allora pareggia, non vince."""
+        VantaggioService.correggi(partita.id, partita.player1_id, 5, None)
+        assert partita.start_scores == (5, 0)
+        assert partita.score_limit == 10
+
     def test_zero_toglie_il_vantaggio(self, db_session, partita):
         VantaggioService.correggi(partita.id, None, 0, None)
         assert partita.start_scores == (0, 0)
@@ -270,7 +294,7 @@ class TestLaCorrezioneDelDirettore:
         with pytest.raises(ConflictError, match="primo triangolo"):
             VantaggioService.correggi(partita.id, partita.player1_id, 1, None)
 
-    @pytest.mark.parametrize("triangoli", [-1, 5])
+    @pytest.mark.parametrize("triangoli", [-1, 6])
     def test_un_numero_impossibile_si_rifiuta(self, partita, triangoli):
         with pytest.raises(ValidationError):
             VantaggioService.correggi(partita.id, partita.player1_id, triangoli, None)
