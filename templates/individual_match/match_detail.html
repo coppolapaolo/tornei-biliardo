@@ -290,6 +290,12 @@
         <dt class="text-muted" style="font-weight:700">{{ _('Sala') }}</dt>
         <dd style="margin:0;text-align:right">{{ match.location_display }}</dd>
         {% endif %}
+        {% for voce in cambi_di_sala %}
+        <dd class="c7-nota" style="margin:0;grid-column:1/-1;overflow-wrap:anywhere">
+          {{ _('Sala cambiata da %(nome)s, %(quando)s:', nome=voce.author.username if voce.author else _('utente eliminato'), quando=voce.created_at|datetime_local) }}
+          {% for riga in voce.fields %}{{ riga.old_value or _('nessuna sala') }} → {{ riga.new_value or _('nessuna sala') }}{% endfor %}
+        </dd>
+        {% endfor %}
 
         {# Via il blocco "Entry Fee": `entry_fee` non esiste sul modello, quindi
            Jinja lo risolveva a Undefined e la riga non compariva mai. #}
@@ -311,12 +317,12 @@
       </dl>
     </section>
 
-    {# Video e descrizione: si scrivono in ogni stato, il video arriva
+    {# Sala, video e descrizione: si scrivono in ogni stato, il video arriva
        spesso giorni dopo. Chi li scrive lo decide `can_edit_info`. #}
     {{ match_video.card(match,
                         url_for('individual_match.update_match_info', match_id=match.id),
                         match.can_edit_info(current_user.id) and feature_visible('individual_match.update_match_info'),
-                        with_description=true) }}
+                        with_description=true, sale=sale) }}
     {% endset %}
     {% if not fine %}{{ informazioni }}{% endif %}
 

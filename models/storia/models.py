@@ -1,5 +1,5 @@
 """La storia delle modifiche: impostazioni di gare, campionati e playoff, e
-schede delle sale (ADR-102).
+schede delle sale (ADR-102) e sala delle sfide.
 
 ADR-075: il direttore può correggere quasi tutto, quasi sempre, e in cambio
 ogni correzione resta scritta. Due tabelle:
@@ -18,9 +18,9 @@ lettura, nella lingua di chi legge. Una stringa già tradotta sarebbe nella
 lingua di chi ha premuto il pulsante (ADR-062).
 
 La storia appartiene a ciò che descrive: `ON DELETE CASCADE` sulla gara, sul
-campionato, sulla configurazione dei playoff e sulla sala. Se la gara sparisce
-fisicamente (competizione di prova, ADR-058) la sua storia va con lei; la
-cancellazione normale è soft e non tocca niente.
+campionato, sulla configurazione dei playoff, sulla sala e sulla sfida. Se la
+gara sparisce fisicamente (competizione di prova, ADR-058) la sua storia va con
+lei; la cancellazione normale è soft e non tocca niente.
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ class SettingsChangeSource:
     CAMPIONATO = "campionato"
     PLAYOFF = "playoff"
     SALA = "sala"
+    SFIDA = "sfida"
     #: Uno script di correzione dei dati (`scripts/set_gara_*.py`).
     SCRIPT = "script"
 
@@ -90,6 +91,11 @@ class SettingsChange(BaseModel):
         db.ForeignKey("billiard_hall.id", ondelete="CASCADE"),
         nullable=True,
     )
+    individual_match_id = db.Column(
+        db.Integer,
+        db.ForeignKey("individual_match.id", ondelete="CASCADE"),
+        nullable=True,
+    )
     #: Chi ha agito. NULL per uno script senza utente, o se l'utente sparisse:
     #: la voce resta, perché la modifica è avvenuta.
     author_id = db.Column(
@@ -122,6 +128,7 @@ class SettingsChange(BaseModel):
         db.Index("ix_settings_change_campionato_id", "campionato_id"),
         db.Index("ix_settings_change_playoff_config_id", "playoff_config_id"),
         db.Index("ix_settings_change_billiard_hall_id", "billiard_hall_id"),
+        db.Index("ix_settings_change_individual_match_id", "individual_match_id"),
     )
 
 

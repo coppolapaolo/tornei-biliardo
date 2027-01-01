@@ -92,7 +92,9 @@ def match_detail(match_id):
             return redirect(url_for("individual_match.dashboard"))
 
         from flask import render_template
+        from models.location.sale import elenco_per_i_moduli
         from models.sfide.fine import fine_di
+        from models.storia.service import StoriaModificheService
         from models.tpa.services import (
             TpaRefertoService,
         )
@@ -109,6 +111,8 @@ def match_detail(match_id):
             "individual_match/match_detail.html",
             match=match,
             fine=fine_di(match, current_user.id),
+            sale=elenco_per_i_moduli(),
+            cambi_di_sala=StoriaModificheService.voci_della_sfida(match.id),
             revisione_azioni={"riconosci": RICONOSCI_TUTTE, "contesta": CONTESTA_TUTTE},
             tpa_can_open=TpaRefertoService.can_open(match, current_user.id),
             tpa_alla_partenza=TpaRefertoService.can_open_once_started(
@@ -583,10 +587,10 @@ def complete_match(match_id):
 @individual_match_bp.route("/matches/<int:match_id>/info", methods=["POST"])
 @player_director_or_scorer
 def update_match_info(match_id):
-    """Video e descrizione della sfida, in ogni stato.
+    """Video, descrizione e sala della sfida, in ogni stato.
 
-    Un modulo solo per le due informazioni sulla partita: il servizio le
-    valida entrambe prima di scrivere, quindi un link sbagliato non cancella
+    Un modulo solo per le informazioni sulla partita: il servizio le
+    valida tutte prima di scrivere, quindi un link sbagliato non cancella
     né quello buono né la descrizione.
     """
     from models.exceptions import DomainError, http_status_for_exception
@@ -599,6 +603,7 @@ def update_match_info(match_id):
             current_user,
             video_url=data.get("video_url"),
             description=data.get("description"),
+            location=data.get("location"),
         )
     except DomainError as exc:
         if request.is_json:
