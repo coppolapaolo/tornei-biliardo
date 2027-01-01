@@ -79,6 +79,10 @@ muovono i rating in modo diverso. Scala di FargoRate (100 punti), partenza
 `rack_engine.PARTENZA`. Il motore non conosce il database: lo usa
 `RatingCalculationService`.
 
+Con lo stesso motore `forza.py` calcola la **forza per l'handicap**: le stesse
+partite, ma ognuno parte dalla propria categoria. È un conto a parte, puro, che
+non scrive niente e non tocca i pool.
+
 ---
 
 ## Quali partite contano (`eligibility.py`, ADR-049)

@@ -15,14 +15,17 @@ pytestmark = pytest.mark.unit
 
 SCHEMA = """
 CREATE TABLE gara (
-    id INTEGER PRIMARY KEY, is_prova, has_handicap, attende_garanzia, handicap_type);
+    id INTEGER PRIMARY KEY, is_prova, has_handicap, attende_garanzia, handicap_type,
+    garanzia_fino_al);
+CREATE TABLE gara_contesa (gara_id);
+CREATE TABLE giudizio_gara (gara_id, user_id, non_giocata);
 CREATE TABLE categoria (id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE inscription (id INTEGER PRIMARY KEY, user_id, categoria_id);
 CREATE TABLE player_rating (user_id, rating_system, rating_value);
 CREATE TABLE match (
     id INTEGER PRIMARY KEY, gara_id, player1_id, player2_id, player1_score,
     player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,
-    is_multi_set, winner_id, has_handicap, status, categories_snapshot);
+    is_multi_set, winner_id, has_handicap, status, categories_snapshot, ended_at);
 CREATE TABLE rack (id INTEGER PRIMARY KEY, match_id, is_deleted);
 CREATE TABLE individual_match (
     id INTEGER PRIMARY KEY, player1_id, player2_id, player1_score,
@@ -30,7 +33,8 @@ CREATE TABLE individual_match (
 CREATE TABLE match_rating_history (
     id INTEGER PRIMARY KEY, match_id, individual_match_id, user_id,
     rating_system, old_rating, new_rating, delta, robustness_increment);
-INSERT INTO gara VALUES (1, 0, 1, 0, 'al_tavolo'), (2, 0, 1, 0, 'triangoli');
+INSERT INTO gara VALUES (1, 0, 1, 0, 'al_tavolo', NULL),
+    (2, 0, 1, 0, 'triangoli', NULL);
 INSERT INTO categoria VALUES (1, 'A'), (2, 'C');
 """
 
@@ -179,14 +183,6 @@ def test_la_pendenza_ritrova_quanto_sono_grandi_le_differenze(vera):
     assert script.pendenza(partite) == pytest.approx(vera, abs=0.001)
 
 
-@pytest.mark.parametrize(
-    "differenza, triangoli, atteso",
-    [(0, 5, 0), (50, 5, 1), (100, 5, 2), (150, 5, 3), (100, 6, 2), (100, 3, 1)],
-)
-def test_il_vantaggio_che_pareggia_la_partita(differenza, triangoli, atteso):
-    assert script.vantaggio(differenza, triangoli) == atteso
-
-
 def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
     for u, categoria in ((1, 1), (2, 1), (3, 2), (4, 2)):
         circolo.db.execute("INSERT INTO inscription VALUES (NULL,?,?)", (u, categoria))
@@ -232,7 +228,7 @@ def test_gli_aiuti_diversi_non_si_mescolano(circolo, capsys):
     _due_categorie(circolo)
     con_categorie = {"in_elo": False, "categorie": {"1": 1, "2": 2}}
     for punti, vantaggi in (((16, 16), (0, 8)), ((8, 4), (0, 0))):
-        # Due categorie dello stesso livello: il vantaggio può essere zero.
+        # La seconda non ha vantaggio: forse è nata prima del cambio di tipo.
         in_triangoli = circolo.partita(1, 2, punti, vantaggi=vantaggi, **con_categorie)
         circolo.db.execute("UPDATE match SET gara_id = 2 WHERE id = ?", (in_triangoli,))
     circolo.partita(1, 2, (12, 12), **con_categorie)
@@ -249,9 +245,46 @@ def test_gli_aiuti_diversi_non_si_mescolano(circolo, capsys):
     assert "al tavolo   1 partite   24 tr." in al_tavolo
     # Senza categorie sulla partita vale l'ultima del giocatore.
     assert "alla pari   1 partite" in pari and "divario +200" in pari
-    # 16 a 8 e 8 a 4, senza il vantaggio: due a uno, cioè cento punti.
-    assert "triangoli   2 partite   36 tr." in triangoli
+    # 16 a 8 senza il vantaggio: due a uno, cioè cento punti.
+    assert "triangoli   1 partite   24 tr." in triangoli
     assert "divario +100" in triangoli
+
+
+def test_il_vantaggio_scritto_vale_piu_del_tipo_di_oggi(circolo):
+    """La gara è tornata «al tavolo», la partita resta quella che era."""
+    circolo.partita(1, 2, (3, 4), vantaggi=(0, 2), in_elo=False)
+
+    (partita,) = script.partite_giocate(script.fotografia(circolo.percorso))
+
+    assert script.come_si_e_giocata(partita) == "triangoli"
+
+
+@pytest.mark.parametrize(
+    "fino_al, contesa, non_giocata_da, quante",
+    [
+        ("2020-01-01 00:00:00", False, None, 1),
+        ("2020-01-01 00:00:00", False, 9, 1),
+        ("2020-01-01 00:00:00", False, 2, 0),
+        ("2020-01-01 00:00:00", True, None, 0),
+        ("2999-01-01 00:00:00", False, None, 0),
+        (None, False, None, 0),
+    ],
+)
+def test_le_gare_senza_garanzia_seguono_le_regole_dell_elo(
+    circolo, fino_al, contesa, non_giocata_da, quante
+):
+    circolo.partita(1, 2, (3, 2), in_elo=False)
+    circolo.db.execute(
+        "UPDATE gara SET attende_garanzia = 1, garanzia_fino_al = ?", (fino_al,)
+    )
+    if contesa:
+        circolo.db.execute("INSERT INTO gara_contesa VALUES (1)")
+    circolo.db.execute("INSERT INTO giudizio_gara VALUES (1, ?, 1)", (non_giocata_da,))
+    circolo.db.commit()
+
+    partite = script.partite_giocate(script.fotografia(circolo.percorso))
+
+    assert len(list(partite)) == quante
 
 
 def test_con_pochi_triangoli_il_divario_non_si_dice():
