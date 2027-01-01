@@ -62,13 +62,23 @@ class Partita(NamedTuple):
 
 
 def _punteggi(db: sqlite3.Connection, tabella: str) -> Dict[int, sqlite3.Row]:
-    """Le partite a due e a set unico: le altre non hanno i triangoli qui."""
-    solo_gare = "AND coalesce(is_trio, 0) = 0" if tabella == "match" else ""
+    """Le partite a due e a set unico: le altre non hanno i triangoli qui.
+
+    Restano fuori anche le gare che attendono la garanzia (ADR-093): entrano
+    nell'ELO giorni dopo, e il rating salvato può già conoscere partite
+    giocate nel frattempo.
+    """
+    solo_gare = (
+        "AND coalesce(is_trio, 0) = 0 AND gara_id NOT IN"
+        " (SELECT id FROM gara WHERE attende_garanzia)"
+        if tabella == "match"
+        else ""
+    )
     return {
         r["id"]: r
         for r in db.execute(
             f"SELECT * FROM {tabella} WHERE player1_id IS NOT NULL"
-            f" AND player2_id IS NOT NULL {solo_gare}"
+            f" AND player2_id IS NOT NULL AND coalesce(is_multi_set, 0) = 0 {solo_gare}"
         )
     }
 
@@ -90,8 +100,8 @@ def leggi_partite(db: sqlite3.Connection, pool: str) -> Tuple[List[Partita], int
     """Le partite del pool, e quante sono state scartate.
 
     Di ogni partita si rifà il conto del motore: se non torna con la variazione
-    salvata, il punteggio letto non è quello che l'ELO ha visto (set, trio,
-    correzioni) e la partita resta fuori.
+    salvata, o i triangoli non sono quelli contati allora, il punteggio letto
+    non è quello che l'ELO ha visto e la partita resta fuori.
     """
     fonti = {
         "match_id": _punteggi(db, "match"),
@@ -119,7 +129,9 @@ def leggi_partite(db: sqlite3.Connection, pool: str) -> Tuple[List[Partita], int
         elo1, elo2 = coppia[uno]["old_rating"], coppia[due]["old_rating"]
         v1, v2 = _vinti(riga)
         atteso = motore.variazione(elo1, elo2, v1, v2, prima[uno], prima[due])
-        if v1 + v2 <= 0 or abs(atteso - coppia[uno]["delta"]) > 0.05:
+        contati = {r["robustness_increment"] for r in coppia.values()}
+        torna = contati == {v1 + v2} and abs(atteso - coppia[uno]["delta"]) <= 0.05
+        if v1 + v2 <= 0 or not torna:
             scartate += 1
             continue
         if elo1 < elo2:
@@ -283,12 +295,22 @@ def stampa_vantaggio(partite: Sequence[Partita]) -> None:
             )
 
 
-def stampa_gruppi(partite: Sequence[Partita]) -> None:
-    """Quanti gruppi di giocatori non si sono mai incontrati fra loro."""
+def stampa_gruppi(db: sqlite3.Connection, pool: str) -> None:
+    """Quanti gruppi di giocatori non si sono mai incontrati fra loro.
+
+    Conta tutto ciò che ha mosso l'ELO, trii e partite a set compresi: legano
+    i rating anche quando il loro punteggio non serve alla calibrazione.
+    """
     vicini = defaultdict(set)
-    for p in partite:
-        vicini[p.forte].add(p.debole)
-        vicini[p.debole].add(p.forte)
+    for uno, altro in db.execute(
+        "SELECT a.user_id, b.user_id FROM match_rating_history a"
+        " JOIN match_rating_history b ON b.rating_system = a.rating_system"
+        " AND b.user_id <> a.user_id AND (b.match_id = a.match_id"
+        " OR b.individual_match_id = a.individual_match_id)"
+        " WHERE a.rating_system = ?",
+        (pool,),
+    ):
+        vicini[uno].add(altro)
     visti: set = set()
     misure = []
     for inizio in vicini:
@@ -344,7 +366,12 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
         "SELECT m.* FROM match m JOIN gara g ON g.id = m.gara_id"
         " WHERE m.status IN ('completed', 'validated')"
         " AND coalesce(g.is_prova, 0) = 0 AND coalesce(m.is_trio, 0) = 0"
+        " AND coalesce(m.is_multi_set, 0) = 0"
         " AND m.player1_id IS NOT NULL AND m.player2_id IS NOT NULL"
+        # A tavolino, con la regola di `Match.is_walkover`: non si è giocato.
+        " AND NOT (m.status = 'completed' AND m.winner_id IS NOT NULL"
+        " AND NOT EXISTS (SELECT 1 FROM rack r WHERE r.match_id = m.id"
+        " AND coalesce(r.is_deleted, 0) = 0))"
     ):
         fissate = json.loads(_campo(m, "categories_snapshot") or "{}")
         lati = []
@@ -372,9 +399,23 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
 
 
 def apri(percorso: Path) -> sqlite3.Connection:
-    db = sqlite3.connect(f"{percorso.resolve().as_uri()}?mode=ro", uri=True)
-    db.row_factory = sqlite3.Row
-    return db
+    return sqlite3.connect(f"{percorso.resolve().as_uri()}?mode=ro", uri=True)
+
+
+def fotografia(percorso: Path) -> sqlite3.Connection:
+    """Una copia in memoria: tutte le letture vedono lo stesso istante.
+
+    Col sito acceso una partita può chiudersi fra una query e l'altra, e il
+    file vero resta libero mentre si fanno i conti.
+    """
+    copia = sqlite3.connect(":memory:")
+    vero = apri(percorso)
+    try:
+        vero.backup(copia)
+    finally:
+        vero.close()
+    copia.row_factory = sqlite3.Row
+    return copia
 
 
 def main(argomenti: Optional[Sequence[str]] = None) -> int:
@@ -385,7 +426,7 @@ def main(argomenti: Optional[Sequence[str]] = None) -> int:
         print(f"Nessun database in {percorso}", file=sys.stderr)
         return 1
 
-    db = apri(percorso)
+    db = fotografia(percorso)
     try:
         for pool, nome in (("ELO", "GARE"), ("ELO_GLOBAL", "GARE E SFIDE CONFERMATE")):
             partite, scartate = leggi_partite(db, pool)
@@ -396,7 +437,7 @@ def main(argomenti: Optional[Sequence[str]] = None) -> int:
             stampa_pendenza(partite)
             stampa_informazione(partite)
             stampa_vantaggio(partite)
-            stampa_gruppi(partite)
+            stampa_gruppi(db, pool)
         stampa_categorie(db, "ELO")
     finally:
         db.close()

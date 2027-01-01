@@ -14,21 +14,22 @@ from scripts import calibrazione_elo as script
 pytestmark = pytest.mark.unit
 
 SCHEMA = """
-CREATE TABLE gara (id INTEGER PRIMARY KEY, is_prova INTEGER);
+CREATE TABLE gara (id INTEGER PRIMARY KEY, is_prova INTEGER, attende_garanzia INTEGER);
 CREATE TABLE categoria (id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE inscription (id INTEGER PRIMARY KEY, user_id, categoria_id);
 CREATE TABLE player_rating (user_id, rating_system, rating_value);
 CREATE TABLE match (
     id INTEGER PRIMARY KEY, gara_id, player1_id, player2_id, player1_score,
     player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,
-    status, categories_snapshot);
+    is_multi_set, winner_id, status, categories_snapshot);
+CREATE TABLE rack (id INTEGER PRIMARY KEY, match_id, is_deleted);
 CREATE TABLE individual_match (
     id INTEGER PRIMARY KEY, player1_id, player2_id, player1_score,
-    player2_score, is_race_to);
+    player2_score, is_race_to, is_multi_set);
 CREATE TABLE match_rating_history (
     id INTEGER PRIMARY KEY, match_id, individual_match_id, user_id,
     rating_system, old_rating, new_rating, delta, robustness_increment);
-INSERT INTO gara VALUES (1, 0);
+INSERT INTO gara VALUES (1, 0, 0);
 INSERT INTO categoria VALUES (1, 'A'), (2, 'C');
 """
 
@@ -43,14 +44,27 @@ class Circolo:
         self.elo = {}
         self.giocati = {}
 
-    def partita(self, uno, due, punti, *, in_elo=True, vantaggi=(0, 0), categorie=None):
+    def partita(
+        self,
+        uno,
+        due,
+        punti,
+        *,
+        in_elo=True,
+        vantaggi=(0, 0),
+        categorie=None,
+        a_tavolino=False,
+    ):
         vinti = (punti[0] - vantaggi[0], punti[1] - vantaggi[1])
         riga = self.db.execute(
             "INSERT INTO match (gara_id, player1_id, player2_id, player1_score,"
             " player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,"
-            " status, categories_snapshot) VALUES (1,?,?,?,?,?,?,0,0,'completed',?)",
-            (uno, due, *punti, *vantaggi, categorie and json.dumps(categorie)),
+            " status, categories_snapshot, winner_id)"
+            " VALUES (1,?,?,?,?,?,?,0,0,'completed',?,?)",
+            (uno, due, *punti, *vantaggi, categorie and json.dumps(categorie), uno),
         ).lastrowid
+        if not a_tavolino:
+            self.db.execute("INSERT INTO rack VALUES (NULL, ?, 0)", (riga,))
         if in_elo:
             elo = [self.elo.get(u, rack_engine.PARTENZA) for u in (uno, due)]
             giocati = [self.giocati.get(u, 0) for u in (uno, due)]
@@ -67,7 +81,7 @@ class Circolo:
         return riga
 
     def leggi(self):
-        db = script.apri(self.percorso)
+        db = script.fotografia(self.percorso)
         try:
             return script.leggi_partite(db, "ELO")
         finally:
@@ -112,6 +126,45 @@ def test_un_punteggio_che_non_torna_con_l_elo_resta_fuori(circolo):
     assert circolo.leggi() == ([], 1)
 
 
+def test_contano_anche_i_triangoli_visti_dall_elo(circolo):
+    """A pari ELO un 3-3 e un 1-1 non muovono niente: il delta non basta."""
+    riga = circolo.partita(1, 2, (3, 3))
+    circolo.db.execute(
+        "UPDATE match SET player1_score = 1, player2_score = 1 WHERE id = ?", (riga,)
+    )
+    circolo.db.commit()
+
+    assert circolo.leggi() == ([], 1)
+
+
+@pytest.mark.parametrize(
+    "cambio",
+    ["UPDATE match SET is_multi_set = 1", "UPDATE gara SET attende_garanzia = 1"],
+)
+def test_le_partite_senza_un_elo_di_prima_o_a_set_restano_fuori(circolo, cambio):
+    circolo.partita(1, 2, (5, 0))
+    circolo.db.execute(cambio)
+    circolo.db.commit()
+
+    assert circolo.leggi() == ([], 1)
+
+
+def test_un_trio_collega_i_suoi_giocatori(circolo, capsys):
+    circolo.partita(1, 2, (3, 2))
+    circolo.partita(4, 5, (3, 2))
+    for u in (2, 3, 4):
+        circolo.db.execute(
+            "INSERT INTO match_rating_history VALUES"
+            " (NULL,99,NULL,?,'ELO',1200,1200,0,4)",
+            (u,),
+        )
+    circolo.db.commit()
+
+    script.stampa_gruppi(circolo.db, "ELO")
+
+    assert "[5]" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("vera", [0.5, 1.0, 2.0])
 def test_la_pendenza_ritrova_quanto_sono_grandi_le_differenze(vera):
     partite = []
@@ -139,6 +192,9 @@ def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
     circolo.partita(1, 2, (3, 2), categorie={"1": 1, "2": 1})
     circolo.partita(3, 4, (3, 2), categorie={"3": 2, "4": 2})
     circolo.partita(3, 1, (1, 4), in_elo=False, categorie={"1": 1, "3": 2})
+    circolo.partita(
+        3, 1, (5, 0), in_elo=False, categorie={"1": 1, "3": 2}, a_tavolino=True
+    )
     for u, valore in circolo.elo.items():
         circolo.db.execute("INSERT INTO player_rating VALUES (?,'ELO',?)", (u, valore))
     circolo.db.commit()
@@ -148,7 +204,7 @@ def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
 
     stampato = capsys.readouterr().out
     assert "Gruppi collegati (giocatori): [2, 2]" in stampato
-    assert "A-C fuori" in stampato and "vinti 80%" in stampato
+    assert "A-C fuori    1 partite" in stampato and "vinti 80%" in stampato
     assert hashlib.sha256(circolo.percorso.read_bytes()).hexdigest() == prima
 
 
