@@ -614,7 +614,9 @@ def create_app(config_name=None, *, da_script: bool = False):
             return None
         if needs_onboarding_redirect(current_user, request.endpoint):
             destinazione = destinazione_dopo_onboarding(
-                request.method, request.full_path
+                request.method,
+                request.path,
+                request.query_string.decode(errors="replace"),
             )
             return redirect(url_for(ONBOARDING_ENDPOINT, next=destinazione))
 

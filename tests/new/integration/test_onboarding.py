@@ -175,14 +175,17 @@ class TestDestinazioneInterrotta:
         _login(client, user)
         return client
 
-    def test_torna_alla_pagina_interrotta(self, app, onboarding_enforced):
+    @pytest.mark.parametrize(
+        "pagina", ["/garas", "/garas?sala=3&da=link", "/garas?q=Serata?"]
+    )
+    def test_torna_alla_pagina_interrotta(self, app, onboarding_enforced, pagina):
         client = self._client(app)
 
-        interrotta = client.get("/garas?sala=3&da=link")
+        interrotta = client.get(pagina)
         assert _percorso(interrotta) == "/onboarding"
 
         finito = client.post(interrotta.headers["Location"], data=self.DATI)
-        assert finito.headers["Location"] == "/garas?sala=3&da=link"
+        assert finito.headers["Location"] == pagina
 
     def test_un_invio_interrotto_non_si_ripete(self, app, onboarding_enforced):
         interrotta = self._client(app).post("/player/amici/chiedi")

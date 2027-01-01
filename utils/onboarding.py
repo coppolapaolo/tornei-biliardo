@@ -49,7 +49,7 @@ def needs_onboarding_redirect(user, endpoint: str | None) -> bool:
     return True
 
 
-def destinazione_dopo_onboarding(metodo: str, percorso: str) -> str | None:
+def destinazione_dopo_onboarding(metodo: str, percorso: str, query: str) -> str | None:
     """La pagina che l'onboarding sta interrompendo, da riaprire alla fine.
 
     Solo per le GET: ripetere da un redirect un invio interrotto aprirebbe un
@@ -57,4 +57,4 @@ def destinazione_dopo_onboarding(metodo: str, percorso: str) -> str | None:
     """
     if metodo != "GET":
         return None
-    return percorso.rstrip("?")
+    return f"{percorso}?{query}" if query else percorso
