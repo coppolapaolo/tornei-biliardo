@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.100.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.100.0...v1.100.1) (2027-01-01)
+
+
+### Correzioni
+
+* chi non ha un creatore non fa più partire un avviso su GlitchTip ([#948](https://github.com/coppolapaolo/tornei-biliardo/issues/948)) ([cc36027](https://github.com/coppolapaolo/tornei-biliardo/commit/cc36027d8cd5cb4a43ba1c83ff5b042388b22aa4))
+
 ## [1.100.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.99.1...v1.100.0) (2027-01-01)
 
 
