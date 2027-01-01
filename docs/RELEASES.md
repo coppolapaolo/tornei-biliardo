@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.101.0](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.100.1...v1.101.0) (2027-01-01)
+
+
+### Funzioni nuove
+
+* handicap in triangoli calcolato dall'ELO ([#952](https://github.com/coppolapaolo/tornei-biliardo/issues/952)) ([f69bfe5](https://github.com/coppolapaolo/tornei-biliardo/commit/f69bfe5108a56939c5d9da5198325857ce3233c4))
+
+
+### Correzioni
+
+* chi si registra dal link di una gara torna sulla gara ([#947](https://github.com/coppolapaolo/tornei-biliardo/issues/947)) ([d263b3a](https://github.com/coppolapaolo/tornei-biliardo/commit/d263b3a77a46fde82fe24756f7f606c577fd8437))
+
 ## [1.100.1](https://github.com/coppolapaolo/tornei-biliardo/compare/v1.100.0...v1.100.1) (2027-01-01)
 
 
