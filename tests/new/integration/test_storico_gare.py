@@ -55,8 +55,12 @@ def _gara(
 @pytest.fixture
 def scenario(db_session, isolated_director_user, isolated_players):
     """Tre gare: una recente diretta dal direttore e vinta dal primo
-    giocatore, una dell'anno scorso vinta dal secondo, una con le
-    iscrizioni ancora aperte che nello storico non deve stare."""
+    giocatore, una dell'anno prima vinta dal secondo, una con le
+    iscrizioni ancora aperte che nello storico non deve stare.
+
+    «L'anno prima» si conta dalla gara recente e non da oggi: nei primi
+    giorni di gennaio la recente è ancora dell'anno scorso, e le due gare
+    finirebbero nello stesso anno."""
     p0, p1 = isolated_players[0], isolated_players[1]
     recente = _gara(
         f"Coppa Recente {_uid()}",
@@ -64,7 +68,7 @@ def scenario(db_session, isolated_director_user, isolated_players):
         director_id=isolated_director_user.id,
         sala="Sala Centrale",
     )
-    vecchia = _gara(f"Notturna Vecchia {_uid()}", date(date.today().year - 1, 5, 5))
+    vecchia = _gara(f"Notturna Vecchia {_uid()}", date(recente.date.year - 1, 5, 5))
     aperta = _gara(
         f"Aperta {_uid()}",
         date.today() + timedelta(days=5),
@@ -159,11 +163,11 @@ def test_il_direttore_riconosce_quelle_che_ha_diretto(
 
 @pytest.mark.integration
 def test_anno_e_ricerca_arrivano_dall_indirizzo(client, scenario):
-    anno_scorso = date.today().year - 1
-    html = client.get(f"/storico?anno={anno_scorso}").get_data(as_text=True)
+    anno = scenario["vecchia"].date.year
+    html = client.get(f"/storico?anno={anno}").get_data(as_text=True)
     assert scenario["vecchia"].name in html
     assert scenario["recente"].name not in html
-    assert f"nel {anno_scorso}" in html
+    assert f"nel {anno}" in html
 
     html = client.get("/storico?q=centrale").get_data(as_text=True)
     assert scenario["recente"].name in html

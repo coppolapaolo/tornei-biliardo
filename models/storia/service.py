@@ -94,6 +94,7 @@ class StoriaModificheService:
         campionato_id: Optional[int] = None,
         playoff_config_id: Optional[int] = None,
         billiard_hall_id: Optional[int] = None,
+        individual_match_id: Optional[int] = None,
         autore: Any = None,
         motivo: Optional[str] = None,
         provenienza: str = SettingsChangeSource.GARA,
@@ -113,7 +114,13 @@ class StoriaModificheService:
         ]
         if not righe and azione == SettingsChangeAction.MODIFICA:
             return None
-        oggetti = (gara_id, campionato_id, playoff_config_id, billiard_hall_id)
+        oggetti = (
+            gara_id,
+            campionato_id,
+            playoff_config_id,
+            billiard_hall_id,
+            individual_match_id,
+        )
         if all(oggetto is None for oggetto in oggetti):
             raise ValueError("Una voce della storia deve dire di cosa parla")
 
@@ -123,8 +130,12 @@ class StoriaModificheService:
             campionato_id=campionato_id,
             playoff_config_id=playoff_config_id,
             billiard_hall_id=billiard_hall_id,
+            individual_match_id=individual_match_id,
             author_id=getattr(autore, "id", None),
-            author_role=ruolo_di(autore, billiard_hall_id),
+            # In una sfida si agisce da giocatori, qualunque ruolo si abbia.
+            author_role=(
+                None if individual_match_id else ruolo_di(autore, billiard_hall_id)
+            ),
             source=provenienza,
             action=azione,
             reason=motivo_pulito,
@@ -207,6 +218,15 @@ class StoriaModificheService:
         """La storia della scheda di una sala, dalla voce più recente."""
         return (
             SettingsChange.query.filter_by(billiard_hall_id=billiard_hall_id)
+            .order_by(SettingsChange.created_at.desc(), SettingsChange.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def voci_della_sfida(individual_match_id: int) -> List[SettingsChange]:
+        """Le correzioni a una sfida individuale, dalla più recente."""
+        return (
+            SettingsChange.query.filter_by(individual_match_id=individual_match_id)
             .order_by(SettingsChange.created_at.desc(), SettingsChange.id.desc())
             .all()
         )

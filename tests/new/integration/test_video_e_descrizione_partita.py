@@ -408,3 +408,147 @@ def test_l_avvio_rapido_dal_modulo_porta_la_descrizione(app):
     assert resp.status_code == 302
     match = IndividualMatch.query.filter_by(player1_id=p1.id).one()
     assert match.description == "Amichevole del giovedì"
+
+
+# --------------------------------------------------------------------------
+# La sala si corregge in ogni stato, e resta scritto (ADR-075)
+# --------------------------------------------------------------------------
+
+
+def _sala(nome="Sala", citta="Udine"):
+    from models.location.models import BilliardHall
+
+    sala = BilliardHall(name=f"{nome} {uuid.uuid4().hex[:6]}", city=citta)
+    db.session.add(sala)
+    db.session.commit()
+    return sala
+
+
+def _sfida_in(sala, p1, p2):
+    match = _sfida(p1, p2)
+    match.billiard_hall_id, match.location = sala.id, sala.name
+    db.session.commit()
+    return match
+
+
+def _cambi(match):
+    from models.storia.service import StoriaModificheService
+
+    return StoriaModificheService.voci_della_sfida(match.id)
+
+
+def _scrivi_sala(match, user, nome):
+    return MatchInfoService.update_individual_match_info(
+        match.id, user, video_url=None, description=None, location=nome
+    )
+
+
+def test_la_sala_si_corregge_a_sfida_conclusa_e_resta_scritto():
+    p1, p2 = _user(), _user()
+    prima, dopo = _sala("Prima"), _sala("Dopo")
+    match = _sfida_in(prima, p1, p2)
+
+    _scrivi_sala(match, p2, dopo.name.upper())
+
+    assert match.billiard_hall_id == dopo.id
+    assert match.location == dopo.name
+    assert match.status == MatchStatus.CONFIRMED_BY_BOTH
+    assert (match.player1_score, match.player2_score) == (3, 1)
+    (voce,) = _cambi(match)
+    assert voce.author_id == p2.id
+    assert voce.author_role is None
+    assert [(r.old_value, r.new_value) for r in voce.fields] == [
+        (prima.name, dopo.name)
+    ]
+
+
+@pytest.mark.parametrize("scritta", ["Bar all'angolo", ""])
+def test_una_sala_fuori_anagrafica_lascia_quella_di_prima(scritta):
+    p1, p2 = _user(), _user()
+    match = _sfida_in(_sala(), p1, p2)
+
+    _scrivi_sala(match, p1, scritta)
+
+    assert match.billiard_hall_id is None
+    assert match.location_display == scritta
+    assert len(_cambi(match)) == 1
+
+
+def test_salvare_senza_toccare_la_sala_non_lascia_traccia():
+    """Fra due sale omonime il nome non basta: resta quella della sfida."""
+    from models.location.models import BilliardHall
+
+    p1, p2 = _user(), _user()
+    prima_omonima = _sala()
+    omonima = BilliardHall(name=prima_omonima.name, city="Trieste")
+    db.session.add(omonima)
+    db.session.commit()
+    match = _sfida_in(omonima, p1, p2)
+
+    _scrivi_sala(match, p1, match.location_display)
+    MatchInfoService.update_individual_match_info(match.id, p1, VIDEO, None)
+
+    assert match.billiard_hall_id == omonima.id
+    assert _cambi(match) == []
+
+
+def test_un_estraneo_non_cambia_la_sala():
+    p1, p2 = _user(), _user()
+    sala = _sala()
+    match = _sfida_in(sala, p1, p2)
+
+    with pytest.raises(PermissionDeniedError):
+        _scrivi_sala(match, _user(), "Altrove")
+
+    assert match.billiard_hall_id == sala.id
+
+
+def test_un_link_sbagliato_non_cambia_la_sala():
+    p1, p2 = _user(), _user()
+    sala = _sala()
+    match = _sfida_in(sala, p1, p2)
+
+    with pytest.raises(ValidationError):
+        MatchInfoService.update_individual_match_info(
+            match.id, p1, "https://example.com/x", None, location="Altrove"
+        )
+
+    db.session.refresh(match)
+    assert match.billiard_hall_id == sala.id
+    assert _cambi(match) == []
+
+
+def test_dalla_pagina_la_sala_cambia_e_l_altro_vede_chi_e_stato(app):
+    p1, p2 = _user(), _user()
+    prima, dopo = _sala("Prima"), _sala("Dopo")
+    match = _sfida_in(prima, p1, p2)
+    pagina = f"/match/matches/{match.id}"
+
+    assert 'name="location"' in _get(_client_for(app, p1), pagina).get_data(True)
+    _post(_client_for(app, p1), f"{pagina}/info", data={"location": dopo.name})
+
+    html = _get(_client_for(app, p2), pagina).get_data(as_text=True)
+    assert f"Sala cambiata da {p1.username}" in html
+    assert f"{prima.name} → {dopo.name}" in html
+
+
+def test_la_migration_aggiunge_la_sfida_alla_storia_e_si_ripete(tmp_path):
+    import importlib
+    import sqlite3
+
+    migration = importlib.import_module("migrations.20270104_storia_delle_sfide")
+    percorso = str(tmp_path / "prova.db")
+    with sqlite3.connect(percorso) as conn:
+        conn.execute("CREATE TABLE individual_match (id INTEGER PRIMARY KEY)")
+        conn.execute("CREATE TABLE settings_change (id INTEGER PRIMARY KEY)")
+        conn.execute("INSERT INTO settings_change (id) VALUES (1)")
+
+    migration.upgrade_sqlite(percorso)
+    migration.upgrade_sqlite(percorso)
+
+    with sqlite3.connect(percorso) as conn:
+        assert conn.execute(
+            "SELECT id, individual_match_id FROM settings_change"
+        ).fetchall() == [(1, None)]
+        (chiave,) = conn.execute("PRAGMA foreign_key_list(settings_change)")
+        assert chiave[2] == "individual_match" and chiave[6] == "CASCADE"

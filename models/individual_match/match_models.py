@@ -1136,7 +1136,7 @@ class IndividualMatch(BaseModel, BaseMatchMixin):
         )
 
     def can_edit_info(self, user_id: Optional[int]) -> bool:
-        """Chi può scrivere video e descrizione di questa sfida.
+        """Chi può scrivere video, descrizione e sala di questa sfida.
 
         Il punto unico del permesso: oggi i due giocatori; quando la partita
         potrà essere presa da un terzo, anche chi tiene il referto. Non dipende
