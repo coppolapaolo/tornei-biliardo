@@ -9,9 +9,11 @@
 from __future__ import annotations
 
 import uuid
+import warnings
 from datetime import date, timedelta
 
 import pytest
+from sqlalchemy.exc import SAWarning
 
 from models import BilliardHall, User
 from models.base import db, utc_now
@@ -293,6 +295,21 @@ def test_la_seconda_volta_il_nome_non_si_cambia_da_se(autore):
         UserProfileService.update_user(autore.id, username="Terzo Nome")
     # Salvare il profilo senza toccare il nome si può.
     UserProfileService.update_user(autore.id, username=autore.username, phone="1")
+
+
+def test_il_nome_di_chi_non_ha_un_creatore_aspetta_l_amministratore(db_session, admin):
+    """L'account del creatore può non esserci più, e allora `created_by_id` è
+    vuoto: cercarlo lo stesso è un SAWarning, che arrivava su GlitchTip."""
+    persona = _utente()
+    persona.is_placeholder = True
+    db.session.commit()
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", SAWarning)
+        _segnalano(NOME, persona.id)
+
+    assert e_nascosto(NOME, persona.id)
+    assert len(_avvisi(admin)) == 1
 
 
 # ── i KPI ───────────────────────────────────────────────────────────────────

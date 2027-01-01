@@ -105,9 +105,7 @@ def _nome(user_id: int) -> Optional[Contenuto]:
         return None
     if persona.is_fittizio:
         return None
-    curatore = persona
-    if persona.is_placeholder:
-        curatore = db.session.get(User, persona.created_by_id)
+    curatore = persona.created_by if persona.is_placeholder else persona
     return Contenuto(
         tipo=TipoContenuto.NOME,
         id=user_id,
