@@ -505,23 +505,25 @@ blocks:
 
   - type: heading
     id: video-e-descrizione
-    title: "Il video e la descrizione"
+    title: "La sala, il video e la descrizione"
 
   - type: text
     text: >-
-      Nella pagina della sfida c'è il riquadro **Video e descrizione**. La
+      Nella pagina della sfida c'è il riquadro **Sala, video e descrizione**. La
       descrizione dice che partita è, per esempio «Finale della prima giornata,
       serie C»: compare sotto i nomi dei giocatori, in Le mie sfide e nello
       storico. Il video è il link alla ripresa della partita su YouTube: chi
-      apre la pagina tocca **Guarda il video** e lo vede in una scheda nuova.
+      apre la pagina tocca **Guarda il video** e lo vede in una scheda nuova. Se la sala è
+      sbagliata la correggi qui, anche a partita conclusa.
 
   - type: steps
     items:
       - title: "Apri la sfida"
         text: "Da Sfide o da Le mie sfide, tocca la partita."
-      - title: "Tocca «Aggiungi video e descrizione»"
+      - title: "Tocca «Modifica sala, video e descrizione»"
         text: >-
-          Scrivi la descrizione, al massimo 200 caratteri, e incolla il link
+          Scegli la sala dall'elenco che compare mentre scrivi, o scrivine il
+          nome. Scrivi la descrizione, al massimo 200 caratteri, e incolla il link
           del video. Va bene un video, una diretta o uno short di YouTube,
           anche con il punto da cui partire.
       - title: "Tocca «Salva»"
@@ -533,9 +535,10 @@ blocks:
     tone: info
     title: "Si può fare anche giorni dopo"
     text: >-
-      Video e descrizione si scrivono in qualunque momento, anche a partita
-      chiusa: il video arriva spesso giorni dopo. Li possono scrivere i due
-      giocatori, e non cambiano il risultato.
+      Sala, video e descrizione si scrivono in qualunque momento, anche a
+      partita chiusa: il video arriva spesso giorni dopo. Li possono scrivere i
+      due giocatori, e non cambiano il risultato. Se cambi la sala, sotto il suo
+      nome resta scritto chi l'ha cambiata, quando, e qual era prima.
 
   - type: faq
     items:

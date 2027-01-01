@@ -2421,9 +2421,6 @@ msgstr ""
 msgid "Aggiungi una variante"
 msgstr ""
 
-msgid "Aggiungi video e descrizione"
-msgstr ""
-
 #, python-format
 msgid "Aggiunto alla lista d'attesa per %(gara)s (posizione %(position)d)!"
 msgstr ""
@@ -8626,6 +8623,9 @@ msgstr ""
 msgid "Il nome della sala è obbligatorio"
 msgstr ""
 
+msgid "Il nome della sala è troppo lungo."
+msgstr ""
+
 msgid "Il nome della squadra non può essere vuoto"
 msgstr ""
 
@@ -12059,10 +12059,10 @@ msgstr ""
 msgid "Modifica sala"
 msgstr ""
 
-msgid "Modifica turni ed esercizi"
+msgid "Modifica sala, video e descrizione"
 msgstr ""
 
-msgid "Modifica video e descrizione"
+msgid "Modifica turni ed esercizi"
 msgstr ""
 
 msgid "Modificata:"
@@ -15713,6 +15713,9 @@ msgid ""
 " attiva la guida contestuale."
 msgstr ""
 
+msgid "Queste informazioni le scrivono i due giocatori della sfida."
+msgstr ""
+
 msgid ""
 "Queste partite aspettano la tua conferma. Confermale o rifiutale: finché "
 "restano aperte non puoi lanciare né accettare altre sfide."
@@ -17037,6 +17040,10 @@ msgstr ""
 msgid "Sala biliardo"
 msgstr ""
 
+#, python-format
+msgid "Sala cambiata da %(nome)s, %(quando)s:"
+msgstr ""
+
 msgid "Sala non trovata"
 msgstr ""
 
@@ -17062,6 +17069,9 @@ msgid ""
 "Sala, orario e informazioni cambiano subito. Le regole di gioco valgono "
 "dal turno %(n)s: le partite già nate restano con le regole con cui sono "
 "cominciate."
+msgstr ""
+
+msgid "Sala, video e descrizione"
 msgstr ""
 
 msgid "Sale"
@@ -21213,12 +21223,6 @@ msgstr ""
 msgid "Video della partita salvato."
 msgstr ""
 
-msgid "Video e descrizione"
-msgstr ""
-
-msgid "Video e descrizione li scrivono i due giocatori della sfida."
-msgstr ""
-
 #, python-format
 msgid "Vince %(nome)s"
 msgstr ""
@@ -23070,6 +23074,9 @@ msgstr ""
 msgid "nessuna partita in attesa"
 msgstr ""
 
+msgid "nessuna sala"
+msgstr ""
+
 #, python-format
 msgid "nessuna sala entro %(km)s km"
 msgstr ""
@@ -24112,6 +24119,9 @@ msgid "una volta sola"
 msgstr ""
 
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"
+msgstr ""
+
+msgid "utente eliminato"
 msgstr ""
 
 msgid "vale"
