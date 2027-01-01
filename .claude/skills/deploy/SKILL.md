@@ -305,6 +305,13 @@ non importa nulla dal progetto.
   soltanto e si lancia col sito acceso; dice quanto costa ogni query fuori e
   dentro una transazione, e quanto pesa su una pagina intera.
 
+## L'ELO prevede bene i triangoli?
+
+`venv/bin/python scripts/calibrazione_elo.py` in una console. Legge soltanto e
+si lancia col sito acceso; confronta ogni partita con l'ELO che i due avevano
+prima di giocarla, e dice se le categorie sono collegate fra loro. Stampa solo
+conteggi e medie, nessun nome.
+
 ---
 
 ## SQLite su NFS: diagnosticare un `malformed`
