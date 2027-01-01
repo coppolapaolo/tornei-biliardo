@@ -27,12 +27,23 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
-from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Iterable,
+    List,
+    NamedTuple,
+    Optional,
+    Sequence,
+    Tuple,
+)
 
 RADICE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RADICE))
 
 from models.rating import rack_engine as motore  # noqa: E402
+from models.rating.forza import vantaggio  # noqa: E402
 
 PREDEFINITO = RADICE / "instance" / "billiard_campionato.db"
 
@@ -94,7 +105,7 @@ def _campo(riga: sqlite3.Row, nome: str) -> Any:
     return riga[nome] if nome in riga.keys() else None
 
 
-def _vinti(riga: sqlite3.Row) -> Tuple[int, int]:
+def triangoli_vinti(riga: sqlite3.Row) -> Tuple[int, int]:
     """I triangoli vinti al tavolo, senza l'eventuale vantaggio (ADR-095)."""
     return (
         (riga["player1_score"] or 0) - (_campo(riga, "player1_handicap") or 0),
@@ -133,7 +144,7 @@ def leggi_partite(db: sqlite3.Connection, pool: str) -> Tuple[List[Partita], int
             continue
         uno, due = riga["player1_id"], riga["player2_id"]
         elo1, elo2 = coppia[uno]["old_rating"], coppia[due]["old_rating"]
-        v1, v2 = _vinti(riga)
+        v1, v2 = triangoli_vinti(riga)
         atteso = motore.variazione(elo1, elo2, v1, v2, prima[uno], prima[due])
         contati = {r["robustness_increment"] for r in coppia.values()}
         torna = contati == {v1 + v2} and abs(atteso - coppia[uno]["delta"]) <= 0.05
@@ -207,21 +218,6 @@ def intervallo(
     if not valori:
         return math.nan, math.nan
     return valori[int(0.025 * len(valori))], valori[int(0.975 * len(valori)) - 1]
-
-
-def vantaggio(differenza: float, r: int) -> int:
-    """Il +n che porta più vicino al 50% una partita di r triangoli esatti."""
-    q = motore.probabilita_rack(0, differenza)
-
-    def quota(n: int) -> float:
-        totale = 0.0
-        for k in range(r + 1):
-            saldo = 2 * k + n - r
-            esito = 1.0 if saldo > 0 else 0.5 if saldo == 0 else 0.0
-            totale += esito * math.comb(r, k) * q**k * (1 - q) ** (r - k)
-        return totale
-
-    return min(range(r + 1), key=lambda n: abs(quota(n) - 0.5))
 
 
 # ── Stampa ──────────────────────────────────────────────────────────────────
@@ -333,7 +329,25 @@ def stampa_gruppi(db: sqlite3.Connection, pool: str) -> None:
     print(f"  Gruppi collegati (giocatori): {sorted(misure, reverse=True)}")
 
 
-def _come_si_e_giocata(partita: sqlite3.Row) -> str:
+def partite_giocate(db: sqlite3.Connection) -> Iterable[sqlite3.Row]:
+    """Le partite di gara a due e a set unico giocate al tavolo, in ordine."""
+    return db.execute(
+        "SELECT m.*, coalesce(m.has_handicap, g.has_handicap, 0) AS con_handicap,"
+        " g.handicap_type AS tipo_handicap"
+        " FROM match m JOIN gara g ON g.id = m.gara_id"
+        " WHERE m.status IN ('completed', 'validated')"
+        " AND coalesce(g.is_prova, 0) = 0 AND coalesce(m.is_trio, 0) = 0"
+        " AND coalesce(m.is_multi_set, 0) = 0"
+        " AND m.player1_id IS NOT NULL AND m.player2_id IS NOT NULL"
+        # A tavolino, con la regola di `Match.is_walkover`: non si è giocato.
+        " AND NOT (m.status = 'completed' AND m.winner_id IS NOT NULL"
+        " AND NOT EXISTS (SELECT 1 FROM rack r WHERE r.match_id = m.id"
+        " AND coalesce(r.is_deleted, 0) = 0))"
+        " ORDER BY m.ended_at, m.id"
+    )
+
+
+def come_si_e_giocata(partita: sqlite3.Row) -> str:
     """Con quale aiuto per il più debole, perché non tutti si possono togliere.
 
     Il vantaggio in triangoli si sottrae dal punteggio e lascia triangoli veri.
@@ -342,7 +356,7 @@ def _come_si_e_giocata(partita: sqlite3.Row) -> str:
     """
     if not partita["con_handicap"]:
         return "alla pari"
-    if partita["tipo_handicap"] == "triangoli":
+    if str(partita["tipo_handicap"]).startswith("triangoli"):
         return "triangoli"
     return "al tavolo"
 
@@ -397,12 +411,27 @@ def avversari_per_categoria(
     return {uid: (pari, altre, ignote) for uid, (pari, altre, ignote) in conti.items()}
 
 
-def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
-    """Le categorie a confronto: ELO medio, e le partite che l'ELO non vede."""
-    nomi = {
+def nomi_delle_categorie(db: sqlite3.Connection) -> Dict[int, str]:
+    return {
         r["id"]: (r["name"] or "?").strip().upper()
         for r in db.execute("SELECT id, name FROM categoria")
     }
+
+
+def ultime_categorie(db: sqlite3.Connection, nomi: Dict[int, str]) -> Dict[int, str]:
+    """L'ultima categoria di ognuno, in qualunque gara l'abbia avuta."""
+    return {
+        r["user_id"]: nomi.get(r["categoria_id"], "?")
+        for r in db.execute(
+            "SELECT user_id, categoria_id FROM inscription"
+            " WHERE categoria_id IS NOT NULL ORDER BY id"
+        )
+    }
+
+
+def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
+    """Le categorie a confronto: ELO medio, e le partite che l'ELO non vede."""
+    nomi = nomi_delle_categorie(db)
     elo = {
         r["user_id"]: r["rating_value"]
         for r in db.execute(
@@ -410,13 +439,7 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
             (pool,),
         )
     }
-    ultima = {
-        r["user_id"]: nomi.get(r["categoria_id"], "?")
-        for r in db.execute(
-            "SELECT user_id, categoria_id FROM inscription"
-            " WHERE categoria_id IS NOT NULL ORDER BY id"
-        )
-    }
+    ultima = ultime_categorie(db, nomi)
     per_nome = defaultdict(list)
     for uid, nome in ultima.items():
         if uid in elo:
@@ -437,23 +460,11 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
         )
 
     coppie: Dict[Tuple[str, str, str], List[Partita]] = defaultdict(list)
-    for m in db.execute(
-        "SELECT m.*, coalesce(m.has_handicap, g.has_handicap, 0) AS con_handicap,"
-        " g.handicap_type AS tipo_handicap"
-        " FROM match m JOIN gara g ON g.id = m.gara_id"
-        " WHERE m.status IN ('completed', 'validated')"
-        " AND coalesce(g.is_prova, 0) = 0 AND coalesce(m.is_trio, 0) = 0"
-        " AND coalesce(m.is_multi_set, 0) = 0"
-        " AND m.player1_id IS NOT NULL AND m.player2_id IS NOT NULL"
-        # A tavolino, con la regola di `Match.is_walkover`: non si è giocato.
-        " AND NOT (m.status = 'completed' AND m.winner_id IS NOT NULL"
-        " AND NOT EXISTS (SELECT 1 FROM rack r WHERE r.match_id = m.id"
-        " AND coalesce(r.is_deleted, 0) = 0))"
-    ):
+    for m in partite_giocate(db):
         fissate = json.loads(_campo(m, "categories_snapshot") or "{}")
-        modo = _come_si_e_giocata(m)
+        modo = come_si_e_giocata(m)
         lati = []
-        for uid, vinti in zip((m["player1_id"], m["player2_id"]), _vinti(m)):
+        for uid, vinti in zip((m["player1_id"], m["player2_id"]), triangoli_vinti(m)):
             # Senza handicap le categorie di solito non si assegnano: vale
             # l'ultima che il giocatore ha avuto altrove.
             categoria = nomi.get(fissate.get(str(uid)))

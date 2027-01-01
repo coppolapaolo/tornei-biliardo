@@ -312,6 +312,10 @@ si lancia col sito acceso; confronta ogni partita con l'ELO che i due avevano
 prima di giocarla, e dice se le categorie sono collegate fra loro. Stampa solo
 conteggi e medie, nessun nome.
 
+`venv/bin/python scripts/partenze_handicap.py`, alle stesse condizioni, cerca da
+quanto deve partire ogni categoria nella forza per l'handicap
+(`models/rating/forza.py`).
+
 ---
 
 ## SQLite su NFS: diagnosticare un `malformed`

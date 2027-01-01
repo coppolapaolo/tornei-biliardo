@@ -22,7 +22,7 @@ CREATE TABLE player_rating (user_id, rating_system, rating_value);
 CREATE TABLE match (
     id INTEGER PRIMARY KEY, gara_id, player1_id, player2_id, player1_score,
     player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,
-    is_multi_set, winner_id, has_handicap, status, categories_snapshot);
+    is_multi_set, winner_id, has_handicap, status, categories_snapshot, ended_at);
 CREATE TABLE rack (id INTEGER PRIMARY KEY, match_id, is_deleted);
 CREATE TABLE individual_match (
     id INTEGER PRIMARY KEY, player1_id, player2_id, player1_score,
@@ -177,14 +177,6 @@ def test_la_pendenza_ritrova_quanto_sono_grandi_le_differenze(vera):
         )
 
     assert script.pendenza(partite) == pytest.approx(vera, abs=0.001)
-
-
-@pytest.mark.parametrize(
-    "differenza, triangoli, atteso",
-    [(0, 5, 0), (50, 5, 1), (100, 5, 2), (150, 5, 3), (100, 6, 2), (100, 3, 1)],
-)
-def test_il_vantaggio_che_pareggia_la_partita(differenza, triangoli, atteso):
-    assert script.vantaggio(differenza, triangoli) == atteso
 
 
 def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
