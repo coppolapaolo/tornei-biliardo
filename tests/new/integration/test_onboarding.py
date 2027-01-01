@@ -11,6 +11,7 @@ il Flask-Login DetachedInstanceError visto sotto esecuzione parallela.
 """
 
 import uuid
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -58,6 +59,11 @@ def _make_venue(name="Sala Test"):
     db.session.add(hall)
     db.session.commit()
     return hall
+
+
+def _percorso(resp):
+    """Il percorso del redirect, senza la query (`next` la cambia)."""
+    return urlsplit(resp.headers.get("Location", "")).path
 
 
 def _login(client, user):
@@ -118,7 +124,7 @@ class TestOnboardingEnforcement:
 
         resp = client.get("/dashboard", follow_redirects=False)
         assert resp.status_code == 302
-        assert resp.headers["Location"].endswith("/onboarding")
+        assert _percorso(resp) == "/onboarding"
 
     def test_onboarding_page_itself_not_redirected(self, app, onboarding_enforced):
         user = _make_user(onboarding_completed=False)
@@ -135,7 +141,7 @@ class TestOnboardingEnforcement:
 
         resp = client.get("/auth/logout", follow_redirects=False)
         assert resp.status_code == 302
-        assert not resp.headers["Location"].endswith("/onboarding")
+        assert _percorso(resp) != "/onboarding"
 
     def test_completed_player_not_redirected(self, app, onboarding_enforced):
         user = _make_user(onboarding_completed=True)
@@ -143,8 +149,7 @@ class TestOnboardingEnforcement:
         _login(client, user)
 
         resp = client.get("/dashboard", follow_redirects=False)
-        location = resp.headers.get("Location", "")
-        assert not location.endswith("/onboarding")
+        assert _percorso(resp) != "/onboarding"
 
     def test_admin_not_redirected(self, app, onboarding_enforced):
         user = _make_user(role=UserRole.ADMIN, onboarding_completed=False)
@@ -152,5 +157,61 @@ class TestOnboardingEnforcement:
         _login(client, user)
 
         resp = client.get("/dashboard", follow_redirects=False)
-        location = resp.headers.get("Location", "")
-        assert not location.endswith("/onboarding")
+        assert _percorso(resp) != "/onboarding"
+
+
+@pytest.mark.integration
+class TestDestinazioneInterrotta:
+    """Chi arriva dal link di una gara, finito l'onboarding, è sulla gara."""
+
+    DATI = {"home_city": "Napoli", "interests": ["match"]}
+
+    def _client(self, app, **campi):
+        user = _make_user()
+        for nome, valore in campi.items():
+            setattr(user, nome, valore)
+        db.session.commit()
+        client = app.test_client()
+        _login(client, user)
+        return client
+
+    @pytest.mark.parametrize(
+        "pagina", ["/garas", "/garas?sala=3&da=link", "/garas?q=Serata?"]
+    )
+    def test_torna_alla_pagina_interrotta(self, app, onboarding_enforced, pagina):
+        client = self._client(app)
+
+        interrotta = client.get(pagina)
+        assert _percorso(interrotta) == "/onboarding"
+
+        finito = client.post(interrotta.headers["Location"], data=self.DATI)
+        assert finito.headers["Location"] == pagina
+
+    def test_un_invio_interrotto_non_si_ripete(self, app, onboarding_enforced):
+        interrotta = self._client(app).post("/player/amici/chiedi")
+
+        assert _percorso(interrotta) == "/onboarding"
+        assert parse_qs(urlsplit(interrotta.headers["Location"]).query) == {}
+
+    def test_mai_fuori_dal_sito(self, app):
+        finito = self._client(app).post(
+            "/onboarding?next=https://altrove.example/login", data=self.DATI
+        )
+
+        assert _percorso(finito) == "/dashboard"
+        assert "altrove" not in finito.headers["Location"]
+
+    def test_passa_anche_dagli_omonimi(self, app):
+        cognome = f"Prova{uuid.uuid4().hex[:8]}"
+        nome = {"first_name": "Ada", "last_name": cognome}
+        omonimo = _make_user(onboarding_completed=True)
+        omonimo.first_name, omonimo.last_name = nome.values()
+        omonimo.is_placeholder = True
+        db.session.commit()
+        client = self._client(app, **nome)
+
+        finito = client.post("/onboarding?next=/g/abc", data=self.DATI)
+        assert _percorso(finito) == "/riscatti/sei-tu"
+
+        pagina = client.get(finito.headers["Location"])
+        assert 'href="/g/abc"' in pagina.get_data(as_text=True)

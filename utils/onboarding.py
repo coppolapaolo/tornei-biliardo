@@ -47,3 +47,14 @@ def needs_onboarding_redirect(user, endpoint: str | None) -> bool:
     if getattr(user, "onboarding_completed", True):
         return False
     return True
+
+
+def destinazione_dopo_onboarding(metodo: str, percorso: str, query: str) -> str | None:
+    """La pagina che l'onboarding sta interrompendo, da riaprire alla fine.
+
+    Solo per le GET: ripetere da un redirect un invio interrotto aprirebbe un
+    indirizzo che accetta solo POST.
+    """
+    if metodo != "GET":
+        return None
+    return f"{percorso}?{query}" if query else percorso

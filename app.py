@@ -602,14 +602,23 @@ def create_app(config_name=None, *, da_script: bool = False):
     # autenticato non-admin viene reindirizzato alla pagina dedicata. Attivo in
     # dev/prod, disattivato nei test (config ONBOARDING_ENFORCED). La decisione
     # è in utils.onboarding (funzione pura, testata in isolamento).
-    from utils.onboarding import needs_onboarding_redirect, ONBOARDING_ENDPOINT
+    from utils.onboarding import (
+        ONBOARDING_ENDPOINT,
+        destinazione_dopo_onboarding,
+        needs_onboarding_redirect,
+    )
 
     @app.before_request
     def enforce_onboarding():
         if not app.config.get("ONBOARDING_ENFORCED", True):
             return None
         if needs_onboarding_redirect(current_user, request.endpoint):
-            return redirect(url_for(ONBOARDING_ENDPOINT))
+            destinazione = destinazione_dopo_onboarding(
+                request.method,
+                request.path,
+                request.query_string.decode(errors="replace"),
+            )
+            return redirect(url_for(ONBOARDING_ENDPOINT, next=destinazione))
 
     # Tracciamento attività utente (ADR-036): touch throttled di last_active_at,
     # usato per l'auto-refresh dei segnali-domanda. Skip nei test per non
