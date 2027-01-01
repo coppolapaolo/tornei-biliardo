@@ -14,14 +14,15 @@ from scripts import calibrazione_elo as script
 pytestmark = pytest.mark.unit
 
 SCHEMA = """
-CREATE TABLE gara (id INTEGER PRIMARY KEY, is_prova INTEGER, attende_garanzia INTEGER);
+CREATE TABLE gara (
+    id INTEGER PRIMARY KEY, is_prova, has_handicap, attende_garanzia, handicap_type);
 CREATE TABLE categoria (id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE inscription (id INTEGER PRIMARY KEY, user_id, categoria_id);
 CREATE TABLE player_rating (user_id, rating_system, rating_value);
 CREATE TABLE match (
     id INTEGER PRIMARY KEY, gara_id, player1_id, player2_id, player1_score,
     player2_score, player1_handicap, player2_handicap, is_race_to, is_trio,
-    is_multi_set, winner_id, status, categories_snapshot);
+    is_multi_set, winner_id, has_handicap, status, categories_snapshot);
 CREATE TABLE rack (id INTEGER PRIMARY KEY, match_id, is_deleted);
 CREATE TABLE individual_match (
     id INTEGER PRIMARY KEY, player1_id, player2_id, player1_score,
@@ -29,7 +30,7 @@ CREATE TABLE individual_match (
 CREATE TABLE match_rating_history (
     id INTEGER PRIMARY KEY, match_id, individual_match_id, user_id,
     rating_system, old_rating, new_rating, delta, robustness_increment);
-INSERT INTO gara VALUES (1, 0, 0);
+INSERT INTO gara VALUES (1, 0, 1, 0, 'al_tavolo'), (2, 0, 1, 0, 'triangoli');
 INSERT INTO categoria VALUES (1, 'A'), (2, 'C');
 """
 
@@ -204,7 +205,7 @@ def test_le_categorie_che_l_elo_non_collega_si_vedono(circolo, capsys):
 
     stampato = capsys.readouterr().out
     assert "Gruppi collegati (giocatori): [2, 2]" in stampato
-    assert "A-C fuori    1 partite" in stampato and "vinti 80%" in stampato
+    assert "A-C al tavolo   1 partite" in stampato and "vinti 80%" in stampato
     assert hashlib.sha256(circolo.percorso.read_bytes()).hexdigest() == prima
 
 
@@ -219,3 +220,53 @@ def test_senza_database_lo_dice(tmp_path, capsys):
     assert script.main(["--database", str(tmp_path / "manca.db")]) == 1
     assert "Nessun database" in capsys.readouterr().err
     assert not (tmp_path / "manca.db").exists()
+
+
+def _due_categorie(circolo):
+    for u, categoria in ((1, 1), (2, 2)):
+        circolo.db.execute("INSERT INTO inscription VALUES (NULL,?,?)", (u, categoria))
+        circolo.db.execute("INSERT INTO player_rating VALUES (?,'ELO',1200)", (u,))
+
+
+def test_gli_aiuti_diversi_non_si_mescolano(circolo, capsys):
+    _due_categorie(circolo)
+    con_categorie = {"in_elo": False, "categorie": {"1": 1, "2": 2}}
+    for punti, vantaggi in (((16, 16), (0, 8)), ((8, 4), (0, 0))):
+        # Due categorie dello stesso livello: il vantaggio può essere zero.
+        in_triangoli = circolo.partita(1, 2, punti, vantaggi=vantaggi, **con_categorie)
+        circolo.db.execute("UPDATE match SET gara_id = 2 WHERE id = ?", (in_triangoli,))
+    circolo.partita(1, 2, (12, 12), **con_categorie)
+    alla_pari = circolo.partita(1, 2, (20, 5), in_elo=False)
+    circolo.db.execute("UPDATE match SET has_handicap = 0 WHERE id = ?", (alla_pari,))
+    # Con l'handicap e senza categoria non si indovina: resta fuori.
+    circolo.partita(1, 2, (30, 0), in_elo=False)
+    circolo.db.commit()
+
+    script.main(["--database", str(circolo.percorso)])
+
+    righe = [r for r in capsys.readouterr().out.splitlines() if r.startswith("  A-C")]
+    al_tavolo, pari, triangoli = righe
+    assert "al tavolo   1 partite   24 tr." in al_tavolo
+    # Senza categorie sulla partita vale l'ultima del giocatore.
+    assert "alla pari   1 partite" in pari and "divario +200" in pari
+    # 16 a 8 e 8 a 4, senza il vantaggio: due a uno, cioè cento punti.
+    assert "triangoli   2 partite   36 tr." in triangoli
+    assert "divario +100" in triangoli
+
+
+def test_con_pochi_triangoli_il_divario_non_si_dice():
+    def una(vinti, persi):
+        return [script.Partita(1, 2, 0, vinti, persi, 0, True)]
+
+    assert script._descrivi_divario(una(8, 4)) == "pochi"
+    assert script._descrivi_divario(una(40, 0)) == "pochi"
+
+
+def test_contro_chi_e_stato_fatto_l_elo(circolo):
+    circolo.partita(1, 2, (3, 2))
+    circolo.partita(1, 3, (6, 4))
+    circolo.partita(1, 9, (3, 2))
+
+    conti = script.avversari_per_categoria(circolo.db, "ELO", {1: "A", 2: "A", 3: "C"})
+
+    assert conti == {1: (5, 10, 5), 2: (5, 0, 0), 3: (0, 10, 0)}
