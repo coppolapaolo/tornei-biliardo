@@ -15,7 +15,7 @@ pytestmark = pytest.mark.unit
 
 SCHEMA = """
 CREATE TABLE gara (
-    id INTEGER PRIMARY KEY, is_prova, has_handicap, attende_garanzia);
+    id INTEGER PRIMARY KEY, is_prova, has_handicap, attende_garanzia, handicap_type);
 CREATE TABLE categoria (id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE inscription (id INTEGER PRIMARY KEY, user_id, categoria_id);
 CREATE TABLE player_rating (user_id, rating_system, rating_value);
@@ -30,7 +30,7 @@ CREATE TABLE individual_match (
 CREATE TABLE match_rating_history (
     id INTEGER PRIMARY KEY, match_id, individual_match_id, user_id,
     rating_system, old_rating, new_rating, delta, robustness_increment);
-INSERT INTO gara VALUES (1, 0, 1, 0);
+INSERT INTO gara VALUES (1, 0, 1, 0, 'al_tavolo'), (2, 0, 1, 0, 'triangoli');
 INSERT INTO categoria VALUES (1, 'A'), (2, 'C');
 """
 
@@ -231,26 +231,42 @@ def _due_categorie(circolo):
 def test_gli_aiuti_diversi_non_si_mescolano(circolo, capsys):
     _due_categorie(circolo)
     con_categorie = {"in_elo": False, "categorie": {"1": 1, "2": 2}}
-    circolo.partita(1, 2, (16, 16), vantaggi=(0, 8), **con_categorie)
+    for punti, vantaggi in (((16, 16), (0, 8)), ((8, 4), (0, 0))):
+        # Due categorie dello stesso livello: il vantaggio può essere zero.
+        in_triangoli = circolo.partita(1, 2, punti, vantaggi=vantaggi, **con_categorie)
+        circolo.db.execute("UPDATE match SET gara_id = 2 WHERE id = ?", (in_triangoli,))
     circolo.partita(1, 2, (12, 12), **con_categorie)
     alla_pari = circolo.partita(1, 2, (20, 5), in_elo=False)
     circolo.db.execute("UPDATE match SET has_handicap = 0 WHERE id = ?", (alla_pari,))
+    # Con l'handicap e senza categoria non si indovina: resta fuori.
+    circolo.partita(1, 2, (30, 0), in_elo=False)
     circolo.db.commit()
 
     script.main(["--database", str(circolo.percorso)])
 
     righe = [r for r in capsys.readouterr().out.splitlines() if r.startswith("  A-C")]
-    assert [("alla pari" in r, "al tavolo" in r, "triangoli" in r) for r in righe] == [
-        (False, True, False),
-        (True, False, False),
-        (False, False, True),
-    ]
-    # 16 a 8 senza il vantaggio: due a uno, cioè cento punti.
-    assert "vinti 67%" in righe[2] and "divario +100" in righe[2]
+    al_tavolo, pari, triangoli = righe
+    assert "al tavolo   1 partite   24 tr." in al_tavolo
     # Senza categorie sulla partita vale l'ultima del giocatore.
-    assert "vinti 80%" in righe[1] and "divario +200" in righe[1]
+    assert "alla pari   1 partite" in pari and "divario +200" in pari
+    # 16 a 8 e 8 a 4, senza il vantaggio: due a uno, cioè cento punti.
+    assert "triangoli   2 partite   36 tr." in triangoli
+    assert "divario +100" in triangoli
 
 
 def test_con_pochi_triangoli_il_divario_non_si_dice():
-    assert script._divario(8, 12) == "pochi"
-    assert script._divario(40, 40) == "pochi"
+    def una(vinti, persi):
+        return [script.Partita(1, 2, 0, vinti, persi, 0, True)]
+
+    assert script._descrivi_divario(una(8, 4)) == "pochi"
+    assert script._descrivi_divario(una(40, 0)) == "pochi"
+
+
+def test_contro_chi_e_stato_fatto_l_elo(circolo):
+    circolo.partita(1, 2, (3, 2))
+    circolo.partita(1, 3, (6, 4))
+    circolo.partita(1, 9, (3, 2))
+
+    conti = script.avversari_per_categoria(circolo.db, "ELO", {1: "A", 2: "A", 3: "C"})
+
+    assert conti == {1: (5, 10, 5), 2: (5, 0, 0), 3: (0, 10, 0)}
