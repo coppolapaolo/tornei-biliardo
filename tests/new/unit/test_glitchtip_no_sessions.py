@@ -13,34 +13,22 @@ Il test non guarda solo il parametro: arma l'SDK con le opzioni vere di
 cosa arriva al trasporto.
 """
 
-import sentry_sdk
 from flask import Flask
 
-from tests.new.unit.glitchtip_armato import Registratore, opzioni_sentry
+from tests.new.unit.glitchtip_armato import sdk_armato
 
 
 def test_una_richiesta_riuscita_non_spedisce_sessioni():
-    kwargs = opzioni_sentry()
-    registratore = Registratore()
-
     web = Flask("prova_sessioni")
 
     @web.route("/")
     def home():
         return "ok"
 
-    scope_globale = sentry_sdk.get_global_scope()
-    client_prima = scope_globale.client
-    sentry_sdk.init(**dict(kwargs, transport=registratore))
-    try:
+    # Le sessioni si accumulano e partono alla chiusura del client, che
+    # `sdk_armato` fa all'uscita: prima il test passerebbe comunque.
+    with sdk_armato() as registratore:
         assert web.test_client().get("/").status_code == 200
-        # Le sessioni si accumulano e partono a ogni flush: senza, il test
-        # passerebbe anche con il tracciamento acceso.
-        sentry_sdk.get_client().close()
-    finally:
-        # Il client è globale per processo: va rimesso quello di prima,
-        # altrimenti gli altri test del worker girerebbero con questo.
-        scope_globale.set_client(client_prima)
 
     tipi = {item.type for busta in registratore.buste for item in busta.items}
     assert not tipi & {"session", "sessions"}, tipi

@@ -189,6 +189,7 @@ def create_app(config_name=None, *, da_script: bool = False):
     if dsn:
         import sentry_sdk
         from sentry_sdk.integrations.flask import FlaskIntegration
+        from sentry_sdk.integrations.logging import LoggingIntegration
         from sentry_sdk.integrations.sqlalchemy import SqlalchemyIntegration
 
         sentry_sdk.init(
@@ -200,9 +201,16 @@ def create_app(config_name=None, *, da_script: bool = False):
             # incompatibile con la cryptography installata: da console (dove
             # quei pacchetti sono visibili) create_app moriva su
             # `AttributeError: module 'lib' has no attribute
-            # 'X509_V_FLAG_NOTIFY_POLICY'`. Qui servono solo queste due, che
-            # erano già le uniche ad attivarsi davvero.
-            integrations=[FlaskIntegration(), SqlalchemyIntegration()],
+            # 'X509_V_FLAG_NOTIFY_POLICY'`. Qui servono solo queste.
+            integrations=[
+                FlaskIntegration(),
+                SqlalchemyIntegration(),
+                # Dalla 3 dell'SDK il log va chiesto: senza, un errore che il
+                # codice cattura e registra non arriverebbe più. `level=None`
+                # spegne i «Sentry logs», che a ogni riga INFO aggiungerebbero
+                # una spedizione.
+                LoggingIntegration(level=None, event_level=logging.ERROR),
+            ],
             auto_enabling_integrations=False,
             # Solo error event: le transaction di performance consumano la
             # quota GlitchTip Free (1000 eventi/mese) in poche ore.
@@ -218,8 +226,20 @@ def create_app(config_name=None, *, da_script: bool = False):
             # invecchia al primo campo nuovo. Restano URL, traccia e
             # istruzione SQL; i valori che SQLAlchemy mette nel messaggio li
             # toglie `ProductionConfig.SQLALCHEMY_ENGINE_OPTIONS`.
-            include_local_variables=False,
-            max_request_body_size="never",
+            # Ciò che qui manca l'SDK lo raccoglie: di suo manda tutto.
+            data_collection={
+                "user_info": False,
+                "cookies": {"mode": "off"},
+                "http_headers": {
+                    "request": {
+                        "mode": "allowlist",
+                        "terms": ["user-agent", "referer", "content-type"],
+                    }
+                },
+                "http_bodies": [],
+                "stack_frame_variables": False,
+                "database_query_data": False,
+            },
             environment=config_name,
             before_send=glitchtip_before_send,
         )
