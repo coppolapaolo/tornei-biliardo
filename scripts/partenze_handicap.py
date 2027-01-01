@@ -31,6 +31,7 @@ sys.path.insert(0, str(RADICE))
 from models.rating import rack_engine as motore  # noqa: E402
 from models.rating.forza import Forze, vantaggio  # noqa: E402
 from scripts.calibrazione_elo import (  # noqa: E402
+    NON_SI_SA,
     PREDEFINITO,
     come_si_e_giocata,
     fotografia,
@@ -84,7 +85,7 @@ def leggi(
         uno, due = m["player1_id"], m["player2_id"]
         modo = "elo" if m["id"] in nell_elo else come_si_e_giocata(m)
         v1, v2 = triangoli_vinti(m)
-        if modo == "alla pari" or v1 + v2 <= 0 or min(v1, v2) < 0:
+        if modo in ("alla pari", NON_SI_SA) or v1 + v2 <= 0 or min(v1, v2) < 0:
             continue
         note = uno in categoria and due in categoria
         if modo == "al tavolo" and not note:
@@ -297,7 +298,7 @@ def main(argomenti: Optional[Sequence[str]] = None) -> int:
     print("\n=== Per confronto")
     for punti_livello in (0, 100):
         stampa_equilibrio(
-            "ELO di oggi" if not punti_livello else "100 punti per livello",
+            "tutti partono uguali" if not punti_livello else "100 punti per livello",
             giocate,
             differenze(
                 livello,

@@ -44,7 +44,11 @@ def _riempi(circolo, sopra_c, wild, modi=(ALLA_PARI, AL_TAVOLO, TRIANGOLI)):
         vinti = sum(caso.random() < q for _ in range(5))
         riga = circolo.partita(uno, due, (vinti, 5 - vinti), in_elo=modo == ALLA_PARI)
         if modo == TRIANGOLI:
-            circolo.db.execute("UPDATE match SET gara_id = 2 WHERE id = ?", (riga,))
+            circolo.db.execute(
+                "UPDATE match SET gara_id = 2, player1_handicap = 1,"
+                " player1_score = player1_score + 1 WHERE id = ?",
+                (riga,),
+            )
     circolo.db.commit()
 
 
@@ -107,7 +111,7 @@ def test_stampa_i_due_modelli_senza_scrivere(circolo, capsys):
     testo = capsys.readouterr().out
     assert testo.count("un numero per livello: scarto") == 2
     assert testo.count("un valore per categoria: scarto") == 2
-    assert "ELO di oggi" in testo
+    assert "tutti partono uguali" in testo
 
 
 def test_senza_partite_fra_categorie_lo_dice(circolo, capsys):

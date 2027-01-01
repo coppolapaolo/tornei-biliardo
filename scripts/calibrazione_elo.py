@@ -53,6 +53,7 @@ ESPERIENZA = ((0, 30), (30, 100), (100, math.inf))
 RICAMPIONI = 400
 #: Sotto questo numero un divario fra categorie sarebbe solo rumore.
 MIN_TRIANGOLI_DIVARIO = 20
+NON_SI_SA = "non si sa"
 
 
 class Partita(NamedTuple):
@@ -330,7 +331,12 @@ def stampa_gruppi(db: sqlite3.Connection, pool: str) -> None:
 
 
 def partite_giocate(db: sqlite3.Connection) -> Iterable[sqlite3.Row]:
-    """Le partite di gara a due e a set unico giocate al tavolo, in ordine."""
+    """Le partite di gara a due e a set unico giocate al tavolo, in ordine.
+
+    Nelle gare di chi non è ancora garante valgono le esclusioni dell'ELO
+    (`models/organizzatore/garanzia.py`): l'attesa, la contesa, e chi dice di
+    non avere giocato.
+    """
     return db.execute(
         "SELECT m.*, coalesce(m.has_handicap, g.has_handicap, 0) AS con_handicap,"
         " g.handicap_type AS tipo_handicap"
@@ -343,6 +349,11 @@ def partite_giocate(db: sqlite3.Connection) -> Iterable[sqlite3.Row]:
         " AND NOT (m.status = 'completed' AND m.winner_id IS NOT NULL"
         " AND NOT EXISTS (SELECT 1 FROM rack r WHERE r.match_id = m.id"
         " AND coalesce(r.is_deleted, 0) = 0))"
+        " AND NOT (coalesce(g.attende_garanzia, 0) = 1 AND ("
+        " g.garanzia_fino_al IS NULL OR g.garanzia_fino_al > datetime('now')"
+        " OR EXISTS (SELECT 1 FROM gara_contesa c WHERE c.gara_id = g.id)"
+        " OR EXISTS (SELECT 1 FROM giudizio_gara v WHERE v.gara_id = g.id"
+        " AND v.non_giocata = 1 AND v.user_id IN (m.player1_id, m.player2_id))))"
         " ORDER BY m.ended_at, m.id"
     )
 
@@ -353,11 +364,18 @@ def come_si_e_giocata(partita: sqlite3.Row) -> str:
     Il vantaggio in triangoli si sottrae dal punteggio e lascia triangoli veri.
     Quello concordato al tavolo, di solito la wild ball, cambia il triangolo:
     lì il divario misurato è più piccolo di quello vero.
+
+    Il tipo scritto sulla gara è quello di oggi e può essere cambiato fra un
+    turno e l'altro. Il vantaggio scritto sulla partita invece resta: se c'è, i
+    triangoli sono veri. Se manca in una gara che oggi è in triangoli, non si
+    sa se la partita è nata prima del cambio.
     """
     if not partita["con_handicap"]:
         return "alla pari"
-    if str(partita["tipo_handicap"]).startswith("triangoli"):
+    if partita["player1_handicap"] or partita["player2_handicap"]:
         return "triangoli"
+    if str(partita["tipo_handicap"]).startswith("triangoli"):
+        return NON_SI_SA
     return "al tavolo"
 
 
@@ -463,6 +481,8 @@ def stampa_categorie(db: sqlite3.Connection, pool: str) -> None:
     for m in partite_giocate(db):
         fissate = json.loads(_campo(m, "categories_snapshot") or "{}")
         modo = come_si_e_giocata(m)
+        if modo == NON_SI_SA:
+            continue
         lati = []
         for uid, vinti in zip((m["player1_id"], m["player2_id"]), triangoli_vinti(m)):
             # Senza handicap le categorie di solito non si assegnano: vale
