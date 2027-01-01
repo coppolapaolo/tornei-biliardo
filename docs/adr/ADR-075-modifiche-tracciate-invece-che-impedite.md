@@ -166,3 +166,22 @@ fossero del campionato dell'indirizzo.
 
 ADR emendati: 016, 027, 047, 049, 053, 056, 058. I criteri di accettazione
 della specifica sono spuntati, ciascuno col test che lo presidia.
+
+## Emendamento del 2026-12-31: la sala delle sfide individuali
+
+La stessa scelta vale per la sala di una sfida: si corregge in ogni stato, e
+resta scritto chi, quando e da quale a quale. `settings_change` ha per questo
+la colonna `individual_match_id`; la scrive `MatchInfoService`, insieme a video
+e descrizione, e la legge la pagina della sfida.
+
+- **Senza avviso all'altro giocatore** e senza una nuova conferma: la sala non
+  tocca punteggio, firme ed ELO, e chi mette una sala sbagliata non ci guadagna
+  niente. La modifica resta comunque visibile a tutti e due.
+- **Alternativa scartata: allargare `can_be_revised`.** Quella finestra vale per
+  *come si gioca*, che a triangoli segnati cambierebbe il senso del punteggio.
+  La sala è un'informazione *sulla* partita.
+- **Alternativa scartata: una tabella propria.** Sarebbe una seconda storia
+  delle modifiche con le stesse colonne.
+- **Costo**: una colonna nullable in più su `settings_change`, che ora parla di
+  cinque oggetti diversi. Al prossimo conviene chiedersi se passare a una coppia
+  tipo e id, perdendo però la chiave esterna.

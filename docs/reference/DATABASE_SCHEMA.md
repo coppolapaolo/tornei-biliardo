@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 > **Auto-generated** from SQLAlchemy models.
-> Last updated: 2026-12-30 13:26 UTC
+> Last updated: 2026-12-31 18:31 UTC
 >
 > To regenerate: `python scripts/generate_schema_docs.py`
 
@@ -2202,6 +2202,7 @@
 | `campionato_id` | INTEGER | YES | FK→campionato.id |  |  |
 | `playoff_config_id` | INTEGER | YES | FK→playoff_configuration.id |  |  |
 | `billiard_hall_id` | INTEGER | YES | FK→billiard_hall.id |  |  |
+| `individual_match_id` | INTEGER | YES | FK→individual_match.id |  |  |
 | `author_id` | INTEGER | YES | FK→user.id |  |  |
 | `author_role` | VARCHAR(20) | YES |  |  |  |
 | `source` | VARCHAR(20) | NO |  | gara |  |
@@ -2216,6 +2217,7 @@
 - `billiard_hall_id` → `billiard_hall.id` (ON DELETE CASCADE)
 - `campionato_id` → `campionato.id` (ON DELETE CASCADE)
 - `gara_id` → `gara.id` (ON DELETE CASCADE)
+- `individual_match_id` → `individual_match.id` (ON DELETE CASCADE)
 - `playoff_config_id` → `playoff_configuration.id` (ON DELETE CASCADE)
 
 ### settings_change_field

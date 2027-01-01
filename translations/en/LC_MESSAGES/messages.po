@@ -2545,9 +2545,6 @@ msgstr "Add a new team…"
 msgid "Aggiungi una variante"
 msgstr "Add a variant"
 
-msgid "Aggiungi video e descrizione"
-msgstr "Add video and description"
-
 #, python-format
 msgid "Aggiunto alla lista d'attesa per %(gara)s (posizione %(position)d)!"
 msgstr "Added to the waiting list for %(gara)s (position %(position)d)!"
@@ -9173,6 +9170,9 @@ msgstr "Competition name is required!"
 msgid "Il nome della sala è obbligatorio"
 msgstr "The venue name is required"
 
+msgid "Il nome della sala è troppo lungo."
+msgstr "The venue name is too long."
+
 msgid "Il nome della squadra non può essere vuoto"
 msgstr "The team name cannot be empty"
 
@@ -12952,11 +12952,11 @@ msgstr "Edit the dates"
 msgid "Modifica sala"
 msgstr "Edit venue"
 
+msgid "Modifica sala, video e descrizione"
+msgstr "Edit venue, video and description"
+
 msgid "Modifica turni ed esercizi"
 msgstr "Edit rounds and drills"
-
-msgid "Modifica video e descrizione"
-msgstr "Edit video and description"
 
 msgid "Modificata:"
 msgstr "Modified:"
@@ -16845,6 +16845,9 @@ msgstr ""
 "These sentences will appear next to the interface controls once "
 "contextual help is switched on."
 
+msgid "Queste informazioni le scrivono i due giocatori della sfida."
+msgstr "Only the two players of the challenge can set this information."
+
 msgid ""
 "Queste partite aspettano la tua conferma. Confermale o rifiutale: finché "
 "restano aperte non puoi lanciare né accettare altre sfide."
@@ -18240,6 +18243,10 @@ msgstr "Venue added."
 msgid "Sala biliardo"
 msgstr "Billiard venue"
 
+#, python-format
+msgid "Sala cambiata da %(nome)s, %(quando)s:"
+msgstr "Venue changed by %(nome)s, %(quando)s:"
+
 msgid "Sala non trovata"
 msgstr "Venue not found"
 
@@ -18270,6 +18277,9 @@ msgid ""
 msgstr ""
 "Venue, time and details change at once. Play rules apply from round "
 "%(n)s: matches already created keep the rules they started with."
+
+msgid "Sala, video e descrizione"
+msgstr "Venue, video and description"
 
 msgid "Sale"
 msgstr "Venues"
@@ -22808,12 +22818,6 @@ msgstr "Match video"
 msgid "Video della partita salvato."
 msgstr "Match video saved."
 
-msgid "Video e descrizione"
-msgstr "Video and description"
-
-msgid "Video e descrizione li scrivono i due giocatori della sfida."
-msgstr "Only the two players of the challenge can set the video and description."
-
 #, python-format
 msgid "Vince %(nome)s"
 msgstr "Winner: %(nome)s"
@@ -24688,6 +24692,9 @@ msgstr "no poster"
 msgid "nessuna partita in attesa"
 msgstr "no match waiting"
 
+msgid "nessuna sala"
+msgstr "no venue"
+
 #, python-format
 msgid "nessuna sala entro %(km)s km"
 msgstr "no hall within %(km)s km"
@@ -25741,6 +25748,9 @@ msgstr "only once"
 
 msgid "username, nome e cognome, email, telefono e lo storico degli accessi"
 msgstr "username, first and last name, email, phone and access history"
+
+msgid "utente eliminato"
+msgstr "deleted user"
 
 msgid "vale"
 msgstr "worth"

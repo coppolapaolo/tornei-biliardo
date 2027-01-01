@@ -1,7 +1,7 @@
 {# templates/components/_match_video.html — 7c
 
    Le informazioni **sulla** partita: il link al video e, nelle sfide
-   individuali, la descrizione («Finale della prima giornata…»). Una card sola
+   individuali, la descrizione («Finale della prima giornata…») e la sala. Una card sola
    per le due pagine di partita, la sfida e la partita di gara.
 
    Il video è un **link esterno** che apre YouTube in una scheda nuova, non un
@@ -17,13 +17,16 @@
    - `match`: `IndividualMatch` o `Match`, con `video_url` (e `description`);
    - `action_url`: dove si invia il modulo;
    - `can_edit`: se chi guarda può scrivere;
-   - `with_description`: True nelle sfide individuali. #}
-{% macro card(match, action_url, can_edit, with_description=False) %}
+   - `with_description`: True nelle sfide individuali;
+   - `sale`: i suggerimenti del campo «sala» (`elenco_per_i_moduli`), sempre
+     nelle sfide individuali. #}
+{% from "components/_campo_sala.html" import elenco_sale %}
+{% macro card(match, action_url, can_edit, with_description=False, sale=None) %}
 {% set descrizione = match.description if with_description else none %}
 {% if match.video_url or descrizione or can_edit %}
 <section class="c7-card">
   <div class="c7-kicker">
-    {{- _('Video e descrizione') if with_description else _('Video della partita') -}}
+    {{- _('Sala, video e descrizione') if with_description else _('Video della partita') -}}
   </div>
 
   {% if descrizione %}
@@ -44,15 +47,22 @@
   {% endif %}
 
   {% if can_edit %}
-  {% set vuoto = not match.video_url and not descrizione %}
   <details style="margin-top: 14px;">
     <summary style="font-size: calc(13 * var(--c7-tpx)); font-weight: 800; cursor: pointer;">
-      {%- if vuoto %}{{ _('Aggiungi video e descrizione') if with_description else _('Aggiungi il video') }}
-      {%- else %}{{ _('Modifica video e descrizione') if with_description else _('Modifica il video') }}{% endif -%}
+      {%- if with_description %}{{ _('Modifica sala, video e descrizione') }}
+      {%- else %}{{ _('Modifica il video') if match.video_url else _('Aggiungi il video') }}{% endif -%}
     </summary>
     <form method="POST" action="{{ action_url }}" class="c7-stack" style="gap: 12px; margin-top: 12px;">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if with_description %}
+      <div>
+        <label class="c7-label" for="matchInfoLocation">{{ _('Sala biliardo') }}</label>
+        <input type="text" class="form-control" id="matchInfoLocation" name="location"
+               maxlength="255" value="{{ match.location_display }}"
+               placeholder="{{ _('es. Sala Regina, Udine') }}"
+               list="venue-suggestions" autocomplete="off">
+        {{ elenco_sale(sale) }}
+      </div>
       <div>
         <label class="c7-label" for="matchInfoDescription">{{ _('Descrizione') }}</label>
         <input type="text" class="form-control" id="matchInfoDescription" name="description"
