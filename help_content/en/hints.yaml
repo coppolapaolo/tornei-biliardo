@@ -177,7 +177,7 @@ hints:
   section: handicap
 - id: gara.tipo_di_handicap
   label: Type of handicap
-  short: 'At the table: you agree the head start yourselves. In racks: the lower-category player starts from +1 for every level of difference.'
+  short: 'At the table: you agree the head start yourselves. By category: +1 rack for every level of difference. By Elo: the head start that brings the match closest to 50%.'
   anchor: gara-tipo-di-handicap
   screens:
   - admin.competition.create_gara_standalone

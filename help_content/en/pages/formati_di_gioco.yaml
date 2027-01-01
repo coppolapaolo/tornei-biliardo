@@ -130,7 +130,7 @@ blocks:
       When a competition takes in very different levels, the director can
       declare that it is played **with a handicap**: the lower-category player
       starts with an advantage, so the match stays uncertain. The director
-      picks one of two types.
+      picks one of three types.
 
   - type: options
     items:
@@ -147,13 +147,23 @@ blocks:
           start counts in the rack difference, and if the match ends level
           nobody takes the win. The scoreboard reminds you with a line:
           «starts from +2».
+      - name: "In racks, by Elo"
+        text: >-
+          The weaker of the two starts with the head start that brings the match
+          **closest to 50%**. The app works it out from the **strength** of the
+          two: the same matches as Elo, but everyone starts from their category.
+          There can be one between two players of the same category as well. The
+          rest works as in «by category»: all the racks are played and the head
+          start counts in the rack difference. The Elo in your profile does not
+          change.
 
   - type: note
     tone: info
     text: >-
       In a handicap competition the **rating** is only updated in matches
       between players of the same [category](/aiuto/organizzare/categorie): there nobody
-      gives anything away, so the result really does say who is stronger.
+      gives anything away, and if there is a head start in racks the app
+      leaves it out, so the result really does say who is stronger.
       Between different categories — or when no category has been assigned —
       the rating stays put, because the score is altered by design. The
       competition's own standings, on the other hand, use the effective scores,

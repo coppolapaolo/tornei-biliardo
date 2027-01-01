@@ -265,6 +265,8 @@
               data-correggibile="{{ '1' if forma in ('due', 'trio', 'set') else '0' }}"
               {% if _trio %}data-trio-id="{{ _trio.trio_id }}"{% endif %}
               {% if _interrompibile %}data-interrompi-url="{{ url_for('admin.match.interrompi_partita', match_id=match.id) }}"{% endif %}
+              {% if can_modify and match.head_start_editable %}data-vantaggio-url="{{ url_for('admin.match.correggi_vantaggio', match_id=match.id) }}"
+              data-vantaggio-max="{{ match.effective_distance }}"{% endif %}
               {% if _ritiri %}data-ritiro-url="{{ url_for('admin.competition.trio_forfeit', trio_id=_trio.trio_id) if _trio else url_for('admin.match.ritiro_partita', match_id=match.id) }}"
               data-ritiri='{{ _ritiri|tojson }}'{% endif %}
               data-detail-url="{{ url_for('admin.match.match_detail', match_id=match.id) }}">

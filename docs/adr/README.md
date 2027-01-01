@@ -136,6 +136,7 @@ Crea un ADR quando:
 | ADR-120 | [Un allievo ha una pagina, e l'elenco comincia da chi ha bisogno](ADR-120-la-pagina-di-un-allievo.md) | Accepted | 2026-12-29 |
 | ADR-121 | [Livelli di privacy: una scala di cerchi al posto degli interruttori](ADR-121-livelli-di-privacy.md) | Accepted | 2026-12-29 |
 | ADR-122 | [Amici: una richiesta, una risposta, un cerchio della privacy](ADR-122-amici.md) | Accepted | 2026-12-29 |
+| ADR-131 | [L'handicap in triangoli per ELO: la forza parte dalla categoria](ADR-131-handicap-in-triangoli-per-elo.md) | Accepted | 2027-01-01 |
 
 ## Come Creare un Nuovo ADR
 

@@ -211,6 +211,9 @@ class Gara(SoftDeleteMixin, db.Model):
         default=HandicapType.AL_TAVOLO.value,
         server_default=HandicapType.AL_TAVOLO.value,
     )
+    # Quanti punti di ELO vale un livello di categoria, nell'handicap per ELO
+    # (ADR-131). NULL = il valore dell'app, `PUNTI_PER_LIVELLO`.
+    handicap_points_per_level = db.Column(db.Integer, nullable=True)
 
     # Limite di tempo per partita, in minuti (ADR-077). Tre valori:
     # NULL = come il campionato (su una gara singola: nessun limite), 0 =
@@ -541,11 +544,28 @@ class Gara(SoftDeleteMixin, db.Model):
 
     @property
     def handicap_in_triangoli(self) -> bool:
-        """Chi è di categoria inferiore parte in vantaggio (ADR-095)."""
+        """Il più debole parte in vantaggio, comunque lo si calcoli (ADR-095)."""
         return (
             self.effective_has_handicap
-            and self.handicap_type == HandicapType.TRIANGOLI.value
+            and bool(self.handicap_type)
+            and HandicapType(self.handicap_type).in_triangoli
         )
+
+    @property
+    def handicap_da_elo(self) -> bool:
+        """Il vantaggio viene dalla forza dei due giocatori (ADR-131)."""
+        return (
+            self.effective_has_handicap
+            and self.handicap_type == HandicapType.TRIANGOLI_ELO.value
+        )
+
+    @property
+    def effective_handicap_points_per_level(self) -> int:
+        from models.rating.forza import PUNTI_PER_LIVELLO
+
+        if self.handicap_points_per_level is None:
+            return PUNTI_PER_LIVELLO
+        return self.handicap_points_per_level
 
     @property
     def usa_categorie(self) -> bool:

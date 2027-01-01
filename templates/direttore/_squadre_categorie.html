@@ -300,7 +300,8 @@
         {% endif %}
 
         <div class="c7-nota">
-          {% if gara.handicap_in_triangoli %}{{ _('Fra due giocatori, chi è di categoria inferiore parte da +1 per ogni livello di differenza: senza categoria, o senza livello, il turno non parte. Un cambio vale dal turno successivo.') }}{% endif %}
+          {% if gara.handicap_da_elo %}{{ _('Il livello dice da quanto parte ogni giocatore nel calcolo della forza: più partite ha giocato contro altre categorie, meno conta. Senza categoria, o senza livello, il turno non parte. Un cambio vale dal turno successivo.') }}
+          {% elif gara.handicap_in_triangoli %}{{ _('Fra due giocatori, chi è di categoria inferiore parte da +1 per ogni livello di differenza: senza categoria, o senza livello, il turno non parte. Un cambio vale dal turno successivo.') }}{% endif %}
           {% if gara.effective_has_handicap %}{{ _('In una gara con handicap l’Elo si aggiorna solo nelle partite fra giocatori della stessa categoria.') }}{% else %}{{ _('Senza handicap le categorie servono al listino delle quote: non cambiano l’Elo e non cambiano le partite.') }}{% endif %}
           {% if categorie_editable %}{{ _('Le categorie si scrivono accanto a ogni iscritto: un nome nuovo entra da solo in elenco.') }}{% endif %}
         </div>

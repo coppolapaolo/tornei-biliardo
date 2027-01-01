@@ -97,6 +97,25 @@ def leggi_tipo_di_handicap(grezzo: Any) -> str:
     return valore
 
 
+#: Oltre, due categorie vicine non si batterebbero mai: è un errore di battitura.
+MASSIMO_PUNTI_PER_LIVELLO = 400
+
+
+def leggi_punti_per_livello(grezzo: Any) -> Optional[int]:
+    """I punti di Elo per livello dal modulo; vuoto è il valore dell'app."""
+    testo = str(grezzo or "").strip()
+    if not testo:
+        return None
+    if not testo.isdecimal() or int(testo) > MASSIMO_PUNTI_PER_LIVELLO:
+        raise ValueError(
+            _(
+                "I punti per livello vanno da 0 a %(max)s.",
+                max=MASSIMO_PUNTI_PER_LIVELLO,
+            )
+        )
+    return int(testo)
+
+
 def leggi_composizione(grezzo: Any) -> str:
     """La composizione dei gironi dal modulo: una delle voci ammesse."""
     from models.matchmaking.gironi import ComposizioneGironi
@@ -326,6 +345,10 @@ class GaraFormParser:
         if "handicap_type" in request.form:
             data["handicap_type"] = leggi_tipo_di_handicap(
                 request.form.get("handicap_type")
+            )
+        if "handicap_points_per_level" in request.form:
+            data["handicap_points_per_level"] = leggi_punti_per_livello(
+                request.form.get("handicap_points_per_level")
             )
 
         # ── Limite di tempo per partita (ADR-077) ────────────────
@@ -581,6 +604,13 @@ class GaraFormParser:
             )
         if "handicap_type" in ammessi and "handicap_type" in form:
             data["handicap_type"] = leggi_tipo_di_handicap(form.get("handicap_type"))
+        if (
+            "handicap_points_per_level" in ammessi
+            and "handicap_points_per_level" in form
+        ):
+            data["handicap_points_per_level"] = leggi_punti_per_livello(
+                form.get("handicap_points_per_level")
+            )
         if "time_limit_minutes" in ammessi and "time_limit_minutes" in form:
             data["time_limit_minutes"] = self._parse_time_limit()
         if (

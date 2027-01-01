@@ -498,6 +498,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             MatchStatus,
             ProvaDerivedStatus,
         )
+        from models.rating.forza import PUNTI_PER_LIVELLO
         from models.matchmaking.configuration import (
             BRACKET_STRATEGIES,
             FirstRoundPolicy,
@@ -584,6 +585,7 @@ def create_app(config_name=None, *, da_script: bool = False):
             # cambiare tutti i moduli insieme.
             "DEFAULT_START_RULE": DEFAULT_START_RULE,
             "HandicapType": HandicapType,
+            "PUNTI_PER_LIVELLO": PUNTI_PER_LIVELLO,
         }
 
     # Production endpoint allowlist (ADR-028) — pass-through in dev/test.

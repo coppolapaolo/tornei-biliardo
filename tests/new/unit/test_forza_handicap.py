@@ -21,6 +21,21 @@ def test_partendo_tutti_uguali_e_l_elo():
     assert forze.di(2) == pytest.approx(1200 - prima + poi)
 
 
+def test_i_tre_scontri_di_un_trio_si_contano_insieme():
+    """Come per l'ELO: l'ordine delle coppie non cambia il risultato."""
+    scontri = {(1, 2): (3, 1), (1, 3): (2, 2), (2, 3): (0, 4)}
+    dritto, rovescio = Forze({1: 1300}), Forze({1: 1300})
+    dritto.impara_insieme(scontri)
+    rovescio.impara_insieme(dict(reversed(scontri.items())))
+
+    atteso = 1300 + sum(
+        rack_engine.variazione(1300, 1300, *v) for v in ((3, 1), (2, 2))
+    )
+    assert dritto.di(1) == pytest.approx(atteso)
+    for giocatore in (1, 2, 3):
+        assert dritto.di(giocatore) == pytest.approx(rovescio.di(giocatore))
+
+
 def test_le_partite_fra_pari_categoria_non_toccano_il_divario():
     """Nessun risultato dice quanto valgono gli uni contro gli altri."""
     forze = Forze({1: 1400, 2: 1400, 3: 1200, 4: 1200})

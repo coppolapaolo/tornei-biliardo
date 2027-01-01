@@ -1,10 +1,17 @@
-"""L'handicap a triangoli: chi è di categoria inferiore parte in vantaggio.
+"""L'handicap a triangoli: il più debole dei due parte in vantaggio.
 
-ADR-095, regola in ``SPECIFICHE.md``, sezione «Match». Le categorie hanno un
-**livello** (1 è la più forte) e fra due giocatori la differenza dei livelli è
-il vantaggio di chi è più debole: il suo punteggio comincia da lì. Si giocano
-comunque tutti gli ``r`` triangoli della gara, quindi la partita finisce quando
-la somma dei due punteggi fa ``r`` più il vantaggio (``Distance.score_limit``).
+ADR-095, regola in ``SPECIFICHE.md``, sezione «Match». Il vantaggio si calcola
+in due modi, secondo il tipo di handicap della gara:
+
+* **per categoria**: le categorie hanno un **livello** (1 è la più forte) e la
+  differenza dei livelli è il vantaggio di chi è più debole;
+* **per ELO** (ADR-131): il vantaggio è quello che porta la partita più vicino
+  al 50%, secondo la forza dei due (``models/rating/forza_service.py``). Può
+  esserci anche fra due della stessa categoria.
+
+Si giocano comunque tutti gli ``r`` triangoli della gara, quindi la partita
+finisce quando la somma dei due punteggi fa ``r`` più il vantaggio
+(``Distance.score_limit``).
 
 Il vantaggio si scrive sulla partita quando nasce, come le altre sue regole
 (ADR-075): cambiare la categoria di un iscritto, o il livello di una categoria,
@@ -13,12 +20,13 @@ vale per le partite dei turni successivi.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, List, Tuple
+from typing import Any, Callable, Iterable, List, Optional, Tuple
 
 from flask_babel import gettext as _
 from sqlalchemy.orm import Session
 
 from models.exceptions import ConflictError
+from models.rating.forza import Forze, vantaggio
 
 
 def vantaggi(livello1: int, livello2: int) -> Tuple[int, int]:
@@ -26,15 +34,25 @@ def vantaggi(livello1: int, livello2: int) -> Tuple[int, int]:
     return max(0, livello1 - livello2), max(0, livello2 - livello1)
 
 
+def vantaggi_per_forza(differenza: float, triangoli: int) -> Tuple[int, int]:
+    """Da quanto partono i due, se il primo è più forte di ``differenza``."""
+    n = vantaggio(differenza, triangoli)
+    return (0, n) if differenza > 0 else (n, 0)
+
+
 # ── Alla nascita della partita ──────────────────────────────────────────────
 
 
-def fissa_vantaggio(session: Session, match: Any, gara: Any) -> None:
+def fissa_vantaggio(
+    session: Session, match: Any, gara: Any, forze_di: Callable[[Any], Forze]
+) -> None:
     """Scrive sulla partita il vantaggio di partenza, e ci fa partire il punteggio.
 
     Legge le categorie già fissate sulla partita. Una partita che nasce a
     tavolino tiene il suo punteggio, ``r``–0: non si gioca, quindi il vantaggio
     non entra; resta scritto, e vale se il direttore la azzera per giocarla.
+    ``forze_di`` dà le forze dei giocatori di una gara, e si chiede solo se
+    servono: rileggono tutta la storia.
     """
     if not (match.has_handicap and gara.handicap_in_triangoli):
         return
@@ -49,7 +67,15 @@ def fissa_vantaggio(session: Session, match: Any, gara: Any) -> None:
     if livello1 is None or livello2 is None:
         return
 
-    match.player1_handicap, match.player2_handicap = vantaggi(livello1, livello2)
+    if gara.handicap_da_elo:
+        differenza = forze_di(gara).differenza(match.player1_id, match.player2_id)
+        # La gara passata, e non `match.gara`: la partita sta nascendo.
+        triangoli = match.match_distance or gara.distance
+        match.player1_handicap, match.player2_handicap = vantaggi_per_forza(
+            differenza, triangoli
+        )
+    else:
+        match.player1_handicap, match.player2_handicap = vantaggi(livello1, livello2)
     da_giocare = match.winner_id is None and not (
         match.player1_score or match.player2_score
     )
@@ -57,7 +83,7 @@ def fissa_vantaggio(session: Session, match: Any, gara: Any) -> None:
         match.player1_score, match.player2_score = match.start_scores
 
 
-def _livello(session: Session, categoria_id: Any) -> Any:
+def _livello(session: Session, categoria_id: Any) -> Optional[int]:
     from models.categoria.models import Categoria
 
     categoria = session.get(Categoria, categoria_id) if categoria_id else None

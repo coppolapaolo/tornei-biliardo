@@ -15,9 +15,17 @@ non ne viene toccato.
 from __future__ import annotations
 
 import math
-from typing import Dict, Mapping
+from collections import defaultdict
+from typing import Dict, Mapping, Tuple
 
 from . import rack_engine
+
+#: Quanto vale un livello di categoria se la gara non dice altro. Misurato il
+#: 2027-01-01 sulle gare vere: fra 34 e 158 punti fra un B e un C alla pari.
+PUNTI_PER_LIVELLO = 100
+
+#: I due giocatori che si sono affrontati.
+Scontro = Tuple[int, int]
 
 
 class Forze:
@@ -40,18 +48,33 @@ class Forze:
 
     def impara(self, uno: int, due: int, vinti_uno: int, vinti_due: int) -> None:
         """Aggiorna le due forze con i triangoli vinti **al tavolo**."""
-        delta = rack_engine.variazione(
-            self.di(uno),
-            self.di(due),
-            vinti_uno,
-            vinti_due,
-            self._giocati.get(uno, 0),
-            self._giocati.get(due, 0),
-        )
-        self._forza[uno], self._forza[due] = self.di(uno) + delta, self.di(due) - delta
-        for giocatore in (uno, due):
+        self.impara_insieme({(uno, due): (vinti_uno, vinti_due)})
+
+    def impara_insieme(self, scontri: Mapping[Scontro, Tuple[int, int]]) -> None:
+        """Più scontri della stessa partita, come i tre di un trio.
+
+        Si calcolano tutti sulle forze di prima, come fa l'ELO: l'ordine in cui
+        si guardano le coppie non vuol dire niente.
+        """
+        delta: Dict[int, float] = defaultdict(float)
+        triangoli: Dict[int, int] = defaultdict(int)
+        for (uno, due), (vinti_uno, vinti_due) in scontri.items():
+            variazione = rack_engine.variazione(
+                self.di(uno),
+                self.di(due),
+                vinti_uno,
+                vinti_due,
+                self._giocati.get(uno, 0),
+                self._giocati.get(due, 0),
+            )
+            delta[uno] += variazione
+            delta[due] -= variazione
+            for giocatore in (uno, due):
+                triangoli[giocatore] += vinti_uno + vinti_due
+        for giocatore, variazione in delta.items():
+            self._forza[giocatore] = self.di(giocatore) + variazione
             self._giocati[giocatore] = (
-                self._giocati.get(giocatore, 0) + vinti_uno + vinti_due
+                self._giocati.get(giocatore, 0) + triangoli[giocatore]
             )
 
 

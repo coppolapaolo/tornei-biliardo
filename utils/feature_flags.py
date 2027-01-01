@@ -469,6 +469,7 @@ ENDPOINT_ROLES: dict[str, set[Role]] = {
     "admin.match.punteggio_partita": {"director"},
     "admin.match.avvia_partita": {"director"},
     "admin.match.interrompi_partita": {"director"},
+    "admin.match.correggi_vantaggio": {"director"},
     # Il ritiro deciso dal direttore, dal menu della partita.
     "admin.match.ritiro_partita": {"director"},
     "admin.match.validate_match": {"director"},

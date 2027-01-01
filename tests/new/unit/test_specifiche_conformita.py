@@ -5220,6 +5220,31 @@ class TestHandicapInTriangoli:
         assert partita.racks_won == (2, 3)
 
 
+class TestHandicapPerElo:
+    """`SPECIFICHE.md`, «Match», nota del 2027-01-01 (ADR-131). I casi sul
+    database stanno in `tests/new/integration/test_handicap_per_elo.py`."""
+
+    @pytest.mark.parametrize(
+        "differenza, atteso",
+        [(20, 0), (30, 1), (80, 1), (90, 2), (140, 2), (150, 3), (225, 3), (240, 4)],
+    )
+    def test_il_vantaggio_che_porta_piu_vicino_al_cinquanta(self, differenza, atteso):
+        """
+        > Con 5 triangoli: +1 da circa 27 punti di differenza, +2 da 85, +3 da
+        > 146, +4 da 232.
+        """
+        from models.match.handicap_triangoli import vantaggi_per_forza
+
+        assert vantaggi_per_forza(differenza, 5) == (0, atteso)
+        assert vantaggi_per_forza(-differenza, 5) == (atteso, 0)
+
+    def test_ogni_livello_vale_cento_punti(self):
+        """> Ogni livello vale **100 punti**, e la gara può cambiarli."""
+        assert Gara().effective_handicap_points_per_level == 100
+        gara = Gara(handicap_points_per_level=120)
+        assert gara.effective_handicap_points_per_level == 120
+
+
 class TestSegnalareUnContenuto:
     """SPECIFICHE.md, «Segnalare un contenuto» (ADR-109). I casi sul database
     stanno in `tests/new/unit/test_segnalare_un_contenuto.py`."""

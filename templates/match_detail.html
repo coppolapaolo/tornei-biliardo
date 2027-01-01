@@ -747,7 +747,7 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
         {# Trio match: poll trio endpoint #}
         window.Polling.reloadOnEvents({
             url: '/sse/poll/trio/' + {{ match.trio_match.id }},
-            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped']
+            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'head_start_changed']
         });
         {% else %}
         {# Regular match: poll match endpoint #}
@@ -764,7 +764,7 @@ match.player2|player_name_with_forfeit(is_forfeit=player2_is_forfeit) if match.p
                 }
                 return event.data.autore === {{ current_user.id if current_user.is_authenticated else 'null' }};
             },
-            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'timer_started', 'lag_registered']
+            reloadOn: ['rack_added', 'rack_removed', 'forfeit', 'result_confirmed', 'table_assigned', 'table_removed', 'table_swapped', 'head_start_changed', 'timer_started', 'lag_registered']
         });
         {% endif %}
     {% endif %}

@@ -1177,6 +1177,13 @@
       });
     }
 
+    const vantaggio = document.getElementById('menuPartitaVantaggio');
+    vantaggio.hidden = !d.vantaggioUrl;
+    vantaggio.onclick = function () {
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('menuPartitaModal')).hide();
+      apriVantaggio(btn);
+    };
+
     const interrompi = document.getElementById('menuPartitaInterrompi');
     interrompi.hidden = !d.interrompiUrl;
     interrompi.onclick = function () {
@@ -1220,6 +1227,41 @@
     document.getElementById('menuPartitaBloccata').hidden = canModify;
 
     bootstrap.Modal.getOrCreateInstance(document.getElementById('menuPartitaModal')).show();
+  }
+
+  /**
+   * Il foglio «Vantaggio di partenza» (ADR-131), riempito dalla card: i due
+   * giocatori, e da quanto parte chi è avanti adesso.
+   */
+  function apriVantaggio(btn) {
+    const d = btn.dataset;
+    const card = btn.closest('.c7-partita').dataset;
+    const partenza = card.min.split(',').map(Number);
+    const chi = document.getElementById('vantaggioChi');
+    const triangoli = document.getElementById('vantaggioTriangoli');
+    chi.replaceChildren(
+      new Option({{ _('Nessuno')|tojson }}, ''),
+      new Option(card.p1Name, card.p1Id),
+      new Option(card.p2Name, card.p2Id)
+    );
+    chi.value = partenza[0] ? card.p1Id : (partenza[1] ? card.p2Id : '');
+    triangoli.max = d.vantaggioMax;
+    triangoli.value = partenza[0] + partenza[1];
+    chi.onchange = function () {
+      triangoli.disabled = !chi.value;
+      if (!chi.value) triangoli.value = 0;
+      else if (triangoli.value === '0') triangoli.value = 1;
+    };
+    triangoli.disabled = !chi.value;
+    document.getElementById('vantaggioSotto').textContent = d.players || '';
+    const conferma = document.getElementById('vantaggioConferma');
+    conferma.onclick = function () {
+      const dati = new FormData();
+      dati.append('player_id', chi.value);
+      dati.append('triangoli', triangoli.value);
+      inviaAllaCard(d.vantaggioUrl, conferma, dati);
+    };
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('vantaggioModal')).show();
   }
 
   /**

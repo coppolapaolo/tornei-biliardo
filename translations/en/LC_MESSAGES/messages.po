@@ -3572,6 +3572,9 @@ msgstr "Change how it is played"
 msgid "Cambia i tuoi giorni"
 msgstr "Change your days"
 
+msgid "Cambia il vantaggio"
+msgstr "Change the head start"
+
 msgid "Cambia la scheda"
 msgstr "Change the sheet"
 
@@ -4087,6 +4090,9 @@ msgid ""
 msgstr ""
 "The organiser does not have %(giudizi)s reviews yet: the matches count "
 "for the Elo on that date, unless the competition is disputed."
+
+msgid "Chi parte avanti"
+msgstr "Who starts ahead"
 
 #, python-format
 msgid "Chi parte da %(n)s non può avere meno di %(n)s triangoli"
@@ -8755,6 +8761,10 @@ msgid ""
 "%(max)s."
 msgstr "Points for a win, a draw and a loss are whole numbers from 0 to %(max)s."
 
+#, python-format
+msgid "I punti per livello vanno da 0 a %(max)s."
+msgstr "Points per level go from 0 to %(max)s."
+
 msgid ""
 "I qualificati ricevono l’invito e le configurazioni si bloccano. Data e "
 "scadenza restano modificabili fino all’avvio della gara."
@@ -9104,6 +9114,17 @@ msgstr ""
 msgid "Il livello deve essere un numero"
 msgstr "The level must be a number"
 
+msgid ""
+"Il livello dice da quanto parte ogni giocatore nel calcolo della forza: "
+"più partite ha giocato contro altre categorie, meno conta. Senza "
+"categoria, o senza livello, il turno non parte. Un cambio vale dal turno "
+"successivo."
+msgstr ""
+"The level says where each player starts from when strength is worked out:"
+" the more matches they have played against other categories, the less it "
+"counts. Without a category, or without a level, the round does not start."
+" A change applies from the next round."
+
 #, python-format
 msgid "Il livello va da %(min)s a %(max)s"
 msgstr "The level goes from %(min)s to %(max)s"
@@ -9238,6 +9259,18 @@ msgstr "The competition path, round by round"
 
 msgid "Il peso del playoff è un intero maggiore di zero."
 msgstr "The playoff weight is a whole number greater than zero."
+
+#, python-format
+msgid ""
+"Il più debole dei due parte col vantaggio che porta la partita più vicino"
+" al 50%%. Lo calcola l’app dalle partite già giocate; prima che si giochi"
+" puoi cambiarlo. Serve un numero esatto di triangoli, e la categoria di "
+"ogni iscritto."
+msgstr ""
+"The weaker player starts with the head start that brings the match "
+"closest to 50%%. The app works it out from the matches already played; "
+"you can change it before play begins. It needs an exact number of racks, "
+"and a category for every entrant."
 
 msgid "Il playoff decide la classifica finale del campionato."
 msgstr "The playoff decides the final championship standings."
@@ -9908,6 +9941,13 @@ msgstr ""
 msgid "Il turno torna a valere zero e l'esercizio torna da registrare."
 msgstr "The round counts zero again and the drill goes back to be recorded."
 
+msgid "Il vantaggio si cambia solo prima del primo triangolo."
+msgstr "The head start can only be changed before the first rack."
+
+#, python-format
+msgid "Il vantaggio va da 0 a %(max)s triangoli."
+msgstr "The head start goes from 0 to %(max)s racks."
+
 msgid "Il video lo scrivono i giocatori della partita e i direttori della gara."
 msgstr "Only the match players and the competition directors can set the video."
 
@@ -10274,6 +10314,9 @@ msgstr ""
 "In racks, the lower-category player starts from +1 for every level of "
 "difference. It needs an exact number of racks; the level is written in "
 "the «Categories» list."
+
+msgid "In triangoli, per Elo"
+msgstr "In racks, by Elo"
 
 msgid "In triangoli, per categoria"
 msgstr "In racks, by category"
@@ -16134,6 +16177,9 @@ msgstr "Points (win, draw, loss)"
 msgid "Punti SSR di %(name)s"
 msgstr "SSR points for %(name)s"
 
+msgid "Punti di Elo per livello di categoria"
+msgstr "Elo points per category level"
+
 msgid "Punti e linee standard"
 msgstr "Standard spots and lines"
 
@@ -16572,6 +16618,10 @@ msgstr "How much time do you have?"
 
 msgid "Quanto è difficile"
 msgstr "How hard it is"
+
+#, python-format
+msgid "Quanto è più forte, in partenza, chi è di un livello sopra. Vuoto: %(n)s."
+msgstr "How much stronger, to begin with, a player one level up is. Empty: %(n)s."
 
 msgid "Quarti"
 msgstr "Quarter-finals"
@@ -18451,6 +18501,9 @@ msgstr "Choose what they see"
 msgid "Scegli che cosa vuoi ottenere."
 msgstr "Choose what you want to achieve."
 
+msgid "Scegli chi dei due parte in vantaggio."
+msgstr "Choose which of the two starts ahead."
+
 msgid "Scegli chi hai davanti prima di iniziare."
 msgstr "Choose who you are playing before you start."
 
@@ -18695,6 +18748,9 @@ msgstr "Write why: it will help if anyone disputes it"
 
 msgid "Scrivi prima che cosa estrae l'app e come si conta un colpo."
 msgstr "First write what the app draws and how a shot is counted."
+
+msgid "Scrivi quanti triangoli di vantaggio."
+msgstr "Enter how many racks of head start."
 
 msgid ""
 "Scrivi qui solo se la tua squadra non è in elenco. Se ne esistono di "
@@ -21544,6 +21600,9 @@ msgstr "Total Racks (accumulated racks)"
 msgid "Triangoli Totali Giocati:"
 msgstr "Total Racks Played:"
 
+msgid "Triangoli di vantaggio"
+msgstr "Racks of head start"
+
 msgid "Triangoli giocati"
 msgstr "Total Racks Played:"
 
@@ -22648,6 +22707,9 @@ msgstr ""
 "This applies to this competition only and does not change your profile. "
 "You can change it until the first round starts."
 
+msgid "Vale solo per questa partita. Il cambio resta nella storia della gara."
+msgstr "Applies to this match only. The change stays in the competition history."
+
 #, python-format
 msgid "Valgono dal turno %(n)s."
 msgstr "They apply from round %(n)s."
@@ -22702,6 +22764,9 @@ msgstr "Consider the level up"
 
 msgid "Valuta il passaggio di livello"
 msgstr "Consider moving them up a level"
+
+msgid "Vantaggio di partenza"
+msgstr "Head start"
 
 msgid "Variante non riconosciuta"
 msgstr "Unknown variant"
@@ -24255,6 +24320,9 @@ msgstr "true to scale — 2.25″"
 msgid "in scheda"
 msgstr "in a sheet"
 
+msgid "in triangoli, per Elo"
+msgstr "in racks, by Elo"
+
 msgid "in triangoli, per categoria"
 msgstr "in racks, by category"
 
@@ -25540,6 +25608,20 @@ msgid ""
 msgstr ""
 "yes, in racks: the lower-category player starts one rack ahead for every "
 "level of difference, and the head start counts in the rack difference"
+
+#, python-format
+msgid ""
+"sì, in triangoli: il vantaggio di partenza è quello che porta la partita "
+"più vicino al 50%%, secondo la forza dei due giocatori. La forza si "
+"calcola dalle partite già giocate, come l'Elo, ma ognuno parte dalla sua "
+"categoria: ogni livello vale %(punti)s punti. Il vantaggio conta nella "
+"differenza triangoli"
+msgstr ""
+"yes, in racks: the head start is the one that brings the match closest to"
+" 50%%, given the strength of the two players. Strength is worked out from"
+" the matches already played, like Elo, but everyone starts from their "
+"category: each level is worth %(punti)s points. The head start counts in "
+"the rack difference"
 
 #, python-format
 msgid "tabellone finale da %(s)s"

@@ -226,6 +226,44 @@ def avvia_partita(match_id):
     )
 
 
+@match_bp.route("/<int:match_id>/vantaggio", methods=["POST"])
+@login_required
+@match_manager_required
+def correggi_vantaggio(match_id):
+    """Il vantaggio di partenza corretto dal direttore (ADR-131), in JSON."""
+    from models.exceptions import http_status_for_exception
+    from models.match.vantaggio_service import VantaggioService
+
+    triangoli = request.form.get("triangoli", type=int)
+    if triangoli is None:
+        errore = _("Scrivi quanti triangoli di vantaggio.")
+        return jsonify({"success": False, "error": str(errore)}), 400
+    try:
+        match = VantaggioService.correggi(
+            match_id,
+            request.form.get("player_id", type=int),
+            triangoli,
+            current_user,
+        )
+    except ValueError as e:
+        return (
+            jsonify({"success": False, "error": str(e)}),
+            http_status_for_exception(e),
+        )
+    except Exception as e:
+        return safe_json_error(e, "admin match head start")
+
+    dati = {
+        "match_id": match_id,
+        "player1_score": match.player1_score,
+        "player2_score": match.player2_score,
+        "autore": current_user.id,
+    }
+    emit_match_event(match_id, "head_start_changed", dati)
+    emit_gara_event(match.gara_id, "match_updated", dati)
+    return jsonify({"success": True})
+
+
 @match_bp.route("/<int:match_id>/interrompi", methods=["POST"])
 @login_required
 @match_manager_required

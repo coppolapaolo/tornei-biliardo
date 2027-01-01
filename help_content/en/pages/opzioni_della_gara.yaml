@@ -166,16 +166,25 @@ blocks:
           enters has a right to know whether the competition has a handicap.
         hint: gara.handicap
       - name: "Type of handicap"
-        values: "agreed at the table · in racks, by category · default at the table"
+        values: "agreed at the table · in racks, by category · in racks, by Elo · default at the table"
         text: >-
           **Agreed at the table**: you decide the head start, and the app
           neither adds nor removes racks. **In racks, by category**: the
           lower-category player starts from +1 for every level of difference,
-          and the score begins there. It needs an **exact** number of racks,
-          and does not work with sets, trio matches or a bracket. Before the
+          and the score begins there. **In racks, by Elo**: the weaker player
+          starts with the head start that brings the match closest to 50%, and
+          before the first rack you can change it from the match menu, with
+          **Change the head start**. These two types need an **exact** number of
+          racks, and do not work with sets, trio matches or a bracket. Before the
           start, every entrant needs a category and every category its
           [level](/aiuto/organizzare/categorie).
         hint: gara.tipo_di_handicap
+      - name: "Elo points per category level"
+        values: "0 to 400 · empty = 100 · only with the handicap in racks, by Elo"
+        text: >-
+          How much stronger, to begin with, a player one level up is. Raise the
+          number if the higher categories win too often, lower it in the opposite
+          case. A change once play is under way applies from the next round.
       - name: "Time limit per match"
         values: "optional · 1 to 600 minutes · empty = no limit"
         text: >-
@@ -301,7 +310,7 @@ blocks:
           If on, **all** the racks listed are played, even once the result is
           settled. Needed when what counts is the total number of racks rather
           than who wins, that is, with the «Racks» standings system, and with
-          the handicap in racks by category. With an even number, a match can
+          the handicap in racks. With an even number, a match can
           end level. On bracket formats the checkbox does not appear: it is
           always a race, and in its place there is a note explaining why.
         hint: gara.numero_esatto
@@ -396,4 +405,4 @@ blocks:
       - q: "Why can I not select «Trio»?"
         a: "Trio is only possible for distances between 2 and 7, and not with bracket strategies. If the distance is outside that range the option is unavailable."
       - q: "Does the handicap affect the standings?"
-        a: "Yes: the standings use the effective scores, handicap included: with the «In racks» type the head start also counts in the rack difference. The personal rating, on the other hand, only moves in matches between players of the same category."
+        a: "Yes: the standings use the effective scores, handicap included: with the «In racks» types the head start also counts in the rack difference. The personal rating, on the other hand, only moves in matches between players of the same category."

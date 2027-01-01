@@ -366,12 +366,15 @@ def come_si_e_giocata(partita: sqlite3.Row) -> str:
     lì il divario misurato è più piccolo di quello vero.
 
     Il tipo scritto sulla gara è quello di oggi e può essere cambiato fra un
-    turno e l'altro. Il vantaggio scritto sulla partita invece resta: se c'è, i
-    triangoli sono veri. Se manca in una gara che oggi è in triangoli, non si
-    sa se la partita è nata prima del cambio.
+    turno e l'altro. Dall'ADR-131 la partita porta quello con cui è nata. Per le
+    partite di prima decide il vantaggio scritto su di loro: se c'è, i triangoli
+    sono veri; se manca in una gara che oggi è in triangoli, non si sa.
     """
     if not partita["con_handicap"]:
         return "alla pari"
+    nata_con = _campo(partita, "handicap_type")
+    if nata_con is not None:
+        return "triangoli" if nata_con.startswith("triangoli") else "al tavolo"
     if partita["player1_handicap"] or partita["player2_handicap"]:
         return "triangoli"
     if str(partita["tipo_handicap"]).startswith("triangoli"):
